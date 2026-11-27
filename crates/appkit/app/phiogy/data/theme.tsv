@@ -191,6 +191,10 @@ size	call.less	0.85
 size	call.least	0.3
 # How wide the room for a name under a tile is at least.
 size	call.name	96
+# A tile in focus: the share of their size the other tiles keep in the
+# row under it, and how large a face in focus is.
+size	call.strip	0.4
+size	call.face.big	192
 # A figure, which is a number on a ground of its own (appkit's
 # `figure`): a coin's amount, a sum, how many wait in a room. How high
 # its ground is, the room at each side of its text, and how round its

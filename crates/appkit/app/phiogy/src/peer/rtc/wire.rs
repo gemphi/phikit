@@ -81,7 +81,7 @@ pub fn connect(kit: &Arc<Kit>, config: &RtcConfiguration, far: &str, made: &Arc<
         // a camera is told from a shared screen.
         let stream = event.streams.first().map(libwebrtc::media_stream::MediaStream::id).unwrap_or_default();
         let task = match event.track {
-            MediaStreamTrack::Audio(track) => inside.handle.spawn(hear(track, Arc::clone(&inside), Arc::clone(&told))),
+            MediaStreamTrack::Audio(track) => inside.handle.spawn(hear(track, Arc::clone(&inside), Arc::clone(&told), whose.clone())),
             MediaStreamTrack::Video(track) => {
                 let name = film(&inside.set, &whose, &stream);
                 inside.handle.spawn(see(track, stream, name, Arc::clone(&inside), Arc::clone(&told)))

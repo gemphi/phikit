@@ -5,7 +5,8 @@
 //! own (`call`). A voice room has its way in on its own page (`voice`).
 //!
 //! And what the desk does for a call: begin, join, leave, mute, the
-//! camera, a screen, the sound of the others, and who else is calling.
+//! camera, a screen, the sound of the others, how loud each is played,
+//! what devices and screen it uses, and who else is calling.
 
 use std::cell::RefCell;
 
@@ -181,6 +182,22 @@ impl Desk {
     /// Share a screen, or stop.
     pub fn share(&self, on: bool) {
         self.call.borrow().iter().for_each(|call| call.share(on));
+    }
+
+    /// Play another caller at that share of full, here alone.
+    pub fn loud(&self, far: &str, share: f32) {
+        self.call.borrow().iter().for_each(|call| call.loud(far, share));
+    }
+
+    /// Choose a value for a row of the peer table for the call this
+    /// window is in: a device, a screen, how a screen is sent.
+    pub fn call_pick(&self, row: &str, value: &str) {
+        self.call.borrow().iter().for_each(|call| call.choose(row, value));
+    }
+
+    /// Have the call look at what the system offers to choose from.
+    pub fn survey(&self) {
+        self.call.borrow().iter().for_each(|call| call.survey());
     }
 
     /// How many seconds the call this window is in has been on.

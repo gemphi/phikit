@@ -49,6 +49,7 @@ mod tools;
 mod tree;
 mod viewer;
 mod voice;
+mod watch;
 
 use std::rc::Rc;
 

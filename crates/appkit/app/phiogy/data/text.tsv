@@ -136,6 +136,31 @@ call.fault.mic	The system gave no microphone, so nobody hears you ({why}).
 call.fault.camera	The system gave no camera ({why}).
 call.fault.speaker	The system gave no sound out, so you hear nobody ({why}).
 call.fault.scene	The system gave no screen to share ({why}).
+# A call's menus: the one at its head, the one of each tile, and the
+# one beside each of its buttons (`data/pick.tsv` says what those list).
+call.more	More
+call.pick	More choices
+call.focus	Focus
+call.unfocus	Show every tile
+call.watch	Watch
+call.watch.along	Watch alongside
+call.unwatch	Stop watching
+call.watching	Streams
+call.watch.all	Watch every stream
+call.unwatch.all	Stop watching every stream
+call.bare	Show who has no camera
+call.bare.none	Nobody here has a camera on.
+call.screen.of	{name}'s screen
+call.tile.hush	Mute
+call.tile.unhush	Unmute
+call.tile.loud	Volume
+call.pick.mic	Microphone
+call.pick.speaker	Sound out
+call.pick.camera	Camera
+call.pick.frame	Pictures a second
+call.pick.size	Size
+call.pick.scene	Share
+call.pick.default	System default
 # A voice room, as the web's says it: how one who is in it is, the
 # sound of the others off and on, and what the room does.
 voice.inroom	In the room

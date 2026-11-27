@@ -1,29 +1,38 @@
 //! A call in a room, over its stream, as the web's call stands there.
-//! At its head the room called and how long. Then the tiles (`tile`),
-//! a row that folds where the part is narrow: a camera at four to
-//! three, a screen wider, a face round. Under them how loud this
-//! window's microphone hears its person, its buttons as the web's call
-//! has them (mute, the camera, a screen, end the call), in rows that
-//! fold, and what the call does with them, or what the system did not
-//! give.
+//! At its head the room called, what more can be done with the call,
+//! and how long it has been on. Then the tiles (`tile`), a row that
+//! folds where the part is narrow: a camera at four to three, a screen
+//! wider, a face round; one in focus large over the rest (`lay`), each
+//! with what more can be done with it at its foot (`show`). Under them
+//! how loud this window's microphone hears its person, its buttons as
+//! the web's call has them (mute, the camera, a screen, end the call),
+//! an arrow beside the first three for their choices, and the streams
+//! watched while somebody shares a screen; then what the call does with
+//! them, or what the system did not give. What only this window shows
+//! of the call is `watch`; its menus are `menu`, drawn by the kit.
 //!
 //! Every size is the theme's (`call.NAME`), every word the text
 //! table's (`call.NAME`), and the pictures are the film's.
 
 mod lay;
+mod menu;
+mod show;
 mod tile;
+mod watch;
 
 use std::cell::{Cell, RefCell};
 
-use appkit::pui::block::{PBand, PFace};
-use appkit::pui::core::{PDraw, PEvent, PFit, PLight, PPaint, PPoint, PRect, PView, light};
+use appkit::pui::block::{PBand, PMenu};
+use appkit::pui::core::{PDraw, PEvent, PLight, PPaint, PPoint, PRect, PView, light};
 use appkit::pui::layout::fold;
 use appkit::service::PTable;
 
 use super::present::BAR;
 use super::{DIM, Desk, GAP, INK, LINE, RADIUS, fit};
 use crate::data;
+use crate::peer::Seen;
 pub use tile::{Shown, Tile};
+pub use watch::{Deed, Menu, Watch};
 
 /// The theme's tokens: how wide a camera's tile and a screen's are at
 /// most, how high each is for its width, how large a face is, the most
@@ -36,14 +45,8 @@ pub const FACE: &str = "call.face";
 pub const SHARE: &str = "call.share";
 pub const SPEAK: &str = "call.speak";
 
-/// What a press on one of its pills does.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Press {
-    Hush(bool),
-    Camera(bool),
-    Share(bool),
-    End,
-}
+/// A press's place and what it does.
+type Spot = Vec<(PRect, Deed)>;
 
 /// The call this window is in, as the open room shows it.
 pub struct Calling {
@@ -59,12 +62,19 @@ pub struct Calling {
     row: Cell<f32>,
     /// The share of their full size its tiles are drawn at.
     share: Cell<f32>,
-    spot: RefCell<Vec<(PRect, Press)>>,
+    spot: RefCell<Spot>,
+    /// Where each menu's control stood, for the menu to open by; where
+    /// the menu open stood, and its rows.
+    anchor: RefCell<Vec<(Menu, PRect)>>,
+    ground: Cell<Option<PRect>>,
+    menu_spot: RefCell<Spot>,
+    watch: RefCell<Watch>,
 }
 
 impl Calling {
     pub fn new(desk: Desk) -> Calling {
-        Calling { frame: PRect::default(), desk, table: PTable::read(data::PEER), origin: Cell::default(), line: Cell::new(1.0), row: Cell::new(1.0), share: Cell::new(1.0), spot: RefCell::default() }
+        let (spot, anchor, menu_spot) = (RefCell::default(), RefCell::default(), RefCell::default());
+        Calling { frame: PRect::default(), desk, table: PTable::read(data::PEER), origin: Cell::default(), line: Cell::new(1.0), row: Cell::new(1.0), share: Cell::new(1.0), spot, anchor, ground: Cell::default(), menu_spot, watch: RefCell::default() }
     }
 
     /// The tiles there are now.
@@ -72,13 +82,40 @@ impl Calling {
         self.desk.tile(&self.table, self.desk.size(SPEAK))
     }
 
+    /// What this window shows of the call now.
+    pub fn watching(&self) -> Watch {
+        self.watch.borrow().clone()
+    }
+
+    /// The rows of the menu open, if one is.
+    fn open(&self, tile: &[Tile]) -> Option<Vec<menu::Row>> {
+        let menu = self.watch.borrow().menu.clone()?;
+        let seen = self.desk.calling()?;
+        Some(self.menu(&menu, &seen, tile)).filter(|row| !row.is_empty())
+    }
+
+    /// A press that opens a menu, or puts it away where it is open.
+    fn opens(&self, menu: Menu) -> (Deed, bool) {
+        let open = self.watch.borrow().menu.as_ref() == Some(&menu);
+        (Deed::Open((!open).then_some(menu)), open)
+    }
+
     /// The pills: its icon and what it reads (`data/act.tsv`), what a
-    /// press does, whether it says what is so.
-    fn pill(&self) -> Vec<(String, String, Press, bool)> {
-        let Some(seen) = self.desk.calling() else { return Vec::new() };
+    /// press does, whether it says what is so, and the menu it opens.
+    fn pill(&self, seen: &Seen) -> Vec<(String, String, Deed, bool, Option<Menu>)> {
         let tool = super::tool::Tool::read(data::ACT);
-        let one = |name: &str, on: bool, press: Press| tool.of(name, on, &self.desk.text).map(|(icon, said)| (icon.to_string(), said.to_string(), press, on));
-        [one("hush", seen.quiet, Press::Hush(!seen.quiet)), one("camera", seen.own.camera, Press::Camera(!seen.own.camera)), one("screen", seen.own.screen, Press::Share(!seen.own.screen)), one("end", false, Press::End)]
+        let one = |name: &str, on: bool, deed: Deed| tool.of(name, on, &self.desk.text).map(|(icon, said)| (icon.to_string(), said.to_string(), deed, on, None));
+        // The arrow beside a button has its icon alone.
+        let arrow = |button: &str| {
+            let menu = Menu::Button(button.to_string());
+            let (deed, open) = self.opens(menu.clone());
+            tool.of("pick", open, &self.desk.text).map(|(icon, _)| (icon.to_string(), String::new(), deed, open, Some(menu)))
+        };
+        let (watching, open) = self.opens(Menu::Watching);
+        let streams = !self.streams().is_empty();
+        let watched = one("watching", open, watching).filter(|_| streams).map(|pill| (pill.0, pill.1, pill.2, pill.3, Some(Menu::Watching)));
+        let own = &seen.own;
+        [one("hush", seen.quiet, Deed::Hush(!seen.quiet)), arrow("hush"), one("camera", own.camera, Deed::Camera(!own.camera)), arrow("camera"), one("screen", own.screen, Deed::Share(!own.screen)), arrow("screen"), watched, one("end", false, Deed::End)]
             .into_iter()
             .flatten()
             .collect()
@@ -91,45 +128,53 @@ impl Calling {
         let named = fault.map(|(name, why)| self.desk.text.fill(&format!("call.fault.{name}"), "why", &why)).filter(|said| !said.is_empty());
         named.unwrap_or_else(|| self.desk.text.get("call.live").to_string())
     }
+
+    /// Draw the menu open by the control that opened it, inside the call.
+    fn draw_menu(&self, paint: &mut dyn PPaint, every: &[Tile], bound: PRect) {
+        self.ground.set(None);
+        self.menu_spot.borrow_mut().clear();
+        let Some(row) = self.open(every) else { return };
+        let menu = self.watch.borrow().menu.clone();
+        let Some(at) = self.anchor.borrow().iter().find(|(one, _)| Some(one) == menu.as_ref()).map(|(_, rect)| *rect) else { return };
+        let item: Vec<_> = row.iter().map(|(item, _)| item.clone()).collect();
+        let place = item.place(paint, at, bound);
+        let spot = item.draw(paint, place);
+        self.ground.set(Some(PRect { origin: place, size: item.size(paint) }));
+        let deed = |(rect, index, step): (PRect, usize, Option<usize>)| row.get(index).and_then(|(_, deed)| deed.get(step.unwrap_or(0)).cloned()).map(|deed| (rect, deed));
+        *self.menu_spot.borrow_mut() = spot.into_iter().filter_map(deed).collect();
+    }
 }
 
 impl PDraw for Calling {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
-        let tile = self.tile();
+        let every = self.tile();
         let Some(seen) = self.desk.calling().filter(|_| self.frame.size.height > 0.0) else { return self.spot.borrow_mut().clear() };
-        let (gap, line, radius) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS));
+        let (gap, line, radius, icon) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS), paint.size("icon.size"));
         let (ink, dim) = (paint.color(INK), paint.color(DIM));
         let wide = self.frame.size.width;
         self.origin.set(origin);
+        self.spot.borrow_mut().clear();
+        self.anchor.borrow_mut().clear();
         paint.clip(PRect { origin, size: self.frame.size });
-        light::surface(paint, PRect::new(origin.x + gap / 2.0, origin.y + gap / 2.0, wide - gap, self.frame.size.height - gap), radius, PLight::Soft, "");
-        // The head: the room called, and how long the call has been on.
+        let inner = PRect::new(origin.x + gap / 2.0, origin.y + gap / 2.0, wide - gap, self.frame.size.height - gap);
+        light::surface(paint, inner, radius, PLight::Soft, "");
+        // The head: the room called, what more can be done, and how long
+        // the call has been on.
         let room = self.desk.plate(&self.desk.room()).map(|plate| plate.label).unwrap_or_default();
         let clock = self.desk.since().map(|since| format!("{:02}:{:02}", since / 60, since % 60)).unwrap_or_default();
         let top = origin.y + gap;
-        paint.text(PPoint::new(origin.x + gap * 1.5, top), &fit(&self.desk.text.fill("call.calling", "room", &room), wide - gap * 4.0 - paint.measure(&clock), paint), ink);
-        paint.text(PPoint::new(origin.x + wide - gap * 1.5 - paint.measure(&clock), top), &clock, dim);
+        let end = origin.x + wide - gap * 1.5 - paint.measure(&clock);
+        paint.text(PPoint::new(origin.x + gap * 1.5, top), &fit(&self.desk.text.fill("call.calling", "room", &room), end - origin.x - gap * 3.0 - icon, paint), ink);
+        paint.text(PPoint::new(end, top), &clock, dim);
+        self.more(paint, PRect::new(end - gap / 2.0 - icon, top + (line - icon) / 2.0, icon, icon), Menu::Head);
+        let tile = self.watch.borrow().view(every.clone());
         let (rect, tiles) = self.lay(&tile, wide - gap, self.share.get());
         let from = PPoint::new(origin.x + gap / 2.0, top + line + gap / 2.0);
         for (one, rect) in tile.iter().zip(rect) {
-            let rect = PRect::new(from.x + rect.origin.x, from.y + rect.origin.y, rect.size.width, rect.size.height);
-            // One who is heard has a light around them.
-            if one.loud {
-                let ring = PRect::new(rect.origin.x - gap / 4.0, rect.origin.y - gap / 4.0, rect.size.width + gap / 2.0, rect.size.height + gap / 2.0);
-                light::label(paint, ring, radius.max(ring.size.width / 2.0 * (matches!(one.shown, Shown::Face(..)) as u8 as f32)), PLight::Strong, false, "");
-            }
-            match &one.shown {
-                Shown::Film(name) => {
-                    light::label(paint, rect, radius, PLight::Rest, false, "");
-                    paint.picture(name, rect, radius, PFit::Cover);
-                }
-                Shown::Face(id, name) => (self.desk.cell(id), name.as_str()).face(paint, rect),
-            }
-            let under = [(&one.name, ink), (&one.said, dim)];
-            for (index, (said, color)) in under.into_iter().filter(|(said, _)| !said.is_empty()).enumerate() {
-                let said = fit(said, rect.size.width.max(paint.size(lay::NAME)), paint);
-                paint.text(PPoint::new(rect.center().x - paint.measure(&said) / 2.0, rect.origin.y + rect.size.height + index as f32 * line), &said, color);
-            }
+            self.show(paint, one, PRect::new(from.x + rect.origin.x, from.y + rect.origin.y, rect.size.width, rect.size.height), &every);
+        }
+        if tile.is_empty() {
+            paint.text(PPoint::new(origin.x + gap * 1.5, from.y), &self.desk.text.get("call.bare.none").to_string(), dim);
         }
         // How loud this window's person is, as far along as they are loud.
         let (left, inside, bar) = (origin.x + gap * 1.5, wide - gap * 3.0, paint.size(BAR));
@@ -141,9 +186,13 @@ impl PDraw for Calling {
         }
         next += bar + gap / 2.0;
         // Its buttons: the kit's band, tightened to the room it has.
-        let list = self.pill();
-        let pill: Vec<(&str, &str, bool)> = list.iter().map(|(icon, label, _, so)| (icon.as_str(), label.as_str(), *so)).collect();
-        *self.spot.borrow_mut() = pill.draw_in(paint, PPoint::new(left, next), inside).into_iter().zip(list.iter().map(|(_, _, press, _)| *press)).collect();
+        let list = self.pill(&seen);
+        let pill: Vec<(&str, &str, bool)> = list.iter().map(|(icon, label, _, so, _)| (icon.as_str(), label.as_str(), *so)).collect();
+        let drawn = pill.draw_in(paint, PPoint::new(left, next), inside);
+        for (rect, (.., deed, _, menu)) in drawn.into_iter().zip(list) {
+            self.anchor.borrow_mut().extend(menu.map(|menu| (menu, rect)));
+            self.spot.borrow_mut().push((rect, deed));
+        }
         self.row.set(1.0);
         next += line + gap + gap / 2.0;
         // What it says is broken to fit; the next frame makes room for
@@ -153,6 +202,7 @@ impl PDraw for Calling {
             paint.text(PPoint::new(left, next + index as f32 * line), text, dim);
         }
         self.line.set(said.len() as f32);
+        self.draw_menu(paint, &every, inner);
         paint.unclip();
     }
 }
@@ -160,7 +210,7 @@ impl PDraw for Calling {
 impl PView for Calling {
     /// Where a press on it does something.
     fn hand(&self) -> Vec<PRect> {
-        self.spot.borrow().iter().map(|(rect, _)| *rect).collect()
+        self.menu_spot.borrow().iter().chain(self.spot.borrow().iter()).map(|(rect, _)| *rect).collect()
     }
 
     fn frame(&self) -> PRect {
@@ -176,13 +226,19 @@ impl PView for Calling {
         // A pill keeps where it was drawn in the window; a press comes
         // in this part's own measure.
         let place = at.plus(self.origin.get());
-        let press = self.spot.borrow().iter().find(|(rect, _)| rect.contains(place)).map(|(_, press)| *press);
-        match press {
-            Some(Press::Hush(quiet)) => self.desk.hush(quiet),
-            Some(Press::End) => self.desk.leave(),
-            Some(Press::Camera(on)) => self.desk.camera(on),
-            Some(Press::Share(on)) => self.desk.share(on),
-            None => return false,
+        let find = |spot: &Spot| spot.iter().find(|(rect, _)| rect.contains(place)).map(|(_, deed)| deed.clone());
+        let in_menu = find(&self.menu_spot.borrow());
+        let on_ground = self.ground.get().is_some_and(|ground| ground.contains(place));
+        // A press on the menu does what its row says; anywhere else it
+        // puts the menu away first.
+        match (in_menu, on_ground) {
+            (Some(deed), _) => self.act(deed),
+            (None, true) => {}
+            (None, false) => {
+                self.watch.borrow_mut().menu = None;
+                let Some(deed) = find(&self.spot.borrow()) else { return self.ground.take().is_some() };
+                self.act(deed);
+            }
         }
         true
     }

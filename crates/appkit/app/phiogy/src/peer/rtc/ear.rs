@@ -29,11 +29,11 @@ pub fn push(made: &Mutex<Vec<Made>>, one: Made) {
 
 /// Hear another caller: say how loud each stretch of their sound is,
 /// and put it on a line of the mixer to be played.
-pub async fn hear(track: RtcAudioTrack, kit: Arc<Kit>, made: Arc<Mutex<Vec<Made>>>) {
+pub async fn hear(track: RtcAudioTrack, kit: Arc<Kit>, made: Arc<Mutex<Vec<Made>>>, far: String) {
     let set = &kit.set;
     let rate = kit.mixer.as_ref().map_or(set.count("rate") as u32, |mixer| mixer.rate);
     let stretch = (rate as f32 * set.count("level") / 1000.0) as u32;
-    let line = kit.mixer.as_ref().map(super::speaker::Mixer::line);
+    let line = kit.mixer.as_ref().map(|mixer| mixer.line(&far));
     let mut stream = NativeAudioStream::new(track, rate as i32, 1);
     let (mut top, mut count) = (0i16, 0u32);
     while let Some(frame) = stream.next().await {

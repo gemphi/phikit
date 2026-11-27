@@ -1,0 +1,12 @@
+# The menus of a call's buttons, each opened by the arrow beside its
+# button: which button's, the row of `data/text.tsv` that heads a part
+# of it, and the row of `data/gear.tsv` whose choices that part lists.
+# A device's part begins with the system's default (`call.pick.default`).
+#
+# button	head	row
+hush	call.pick.mic	mic.pick
+hush	call.pick.speaker	speaker.pick
+camera	call.pick.camera	camera.pick
+screen	call.pick.frame	scene.frame
+screen	call.pick.size	scene.size
+screen	call.pick.scene	scene.pick

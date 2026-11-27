@@ -9,7 +9,8 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use super::engine::{Engine, Kind, Link, Made, Own, Stage};
+use super::engine::{Engine, Gear, Kind, Link, Made, Own, Stage};
+use crate::data;
 
 /// What a stand-in engine is called.
 pub const NAME: &str = "stand-in";
@@ -90,6 +91,20 @@ impl Engine for Stand {
         self.own.deaf = on;
     }
 
+    fn choose(&mut self, row: &str, value: &str) {
+        self.own.keep(row, value);
+    }
+
+    fn loud(&mut self, far: &str, share: f32) {
+        self.own.keep_loud(far, share);
+    }
+
+    /// It offers what every engine does, and its own stand-in devices
+    /// (`data/gear.tsv`).
+    fn survey(&mut self) {
+        self.own.gear = offered(&["all", "stand"]);
+    }
+
     fn own(&self) -> Own {
         self.own.clone()
     }
@@ -97,4 +112,22 @@ impl Engine for Stand {
     fn name(&self) -> &str {
         NAME
     }
+}
+
+/// What `data/gear.tsv` offers to those it names, a row at a time in
+/// the table's order.
+pub fn offered(who: &[&str]) -> Vec<Gear> {
+    let mut gear: Vec<Gear> = Vec::new();
+    for cell in data::row(data::GEAR) {
+        let [by, row, value, said, ..] = cell.as_slice() else { continue };
+        if !who.contains(by) {
+            continue;
+        }
+        let pair = (value.to_string(), said.to_string());
+        match gear.iter_mut().find(|gear| gear.row == *row) {
+            Some(gear) => gear.list.push(pair),
+            None => gear.push(Gear { row: row.to_string(), list: vec![pair] }),
+        }
+    }
+    gear
 }

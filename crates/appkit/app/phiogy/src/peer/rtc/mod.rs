@@ -17,10 +17,12 @@
 
 mod camera;
 mod ear;
+mod gear;
 mod link;
 mod mic;
 mod scene;
 mod sent;
+mod set;
 mod speaker;
 mod tone;
 mod wire;
@@ -29,47 +31,15 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 
 use appkit::pui::core::PFilm;
-use appkit::service::PTable;
 use libwebrtc::peer_connection_factory::{ContinualGatheringPolicy, IceTransportsType, PeerConnectionFactory, RtcConfiguration};
 use serde_json::Value;
 use tokio::runtime::Runtime;
 
 use super::engine::{Engine, Link, Maker, Own};
 use crate::board::lock;
-use crate::data;
 use link::Kit;
 use sent::{Hold, Sent, Slot};
-
-/// The numbers and names the engine works by: `data/peer.tsv`, and the
-/// words of a candidate from `data/signal.tsv`. A row may be given
-/// another value for one run (`--set NAME=VALUE`).
-#[derive(Debug, Clone)]
-pub struct Set {
-    peer: PTable,
-    pub signal: PTable,
-    over: Vec<(String, String)>,
-}
-
-impl Set {
-    pub fn own(over: &[(String, String)]) -> Set {
-        Set { peer: PTable::read(data::PEER), signal: PTable::read(data::SIGNAL), over: over.to_vec() }
-    }
-
-    /// A number of the peer's table; nothing for one it does not have.
-    pub fn count(&self, name: &str) -> f32 {
-        self.word(name).parse().unwrap_or_default()
-    }
-
-    pub fn word(&self, name: &str) -> &str {
-        let given = self.over.iter().rev().find(|(row, _)| row == name);
-        given.map_or_else(|| self.peer.get(name), |(_, value)| value.as_str())
-    }
-
-    /// Whether the sound and the pictures are the system's own.
-    pub fn real(&self) -> bool {
-        self.word("device") == self.word("device.system")
-    }
-}
+pub use set::Set;
 
 /// How this caller's own side stands, for every thread that feeds it.
 #[derive(Debug, Default)]
@@ -80,6 +50,9 @@ pub struct State {
     level: AtomicU32,
     /// What the system did not give, each with why.
     fault: Mutex<Vec<(String, String)>>,
+    /// What was chosen for this call, and what the system offers
+    /// (`gear.rs`).
+    pub own: Mutex<Own>,
 }
 
 impl State {
@@ -94,6 +67,12 @@ impl State {
         fault.retain(|(one, _)| one != name);
         fault.extend(why.map(|why| (name.to_string(), why.clone())));
     }
+
+    /// What was chosen for a row of the peer table: nothing for the
+    /// table's own.
+    pub fn chose(&self, row: &str) -> String {
+        lock(&self.own).chose(row).to_string()
+    }
 }
 
 /// WebRTC, for one call.
@@ -105,7 +84,7 @@ pub struct Rtc {
     mic: Option<Hold>,
     camera: Option<Hold>,
     scene: Option<Hold>,
-    _speaker: Option<speaker::Speaker>,
+    speaker: Option<speaker::Speaker>,
     /// Dropped last, so everything it runs is over before it goes.
     runtime: Runtime,
 }
@@ -119,7 +98,7 @@ impl Rtc {
         let factory = PeerConnectionFactory::default();
         let real = set.real();
         // What arrives is played where the system has a sound out.
-        let played = real.then(|| speaker::Speaker::open(&set));
+        let played = real.then(|| speaker::Speaker::open(&set, "", None));
         state.fault(set.word("fault.speaker"), played.as_ref().and_then(|played| played.as_ref().err()));
         let (speaker, mixer) = played.and_then(Result::ok).unzip();
         // The sound is sent as the microphone gives it, where there is one.
@@ -127,7 +106,7 @@ impl Rtc {
         let (voice, sent) = Sent::begin(&factory, &set, rate);
         let name = set.word("engine").to_string();
         let kit = Arc::new(Kit { factory, sent: Mutex::new(sent), voice, set, handle: runtime.handle().clone(), film, mixer, state, link: Mutex::default() });
-        let mut engine = Rtc { kit, name, mic: None, camera: None, scene: None, _speaker: speaker, runtime };
+        let mut engine = Rtc { kit, name, mic: None, camera: None, scene: None, speaker, runtime };
         engine.listen(true);
         Some(engine)
     }
@@ -211,11 +190,25 @@ impl Engine for Rtc {
         self.kit.mixer.iter().for_each(|mixer| mixer.deaf.store(on, Ordering::SeqCst));
     }
 
+    fn choose(&mut self, row: &str, value: &str) {
+        self.chosen(row, value);
+    }
+
+    fn loud(&mut self, far: &str, share: f32) {
+        lock(&self.kit.state.own).keep_loud(far, share);
+        self.kit.mixer.iter().for_each(|mixer| mixer.gain(far, share));
+    }
+
+    fn survey(&mut self) {
+        lock(&self.kit.state.own).gear = gear::survey(&self.kit.set);
+    }
+
     fn own(&self) -> Own {
         let state = &self.kit.state;
         let sent = lock(&self.kit.sent);
         let (fault, why) = lock(&state.fault).iter().cloned().unzip();
-        Own { camera: sent.has(Slot::Picture), screen: sent.has(Slot::Scene), deaf: state.deaf.load(Ordering::SeqCst), level: f32::from_bits(state.level.load(Ordering::Relaxed)), fault, why }
+        let own = lock(&state.own).clone();
+        Own { camera: sent.has(Slot::Picture), screen: sent.has(Slot::Scene), deaf: state.deaf.load(Ordering::SeqCst), level: f32::from_bits(state.level.load(Ordering::Relaxed)), fault, why, ..own }
     }
 
     fn name(&self) -> &str {

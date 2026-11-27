@@ -60,5 +60,25 @@ camera.on	video	call.cam.off
 screen	share-2	call.share
 screen.on	share-2	call.unshare
 end	phone-off	call.end
+# Beside the voice, the camera and the screen, an arrow opens the
+# choices of each (`data/pick.tsv`); the streams being watched, while
+# somebody shares a screen. At the head of a call, and at the foot of
+# each tile, what more can be done.
+pick	chevron-up	call.pick
+watching	eye	call.watching
+more	more	call.more
+# In those menus: a tile in focus or every tile; a stream watched or
+# not, or watched alongside the one in focus; a caller heard here or
+# muted here; and who has no camera shown or not.
+focus	maximize	call.focus
+focus.on	minimize	call.unfocus
+watch	eye	call.watch
+watch.on	eye-off	call.unwatch
+along	eye	call.watch.along
+every	eye	call.watch.all
+every.on	eye-off	call.unwatch.all
+hear	volume	call.tile.hush
+hear.on	volume-x	call.tile.unhush
+bare	users	call.bare
 # The title's search field: it opens the Search window.
 seek	search	search.open

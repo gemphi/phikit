@@ -250,6 +250,38 @@ kept in `src/peer/rtc/link.rs`:
   a voice room too
 
 
+### In a call: watching, menus and choices (asked 27 November 2026)
+
+Built and tested with the stand-in (FLOW steps 68 to 71,
+`src/test/watch.rs`):
+
+- [x] several screens watched at once, one in focus over the rest,
+  one stopped (a card with Watch and watch alongside), Streams beside
+  the buttons (`part/call/watch.rs`, `lay.rs`, `show.rs`)
+- [x] only those with a camera on, from More at the call's head
+- [x] More on each tile: focus, watch or stop, and for another caller
+  Mute here and Volume, 0 to 200% (`part/call/menu.rs`, the kit's
+  `PMenu`, which the form's drop now draws with too)
+- [x] an arrow beside Mute, the camera and the screen: the devices the
+  system offers, pictures a second, size, which screen or window,
+  Sound off, Stop sharing (`data/pick.tsv`, `data/gear.tsv`)
+- [x] the engine: `choose`, `loud`, `survey`; the real one picks the
+  microphone and sound out by name (`cpal`), the camera by its name
+  (Media Foundation), a screen or a window by its number, sends a
+  screen at the pictures a second and the height chosen, and plays each
+  caller at their own share in the mixer (`peer/rtc/gear.rs`)
+- [ ] the real engine's choices **never run** on a system: it compiles
+  with `--features rtc`; the tests use the stand-in. Wants a run with
+  two microphones or sound outs, a camera, and a window shared
+- [ ] a sound out of another rate than the first cannot take over the
+  call's sound (it says the rate why); nor a microphone of another rate
+- [ ] a screen's sound: a shared screen carries no sound, so there is
+  no stream volume apart from the caller's own
+- [ ] Voice settings from the voice's arrow: Phiogy has no settings
+  page for sound yet
+- [ ] a menu on this window's own tile has Focus alone; the web Phiogy
+  (puikit `call.ts`) has none of this round yet
+
 ## The line
 
 - [x] who a caller is: behind Phiora the line is told

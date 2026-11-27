@@ -1,7 +1,9 @@
-//! A screen this caller shares: one of the system's screens, taken by
-//! the library's own capturer, the one a browser shares a screen with.
-//! Which screen, and how many pictures of it a second, are
-//! `data/peer.tsv`'s. It is taken only while it is shared.
+//! A screen this caller shares: one of the system's screens or one of
+//! its windows, taken by the library's own capturer, the one a browser
+//! shares a screen with. Which, how many pictures of it a second and
+//! how many lines high it is sent at most are chosen in the call; until
+//! then they are `data/peer.tsv`'s: its screen of that number, as large
+//! as it is. It is taken only while it is shared.
 //!
 //! The capturer lives on a thread of its own, which asks it for a
 //! picture at a time. Each is sent at the screen's own size, under a
@@ -46,14 +48,20 @@ fn take(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, S
     unsafe {
         _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED);
     }
-    let mut option = DesktopCapturerOptions::new(DesktopCaptureSourceType::Screen);
+    let chosen = |row: &str| Some(kit.state.chose(set.word(row))).filter(|chosen| !chosen.is_empty());
+    let picked = chosen("pick.scene").and_then(|chosen| super::gear::screen(set, &chosen));
+    let mut option = DesktopCapturerOptions::new(picked.map_or(DesktopCaptureSourceType::Screen, |(kind, _)| kind));
     option.set_include_cursor(true);
     let capturer = DesktopCapturer::new(option).ok_or_else(|| set.word("scene.none").to_string());
     let found = capturer.and_then(|capturer| {
         let mut list = capturer.get_source_list();
         let pick = (set.count("scene.pick") as usize).min(list.len().saturating_sub(1));
+        // The one chosen, while the system still has it; else the table's.
+        let pick = picked.and_then(|(_, id)| list.iter().position(|source| source.id() == id)).unwrap_or(pick);
         (!list.is_empty()).then(|| (capturer, list.swap_remove(pick))).ok_or_else(|| set.word("none").to_string())
     });
+    let frame_rate = chosen("pick.frame").and_then(|chosen| chosen.parse::<f32>().ok()).unwrap_or(set.count("scene.frame"));
+    let most = chosen("pick.size").and_then(|chosen| chosen.parse::<f32>().ok()).filter(|most| *most > 0.0);
     let (mut capturer, screen) = match found {
         Ok(found) => found,
         Err(why) => {
@@ -68,6 +76,11 @@ fn take(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, S
     let (shown, film, wide, held) = (name, kit.film.clone(), set.count("scene.show").max(1.0), Arc::clone(&sender));
     capturer.start_capture(Some(screen), move |taken: Result<DesktopFrame, CaptureError>| {
         let Some(mut buffer) = taken.ok().as_ref().and_then(frame) else { return };
+        // A screen higher than was chosen is sent smaller, as it stands.
+        let fall = most.map_or(1.0, |most| (most / buffer.height() as f32).min(1.0));
+        if fall < 1.0 {
+            buffer = buffer.scale((buffer.width() as f32 * fall) as i32, (buffer.height() as f32 * fall) as i32);
+        }
         let Some(source) = lock(&held).clone() else {
             _ = sized.send((buffer.width(), buffer.height()));
             return;
@@ -79,7 +92,7 @@ fn take(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, S
         film.show(&shown, small.width(), small.height(), bytes(&small));
         source.capture_frame(&VideoFrame { rotation: VideoRotation::VideoRotation0, timestamp_us: 0, buffer });
     });
-    let wait = Duration::from_millis((1000.0 / set.count("scene.frame").max(1.0)) as u64);
+    let wait = Duration::from_millis((1000.0 / frame_rate.max(1.0)) as u64);
     let first = (0..set.count("scene.try") as u32).find_map(|_| {
         capturer.capture_frame();
         size.recv_timeout(wait).ok()

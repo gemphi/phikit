@@ -19,12 +19,15 @@ use crate::board::lock;
 use crate::data;
 
 /// What the window asks of a call.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 enum Ask {
     Hush(bool),
     Camera(bool),
     Share(bool),
     Deaf(bool),
+    Choose(String, String),
+    Loud(String, f32),
+    Survey,
     End,
 }
 
@@ -118,6 +121,21 @@ impl Call {
     pub fn deaf(&self, on: bool) {
         _ = self.ask.send(Ask::Deaf(on));
     }
+
+    /// Choose a value for a row of the peer table, for this call.
+    pub fn choose(&self, row: &str, value: &str) {
+        _ = self.ask.send(Ask::Choose(row.to_string(), value.to_string()));
+    }
+
+    /// Play another caller at that share of full.
+    pub fn loud(&self, far: &str, share: f32) {
+        _ = self.ask.send(Ask::Loud(far.to_string(), share));
+    }
+
+    /// Look at what the system offers to choose from.
+    pub fn survey(&self) {
+        _ = self.ask.send(Ask::Survey);
+    }
 }
 
 impl Drop for Call {
@@ -141,6 +159,9 @@ fn run(line: Line, mut engine: Box<dyn Engine>, asked: &Receiver<Ask>, seen: &Mu
                 Ask::Camera(on) => engine.camera(on),
                 Ask::Share(on) => engine.share(on),
                 Ask::Deaf(on) => engine.deaf(on),
+                Ask::Choose(row, value) => engine.choose(&row, &value),
+                Ask::Loud(far, share) => engine.loud(&far, share),
+                Ask::Survey => engine.survey(),
                 Ask::End => break 'call,
             }
         }

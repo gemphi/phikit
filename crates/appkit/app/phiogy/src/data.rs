@@ -76,6 +76,10 @@ pub const SERVE: &str = include_str!("../data/serve.tsv");
 pub const DIAL: &str = include_str!("../data/dial.tsv");
 pub const SIGNAL: &str = include_str!("../data/signal.tsv");
 pub const PEER: &str = include_str!("../data/peer.tsv");
+/// What a person can choose in a call: devices, a screen, how it is sent.
+pub const GEAR: &str = include_str!("../data/gear.tsv");
+/// The menus of a call's buttons: what each lists.
+pub const PICK: &str = include_str!("../data/pick.tsv");
 
 /// The rows of a table with more than two cells a line: the cells of
 /// every line that is not empty and does not start with `#`, between

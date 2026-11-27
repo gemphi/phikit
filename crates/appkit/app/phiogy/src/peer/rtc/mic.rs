@@ -1,4 +1,5 @@
-//! The system's microphone: its default one, through `cpal`. It is open
+//! The system's microphone: its default one, or the one chosen in the
+//! call, through `cpal`. It is open
 //! only while this caller is in a call and not muted: muted, it is
 //! closed, so nothing of the room is taken and the system shows it is
 //! not in use.
@@ -47,9 +48,10 @@ where
 
 /// Open the device and keep it open until told to stop. Says first how
 /// it went: why not, in the system's words, where it could not.
-fn hold(wanted: u32, none: String, tell: UnboundedSender<Vec<i16>>, went: std::sync::mpsc::Sender<Result<(), String>>, stop: Arc<AtomicBool>) {
+fn hold(wanted: u32, (name, none): (String, String), tell: UnboundedSender<Vec<i16>>, went: std::sync::mpsc::Sender<Result<(), String>>, stop: Arc<AtomicBool>) {
     let open = || -> Result<cpal::Stream, String> {
-        let device = cpal::default_host().default_input_device().ok_or(none)?;
+        let host = cpal::default_host();
+        let device = super::gear::device(host.input_devices().ok(), &name, host.default_input_device()).ok_or(none)?;
         let config = device.default_input_config().map_err(|error| error.to_string())?;
         // The sound is sent as it was first found: a device that gives
         // it otherwise now cannot feed it.
@@ -103,8 +105,9 @@ pub fn open(kit: &Arc<Kit>) -> Result<Hold, String> {
     let (tell, given) = unbounded_channel();
     let (went, how) = std::sync::mpsc::channel();
     let stop = Arc::new(AtomicBool::new(false));
-    let (wanted, none, flag) = (kit.voice.sample_rate(), kit.set.word("none").to_string(), Arc::clone(&stop));
-    let thread = std::thread::Builder::new().spawn(move || hold(wanted, none, tell, went, flag)).map_err(|error| error.to_string())?;
+    let name = (kit.state.chose(kit.set.word("pick.mic")), kit.set.word("none").to_string());
+    let (wanted, flag) = (kit.voice.sample_rate(), Arc::clone(&stop));
+    let thread = std::thread::Builder::new().spawn(move || hold(wanted, name, tell, went, flag)).map_err(|error| error.to_string())?;
     how.recv().map_err(|error| error.to_string())??;
     let task = kit.handle.spawn(feed(Arc::clone(kit), given));
     Ok(Hold::thread(stop, thread).with(task))

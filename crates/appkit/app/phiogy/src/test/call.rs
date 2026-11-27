@@ -114,8 +114,8 @@ fn the_tiles_of_a_call_fold_where_the_room_is_narrow() {
     use crate::part::call::{Shown, Tile};
     let app = Phiogy::holding(Rc::new(Phiogy::look("")), site(), Phiogy::board(), Err(String::new()), None);
     let calling = Calling::new(app.desk().clone());
-    let film = |scene: bool| Tile { shown: Shown::Film("call/a/main".to_string()), scene, name: "Ada".to_string(), said: "In the call".to_string(), loud: false };
-    let face = Tile { shown: Shown::Face(String::new(), "You".to_string()), scene: false, name: String::new(), said: "You".to_string(), loud: false };
+    let film = |scene: bool| Tile { shown: Shown::Film("call/a/main".to_string()), scene, name: "Ada".to_string(), said: "In the call".to_string(), loud: false, key: format!("a{scene}"), far: "peer-a".to_string() };
+    let face = Tile { shown: Shown::Face(String::new(), "You".to_string()), scene: false, name: String::new(), said: "You".to_string(), loud: false, key: "own".to_string(), far: String::new() };
     let tile = [face, film(false), film(true)];
     // At a desk they stand in one row: a face, a camera at four to
     // three, a screen at sixteen to nine and wider.

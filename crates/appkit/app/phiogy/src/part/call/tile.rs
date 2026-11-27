@@ -7,7 +7,11 @@
 //! have not joined: ringing.
 //!
 //! A tile says what it shows by name: a moving picture's name in the
-//! window's film (`peer::film`), or a person's face.
+//! window's film (`peer::film`), or a person's face. It is known by a
+//! key that holds while what it shows changes (a camera turned on, a
+//! face again): the caller's name on the line for a person, the film's
+//! name for a screen; the window keeps by it what it shows of the tile
+//! (`watch.rs`).
 
 use appkit::service::PTable;
 
@@ -35,11 +39,16 @@ pub struct Tile {
     pub said: String,
     /// Whether they are heard now.
     pub loud: bool,
+    /// What it is known by, and the other caller it is of by their name
+    /// on the line: nothing for this window's own, or one ringing.
+    pub key: String,
+    pub far: String,
 }
 
 impl Tile {
-    fn film(name: String, scene: bool) -> Tile {
-        Tile { shown: Shown::Film(name), scene, name: String::new(), said: String::new(), loud: false }
+    /// A screen, known by its picture's name.
+    fn film(name: String, far: &str) -> Tile {
+        Tile { shown: Shown::Film(name.clone()), scene: true, name: String::new(), said: String::new(), loud: false, key: name, far: far.to_string() }
     }
 }
 
@@ -70,13 +79,13 @@ impl Desk {
                 true => text("call.tile.muted"),
                 false => text("call.incall"),
             };
-            tile.push(Tile { shown, scene: false, name, said, loud: far.level > speak && !far.quiet });
-            tile.extend(far.scene().map(|picture| Tile::film(peer::film(table, &far.peer, &picture.stream), true)));
+            tile.push(Tile { shown, scene: false, name, said, loud: far.level > speak && !far.quiet, key: far.peer.clone(), far: far.peer.clone() });
+            tile.extend(far.scene().map(|picture| Tile::film(peer::film(table, &far.peer, &picture.stream), &far.peer)));
         }
         // The person of a direct room, while they have not joined.
         let with = self.plate(&room).map(|plate| plate.with).filter(|with| !with.is_empty() && !joined.contains(with));
         let rung = with.and_then(|with| self.site.member(&with).cloned());
-        tile.extend(rung.map(|member| Tile { shown: Shown::Face(member.id, member.name.clone()), scene: false, name: member.name, said: text("call.ringing"), loud: false }));
+        tile.extend(rung.map(|member| Tile { shown: Shown::Face(member.id.clone(), member.name.clone()), scene: false, name: member.name, said: text("call.ringing"), loud: false, key: member.id, far: String::new() }));
         tile
     }
 
@@ -93,7 +102,7 @@ impl Desk {
             true => text("call.tile.muted"),
             false => text("call.you"),
         };
-        let mine = Tile { shown, scene: false, name: String::new(), said, loud: false };
-        std::iter::once(mine).chain(seen.own.screen.then(|| Tile::film(name("scene"), true))).collect()
+        let mine = Tile { shown, scene: false, name: String::new(), said, loud: false, key: table.get("film.own").to_string(), far: String::new() };
+        std::iter::once(mine).chain(seen.own.screen.then(|| Tile::film(name("scene"), ""))).collect()
     }
 }
