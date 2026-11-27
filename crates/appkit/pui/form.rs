@@ -47,6 +47,7 @@ pub use field::PTyped;
 pub use head::{DROP, FOLD, FOLDED, LARGE, LAYOUT, LAYOUTS, LIST, PDrop, PHead, PTool};
 pub use kind::{PChoice, PDo, drawn};
 pub use list::{PListed, PRows};
+pub use slider::slider;
 
 use bar::side;
 use crate::pui::block::{PBand, PTabMove};

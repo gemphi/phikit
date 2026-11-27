@@ -6,11 +6,8 @@
 
 use super::head::{DROP, LAYOUTS, PHead};
 use super::{PForm, Spot, kind};
-use crate::pui::core::light::{label, surface};
-use crate::pui::core::{PLight, PPaint, PPoint, PRect};
-
-/// The theme's token for the window's own ground.
-const GROUND: &str = "window.fill";
+use crate::pui::block::{PItem, PMenu};
+use crate::pui::core::{PPaint, PPoint, PRect};
 
 impl PForm {
     /// The headings of the blocks shown, each with where its switches
@@ -43,30 +40,17 @@ impl PForm {
             kept if kept.is_empty() => choice.first().map(|(value, ..)| value.clone()).unwrap_or_default(),
             kept => kept,
         };
-        let (gap, line, icon, radius, ink) = (paint.size(kind::GAP), paint.size(kind::LINE), paint.size("icon.size"), paint.size(kind::RADIUS), paint.color(kind::INK));
-        let high = line + gap / 2.0;
-        let words = choice.iter().map(|(_, _, word)| paint.measure(word)).fold(0.0, f32::max);
-        let wide = words + icon + gap * 1.25;
-        // Under its switch: from its left at the left of the form, to its
-        // right at the right.
+        // The kit's menu, a choice a row, the one chosen lit; under its
+        // switch, from its left at the left of the form, to its right at
+        // the right.
+        let item: Vec<PItem> = choice.iter().map(|(value, mark, word)| PItem::Pick(mark.clone(), word.clone(), *value == now)).collect();
+        let wide = item.size(paint).width;
         let frame = self.frame.size.width;
         let x = match anchor.origin.x - self.origin.get().x > frame / 2.0 {
             true => anchor.origin.x + anchor.size.width - wide,
             false => anchor.origin.x,
         };
-        let ground = PRect::new(x, anchor.origin.y + anchor.size.height + gap / 4.0, wide, choice.len() as f32 * high + gap / 2.0);
-        paint.round(ground, radius, paint.color(GROUND));
-        surface(paint, ground, radius, PLight::Rest, "");
-        choice.iter().enumerate().map(|(index, (value, mark, word))| {
-            let row = PRect::new(ground.origin.x + gap / 4.0, ground.origin.y + gap / 4.0 + index as f32 * high, wide - gap / 2.0, high);
-            if *value == now {
-                label(paint, row, radius, PLight::Strong, false, "");
-            }
-            let left = row.origin.x + gap / 4.0;
-            (!mark.is_empty()).then(|| paint.icon(mark, PRect::new(left, row.center().y - icon / 2.0, icon, icon), ink));
-            paint.text(PPoint::new(left + icon + gap / 4.0, row.center().y - line / 2.0), word, ink);
-            paint.press(row);
-            (row, drop.path.clone(), value.clone())
-        }).collect()
+        let top = anchor.origin.y + anchor.size.height + paint.size(kind::GAP) / 4.0;
+        item.draw(paint, PPoint::new(x, top)).into_iter().map(|(row, index, _)| (row, drop.path.clone(), choice[index].0.clone())).collect()
     }
 }

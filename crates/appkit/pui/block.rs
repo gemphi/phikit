@@ -22,6 +22,9 @@
 //! * `PText`: a text cut to fit a width.
 //! * `PCrumb`: the way to something, each step before it with the mark
 //!   of what comes next. Any list of texts is one.
+//! * `PMenu`: what can be done with one thing, open by the control
+//!   that asked: heads, choices and levels (`PItem`). Any list of
+//!   them is one; a form's drop is one.
 //! * `PTip`: what something is called, said by it under the pointer,
 //!   on a ground that floats. Any text is one.
 //!
@@ -34,6 +37,7 @@ mod card;
 mod swatch;
 mod crumb;
 mod face;
+mod menu;
 mod row;
 mod say;
 mod tip;
@@ -43,6 +47,7 @@ pub use band::{PBand, PTabMove};
 pub use card::{CARD, FACE, PCard, PDeck};
 pub use crumb::PCrumb;
 pub use face::PFace;
+pub use menu::{PItem, PMenu, PMenuSpot};
 pub use row::{LEAD, PLead, PRow};
 pub use say::{PSaid, PSay};
 pub use swatch::PSwatch;
