@@ -82,6 +82,18 @@ line	horn-low	round	0.1 0.02 0.025
 line	horn-low	round	-0.05 0.04 0.025
 line	horn-low	hollow	-0.2 -0.04 0.09
 measure	arm	0.1
+# Under each rest the side is closed: a panel from just over the floor
+# up to the rest, from the post behind to the leg in front, seen from
+# the side as the rest is; this thick.
+line	side-tall	round	0.04 -0.57 0.04
+line	side-tall	round	0.735 -0.57 0.04
+line	side-tall	round	0.735 -0.16 0.04
+line	side-tall	round	0.04 -0.16 0.04
+line	side-low	round	0.04 -0.53 0.04
+line	side-low	round	0.735 -0.53 0.04
+line	side-low	round	0.735 -0.16 0.04
+line	side-low	round	0.04 -0.16 0.04
+measure	side	0.05
 measure	ring	3.4 1.6
 #
 # The bands of the lounge chairs (thing.tsv `lounge-*`), after the photo

@@ -147,15 +147,18 @@ def main():
         high = top - foot
         rows.append('\t'.join([name, 'back', 'outline', '0 %s %s' % (g(high), g(depth)), '0 %s %s' % (g((top + foot) / 2), g(back)), '-', g(edge * depth / high), frame, back_name, '-']))
         # Each arm: a rest along its side, from the post behind to the leg
-        # in front (seen from the side, turned as a letter side panel is);
+        # in front, the side closed under it (seen from the side, turned as a letter side panel is);
         # on its front end the horn, seen from the front, sweeping out, the
         # right one turned to face the other way, its ring at its tip.
         _, (r0, s0, r1, s1) = arm['rest-' + kind]
+        _, (p0, q0, p1, q1) = arm['side-' + kind]
         ((tx, ty), tr), (x0, y0, x1, y1) = arm['horn-' + kind]
         wide, rest = m['arm'][0], -s0
         tall, across = y1 - y0, (x0 + x1) / 2
         for side, turn in ((-1, '-'), (1, '0 180 0')):
             rows.append('	'.join([name, 'rest', 'outline', '0 %s %s' % (g(s1 - s0), g(wide)), '%s %s %s' % (g(side * a), g(-(s0 + s1) / 2), g(back + (r0 + r1) / 2)), '0 -90 0', g(edge * wide / (s1 - s0)), frame, 'couch-rest-' + kind, '-']))
+            # The side closed under the rest.
+            rows.append('	'.join([name, 'side', 'outline', '0 %s %s' % (g(q1 - q0), g(m['side'][0])), '%s %s %s' % (g(side * a), g(-(q0 + q1) / 2), g(back + (p0 + p1) / 2)), '0 -90 0', g(edge * m['side'][0] / (q1 - q0)), frame, 'couch-side-' + kind, '-']))
             rows.append('	'.join([name, 'horn', 'outline', '0 %s %s' % (g(tall), g(wide)), '%s %s %s' % (g(side * (a - across)), g(rest - (y0 + y1) / 2), g(front)), turn, g(edge * wide / tall), frame, 'couch-horn-' + kind, '-']))
             rows.append('	'.join([name, 'ring', 'letter', '0 %s %s' % (g(m['ring'][0] * tr), g(m['ring'][1] * wide)), '%s %s %s' % (g(side * (a - tx)), g(rest - ty), g(front)), '-', '0.03', trim, 'pill-bold:o', '-']))
         swap = 'frame=%s trim=%s' % (frame, trim)
