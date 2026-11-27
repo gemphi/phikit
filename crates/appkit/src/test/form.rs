@@ -235,3 +235,20 @@ fn a_player_card_has_its_time_a_bar_as_long_as_its_level_and_round_controls_at_i
     assert!(form.respond(&PEvent::PointerDown(at("One").plus(PPoint::new(2.0, 2.0)))));
     assert_eq!(source.get("song/open"), "one");
 }
+
+#[test]
+fn a_tree_where_nothing_opens_has_its_line_down_its_gap_as_an_open_one_does() {
+    let look: Rc<dyn PTheme> = Rc::new(PLook::read(LOOK));
+    let text = Rc::new(PTable::read("people\tMembers\n"));
+    let mut form = PForm::new("on", "on\ttree\tpeople\tpeople\tpeople\twho\t-\t-\n", Rc::new(People), text, look.clone());
+    form.set_frame(PRect::new(0.0, 0.0, 300.0, 300.0));
+    let mut sheet = PSheet::new(look.as_ref());
+    form.draw(&mut sheet, PPoint::new(0.0, 0.0));
+    // Bea and Cy stand under Members as a folder's own do: a thin line
+    // down the gap beside them, as long as the two of them nearly.
+    let line: Vec<PRect> = sheet.mark.iter().filter_map(|mark| match mark {
+        PMark::Fill { rect, .. } if rect.size.width <= 1.0 => Some(*rect),
+        _ => None,
+    }).collect();
+    assert!(line.iter().any(|rect| rect.size.height > 20.0), "{line:?}");
+}

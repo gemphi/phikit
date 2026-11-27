@@ -26,8 +26,10 @@ const RADIUS: &str = "row.radius";
 /// where it is open and to the right where it can open. From the middle
 /// of an open arrow a thin line runs down the gap at its depth to the
 /// foot of the tree, so the depths read as Finder's and Reality
-/// Composer Pro's outlines do. The chosen line is lit, and the one under
-/// the pointer softly.
+/// Composer Pro's outlines do; a list where nothing opens has the same
+/// line down its gap, standing under its heading as an open line's own
+/// stand under it. The chosen line is lit, and the one under the pointer
+/// softly.
 pub fn tree(choice: &[PChoice], now: &str, paint: &mut dyn PPaint, at: PPoint, wide: f32, over: Option<PPoint>) -> (f32, Vec<PRect>) {
     let (gap, line, ink, icon, radius) = (paint.size(GAP), paint.size(LINE), paint.color(INK), paint.size(ICON), paint.size(RADIUS));
     let dim = paint.color(DIM);
@@ -42,6 +44,12 @@ pub fn tree(choice: &[PChoice], now: &str, paint: &mut dyn PPaint, at: PPoint, w
         if under {
             level(paint, arrow(c.depth) + step / 2.0, row(index).center().y + step / 2.0, at.y + choice.len() as f32 * high);
         }
+    }
+    // A list where nothing opens stands under its heading as an open
+    // line's own stand under it: a line down its gap, top to foot.
+    let flat = !choice.is_empty() && choice.iter().all(|c| c.fold.is_none() && c.depth == 0);
+    if flat {
+        level(paint, arrow(0) + step / 2.0, at.y + high / 4.0, at.y + choice.len() as f32 * high - high / 4.0);
     }
     let mut rect = Vec::new();
     for (index, c) in choice.iter().enumerate() {
