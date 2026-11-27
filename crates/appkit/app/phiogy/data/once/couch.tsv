@@ -3,7 +3,8 @@
 # back of lobes joined at narrow necks, each lobe a lattice of openings,
 # the largest at the couch's end and smaller towards a neck; at each end
 # a turned post on a ball foot with a spike, and an arm along the side
-# from it to the front, where it rises as a horn that ends in a ring.
+# from it to the front, where it sweeps out and up as a horn that ends in
+# a ring.
 # Built as the jets are: straight lines and circles (script/chain.py),
 # nothing drawn by hand. Read by
 # script/couch.py, which writes the outlines (scroll-*.svg), their names
@@ -57,23 +58,29 @@ open	bead	0.62 0.62 1
 open	bead	0.44 0.44 1
 open	bead	0.62 0.62 1
 #
-# An arm, seen from the side, as a chain of circles taken with the clock
-# (as jet.tsv's): x forward from the back, y up from the floor (less than
-# nothing up). It rests on the post behind and the leg in front, flat
-# where a hand lies, and turns up at the front into the horn of the
-# drawing; the first circle is the horn's tip, where its ring is. The
-# ring as wide as so many times the tip, and as deep as so many times
-# the arm; the arm this wide.
-line	arm-tall	round	0.76 -0.84 0.065
-line	arm-tall	round	0.72 -0.63 0.03
-line	arm-tall	round	0.03 -0.63 0.03
-line	arm-tall	round	0.03 -0.65 0.03
-line	arm-tall	hollow	0.54 -0.82 0.14
-line	arm-low	round	0.75 -0.76 0.06
-line	arm-low	round	0.72 -0.6 0.03
-line	arm-low	round	0.03 -0.6 0.03
-line	arm-low	round	0.03 -0.61 0.03
-line	arm-low	hollow	0.55 -0.75 0.11
+# An arm: a rest along each side, seen from the side as a chain of
+# circles taken with the clock (as jet.tsv's; x forward from the back, y
+# up from the floor, less than nothing up), flat where a forearm lies,
+# from the post behind to the leg in front; and on its front end the
+# drawing's horn, seen from the front (x out from the couch's end, y up
+# from the rest's top), sweeping out and up into its ring. Nothing rises
+# at the back. The horn's first circle is its tip, where its ring is: the
+# ring as wide as so many times the tip, and as deep as so many times the
+# arm; the arm this wide.
+line	rest-tall	round	0.035 -0.645 0.035
+line	rest-tall	round	0.74 -0.645 0.035
+line	rest-low	round	0.035 -0.605 0.035
+line	rest-low	round	0.74 -0.605 0.035
+line	horn-tall	round	-0.24 -0.32 0.05
+line	horn-tall	round	-0.03 -0.15 0.1
+line	horn-tall	round	0.1 0.02 0.025
+line	horn-tall	round	-0.05 0.04 0.025
+line	horn-tall	hollow	-0.19 -0.09 0.11
+line	horn-low	round	-0.24 -0.19 0.045
+line	horn-low	round	-0.04 -0.09 0.08
+line	horn-low	round	0.1 0.02 0.025
+line	horn-low	round	-0.05 0.04 0.025
+line	horn-low	hollow	-0.2 -0.04 0.09
 measure	arm	0.1
 measure	ring	3.4 1.6
 #
