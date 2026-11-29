@@ -65,7 +65,7 @@ def overlay():
     for key, view, yaw, where, name, left, top, right, bottom, ax, ay, bx, by in table.of(table.rows('sketch'), 'sketch'):
         person = next(one for one in people if one['key'] == key)
         _, mark = morph.shaped(base, person['set'])
-        make.worn(person, own)
+        make.worn(person, {o.name: o for o in scene.objects if o.type == 'MESH'})
         show = picture.shown(person, source)
         for item in scene.objects:
             item.hide_render = item.type != 'MESH' or item.name not in show
@@ -117,6 +117,9 @@ def overlay():
                 lines_.append(((0, 200, 60), [seen_at(one[0]), seen_at(two[0])]))
             for side in ('l', 'r'):
                 run = sorted((float(y), float(x)) for char, s, y, x in table.of(table.rows('landmark'), 'line') if char == key and s == side)
+                lines_.append(((255, 200, 0), [(a * x + bx_, a * y + by_) for y, x in run]))
+            for side in ('l', 'r'):
+                run = sorted((float(y), float(x)) for char, s, y, x in table.of(table.rows('landmark'), 'hair') if char == key and s == side)
                 lines_.append(((255, 200, 0), [(a * x + bx_, a * y + by_) for y, x in run]))
             for name_ in ('upper', 'line', 'lower'):
                 run = sorted((float(x), float(y)) for char, n, x, y in table.of(table.rows('landmark'), 'curve') if char == key and n == name_)

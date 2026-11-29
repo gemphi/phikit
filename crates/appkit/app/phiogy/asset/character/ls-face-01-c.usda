@@ -26,7 +26,7 @@ def SkelRoot "ls_face_01_c" (
 
     def Xform "hair" (
         prepend apiSchemas = ["SkelBindingAPI"]
-        prepend references = @./hair/tail.usda@
+        prepend references = @./hair/ls-face-01-c.usda@
     )
     {
         rel skel:skeleton = </ls_face_01_c/rig>

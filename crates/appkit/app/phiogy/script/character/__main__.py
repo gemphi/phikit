@@ -12,6 +12,8 @@ Steps, in order (each reads `data/character/*.tsv`):
     fit      each sketch's pose and the face controls found from its landmarks (fit.tsv)
     mannequin  the other way: the mannequin's plain head with the features put on it by
              measure, shown beside the current way for each sketch (work folder's compare)
+    snapshot   file the work folder's results as the next version (run/vNNN) and draw progress
+    round      fit, make, overlay and the mannequin way once, then a snapshot; a note may follow
     overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
 
 The person's own file is only read.
@@ -29,6 +31,8 @@ STEP = {
     'overlay': ('overlay', 'overlay'),
     'fit': ('fit', 'fit'),
     'mannequin': ('mannequin', 'mannequin'),
+    'snapshot': ('version', 'snapshot'),
+    'round': ('version', 'round_'),
 }
 
 

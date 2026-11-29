@@ -13,7 +13,7 @@
 #
 # character	key	name	hair	after
 character	ls-face-01	Phigal 01	strand	The original, as modelled: the model in the hat, second on the runway
-character	ls-face-01-s	Phigal 01 S	strand	The original brought to its own sketch: smaller, calmer eyes, lower brows, a finer jaw
+character	ls-face-01-s	Phigal 01 S	tail	The original brought to its own sketch: smaller, calmer eyes, lower brows, a finer jaw
 character	ls-face-01-a	Phigal 01 A	tail	The runway's first model: hair drawn back from a middle parting, strong level brows, full lips
 character	ls-face-01-b	Phigal 01 B	strand	The runway's third model, in the hat: a small soft face, lighter features
 character	ls-face-01-c	Phigal 01 C	tail	The model walking in profile: a straight nose set forward, a firm chin, a long tail of hair
@@ -30,6 +30,13 @@ hat	ls-face-01-s
 hat	ls-face-01-b
 hat	ls-face-01-d
 hat	ls-face-01-e
+#
+# The embroidery a sketch draws (script/character/hat.py): the character, where it is,
+# how many times the motif repeats round it, its colour. Measured on D's sketch: a pink
+# scallop every 31 units across the band's front, 14 mm on the hat's band, 43 round it.
+#
+# embroidery	character	where	count	colour
+embroidery	ls-face-01-d	band	43	#e8318e
 #
 # What every character wears: files of asset/character, by folder.
 #

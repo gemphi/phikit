@@ -31,7 +31,7 @@ def under(bone, name):
 def of_face(rig, face):
     """The rig's bones that shape the mesh and stand under the face's, and the
     ponytail's, so the hair can be posed through its own rig."""
-    return [b for b in rig.data.bones if b.use_deform and (under(b, face) or 'ponytail' in b.name)]
+    return [b for b in rig.data.bones if b.use_deform and (under(b, face) or 'ponytail' in b.name or 'hairstrand' in b.name)]
 
 
 def landmark(rig, face):

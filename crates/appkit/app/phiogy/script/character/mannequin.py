@@ -109,6 +109,8 @@ def head_fit(body, who, pose, rows):
     best, _ = fit.solve(miss, start, [0.8] + [0.7] * 7, [1.25] + [1.45] * 7, rounds=60)
     values = dict(zip(keys, best))
     after = np.abs(miss(best)[:-len(keys)]).mean()
+    with open(table.source()['work'] / 'compare' / 'score.tsv', 'a', encoding='utf-8') as f:
+        f.write('%s\t%.1f\t%.1f\n' % (who, before, after))
     print('mannequin %s: outline %d+%d points, miss %.1f -> %.1f; %s' % (who, len(run['l']), len(run['r']), before, after,
                                                                        ', '.join('%s %.2f' % kv for kv in values.items())))
     for v in mesh.vertices:
@@ -309,6 +311,7 @@ def mannequin():
     work = table.source()['work']
     out = work / 'compare'
     out.mkdir(parents=True, exist_ok=True)
+    (out / 'score.tsv').unlink(missing_ok=True)
     for key, view, yaw, where, name, left, top, right, bottom, ax, ay, bx, by in table.of(table.rows('sketch'), 'sketch'):
         pose = poses.get(key)
         if view != 'front' or pose is None:

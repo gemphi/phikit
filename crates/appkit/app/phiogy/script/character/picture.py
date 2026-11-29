@@ -43,6 +43,8 @@ def shown(person, source):
     match person.get('hat'):
         case True:
             out.add('hat')
+            if person.get('embroidery'):
+                out.add('embroidery-%s' % person['key'])
         case _:
             out.discard('hat')
     return out

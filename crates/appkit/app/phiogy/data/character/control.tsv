@@ -67,3 +67,12 @@ profile	width.4	1.553
 profile	width.5	1.566
 profile	width.6	1.583
 profile	width.7	1.6
+#
+# The hair's front strands, each side its own chain of bones: swung in the face's plane
+# about the temple (degrees; `swing`), and longer or shorter from there (a factor).
+# The model's right chain is hairstrand.012 to .018, its left .004 to .010.
+#
+control	hair.r.swing	swing	-	hairstrand.012:head	hairstrand.01[2-8]
+control	hair.l.swing	swing	-	hairstrand.004:head	hairstrand.00[4-9] hairstrand.010
+control	hair.r.long	scale	wide high	hairstrand.012:head	hairstrand.01[2-8]
+control	hair.l.long	scale	wide high	hairstrand.004:head	hairstrand.00[4-9] hairstrand.010

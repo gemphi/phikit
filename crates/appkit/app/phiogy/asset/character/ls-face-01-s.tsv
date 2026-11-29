@@ -2,45 +2,49 @@ Name	Phigal 01 S
 After	The original brought to its own sketch: smaller, calmer eyes, lower brows, a finer jaw
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
-Hair	strand
+Hair	tail
 Iris	#6e7f6a
 Wearing	body, earring, dress, jacket, belt, necklace, shoe
 Rig	204 joints
-Parts	49, 146216 triangles
+Parts	46, 152384 triangles
 Hat	worn
-brow.high	-6.933
-brow.in.high	-0.384
-brow.out.high	-14
+brow.high	-7.127
+brow.in.high	-0.088
+brow.out.high	-13.942
 brow.thin	0.6
-brow.tilt	8.106
+brow.tilt	1.372
 cheek.full	4
 cheek.width	0.98
-chin.long	0.077
+chin.long	-3.692
 chin.width	0.97
 ear.close	-3
-eye.apart	-0.409
+eye.apart	-1.302
 eye.high	0.5
-eye.in.high	1.587
-eye.size	0.718
-eye.tilt	-0.954
-eye.width	1.046
-face.long	0.999
+eye.in.high	0.957
+eye.size	0.7
+eye.tilt	1.63
+eye.width	1.077
+face.long	0.955
+hair.l.long	1
+hair.l.swing	0
+hair.r.long	1
+hair.r.swing	0
 jaw.width	0.9
-lid.low	-12.11
-lid.top	-3.896
+lid.low	-11.438
+lid.top	-6.814
 lip.bow	-0.5
 lip.bow.at	8.5
-lip.bow.dip	0.225
+lip.bow.dip	0.017
 lip.bow.peak	0
-lip.full	0.831
-lip.low.high	-2.572
-lip.top.high	3.879
-mouth.corner	0.165
-mouth.high	-1.184
-mouth.width	0.834
-nose.long	1.041
+lip.full	0.732
+lip.low.high	-4.663
+lip.top.high	2.243
+mouth.corner	0.66
+mouth.high	-1.136
+mouth.width	0.778
+nose.long	1.021
 nose.tip	0.82
-nose.width	1.144
+nose.width	1.117
 width.1	1.2
 width.2	1.2
 width.3	1.2
@@ -48,30 +52,30 @@ width.4	1.2
 width.5	1.2
 width.6	1.2
 width.7	1.2
-Face height	178.0 mm
+Face height	176.6 mm
 Face width	140.8 mm
 Cheekbone width	133.1 mm
 Jaw width	113.7 mm
 Jaw width at the mouth	79.8 mm
 Chin width	61.4 mm
-Chin height	32.9 mm
-Forehead height	40.7 mm
-Eye width	33.9 mm
-Eye opening	14.6 mm
-Eye tilt	8.1 deg
-Between the pupils	70.6 mm
-Between the eyes	40.6 mm
-Brow over the eye	7.6 mm
-Brow tilt	-3.2 deg
-Nose length	51.7 mm
-Nose width	39.9 mm
+Chin height	33.8 mm
+Forehead height	39.6 mm
+Eye width	34.0 mm
+Eye opening	14.9 mm
+Eye tilt	10.5 deg
+Between the pupils	68.8 mm
+Between the eyes	39.2 mm
+Brow over the eye	7.0 mm
+Brow tilt	-7.5 deg
+Nose length	48.2 mm
+Nose width	38.9 mm
 Nose tip forward	9.8 mm
-Mouth width	45.8 mm
-Lips height	18.7 mm
-Lip to nose	9.5 mm
-Face width to height	0.79
+Mouth width	42.7 mm
+Lips height	17.3 mm
+Lip to nose	12.1 mm
+Face width to height	0.80
 Jaw to cheekbone	0.85
-Eye gap to eye width	1.20
-Eye opening to width	0.43
-Mouth to nose width	1.15
-Nose length to face	0.29
+Eye gap to eye width	1.15
+Eye opening to width	0.44
+Mouth to nose width	1.10
+Nose length to face	0.27

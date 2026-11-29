@@ -50,3 +50,52 @@ def build(scene):
     thing.location = SEAT
     scene.collection.objects.link(thing)
     return thing
+
+
+def band_radius(height):
+    """How far out the crown is at a height of the band, as the profile has it."""
+    rows = sorted((h, r) for r, h in RING[3:7])
+    for (h0, r0), (h1, r1) in zip(rows, rows[1:]):
+        if h0 <= height <= h1:
+            return r0 + (r1 - r0) * (height - h0) / (h1 - h0)
+    return rows[-1][1] if height > rows[-1][0] else rows[0][1]
+
+
+def embroidery(scene, name, count, colour, hat):
+    """The band's embroidery as a sketch draws it: one scallop repeated round the band, `count`
+    of them, each a half disc hanging from the band's top edge, standing 0.6 mm off the band,
+    in `colour`. Carried as the hat is (same place, same lean)."""
+    top, bottom = BAND[1], BAND[0]
+    radius = (top - bottom) * 0.42
+    verts, faces = [], []
+    for i in range(count):
+        a = 2 * math.pi * (i + 0.5) / count
+        centre_h = top - (top - bottom) * 0.12
+        out = band_radius(centre_h) + 0.0006
+        n = (math.cos(a), math.sin(a), 0.0)
+        t = (-math.sin(a), math.cos(a), 0.0)
+        c = (out * n[0], out * n[1], centre_h)
+        start = len(verts)
+        verts.append(c)
+        steps = 10
+        for k in range(steps + 1):
+            th = math.pi * k / steps
+            along, down = radius * math.cos(th), radius * math.sin(th)
+            h = centre_h - down
+            r_here = band_radius(h) + 0.0006
+            verts.append((r_here * n[0] + along * t[0], r_here * n[1] + along * t[1], h))
+        faces.extend((start, start + 1 + k, start + 2 + k) for k in range(steps))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.validate()
+    stitch = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    stitch.diffuse_color = (*colour, 1.0)
+    mesh.materials.append(stitch)
+    mesh.update()
+    thing = bpy.data.objects.new(name, mesh)
+    # Placed as the hat is, from its own place and lean (its world matrix is not worked out
+    # until the scene is next updated).
+    thing.location = hat.location.copy()
+    thing.rotation_euler = hat.rotation_euler.copy()
+    scene.collection.objects.link(thing)
+    return thing

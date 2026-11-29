@@ -152,6 +152,10 @@ free	mouth.corner	-4	4
 free	lip.top.high	-5	5
 free	lip.low.high	-6	6
 free	chin.long	-12	12
+free	hair.r.swing	-25	25
+free	hair.l.swing	-25	25
+free	hair.r.long	0.7	1.6
+free	hair.l.long	0.7	1.6
 #
 # The face's outline as the drawings draw it: the jaw's line from the nose down to the
 # chin, traced on each sketch's doubled grid, a point every 25 to 50 units: the character,
@@ -316,3 +320,32 @@ curve	ls-face-01-e	lower	543.2	718
 curve	ls-face-01-e	lower	562.5	708.4
 curve	ls-face-01-e	lower	581.8	691
 curve	ls-face-01-e	lower	595.3	671.7
+#
+# The hair as drawn beside the face: the inner edge of the strands (the edge nearest the
+# face) from the cheek down to where they end, a point every 50 to 100 units: the character,
+# the side (r the model's right, the left of the picture), y then x. The fit lays the inner
+# edge of the model's own front strands on it. A sketch with none (S: drawn pulled back)
+# wears the tail.
+#
+# hair	character	side	y	x
+hair	ls-face-01-e	r	420	205
+hair	ls-face-01-e	r	500	207
+hair	ls-face-01-e	r	600	215
+hair	ls-face-01-e	r	700	228
+hair	ls-face-01-e	r	800	242
+hair	ls-face-01-e	r	900	255
+hair	ls-face-01-e	r	960	260
+hair	ls-face-01-e	l	420	800
+hair	ls-face-01-e	l	500	798
+hair	ls-face-01-e	l	600	790
+hair	ls-face-01-e	l	700	775
+hair	ls-face-01-e	l	800	755
+hair	ls-face-01-e	l	900	745
+hair	ls-face-01-e	l	960	742
+hair	ls-face-01-d	r	400	335
+hair	ls-face-01-d	r	450	330
+hair	ls-face-01-d	r	500	325
+hair	ls-face-01-d	r	530	330
+hair	ls-face-01-d	l	400	660
+hair	ls-face-01-d	l	450	665
+hair	ls-face-01-d	l	480	668

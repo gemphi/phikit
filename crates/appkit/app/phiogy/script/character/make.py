@@ -23,6 +23,7 @@ def read():
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
         person['hat'] = any(row[0] == person['key'] for row in table.of(rows, 'hat'))
+        person['embroidery'] = [row[1:] for row in table.of(rows, 'embroidery') if row[0] == person['key']]
     pose = {control: float(value) for control, value in table.of(rows, 'pose')}
     found = (table.DATA / 'fit.tsv')
     if found.exists():
@@ -81,6 +82,11 @@ def make():
     morph.lip_border(thing['skin'])
     thing['hat'] = hat.build(bpy.context.scene)
     source['part'].append({'folder': 'clothing', 'file': 'hat', 'key': 'hat', 'level': '0', 'object': 'hat'})
+    # Each character's embroidery, where its sketch draws one (`embroidery` rows).
+    for person in people:
+        for where, count, colour in person['embroidery']:
+            key = 'embroidery-%s' % person['key']
+            thing[key] = hat.embroidery(bpy.context.scene, key, int(count), usd.hexed(colour), thing['hat'])
     own = [one for one in source['part'] if one['file'] == 'face']
     base = face.landmark(rig, face.of_face(rig, source['face']))
     posed, _ = morph.shaped(base, pose)
@@ -88,16 +94,19 @@ def make():
         if one['folder'] == 'hair' and pose:
             morph.keyed(thing[one['key']], 'pose', posed)
             thing[one['key']].data.shape_keys.key_blocks['pose'].value = 1.0
+    # The hair is each character's own: its front strands follow the chain swings the fit found,
+    # and it widens with the face, so it is keyed per character and written per character.
+    hair = [one for one in source['part'] if one['folder'] == 'hair']
     for person in people:
         person['moved'], person['mark'] = morph.shaped(base, person['set'])
-        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own)
+        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own + hair)
         print('%-14s %2d controls, its furthest point moved %.1f mm' % (person['key'], len(person['set']), far * 1000))
     bpy.ops.wm.save_as_mainfile(filepath=str(source['work'] / 'character-set.blend'), compress=True, copy=True)
 
     joint, _, _ = usd.skeleton(rig, deform, {})
     shared, size = {}, {}
     for one in source['part']:
-        if one['file'] != 'face':
+        if one['file'] != 'face' and one['folder'] != 'hair':
             shared.setdefault((one['folder'], one['file']), []).append(one)
     for (folder, file), parts in shared.items():
         made = meshes(parts, thing, source['look'], deform, source['head'])
@@ -107,11 +116,18 @@ def make():
 
     iris = next((m for m in bpy.data.materials if table.look_name(m.name, source['look']) == 'iris'), None)
     for person in people:
-        worn(person, {one['key']: thing[one['key']] for one in own})
+        worn(person, {one['key']: thing[one['key']] for one in own + hair})
         made = meshes(own, thing, source['look'], deform, source['head'], person['colour'])
         bytes_ = usd.parts(table.ASSET / 'head' / ('%s.usda' % person['key']), 'head', made, joint)
+        styled = meshes([one for one in hair if one['file'] == person['hair']], thing, source['look'], deform, source['head'])
+        usd.parts(table.ASSET / 'hair' / ('%s.usda' % person['key']), 'hair', styled, joint)
+        size[('hair', person['hair'])] = (len(styled), part.triangles(styled), 0.0)
         joint, bind, rest = usd.skeleton(rig, deform, {**posed, **person['moved']})
-        refer = [('head', 'head/%s.usda' % person['key']), ('hair', 'hair/%s.usda' % person['hair'])] + ([('hat', 'clothing/hat.usda')] if person['hat'] else []) + [(file, '%s/%s.usda' % (folder, file)) for folder, file in wear]
+        if person['embroidery']:
+            stitched = meshes([{'key': 'embroidery-%s' % person['key']}], thing, source['look'], deform, source['head'])
+            usd.parts(table.ASSET / 'clothing' / ('embroidery-%s.usda' % person['key']), 'embroidery', stitched, joint)
+        refer = [('head', 'head/%s.usda' % person['key']), ('hair', 'hair/%s.usda' % person['key'])]
+        refer += [('embroidery', 'clothing/embroidery-%s.usda' % person['key'])] if person['embroidery'] else [] + ([('hat', 'clothing/hat.usda')] if person['hat'] else []) + [(file, '%s/%s.usda' % (folder, file)) for folder, file in wear]
         usd.character(table.ASSET / ('%s.usda' % person['key']), table.prim(person['key']), joint, bind, rest, refer)
         took = [(len(made), part.triangles(made))] + [size[key][:2] for key in [('hair', person['hair'])] + [tuple(w) for w in wear]]
         count = (sum(n for n, _ in took), sum(t for _, t in took))

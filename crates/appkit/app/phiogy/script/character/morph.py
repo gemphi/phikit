@@ -24,6 +24,8 @@ def about(mark, name, s):
     if name in ('middle', '-'):
         return Vector((0.0, 0.0, 0.0))
     p = face.point(mark, name)
+    if not s:
+        return p.copy()  # a bone of no side (a hair chain) works about the landmark as it is
     return Vector((p.x * s, p.y, p.z))
 
 
@@ -40,6 +42,9 @@ def change(does, along, value, centre, s):
             return there @ Matrix.Rotation(math.radians(value), 4, 'X') @ back
         case 'turn':
             return there @ Matrix.Rotation(-math.radians(value) * s, 4, 'Y') @ back
+        case 'swing':
+            # In the face's plane, the same way for any side: a hair chain swung about its root.
+            return there @ Matrix.Rotation(math.radians(value), 4, 'Y') @ back
         case 'move':
             way = {'apart': Vector((s, 0, 0)), 'up': Vector((0, 0, 1)), 'out': Vector((0, -1, 0))}[along]
             return Matrix.Translation(way * value / 1000)
