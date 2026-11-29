@@ -8,8 +8,10 @@
 //! header's first cell, exactly as wide as the sidebar under it.
 //!
 //! In a hand (`PFrame::hand`) the caption is the web's bar on a phone
-//! (puikit `AppShell`): at its left the button that draws the bar out
-//! (`menu`), then the mark and the app's name; at its right the user.
+//! (puikit `AppShell`): at its left the one button that draws the bar
+//! out, in the app's own shape where its table names one (`hand`), then
+//! the app's name; at its right the user. No mark stands beside the
+//! button: the button is the app's mark there.
 //!
 //! Where the window has no bar of the system's (`bare`), the caption is
 //! what the window is moved by, and its right end carries the window's
@@ -97,13 +99,12 @@ impl PCaption {
         let knob: Vec<(PRect, PGrip)> = PGrip::KNOB.iter().enumerate().map(|(nth, (grip, _))| (PRect::new(right - (nth + 1) as f32 * high, top, high, high), *grip)).filter(|_| self.bare).collect();
         let gap = theme.size(GAP).unwrap_or_default();
         match frame.hand {
-            // In a hand: the button, the mark and the name from the
-            // left; the user at the right, before the window's buttons.
+            // In a hand: the button and the name from the left; the user
+            // at the right, before the window's buttons. No mark.
             true => {
                 let draw = PRect::new(row.origin.x, top, high, high);
-                let mark = PRect::new(row.origin.x + high, top, high, high);
                 let user = PRect::new(right - (knob.len() + 1) as f32 * high, top, high, high);
-                Plan { mark, name: Some(mark.origin.x + high + gap / 4.0), knob, draw: Some(draw), user: Some(user) }
+                Plan { mark: PRect::default(), name: Some(draw.origin.x + high + gap / 4.0), knob, draw: Some(draw), user: Some(user) }
             }
             false => Plan { mark, name: beside.then(|| menu.origin.x + gap), knob, draw: None, user: None },
         }
@@ -176,12 +177,14 @@ impl PCaption {
         }
         let (ink, text) = (paint.color(INK), paint.color(TEXT));
         let (icon, round, line, gap) = (paint.size(ICON), paint.size(ROUND), paint.size(LINE), paint.size(GAP));
-        let chip = (paint.size(ROW) - gap / 4.0).min(plan.mark.size.height);
+        // As high as the caption at most (in a hand there is no mark).
+        let chip = (paint.size(ROW) - gap / 4.0).min(frame.caption.size.height);
         let name = match activity.logo.label.is_empty() {
             true => window.title.as_str(),
             false => activity.logo.label.as_str(),
         };
-        let middle = plan.mark.center();
+        // The row's middle, down; across, the mark's (in a hand there is none).
+        let middle = PPoint::new(plan.mark.center().x, frame.caption.center().y);
         let lying = frame.activity.size.width > frame.activity.size.height;
         // The pin shows which way a press goes: wide while a menu is shown.
         let pin = match activity.shown(window, lying) {
@@ -191,6 +194,8 @@ impl PCaption {
         let over = self.over && PCaption::pinned(activity);
         let ground = square(plan.mark, chip);
         match (activity.is_empty(), over, activity.logo.icon.is_empty()) {
+            // In a hand there is no mark: the button is the app's mark.
+            (false, ..) if frame.hand => {}
             (true, ..) => paint.text(PPoint::new(frame.caption.origin.x + gap, middle.y - line / 2.0), name, text),
             (false, true, _) => {
                 label(paint, ground, round, PLight::Strong, false, LIT);
@@ -220,7 +225,12 @@ impl PCaption {
                 false => PLight::Soft,
             };
             label(paint, square(draw, chip), round, light, false, "");
-            paint.icon(DRAW, square(draw, icon), ink);
+            let (picture, side) = match activity.draw.as_deref() {
+                // The app's own shape is a mark: as large as the mark is.
+                Some(own) => (own, share(paint, MARK, chip, icon)),
+                None => (DRAW, icon),
+            };
+            paint.icon(picture, square(draw, side), ink);
         }
         for (user, at) in activity.user.iter().zip(plan.user) {
             let side = user.face.as_ref().map_or(chip, |_| share(paint, super::activity::FACE, chip, icon * 7.0 / 5.0));

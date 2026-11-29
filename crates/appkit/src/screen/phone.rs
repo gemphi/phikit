@@ -70,7 +70,7 @@ fn trust() {
 /// own apps (Files) list it now; a desk and iOS list it as it is.
 pub fn kept(path: &std::path::Path) {
     #[cfg(target_os = "android")]
-    gpui_platform::gpui_mobile::android::app().into_iter().for_each(|app| gpui_platform::gpui_mobile::media::scan(app, path));
+    gpui_platform::gpui_mobile::android::app().into_iter().for_each(|app| gpui_platform::gpui_mobile::media::scan(&app, path));
     #[cfg(not(target_os = "android"))]
     let _ = path;
 }
@@ -81,7 +81,7 @@ pub fn kept(path: &std::path::Path) {
 /// (`gpui_mobile/src/inset.rs`); nothing anywhere else.
 pub fn inset() -> (f32, f32) {
     #[cfg(target_os = "android")]
-    return gpui_platform::gpui_mobile::android::app().map_or((0.0, 0.0), gpui_platform::gpui_mobile::inset::kept);
+    return gpui_platform::gpui_mobile::android::app().map_or((0.0, 0.0), |app| gpui_platform::gpui_mobile::inset::kept(&app));
     #[cfg(not(target_os = "android"))]
     (0.0, 0.0)
 }

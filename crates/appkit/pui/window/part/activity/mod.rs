@@ -49,6 +49,10 @@ pub const RIM: &str = "activity.rim";
 pub const CORNER: &str = "activity.corner";
 /// The seat a table gives the row that is the app's own mark.
 pub const HEAD: &str = "head";
+/// The seat a table gives the row whose icon is, in a hand, the one
+/// button at the caption's start that draws the bar out: the app's own
+/// shape for it (Phiogy's: the web's pin holding its bars).
+pub const HAND: &str = "hand";
 /// The icon of the button that puts a menu away.
 pub const PIN: &str = "panel-left";
 
@@ -60,6 +64,9 @@ pub struct PActivity {
     pub logo: PEntry,
     /// What a press on the mark does, where the table names something.
     pub home: Option<PDeed>,
+    /// The icon of the button that draws a hand's bar out, where the
+    /// table names one (its `hand` row); else the kit's.
+    pub draw: Option<String>,
     /// Its rows, each with its seat and its menu.
     pub item: Vec<PItem>,
     /// The rows the app adds while it runs (`PRail`), after its top rows;
@@ -118,6 +125,7 @@ impl PActivity {
             let entry = PEntry::new(word(0), word(1), word(2));
             match word(3) {
                 HEAD => (bar.logo, bar.home) = (entry, PDeed::named(word(4), word(5))),
+                HAND => bar.draw = Some(word(2).to_string()).filter(|icon| !icon.is_empty()),
                 seat => bar.item.push(PItem { entry, deed: PDeed::named(word(4), word(5)), seat: PSeat::named(seat), ..PItem::default() }),
             }
         }

@@ -1,0 +1,8 @@
+# The button that draws the bar out on a phone, in the caption's place
+# of the three lines (the user, 29 November 2026): the web's pin, its
+# outer shape (appkit asset/icon/pin-open.svg), holding Phiogy's bars
+# (asset/icon/phiogy-bar.svg, which script/logo.py draws on the font).
+# script/pin.py writes asset/icon/phiogy-pin.svg from these.
+#
+# How high the bars stand inside the pin, of the pin's 24.
+high	10

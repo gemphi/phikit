@@ -9,6 +9,8 @@
 - [ ] The window first, with what is read coming in behind it, so even the first start shows the app at once (Phiogy builds its app from the site, so it needs to stand without one first). Until then about half a second of black shows between the start screen and the first frame: a NativeActivity takes its window's surface, so nothing of the system's draws there.
 - [x] Phiogy tells Phiora the system it runs on (`data/phiora.tsv` `agent` with `{system}`), so a phone's session reads "Browser on Android".
 - [x] The room's picture card was cut on the phone's width: the people's column no longer stands over a room on a phone (Phiogy `room.share` 0); a person opens from their face.
+- [x] Leaving with Back and opening the app again no longer crashes: the process outlives the activity, and Android starts `android_main` anew on a new thread, so the activity kept is replaced at each start (`android::begin`), not kept from the first (2026-11-30, seen on the emulator).
+- [ ] Leaving with Back logs a panic as the app ends ("app was released before async operation completed", gpui `async_context.rs:32`): a task still running when gpui lets the app go. Harmless to the next start, but it should end quietly.
 - [ ] Run on an iPhone (`apple/build.sh ios TEAMID`) and in the simulator (`apple/build.sh sim`).
 
 ## touch
