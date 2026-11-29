@@ -52,7 +52,7 @@ pub use slider::slider;
 use bar::side;
 use crate::pui::block::{PBand, PTabMove};
 use crate::pui::core::{PDraw, PPaint, PPoint, PRect};
-use crate::pui::layout::{PDry, PScroll, SPACE, stack, tabbed};
+use crate::pui::layout::{PDry, PGrouped, PScroll, SPACE, stack, stack_bare, tabbed_on};
 use crate::pui::state::PState;
 use crate::service::PTable;
 use crate::theme::PTheme;
@@ -116,6 +116,9 @@ pub struct PForm {
     draft: RefCell<String>,
     /// Where the pointer is, in the window: what is under it is lit.
     over: Cell<Option<PPoint>>,
+    /// Whether its groups stand straight on the column, with no grounds
+    /// of their own (a page's right-hand content).
+    bare: bool,
 }
 
 impl PForm {
@@ -130,7 +133,24 @@ impl PForm {
             let at = |i: usize| c.get(i).cloned().unwrap_or_default();
             Block { kind: at(1), key: at(2), head: at(3), list: at(4), path: at(5), under: at(6), variant: at(7) }
         }).collect();
-        PForm { frame: PRect::default(), block, source, text, theme, spot: RefCell::default(), motion: PTabMove::default(), scroll: Cell::default(), origin: Cell::default(), typing: RefCell::default(), draft: RefCell::default(), over: Cell::default() }
+        PForm { frame: PRect::default(), block, source, text, theme, spot: RefCell::default(), motion: PTabMove::default(), scroll: Cell::default(), origin: Cell::default(), typing: RefCell::default(), draft: RefCell::default(), over: Cell::default(), bare: false }
+    }
+
+    /// The same form with no grounds under its groups or its tabs' groups:
+    /// for a page's right-hand content, which has none (the user, 29
+    /// November 2026: no extra grounds on the content on the right).
+    pub fn bare(mut self) -> PForm {
+        self.bare = true;
+        self
+    }
+
+    /// Its groups one under another, on grounds of their own unless the
+    /// form is bare.
+    fn stacked(&self, paint: &mut dyn PPaint, at: PPoint, wide: f32, end: f32, group: &mut [PGrouped]) -> (f32, Vec<Vec<PRect>>) {
+        match self.bare {
+            true => stack_bare(paint, at, wide, end, true, group),
+            false => stack(paint, at, wide, end, true, group),
+        }
     }
 
     fn of(&self, kind: &str) -> impl Iterator<Item = &Block> {
@@ -193,7 +213,7 @@ impl PForm {
     /// each on its own ground: where they end, and what a press keeps.
     fn column(&self, paint: &mut dyn PPaint, at: PPoint, wide: f32, block: &[&Block]) -> (f32, Vec<Spot>) {
         let (mut group, shown) = self.grouped(block);
-        let (end, pressed) = stack(paint, at, wide, 0.0, true, &mut group);
+        let (end, pressed) = self.stacked(paint, at, wide, 0.0, &mut group);
         let spot = pressed.into_iter().zip(&shown).flat_map(|(rect, (block, choice, head))| PForm::spots(block, head, choice, rect)).collect();
         (end, spot)
     }
@@ -227,7 +247,7 @@ impl PForm {
         // A block widened: it alone, under the heading and the bar.
         if let Some(block) = self.expanded() {
             let (mut group, shown) = self.grouped(&[block]);
-            let (end, pressed) = stack(paint, PPoint::new(left, top), wide, 0.0, true, &mut group);
+            let (end, pressed) = self.stacked(paint, PPoint::new(left, top), wide, 0.0, &mut group);
             for (rect, (block, choice, head)) in pressed.into_iter().zip(&shown) {
                 spot.extend(PForm::spots(block, head, choice, rect));
             }
@@ -258,7 +278,7 @@ impl PForm {
         let space = paint.theme().size(SPACE).unwrap_or(gap / 2.0);
         let high = match own.is_empty() {
             true => -space,
-            false => stack(&mut PDry(&*paint), PPoint::new(left, 0.0), wide, 0.0, true, &mut own).0,
+            false => self.stacked(&mut PDry(&*paint), PPoint::new(left, 0.0), wide, 0.0, &mut own).0,
         };
         let mut end = top - space;
         for tabs in self.of("tabs") {
@@ -273,7 +293,7 @@ impl PForm {
             self.motion.to(value.iter().zip(&pill).position(|(v, p)| *v == now && !p.1.is_empty()).unwrap_or_default());
             let under: Vec<&Block> = self.block.iter().filter(|b| b.under == tabs.key).collect();
             let (mut group, shown) = self.grouped(&under);
-            let (rect, pressed, bottom) = tabbed(paint, PPoint::new(left, top), wide, foot - high - space, pill.as_slice(), &self.motion, &mut group);
+            let (rect, pressed, bottom) = tabbed_on(paint, PPoint::new(left, top), wide, foot - high - space, pill.as_slice(), &self.motion, &mut group, !self.bare);
             spot.extend(rect.into_iter().zip(value).map(|(r, value)| (r, tabs.path.clone(), value)));
             for (rect, (block, choice, head)) in pressed.into_iter().zip(&shown) {
                 spot.extend(PForm::spots(block, head, choice, rect));
@@ -291,7 +311,7 @@ impl PForm {
                     true => foot - high,
                     false => end + space,
                 };
-                let (last, pressed) = stack(paint, PPoint::new(left, at), wide, foot.max(at + high), true, &mut own);
+                let (last, pressed) = self.stacked(paint, PPoint::new(left, at), wide, foot.max(at + high), &mut own);
                 let mut spot = spot;
                 for (rect, (block, choice, head)) in pressed.into_iter().zip(&own_shown) {
                     spot.extend(PForm::spots(block, head, choice, rect));

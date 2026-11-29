@@ -311,7 +311,7 @@ fn form(desk: &Desk) -> PForm {
     let rows = aside.clone();
     let state: Vec<(String, Rc<dyn PState>)> = vec![("aside".to_string(), aside), ("ui".to_string(), desk.shelf.clone())];
     let source = Rc::new(PListed::new(data::LISTING, Rc::new(move |name: &str| rows.rows(name)), desk.text.clone(), state));
-    PForm::new("aside", data::FORM, source, desk.text.clone(), desk.shade.clone())
+    PForm::new("aside", data::FORM, source, desk.text.clone(), desk.shade.clone()).bare()
 }
 
 /// The column beside a room.

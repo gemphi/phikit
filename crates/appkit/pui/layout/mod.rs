@@ -14,6 +14,6 @@ mod wrap;
 pub use scroll::PScroll;
 pub use split::{GRIP, PSide, PSplit};
 pub use section::{PDry, ground, section, section_toned};
-pub use stack::{BARE, PDrawn, PGrouped, SPACE, bare, level, stack, tabbed};
+pub use stack::{BARE, PDrawn, PGrouped, SPACE, bare, level, stack, stack_bare, tabbed, tabbed_on};
 pub use three::{PRun, places};
 pub use wrap::{fold, wrap};

@@ -370,7 +370,7 @@ pub fn form(desk: &Desk) -> PForm {
     let state: Vec<(String, Rc<dyn PState>)> = vec![("who".to_string(), held), ("ui".to_string(), desk.shelf.clone())];
     let (form, list) = tables();
     let source = Rc::new(PListed::new(&format!("{}{list}", data::LISTING), Rc::new(move |name: &str| rows.rows(name)), desk.text.clone(), state));
-    PForm::new("profile", &format!("{}{form}", data::FORM), source, desk.text.clone(), desk.shade.clone())
+    PForm::new("profile", &format!("{}{form}", data::FORM), source, desk.text.clone(), desk.shade.clone()).bare()
 }
 
 #[cfg(test)]

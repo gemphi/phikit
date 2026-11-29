@@ -101,10 +101,12 @@ impl PDraw for Room {
                 false => show(&self.person, paint, origin),
             };
         }
-        // Each column of the room stands on a ground of its own,
-        // against the room's.
+        // A voice room's column stands on a ground of its own, against
+        // the room's. The people's column on the right has none: its
+        // sections stand straight on the room (the user, 29 Nov 2026: no
+        // extra grounds on the right-hand content).
         let radius = paint.size(RADIUS);
-        for column in [self.voice.frame(), self.present.frame()].into_iter().filter(|column| column.size.width > 0.0 && column.size.height > 0.0) {
+        for column in [self.voice.frame()].into_iter().filter(|column| column.size.width > 0.0 && column.size.height > 0.0) {
             light::label(paint, PRect { origin: origin.plus(column.origin), size: column.size }.inset(gap / 4.0), radius, PLight::Soft, true, "");
         }
         match self.desk.voice() {

@@ -69,6 +69,13 @@ pub fn stack(paint: &mut dyn PPaint, at: PPoint, wide: f32, end: f32, right: boo
     stacked(paint, at, wide, end, right, group, true)
 }
 
+/// The same groups standing straight on what holds them, with no grounds
+/// of their own, laid out just as `stack` lays them: where a column wants
+/// none (a page's right-hand content, the user, 29 November 2026).
+pub fn stack_bare(paint: &mut dyn PPaint, at: PPoint, wide: f32, end: f32, right: bool, group: &mut [PGrouped]) -> (f32, Vec<Vec<PRect>>) {
+    stacked(paint, at, wide, end, right, group, false)
+}
+
 /// The groups of a stack, on grounds of their own (`grounded`) or, where
 /// what holds them has its ground already, on that one: every layer has
 /// what it holds standing on it directly, never only another ground (the
@@ -118,6 +125,13 @@ fn stacked(paint: &mut dyn PPaint, at: PPoint, wide: f32, end: f32, right: bool,
 /// groups from the left, against the ground. What can be pressed: the tabs, and in each group; and
 /// where the ground ends.
 pub fn tabbed<B: PBand + ?Sized>(paint: &mut dyn PPaint, at: PPoint, wide: f32, end: f32, tab: &B, motion: &PTabMove, group: &mut [PGrouped]) -> (Vec<PRect>, Vec<Vec<PRect>>, f32) {
+    tabbed_on(paint, at, wide, end, tab, motion, group, true)
+}
+
+/// The same, with the ground under the groups (`grounded`) or without it,
+/// the groups standing straight on the column, laid out the same way.
+#[allow(clippy::too_many_arguments)]
+pub fn tabbed_on<B: PBand + ?Sized>(paint: &mut dyn PPaint, at: PPoint, wide: f32, end: f32, tab: &B, motion: &PTabMove, group: &mut [PGrouped], grounded: bool) -> (Vec<PRect>, Vec<Vec<PRect>>, f32) {
     let (side, top) = room(paint);
     let radius = paint.theme().size(ROUND).unwrap_or_default() + side;
     let least = paint.theme().size(SPACE).unwrap_or(paint.size(GAP) / 2.0);
@@ -132,7 +146,7 @@ pub fn tabbed<B: PBand + ?Sized>(paint: &mut dyn PPaint, at: PPoint, wide: f32, 
     // their own inside it.
     let need = stacked(&mut PDry(&*paint), PPoint::new(at.x + side, held + top), inner, 0.0, false, group, false).0;
     let bottom = end.max(need + top);
-    label(paint, PRect::new(at.x, held, wide, bottom - held), radius, PLight::Rest, true, "");
+    grounded.then(|| label(paint, PRect::new(at.x, held, wide, bottom - held), radius, PLight::Rest, true, ""));
     let (_, pressed) = stacked(paint, PPoint::new(at.x + side, held + top), inner, bottom - top, false, group, false);
     (tabs, pressed, bottom)
 }
