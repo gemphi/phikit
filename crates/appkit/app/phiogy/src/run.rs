@@ -176,7 +176,9 @@ pub fn run(word: &[String]) {
         phiora
     });
     let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
-    let kept = Kept::open(store, phiora.filter(|_| keep && site.asked.as_ref().is_some_and(|(_, gave)| *gave)));
+    // Phiora keeps what the person keeps where it gave the site, and where it refused it (a members' app, to somebody it
+    // does not know yet), so they can sign in through it; not where it does not answer at all.
+    let kept = Kept::open(store, phiora.filter(|phiora| keep && (site.asked.as_ref().is_some_and(|(_, gave)| *gave) || phiora.answers())));
     let row = |flag: &str, token: &str| given(word, flag).last().map(|value| format!("size\t{token}\t{value}\n")).unwrap_or_default();
     let look = Rc::new(Phiogy::look(&(row("--width", screen::WIDTH) + &row("--height", screen::HEIGHT))));
     // On a line it does not serve, it listens to its rooms as a page does.

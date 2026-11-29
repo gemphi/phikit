@@ -209,6 +209,12 @@ impl Phiora {
         self.get(&self.word.get("app").replace("{key}", key))
     }
 
+    /// Whether Phiora answers at all, whatever it says: one that refuses a members' app to somebody it does not know
+    /// yet is still where they sign in.
+    pub fn answers(&self) -> bool {
+        self.ask(Verb::Get, self.word.get("me"), "").is_some()
+    }
+
     /// Be somebody to Phiora: with the session it gave before, or a new
     /// one, which it gives whoever asks who they are. Who they are, as
     /// it says it; nothing when it does not answer.
