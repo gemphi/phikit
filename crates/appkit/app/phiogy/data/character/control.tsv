@@ -48,7 +48,22 @@ control	nose.out	move	out	-	nose.001 nose.002 nose.003
 control	nose.tip	scale	wide high deep	nose.002:head	nose.002 nose.003 nose.004 nose.?.001
 control	mouth.width	scale	wide	middle	lip.*
 control	lip.full	scale	high	lip.T.L:head+lip.B.L:head	lip.*
+control	lip.top.high	move	up	-	lip.T.? lip.T.?.001
+control	lip.low.high	move	up	-	lip.B.? lip.B.?.001
 control	mouth.high	move	up	-	lip.* teeth.* tongue*
 control	mouth.corner	move	up	-	lip.?.?.001
 control	lip.bow	move	up	-	lip.T.?
 control	tail.down	turn	down	ponytail.002:head	ponytail.002 ponytail.003 ponytail.004 ponytail.005
+#
+# The face's width height by height (script/character/morph.py): a control and the height
+# (metres) it sets the width at. Only the outline moves - each point by its weight on bones
+# that are no feature's - so the eyes, nose, lips and brows stay where they are.
+#
+# profile	control	height
+profile	width.1	1.515
+profile	width.2	1.528
+profile	width.3	1.54
+profile	width.4	1.553
+profile	width.5	1.566
+profile	width.6	1.583
+profile	width.7	1.6

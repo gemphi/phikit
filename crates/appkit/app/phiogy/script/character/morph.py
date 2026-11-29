@@ -65,7 +65,59 @@ def shaped(base, value):
     return moved, mark
 
 
-def keyed(part, name, moved):
+# The face's width, height by height (`profile` rows of control.tsv): each a control and the
+# height it sets the width at; between them the factor runs straight, beyond the first and the
+# last it eases back to 1 within 30 mm. Only the outline moves: a point's share of the factor
+# is its weight on bones that are no feature's (the rigger's own split of the face).
+FEATURE = ('lid', 'eye', 'lip', 'nose', 'brow', 'teeth', 'tongue', 'ear')
+_profile = []
+
+
+def profile_rows():
+    """The profile's controls and heights, lowest first; read once."""
+    if not _profile:
+        _profile.extend(sorted(((float(z), key) for key, z in table.of(table.rows('control'), 'profile'))))
+    return _profile
+
+
+def width(z, values):
+    """The width factor at a height."""
+    rows = profile_rows()
+    if not rows or not any(key in values for _, key in rows):
+        return 1.0
+    at = [(h, values.get(key, 1.0)) for h, key in rows]
+    if z <= at[0][0]:
+        return 1.0 + (at[0][1] - 1.0) * max(0.0, 1.0 - (at[0][0] - z) / 0.03)
+    if z >= at[-1][0]:
+        return 1.0 + (at[-1][1] - 1.0) * max(0.0, 1.0 - (z - at[-1][0]) / 0.03)
+    for (h0, f0), (h1, f1) in zip(at, at[1:]):
+        if h0 <= z <= h1:
+            return f0 + (f1 - f0) * (z - h0) / (h1 - h0)
+    return 1.0
+
+
+def outline_share(held):
+    """How much of a point is outline, not feature, by its weights (a dict or pairs)."""
+    pairs = held.items() if isinstance(held, dict) else held
+    pairs = list(pairs)
+    total = sum(w for _, w in pairs)
+    if not total:
+        return 1.0
+    return max(0.0, 1.0 - sum(w for b, w in pairs if b.startswith(FEATURE)) / total)
+
+
+def widened(point, held, values):
+    """A point (in the world) with the face's width profile put on it."""
+    share = outline_share(held)
+    if not share:
+        return point
+    f = width(point.z, values)
+    out = point.copy()
+    out.x *= 1.0 + (f - 1.0) * share
+    return out
+
+
+def keyed(part, name, moved, values=None):
     """Keep a part's shape under those bones as a shape key of that name; say how far its furthest point went."""
     if part.data.shape_keys is None:
         part.shape_key_add(name='Basis', from_mix=False)
@@ -78,11 +130,15 @@ def keyed(part, name, moved):
     for vertex in part.data.vertices:
         held = [(group[g.group], g.weight) for g in vertex.groups if g.group in group and g.weight > 0]
         total = sum(w for _, w in held)
-        if not total or not any(b in moved for b, _ in held):
+        if not total:
             continue
         at = Vector((0.0, 0.0, 0.0))
         for b, w in held:
             at += (moved[b] @ vertex.co if b in moved else vertex.co) * (w / total)
+        if values:
+            at = world.inverted() @ widened(world @ at, held, values)
+        if (at - vertex.co).length < 1e-9:
+            continue
         furthest = max(furthest, (at - vertex.co).length)
         key.data[vertex.index].co = at
     return furthest

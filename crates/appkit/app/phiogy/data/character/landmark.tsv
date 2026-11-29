@@ -18,19 +18,18 @@ point	brow.mid	eye_iris.L:tail	brow
 point	brow.out	lid.T.L:head	brow
 point	nose.wing	nose.L.001:head	nose:side
 point	nose.tip	nose.002:head
-point	mouth.corner	lip.T.L.001:tail
-point	lip.top	lip.T.L:head
-point	lip.bottom	lip.B.L:head
+point	mouth.corner	lip.T.L.001:tail	skin:seam-corner
+point	lip.top	lip.T.L:head	skin:seam-dip
+point	lip.peak	lip.T.L.001:head	skin:seam-peak
+point	lip.bottom	lip.B.L:head	skin:seam-bottom
 point	chin	chin:head
 # The lids' edges are read off the skin itself: seen from the front, where the skin
 # meets the eyeball above the pupil and below it (the file's own surface, no guess).
 point	eye.top	eye_iris.L:tail	skin:rim-top
 point	eye.low	eye_iris.L:tail	skin:rim-low
-point	edge.eye	temple.L:head
-point	edge.jaw	jaw.L.001:head
 #
-# The outline of the face is read where it is at the pupils' height and at the
-# lower lip's (edge.eye, edge.jaw), against the temple and the jaw's bones.
+# lips are read on the modeller's seam loop round them: the corners, the bow's two peaks,
+# its dip, and the lower lip's foot.
 #
 # Where each landmark is in a sketch, read off the drawing on a fine
 # grid: the sketch (its character), the landmark, x and y in thousandths
@@ -53,11 +52,13 @@ at	ls-face-01-s	brow.out	628.0	334.0
 at	ls-face-01-s	nose.tip	511.4	500.0
 at	ls-face-01-s	nose.wing.r	464.3	485.7
 at	ls-face-01-s	nose.wing	555.7	485.7
-at	ls-face-01-s	mouth.corner.r	441.4	550.0
-at	ls-face-01-s	mouth.corner	562.9	557.1
-at	ls-face-01-s	lip.top	501.4	534.3
-at	ls-face-01-s	lip.bottom	501.4	587.1
 at	ls-face-01-s	chin	500.0	648.6
+at	ls-face-01-s	lip.peak.r	495.8	532.9
+at	ls-face-01-s	lip.peak	521.5	536.1
+at	ls-face-01-s	lip.top	510.0	537.4
+at	ls-face-01-s	lip.bottom	510.0	595.2
+at	ls-face-01-s	mouth.corner.r	440.6	550.8
+at	ls-face-01-s	mouth.corner	564.0	558.6
 at	ls-face-01-d	pupil.r	407.9	353.6
 at	ls-face-01-d	pupil	566.0	342.0
 at	ls-face-01-d	eye.out.r	372.2	355.5
@@ -67,11 +68,13 @@ at	ls-face-01-d	eye.out	598.8	340.1
 at	ls-face-01-d	nose.tip	479.2	459.5
 at	ls-face-01-d	nose.wing.r	442.5	441.9
 at	ls-face-01-d	nose.wing	522.6	433.7
-at	ls-face-01-d	mouth.corner.r	433.0	513.8
-at	ls-face-01-d	mouth.corner	557.9	511.1
-at	ls-face-01-d	lip.top	490.0	490.7
-at	ls-face-01-d	lip.bottom	490.0	547.7
 at	ls-face-01-d	chin	495.4	611.5
+at	ls-face-01-d	lip.peak.r	471.9	486.1
+at	ls-face-01-d	lip.peak	507.1	487.0
+at	ls-face-01-d	lip.top	490.0	489.1
+at	ls-face-01-d	lip.bottom	490.0	548.0
+at	ls-face-01-d	mouth.corner.r	430.6	512.8
+at	ls-face-01-d	mouth.corner	558.1	512.2
 at	ls-face-01-d	brow.out.r	372.2	322.0
 at	ls-face-01-d	brow.mid.r	407.9	321.0
 at	ls-face-01-d	brow.in.r	434.9	329.0
@@ -93,31 +96,21 @@ at	ls-face-01-e	brow.out	685.4	274.9
 at	ls-face-01-e	nose.tip	490.9	582.0
 at	ls-face-01-e	nose.wing.r	408.6	545.4
 at	ls-face-01-e	nose.wing	566.3	545.4
-at	ls-face-01-e	mouth.corner.r	381.1	668.9
-at	ls-face-01-e	mouth.corner	598.3	662.0
-at	ls-face-01-e	lip.top	490.9	632.3
-at	ls-face-01-e	lip.bottom	490.9	726.0
 at	ls-face-01-e	chin	500.0	831.1
-at	ls-face-01-s	edge.eye.r	325.7	376.0
-at	ls-face-01-s	edge.eye	652.9	376.0
-at	ls-face-01-s	edge.jaw.r	385.7	587.1
-at	ls-face-01-s	edge.jaw	603.4	587.1
+at	ls-face-01-e	lip.peak.r	458.4	626.4
+at	ls-face-01-e	lip.peak	522.0	626.4
+at	ls-face-01-e	lip.top	493.1	635.1
+at	ls-face-01-e	lip.bottom	493.1	727.6
+at	ls-face-01-e	mouth.corner.r	381.2	667.9
+at	ls-face-01-e	mouth.corner	597.2	663.0
 at	ls-face-01-s	eye.top.r	428.0	360.0
 at	ls-face-01-s	eye.low.r	428.0	382.0
 at	ls-face-01-s	eye.top	591.4	367.0
 at	ls-face-01-s	eye.low	591.4	394.0
-at	ls-face-01-d	edge.eye.r	351.6	350.0
-at	ls-face-01-d	edge.eye	633.9	350.0
-at	ls-face-01-d	edge.jaw.r	405.9	547.7
-at	ls-face-01-d	edge.jaw	623.0	547.7
 at	ls-face-01-d	eye.top.r	407.9	346.8
 at	ls-face-01-d	eye.low.r	407.9	362.3
 at	ls-face-01-d	eye.top	566.0	333.3
 at	ls-face-01-d	eye.low	566.0	354.5
-at	ls-face-01-e	edge.eye.r	216.6	377.0
-at	ls-face-01-e	edge.eye	769.7	377.0
-at	ls-face-01-e	edge.jaw.r	330.9	726.0
-at	ls-face-01-e	edge.jaw	673.7	726.0
 at	ls-face-01-e	eye.top.r	346.0	362.6
 at	ls-face-01-e	eye.low.r	346.0	395.1
 at	ls-face-01-e	eye.top	620.3	364.3
@@ -128,9 +121,13 @@ at	ls-face-01-e	eye.low	620.3	395.1
 #
 # free	control	low	high
 free	face.long	0.85	1.15
-free	cheek.width	0.8	1.15
-free	jaw.width	0.75	1.15
-free	chin.width	0.75	1.2
+free	width.1	0.8	1.2
+free	width.2	0.8	1.2
+free	width.3	0.8	1.2
+free	width.4	0.8	1.2
+free	width.5	0.8	1.2
+free	width.6	0.8	1.2
+free	width.7	0.8	1.2
 free	eye.size	0.7	1.0
 free	eye.width	0.88	1.1
 free	eye.in.high	-3	6
@@ -148,4 +145,72 @@ free	nose.long	0.8	1.2
 free	mouth.width	0.75	1.2
 free	mouth.high	-5	5
 free	lip.full	0.7	1.8
+free	lip.bow	-4	4
+free	mouth.corner	-4	4
+free	lip.top.high	-5	5
+free	lip.low.high	-6	6
 free	chin.long	-12	12
+#
+# The face's outline as the drawings draw it: the jaw's line from the nose down to the
+# chin, traced on each sketch's doubled grid, a point every 25 to 50 units: the character,
+# the side (r the model's right, the left of the picture), and y then x, as for the at rows.
+# The fit compares the model's own visible jaw line with it, height by height.
+#
+# line	character	side	y	x
+line	ls-face-01-s	r	475	315
+line	ls-face-01-s	r	500	322
+line	ls-face-01-s	r	525	330
+line	ls-face-01-s	r	550	346
+line	ls-face-01-s	r	575	373
+line	ls-face-01-s	r	600	397
+line	ls-face-01-s	r	625	424
+line	ls-face-01-s	r	640	445
+line	ls-face-01-s	r	650	465
+line	ls-face-01-s	l	450	660
+line	ls-face-01-s	l	475	652
+line	ls-face-01-s	l	500	645
+line	ls-face-01-s	l	525	637
+line	ls-face-01-s	l	550	624
+line	ls-face-01-s	l	575	605
+line	ls-face-01-s	l	600	584
+line	ls-face-01-s	l	625	557
+line	ls-face-01-s	l	640	535
+line	ls-face-01-s	l	650	525
+line	ls-face-01-d	r	425	355
+line	ls-face-01-d	r	450	360
+line	ls-face-01-d	r	475	367
+line	ls-face-01-d	r	500	376
+line	ls-face-01-d	r	525	393
+line	ls-face-01-d	r	550	412
+line	ls-face-01-d	r	575	427
+line	ls-face-01-d	r	600	454
+line	ls-face-01-d	r	610	470
+line	ls-face-01-d	l	425	649
+line	ls-face-01-d	l	450	648
+line	ls-face-01-d	l	475	647
+line	ls-face-01-d	l	500	642
+line	ls-face-01-d	l	525	633
+line	ls-face-01-d	l	550	611
+line	ls-face-01-d	l	575	580
+line	ls-face-01-d	l	600	545
+line	ls-face-01-d	l	610	527
+line	ls-face-01-e	r	450	213
+line	ls-face-01-e	r	500	219
+line	ls-face-01-e	r	550	228
+line	ls-face-01-e	r	600	238
+line	ls-face-01-e	r	650	258
+line	ls-face-01-e	r	700	281
+line	ls-face-01-e	r	750	314
+line	ls-face-01-e	r	775	338
+line	ls-face-01-e	r	800	372
+line	ls-face-01-e	r	820	428
+line	ls-face-01-e	l	450	800
+line	ls-face-01-e	l	500	793
+line	ls-face-01-e	l	550	786
+line	ls-face-01-e	l	600	773
+line	ls-face-01-e	l	650	755
+line	ls-face-01-e	l	700	723
+line	ls-face-01-e	l	750	681
+line	ls-face-01-e	l	775	651
+line	ls-face-01-e	l	800	616
+line	ls-face-01-e	l	820	566

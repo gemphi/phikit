@@ -89,7 +89,7 @@ def make():
             thing[one['key']].data.shape_keys.key_blocks['pose'].value = 1.0
     for person in people:
         person['moved'], person['mark'] = morph.shaped(base, person['set'])
-        far = max(morph.keyed(thing[one['key']], person['key'], person['moved']) for one in own)
+        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own)
         print('%-14s %2d controls, its furthest point moved %.1f mm' % (person['key'], len(person['set']), far * 1000))
     bpy.ops.wm.save_as_mainfile(filepath=str(source['work'] / 'character-set.blend'), compress=True, copy=True)
 

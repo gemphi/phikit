@@ -9,6 +9,7 @@ import bpy
 from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw
 
+import contour
 import face
 import fit
 import make
@@ -103,10 +104,24 @@ def overlay():
         else:
             a_, b_ = (seen(mark[m], quat) for m in MARK[view])
             sketch = fitted(piece, complex(float(ax), float(ay)), complex(float(bx), float(by)), a_, b_)
+        mask = outlines(scene, own, source, str(folder / ('%s-%s-mask.png' % (key, view))))
+        lines_ = []
+        if pose:
+            # The model's own visible jaw line (green) and the drawn one (yellow), both placed
+            # by the fit: each model point where the camera sees it, each drawn point where the
+            # sketch is put.
+            k_ = SIDE / picture.WIDE
+            seen_at = lambda q: (SIDE / 2 + k_ * ((turn @ q).x - hc.x), SIDE / 2 - k_ * ((turn @ q).z - hc.z))
+            view_dir = turn.inverted() @ Vector((0.0, 1.0, 0.0))
+            for one, two in contour.visible(thing['skin'], view_dir):
+                lines_.append(((0, 200, 60), [seen_at(one[0]), seen_at(two[0])]))
+            for side in ('l', 'r'):
+                run = sorted((float(y), float(x)) for char, s, y, x in table.of(table.rows('landmark'), 'line') if char == key and s == side)
+                lines_.append(((255, 200, 0), [(a * x + bx_, a * y + by_) for y, x in run]))
         page = Image.new('RGB', (3 * SIDE + 40, SIDE), (18, 18, 20))
         page.paste(ruled(render), (0, 0))
-        page.paste(ruled(Image.blend(render, sketch, 0.55)), (SIDE + 20, 0))
-        page.paste(ruled(sketch), (2 * SIDE + 40, 0))
+        page.paste(drawn(traced(ruled(Image.blend(render, sketch, 0.55)), mask), lines_), (SIDE + 20, 0))
+        page.paste(drawn(traced(ruled(sketch), mask), lines_), (2 * SIDE + 40, 0))
         out = folder / ('%s-%s.png' % (key, view))
         page.save(out)
         print('overlay: %s; %s' % (out, outline(own['skin'], mark)))
@@ -138,4 +153,73 @@ def ruled(picture_):
         width = 2 if n % 5 == 0 else 1
         draw.line([(at, 0), (at, SIDE)], fill=colour, width=width)
         draw.line([(0, at), (SIDE, at)], fill=colour, width=width)
+    return out
+
+def outlines(scene, own, source, path):
+    """The model's own lines, from where the camera stands: its face's outline, its lips'
+    border and its eyes' openings, as a flat picture of three colours (skin green, lips red,
+    eyes blue) on black, read back as which of them each pixel is."""
+    import numpy as np
+    shading = scene.display.shading
+    before = (shading.light, shading.color_type, shading.show_cavity)
+    world = scene.world or bpy.data.worlds.new('MASK')
+    scene.world = world
+    back = tuple(world.color)
+    world.color = (0, 0, 0)
+    show = {'skin', 'nose', 'eye_l', 'eye_r'}
+    hidden = {item.name: item.hide_render for item in scene.objects}
+    for item in scene.objects:
+        item.hide_render = item.name not in show
+    kept = {}
+    for name in show:
+        for slot in bpy.data.objects[name].material_slots:
+            m = slot.material
+            if m and m.name not in kept:
+                kept[m.name] = tuple(m.diffuse_color)
+                look = table.look_name(m.name, source['look'])
+                m.diffuse_color = (1, 0, 0, 1) if m.name == 'Make-up lip' else (0, 0, 1, 1) if look in ('eye_white', 'iris', 'pupil') else (0, 1, 0, 1)
+    shading.light, shading.color_type, shading.show_cavity = 'FLAT', 'MATERIAL', False
+    target = scene.render.filepath
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    scene.render.filepath = target
+    shading.light, shading.color_type, shading.show_cavity = before
+    world.color = back
+    for name, colour in kept.items():
+        bpy.data.materials[name].diffuse_color = colour
+    for item in scene.objects:
+        item.hide_render = hidden.get(item.name, item.hide_render)
+    pixel = np.asarray(Image.open(path).convert('RGB'), dtype=float)
+    kind = np.argmax(pixel, axis=2) + 1
+    kind[pixel.sum(axis=2) < 90] = 0
+    return kind
+
+
+def traced(picture_, kind):
+    """A picture with the model's lines on it: where its lips meet anything red, where its eyes
+    meet the skin cyan, each 2 px wide. The face's outline is drawn apart (`drawn`): the jaw's
+    line is not where the head meets the background."""
+    import numpy as np
+    out = np.asarray(picture_.convert('RGB')).copy()
+    line = {}
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (0, 2), (2, 0)):
+        a, b = kind[:kind.shape[0] - dy, :kind.shape[1] - dx], kind[dy:, dx:]
+        cut = a != b
+        for one in (1, 3):  # lips (red channel wins), eyes (blue)
+            mark = cut & ((a == one) | (b == one))
+            line.setdefault(one, np.zeros_like(kind, bool))[:kind.shape[0] - dy, :kind.shape[1] - dx] |= mark
+        face = cut & (((a == 0) & (b == 2)) | ((a == 2) & (b == 0)))
+        line.setdefault(2, np.zeros_like(kind, bool))[:kind.shape[0] - dy, :kind.shape[1] - dx] |= face
+    out[line[3]] = (0, 210, 255)
+    out[line[1]] = (255, 0, 40)
+    return Image.fromarray(out)
+
+
+def drawn(picture_, lines_):
+    """A picture with polylines on it: each (colour, points), 2 px wide."""
+    out = picture_.copy()
+    draw = ImageDraw.Draw(out)
+    for colour, points in lines_:
+        if len(points) > 1:
+            draw.line(points, fill=colour, width=2)
     return out

@@ -9,6 +9,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+import contour
 import face
 import make
 import morph
@@ -29,7 +30,7 @@ def bone_of(name, point):
     return bone + ':' + end
 
 
-def project(mark, keys, point, pose, seen=None, moved=None):
+def project(mark, keys, point, pose, seen=None, moved=None, values=None):
     """The landmarks of the model as the drawing would show them: turned, then flat (x, and
     height downward), then sized and moved. A landmark read off a visible mesh is that mesh's
     own points there, each moved by its own weights as the rig moves it."""
@@ -41,7 +42,7 @@ def project(mark, keys, point, pose, seen=None, moved=None):
         on = (seen or {}).get(base)
         if on is not None:
             side = on['.r' if key.endswith('.r') else '.l']
-            p = sum((carried(co, held, moved or {}) for co, held in side), Vector()) / len(side)
+            p = sum((morph.widened(carried(co, held, moved or {}), held, values or {}) for co, held in side), Vector()) / len(side)
         else:
             p = mark[bone_of(key, point[base])]
         p = turn @ p
@@ -110,6 +111,46 @@ def seen_on(rig, base, point, mesh):
                 edge = (min if above else max)(co.z for co, _ in over)
                 return [one for one in over if abs(one[0].z - edge) < 0.0004]
             left, right = rim(left, False), rim(right, True)
+        if mode.startswith('seam'):
+            # The lip's border as the modeller drew it: the seam loop round the lips (the
+            # mesh's only seams), on the cage, each point carried by its own weights.
+            loop = {v for e in thing.data.edges if e.use_seam for v in e.vertices}
+            ring = [(thing.matrix_world @ thing.data.vertices[v].co, {group[g.group]: g.weight for g in thing.data.vertices[v].groups if g.group in group and g.weight > 1e-4}) for v in loop]
+            middle = sum((co.z for co, _ in ring), 0.0) / len(ring)
+            centre = [one for one in ring if abs(one[0].x) < 0.002]
+            top = [one for one in ring if one[0].z > middle]
+            bottom = [one for one in ring if one[0].z < middle]
+            match mode:
+                case 'seam-peak':
+                    pick = lambda side: [max(side, key=lambda one: one[0].z)] if side else side
+                    left, right = pick([o for o in top if o[0].x > 0.002]), pick([o for o in top if o[0].x < -0.002])
+                case 'seam-dip':
+                    left = right = [max((o for o in centre if o[0].z > middle), key=lambda one: one[0].z)]
+                case 'seam-bottom':
+                    left = right = [min((o for o in centre if o[0].z < middle), key=lambda one: one[0].z)]
+                case 'seam-corner':
+                    left, right = [max(ring, key=lambda one: one[0].x)], [min(ring, key=lambda one: one[0].x)]
+        if mode == 'edge':
+            # The face's outline seen from the front at the anchor's height: the skin's widest
+            # point there, on the finished surface.
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            shown = thing.evaluated_get(graph)
+            made = shown.to_mesh()
+            band = [(shown.matrix_world @ v.co, {group[g.group]: g.weight for g in v.groups if g.group in group and g.weight > 1e-4}) for v in made.vertices]
+            shown.to_mesh_clear()
+            # The silhouette seen from the front: every point at that height, the ears left out
+            # by their own weights (the drawings show the face's edge, not the ear).
+            ear = lambda held: sum(w for b, w in held.items() if b.startswith('ear'))
+            band = [one for one in band if abs(one[0].z - anchor.z) < 0.0012 and one[0].y < 0.02 and ear(one[1]) < 0.3]
+            left = [one for one in band if one[0].x > 0]
+            right = [one for one in band if one[0].x < 0]
+            if left:
+                far = max(co.x for co, _ in left)
+                left = [one for one in left if one[0].x > far - 0.0004]
+            if right:
+                far = min(co.x for co, _ in right)
+                right = [one for one in right if one[0].x < far + 0.0004]
         if mode == 'side':
             # The outermost points of the mesh on each side: a nose's wings as seen from the front.
             left = [(co, held) for co, held in every if co.x > 0]
@@ -196,9 +237,30 @@ def fit():
         lowp = [-35, -25, -20, 500, -100000, -100000]
         highp = [35, 25, 20, 50000, 100000, 100000]
 
+        drawn = {side: sorted((float(y), float(x)) for char, s, y, x in table.of(rows, 'line') if char == who and s == side) for side in ('l', 'r')}
+        outline = {'l': [], 'r': []}
+
+        def outline_miss(p, values, moved):
+            """The model's jaw line against the drawn one, height by height: each point's miss
+            across, the drawn line read where the model's point falls."""
+            turn = rotation(*p[:3])
+            out = []
+            for side, run in outline.items():
+                line = drawn[side]
+                for co, held in run:
+                    q = turn @ morph.widened(carried(co, held, moved), held, values)
+                    u, v = p[3] * q.x + p[4], -p[3] * q.z + p[5]
+                    if not line or not (line[0][0] <= v <= line[-1][0]):
+                        out.append(0.0)
+                        continue
+                    x = float(np.interp(v, [a for a, _ in line], [b for _, b in line]))
+                    out.append(u - x)
+            return np.array(out)
+
         def pose_miss(p, values=own):
             moved, mark = morph.shaped(base, values)
-            return ((project(mark, keys, point, p, offset, moved) - target) * mask).ravel()
+            near = ((project(mark, keys, point, p, offset, moved, values) - target) * mask).ravel()
+            return np.concatenate([near, outline_miss(p, values, moved)])
 
         p0 = start[:]
         moved0, mark0 = morph.shaped(base, own)
@@ -206,7 +268,18 @@ def fit():
         p0[3] = apart / abs(anchor[keys.index('pupil')][0] - anchor[keys.index('pupil.r')][0])
         p0[4], p0[5] = (target - anchor * p0[3]).mean(axis=0)
         pose, miss = solve(lambda p: pose_miss(p), p0, lowp, highp)
-        before = np.sqrt((miss.reshape(-1, 2) ** 2).sum(axis=1)).mean()
+        # The jaw line seen from the drawing's angle: the skin's visible outline, followed
+        # down each side from the cheek, at every 4 mm of height.
+        view = rotation(*pose[:3]).inverted() @ Vector((0.0, 1.0, 0.0))
+        segments = contour.visible(bpy.data.objects['skin'], view)
+        heights = [round(1.516 + 0.004 * n, 3) for n in range(22)]
+        found = contour.jaw(segments, heights, 1.572)
+        outline['l'] = [(co, held) for _, co, held in found.get(1, [])]
+        outline['r'] = [(co, held) for _, co, held in found.get(-1, [])]
+        print('outline %s: %d edges seen, %d points down the left, %d down the right' % (who, len(segments), len(outline['l']), len(outline['r'])))
+        miss = pose_miss(pose)
+        before = np.sqrt((miss[:len(keys) * 2].reshape(-1, 2) ** 2).sum(axis=1)).mean()
+        line_before = np.abs(miss[len(keys) * 2:]).mean() if len(miss) > len(keys) * 2 else 0.0
         name = [c for c, _, _ in free]
         cstart = [own.get(c, 1.0 if bound_low > 0 else 0.0) for c, bound_low, _ in free]
         lowc = [a for _, a, _ in free]
@@ -219,17 +292,25 @@ def fit():
             hold = 6.0 * (q[6:] - rest) / spread
             return np.concatenate([pose_miss(q[:6], values), hold])
 
-        both, _ = solve(whole_miss, list(pose) + cstart, lowp + lowc, highp + highc, rounds=80)
+        # Widths first: the head's pose and the face's widths, every other control held where
+        # it is; then everything, from there.
+        width = {'face.long'} | {c for c, _, _ in free if c.startswith('width.')}
+        held_low = [a if c in width else s for (c, a, _), s in zip(free, cstart)]
+        held_high = [b if c in width else s for (c, _, b), s in zip(free, cstart)]
+        first, _ = solve(whole_miss, list(pose) + cstart, lowp + held_low, highp + held_high, rounds=60)
+        both, _ = solve(whole_miss, list(first), lowp + lowc, highp + highc, rounds=80)
         values = {**own, **dict(zip(name, both[6:]))}
-        after_miss = pose_miss(both[:6], values).reshape(-1, 2)
+        whole = pose_miss(both[:6], values)
+        after_miss = whole[:len(keys) * 2].reshape(-1, 2)
         after = np.sqrt((after_miss ** 2).sum(axis=1)).mean()
+        line_after = np.abs(whole[len(keys) * 2:]).mean() if len(whole) > len(keys) * 2 else 0.0
         yaw, pitch, roll, scale, x, y = both[:6]
         lines.append('pose\t%s\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f' % (who, yaw, pitch, roll, scale, x, y))
         for c, v in zip(name, both[6:]):
             lines.append('set\t%s\t%s\t%.3f' % (who, c, v))
-        lines.append('error\t%s\t%.1f\t%.1f' % (who, before, after))
+        lines.append('error\t%s\t%.1f\t%.1f\t%.1f\t%.1f' % (who, before, after, line_before, line_after))
         worst = sorted(zip(keys, np.sqrt((after_miss ** 2).sum(axis=1))), key=lambda k: -k[1])[:4]
-        print('fit %s: turned %.1f, nodding %.1f, leaning %.1f; mean miss %.1f -> %.1f (of a crop 1000 wide); worst %s'
-              % (who, yaw, pitch, roll, before, after, ', '.join('%s %.0f' % w for w in worst)))
+        print('fit %s: turned %.1f, nodding %.1f, leaning %.1f; mean miss %.1f -> %.1f, jaw line %.1f -> %.1f (of a crop 1000 wide); worst %s'
+              % (who, yaw, pitch, roll, before, after, line_before, line_after, ', '.join('%s %.0f' % w for w in worst)))
         print('    ' + ', '.join('%s %.2f' % (c, v) for c, v in zip(name, both[6:])))
     (table.DATA / 'fit.tsv').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
