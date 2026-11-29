@@ -1,15 +1,33 @@
 Name	Phigal base 03
-After	Shape: Original 33%, S 67%
+After	Shape: Original 33%, S 67%; skin a, eye f, mouth c, chin d, cheek e, brow b, nose c, look s
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
-Iris	#2fb250
+Iris	#2e2a26
 Wearing	body, earring, dress, jacket, belt, necklace, shoe
 Rig	204 joints
 Parts	49, 146216 triangles
 Hat	none
-chin.long	-0.719
-face.long	0.981
+brow.high	-7
+brow.thin	0.55
+cheek.full	4
+cheek.width	0.97
+chin.long	-1.266
+chin.width	0.95
+ear.close	-3
+eye.size	0.88
+eye.tilt	-8
+face.long	0.982
+jaw.width	1
+lid.low	-8
+lid.top	10
+lip.bow	-0.6
+lip.full	1.15
+mouth.corner	0.2
+nose.long	1.02
+nose.out	1.5
+nose.tip	0.85
+nose.width	0.84
 width.1	1.133
 width.2	1.133
 width.3	1.133
@@ -17,30 +35,30 @@ width.4	1.133
 width.5	1.133
 width.6	1.133
 width.7	1.133
-Face height	176.7 mm
-Face width	143.7 mm
-Cheekbone width	135.8 mm
+Face height	177.3 mm
+Face width	139.4 mm
+Cheekbone width	131.7 mm
 Jaw width	126.4 mm
-Jaw width at the mouth	91.4 mm
-Chin width	70.3 mm
-Chin height	35.6 mm
-Forehead height	34.6 mm
-Eye width	45.8 mm
-Eye opening	22.6 mm
-Eye tilt	13.7 deg
+Jaw width at the mouth	86.8 mm
+Chin width	66.8 mm
+Chin height	35.0 mm
+Forehead height	38.9 mm
+Eye width	40.3 mm
+Eye opening	15.4 mm
+Eye tilt	8.8 deg
 Between the pupils	71.4 mm
-Between the eyes	31.7 mm
-Brow over the eye	21.3 mm
-Brow tilt	5.4 deg
-Nose length	49.7 mm
-Nose width	42.4 mm
-Nose tip forward	11.9 mm
+Between the eyes	33.9 mm
+Brow over the eye	18.3 mm
+Brow tilt	2.9 deg
+Nose length	49.9 mm
+Nose width	30.4 mm
+Nose tip forward	11.4 mm
 Mouth width	54.9 mm
-Lips height	15.0 mm
-Lip to nose	11.3 mm
-Face width to height	0.81
-Jaw to cheekbone	0.93
-Eye gap to eye width	0.69
-Eye opening to width	0.49
-Mouth to nose width	1.29
+Lips height	16.7 mm
+Lip to nose	10.6 mm
+Face width to height	0.79
+Jaw to cheekbone	0.96
+Eye gap to eye width	0.84
+Eye opening to width	0.38
+Mouth to nose width	1.81
 Nose length to face	0.28

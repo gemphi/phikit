@@ -1,0 +1,64 @@
+# Which facet of the face each control and colour belongs to (script/character/facet.py): the
+# eight layers the user asked for, 29 November 2026 - "8 different layers of customisation".
+# A base's value for a facet comes from one of eight donors - the original and the seven faces
+# already measured off the sketches (S A B C D E F) - so every option is grounded in a face
+# already judged, not invented loose. `face.long` and `chin.long` stay out: the shape grid
+# (basecorner.tsv) already mixes those continuously.
+#
+# facet	control
+eye	eye.size
+eye	eye.width
+eye	eye.open
+eye	lid.top
+eye	lid.low
+eye	eye.tilt
+eye	eye.in.high
+eye	eye.apart
+eye	eye.high
+brow	brow.high
+brow	brow.in.high
+brow	brow.out.high
+brow	brow.tilt
+brow	brow.thin
+nose	nose.width
+nose	nose.long
+nose	nose.out
+nose	nose.tip
+chin	chin.width
+chin	chin.out
+cheek	cheek.width
+cheek	cheek.full
+cheek	jaw.width
+cheek	ear.close
+mouth	mouth.width
+mouth	lip.full
+mouth	lip.top.high
+mouth	lip.low.high
+mouth	mouth.corner
+mouth	lip.bow
+mouth	mouth.high
+#
+# facet	colour
+eye	iris
+mouth	lip
+look	shadow
+look	liner
+look	blush
+look	contour
+look	highlight
+skin	skin
+skin	nose
+#
+# The skin facet's own tones (no character has a `skin` colour row: all of them keep the
+# original's own skin, so each donor is given one here, the nose tinted to match it - a plain
+# light-to-deep run, in no order that ties it to any other facet).
+#
+# tone	donor	colour
+tone	rest	#f3d9bb
+tone	s	#e8c3a0
+tone	a	#d9a876
+tone	b	#c48e5c
+tone	c	#a9794f
+tone	d	#8a5a36
+tone	e	#6b4226
+tone	f	#4a2c18
