@@ -25,9 +25,12 @@ def one(table, word):
 
 
 def place(where):
-    """A folder of the person's the tables name, as data/place.tsv's `where` does."""
+    """A folder of the person's the tables name, as data/place.tsv's `where` does;
+    `reference` is the workspace's ext/phigal, where every original the characters come from is
+    kept (reference/README.md)."""
     home = Path(os.environ.get('USERPROFILE') or Path.home())
-    known = {'home': home, 'download': home / 'Downloads', 'document': home / 'Documents', 'desktop': home / 'Desktop', 'asset': HERE / 'asset'}
+    known = {'home': home, 'download': home / 'Downloads', 'document': home / 'Documents', 'desktop': home / 'Desktop', 'asset': HERE / 'asset',
+             'reference': HERE.parents[4] / 'ext' / 'phigal'}
     return known[where]
 
 

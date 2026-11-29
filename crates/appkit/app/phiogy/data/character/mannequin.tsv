@@ -9,7 +9,7 @@
 # chin's height and how far forward the face's front is (metres). `skin`: the colour both ways
 # are shown in (as seen). `nose`: how far the nose's tip, wings, base and bridge stand off the
 # head (mm). `lip`: how full the upper and lower lip are, as shares of each one's height.
-blend	download	MANNEQUIN-01-RIGGED-LS-LOOK-05.blend
+blend	reference	blend/MANNEQUIN-01-RIGGED-LS-LOOK-05.blend
 body	Female-Mannequin-Body-01.003
 align	1.7264	1.513	-0.103
 skin	#e5a5ab

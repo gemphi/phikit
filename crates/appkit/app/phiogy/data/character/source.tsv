@@ -13,7 +13,7 @@
 # the armature that carries the character. `face`: the bone its face
 # hangs on; a bone that shapes the mesh and stands under it is a bone
 # of the face. `head`: the bone the head itself follows.
-blend	download	LS-FEMALE-MODEL-FACE-01.blend
+blend	reference	blend/LS-FEMALE-MODEL-FACE-01.blend
 work	download	phiber/LS-CHARACTER
 rig	rig.
 face	ORG-face

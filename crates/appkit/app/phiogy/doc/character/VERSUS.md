@@ -6,12 +6,14 @@ each generated face beside its drawing are made by `py -3.13 -I script/character
 
 ## The originals (only read, never changed)
 
+All of them are in `gemphi/ext/phigal` (its README lists every file), copied from Downloads.
+
 | Original | Where | What it gives |
 |---|---|---|
-| `LS-FEMALE-MODEL-FACE-01.blend` | Downloads | the base: mesh, Rigify rig (1018 bones, 204 deform), materials, hair, clothes, jewels |
-| `LS-POSE-01-REF-INSPO (1).jpg` | Downloads | the runway drawing: the original's own face (01, S), D, and C in profile |
-| `Gemini_Generated_Image_eecxkqeecxkqeecx (2).jpg` | Downloads | the proposed look: E |
-| `MANNEQUIN-01-RIGGED-LS-LOOK-05.blend` | Downloads | the plain mannequin head for the second way (B) |
+| `LS-FEMALE-MODEL-FACE-01.blend` | `ext/phigal/blend` | the base: mesh, Rigify rig (1018 bones, 204 deform), materials, hair, clothes, jewels |
+| `LS-POSE-01-REF-INSPO.jpg` | `ext/phigal/drawing` | the runway drawing: the original's own face (01, S), D, and C in profile |
+| `Gemini_Generated_Image_eecxkqeecxkqeecx.jpg` | `ext/phigal/drawing` | the proposed look: E |
+| `MANNEQUIN-01-RIGGED-LS-LOOK-05.blend` | `ext/phigal/blend` | the plain mannequin head for the second way (B) |
 | - | - | A, B, F: no drawing on disk; made from the words in `variant.tsv` |
 
 ## Per character: original drawing -> generated files
