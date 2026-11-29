@@ -145,7 +145,9 @@ free	nose.long	0.8	1.2
 free	mouth.width	0.75	1.2
 free	mouth.high	-5	5
 free	lip.full	0.7	1.8
-free	lip.bow	-4	4
+free	lip.bow.peak	0	3	0
+free	lip.bow.dip	0	3	0
+free	lip.bow.at	5	12	8.5
 free	mouth.corner	-4	4
 free	lip.top.high	-5	5
 free	lip.low.high	-6	6
@@ -214,3 +216,103 @@ line	ls-face-01-e	l	750	681
 line	ls-face-01-e	l	775	651
 line	ls-face-01-e	l	800	616
 line	ls-face-01-e	l	820	566
+#
+# The lips' three curves as drawn: the upper border (the bow), the mouth line where the
+# lips meet, and the lower border - traced on each sketch's doubled grid, x then y. The fit
+# lays the model's own curves on them point by point (its borders off the seam loop, its
+# mouth line off the fold seen between the lips).
+#
+# curve	character	name	x	y
+curve	ls-face-01-s	upper	440	551.5
+curve	ls-face-01-s	upper	452.1	545.1
+curve	ls-face-01-s	upper	465	539.3
+curve	ls-face-01-s	upper	477.9	534.8
+curve	ls-face-01-s	upper	492	532.6
+curve	ls-face-01-s	upper	502.3	534.1
+curve	ls-face-01-s	upper	510	536.1
+curve	ls-face-01-s	upper	520.3	534.8
+curve	ls-face-01-s	upper	526.7	534.4
+curve	ls-face-01-s	upper	538.3	538
+curve	ls-face-01-s	upper	548.6	543.1
+curve	ls-face-01-s	upper	558.9	550.9
+curve	ls-face-01-s	upper	564	557.9
+curve	ls-face-01-s	line	440	551.5
+curve	ls-face-01-s	line	458.6	554
+curve	ls-face-01-s	line	477.9	556
+curve	ls-face-01-s	line	497.1	556.6
+curve	ls-face-01-s	line	516.4	556.6
+curve	ls-face-01-s	line	535.7	557.3
+curve	ls-face-01-s	line	555	557.9
+curve	ls-face-01-s	line	564	558.6
+curve	ls-face-01-s	lower	445.7	557.3
+curve	ls-face-01-s	lower	458.6	572
+curve	ls-face-01-s	lower	471.4	583
+curve	ls-face-01-s	lower	484.3	591
+curve	ls-face-01-s	lower	497.1	595
+curve	ls-face-01-s	lower	510	596
+curve	ls-face-01-s	lower	522.9	594.5
+curve	ls-face-01-s	lower	535.7	588
+curve	ls-face-01-s	lower	548.6	577
+curve	ls-face-01-s	lower	558.9	564
+curve	ls-face-01-d	upper	430.6	512.8
+curve	ls-face-01-d	upper	446.4	501.2
+curve	ls-face-01-d	upper	458.6	493.4
+curve	ls-face-01-d	upper	470.7	487.9
+curve	ls-face-01-d	upper	482.9	487.3
+curve	ls-face-01-d	upper	495	488.5
+curve	ls-face-01-d	upper	507.1	487.3
+curve	ls-face-01-d	upper	519.3	489.1
+curve	ls-face-01-d	upper	531.4	494.6
+curve	ls-face-01-d	upper	543.6	503.1
+curve	ls-face-01-d	upper	555.7	509.7
+curve	ls-face-01-d	upper	557.5	511.6
+curve	ls-face-01-d	line	440.4	515.8
+curve	ls-face-01-d	line	458.6	514
+curve	ls-face-01-d	line	482.9	514.6
+curve	ls-face-01-d	line	507.1	512.8
+curve	ls-face-01-d	line	531.4	512.2
+curve	ls-face-01-d	line	549.6	511
+curve	ls-face-01-d	line	557.5	511.6
+curve	ls-face-01-d	lower	446.4	527.3
+curve	ls-face-01-d	lower	458.6	537
+curve	ls-face-01-d	lower	470.7	543.1
+curve	ls-face-01-d	lower	482.9	546.1
+curve	ls-face-01-d	lower	495	547.4
+curve	ls-face-01-d	lower	507.1	546.8
+curve	ls-face-01-d	lower	519.3	543.1
+curve	ls-face-01-d	lower	531.4	537
+curve	ls-face-01-d	lower	543.6	528.5
+curve	ls-face-01-d	lower	553.3	520
+curve	ls-face-01-e	upper	380.3	667.9
+curve	ls-face-01-e	upper	398.6	654.4
+curve	ls-face-01-e	upper	417.9	642.8
+curve	ls-face-01-e	upper	437.1	632.2
+curve	ls-face-01-e	upper	454.5	625.4
+curve	ls-face-01-e	upper	468	629.3
+curve	ls-face-01-e	upper	483.4	634.1
+curve	ls-face-01-e	upper	495	636
+curve	ls-face-01-e	upper	506.6	630.2
+curve	ls-face-01-e	upper	520	625.4
+curve	ls-face-01-e	upper	533.6	631.2
+curve	ls-face-01-e	upper	552.9	642.8
+curve	ls-face-01-e	upper	572.2	652.4
+curve	ls-face-01-e	upper	591.4	660.1
+curve	ls-face-01-e	upper	598.2	664
+curve	ls-face-01-e	line	380	668
+curve	ls-face-01-e	line	420	672
+curve	ls-face-01-e	line	460	671
+curve	ls-face-01-e	line	495	669
+curve	ls-face-01-e	line	535	668
+curve	ls-face-01-e	line	575	666
+curve	ls-face-01-e	line	598	664
+curve	ls-face-01-e	lower	389	673.6
+curve	ls-face-01-e	lower	410	696.8
+curve	ls-face-01-e	lower	429.4	710.3
+curve	ls-face-01-e	lower	446.8	720
+curve	ls-face-01-e	lower	466	725.7
+curve	ls-face-01-e	lower	495	727.6
+curve	ls-face-01-e	lower	524	724.8
+curve	ls-face-01-e	lower	543.2	718
+curve	ls-face-01-e	lower	562.5	708.4
+curve	ls-face-01-e	lower	581.8	691
+curve	ls-face-01-e	lower	595.3	671.7

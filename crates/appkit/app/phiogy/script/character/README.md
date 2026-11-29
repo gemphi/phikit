@@ -78,6 +78,23 @@ Run from `crates/appkit/app/phiogy` (Blender is only a Python library,
    two minutes), compare again. The original stays untouched beside the
    corrected faces as the reference.
 
+## Two ways, always compared
+
+**A - the current way:** the base model's own face re-proportioned through its rig (steps
+above). It keeps the rig, the modeller's seams and the features' sculpted detail.
+
+**B - the mannequin way** (`py -3.13 -I script/character mannequin`, `data/character/mannequin.tsv`):
+the plain egg head of the newest mannequin file (`MANNEQUIN-01-RIGGED-LS-LOOK-05.blend`), set
+into the same frame, its outline fitted to the same drawn jaw lines with the same width profile;
+then every feature put on it as a form of its own, from the abstract to the detail - eye whites,
+irises and pupils inside the drawn lid curves, the upper lid's line, brows along the drawn brow
+points, a nose of five measured points, lips lofted between the three drawn lip curves. Each
+drawn point is cast back onto the head from the drawing's angle (A's fitted pose), so both ways
+share one camera and one grid.
+
+Each sketch gets a sheet in the work folder's `compare`: A, B and the sketch on top; A over the
+sketch, B over the sketch, and A over B below.
+
 ## What the overlays taught here
 
 Against the sketches the base was: eyes too large and twice too open,

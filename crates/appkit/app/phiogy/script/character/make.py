@@ -78,6 +78,7 @@ def make():
     for one in source['part']:
         part.level(thing[one['key']], one['level'])
     part.zones(thing['skin'])
+    morph.lip_border(thing['skin'])
     thing['hat'] = hat.build(bpy.context.scene)
     source['part'].append({'folder': 'clothing', 'file': 'hat', 'key': 'hat', 'level': '0', 'object': 'hat'})
     own = [one for one in source['part'] if one['file'] == 'face']

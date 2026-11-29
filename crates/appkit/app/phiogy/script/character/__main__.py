@@ -10,6 +10,8 @@ Steps, in order (each reads `data/character/*.tsv`):
     make     every character of `variant.tsv`: its face shaped from the original's
              mesh, written as USD into `asset/character`, with pictures to choose by
     fit      each sketch's pose and the face controls found from its landmarks (fit.tsv)
+    mannequin  the other way: the mannequin's plain head with the features put on it by
+             measure, shown beside the current way for each sketch (work folder's compare)
     overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
 
 The person's own file is only read.
@@ -26,6 +28,7 @@ STEP = {
     'make': ('make', 'make'),
     'overlay': ('overlay', 'overlay'),
     'fit': ('fit', 'fit'),
+    'mannequin': ('mannequin', 'mannequin'),
 }
 
 

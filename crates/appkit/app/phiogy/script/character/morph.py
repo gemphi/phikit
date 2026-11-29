@@ -117,6 +117,49 @@ def widened(point, held, values):
     return out
 
 
+# The upper lip's bow (Cupid's bow): the rig has a bone only at the lip's middle and halfway
+# to the corner, so the M of two peaks and a dip between is made on the skin itself, along
+# the modeller's lip border (the seam loop): `lip.bow.peak` raises the border at the two peaks
+# (mm), `lip.bow.dip` lowers it at the middle (mm), `lip.bow.at` is how far out the peaks are
+# (mm). A point moves by how near it is to the border, nothing below the mouth line.
+_lip = {}
+
+
+def lip_border(skin):
+    """The upper lip's border at rest, by distance from the middle ((|x|, z) pairs, sorted), and
+    the mouth line's height (the corners'), from the seam loop round the lips; read once."""
+    if 'upper' not in _lip:
+        world = skin.matrix_world
+        loop = {v for e in skin.data.edges if e.use_seam for v in e.vertices}
+        ring = [world @ skin.data.vertices[v].co for v in loop]
+        corner = sum(p.z for p in sorted(ring, key=lambda p: -abs(p.x))[:2]) / 2
+        upper = sorted((abs(p.x), p.z) for p in ring if p.z > corner + 0.0005)
+        _lip.update(upper=upper, line=corner, corner=max(abs(p.x) for p in ring))
+    return _lip
+
+
+def bowed(rest, point, values):
+    """A point with the lip's bow put on it, judged by where it stood at rest."""
+    peak, dip = values.get('lip.bow.peak', 0.0), values.get('lip.bow.dip', 0.0)
+    if (not peak and not dip) or 'upper' not in _lip or abs(rest.x) > _lip['corner'] + 0.002:
+        return point
+    upper, line = _lip['upper'], _lip['line']
+    xs = [x for x, _ in upper]
+    border = upper[0][1] if abs(rest.x) <= xs[0] else upper[-1][1] if abs(rest.x) >= xs[-1] else next(
+        z0 + (z1 - z0) * (abs(rest.x) - x0) / (x1 - x0) for (x0, z0), (x1, z1) in zip(upper, upper[1:]) if x0 <= abs(rest.x) <= x1)
+    if rest.z <= line:
+        return point
+    ease = lambda a, b, v: 0.0 if v <= a else 1.0 if v >= b else ((v - a) / (b - a)) ** 2 * (3 - 2 * (v - a) / (b - a))
+    near = ease(line, border, rest.z) if rest.z <= border else 1.0 - ease(border, border + 0.004, rest.z)
+    if not near:
+        return point
+    at = values.get('lip.bow.at', 8.5) / 1000
+    bell = lambda d, w: math.exp(-(d / w) ** 2)
+    out = point.copy()
+    out.z += near * (peak * bell(abs(rest.x) - at, 0.0035) - dip * bell(rest.x, 0.003)) / 1000
+    return out
+
+
 def keyed(part, name, moved, values=None):
     """Keep a part's shape under those bones as a shape key of that name; say how far its furthest point went."""
     if part.data.shape_keys is None:
@@ -136,7 +179,10 @@ def keyed(part, name, moved, values=None):
         for b, w in held:
             at += (moved[b] @ vertex.co if b in moved else vertex.co) * (w / total)
         if values:
-            at = world.inverted() @ widened(world @ at, held, values)
+            at = widened(world @ at, held, values)
+            if part.name == 'skin':
+                at = bowed(world @ vertex.co, at, values)
+            at = world.inverted() @ at
         if (at - vertex.co).length < 1e-9:
             continue
         furthest = max(furthest, (at - vertex.co).length)

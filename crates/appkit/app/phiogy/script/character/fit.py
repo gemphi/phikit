@@ -42,12 +42,41 @@ def project(mark, keys, point, pose, seen=None, moved=None, values=None):
         on = (seen or {}).get(base)
         if on is not None:
             side = on['.r' if key.endswith('.r') else '.l']
-            p = sum((morph.widened(carried(co, held, moved or {}), held, values or {}) for co, held in side), Vector()) / len(side)
+            p = sum((shaped_point(co, held, moved, values) for co, held in side), Vector()) / len(side)
         else:
             p = mark[bone_of(key, point[base])]
         p = turn @ p
         out.append((scale * p.x + x, -scale * p.z + y))
     return np.array(out)
+
+
+def shaped_point(co, held, moved, values):
+    """A point of the skin as a character's face puts it: carried by its bones, its outline
+    widened, its lip bowed."""
+    return morph.bowed(co, morph.widened(carried(co, held, moved or {}), held, values or {}), values or {})
+
+
+def lip_curves(skin):
+    """The model's lip borders at rest, off the modeller's seam loop round the lips: the upper
+    border's points and the lower's, each (point, weights)."""
+    group = {g.index: g.name.removeprefix('DEF-') for g in skin.vertex_groups if g.name.startswith('DEF-')}
+    world = skin.matrix_world
+    loop = {v for e in skin.data.edges if e.use_seam for v in e.vertices}
+    ring = [(world @ skin.data.vertices[v].co, {group[g.group]: g.weight for g in skin.data.vertices[v].groups if g.group in group and g.weight > 1e-4}) for v in loop]
+    line = morph.lip_border(skin)['line']
+    return {'upper': [one for one in ring if one[0].z > line + 0.0005], 'lower': [one for one in ring if one[0].z < line - 0.0005]}
+
+
+def mouth_line(segments, skin):
+    """The model's mouth line: the visible fold where the lips meet, from the outline's edges
+    between the corners, within 3 mm of the corners' height."""
+    lip = morph.lip_border(skin)
+    out = []
+    for one, two in segments:
+        for co, held in (one, two):
+            if abs(co.x) < lip['corner'] - 0.002 and abs(co.z - lip['line']) < 0.003:
+                out.append((co, held))
+    return out
 
 
 def carried(co, held, moved):
@@ -218,7 +247,12 @@ def fit():
     rows = table.rows('landmark')
     point = {row[0]: row[1] for row in table.of(rows, 'point')}
     on = {row[0]: row[2] for row in table.of(rows, 'point') if len(row) > 2}
-    free = [(c, float(a), float(b)) for c, a, b in table.of(rows, 'free')]
+    # A control's bounds, and where it rests (1 for a factor, 0 for a move, else as written).
+    free = [(row[0], float(row[1]), float(row[2])) for row in table.of(rows, 'free')]
+    resting = {row[0]: float(row[3]) if len(row) > 3 else (1.0 if float(row[1]) > 0 else 0.0) for row in table.of(rows, 'free')}
+    skin = bpy.data.objects['skin']
+    morph.lip_border(skin)
+    lips = lip_curves(skin)
     base = face.landmark(rig, face.of_face(rig, source['face']))
     offset = seen_on(rig, base, point, on)
     lines = ['# Written by script/character fit from landmark.tsv: each sketch\'s pose and the',
@@ -239,6 +273,27 @@ def fit():
 
         drawn = {side: sorted((float(y), float(x)) for char, s, y, x in table.of(rows, 'line') if char == who and s == side) for side in ('l', 'r')}
         outline = {'l': [], 'r': []}
+        # The lips' three curves as drawn (`curve` rows: upper border, mouth line, lower
+        # border; x then y), and the model's own: its borders off the seam loop, its mouth line
+        # off the fold seen between the lips (found once the drawing's angle is known).
+        curve = {name: sorted((float(x), float(y)) for char, n, x, y in table.of(rows, 'curve') if char == who and n == name) for name in ('upper', 'line', 'lower')}
+        model_curve = {'upper': lips['upper'], 'lower': lips['lower'], 'line': []}
+
+        def curve_miss(p, values, moved):
+            """Each lip curve of the model against the drawn one: each model point's miss in
+            height, the drawn curve read where the model's point falls across."""
+            turn = rotation(*p[:3])
+            out = []
+            for name, run in model_curve.items():
+                drawn_ = curve[name]
+                for co, held in run:
+                    q = turn @ shaped_point(co, held, moved, values)
+                    u, v = p[3] * q.x + p[4], -p[3] * q.z + p[5]
+                    if not drawn_ or not (drawn_[0][0] <= u <= drawn_[-1][0]):
+                        out.append(0.0)
+                        continue
+                    out.append(2.0 * (v - float(np.interp(u, [a for a, _ in drawn_], [b for _, b in drawn_]))))
+            return np.array(out)
 
         def outline_miss(p, values, moved):
             """The model's jaw line against the drawn one, height by height: each point's miss
@@ -260,7 +315,7 @@ def fit():
         def pose_miss(p, values=own):
             moved, mark = morph.shaped(base, values)
             near = ((project(mark, keys, point, p, offset, moved, values) - target) * mask).ravel()
-            return np.concatenate([near, outline_miss(p, values, moved)])
+            return np.concatenate([near, outline_miss(p, values, moved), curve_miss(p, values, moved)])
 
         p0 = start[:]
         moved0, mark0 = morph.shaped(base, own)
@@ -276,16 +331,20 @@ def fit():
         found = contour.jaw(segments, heights, 1.572)
         outline['l'] = [(co, held) for _, co, held in found.get(1, [])]
         outline['r'] = [(co, held) for _, co, held in found.get(-1, [])]
-        print('outline %s: %d edges seen, %d points down the left, %d down the right' % (who, len(segments), len(outline['l']), len(outline['r'])))
+        model_curve['line'] = mouth_line(segments, skin)
+        print('outline %s: %d edges seen, %d points down the left, %d down the right; lips: %d upper, %d mouth line, %d lower'
+              % (who, len(segments), len(outline['l']), len(outline['r']), len(model_curve['upper']), len(model_curve['line']), len(model_curve['lower'])))
+        n_near, n_jaw = len(keys) * 2, len(outline['l']) + len(outline['r'])
         miss = pose_miss(pose)
-        before = np.sqrt((miss[:len(keys) * 2].reshape(-1, 2) ** 2).sum(axis=1)).mean()
-        line_before = np.abs(miss[len(keys) * 2:]).mean() if len(miss) > len(keys) * 2 else 0.0
+        before = np.sqrt((miss[:n_near].reshape(-1, 2) ** 2).sum(axis=1)).mean()
+        line_before = np.abs(miss[n_near:n_near + n_jaw]).mean() if n_jaw else 0.0
+        lip_before = np.abs(miss[n_near + n_jaw:]).mean() / 2 if len(miss) > n_near + n_jaw else 0.0
         name = [c for c, _, _ in free]
-        cstart = [own.get(c, 1.0 if bound_low > 0 else 0.0) for c, bound_low, _ in free]
+        cstart = [own.get(c, resting[c]) for c, _, _ in free]
         lowc = [a for _, a, _ in free]
         highc = [b for _, _, b in free]
         spread = np.array([b - a for _, a, b in free])
-        rest = np.array([1.0 if a > 0 else 0.0 for _, a, _ in free])
+        rest = np.array([resting[c] for c, _, _ in free])
 
         def whole_miss(q):
             values = {**own, **dict(zip(name, q[6:]))}
@@ -301,16 +360,17 @@ def fit():
         both, _ = solve(whole_miss, list(first), lowp + lowc, highp + highc, rounds=80)
         values = {**own, **dict(zip(name, both[6:]))}
         whole = pose_miss(both[:6], values)
-        after_miss = whole[:len(keys) * 2].reshape(-1, 2)
+        after_miss = whole[:n_near].reshape(-1, 2)
         after = np.sqrt((after_miss ** 2).sum(axis=1)).mean()
-        line_after = np.abs(whole[len(keys) * 2:]).mean() if len(whole) > len(keys) * 2 else 0.0
+        line_after = np.abs(whole[n_near:n_near + n_jaw]).mean() if n_jaw else 0.0
+        lip_after = np.abs(whole[n_near + n_jaw:]).mean() / 2 if len(whole) > n_near + n_jaw else 0.0
         yaw, pitch, roll, scale, x, y = both[:6]
         lines.append('pose\t%s\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f' % (who, yaw, pitch, roll, scale, x, y))
         for c, v in zip(name, both[6:]):
             lines.append('set\t%s\t%s\t%.3f' % (who, c, v))
-        lines.append('error\t%s\t%.1f\t%.1f\t%.1f\t%.1f' % (who, before, after, line_before, line_after))
+        lines.append('error\t%s\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f' % (who, before, after, line_before, line_after, lip_before, lip_after))
         worst = sorted(zip(keys, np.sqrt((after_miss ** 2).sum(axis=1))), key=lambda k: -k[1])[:4]
-        print('fit %s: turned %.1f, nodding %.1f, leaning %.1f; mean miss %.1f -> %.1f, jaw line %.1f -> %.1f (of a crop 1000 wide); worst %s'
-              % (who, yaw, pitch, roll, before, after, line_before, line_after, ', '.join('%s %.0f' % w for w in worst)))
+        print('fit %s: turned %.1f, nodding %.1f, leaning %.1f; mean miss %.1f -> %.1f, jaw line %.1f -> %.1f, lip curves %.1f -> %.1f (of a crop 1000 wide); worst %s'
+              % (who, yaw, pitch, roll, before, after, line_before, line_after, lip_before, lip_after, ', '.join('%s %.0f' % w for w in worst)))
         print('    ' + ', '.join('%s %.2f' % (c, v) for c, v in zip(name, both[6:])))
     (table.DATA / 'fit.tsv').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
