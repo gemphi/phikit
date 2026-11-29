@@ -34,6 +34,8 @@ def scores(folder):
                     out[cell[1]]['lips'] = cell[7]
                 if len(cell) >= 10:
                     out[cell[1]]['hair'] = cell[9]
+                if len(cell) >= 12:
+                    out[cell[1]]['lids'] = cell[11]
     mq = folder / 'compare' / 'score.tsv'
     if mq.exists():
         for line in mq.read_text(encoding='utf-8').splitlines():

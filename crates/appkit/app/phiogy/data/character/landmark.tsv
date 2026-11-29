@@ -349,3 +349,94 @@ hair	ls-face-01-d	r	530	330
 hair	ls-face-01-d	l	400	660
 hair	ls-face-01-d	l	450	665
 hair	ls-face-01-d	l	480	668
+#
+# The lids as drawn: each eye's opening traced on its own doubled grid, the upper lid's
+# edge and the lower's, corner to corner: the character, the side (l the model's left, the
+# right of the picture), upper or lower, x then y. The fit lays the skin's own opening round
+# each eye on them.
+#
+# eyelid	character	side	lid	x	y
+eyelid	ls-face-01-s	r	upper	397.9	365.7
+eyelid	ls-face-01-s	r	upper	405	363.6
+eyelid	ls-face-01-s	r	upper	419.3	362.9
+eyelid	ls-face-01-s	r	upper	433.6	364.3
+eyelid	ls-face-01-s	r	upper	447.9	368.6
+eyelid	ls-face-01-s	r	upper	458.6	375
+eyelid	ls-face-01-s	r	upper	464.3	382.1
+eyelid	ls-face-01-s	r	lower	397.9	365.7
+eyelid	ls-face-01-s	r	lower	405	373.6
+eyelid	ls-face-01-s	r	lower	419.3	379.3
+eyelid	ls-face-01-s	r	lower	433.6	380
+eyelid	ls-face-01-s	r	lower	447.9	383.6
+eyelid	ls-face-01-s	r	lower	462	383.6
+eyelid	ls-face-01-s	r	lower	464.3	382.1
+eyelid	ls-face-01-s	l	upper	553.5	399
+eyelid	ls-face-01-s	l	upper	570	380.5
+eyelid	ls-face-01-s	l	upper	585	376.8
+eyelid	ls-face-01-s	l	upper	600	375.3
+eyelid	ls-face-01-s	l	upper	615	374.9
+eyelid	ls-face-01-s	l	upper	626	379.8
+eyelid	ls-face-01-s	l	upper	627	383.5
+eyelid	ls-face-01-s	l	lower	553.5	399
+eyelid	ls-face-01-s	l	lower	562.5	394.8
+eyelid	ls-face-01-s	l	lower	577.5	394
+eyelid	ls-face-01-s	l	lower	592.5	394
+eyelid	ls-face-01-s	l	lower	607.5	393
+eyelid	ls-face-01-s	l	lower	622.5	388
+eyelid	ls-face-01-s	l	lower	627	383.5
+eyelid	ls-face-01-d	r	upper	372.9	357.6
+eyelid	ls-face-01-d	r	upper	379.3	353.8
+eyelid	ls-face-01-d	r	upper	388.9	349.9
+eyelid	ls-face-01-d	r	upper	401.8	348
+eyelid	ls-face-01-d	r	upper	414.6	348.6
+eyelid	ls-face-01-d	r	upper	427.5	351.2
+eyelid	ls-face-01-d	r	upper	435.8	360.2
+eyelid	ls-face-01-d	r	lower	372.9	357.6
+eyelid	ls-face-01-d	r	lower	379.3	360.2
+eyelid	ls-face-01-d	r	lower	392.1	364.1
+eyelid	ls-face-01-d	r	lower	405	360.2
+eyelid	ls-face-01-d	r	lower	417.8	361.5
+eyelid	ls-face-01-d	r	lower	430.7	360.8
+eyelid	ls-face-01-d	r	lower	435.8	360.2
+eyelid	ls-face-01-d	l	upper	535.4	350.2
+eyelid	ls-face-01-d	l	upper	545.7	341.2
+eyelid	ls-face-01-d	l	upper	558.6	338
+eyelid	ls-face-01-d	l	upper	571.4	336.1
+eyelid	ls-face-01-d	l	upper	584.3	336.7
+eyelid	ls-face-01-d	l	upper	595.8	339.3
+eyelid	ls-face-01-d	l	upper	601	340.6
+eyelid	ls-face-01-d	l	lower	535.4	350.2
+eyelid	ls-face-01-d	l	lower	545.7	353.4
+eyelid	ls-face-01-d	l	lower	558.6	354.7
+eyelid	ls-face-01-d	l	lower	571.4	352.8
+eyelid	ls-face-01-d	l	lower	584.3	350.2
+eyelid	ls-face-01-d	l	lower	595.8	344.4
+eyelid	ls-face-01-d	l	lower	601	340.6
+eyelid	ls-face-01-e	r	upper	288.5	371.2
+eyelid	ls-face-01-e	r	upper	300.7	365.8
+eyelid	ls-face-01-e	r	upper	321	363.7
+eyelid	ls-face-01-e	r	upper	348.2	363.7
+eyelid	ls-face-01-e	r	upper	375.3	368.5
+eyelid	ls-face-01-e	r	upper	393	379.3
+eyelid	ls-face-01-e	r	upper	398.4	387.5
+eyelid	ls-face-01-e	r	lower	288.5	371.2
+eyelid	ls-face-01-e	r	lower	300.7	379.3
+eyelid	ls-face-01-e	r	lower	321	390.2
+eyelid	ls-face-01-e	r	lower	341.4	393.6
+eyelid	ls-face-01-e	r	lower	368.5	392.2
+eyelid	ls-face-01-e	r	lower	393	390.2
+eyelid	ls-face-01-e	r	lower	398.4	387.5
+eyelid	ls-face-01-e	l	upper	582.4	389.3
+eyelid	ls-face-01-e	l	upper	594.6	375.7
+eyelid	ls-face-01-e	l	upper	615	368.9
+eyelid	ls-face-01-e	l	upper	642.1	364.9
+eyelid	ls-face-01-e	l	upper	669.3	363.5
+eyelid	ls-face-01-e	l	upper	688.2	366.2
+eyelid	ls-face-01-e	l	upper	693.7	370.3
+eyelid	ls-face-01-e	l	lower	582.4	389.3
+eyelid	ls-face-01-e	l	lower	594.6	390.6
+eyelid	ls-face-01-e	l	lower	615	392
+eyelid	ls-face-01-e	l	lower	642.1	390.6
+eyelid	ls-face-01-e	l	lower	669.3	385.2
+eyelid	ls-face-01-e	l	lower	688.2	378.4
+eyelid	ls-face-01-e	l	lower	693.7	370.3

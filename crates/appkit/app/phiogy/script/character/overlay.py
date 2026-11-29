@@ -121,6 +121,10 @@ def overlay():
             for side in ('l', 'r'):
                 run = sorted((float(y), float(x)) for char, s, y, x in table.of(table.rows('landmark'), 'hair') if char == key and s == side)
                 lines_.append(((255, 200, 0), [(a * x + bx_, a * y + by_) for y, x in run]))
+            for side in ('l', 'r'):
+                for lid_ in ('upper', 'lower'):
+                    run = sorted((float(x), float(y)) for char, s, n, x, y in table.of(table.rows('landmark'), 'eyelid') if char == key and s == side and n == lid_)
+                    lines_.append(((255, 200, 0), [(a * x + bx_, a * y + by_) for x, y in run]))
             for name_ in ('upper', 'line', 'lower'):
                 run = sorted((float(x), float(y)) for char, n, x, y in table.of(table.rows('landmark'), 'curve') if char == key and n == name_)
                 lines_.append(((255, 200, 0), [(a * x + bx_, a * y + by_) for x, y in run]))

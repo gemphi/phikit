@@ -86,6 +86,49 @@ def hair_edge(obj, heights):
     return out
 
 
+def lid_curves(skin):
+    """The model's lid curves at rest, as seen from the front: across each eye, a 1 mm band at a
+    time, the skin's edge where it meets the eyeball above the eye's middle (the upper lid) and
+    below it (the lower), on the finished surface, the eyeball measured from its own mesh. (The
+    skin's open edges lie at the back of the sockets, not at the lids.) Per side ('l' the model's
+    left), each (point, weights)."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    shown = skin.evaluated_get(graph)
+    made = shown.to_mesh()
+    group = {g.index: g.name.removeprefix('DEF-') for g in skin.vertex_groups if g.name.startswith('DEF-')}
+    every = [(shown.matrix_world @ v.co, {group[g.group]: g.weight for g in v.groups if g.group in group and g.weight > 1e-4}) for v in made.vertices]
+    shown.to_mesh_clear()
+    out = {}
+    for side, ball_name in (('l', 'eye_l'), ('r', 'eye_r')):
+        ball = bpy.data.objects[ball_name].evaluated_get(graph)
+        ball_mesh = ball.to_mesh()
+        pts = [ball.matrix_world @ v.co for v in ball_mesh.vertices]
+        ball.to_mesh_clear()
+        low = Vector([min(p[i] for p in pts) for i in range(3)])
+        high = Vector([max(p[i] for p in pts) for i in range(3)])
+        c, r = (low + high) / 2, (high.x - low.x) / 2
+        near = [one for one in every if abs(one[0].x - c.x) < r * 1.1 and abs(one[0].z - c.z) < r and one[0].y < c.y]
+        curves = {'upper': [], 'lower': []}
+        steps = int(2 * r * 1.0 / 0.001)
+        for k in range(steps + 1):
+            x = c.x - r * 1.0 + k * 0.001
+            band = [one for one in near if abs(one[0].x - x) < 0.0006]
+            over = []
+            for co, held in band:
+                dx, dz = co.x - c.x, co.z - c.z
+                inside = r * r - dx * dx - dz * dz
+                if inside <= 0 or co.y < c.y - math.sqrt(inside) + 0.0003:
+                    over.append((co, held))
+            above = [one for one in over if one[0].z > c.z]
+            below = [one for one in over if one[0].z < c.z]
+            if above and below:
+                curves['upper'].append(min(above, key=lambda one: one[0].z))
+                curves['lower'].append(max(below, key=lambda one: one[0].z))
+        # Every fourth: the curve's shape, without outweighing every other measure.
+        out[side] = {n: run[::4] for n, run in curves.items()}
+    return out
+
+
 def mouth_line(segments, skin):
     """The model's mouth line: the visible fold where the lips meet, from the outline's edges
     between the corners, within 3 mm of the corners' height."""
@@ -272,6 +315,8 @@ def fit():
     skin = bpy.data.objects['skin']
     morph.lip_border(skin)
     lips = lip_curves(skin)
+    lids = lid_curves(skin)
+    print('lids: %s' % ', '.join('%s %d upper %d lower' % (s_, len(c['upper']), len(c['lower'])) for s_, c in lids.items()))
     base = face.landmark(rig, face.of_face(rig, source['face']))
     offset = seen_on(rig, base, point, on)
     lines = ['# Written by script/character fit from landmark.tsv: each sketch\'s pose and the',
@@ -320,6 +365,26 @@ def fit():
                     out.append(u - float(np.interp(v, [a for a, _ in line], [b for _, b in line])))
             return np.array(out)
 
+        # The lids as drawn (`eyelid` rows: side, upper or lower, x then y), against the skin's
+        # own opening round each eye.
+        lid_drawn = {(s_, n): sorted((float(x), float(y)) for char, s_2, n2, x, y in table.of(rows, 'eyelid') if char == who and s_2 == s_ and n2 == n)
+                     for s_ in ('l', 'r') for n in ('upper', 'lower')}
+
+        def lid_miss(p, values, moved):
+            turn = rotation(*p[:3])
+            out = []
+            for side, curves in lids.items():
+                for n, run in curves.items():
+                    drawn_ = lid_drawn.get((side, n), [])
+                    for co, held in run:
+                        q = turn @ shaped_point(co, held, moved, values)
+                        u, v = p[3] * q.x + p[4], -p[3] * q.z + p[5]
+                        if not drawn_ or not (drawn_[0][0] <= u <= drawn_[-1][0]):
+                            out.append(0.0)
+                            continue
+                        out.append(1.0 * (v - float(np.interp(u, [a for a, _ in drawn_], [b for _, b in drawn_]))))
+            return np.array(out)
+
         def curve_miss(p, values, moved):
             """Each lip curve of the model against the drawn one: each model point's miss in
             height, the drawn curve read where the model's point falls across."""
@@ -357,7 +422,7 @@ def fit():
             moved, mark = morph.shaped(base, values)
             near = ((project(mark, keys, point, p, offset, moved, values) - target) * mask).ravel()
             # The hair is fitted last and alone: it never moves the head or the face.
-            return np.concatenate([near, outline_miss(p, values, moved), curve_miss(p, values, moved), hair_miss(p, values, moved) * hair_on[0]])
+            return np.concatenate([near, outline_miss(p, values, moved), curve_miss(p, values, moved), lid_miss(p, values, moved), hair_miss(p, values, moved) * hair_on[0]])
 
         p0 = start[:]
         moved0, mark0 = morph.shaped(base, own)
@@ -378,18 +443,19 @@ def fit():
               % (who, len(segments), len(outline['l']), len(outline['r']), len(model_curve['upper']), len(model_curve['line']), len(model_curve['lower'])))
         n_near, n_jaw = len(keys) * 2, len(outline['l']) + len(outline['r'])
         n_lip = sum(len(run) for run in model_curve.values())
+        n_lid = sum(len(run) for curves in lids.values() for run in curves.values())
 
         def parts(m):
-            """A miss split into its kinds: landmarks, jaw line, lip curves, hair edge."""
-            cut = [n_near, n_near + n_jaw, n_near + n_jaw + n_lip]
+            """A miss split into its kinds: landmarks, jaw line, lip curves, lid curves, hair edge."""
+            cut = [n_near, n_near + n_jaw, n_near + n_jaw + n_lip, n_near + n_jaw + n_lip + n_lid]
             land = np.sqrt((m[:cut[0]].reshape(-1, 2) ** 2).sum(axis=1)).mean()
             mean = lambda a, k=1.0: float(np.abs(a).mean()) / k if len(a) else 0.0
-            return land, mean(m[cut[0]:cut[1]]), mean(m[cut[1]:cut[2]], 2.0), mean(m[cut[2]:])
+            return land, mean(m[cut[0]:cut[1]]), mean(m[cut[1]:cut[2]], 2.0), mean(m[cut[2]:cut[3]]), mean(m[cut[3]:])
 
         hair_on[0] = 1.0  # measured from the start, fitted only at the end
         miss = pose_miss(pose)
         hair_on[0] = 0.0
-        before, line_before, lip_before, hair_before = parts(miss)
+        before, line_before, lip_before, lid_before, hair_before = parts(miss)
         name = [c for c, _, _ in free]
         cstart = [own.get(c, resting[c]) for c, _, _ in free]
         lowc = [a for _, a, _ in free]
@@ -419,14 +485,14 @@ def fit():
         values = {**own, **dict(zip(name, both[6:]))}
         whole = pose_miss(both[:6], values)
         after_miss = whole[:n_near].reshape(-1, 2)
-        after, line_after, lip_after, hair_after = parts(whole)
+        after, line_after, lip_after, lid_after, hair_after = parts(whole)
         yaw, pitch, roll, scale, x, y = both[:6]
         lines.append('pose\t%s\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f' % (who, yaw, pitch, roll, scale, x, y))
         for c, v in zip(name, both[6:]):
             lines.append('set\t%s\t%s\t%.3f' % (who, c, v))
-        lines.append('error\t%s\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f' % (who, before, after, line_before, line_after, lip_before, lip_after, hair_before, hair_after))
+        lines.append('error\t%s\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f\t%.1f' % (who, before, after, line_before, line_after, lip_before, lip_after, hair_before, hair_after, lid_before, lid_after))
         worst = sorted(zip(keys, np.sqrt((after_miss ** 2).sum(axis=1))), key=lambda k: -k[1])[:4]
-        print('fit %s: turned %.1f, nodding %.1f, leaning %.1f; mean miss %.1f -> %.1f, jaw line %.1f -> %.1f, lip curves %.1f -> %.1f, hair %.1f -> %.1f (of a crop 1000 wide); worst %s'
-              % (who, yaw, pitch, roll, before, after, line_before, line_after, lip_before, lip_after, hair_before, hair_after, ', '.join('%s %.0f' % w for w in worst)))
+        print('fit %s: turned %.1f, nodding %.1f, leaning %.1f; mean miss %.1f -> %.1f, jaw line %.1f -> %.1f, lip curves %.1f -> %.1f, lid curves %.1f -> %.1f, hair %.1f -> %.1f (of a crop 1000 wide); worst %s'
+              % (who, yaw, pitch, roll, before, after, line_before, line_after, lip_before, lip_after, lid_before, lid_after, hair_before, hair_after, ', '.join('%s %.0f' % w for w in worst)))
         print('    ' + ', '.join('%s %.2f' % (c, v) for c, v in zip(name, both[6:])))
     (table.DATA / 'fit.tsv').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
