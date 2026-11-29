@@ -4,20 +4,26 @@
 use std::rc::Rc;
 
 use super::PStage;
-use crate::pui::core::light::{label, surface};
+use crate::pui::core::light::{label, pane, surface};
 use crate::pui::core::{PEvent, PLight, PPaint, PPoint, PRect, show};
 use crate::pui::window::PModal;
 use crate::pui::window::{PDeed, PFrame, PGrip, PLevel, PPanel, PSlot};
 use crate::theme::PTheme;
 
+/// The region of a host that is over its page, as an app's data names
+/// it.
+pub const HEADER: &str = "header";
 /// The theme's tokens for the ground of a part of the body: how far
-/// inside the part it stands, and how round it is.
+/// inside the part it stands, how round it is, and whether it is a pane
+/// (glass, where the look has glass): more than nothing says it is.
 pub const INSET: &str = "part.inset";
 pub const RADIUS: &str = "part.radius";
+pub const GLASS: &str = "part.glass";
 
-/// The theme's token for how much of its way a modal slides in a frame.
-/// A theme without it has modals stand where they are at once.
-pub const STEP: &str = "modal.step";
+/// The theme's token for how long a modal takes to slide all its way
+/// (milliseconds), however fast the window draws. A theme without it has
+/// modals stand where they are at once.
+pub const TIME: &str = "modal.time";
 
 /// How the window's modals slide: the one that is open comes in from
 /// the window's edge, and the one that was closed goes out the same
@@ -32,6 +38,10 @@ pub struct PSlide {
     out: f32,
     /// The modal that is going, where it stood, and how far out it is.
     gone: Option<(String, PPanel, f32)>,
+    /// What each view that watches something saw when last asked.
+    seen: Vec<Option<u64>>,
+    /// When a slide last took a step: how far the next goes is how long ago that was.
+    last: Option<web_time::Instant>,
 }
 
 /// Of the places a point is in, the smallest: a button on a row, not
@@ -52,12 +62,33 @@ impl PStage {
         if turned {
             self.lay(self.size, self.mode);
         }
-        // What slides goes a step further.
-        let step = self.theme.size(STEP).unwrap_or(1.0);
+        // What slides goes as far as the time since its last step allows.
         let moving = self.slide.out > 0.0 || self.slide.gone.is_some();
+        let now = web_time::Instant::now();
+        let since = self.slide.last.replace(now).map_or(0.0, |at| now.duration_since(at).as_secs_f32() * 1000.0);
+        let step = match self.theme.size(TIME) {
+            Some(time) if time > 0.0 => (since / time).min(1.0),
+            _ => 1.0,
+        };
+        self.slide.last = Some(now).filter(|_| moving);
         self.slide.out = (self.slide.out - step).max(0.0);
         self.slide.gone = self.slide.gone.take().map(|(name, panel, out)| (name, panel, out + step)).filter(|(.., out)| *out < 1.0);
         busy || turned || moving
+    }
+
+    /// Whether any view watches something outside it (`PView::beat`).
+    pub fn beat(&self) -> bool {
+        self.content.iter().any(|(_, view)| view.beat().is_some())
+    }
+
+    /// Ask every view what it watches, and the app for the rows of its
+    /// bar. `true` when anything is other than the last time this was
+    /// asked: the window is then to be drawn again.
+    pub fn turned(&mut self) -> bool {
+        let seen: Vec<Option<u64>> = self.content.iter().map(|(_, view)| view.beat()).collect();
+        let rail = self.fresh();
+        rail.then(|| self.lay(self.size, self.mode));
+        std::mem::replace(&mut self.slide.seen, seen.clone()) != seen || rail
     }
 
     /// Ask the app for the rows it adds to the bar. `true` when they
@@ -66,10 +97,12 @@ impl PStage {
         // Another modal than before: the one that was open goes out
         // from where it is, and the one that is open now comes in.
         let now = self.window.modal().map(str::to_string);
-        if self.slide.lively && self.theme.size(STEP).is_some() && now != self.slide.name {
+        if self.slide.lively && self.theme.size(TIME).is_some() && now != self.slide.name {
             let was = self.slide.name.take().zip(self.panel);
             self.slide.gone = was.map(|(name, panel)| (name, panel, self.slide.out));
             self.slide.out = now.as_ref().map_or(0.0, |_| 1.0);
+            // It begins now: the time before was not the slide's.
+            self.slide.last = Some(web_time::Instant::now());
         }
         self.slide.name = now;
         let live = self.rail.as_ref().map(|rail| rail()).unwrap_or_default();
@@ -86,7 +119,7 @@ impl PStage {
         let over = self.caption.mark(&self.frame, &self.activity, self.theme.as_ref()).contains(at);
         // Over the window's own furniture, and over what a part says
         // can be pressed.
-        let hand = self.pressed();
+        let hand = self.drawn();
         let spot = |point: Option<PPoint>| point.map(|point| (self.spot.iter().position(|(rect, _)| rect.contains(point)), least(&hand, point)));
         let turned = spot(self.over).unwrap_or_default() != spot(Some(at)).unwrap_or_default();
         self.over = Some(at);
@@ -101,20 +134,33 @@ impl PStage {
             true => 1,
             false => -1,
         };
-        let turned = self.frame.activity.contains(at) && self.window.modal().is_none() && self.activity.roll(by, self.frame.activity, self.theme.as_ref());
+        let turned = self.frame.activity.contains(at) && (self.window.modal().is_none() || self.docked()) && self.activity.roll(by, self.frame.activity, self.theme.as_ref());
         if turned {
             self.lay(self.size, self.mode);
         }
         turned
     }
 
+    /// What can be pressed as it was last drawn; asked of the parts
+    /// again where the window was laid out since.
+    fn drawn(&self) -> Vec<PRect> {
+        let kept = self.drawn.borrow().clone();
+        match kept.is_empty() {
+            true => self.pressed(),
+            false => kept,
+        }
+    }
+
     /// What the parts shown say can be pressed. With a modal open, only
-    /// what the modal's content says.
-    fn pressed(&self) -> Vec<PRect> {
+    /// what the modal's content says; beside a docked drawer, the page's
+    /// too.
+    pub(super) fn pressed(&self) -> Vec<PRect> {
         let part = |name: &str| self.content.iter().find(|(known, _)| known == name).map(|(_, view)| view.hand()).unwrap_or_default();
-        match self.window.modal() {
-            Some(modal) => part(modal),
-            None => self.slot.iter().flat_map(|slot| part(&slot.part)).collect(),
+        let page = || self.slot.iter().flat_map(|slot| part(&slot.part)).collect::<Vec<_>>();
+        match (self.window.modal(), self.docked()) {
+            (Some(modal), true) => page().into_iter().chain(part(modal)).collect(),
+            (Some(modal), false) => part(modal),
+            (None, _) => page(),
         }
     }
 
@@ -122,8 +168,8 @@ impl PStage {
     /// own furniture does something, and what each part shown says of
     /// itself.
     pub fn hand(&self) -> Vec<PRect> {
-        let own = self.spot.iter().map(|(rect, _)| *rect).filter(|_| self.window.modal().is_none());
-        own.chain(self.pressed()).collect()
+        let own = self.spot.iter().map(|(rect, _)| *rect).filter(|_| self.window.modal().is_none() || self.docked());
+        own.chain(self.drawn()).collect()
     }
 
     /// Keep where the button is held down, and let go of it when it is
@@ -136,7 +182,7 @@ impl PStage {
             PEvent::PointerUp(_) => None,
             _ => return false,
         };
-        let hand = self.pressed();
+        let hand = self.drawn();
         let lit = self.down.is_some_and(|point| least(&hand, point).is_some());
         self.down = next;
         next.is_none() && lit
@@ -148,7 +194,7 @@ impl PStage {
     /// a part only says where its places to press are. Of the places
     /// the pointer is in, the smallest: a button on a row, not the row.
     pub(super) fn glow(&self, paint: &mut dyn PPaint) {
-        let hand = self.pressed();
+        let hand = self.drawn();
         let Some(rect) = self.over.and_then(|at| least(&hand, at)).and_then(|index| hand.get(index)) else { return };
         let light = match self.down.is_some_and(|down| rect.contains(down)) {
             true => PLight::Strong,
@@ -162,11 +208,24 @@ impl PStage {
     /// inset and rounded as the theme says (`part.inset`,
     /// `part.radius`). A part inside the bar's menu stands on its
     /// group's ground already, and a theme with no `part.inset` has none.
-    pub(super) fn ground(&self, rect: PRect, paint: &mut dyn PPaint) {
+    /// A look with `part.glass` has every part stand on a pane, as
+    /// Apple's Liquid Glass has its sidebar and its panels.
+    ///
+    /// The light is at its foot and gone at its head. A part in the
+    /// header (`region`) stands in the light of rest, so that what is
+    /// over a page is seen to be over it; every other in the faintest.
+    pub(super) fn ground(&self, rect: PRect, region: &str, paint: &mut dyn PPaint) {
         let inset = self.theme.size(INSET);
         let body = self.frame.body;
-        if let (Some(inset), true) = (inset, body.contains(rect.center())) {
-            surface(paint, rect.inset(inset), self.theme.size(RADIUS).unwrap_or_default(), PLight::Soft, "");
+        let light = match region == HEADER {
+            true => PLight::Rest,
+            false => PLight::Soft,
+        };
+        let (radius, glass) = (self.theme.size(RADIUS).unwrap_or_default(), self.theme.size(GLASS).unwrap_or_default() > 0.0);
+        match (inset, body.contains(rect.center()), glass) {
+            (Some(inset), true, true) => pane(paint, rect.inset(inset), radius, ""),
+            (Some(inset), true, false) => surface(paint, rect.inset(inset), radius, light, ""),
+            _ => {}
         }
     }
 

@@ -44,8 +44,10 @@ fn at_a_desk_the_room_has_the_body_and_my_rooms_are_in_the_bar_s_menu() {
 fn narrowed_it_is_a_mobile_app_and_shows_the_room_alone() {
     let (_, stage, _) = staged(HAND);
     assert_eq!(part(&stage), ["title", "room", "status"]);
-    // The bar lies under the room, 8 clear of the window's foot and sides.
-    assert_eq!(stage.frame().activity, PRect::new(8.0, 736.0, 374.0, 56.0));
+    // As the web is on a phone: no bar at the foot, the room runs down
+    // to it, and the bar is a drawer the caption draws out.
+    let frame = stage.frame();
+    assert!(frame.hand && frame.body.origin.y + frame.body.size.height == HAND.height, "{frame:?}");
 }
 
 /// A theme that writes down every token it is asked for and does not have.
@@ -142,4 +144,49 @@ fn every_icon_a_table_names_has_a_drawing_on_disk() {
     let shared = concat!(env!("CARGO_MANIFEST_DIR"), "/../../asset/icon");
     let missing: Vec<String> = icon.filter(|name| !name.is_empty()).filter(|name| ![own, shared].iter().any(|folder| std::path::Path::new(&format!("{folder}/{name}.svg")).is_file())).collect();
     assert!(missing.is_empty(), "no drawing for: {missing:?}");
+}
+
+#[test]
+fn in_every_dark_look_the_ground_is_whole_and_no_lighter_than_its_own_colour_whatever_the_light() {
+    use appkit::theme::{PTheme, lightness};
+    let look = crate::app::Phiogy::look("");
+    let shade = crate::app::Phiogy::shade(&look);
+    // The brightest light a person may give: a hard green.
+    shade.put("color", "shade.light", "#57ffb7");
+    for name in shade.list().iter().map(|name| name.to_string()).collect::<Vec<_>>() {
+        assert!(shade.turn(&name));
+        let ground = shade.color("window.fill").expect("a ground");
+        let ink = shade.color("text.ink").expect("an ink");
+        // A dark look: light ink on its ground.
+        if lightness(ink) > 0.5 {
+            assert_eq!(ground.a, 1.0, "{name}: its ground is see-through");
+            let own = crate::app::Phiogy::shade(&look);
+            own.turn(&name);
+            let bare = own.color("window.fill").expect("a ground");
+            assert!(lightness(ground) <= lightness(bare) + 0.005, "{name}: the light makes its ground lighter ({} > {})", lightness(ground), lightness(bare));
+        }
+    }
+}
+
+#[test]
+fn the_web_s_looks_phiogy_wears_are_the_house_kit_s_never_a_copy() {
+    use appkit::theme::PTheme;
+    let look = crate::app::Phiogy::look("");
+    let shade = crate::app::Phiogy::shade(&look);
+    // Every look data/app.tsv names from the kit is the kit's: its
+    // sweep, its inks and its light are what the web works out.
+    let own = appkit::service::PTable::read(crate::data::APP);
+    for name in own.get("kit.look").split_whitespace() {
+        let kit = appkit::service::kit::looks(name);
+        assert!(!kit.is_empty(), "the kit has no {name}");
+        let rows: String = kit.lines().filter_map(|line| line.split_once('\t')).map(|(_, row)| format!("{row}\n")).collect();
+        let web = PLook::read(&rows);
+        assert!(shade.turn(name));
+        // (The line is tinted by the person's own light, data/theme.tsv
+        // `tint.token`, so it is the kit's only before that.)
+        for token in ["window.from", "window.mid", "window.to", "text.ink", "text.dim", "shade.light"] {
+            assert_eq!(shade.color(token), web.color(token), "{name}: {token}");
+        }
+        assert_eq!((shade.size("window.sweep"), shade.size("shade.share")), (web.size("window.sweep"), web.size("shade.share")), "{name}");
+    }
 }

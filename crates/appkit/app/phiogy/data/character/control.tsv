@@ -1,0 +1,78 @@
+# How one face is made of another: the controls. Each moves bones of
+# the face's rig, and the mesh follows by the weights its rigger
+# painted, so a feature changes where the rigger said it is and the
+# head stays the head. In this order, each from where the one before
+# left the face. A control: its key, what it does, along what, about
+# which landmark, and the bones it takes (their names without `DEF-`,
+# `*` any run of letters, `?` one; a left bone's right twin is taken
+# the same, mirrored).
+#
+# `scale`: its value a factor; along `wide` (across the face), `high`,
+# `deep`, or several; about a landmark, or `middle` (the face's middle).
+# `turn`: degrees about the landmark, the outer end up; along `down`,
+# about the line across the face through it, the front going down (a
+# lid closing over its eye as a lid does, round the eyeball).
+# `move`: millimetres; `apart` (away from the middle), `up`, `out`
+# (towards the front).
+#
+# The eye's size takes the eyeball with its lids, about the eye's front.
+# The eye's width moves only the lids across the ball, as a narrower eye
+# is: the opening narrows, the eyeball keeps its size.
+#
+# control	key	does	along	about	bones
+control	face.long	scale	high	eye.L:head	nose.00? nose.?.001 lip.* chin* jaw* cheek.B.* teeth.* tongue*
+control	cheek.width	scale	wide	middle	cheek.T.? temple.? brow.T.?
+control	jaw.width	scale	wide	middle	jaw.? jaw.?.001 chin.? cheek.B.*
+control	chin.width	scale	wide	middle	chin.? jaw.?.001
+control	cheek.full	move	apart	-	cheek.B.? cheek.B.?.001
+control	ear.close	move	apart	-	ear.? ear.?.00?
+control	chin.long	move	up	-	chin chin.001 jaw chin.? jaw.?.001
+control	chin.out	move	out	-	chin chin.001 jaw
+control	eye.size	scale	wide high deep	eye_iris.L:tail	lid.* eye*
+control	eye.width	scale	wide	eye.L:head	lid.*
+control	eye.open	scale	high	eye.L:head	lid.*
+control	lid.top	turn	down	eye.L:head	lid.T.*
+control	lid.low	turn	down	eye.L:head	lid.B.*
+control	eye.tilt	turn	-	eye.L:head	lid.*
+control	eye.in.high	move	up	-	lid.T.?.003 lid.B.?
+control	eye.apart	move	apart	-	lid.* eye* brow.B.?.00? brow.B.?
+control	eye.high	move	up	-	lid.* eye*
+control	brow.high	move	up	-	brow.T.? brow.T.?.00? brow.B.? brow.B.?.00?
+control	brow.in.high	move	up	-	brow.T.?.003 brow.B.?.003 brow.B.?.004
+control	brow.out.high	move	up	-	brow.T.?.001 brow.T.? brow.B.? brow.B.?.001
+control	brow.tilt	turn	-	brow.T.L.002:head	brow.T.?.00?
+control	brow.thin	scale	high	brow.T.L.002:head	brow.T.?.00?
+control	nose.width	scale	wide	middle	nose.?.001 nose.?
+control	nose.long	scale	high	nose:head	nose.00? nose.?.001
+control	nose.out	move	out	-	nose.001 nose.002 nose.003
+control	nose.tip	scale	wide high deep	nose.002:head	nose.002 nose.003 nose.004 nose.?.001
+control	mouth.width	scale	wide	middle	lip.*
+control	lip.full	scale	high	lip.T.L:head+lip.B.L:head	lip.*
+control	lip.top.high	move	up	-	lip.T.? lip.T.?.001
+control	lip.low.high	move	up	-	lip.B.? lip.B.?.001
+control	mouth.high	move	up	-	lip.* teeth.* tongue*
+control	mouth.corner	move	up	-	lip.?.?.001
+control	lip.bow	move	up	-	lip.T.?
+control	tail.down	turn	down	ponytail.002:head	ponytail.002 ponytail.003 ponytail.004 ponytail.005
+#
+# The face's width height by height (script/character/morph.py): a control and the height
+# (metres) it sets the width at. Only the outline moves - each point by its weight on bones
+# that are no feature's - so the eyes, nose, lips and brows stay where they are.
+#
+# profile	control	height
+profile	width.1	1.515
+profile	width.2	1.528
+profile	width.3	1.54
+profile	width.4	1.553
+profile	width.5	1.566
+profile	width.6	1.583
+profile	width.7	1.6
+#
+# The hair's front strands, each side its own chain of bones: swung in the face's plane
+# about the temple (degrees; `swing`), and longer or shorter from there (a factor).
+# The model's right chain is hairstrand.012 to .018, its left .004 to .010.
+#
+control	hair.r.swing	swing	-	hairstrand.012:head	hairstrand.01[2-8]
+control	hair.l.swing	swing	-	hairstrand.004:head	hairstrand.00[4-9] hairstrand.010
+control	hair.r.long	scale	wide high	hairstrand.012:head	hairstrand.01[2-8]
+control	hair.l.long	scale	wide high	hairstrand.004:head	hairstrand.00[4-9] hairstrand.010

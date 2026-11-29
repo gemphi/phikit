@@ -1,0 +1,11 @@
+# The four faces the 16 base faces are mixed between (script/character/base.py): the corners of
+# the 4 by 4 grid, each a name and a character (`rest` the original as modelled). The three are
+# the faces fitted to their sketches by measure. The user, 29 November 2026: 16 mouths, 16 eyes,
+# 16 chins, 16 cheeks, 16 face bases... eight layers of customisation, the base faces approved
+# first, then Phigal in the library with every combination.
+#
+# corner	name	character
+corner	Original	rest
+corner	S	ls-face-01-s
+corner	D	ls-face-01-d
+corner	E	ls-face-01-e

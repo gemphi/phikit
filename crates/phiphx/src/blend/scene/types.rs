@@ -126,6 +126,10 @@ pub struct BlendMaterial {
     /// The Roughness chain compiled likewise, when an image reaches it
     /// through other nodes (`BlendFile::rough_bake`).
     pub rough_bake: Option<crate::blend::shade::bake::BlendBake>,
+    /// The Subsurface Scale chain compiled likewise (`BlendFile::scale_bake`).
+    pub scale_bake: Option<crate::blend::shade::bake::BlendBake>,
+    /// What fills the mesh, when the material has a Volume (`shade/volume.rs`).
+    pub volume: Option<crate::blend::shade::volume::BlendVolume>,
 }
 
 pub use super::bsdf::BlendBsdf;

@@ -1,0 +1,47 @@
+# The make-up brushes (script/character/brush.py), as a character artist sets them in
+# Blender's Texture Paint: each layer's numbers (mm unless said). The colours are each
+# character's own (`colour` rows of variant.tsv: shadow, liner, blush, contour, highlight, lip).
+# A runway look: smoky shadow blended up and out, a winged liner, a smudge under the lower
+# lashes, soft blush on the apples, contour under the cheekbones, highlight on the high points.
+#
+# brush	layer	setting	value
+# The shadow: how far it reaches up from the lash line, how much further at the outer corner,
+# the share of that held at full colour before the fade, how strong, and how much it leans out.
+brush	shadow	reach	7
+brush	shadow	wing	6
+brush	shadow	hold	0.25
+brush	shadow	strength	0.8
+brush	shadow	lift	0.45
+# The liner: its thickness at the inner corner (thicker toward the wing), its soft edge, where
+# the wing begins out from the eye's middle and how long it runs, how strong.
+brush	liner	thick	0.5
+brush	liner	soft	0.9
+brush	liner	wing.start	6
+brush	liner	wing.long	9
+brush	liner	strength	0.9
+# The smudge under the lower lashes.
+brush	under	reach	2.5
+brush	under	strength	0.35
+# The round brushes: where (x out from the middle, y forward - negative is the front, z up;
+# mm), how far, the share held full, how strong, and how tall against wide.
+brush	blush	x	46
+brush	blush	y	-92
+brush	blush	z	1592
+brush	blush	reach	15
+brush	blush	hold	0.2
+brush	blush	strength	0.35
+brush	blush	tall	1.3
+brush	contour	x	60
+brush	contour	y	-70
+brush	contour	z	1568
+brush	contour	reach	14
+brush	contour	hold	0.1
+brush	contour	strength	0.3
+brush	contour	tall	2.2
+brush	highlight	x	50
+brush	highlight	y	-88
+brush	highlight	z	1612
+brush	highlight	reach	8
+brush	highlight	hold	0.2
+brush	highlight	strength	0.35
+brush	highlight	tall	2.0

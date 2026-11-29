@@ -1,0 +1,37 @@
+# What a person can choose in a call over the peer table's own rows
+# (`data/peer.tsv`), from the arrow beside each of the call's buttons.
+# A choice holds for the call it is made in; the table's own row is
+# what a call begins with.
+#
+# who	row	value	what a person reads
+#
+# `all`: offered by every engine. How a shared screen is sent: how many
+# pictures a second, and how many lines high at most (0: as the screen
+# is).
+all	scene.frame	15	15 a second
+all	scene.frame	30	30 a second
+all	scene.frame	60	60 a second
+all	scene.size	720	720p
+all	scene.size	1080	1080p
+all	scene.size	0	As the screen is
+# How loud another caller is played here, as a share of full: the
+# steps of the slider on their tile's menu. Nobody else hears of it.
+all	loud	0	0
+all	loud	0.25	25%
+all	loud	0.5	50%
+all	loud	0.75	75%
+all	loud	1	100%
+all	loud	1.25	125%
+all	loud	1.5	150%
+all	loud	2	200%
+# `stand`: what the stand-in offers in the place of the system's own
+# devices, so the tests choose among them and nothing of a person's
+# room is listed. The system's are what it gives: its microphones,
+# sound outs, cameras, and every screen and window it can share.
+stand	mic.pick	tone	Stand-in tone
+stand	mic.pick	hum	Stand-in hum
+stand	speaker.pick	quiet	Stand-in sound out
+stand	camera.pick	ramp	Stand-in camera
+stand	camera.pick	ramp-two	Second stand-in camera
+stand	scene.pick	screen:0	Stand-in screen
+stand	scene.pick	window:1	Stand-in window

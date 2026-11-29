@@ -8,14 +8,29 @@ mod beside;
 mod board;
 mod call;
 mod comp;
+mod couch;
 #[cfg(not(target_family = "wasm"))]
 mod exchange;
 mod flow;
 mod hosts;
 mod left;
+#[cfg(not(target_family = "wasm"))]
+mod library;
+mod make;
+mod material;
+#[cfg(not(target_family = "wasm"))]
+mod once;
+mod salon;
+mod gate;
+#[cfg(not(target_family = "wasm"))]
+mod work;
+mod net;
+mod pace;
 mod pill;
 mod ring;
 mod room;
+mod save;
+mod search;
 mod shop;
 mod part;
 mod peer;
@@ -34,8 +49,11 @@ mod talk;
 #[cfg(not(target_family = "wasm"))]
 mod told;
 mod tools;
+#[cfg(not(target_family = "wasm"))]
+mod tree;
 mod viewer;
 mod voice;
+mod watch;
 
 use std::rc::Rc;
 
@@ -169,6 +187,39 @@ pub(crate) fn shown(stage: &PStage, look: &PLook) -> Vec<String> {
     drawn(stage, look).into_iter().filter_map(text).collect()
 }
 
+/// Whether a line of text is drawn as wanted, or cut to the room it has
+/// (an ellipsis at its end) from the start of what was wanted.
+pub(crate) fn said(text: &[String], wanted: &str) -> bool {
+    text.iter().any(|line| line == wanted || line.strip_suffix('…').or_else(|| line.strip_suffix("...")).is_some_and(|cut| cut.chars().count() >= 4 && wanted.starts_with(cut)))
+}
+
+/// Presses on the arrows at the ends of a row of tabs in a part, to its
+/// right end and back, until a tab that reads so is in the row: whether
+/// it came.
+pub(crate) fn tab_to(stage: &mut PStage, look: &PLook, part: &str, wanted: &str) -> bool {
+    let inside = rect(stage, part);
+    // To the right end first, then back to the left: the arrows on the
+    // row of the right one.
+    for turn in 0..32 {
+        if shown(stage, look).iter().any(|line| line == wanted) {
+            return true;
+        }
+        let mark = drawn(stage, look);
+        let icon = |way: &str, row: Option<f32>| mark.iter().find_map(|mark| match mark {
+            PMark::Icon { name, rect, .. } if name == way && inside.contains(rect.center()) && rect.center().x > inside.center().x && row.is_none_or(|row| (rect.center().y - row).abs() < 2.0) => Some(rect.center()),
+            _ => None,
+        });
+        let right = icon("chevron-right", None);
+        let arrow = match turn < 16 {
+            true => right,
+            false => right.and_then(|right| icon("chevron-left", Some(right.y))),
+        };
+        let Some(arrow) = arrow else { return false };
+        stage.send(&PEvent::PointerDown(arrow));
+    }
+    false
+}
+
 /// A place to press a line of text: a little inside where it was drawn
 /// last, which is in the modal when one is open.
 pub(crate) fn written(stage: &PStage, look: &PLook, wanted: &str) -> Option<PPoint> {
@@ -179,14 +230,19 @@ pub(crate) fn written(stage: &PStage, look: &PLook, wanted: &str) -> Option<PPoi
     drawn(stage, look).into_iter().filter_map(at).next_back()
 }
 
-/// Whether a line of text stands on a ground of its own as a figure
-/// does (appkit's `figure`): somewhere it is drawn, a light as high as
-/// the theme makes a figure was laid just before it, around it.
+/// Whether a line of text stands on a ground of its own, as a figure or
+/// a value of the kit's table does: somewhere it is drawn, a light laid
+/// before it, about a figure high (not a row's or a section's), holds
+/// where it begins.
 pub(crate) fn grounded(stage: &PStage, look: &PLook, wanted: &str) -> bool {
     use appkit::theme::PTheme;
     let mark = drawn(stage, look);
-    let high = look.size(appkit::pui::core::figure::HIGH).unwrap_or_default();
-    mark.windows(2).any(|pair| matches!((&pair[0], &pair[1]), (PMark::Blend { rect, .. }, PMark::Text { at, text, .. }) if text == wanted && rect.size.height == high && at.y >= rect.origin.y && at.y <= rect.origin.y + rect.size.height))
+    let (high, gap) = (look.size(appkit::pui::core::figure::HIGH).unwrap_or_default(), look.size("gap").unwrap_or_default());
+    let own = |rect: &PRect, at: PPoint| rect.size.height <= high + gap / 2.0 && rect.contains(at.plus(PPoint::new(1.0, 1.0)));
+    mark.iter().enumerate().any(|(index, one)| match one {
+        PMark::Text { at, text, .. } if text == wanted => mark[..index].iter().any(|before| matches!(before, PMark::Blend { rect, .. } if own(rect, *at))),
+        _ => false,
+    })
 }
 
 /// The middle of the bar's icon of that name: the first one drawn, since

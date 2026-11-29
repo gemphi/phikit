@@ -1,0 +1,121 @@
+# Written by script/character fit from landmark.tsv: each sketch's pose and the
+# controls that bring the model's landmarks onto the drawing. Do not edit; edit the
+# landmarks or the bounds and fit again.
+#
+# pose	character	yaw	pitch	roll	scale	x	y
+# set	character	control	value
+# error	character	before	after (thousandths of the crop, the mean miss)
+pose	ls-face-01-d	-9.61	7.97	-4.26	2113.33	772.71	3720.71
+set	ls-face-01-d	face.long	1.076
+set	ls-face-01-d	width.1	1.200
+set	ls-face-01-d	width.2	1.200
+set	ls-face-01-d	width.3	1.200
+set	ls-face-01-d	width.4	1.200
+set	ls-face-01-d	width.5	1.168
+set	ls-face-01-d	width.6	1.180
+set	ls-face-01-d	width.7	1.200
+set	ls-face-01-d	eye.size	0.700
+set	ls-face-01-d	eye.width	1.100
+set	ls-face-01-d	eye.in.high	2.739
+set	ls-face-01-d	eye.tilt	-5.000
+set	ls-face-01-d	lid.top	15.126
+set	ls-face-01-d	lid.low	8.000
+set	ls-face-01-d	eye.apart	3.423
+set	ls-face-01-d	eye.high	-0.657
+set	ls-face-01-d	brow.high	-16.886
+set	ls-face-01-d	brow.in.high	14.000
+set	ls-face-01-d	brow.out.high	-14.000
+set	ls-face-01-d	brow.tilt	13.175
+set	ls-face-01-d	nose.width	1.103
+set	ls-face-01-d	nose.long	0.949
+set	ls-face-01-d	mouth.width	1.047
+set	ls-face-01-d	mouth.high	-0.752
+set	ls-face-01-d	lip.full	0.700
+set	ls-face-01-d	lip.bow.peak	0.000
+set	ls-face-01-d	lip.bow.dip	0.000
+set	ls-face-01-d	lip.bow.at	8.500
+set	ls-face-01-d	mouth.corner	1.131
+set	ls-face-01-d	lip.top.high	3.114
+set	ls-face-01-d	lip.low.high	-1.706
+set	ls-face-01-d	chin.long	-0.777
+set	ls-face-01-d	hair.r.swing	0.161
+set	ls-face-01-d	hair.l.swing	0.037
+set	ls-face-01-d	hair.r.long	0.975
+set	ls-face-01-d	hair.l.long	0.972
+error	ls-face-01-d	4.8	4.7	15.9	2.8	0.8	0.9	9.6	7.0	2.8	2.8
+pose	ls-face-01-e	-4.29	8.01	-1.48	3745.57	671.10	6368.63
+set	ls-face-01-e	face.long	1.050
+set	ls-face-01-e	width.1	1.200
+set	ls-face-01-e	width.2	1.200
+set	ls-face-01-e	width.3	1.200
+set	ls-face-01-e	width.4	1.150
+set	ls-face-01-e	width.5	1.153
+set	ls-face-01-e	width.6	1.200
+set	ls-face-01-e	width.7	1.200
+set	ls-face-01-e	eye.size	0.772
+set	ls-face-01-e	eye.width	1.100
+set	ls-face-01-e	eye.in.high	0.507
+set	ls-face-01-e	eye.tilt	-5.000
+set	ls-face-01-e	lid.top	24.549
+set	ls-face-01-e	lid.low	8.000
+set	ls-face-01-e	eye.apart	0.796
+set	ls-face-01-e	eye.high	0.500
+set	ls-face-01-e	brow.high	-6.501
+set	ls-face-01-e	brow.in.high	14.000
+set	ls-face-01-e	brow.out.high	-14.000
+set	ls-face-01-e	brow.tilt	28.000
+set	ls-face-01-e	nose.width	1.200
+set	ls-face-01-e	nose.long	1.057
+set	ls-face-01-e	mouth.width	0.882
+set	ls-face-01-e	mouth.high	-1.468
+set	ls-face-01-e	lip.full	0.700
+set	ls-face-01-e	lip.bow.peak	0.000
+set	ls-face-01-e	lip.bow.dip	0.192
+set	ls-face-01-e	lip.bow.at	8.500
+set	ls-face-01-e	mouth.corner	1.580
+set	ls-face-01-e	lip.top.high	1.628
+set	ls-face-01-e	lip.low.high	-3.759
+set	ls-face-01-e	chin.long	-2.438
+set	ls-face-01-e	hair.r.swing	-5.666
+set	ls-face-01-e	hair.l.swing	5.568
+set	ls-face-01-e	hair.r.long	0.711
+set	ls-face-01-e	hair.l.long	0.711
+error	ls-face-01-e	7.6	8.0	15.4	2.3	1.9	1.4	26.2	25.1	4.2	4.0
+pose	ls-face-01-s	12.23	13.04	5.64	2409.58	93.06	4132.20
+set	ls-face-01-s	face.long	0.973
+set	ls-face-01-s	width.1	1.200
+set	ls-face-01-s	width.2	1.200
+set	ls-face-01-s	width.3	1.200
+set	ls-face-01-s	width.4	1.200
+set	ls-face-01-s	width.5	1.200
+set	ls-face-01-s	width.6	1.200
+set	ls-face-01-s	width.7	1.200
+set	ls-face-01-s	eye.size	0.700
+set	ls-face-01-s	eye.width	1.100
+set	ls-face-01-s	eye.in.high	-0.471
+set	ls-face-01-s	eye.tilt	-5.000
+set	ls-face-01-s	lid.top	11.332
+set	ls-face-01-s	lid.low	-4.324
+set	ls-face-01-s	eye.apart	-0.150
+set	ls-face-01-s	eye.high	0.500
+set	ls-face-01-s	brow.high	-10.356
+set	ls-face-01-s	brow.in.high	-14.000
+set	ls-face-01-s	brow.out.high	-14.000
+set	ls-face-01-s	brow.tilt	4.782
+set	ls-face-01-s	nose.width	1.102
+set	ls-face-01-s	nose.long	1.052
+set	ls-face-01-s	mouth.width	0.750
+set	ls-face-01-s	mouth.high	-0.018
+set	ls-face-01-s	lip.full	0.786
+set	ls-face-01-s	lip.bow.peak	0.000
+set	ls-face-01-s	lip.bow.dip	0.000
+set	ls-face-01-s	lip.bow.at	8.500
+set	ls-face-01-s	mouth.corner	-0.089
+set	ls-face-01-s	lip.top.high	2.126
+set	ls-face-01-s	lip.low.high	-5.603
+set	ls-face-01-s	chin.long	-1.899
+set	ls-face-01-s	hair.r.swing	0.000
+set	ls-face-01-s	hair.l.swing	0.000
+set	ls-face-01-s	hair.r.long	1.000
+set	ls-face-01-s	hair.l.long	1.000
+error	ls-face-01-s	6.0	6.0	21.4	1.2	0.8	0.9	0.0	0.0	2.7	3.1

@@ -1,0 +1,165 @@
+# Written by script/character bases: the 16 base faces, shape only, a 4 by 4 grid
+# between four faces fitted to the drawings (basecorner.tsv). Do not edit.
+#
+# character	key	name	hair	after
+# set	character	control	value
+character	ls-base-01	Phigal base 01	strand	Shape: Original 100%
+set	ls-base-01	face.long	1.000
+set	ls-base-01	chin.long	0.000
+set	ls-base-01	width.1	1.000
+set	ls-base-01	width.2	1.000
+set	ls-base-01	width.3	1.000
+set	ls-base-01	width.4	1.000
+set	ls-base-01	width.5	1.000
+set	ls-base-01	width.6	1.000
+set	ls-base-01	width.7	1.000
+character	ls-base-02	Phigal base 02	strand	Shape: Original 67%, S 33%
+set	ls-base-02	face.long	0.990
+set	ls-base-02	chin.long	-0.359
+set	ls-base-02	width.1	1.067
+set	ls-base-02	width.2	1.067
+set	ls-base-02	width.3	1.067
+set	ls-base-02	width.4	1.067
+set	ls-base-02	width.5	1.067
+set	ls-base-02	width.6	1.067
+set	ls-base-02	width.7	1.067
+character	ls-base-03	Phigal base 03	strand	Shape: Original 33%, S 67%
+set	ls-base-03	face.long	0.981
+set	ls-base-03	chin.long	-0.719
+set	ls-base-03	width.1	1.133
+set	ls-base-03	width.2	1.133
+set	ls-base-03	width.3	1.133
+set	ls-base-03	width.4	1.133
+set	ls-base-03	width.5	1.133
+set	ls-base-03	width.6	1.133
+set	ls-base-03	width.7	1.133
+character	ls-base-04	Phigal base 04	strand	Shape: S 100%
+set	ls-base-04	face.long	0.971
+set	ls-base-04	chin.long	-1.078
+set	ls-base-04	width.1	1.200
+set	ls-base-04	width.2	1.200
+set	ls-base-04	width.3	1.200
+set	ls-base-04	width.4	1.200
+set	ls-base-04	width.5	1.200
+set	ls-base-04	width.6	1.200
+set	ls-base-04	width.7	1.200
+character	ls-base-05	Phigal base 05	strand	Shape: Original 67%, D 33%
+set	ls-base-05	face.long	1.028
+set	ls-base-05	chin.long	-0.267
+set	ls-base-05	width.1	1.067
+set	ls-base-05	width.2	1.067
+set	ls-base-05	width.3	1.067
+set	ls-base-05	width.4	1.067
+set	ls-base-05	width.5	1.059
+set	ls-base-05	width.6	1.062
+set	ls-base-05	width.7	1.067
+character	ls-base-06	Phigal base 06	strand	Shape: Original 44%, S 22%, D 22%, E 11%
+set	ls-base-06	face.long	1.017
+set	ls-base-06	chin.long	-0.683
+set	ls-base-06	width.1	1.111
+set	ls-base-06	width.2	1.111
+set	ls-base-06	width.3	1.111
+set	ls-base-06	width.4	1.105
+set	ls-base-06	width.5	1.100
+set	ls-base-06	width.6	1.108
+set	ls-base-06	width.7	1.111
+character	ls-base-07	Phigal base 07	strand	Shape: Original 22%, S 44%, D 11%, E 22%
+set	ls-base-07	face.long	1.007
+set	ls-base-07	chin.long	-1.100
+set	ls-base-07	width.1	1.156
+set	ls-base-07	width.2	1.156
+set	ls-base-07	width.3	1.156
+set	ls-base-07	width.4	1.142
+set	ls-base-07	width.5	1.140
+set	ls-base-07	width.6	1.154
+set	ls-base-07	width.7	1.156
+character	ls-base-08	Phigal base 08	strand	Shape: S 67%, E 33%
+set	ls-base-08	face.long	0.996
+set	ls-base-08	chin.long	-1.516
+set	ls-base-08	width.1	1.200
+set	ls-base-08	width.2	1.200
+set	ls-base-08	width.3	1.200
+set	ls-base-08	width.4	1.180
+set	ls-base-08	width.5	1.181
+set	ls-base-08	width.6	1.200
+set	ls-base-08	width.7	1.200
+character	ls-base-09	Phigal base 09	strand	Shape: Original 33%, D 67%
+set	ls-base-09	face.long	1.055
+set	ls-base-09	chin.long	-0.535
+set	ls-base-09	width.1	1.133
+set	ls-base-09	width.2	1.133
+set	ls-base-09	width.3	1.133
+set	ls-base-09	width.4	1.133
+set	ls-base-09	width.5	1.117
+set	ls-base-09	width.6	1.125
+set	ls-base-09	width.7	1.133
+character	ls-base-10	Phigal base 10	strand	Shape: Original 22%, S 11%, D 44%, E 22%
+set	ls-base-10	face.long	1.044
+set	ls-base-10	chin.long	-1.008
+set	ls-base-10	width.1	1.156
+set	ls-base-10	width.2	1.156
+set	ls-base-10	width.3	1.156
+set	ls-base-10	width.4	1.142
+set	ls-base-10	width.5	1.132
+set	ls-base-10	width.6	1.150
+set	ls-base-10	width.7	1.156
+character	ls-base-11	Phigal base 11	strand	Shape: Original 11%, S 22%, D 22%, E 44%
+set	ls-base-11	face.long	1.033
+set	ls-base-11	chin.long	-1.480
+set	ls-base-11	width.1	1.178
+set	ls-base-11	width.2	1.178
+set	ls-base-11	width.3	1.178
+set	ls-base-11	width.4	1.152
+set	ls-base-11	width.5	1.148
+set	ls-base-11	width.6	1.175
+set	ls-base-11	width.7	1.178
+character	ls-base-12	Phigal base 12	strand	Shape: S 33%, E 67%
+set	ls-base-12	face.long	1.022
+set	ls-base-12	chin.long	-1.953
+set	ls-base-12	width.1	1.200
+set	ls-base-12	width.2	1.200
+set	ls-base-12	width.3	1.200
+set	ls-base-12	width.4	1.161
+set	ls-base-12	width.5	1.163
+set	ls-base-12	width.6	1.200
+set	ls-base-12	width.7	1.200
+character	ls-base-13	Phigal base 13	strand	Shape: D 100%
+set	ls-base-13	face.long	1.083
+set	ls-base-13	chin.long	-0.802
+set	ls-base-13	width.1	1.200
+set	ls-base-13	width.2	1.200
+set	ls-base-13	width.3	1.200
+set	ls-base-13	width.4	1.200
+set	ls-base-13	width.5	1.176
+set	ls-base-13	width.6	1.187
+set	ls-base-13	width.7	1.200
+character	ls-base-14	Phigal base 14	strand	Shape: D 67%, E 33%
+set	ls-base-14	face.long	1.071
+set	ls-base-14	chin.long	-1.332
+set	ls-base-14	width.1	1.200
+set	ls-base-14	width.2	1.200
+set	ls-base-14	width.3	1.200
+set	ls-base-14	width.4	1.180
+set	ls-base-14	width.5	1.165
+set	ls-base-14	width.6	1.191
+set	ls-base-14	width.7	1.200
+character	ls-base-15	Phigal base 15	strand	Shape: D 33%, E 67%
+set	ls-base-15	face.long	1.059
+set	ls-base-15	chin.long	-1.861
+set	ls-base-15	width.1	1.200
+set	ls-base-15	width.2	1.200
+set	ls-base-15	width.3	1.200
+set	ls-base-15	width.4	1.161
+set	ls-base-15	width.5	1.155
+set	ls-base-15	width.6	1.196
+set	ls-base-15	width.7	1.200
+character	ls-base-16	Phigal base 16	strand	Shape: E 100%
+set	ls-base-16	face.long	1.047
+set	ls-base-16	chin.long	-2.391
+set	ls-base-16	width.1	1.200
+set	ls-base-16	width.2	1.200
+set	ls-base-16	width.3	1.200
+set	ls-base-16	width.4	1.141
+set	ls-base-16	width.5	1.144
+set	ls-base-16	width.6	1.200
+set	ls-base-16	width.7	1.200

@@ -90,6 +90,13 @@ impl CosmicTextSystem {
             system_font_fallback: system_font_fallback.to_string(),
         }))
     }
+
+    /// Take in the fonts of a folder, where the font database finds no
+    /// system fonts of its own (Android's `/system/fonts`, iOS's): the
+    /// system's fallback font then has the letters an app's own lacks.
+    pub fn load_fonts_dir(&self, folder: &std::path::Path) {
+        self.0.write().font_system.db_mut().load_fonts_dir(folder);
+    }
 }
 
 impl PlatformTextSystem for CosmicTextSystem {

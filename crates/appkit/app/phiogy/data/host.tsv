@@ -6,4 +6,8 @@ venue	Hosts	globe
 guide	Rooms	chat
 friend	Friends	users
 people	People	users
-shop	Shops	shopping-bag
+shop	Shops	bag
+library	Library	box
+model	Model	box
+tree	Places	folder
+item	Inspector	layers

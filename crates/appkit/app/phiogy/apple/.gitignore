@@ -1,0 +1,7 @@
+# What build.sh writes for this Mac: the team, the system libraries.
+local.xcconfig
+# What Xcode keeps for the person.
+Phiogy.xcodeproj/xcuserdata/
+Phiogy.xcodeproj/project.xcworkspace/xcuserdata/
+build/
+local.system.xcconfig

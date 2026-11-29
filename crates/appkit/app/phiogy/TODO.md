@@ -20,6 +20,25 @@ lock, with the crates they need, all from its cache. One entry was added to the 
 `.claude/launch.json`: `phiogy-line`, the web Phiogy pointed at this
 line on port 4311.
 
+## Rooms shared with accounts (28 November 2026)
+
+A room's messages, likes and pins are Phiora's now, shared by the room's
+people and private to them (appkit's `PRoom`, wired in `kept/room.rs`;
+puikit's `room.mjs`), the
+same room the web's pages read; `node script/phiora.mjs` step 9 has the
+window and a web page meet in the lobby. Left for the window:
+
+- [ ] **People with accounts.** The window's people are the site's. Somebody
+  with an account who writes in a room shows by name, but has no profile,
+  no friend button and no direct room here: the web finds them by handle,
+  asks them to be friends (`/bond`) and writes to them in the room the two
+  share (`dm-<a>.<b>`, `POST /direct`).
+- [ ] **Invites and Host settings.** The web makes and opens invites, and
+  sets roles and rooms' rights; Phiora keeps everyone to them, the window
+  too, but the window cannot change them or show why a room is closed.
+- [ ] **Polls and votes, status and Show me as** of other people.
+- [ ] **A picture posted from this disk** stays on it: there is no upload.
+
 ## Not in this round
 
 These were left out of round one on purpose. The first was done in
@@ -250,6 +269,38 @@ kept in `src/peer/rtc/link.rs`:
   a voice room too
 
 
+### In a call: watching, menus and choices (asked 27 November 2026)
+
+Built and tested with the stand-in (FLOW steps 68 to 71,
+`src/test/watch.rs`):
+
+- [x] several screens watched at once, one in focus over the rest,
+  one stopped (a card with Watch and watch alongside), Streams beside
+  the buttons (`part/call/watch.rs`, `lay.rs`, `show.rs`)
+- [x] only those with a camera on, from More at the call's head
+- [x] More on each tile: focus, watch or stop, and for another caller
+  Mute here and Volume, 0 to 200% (`part/call/menu.rs`, the kit's
+  `PMenu`, which the form's drop now draws with too)
+- [x] an arrow beside Mute, the camera and the screen: the devices the
+  system offers, pictures a second, size, which screen or window,
+  Sound off, Stop sharing (`data/pick.tsv`, `data/gear.tsv`)
+- [x] the engine: `choose`, `loud`, `survey`; the real one picks the
+  microphone and sound out by name (`cpal`), the camera by its name
+  (Media Foundation), a screen or a window by its number, sends a
+  screen at the pictures a second and the height chosen, and plays each
+  caller at their own share in the mixer (`peer/rtc/gear.rs`)
+- [ ] the real engine's choices **never run** on a system: it compiles
+  with `--features rtc`; the tests use the stand-in. Wants a run with
+  two microphones or sound outs, a camera, and a window shared
+- [ ] a sound out of another rate than the first cannot take over the
+  call's sound (it says the rate why); nor a microphone of another rate
+- [ ] a screen's sound: a shared screen carries no sound, so there is
+  no stream volume apart from the caller's own
+- [ ] Voice settings from the voice's arrow: Phiogy has no settings
+  page for sound yet
+- [ ] a menu on this window's own tile has Focus alone; the web Phiogy
+  (puikit `call.ts`) has none of this round yet
+
 ## The line
 
 - [x] who a caller is: behind Phiora the line is told
@@ -283,17 +334,33 @@ kept in `src/peer/rtc/link.rs`:
 - [ ] the hosts' own marks (`mark` in `host.json`, a cell of a sheet of
   portraits) are not drawn: each place has its icon
 - [ ] a room's messages, its unread count, and a person's presence
-- [ ] the headings under a place (Text, Voice) are not shown: a voice
-  room is told by its icon
-- [ ] searching the hosts: 277 are scrolled
+- [x] a place's headings: its categories, as Phiegg keeps them, over
+  their channels, and a channel's own channels under it, as Discord
+  shows a server (24 November 2026)
+- [x] searching the hosts: Search's Hosts tab, with Phiegg's worlds,
+  clubs and shows beside them (24 November 2026)
+- [ ] the hand-written places (Phiace, Makers) keep their Text and
+  Voice headings, Discord's own defaults
+- [ ] Search's worlds, clubs and shows go nowhere when pressed: Phiogy
+  has no page of a world yet
+- [ ] the running Phiora keeps the seed it was started with: the new
+  host tree shows from Phiora after a restart (`npm run seed`)
 - [ ] the site is read from a path in this crate's folder
   (`data/app.tsv`, `site`); a program moved elsewhere needs `--site`
 
 ## In a browser
 
-- [ ] built and opened: it compiles for a browser
-  (`cargo check -p phiogy --target wasm32-unknown-unknown`), where it
-  has no line and reads no site, and says so. `web/pkg` is not built
+- [x] built: `target/phiogy_web.ps1` builds the library for
+  `wasm32-unknown-unknown` at low priority (about 10 minutes cold, 20
+  seconds after) and makes `web/pkg` with the `wasm-bindgen` that
+  wasm-pack keeps on this machine; no warnings (24 November 2026). The
+  module is 13 MB
+- [ ] opened in a browser and seen: `web/index.html` served (a
+  `phiogy-web` entry in `.claude/launch.json`, port 4397), where it
+  needs WebGPU; it has no line and reads no site, and says so
+- [ ] a site in the browser: read the web Phiogy's files over HTTP
+  (`/phiogy/data/`) or from Phiora, as the desk reads them from disk
+- [ ] served beside the web Phiogy on phiegg.com
 
 ## Not checked
 
@@ -336,3 +403,59 @@ is a space creators work in. Its shape is drawn in `ARCHITECTURE.md`
 - [ ] a host's own list, which everyone in the host sees: over Phiora,
   as the rooms are
 - [ ] FLOW steps and SPECS rows as each lands
+
+## With other people, on other machines (asked 24 November 2026)
+
+What was asked and answered is in [`RUN.md`](RUN.md).
+
+- [x] the line served beyond `localhost`: `--host` and the computer's
+  name or address (`exchange::a_line_listens_at_the_name_it_is_given_so_another_machine_reaches_it`)
+- [ ] a build that runs on another computer: the site, pictures, icons
+  and keeping folder are found through `CARGO_MANIFEST_DIR`; look
+  beside the exe first, and a script that gathers one folder to hand on
+- [ ] a call between two machines on one network, then two networks
+- [ ] a macOS build, on a Mac: Xcode, the Mac WebRTC, a bundle with its
+  permissions, signing and notarising (`RUN.md`, 3)
+- [ ] Discord: a bot the user adds to their own server, showing the
+  pictures and videos of the channels they pick (`RUN.md`, 4); never a
+  person's cache, token or pages
+- [ ] Phiegg's own people repeat 68 names and 7 handles; renamed there
+  (`puikit/app/phiegg/src/data`), the skipped test
+  `tree::across_the_app_no_two_people_share_a_name_or_a_handle` passes
+
+## The creators' library (asked 24 November 2026)
+
+Built: the library as two columns, a tree and what the place holds, as
+Reality Composer Pro's Project Browser and Blender's file browser
+(drives, the person's folders, Phiogy's, folders down to where one is,
+Phiegg's collections and clubs, sets); sections that fold and items as
+a grid or a list (appkit's form, for every app); the inspector beside an
+item (about, parts, colour, finish, attributes, comments); sets made of
+a model, each part's colour drawn by weight; Import into the Phiegg
+space, a source turned into USD by phiphx; the thing page as Phiegg's;
+the hand cursor said by the kit's blocks; eight looks. FLOW 48-54.
+
+Not built, the nearest first:
+
+- [ ] the server receives what a creator brings: an upload route on
+  Phiora (`PUT /file/<space>/<name>`, a length, not chunks), kept under
+  `/srv/phi-cdn/<user>/`; every source turned into USD there by
+  phiphx's converter (or Blender's own exporter where it is installed)
+- [ ] the library's collections and clubs read from Phiora's tree
+  (`GET /tree?kind=collection,club,pft`, its relations) where Phiora
+  answers, and from `shelf.json` where not, as the site is; a set made
+  here kept on Phiora as a collection with its items
+- [ ] a set's traits beyond colour: a part shown or not, a material, a
+  scale, each with its own weights (`data/paint.tsv` is the first)
+- [ ] `data/convert.tsv` names `phiphx-convert`: until it is on the
+  path a source waits (`cargo run -p phiphx --example convert -- IN OUT`)
+- [ ] a folder that changes outside Phiogy is seen when it is chosen
+  again (the listing is kept until then); a watch on the folder
+- [ ] a large model's tile drawn away from the window; a video's first
+  frame as its tile; on a Mac the system asks before Phiogy reads
+  Desktop, Documents and Downloads (Info.plist words)
+- [ ] the library written as Apple's samples keep theirs
+  (`D:/Dowloads/C-DOWNLOADS-NOV-26`: Diorama, PresentingAnArtistsScene):
+  an `.rkassets` folder whose root `.usda` references each asset's own
+  file, bound to materials under `/Root/Materials`, lit by an image
+- [ ] phibot's robot view on the kit's orbit (`pui/core/orbit.rs`)

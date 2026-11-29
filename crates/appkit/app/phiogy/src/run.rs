@@ -1,12 +1,18 @@
 //! Open Phiogy in a window: at a desk from `main`, in a browser from
 //! `web`. The words are a command line's; a browser gives none.
 //!
-//! At a desk the window serves the line as well, where `data/line.tsv`
-//! says, so pages that open a room are seen in it at once. `--port 4300`
-//! serves it on another port, and 0 has the system choose; `--quiet`
-//! opens the window with no line, and `--at localhost:4311` on the line
-//! another serves there. `--line` serves the line alone, with no
-//! window, and says where it is.
+//! The window is on the app's server (`data/app.tsv`): Phiora there,
+//! and the calls on the line there (`https://phiegg.com/wrt`), so
+//! everybody who runs Phiogy, on any machine or in a browser, meets in
+//! the same rooms. `--local` keeps to this machine: Phiora here, and
+//! the window serving the line itself, where `data/line.tsv` says, so
+//! pages that open a room are seen in it at once. `--port 4300` serves
+//! it on another port (and is local), and 0 has the system choose;
+//! `--quiet` opens the window with no line, and `--at localhost:4311`
+//! on the line another serves there. `--line` serves the line alone,
+//! with no window, and says where it is. `--remote` reads nothing of
+//! this disk's source, as a copy on another machine does: the site and
+//! its pictures come from the server.
 //!
 //! `--demo u_noor` has it be that member of Phiora's, where Phiora
 //! lets anyone be one to try things, and `--signout` nobody again.
@@ -16,14 +22,22 @@
 //! `--bag s_phiogy/ID` puts that thing of that shop in the bag, and
 //! `--pay` pays for the bag.
 //! `--post` and a path posts that picture; `--mute tavi` mutes that person;
-//! `--wear s_phiogy/theme_sphere` puts that theme on; `--host NAME` makes a host.
-//! `--write` and some words writes them in the room it opens on;
+//! `--wear s_phiogy/theme_sphere` puts that theme on; `--host NAME` makes a host and
+//! publishes it on Phiora; `--adopt NAME` joins one somebody published.
+//! `--fill newclub/name=Moon --publish newclub` publishes what that drawer
+//! would hold, as its Publish does, and says what Phiora said.
+//! `--make clubs.tsv` publishes the clubs and PFTs of that sheet on Phiora
+//! for Phiegg's web, as the person signed in (`data/make.tsv`), and
+//! `--dry` only says what it would do.
+//! --write and some words writes them in the room it opens on;
 //! `--find` opens that room searched and `--type` types into the field
 //! that has the keys; `--pins` lists what is pinned in it; `--who lora`
 //! opens it with that person beside it.
 //!
 //! `--wheel -400` turns the wheel that far over the modal that is
-//! open, or over the window's middle.
+//! open, or over the window's middle. `--item` and a path opens that
+//! file of the library as a press on its tile does: a model in the 3D
+//! view, a couch of Once City with its variants.
 //!
 //! `--view 0` opens it on the first picture posted in its room, in the
 //! viewer, and `--tool zoom` has a tool of the viewer pressed, by its
@@ -43,7 +57,8 @@
 //! gives, it is laid out as a mobile app. `--room lobby` opens it on
 //! that room, `--show venue` on that space, `--pick menu` with the menu
 //! of that row of the bar shown, `--open profile` with that modal open,
-//! and `--look dark` in that look, which is not kept. `--forget` opens
+//! `--look dark` in that look, which is not kept, and `--press Calls`
+//! pressed where those words are drawn (run/press.rs). `--forget` opens
 //! it without what was chosen before, and keeps nothing.
 //!
 //! Its hosts and rooms are asked of Phiora first, where
@@ -54,7 +69,9 @@
 //! was said in the room it is on, and opens no window.
 
 mod caller;
+mod make;
 mod own;
+mod press;
 mod read;
 
 use std::rc::Rc;
@@ -62,6 +79,7 @@ use std::sync::{Arc, Mutex};
 
 use appkit::pui::PApp;
 use appkit::pui::core::{PMode, PSize};
+use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 use appkit::screen;
 use appkit::service::{PBundle, PFolder, PStore, PTable};
@@ -85,18 +103,28 @@ fn serve(word: &[String], board: &Arc<Mutex<Board>>, text: &PTable) -> (Option<c
     if word.iter().any(|word| word == "--quiet") {
         return (None, Err(text.get("status.off").to_string()));
     }
-    // On a line another serves, none is served here.
+    // On a line another serves, none is served here: the one named, or
+    // the app's server's.
     if let Some(place) = given(word, "--at").pop() {
         return (None, Ok(place));
     }
-    let port = given(word, "--port").last().map(|port| format!("port\t{port}")).unwrap_or_default();
-    match Exchange::open(Set::own(&port), Arc::clone(board)) {
+    if !local(word) {
+        return (None, Ok(Phiogy::server("server.line")));
+    }
+    let row = |flag: &str, name: &str| given(word, flag).last().map(|value| format!("{name}\t{value}\n")).unwrap_or_default();
+    match Exchange::open(Set::own(&(row("--port", "port") + &row("--host", "host"))), Arc::clone(board)) {
         Ok(line) => {
             let at = line.at();
             (Some(line), Ok(at))
         }
         Err(error) => (None, Err(error.to_string())),
     }
+}
+
+/// Whether the window keeps to this machine: asked to, or to serve the
+/// line here.
+fn local(word: &[String]) -> bool {
+    word.iter().any(|word| word == "--local" || word == "--line") || !given(word, "--port").is_empty()
 }
 
 /// A browser cannot listen: there is no line.
@@ -124,22 +152,44 @@ pub fn run(word: &[String]) {
     }
     // A file that was named is read as it is; else Phiora is asked first.
     let named = given(word, "--site").pop();
-    let phiora = named.is_none().then(|| Phiora::own(given(word, "--phiora").pop())).flatten();
-    let site = Site::first(phiora.as_ref(), own.get("key"), &named.unwrap_or_else(Phiogy::source));
+    let here = local(word).then(|| PTable::read(data::PHIORA).get("here").to_string());
+    let phiora = named.is_none().then(|| Phiora::own(given(word, "--phiora").pop().or(here))).flatten();
+    // `--remote`: as a copy on another machine is, with nothing of this
+    // disk's source: the site and its pictures from the app's server.
+    let remote = has("--remote");
+    let source = || match remote {
+        true => Phiogy::server("server.site"),
+        false => Phiogy::source(),
+    };
+    // Read over the network on a phone, so the system is answered the
+    // while (`phone::meanwhile`).
+    let path = named.unwrap_or_else(source);
     // What the person keeps is in their own folder and, where Phiora
     // gave the site, on Phiora too; asked to forget, it is nowhere.
     let keep = !has("--forget");
     let store = PStore::user(own.get("folder")).filter(|_| keep);
-    let kept = Kept::open(store, phiora.filter(|_| keep && site.asked.as_ref().is_some_and(|(_, gave)| *gave)));
+    // The site is asked for as the person Phiora knew last (the session
+    // kept in their folder): a members' app gives itself only to people
+    // who are in.
+    let phiora = phiora.map(|mut phiora| {
+        phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
+        phiora
+    });
+    let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
+    // Phiora keeps what the person keeps where it gave the site, and where it refused it (a members' app, to somebody it
+    // does not know yet), so they can sign in through it; not where it does not answer at all.
+    let kept = Kept::open(store, phiora.filter(|phiora| keep && (site.asked.as_ref().is_some_and(|(_, gave)| *gave) || phiora.answers())));
     let row = |flag: &str, token: &str| given(word, flag).last().map(|value| format!("size\t{token}\t{value}\n")).unwrap_or_default();
     let look = Rc::new(Phiogy::look(&(row("--width", screen::WIDTH) + &row("--height", screen::HEIGHT))));
+    // On a line it does not serve, it listens to its rooms as a page does.
+    let away = line.is_none() && at.is_ok();
     let app = Phiogy::open(look, site, board, at, keep).keeping(kept);
-    let app = match given(word, "--at").is_empty() {
-        true => app,
-        false => app.away(),
+    let app = match away {
+        true => app.away(),
+        false => app,
     };
     // Where the real library is built in, it carries this window's calls.
-    let film = appkit::pui::core::PFilm::default();
+    let film = app.desk().film();
     let (over, shown) = (caller::over(word), film.clone());
     let app = app.carried(Rc::new(move || caller::engine(&over, &shown)));
     given(word, "--look").iter().for_each(|look| _ = app.desk().shade.turn(look));
@@ -160,6 +210,22 @@ pub fn run(word: &[String]) {
     refused.iter().for_each(|why| println!("{}", text.fill("read.refused", "why", why)));
     // Everything Phiora keeps about the person, written to a file.
     given(word, "--export").iter().for_each(|file| _ = app.desk().kept.export().map(|all| std::fs::write(file, all)));
+    // A sheet of clubs and PFTs, published on Phiora; the window is not opened.
+    if let Some(sheet) = given(word, "--make").pop() {
+        let ok = make::make(app.desk(), &sheet, has("--dry"));
+        app.desk().kept.settle();
+        if !ok {
+            std::process::exit(1);
+        }
+        return;
+    }
+    // What a drawer holds is filled in (`--fill newclub/name=Moon`), and published as its Publish does.
+    let drawers = given(word, "--publish");
+    if !drawers.is_empty() {
+        given(word, "--fill").iter().filter_map(|one| one.split_once('=')).for_each(|(path, value)| app.desk().shelf.set(path, value));
+        drawers.iter().for_each(|kind| println!("{}", crate::part::publish::publish_from(app.desk(), kind)));
+        return app.desk().kept.settle();
+    }
     given(word, "--write").iter().for_each(|said| _ = app.desk().write(said));
     given(word, "--post").iter().for_each(|path| _ = app.desk().post(path));
     given(word, "--mute").iter().filter(|id| !app.desk().muted(id)).for_each(|id| app.desk().mute(id));
@@ -199,11 +265,24 @@ pub fn run(word: &[String]) {
     app.desk().view.set(view);
     *app.desk().now.album.borrow_mut() = app.desk().shot();
     let viewed = view.map(|_| PDeed::Open(crate::part::VIEW.to_string()));
-    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed);
+    // A machine not yet set up for work sync is taken through it as the window opens, every time, until it is.
+    // Nobody browses as a guest: one who is not signed in meets the sign-in first, which then takes them there.
+    let (kept, guest) = (!has("--forget"), app.desk().kept.guest());
+    let asked = kept && app.desk().kept.at.is_some();
+    // One signed in by any way (the sign-in page, `--demo`, `--signin`) joins it, no code: an administrator connects it.
+    #[cfg(not(target_family = "wasm"))]
+    if asked {
+        _ = app.desk().work.join(&app.desk().kept, text.get("work.notice"));
+    }
+    let welcome = (kept && guest).then(|| PDeed::Open(crate::part::signin::SIGNIN.to_string())).or_else(|| (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())));
+    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(welcome);
     deed.for_each(|deed| _ = stage.window.apply(&deed));
     // A tool is told to the viewer as a word: the stage does what was
     // wished for after an event, and what that wished for after another.
     app.desk().wish.borrow_mut().extend(given(word, "--tool").into_iter().map(PDeed::Tell));
+    // A file of the library opened as a press on its tile opens it.
+    #[cfg(not(target_family = "wasm"))]
+    given(word, "--item").iter().for_each(|path| crate::part::library::source(app.desk()).set("ui/item", &format!("dir:{path}")));
     (0..2).for_each(|_| _ = stage.send(&appkit::pui::core::PEvent::KeyUp(' ')));
     // A room opened searched, with its pinned listed, with a person
     // beside it; and keys typed into whichever field has them.
@@ -215,18 +294,25 @@ pub fn run(word: &[String]) {
     let size = PSize { width: stage.theme().size(screen::WIDTH).unwrap_or_default(), height: stage.theme().size(screen::HEIGHT).unwrap_or_default() };
     stage.lay(size, PMode::of_width(size.width));
     given(word, "--type").iter().flat_map(|text| text.chars()).for_each(|key| _ = stage.send(&appkit::pui::core::PEvent::KeyDown(key)));
-    // The wheel turned over the modal that is open, or over the middle
-    // of the window: what is far down a drawer is brought into sight.
-    let middle = stage.panel().map_or(appkit::pui::core::PPoint::new(size.width / 2.0, size.height / 2.0), |panel| panel.body.center());
+    let pressed = press::press(&mut stage, word);
+    // The wheel turned over the modal that is open, or where `--press`
+    // pressed last, or over the middle of the window: what is far down a
+    // drawer or a column is brought into sight.
+    let middle = stage.panel().map_or(pressed.unwrap_or(appkit::pui::core::PPoint::new(size.width / 2.0, size.height / 2.0)), |panel| panel.body.center());
     let turn = given(word, "--wheel").into_iter().filter_map(|by| by.parse::<f32>().ok());
     turn.for_each(|by| _ = stage.send(&appkit::pui::core::PEvent::Scroll(middle, appkit::pui::core::PPoint::new(0.0, by))));
     // Phiogy's own assets, on disk, then the ones every app shares, which
     // are built into the program.
-    let own = PFolder::new(&[concat!(env!("CARGO_MANIFEST_DIR"), "/asset")]);
+    let asset = Phiogy::asset();
+    let own = PFolder::new(&[asset.to_string_lossy().as_ref()]);
     // The line is served until the window is closed: `line` is kept
     // to the end of this.
     // The pictures the site names are the web's own files, by their keys.
-    screen::run(stage, (crate::hosted::Moving(film), (crate::hosted::Hosted::own(), (own, PBundle))));
+    let hosted = match remote {
+        true => crate::hosted::Hosted::own().far_only(),
+        false => crate::hosted::Hosted::own(),
+    };
+    screen::run(stage, (crate::hosted::Moving(film), (hosted, (own, PBundle))));
 }
 
 /// The line alone: say where it is, and stay until the program is

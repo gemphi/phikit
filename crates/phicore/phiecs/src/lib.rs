@@ -17,6 +17,8 @@
 pub mod comp;
 pub mod entity;
 pub mod system;
+/// Apple's USD read into a world (the botanist's scenes).
+pub mod usd;
 
 // Today's paths stay: `crate::word`, `crate::aspect` and the rest.
 pub use comp::{aspect, resources};

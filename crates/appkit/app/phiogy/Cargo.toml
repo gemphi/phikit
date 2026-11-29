@@ -31,6 +31,10 @@ phiecs = { path = "../../../phicore/phiecs" }
 # What a page posts to the line and what the line tells it; and the web
 # Phiogy's own files, which name its hosts and its rooms.
 serde_json.workspace = true
+# Phiora's keys: a record's id there is the md5 of its kind and its
+# Phiegg id (`person:u_noor`), so a person is found by either. The
+# crate the lockfile already holds, so nothing is fetched.
+md-5 = "0.10"
 
 # A page's session: its name on the line's cookie. The line is not there
 # in a browser, where there is no socket to listen on.
@@ -39,6 +43,15 @@ serde_json.workspace = true
 # gpui already builds.
 chrono.workspace = true
 rand.workspace = true
+# The asset library: the folders the system keeps for the person
+# (Downloads, Videos...), and USD read for its models.
+dirs.workspace = true
+phiusd = { path = "../../../phicore/phiusd" }
+# HTTPS, for the app's server (phiegg.com: Phiora, the call line, its
+# files and pictures): rustls on ring, trusting the system's own roots.
+# The versions the lockfile already holds, so nothing is fetched.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
 # WebRTC, for the `rtc` feature: LiveKit's bindings as Zed keeps them,
 # at the commit cargo's git cache already holds, so nothing is fetched.
 libwebrtc = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "d0e27be0cdad89eadab3e36207cda0a2b6e359ee", optional = true }
@@ -53,6 +66,12 @@ cpal = { version = "0.15.3", optional = true }
 # version of `windows` that cpal builds on, so one build serves both.
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { version = "0.54", optional = true, features = ["Win32_Foundation", "Win32_Media_MediaFoundation", "Win32_System_Com"] }
+# Work sync: the system's own folders (a Documents kept in OneDrive) and the
+# pictures Explorer draws of files, for the administrators' previews. The
+# version and features appkit's window already builds, so nothing more is.
+win = { package = "windows", version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Com", "Win32_UI_Shell"] }
+# Those pictures, kept small to send.
+image.workspace = true
 
 # The browser's entry (`src/web.rs`).
 [target.'cfg(target_family = "wasm")'.dependencies]

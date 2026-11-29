@@ -22,9 +22,16 @@ members = [
     # Phiogy, the app that carries the calls: the rules of a call, the line
     # pages find each other on, and its window, made as Phigen is.
     "crates/appkit/app/phiogy",
+    # The botanist: Apple's BOT-anist sample as an app, on phiace's world.
+    "crates/appkit/app/phibot",
     "crates/appkit/gpu",
     "crates/appkit/gpu/gpui_macros",
     "crates/appkit/gpu/gpui_platform",
+    # gpui on a phone: Android and iOS. What both share (the queue, the
+    # one window over wgpu, touches as presses and scrolls) compiles on
+    # every system, so it is checked and tested at a desk too; only
+    # `android.rs` and `ios.rs` are the phone's own.
+    "crates/appkit/gpu/gpui_mobile",
     "crates/appkit/gpu/gpui_shared_string",
     "crates/appkit/gpu/gpui_util",
     "crates/appkit/gpu/gpui_windows",
@@ -55,6 +62,8 @@ members = [
     # The core of phinet's phiecs that phiber and phiplay run on, kept here
     # so phikit builds with no phinet folder beside it.
     "crates/phicore/phiecs",
+    # OpenUSD's binary layers for phiecs: meshes from .usdc and .usdz.
+    "crates/phicore/phiusd",
     "crates/phiray",
     # Microsoft AirSim's AirLib, in Rust: the sensors, vehicles, controllers
     # and msgpack-rpc a client drives a drone or a car through. A member so
@@ -101,6 +110,7 @@ gpui_shared_string = { path = "crates/appkit/gpu/gpui_shared_string" }
 gpui_linux = { path = "crates/appkit/gpu/gpui_linux", default-features = false }
 gpui_macos = { path = "crates/appkit/gpu/gpui_macos", default-features = false }
 gpui_macros = { path = "crates/appkit/gpu/gpui_macros" }
+gpui_mobile = { path = "crates/appkit/gpu/gpui_mobile" }
 gpui_platform = { path = "crates/appkit/gpu/gpui_platform", default-features = false }
 # `default-features = false` turns off gpui_web's `multithreaded`, which
 # pulls `wasm_thread`, which opens with

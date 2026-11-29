@@ -1,0 +1,63 @@
+# The library's filters: which kinds a tab of kinds shows (`all` shows
+# every kind), and its words; then how the files are put in order.
+kind	all	filter.all	layers
+kind	profile	filter.profile	user
+kind	model	filter.model	box
+kind	source	filter.source	blend
+kind	picture	filter.picture	image
+kind	video	filter.video	video
+kind	sound	filter.sound	music
+sort	name	sort.name	sort
+sort	new	sort.new	sort
+sort	large	sort.large	sort
+# The library's tools: what a press does, its words and its icon. Back
+# and forward go through the places shown, as a browser's do. Up
+# goes to the folder over the one shown; Import brings a file into the
+# Phiegg space; back goes from an item to the library; Set makes a set
+# of the model opened.
+way	past	library.back	chevron-left
+way	ahead	library.forward	chevron-right
+tool	up	library.up	arrow-up
+tool	import	library.import	plus
+back	back	item.back	chevron-left
+back	set	item.set	sparkles
+# A profile tab's order: its records highest first by the tab's field, or
+# by name.
+who.sort	top	sort.top	sort
+who.sort	name	sort.name	sort
+# The hosts' bar, the search's hint, their order; making a host: the
+# steps said in words, the name's hint, Create.
+hosts.tool	make	host.make	plus
+hosts.tool	newclub	host.makeclub	plus
+hosts.tool	newpft	host.makepft	plus
+hosts.find	find	host.find	search
+hosts.sort	members	sort.members	sort
+hosts.sort	name	sort.name	sort
+make.help	1	host.help.1	-
+make.help	2	host.help.2	-
+make.help	3	host.help.3	-
+make.help	4	host.help.4	-
+make.name	name	host.name	-
+make.tool	create	host.made	check
+# Publishing a club and a PFT on Phiora (part/publish.rs): the steps in
+# words, each field's hint, and the button that publishes.
+newclub.help	1	newclub.help.1	-
+newclub.help	2	newclub.help.2	-
+newclub.help	3	newclub.help.3	-
+newclub.name	name	newclub.name	-
+newclub.ticker	ticker	newclub.ticker	-
+newclub.supply	supply	newclub.supply	-
+newclub.tagline	tagline	newclub.tagline	-
+newclub.tool	publish	newclub.publish	check
+newpft.help	1	newpft.help.1	-
+newpft.help	2	newpft.help.2	-
+newpft.help	3	newpft.help.3	-
+newpft.name	name	newpft.name	-
+newpft.number	number	newpft.number	-
+newpft.tool	publish	newclub.publish	check
+
+# Work sync: the lines said at each step, and its buttons: the step, the line's id and its words.
+work.say.0	1	work.notice	-
+work.tool.0	start	work.start	check
+work.say.4	1	work.say.4.1	-
+work.tool.4	withdraw	work.withdraw	trash

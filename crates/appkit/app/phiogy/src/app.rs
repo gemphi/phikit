@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex};
 
 use appkit::pui::PApp;
 use appkit::pui::core::PView;
+use appkit::pui::window::part::PICTURE;
 use appkit::pui::window::{PActivity, PFact, PHost, PLevel, PModal, PPart, PRail, PSet, PSpace, PWish};
 use appkit::service::{PStore, PTable};
 use appkit::theme::{PLook, PShade, PTheme};
@@ -19,7 +20,7 @@ use crate::comp::Limit;
 use crate::data;
 use crate::fact;
 use crate::kept::Kept;
-use crate::part::{Account, Desk, Friend, Guide, Page, ROOM, Room, Shopping, Status, Title, Venue, Viewer};
+use crate::part::{Account, Desk, Friend, Guide, Page, ROOM, Room, SEARCH, Search, Shopping, Status, Title, Venue, Viewer};
 use crate::peer::{Maker, Stand};
 use crate::site::Site;
 
@@ -46,21 +47,37 @@ impl Phiogy {
     /// `data/look.tsv` names each, and after its name a row that changes
     /// the theme for it, as `data/theme.tsv` writes one.
     pub fn shade(look: &PLook) -> PShade {
-        let mut list: Vec<(String, String)> = Vec::new();
-        for line in data::LOOK.lines().filter(|line| !line.trim().is_empty() && !line.starts_with('#')) {
-            let (name, row) = line.split_once('\t').unwrap_or((line, ""));
-            match list.iter_mut().find(|(known, _)| known == name.trim()) {
-                Some((_, rows)) => *rows += &format!("{row}\n"),
-                None => list.push((name.trim().to_string(), format!("{row}\n"))),
-            }
-        }
-        PShade::new(list.into_iter().map(|(name, rows)| (name, look.with(&rows))).collect())
+        // The web's looks it wears come after its own rows, so the web's
+        // values hold (`kit.look` in data/app.tsv names them).
+        let kit = appkit::service::kit::looks(PTable::read(data::APP).get("kit.look"));
+        PShade::read(look, &format!("{}\n{kit}", data::LOOK))
     }
 
     /// Where the web Phiogy's own file is: `data/app.tsv` says, from
-    /// this crate's folder.
+    /// this crate's folder where it is on this disk; else on the app's
+    /// server.
     pub fn source() -> String {
-        format!("{}/{}", env!("CARGO_MANIFEST_DIR"), PTable::read(data::APP).get("site"))
+        let here = format!("{}/{}", env!("CARGO_MANIFEST_DIR"), PTable::read(data::APP).get("site"));
+        match std::path::Path::new(&here).exists() {
+            true => here,
+            false => Phiogy::server("server.site"),
+        }
+    }
+
+    /// An address on the app's server: its place, and the path
+    /// `data/app.tsv` gives under that name.
+    pub fn server(part: &str) -> String {
+        let app = PTable::read(data::APP);
+        format!("{}{}", app.get("server"), app.get(part))
+    }
+
+    /// Phiogy's own pictures and models: where a phone copied them out
+    /// of its package; beside the program where it was put somewhere
+    /// with them; else in this crate's folder.
+    pub fn asset() -> std::path::PathBuf {
+        let beside = || std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join("asset"))).filter(|folder| folder.is_dir());
+        let found = appkit::screen::phone::asset().or_else(beside);
+        found.unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("asset"))
     }
 
     /// A board with the limits of `data/limit.tsv` and nobody on it.
@@ -95,11 +112,26 @@ impl Phiogy {
         PHost::declare(&mut host, data::REGION);
         let shade = Rc::new(Phiogy::shade(&look));
         let choice = store.map(|store| Choice::kept(store, own.get("setting"))).unwrap_or_default();
-        shade.turn(&choice.get("look"));
+        // A phone with no look kept opens in the web's (`phone.look`),
+        // and with no Appearance kept in Phiogy's blue (`phone.prefer`).
+        let phone = cfg!(any(target_os = "android", target_os = "ios"));
+        let first = |name: &str| {
+            let kept = choice.get(name);
+            match (kept.is_empty(), phone) {
+                (true, true) => own.get(&format!("phone.{name}")).to_string(),
+                _ => kept,
+            }
+        };
+        crate::part::dressed(&shade, &first("look"));
+        shade.prefer(&first("prefer"));
+        let choice = Rc::new(choice);
+        // The library is a desk's: a browser has no disk to read it from.
+        #[cfg(not(target_family = "wasm"))]
+        let site_path = site.from.clone();
         let first = site.venue.iter().flat_map(|venue| &venue.plate).map(|plate| plate.id.clone()).next();
         let wanted = [choice.get(ROOM), site.start.clone()].into_iter().find(|id| site.plate(id).is_some() || id.starts_with(Page::own().id(crate::part::page::DIRECT)));
         let open = Rc::new(RefCell::new(wanted.or(first).unwrap_or_default()));
-        let desk = Desk { site: Rc::new(site), board, text: Rc::new(PTable::read(data::TEXT)), icon: Rc::new(PTable::read(data::ICON)), look, shade, choice: Rc::new(choice), wish: PWish::default(), open, line: Rc::new(line), home: own.get("space").to_string(), view: Rc::default(), kept: Rc::new(Kept::none()), now: Rc::default(), page: Rc::new(Page::own()), stock: Rc::default(), call: Rc::default(), engine: Rc::new(|| -> Maker { Box::new(|| Box::new(Stand::default())) }), refused: Rc::default(), away: false, ring: Rc::default() };
+        let desk = Desk { site: Rc::new(site), book: Rc::default(), board, text: Rc::new(PTable::read(data::TEXT)), icon: Rc::new(PTable::read(data::ICON)), look, shade, choice: choice.clone(), #[cfg(not(target_family = "wasm"))] work: Rc::new(crate::work::Agent::own(choice.clone())), wish: PWish::default(), open, line: Rc::new(line), home: own.get("space").to_string(), view: Rc::default(), kept: Rc::new(Kept::none()), now: Rc::default(), page: Rc::new(Page::own()), stock: Rc::default(), call: Rc::default(), engine: Rc::new(|| -> Maker { Box::new(|| Box::new(Stand::default())) }), refused: Rc::default(), away: false, ring: Rc::default(), #[cfg(not(target_family = "wasm"))] library: Rc::new(crate::library::Library::own(std::path::Path::new(&site_path), choice.clone())), shelf: Rc::new(appkit::pui::state::PMemory::read(data::STATE)) };
         Phiogy { own, space, host, part: PSet::read(data::PART), modal: PSet::read(data::MODAL), desk }
     }
 
@@ -123,6 +155,12 @@ impl Phiogy {
         let app = Phiogy { desk: Desk { kept: Rc::new(kept), ..self.desk }, ..self };
         // What the person wears is put on as the window opens.
         app.desk.dressed();
+        // A machine that was set up syncs as the window opens: nobody is left to remember it; one signed in
+        // and not yet joined joins (an administrator connects it).
+        #[cfg(not(target_family = "wasm"))]
+        let _ = app.desk.work.join(&app.desk.kept, app.desk.text.get("work.notice"));
+        #[cfg(not(target_family = "wasm"))]
+        app.desk.work.start(&app.desk.kept);
         app
     }
 
@@ -159,7 +197,9 @@ impl PApp for Phiogy {
     }
 
     fn activity(&self) -> PActivity {
-        PActivity::read(data::ACTIVITY).hold(data::MENU)
+        // The menu as wide as the person last dragged it.
+        let width = self.desk.choice.get(appkit::pui::window::MENU_WIDTH).parse::<u32>().ok();
+        PActivity { width, ..PActivity::read(data::ACTIVITY).hold(data::MENU).bare(self.own.get("bare")) }
     }
 
     /// The hosts the person is in, each a row of the bar with its mark.
@@ -171,7 +211,9 @@ impl PApp for Phiogy {
     /// The rows of `data/user.tsv`, and what each look is called.
     fn user(&self) -> PTable {
         let look: String = self.desk.shade.list().iter().map(|name| format!("look.{name}\t{}\n", self.desk.text.get(&format!("look.{name}")))).collect();
-        PTable::read(&format!("{}\n{look}", data::USER))
+        // Their picture, where the site has one of them.
+        let face: String = self.desk.cell(&self.desk.site.me).map(|(sheet, column, index)| format!("{PICTURE}\t{sheet} {column} {index}\n")).unwrap_or_default();
+        PTable::read(&format!("{}\n{look}{face}", data::USER))
     }
 
     fn fact(&self) -> Option<PFact> {
@@ -191,12 +233,23 @@ impl PApp for Phiogy {
             "title" => Some(Box::new(Title::new(desk))),
             "room" => Some(Box::new(Room::new(desk))),
             "status" => Some(Box::new(Status::new(desk))),
-            "venue" => Some(Box::new(Venue::new(desk))),
+            "venue" => Some(Box::new(Venue::new("hosts", desk))),
+            crate::part::venue::MAKE | crate::part::venue::HOST => Some(Box::new(Venue::new(part, desk))),
+            #[cfg(not(target_family = "wasm"))]
+            crate::part::work::WORK => Some(Box::new(crate::part::Working::new(desk))),
+            crate::part::signin::SIGNIN => Some(Box::new(crate::part::Gate::new(desk))),
+            crate::part::publish::CLUB | crate::part::publish::PFT => Some(Box::new(crate::part::Publishing::new(part, desk))),
             "guide" => Some(Box::new(Guide::new(desk))),
             "shop" => Some(Box::new(Shopping::new(desk))),
             "account" => Some(Box::new(Account::new(desk))),
+            #[cfg(not(target_family = "wasm"))]
+            "tree" | "library" | "item" => Some(Box::new(crate::part::Browse::new(part, desk))),
+            #[cfg(not(target_family = "wasm"))]
+            "model" => Some(Box::new(crate::part::Figure::new(desk))),
             "friend" => Some(Box::new(Friend::new(desk, false))),
             "people" => Some(Box::new(Friend::new(desk, true))),
+            SEARCH => Some(Box::new(Search::new(desk))),
+            crate::part::record::RECORD => Some(Box::new(crate::part::record::Record::new(desk))),
             "view" => Some(Box::new(Viewer::new(desk))),
             _ => None,
         }

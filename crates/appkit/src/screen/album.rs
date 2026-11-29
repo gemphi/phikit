@@ -15,7 +15,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use gpui::{App, RenderImage};
 
-use crate::pui::core::{PFilm, PStill};
+use crate::pui::core::{PColor, PFilm, PFit, PStill};
 
 /// Where a picture stands: being decoded, ready, or not to be had.
 enum Held {
@@ -34,6 +34,8 @@ pub struct Album {
     film: Option<PFilm>,
     /// Frames no longer shown, for the window to let go.
     stale: Arc<Mutex<Vec<Arc<RenderImage>>>>,
+    /// The tones worked out so far (`tone.rs`), by the name and the cell.
+    tone: Arc<Mutex<HashMap<String, Option<PColor>>>>,
 }
 
 /// A frame of a film as the renderer takes it. Its bytes are already in
@@ -114,6 +116,25 @@ impl Album {
         }
     }
 
+    /// The colour the part of a picture that `fit` shows has on the
+    /// whole, once the picture is ready; worked out once.
+    pub fn tone(&self, name: &str, fit: PFit) -> Option<PColor> {
+        let key = match fit {
+            PFit::Cell { column, index } => format!("{name}#{column}/{index}"),
+            _ => name.to_string(),
+        };
+        if let Some(known) = self.tone.lock().unwrap_or_else(PoisonError::into_inner).get(&key) {
+            return *known;
+        }
+        let picture = match self.held.lock().unwrap_or_else(PoisonError::into_inner).get(name) {
+            Some(Held::Ready(picture)) => Arc::clone(picture),
+            _ => return None,
+        };
+        let tone = super::tone::of(&picture, fit);
+        self.tone.lock().unwrap_or_else(PoisonError::into_inner).insert(key, tone);
+        tone
+    }
+
     /// The picture of that name, when it is ready. Asked for the first
     /// time, it is begun.
     pub fn get(&self, name: &str, cx: &App) -> Option<Arc<RenderImage>> {
@@ -126,18 +147,23 @@ impl Album {
             Some(Held::Wait | Held::Missing | Held::Live(..)) => return None,
             None => {}
         }
-        let Some(bytes) = cx.asset_source().load(name).ok().flatten() else {
-            self.put(name, Held::Missing);
-            return None;
-        };
         self.put(name, Held::Wait);
-        // Where there are no threads, in a browser, it is decoded here.
+        // Where there are no threads, in a browser, it is read and decoded
+        // here.
         #[cfg(target_family = "wasm")]
-        self.keep(name, &bytes);
+        match cx.asset_source().load(name).ok().flatten() {
+            Some(bytes) => self.keep(name, &bytes),
+            None => self.put(name, Held::Missing),
+        }
+        // Where it comes from may be slow (an app's server): its file is
+        // read on the thread that decodes it, never while the window draws.
         #[cfg(not(target_family = "wasm"))]
         {
-            let (album, name, bytes) = (self.clone(), name.to_string(), bytes.into_owned());
-            let begun = std::thread::Builder::new().spawn(move || album.keep(&name, &bytes));
+            let (album, name, source) = (self.clone(), name.to_string(), cx.asset_source().clone());
+            let begun = std::thread::Builder::new().spawn(move || match source.load(&name).ok().flatten() {
+                Some(bytes) => album.keep(&name, &bytes),
+                None => album.put(&name, Held::Missing),
+            });
             // With no thread to be had, it is not to be had either.
             if begun.is_err() {
                 self.held.lock().unwrap_or_else(PoisonError::into_inner).values_mut().filter(|held| matches!(held, Held::Wait)).for_each(|held| *held = Held::Missing);

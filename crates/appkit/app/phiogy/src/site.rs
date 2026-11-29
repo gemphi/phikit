@@ -11,6 +11,7 @@
 
 mod extra;
 mod member;
+pub(crate) mod near;
 mod read;
 mod shop;
 
@@ -48,8 +49,11 @@ pub struct Plate {
     pub voice: bool,
     pub topic: String,
     pub member: Vec<String>,
-    /// The heading it stands under in its place: Text, Voice; or none.
+    /// The heading it stands under in its place (a category); or none.
     pub head: String,
+    /// How deep it stands: 0 a channel, 1 a channel's sub-channel (a
+    /// world's city), and so on, as Discord nests threads.
+    pub depth: u32,
     /// How many of its messages the person has not read.
     pub unread: u64,
     /// The person a direct room is with, by id; nothing for any other.
@@ -128,6 +132,34 @@ pub struct Site {
     /// Where Phiora was asked for the document, and whether it gave it;
     /// nothing when nobody was asked.
     pub asked: Option<(String, bool)>,
+    /// The session the files on the app's server are asked for as: a
+    /// members' app gives them only to people who are in.
+    pub cookie: String,
+}
+
+/// A file read whole: from this disk, or from the app's server where it
+/// is written as an address there, asked as the session given, through
+/// the copy kept near (`near`).
+fn whole(from: &str, cookie: &str) -> Option<String> {
+    match crate::net::far(from) {
+        true => near::read(from, cookie),
+        false => std::fs::read_to_string(from).ok(),
+    }
+}
+
+/// A file named from the folder over the one a file is in, wherever
+/// that file is: `data/room.json` beside `data/phiogy.json`.
+fn beside(from: &str, name: &str, cookie: &str) -> Option<String> {
+    match crate::net::far(from) {
+        true => {
+            let root = from.rsplitn(3, '/').nth(2)?;
+            whole(&format!("{root}/{}", name.trim_start_matches('/')), cookie)
+        }
+        false => {
+            let root = Path::new(from).parent().and_then(Path::parent)?;
+            std::fs::read_to_string(root.join(name)).ok()
+        }
+    }
 }
 
 impl Site {
@@ -146,11 +178,17 @@ impl Site {
         let key = PTable::read(data::SITE);
         let given = phiora.and_then(|phiora| phiora.app(app)).filter(|doc| Site::whole(doc, &key));
         let asked = phiora.map(|phiora| (phiora.at.clone(), given.is_some()));
-        // The files it names are given from the folder over its own.
-        let root = Path::new(path).parent().and_then(Path::parent).map(Path::to_path_buf).unwrap_or_default();
-        let load = |name: &str| std::fs::read_to_string(root.join(name)).ok();
-        let doc = given.unwrap_or_else(|| std::fs::read_to_string(path).unwrap_or_default());
-        Site { from: path.to_string(), asked, ..Site::read(&doc, &load, &key) }
+        // The files it names are given from the folder over its own, to
+        // the person Phiora knows the window as.
+        let cookie = phiora.map(|phiora| phiora.cookie.clone()).unwrap_or_default();
+        let load = |name: &str| beside(path, name, &cookie);
+        let doc = given.unwrap_or_else(|| whole(path, &cookie).unwrap_or_default());
+        Site { from: path.to_string(), asked, ..Site::read(&doc, &load, &key) }.asked_as(cookie)
+    }
+
+    /// The same site, with the session its files are asked for as.
+    fn asked_as(self, cookie: String) -> Site {
+        Site { cookie, ..self }
     }
 
     /// A room by its id, with the venue it is in: the first that has it.
@@ -173,8 +211,7 @@ impl Site {
 
     /// A file the app's document names, read from beside its own file.
     pub fn load(&self, name: &str) -> Option<String> {
-        let root = Path::new(&self.from).parent().and_then(Path::parent)?;
-        std::fs::read_to_string(root.join(name)).ok()
+        beside(&self.from, name, &self.cookie)
     }
 
     /// Who somebody is linked to, by their ids: read from the file of

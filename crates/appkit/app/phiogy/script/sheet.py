@@ -10,7 +10,7 @@ What is tried, at which sizes and in which inks, is `data/logo.tsv`
 import io
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 
 def color(name, here):
@@ -33,10 +33,14 @@ def tile(ring, box, side, ink, ground, room, fine):
     large = side * fine
     scale = large * (1 - 2 * room) / max(box[2] - box[0], box[3] - box[1])
     x, y = (large - (box[2] + box[0]) * scale) / 2, (large - (box[3] + box[1]) * scale) / 2
-    picture = Image.new('RGB', (large, large), ground)
-    draw = ImageDraw.Draw(picture)
-    for number, one in enumerate(ring):
-        draw.polygon([(x + px * scale, y + py * scale) for px, py in one], fill=ground if number else ink)
+    # Filled as the mark's file is, by the even-odd rule: a hole in the
+    # ink is ground, and a part inside a hole is ink again.
+    mask = Image.new('1', (large, large), 0)
+    for one in ring:
+        part = Image.new('1', (large, large), 0)
+        ImageDraw.Draw(part).polygon([(x + px * scale, y + py * scale) for px, py in one], fill=1)
+        mask = ImageChops.logical_xor(mask, part)
+    picture = Image.composite(Image.new('RGB', (large, large), ink), Image.new('RGB', (large, large), ground), mask.convert('L'))
     return picture.resize((side, side), Image.LANCZOS)
 
 
@@ -49,20 +53,22 @@ def sheet(option, word, here, font, out):
     face = ImageFont.truetype(font, int(word['sheet.text'][0]))
     line = int(word['sheet.text'][0]) + gap // 2
     large, small = side[0], side[1:]
-    column = large + gap
+    # The large ones in rows of `sheet.across`.
+    across = min(len(option), int(word['sheet.across'][0]))
+    column, deep = large + gap, -(-len(option) // across)
     strip = sum(one + gap for one in small) * len(trial)
-    wide = max(gap + column * len(option), gap * 2 + column + strip)
-    high = gap + line + large + gap + line + len(option) * (max(small) + gap)
+    wide = max(gap + column * across, gap * 2 + column + strip)
+    high = gap + deep * (line + large + gap) + line + len(option) * (max(small) + gap)
     picture = Image.new('RGB', (wide, high), paper)
     draw = ImageDraw.Draw(picture)
     # Every option large, in the first ink, its name over it.
     first = trial[0]
     for number, (name, (ring, box)) in enumerate(option.items()):
-        left = gap + number * column
-        draw.text((left, gap), name, font=face, fill=ink)
-        picture.paste(tile(ring, box, large, first[1], first[2], room, fine), (left, gap + line))
+        left, top = gap + number % across * column, gap + number // across * (line + large + gap)
+        draw.text((left, top), name, font=face, fill=ink)
+        picture.paste(tile(ring, box, large, first[1], first[2], room, fine), (left, top + line))
     # Every option small, in every ink, a row each.
-    top = gap + line + large + gap
+    top = gap + deep * (line + large + gap)
     left = gap + column
     for number, (label, _, _) in enumerate(trial):
         draw.text((left + number * sum(one + gap for one in small), top), label, font=face, fill=ink)

@@ -1,0 +1,112 @@
+# What else can be cut out of the p's bowl (script/shape.py), each way
+# a mark beside the drawn one. A row is one part of a way, so a way of
+# three parts is three rows of the same name. A part is a box measured
+# in `unit`s of the font from the field's top left (the field: from
+# the long bar's top left, as wide as both bars and their gap, as high
+# as the long bar): where it starts across and down, how wide, how
+# high, how round its corners (`pill` is half its shorter side), and
+# which corners are round (r) or sharp (s), from the top left with the
+# clock. A part inside another is in the mark's ink again.
+#
+# The user, 29 November 2026: chin-mid stays and the earlier ways go;
+# eight of ours, built as the font is (pill, rounded box, a sharp
+# corner against a round one). `bowl` is the user's own: one square
+# with an ink square in its top right and a bar under it, an e of a
+# kind.
+unit	stem
+# One tall rounded box, as the font's o is open inside.
+counter	0.504	0	0.88	2.798	0.4	rrrr
+# Three pills standing on one line, each taller: a voice rising.
+level	0	1.798	0.43	1	pill	rrrr
+level	0.729	0.898	0.43	1.9	pill	rrrr
+level	1.458	0	0.43	2.798	pill	rrrr
+# Three round dots in a row: someone is writing.
+typing	0	1.124	0.55	0.55	pill	rrrr
+typing	0.85	1.124	0.55	0.55	pill	rrrr
+typing	1.7	1.124	0.55	0.55	pill	rrrr
+# Two drops, round but for a sharp foot at the left: a quote.
+quote	0	0.8	0.8	1.2	0.4	rrrs
+quote	1.088	0.8	0.8	1.2	0.4	rrrs
+# A rounded square with a round ink pupil: a lens, a call's eye.
+lens	0	0.455	1.888	1.888	0.4	rrrr
+lens	0.504	0.959	0.88	0.88	pill	rrrr
+# Three lines of a message, the last one short.
+line	0	0.374	1.888	0.45	pill	rrrr
+line	0	0.974	1.888	0.45	pill	rrrr
+line	0	1.574	1.1	0.45	pill	rrrr
+# The long bar, and beside it a short dash at half its height, as the
+# font's f and e are cut.
+dash	0	0	0.88	2.798	0.4	rsrs
+dash	1.301	1.151	0.88	0.4957	pill	rrrr
+# The user's: a square, an ink square in its top right, a bar under.
+bowl	0	0	1.888	1.888	0.4	rrrr
+bowl	1.051	0.25	0.5867	0.5867	0.15	rrrr
+bowl	0	2.188	1.888	0.61	pill	rrrr
+# The user's, the same day: the square at the right twice as wide as
+# the bar at the left. Bar, gap and square fill the bowl from wall to
+# wall (2.286 stems), so the bar is a third of what the gap leaves.
+double	0	0	0.6216	2.798	0.3108	rsrs
+double	1.0429	0	1.2432	1.2432	0.4	rrrr
+# The same, and a bar under the square, as `bowl` has one.
+double-bar	0	0	0.6216	2.798	0.3108	rsrs
+double-bar	1.0429	0	1.2432	1.2432	0.4	rrrr
+double-bar	1.0429	1.6645	1.2432	0.5867	pill	rrrr
+# The sharp corners turned in: two boxes, sharp where they face, a
+# mouth parted, as the font cuts its counters.
+part	0	0	0.88	2.798	0.4	rssr
+part	1.008	0.7	0.88	2.098	0.4	srrs
+# More ways, the user's word on 29 November 2026 ("try many"): the
+# families above turned further. A bar at the left with a round eye at
+# the right, twice its width; and with a bar under the eye.
+eye	0	0	0.6216	2.798	0.3108	rsrs
+eye	1.0429	0	1.2432	1.2432	pill	rrrr
+eye-bar	0	0	0.6216	2.798	0.3108	rsrs
+eye-bar	1.0429	0	1.2432	1.2432	pill	rrrr
+eye-bar	1.0429	1.6645	1.2432	0.5867	pill	rrrr
+# The bowl with a round ink dot, and with its ink square at the left.
+bowl-dot	0	0	1.888	1.888	0.4	rrrr
+bowl-dot	1.051	0.25	0.5867	0.5867	pill	rrrr
+bowl-dot	0	2.188	1.888	0.61	pill	rrrr
+bowl-left	0	0	1.888	1.888	0.4	rrrr
+bowl-left	0.25	0.25	0.5867	0.5867	0.15	rrrr
+bowl-left	0	2.188	1.888	0.61	pill	rrrr
+# One box from wall to wall and a bar under it: the e's counter alone.
+open	0	0	2.286	1.888	0.4	rrrr
+open	0	2.188	2.286	0.61	pill	rrrr
+# The bar, and two squares stacked beside it.
+stack	0	0	0.6216	2.798	0.3108	rsrs
+stack	1.0429	0	1.2432	1.2432	0.4	rrrr
+stack	1.0429	1.5548	1.2432	1.2432	0.4	rrrr
+# Four squares, and three of them: rooms.
+grid	0	0.256	0.9324	0.9324	0.3	rrrr
+grid	1.3536	0.256	0.9324	0.9324	0.3	rrrr
+grid	0	1.6097	0.9324	0.9324	0.3	rrrr
+grid	1.3536	1.6097	0.9324	0.9324	0.3	rrrr
+trio	0	0.256	0.9324	0.9324	0.3	rrrr
+trio	1.3536	0.256	0.9324	0.9324	0.3	rrrr
+trio	0	1.6097	0.9324	0.9324	0.3	rrrr
+# A square from wall to wall with a square of ink in it, a gap's width
+# all round: a ring.
+ring	0	0.256	2.286	2.286	0.6	rrrr
+ring	0.4213	0.6773	1.4434	1.4434	0.25	rrrr
+# Two round eyes and a mouth; and one eye shut.
+face	0.343	0.5	0.6	0.6	pill	rrrr
+face	1.343	0.5	0.6	0.6	pill	rrrr
+face	0.343	1.6	1.6	0.5	pill	rrrr
+wink	0.243	0.65	0.8	0.3	pill	rrrr
+wink	1.343	0.5	0.6	0.6	pill	rrrr
+wink	0.343	1.6	1.6	0.5	pill	rrrr
+# The mark in the mark: a bubble, round but for a sharp foot at the
+# left, alone and beside the bar.
+echo	0.493	0.749	1.3	1.3	0.5	rrrs
+echo-bar	0	0	0.6216	2.798	0.3108	rsrs
+echo-bar	1.0429	0	1.2432	1.2432	0.45	rrrs
+# Two long pills, one over the other.
+equal	0	0.6	2.286	0.6	pill	rrrr
+equal	0	1.598	2.286	0.6	pill	rrrr
+# The double with its square sharp at the foot, as the mark is.
+double-foot	0	0	0.6216	2.798	0.3108	rsrs
+double-foot	1.0429	0	1.2432	1.2432	0.4	rrrs
+# A wide pill at the top, and a short one under it at the left.
+visor	0	0.3	2.286	0.88	pill	rrrr
+visor	0	1.6	1.2	0.6	pill	rrrr

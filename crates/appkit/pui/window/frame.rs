@@ -7,6 +7,13 @@
 //! its menu stay a margin clear of the window's edges. In a theme that
 //! gives the window a caption, that is the row at its very top, with
 //! everything else under it.
+//!
+//! In a hand under a caption, in a theme that asks for it
+//! (`activity.drawer`), the window is the web's on a phone (puikit
+//! `AppShell`): the caption is its bar (the button that draws the bar
+//! out, the mark and the name, the user), the body runs to the foot,
+//! and the bar stands at the left with its menu beside it only while it
+//! is drawn out, a drawer over the body (`hand`).
 
 use super::PCaption;
 use crate::pui::core::{PMode, PRect, PSize};
@@ -16,6 +23,9 @@ use crate::theme::PTheme;
 pub const TAB: &str = "tab.height";
 /// How far the activity bar stays from the window's edges.
 pub const MARGIN: &str = "activity.margin";
+/// Whether, in a hand under a caption, the bar is a drawer the caption
+/// draws out (more than none) rather than a row under the thumb.
+pub const DRAWER: &str = "activity.drawer";
 
 /// Where the activity bar, its menu, the tabs and the space go in a
 /// window.
@@ -28,6 +38,9 @@ pub struct PFrame {
     pub menu: PRect,
     pub tab: PRect,
     pub body: PRect,
+    /// Whether the bar is a drawer the caption draws out: a hand under a
+    /// caption.
+    pub hand: bool,
 }
 
 impl PFrame {
@@ -53,18 +66,41 @@ impl PFrame {
             false => edge,
         };
         match mode {
+            PMode::Mobile if top > 0.0 && thick > 0.0 && theme.size(DRAWER).unwrap_or_default() > 0.0 => {
+                let (head, high_body) = (top + high, tall - top - high);
+                let drawer = PRect::new(edge, head, thick, (high_body - edge).max(0.0));
+                let over = match menu > 0.0 {
+                    true => PRect::new(edge + thick, head, (wide - thick - edge * 2.0).max(0.0), drawer.size.height),
+                    false => PRect::default(),
+                };
+                PFrame { caption, tab: PRect::new(0.0, top, wide, high), body: PRect::new(0.0, head, wide, high_body), menu: over, activity: drawer, hand: true }
+            }
             PMode::Mobile => {
                 let body = PRect::new(0.0, top + high, wide, tall - top - high - thick - edge * 2.0);
                 let over = match menu > 0.0 {
                     true => PRect::new(edge, top + high + lead, wide - edge * 2.0, body.size.height - lead),
                     false => PRect::default(),
                 };
-                PFrame { caption, tab: PRect::new(0.0, top, wide, high), body, menu: over, activity: PRect::new(edge, tall - thick - edge, wide - edge * 2.0, thick) }
+                PFrame { caption, tab: PRect::new(0.0, top, wide, high), body, menu: over, activity: PRect::new(edge, tall - thick - edge, wide - edge * 2.0, thick), hand: false }
             }
             PMode::Desktop | PMode::Spatial => {
                 let (left, head, most) = (edge + thick + menu, top + lead, tall - top - lead - edge);
-                PFrame { caption, activity: PRect::new(edge, head, thick, most), menu: PRect::new(edge + thick, head, menu, most), tab: PRect::new(left, top, wide - left, high), body: PRect::new(left, top + high, wide - left, tall - top - high) }
+                PFrame { caption, activity: PRect::new(edge, head, thick, most), menu: PRect::new(edge + thick, head, menu, most), tab: PRect::new(left, top, wide - left, high), body: PRect::new(left, top + high, wide - left, tall - top - high), hand: false }
             }
         }
+    }
+
+    /// The same frame laid lower by `by`, under what the system keeps at
+    /// the top of a phone's screen (a camera's cutout): the window's
+    /// ground still fills it. What starts under the caption is laid lower
+    /// and ends where it did; a bar lying at the foot stays there.
+    pub fn lowered(self, by: f32) -> PFrame {
+        let down = |rect: PRect| PRect::new(rect.origin.x, rect.origin.y + by, rect.size.width, rect.size.height);
+        let shorter = |rect: PRect| PRect::new(rect.origin.x, rect.origin.y + by, rect.size.width, (rect.size.height - by).max(0.0));
+        let under = |rect: PRect| match rect.origin.y <= self.body.origin.y {
+            true => shorter(rect),
+            false => rect,
+        };
+        PFrame { caption: down(self.caption), tab: down(self.tab), body: shorter(self.body), activity: under(self.activity), menu: under(self.menu), hand: self.hand }
     }
 }

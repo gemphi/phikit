@@ -25,12 +25,49 @@ pub const LIGHT: &str = "shade.light";
 pub const SHARE: &str = "shade.share";
 pub const REST: &str = "shade.rest";
 pub const SOFT: &str = "shade.soft";
-/// Where the light fades to, in degrees: 0 is up, 90 to the right.
+/// How many times the share what is chosen or on is lit (1 where a
+/// theme does not say).
+pub const STRONG: &str = "shade.strong";
+/// Where the light fades to, in degrees: 0 is up, 90 to the right, 180
+/// down, 270 to the left. A content ground (a card, a row, a label) runs
+/// side to side only, whatever the look says (`side`); the window's own
+/// panes, set apart from the content, take the surface's turn as it is.
 pub const SURFACE: &str = "surface.turn";
 pub const LABEL: &str = "label.turn";
+
+/// Which way a content ground's light runs: to the left where the turn
+/// is nearer the left, to the right otherwise; never up or down (the
+/// user, 25 November 2026: grounds from the foot up belong to set-apart
+/// places only, the content runs left to right and back).
+pub fn side(turn: f32) -> f32 {
+    match (turn.rem_euclid(360.0) - 270.0).abs() < 45.0 {
+        true => 270.0,
+        false => 90.0,
+    }
+}
 /// What a pane that is not glass stands on, and the ink on anything lit.
 pub const GROUND: &str = "window.fill";
 pub const INK: &str = "text.ink";
+/// Whether a look lays a sweep under the whole window (more than none),
+/// and its colours, from the window's left edge to its right (puikit's
+/// Jingle: one sweep of the look's own colours, the kit's plain light
+/// on everything over it).
+pub const SWEEP: &str = "window.sweep";
+pub const SWEPT: [&str; 3] = ["window.from", "window.mid", "window.to"];
+
+/// The window's ground: the look's sweep where it lays one, else its
+/// one colour (`window.fill`).
+pub fn ground(paint: &mut dyn PPaint, rect: PRect) {
+    let swept = paint.size(SWEEP) > 0.0;
+    let colours: Vec<PColor> = SWEPT.iter().filter(|_| swept).filter_map(|token| paint.theme().color(token)).collect();
+    match colours.len() {
+        0 | 1 => {
+            let fill = paint.color(GROUND);
+            paint.fill(rect, fill);
+        }
+        _ => paint.sweep(rect, &colours),
+    }
+}
 
 /// How strong a light is: the faintest for what is at rest, the
 /// strongest for what was chosen or is pressed.
@@ -47,7 +84,9 @@ impl PLight {
     pub fn shade(self, theme: &dyn PTheme) -> Option<PColor> {
         let light = theme.color(LIGHT)?;
         let part = match self {
-            PLight::Strong => 1.0,
+            // What is chosen or on: a look may give it more than the
+            // whole share (`shade.strong`), so it reads where the light is faint.
+            PLight::Strong => theme.size(STRONG).unwrap_or(1.0),
             PLight::Rest => theme.size(REST).unwrap_or(1.0),
             PLight::Soft => theme.size(SOFT).unwrap_or(1.0),
         };
@@ -64,13 +103,16 @@ fn flat(paint: &mut dyn PPaint, rect: PRect, radius: f32, token: &str) {
     }
 }
 
-/// The surface: light at the foot, nothing at the head.
+/// The surface: light at one side, nothing at the other, side to side.
 pub fn surface(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, token: &str) {
+    let turn = side(paint.size(SURFACE));
+    lay(paint, rect, radius, light, token, turn);
+}
+
+/// A ground lit along a turn: the light at its start, nothing at its end.
+fn lay(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, token: &str, turn: f32) {
     match light.shade(paint.theme()) {
-        Some(shade) => {
-            let turn = paint.size(SURFACE);
-            paint.blend(rect, radius, shade, PColor { a: 0.0, ..shade }, turn);
-        }
+        Some(shade) => paint.blend(rect, radius, shade, PColor { a: 0.0, ..shade }, turn),
         None => flat(paint, rect, radius, token),
     }
 }
@@ -81,18 +123,48 @@ pub fn surface(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, 
 pub const REACH: &str = "shade.reach";
 
 /// The label: light from the left, gone at the right, or sooner where
-/// the theme says how far it reaches. With `end` it runs the other way.
+/// the theme says how far it reaches. With `end` it runs the other way;
+/// where the look turns the light to the left, every label is mirrored.
 pub fn label(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, end: bool, token: &str) {
+    let shade = light.shade(paint.theme());
+    lay_label(paint, rect, radius, shade, end, token);
+}
+
+/// The theme's tokens for a light that takes the colour of a picture
+/// (`label_toned`): how much stronger than the theme's own light it is,
+/// and how much of the hue shows at the most. A theme without them has
+/// it as strong as the light, and no most.
+pub const TONE: &str = "tone.share";
+pub const TONE_MOST: &str = "tone.most";
+
+/// The label, its light the colour of a picture (`PPaint::tone`): its
+/// hue, pure, as strong as the theme says a toned light is. The light
+/// is white, the lightest there is, so the hue is never lighter than
+/// that much of the light would be: a dark ground stays dark. A
+/// picture with no hue (grey), or none, lights it as the label does.
+pub fn label_toned(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, end: bool, tone: Option<PColor>) {
+    let (share, most) = (paint.theme().size(TONE).unwrap_or(1.0), paint.theme().size(TONE_MOST).unwrap_or(1.0));
+    let hue = tone.and_then(|tone| {
+        let (high, low) = (tone.r.max(tone.g).max(tone.b), tone.r.min(tone.g).min(tone.b));
+        let pure = |part: f32| (part - low) / (high - low);
+        (high - low > f32::EPSILON).then(|| PColor::new(pure(tone.r), pure(tone.g), pure(tone.b), 1.0))
+    });
+    let shade = light.shade(paint.theme()).map(|shade| match hue {
+        Some(hue) => PColor { a: (shade.a * share).min(most), ..hue },
+        None => shade,
+    });
+    lay_label(paint, rect, radius, shade, end, "");
+}
+
+/// A label lit with that shade.
+fn lay_label(paint: &mut dyn PPaint, rect: PRect, radius: f32, shade: Option<PColor>, end: bool, token: &str) {
     let reach = paint.theme().size(REACH).unwrap_or(1.0).clamp(0.0, 1.0);
     let wide = rect.size.width * reach;
-    match (light.shade(paint.theme()), end) {
-        (Some(shade), false) => {
-            let turn = paint.theme().size(LABEL).unwrap_or(90.0);
-            paint.blend(PRect::new(rect.origin.x, rect.origin.y, wide, rect.size.height), radius, shade, PColor { a: 0.0, ..shade }, turn);
-        }
+    let back = side(paint.theme().size(LABEL).unwrap_or(90.0)) == 270.0;
+    match (shade, end != back) {
+        (Some(shade), false) => paint.blend(PRect::new(rect.origin.x, rect.origin.y, wide, rect.size.height), radius, shade, PColor { a: 0.0, ..shade }, 90.0),
         (Some(shade), true) => {
-            let turn = paint.theme().size(LABEL).unwrap_or(90.0);
-            paint.blend(PRect::new(rect.origin.x + rect.size.width - wide, rect.origin.y, wide, rect.size.height), radius, PColor { a: 0.0, ..shade }, shade, turn);
+            paint.blend(PRect::new(rect.origin.x + rect.size.width - wide, rect.origin.y, wide, rect.size.height), radius, PColor { a: 0.0, ..shade }, shade, 90.0)
         }
         (None, _) => flat(paint, rect, radius, token),
     }
@@ -106,7 +178,9 @@ pub fn pane(paint: &mut dyn PPaint, rect: PRect, radius: f32, token: &str) {
     match PLight::Rest.shade(paint.theme()) {
         Some(_) => {
             under(paint, rect, radius);
-            surface(paint, rect, radius, PLight::Rest, token);
+            // A pane is set apart from the content: its light may run up or down.
+            let turn = paint.size(SURFACE);
+            lay(paint, rect, radius, PLight::Rest, token, turn);
         }
         None => flat(paint, rect, radius, token),
     }
@@ -124,6 +198,24 @@ pub fn edge(paint: &mut dyn PPaint, rect: PRect, radius: f32, end: bool, token: 
             label(paint, rect, radius, PLight::Rest, !end, token);
         }
         None => flat(paint, rect, radius, token),
+    }
+}
+
+/// A bar and the column it opens: one pane, one shape with the bar's
+/// corners, and two lights woven: the bar's from nothing at its left to
+/// its light at its right, the column, its child, against it, from its
+/// light at its left to nothing at its right. Where they meet they are
+/// square. What stands in the column is lit against the column, and so
+/// on down.
+pub fn bond(paint: &mut dyn PPaint, first: PRect, second: PRect, radius: f32, token: &str) {
+    let whole = PRect::new(first.origin.x, first.origin.y, first.size.width + second.size.width, first.size.height.max(second.size.height));
+    match PLight::Rest.shade(paint.theme()) {
+        Some(_) => {
+            under(paint, whole, radius);
+            label(paint, first, 0.0, PLight::Rest, true, token);
+            label(paint, second, 0.0, PLight::Rest, false, token);
+        }
+        None => flat(paint, whole, radius, token),
     }
 }
 

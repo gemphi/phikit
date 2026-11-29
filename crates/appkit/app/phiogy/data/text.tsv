@@ -7,10 +7,40 @@ present.call	In the call
 present.watch	Has the room open
 present.none	Nobody has this room open.
 present.how	A page that opens it is here at once: {at}/call/{key}
+present.web	Anyone opens it in a browser at {at}
 present.shut	The line is not open, so nobody can be here.
 present.member	Members
 present.voice	Voice room
 present.nowhere	No room is open. Choose one in the bar.
+aside.info	Info
+aside.rooms	Rooms
+aside.members	Members
+aside.rules	Rules
+aside.calls	Calls
+call.when	%d %b · %H:%M
+call.with	with {who}
+call.alone	Just you
+call.now	On now
+aside.about	About
+aside.world	Its world
+aside.details	Details
+aside.unread	{n} new
+aside.line.members	{n} members
+aside.line.online	{n} here now
+aside.fact.members	Members
+aside.fact.online	Here now
+aside.fact.rooms	Rooms
+aside.fact.gated	Who may enter
+aside.fact.genre	Genre
+aside.fact.ownerId	Owner
+aside.fact.worldId	World
+aside.fact.roles	Roles
+aside.fact.name	Club
+aside.fact.ticker	Ticker
+aside.fact.holders	Holders
+aside.fact.floor	Floor
+aside.fact.chain	Chain
+aside.fact.tags	Tags
 # The line, at the foot of a room.
 status.open	The line is open at {at}
 status.shut	The line is not open: {why}
@@ -30,7 +60,30 @@ guide.none	No rooms
 look.light	Light
 look.dark	Dark
 look.glass	Glass
+look.jingle	Jingle
+look.muse	Muse
 look.frost	Glass Light
+look.liquid	Liquid Glass
+look.liquid-dark	Liquid Glass Dark
+look.plain	Plain
+look.plain-dark	Plain Dark
+look.silver	Silver
+look.vision	Vision
+look.vision-thin	Vision Thin
+look.vision-thick	Vision Thick
+look.clear	Clear
+look.silver-glass	Silver Glass
+look.smoke	Smoke
+look.horizon	Horizon
+look.horizon-light	Horizon Light
+look.pearl	Pearl
+look.rose	Rose
+look.sun	Sun
+look.ocean	Ocean
+look.forest	Forest
+look.dusk	Dusk
+look.amber	Amber
+look.graphite	Graphite
 # What is true now, in the profile.
 fact.line	Line
 fact.closed	not open
@@ -85,6 +138,31 @@ call.fault.mic	The system gave no microphone, so nobody hears you ({why}).
 call.fault.camera	The system gave no camera ({why}).
 call.fault.speaker	The system gave no sound out, so you hear nobody ({why}).
 call.fault.scene	The system gave no screen to share ({why}).
+# A call's menus: the one at its head, the one of each tile, and the
+# one beside each of its buttons (`data/pick.tsv` says what those list).
+call.more	More
+call.pick	More choices
+call.focus	Focus
+call.unfocus	Show every tile
+call.watch	Watch
+call.watch.along	Watch alongside
+call.unwatch	Stop watching
+call.watching	Streams
+call.watch.all	Watch every stream
+call.unwatch.all	Stop watching every stream
+call.bare	Show who has no camera
+call.bare.none	Nobody here has a camera on.
+call.screen.of	{name}'s screen
+call.tile.hush	Mute
+call.tile.unhush	Unmute
+call.tile.loud	Volume
+call.pick.mic	Microphone
+call.pick.speaker	Sound out
+call.pick.camera	Camera
+call.pick.frame	Pictures a second
+call.pick.size	Size
+call.pick.scene	Share
+call.pick.default	System default
 # A voice room, as the web's says it: how one who is in it is, the
 # sound of the others off and on, and what the room does.
 voice.inroom	In the room
@@ -102,7 +180,13 @@ voice.soundless	Sound needs the line, which is not open here. This room shows wh
 # copied here is where the picture's file is, and it is kept and
 # opened by the system. `view.strip` names the strip to what reads a
 # window aloud, which appkit has not yet.
-view.close	Close
+view.close	Back
+view.undo	Undo
+view.redo	Redo
+view.keep	Save
+view.kept	Saved
+view.sketch	Sketch
+view.text	Text
 view.prev	Previous
 view.next	Next
 view.zoom	Zoom in
@@ -121,6 +205,8 @@ stream.none	Nothing was said here yet.
 stream.today	Today
 stream.hour	%H:%M
 stream.write	Message {room}
+stream.thread	Answer {thread}
+stream.close	Close the thread
 stream.answer	Replying to {name}
 stream.find	Search {room}
 stream.unfound	No message here holds that
@@ -146,6 +232,24 @@ host.remove	Remove
 host.members	{n} members
 host.count	{n} hosts to join
 host.none	No host has that name
+host.title	Hosts
+host.make	Create a host
+host.mine	Your hosts
+host.how	How it works
+host.help.1	1. Name your host. The name is what people see in the rail and in search; you can change it later.
+host.help.2	2. Pick how it starts. Each start comes with its own rooms (a lobby, a lounge, a stage...), which you can rename or add to.
+host.help.3	3. Press Create. Your host stands in your rail and you land in its first room.
+host.help.4	4. For now a host is kept on this computer, and in your account when Phiora is running; others can join it once hosts are shared through Phiora.
+host.template	How it starts
+host.made	Create
+host.about	About
+host.rooms	Rooms
+host.open	Open
+host.fact.name	Name
+host.fact.members	Members
+host.fact.here	Here now
+host.fact.rooms	Rooms
+sort.members	Most members
 # Friends, and finding people, as the web's pages say them.
 friend.title	Friends
 friend.here	Here now
@@ -232,16 +336,59 @@ account.phione	Managed by Phione
 # A person beside the room, as the web's room names its parts.
 person.title	Profile
 person.back	Back to who is here
+person.wide	Expand
+person.narrow	Beside the room
 person.message	Message
 person.follow	Follow
 person.following	Following
 person.mute	Mute
 person.unmute	Unmute
 person.since	Member since
+person.phiora	On Phiora
+number.thousand	{n}k
+number.million	{n}M
 person.linked	Linked
 person.space	Spaces
 person.media	Pictures
+person.shot	Pictures
+person.club	Clubs
+person.holder	{n} holders
+person.inside	{n} inside
+person.count.shot	Shots
+person.count.follower	Followers
+person.count.following	Following
+person.count.put	Puts
+person.count.linked	Linked
+person.count.space	Spaces
+person.count.media	Pictures
 person.none	Nothing here yet
+person.info	Info
+person.pft	PFTs
+person.feed	Shots
+person.post	Posts
+person.ride	Rides
+person.jewel	Jewellery
+person.piece	Pieces
+person.host	Hosts
+person.founded	Founded
+person.world	Worlds
+person.show	Shows
+person.cast	Casts
+person.voice	Voice rooms
+person.credit	Credits
+person.item	Items
+person.drop	Drops
+person.trail	Trail
+person.stat	Stats
+person.fact.handle	Handle
+person.fact.role	Role
+person.fact.state	Now
+person.fact.wallet	Wallet
+person.fact.badges	Badges
+person.fact.world	World
+person.fact.city	City
+person.bought	Bought
+person.sold	Sold
 # A room's controls.
 room.reply	Reply
 room.like	Like
@@ -252,12 +399,43 @@ room.post	Post a picture
 room.unanswer	Answer nobody
 room.find	Search this room
 room.pins	Pinned messages
+room.more	More
 stream.reply	{name}: {text}
 room.undrawn	This page has a block this window does not draw yet: {kind}
 # A thing's page: its other colours, and liking it.
 shop.colours	In other colours
 shop.like	Like
 shop.liked	Liked
+thing.info	Info
+thing.stats	Stats
+thing.trail	Trail
+thing.owner	Owners
+thing.related	Related
+thing.about	About
+thing.details	Details
+thing.figures	Figures
+thing.went	{from} to {to}
+thing.since	Since {d}
+thing.event.sale	Sale
+thing.event.transfer	Transfer
+thing.event.mint	Minted
+thing.event.offer	Offer
+thing.event.list	Listed
+thing.event.swap	Swapped
+thing.event.bid	Bid
+thing.event.cancel	Listing cancelled
+thing.event.price	Price changed
+thing.stat.price	Price
+thing.stat.sales	Sales
+thing.stat.transfers	Transfers
+thing.stat.swaps	Swaps
+thing.stat.last	Last sold for
+thing.stat.high	Highest
+thing.stat.low	Lowest
+thing.stat.mean	Average
+thing.stat.holders	Have held it
+thing.stat.first	First sold
+thing.stat.latest	Last sold
 # The guide's tabs, what each says with nothing to show, and the star
 # of a room's title.
 guide.tab.recent	Recent
@@ -268,3 +446,256 @@ guide.none.favorite	No favorites yet
 guide.none.older	Nothing older
 room.fave	Add to favorites
 room.unfave	Remove from favorites
+search.hint	Search rooms, people, hosts, worlds, clubs, shows
+search.all	All
+search.host	Hosts
+search.world	Worlds
+search.club	Clubs
+search.show	Shows
+search.popular	Popular
+search.room	Rooms
+search.people	People
+search.none	Nothing found.
+search.every	See all
+search.open	Search
+# The asset library: its tree's sections, places, kinds, orders and
+# tools; what a place holds; an item in the inspector. UI words use `-`,
+# never a long dash.
+library.head	Library
+library.kind	Show
+library.sort	Order
+library.item	Items
+item.wheel	Any colour
+item.scene	Scene
+viewport.reset	Reset the view
+viewport.four	Four views
+viewport.wire	Wireframe
+viewport.save	Save as USDZ
+viewport.picture	Save as a picture
+variant.of	{name}, {number} of {count}
+view3d.main	Perspective
+view3d.top	Top
+view3d.front	Front
+view3d.right	Right
+library.back	Back
+library.forward	Forward
+layout.grid	Grid
+layout.small	Small tiles
+layout.large	Large tiles
+layout.slides	Slides
+layout.list	List
+library.stat	This place
+library.up	Up
+library.import	Import
+library.none	Nothing here yet
+tree.volume	Volumes
+tree.system	System
+tree.own	Phiogy
+tree.folder	Folders
+tree.collection	Collections
+tree.club	Clubs
+tree.set	Sets
+stat.file	Items
+stat.folder	Folders
+stat.model	Models
+stat.source	To turn into USD
+stat.picture	Pictures
+stat.video	Videos
+stat.size	Size
+stat.topic	About
+stat.supply	Made in all
+place.home	Home
+place.shape	Shapes
+place.once	Once City
+place.phiegg	Phiegg space
+place.download	Downloads
+place.video	Videos
+place.picture	Pictures
+place.document	Documents
+place.desktop	Desktop
+place.audio	Music
+filter.all	All
+filter.profile	Profiles
+filter.model	Models
+filter.source	Blender
+filter.picture	Pictures
+filter.video	Videos
+filter.sound	Sounds
+sort.name	Name
+sort.new	Newest
+sort.large	Largest
+sort.top	Top first
+kind.folder	Folder
+kind.model	USD
+kind.source	Waits for USD
+kind.picture	Picture
+kind.video	Video
+kind.sound	Sound
+kind.profile	Profile
+kind.club	Club
+item.head	Inspector
+item.back	Back to the library
+item.set	Make a set of it
+item.about	About
+item.part	Part
+item.material	Material
+item.rough	Roughness
+item.metal	Metallic
+item.tiling	Tiling
+item.relief	Relief
+item.second	Second colour
+material.sport-loop	Sport loop
+material.ocean-band	Ocean band
+material.sport-band	Sport band
+material.braided-loop	Braided loop
+material.milanese	Milanese
+material.link-bracelet	Link bracelet
+material.magnetic-link	Magnetic link
+material.knit-stripe	Knit stripe
+material.solo-loop	Solo loop
+material.titanium	Titanium
+material.leather	Leather
+material.chrome	Chrome
+material.quilted	Quilted
+material.channel	Channel
+material.walnut	Walnut
+material.terrazzo	Terrazzo
+material.nappa	Nappa leather
+material.velvet	Velvet
+material.boucle	Bouclé
+material.linen	Linen
+material.lacquer	Lacquer
+material.brass	Brass
+material.gilt	Gilt
+material.oak	Oak
+couch.name	Couch
+couch.family	Family
+couch.seats	Seats
+couch.size	Size
+couch.seatHeight	Seat height
+couch.variant	Variant
+couch.frame	Frame
+couch.cushion	Cushion
+couch.pillow	Back cushion
+couch.trim	Trim
+couch.velvet	Upholstery
+couch.button	Buttons
+couch.from	Kept on
+couch.phiora	Phiora
+couch.file	Phiegg's files
+item.paint	Colour
+item.finish	Finish
+item.attribute	Attributes
+item.comment	Comments
+item.say	Write a comment
+about.kind	Kind
+about.part	Parts
+about.triangle	Triangles
+about.size	Size
+about.file	File
+about.where	Where
+set.word	Set
+paint.chalk	Chalk
+paint.coal	Coal
+paint.ruby	Ruby
+paint.amber	Amber
+paint.lemon	Lemon
+paint.moss	Moss
+paint.sea	Sea
+paint.cobalt	Cobalt
+paint.plum	Plum
+paint.rose	Rose
+paint.gold	Gold
+finish.matte	Matte
+finish.satin	Satin
+finish.gloss	Gloss
+finish.metal	Metal
+import.done	Imported {name} into the Phiegg space
+import.turned	Turning {name} into USD: it shows here when it is done
+import.wait	{name} waits to be turned into USD: no converter here
+size.unit	B KB MB GB
+# A record's page (a world, a club, a show).
+record.title	About
+record.host	Go to its host
+record.near	Related
+record.rooms	Its rooms
+record.kind	Kind
+record.inside	Inside now
+record.ticker	Ticker
+record.holders	Holders
+record.floor	Floor
+record.supply	Supply
+record.chain	Chain
+record.status	Status
+record.season	Season
+record.date	Date
+host.makeclub	Publish a club
+host.makepft	Publish a PFT
+newclub.help.1	1. Name your club and say what it is. Its ticker is the short name, its supply how many PFTs it holds.
+newclub.help.2	2. Press Publish. The club is made on Phiora, which Phiegg's web reads, so it is there for everybody the next time Phiegg loads.
+newclub.help.3	3. You must be signed in (the account drawer): a guest cannot publish. Publishing the same name again changes the club.
+newclub.name	Name of the club
+newclub.ticker	Ticker (BPSC)
+newclub.supply	Supply (a number)
+newclub.tagline	One line about it
+newclub.publish	Publish
+newpft.help.1	1. Give the PFT a name and its number in the club.
+newpft.help.2	2. Choose the club it belongs to: one of the clubs you published.
+newpft.help.3	3. Press Publish. It is made on Phiora in that club; the same number again changes it.
+newpft.name	Name of the PFT
+newpft.number	Number in the club
+newpft.clubs	In which club
+publish.name	Give it a name first.
+publish.number	The number must be a whole number, 0 or more.
+publish.club	Choose the club first.
+host.byothers	Hosts you were let into
+host.published	Published on Phiora, so others can see it and join it.
+host.local	Kept for you only
+host.adopted	joined {name}, with {rooms} rooms
+# Work sync: the steps (data/filter.tsv says which lines are at which), the buttons, what is known.
+work.title	Work sync
+work.code	Invitation code from your administrator
+work.know	Your machine
+work.next	Next
+work.back	Back
+work.consent	I consent
+work.start	Join the team's server
+work.withdraw	Withdraw my consent
+work.fact.person	Person
+work.fact.machine	Machine
+work.fact.folders	Synced folders
+work.fact.seen	Seen by
+work.fact.seen.value	Administrators
+work.fact.state	State
+work.fact.last	Last sync
+work.fact.waiting	Files waiting
+work.state.syncing	Syncing
+work.state.idle	Up to date
+work.state.paused	Waiting for an administrator to connect it
+work.notice	This machine's Documents, Downloads and Videos are synced to your team's server, where your administrators can read them. An administrator connects it; you do not need to do anything.
+work.state.error	Not syncing
+work.state.revoked	Taken off by an administrator
+work.state.off	Not set up
+work.never	Not yet
+work.ago	{n} min ago
+work.now	Just now
+work.say.0.1	Work was lost last week because syncing was left to each person to remember.
+work.say.0.2	From now on nobody has to remember: once this is set up, this machine syncs your work folders by itself, in the background.
+work.say.0.3	It takes four short steps. Nothing is copied until you have consented and confirmed.
+work.say.1.1	This is a work machine. Only the folders the administrators choose are synced: at first, Videos and Downloads.
+work.say.1.2	Every file in them, and every later version of it, is copied to the team's server. Administrators can see the folder names, the files and their history, and can download them.
+work.say.1.3	Nothing outside those folders is read.
+work.say.1.4	Administrators, not you, start, pause and force a sync. You can withdraw your consent here at any time: syncing then stops and the administrators are told.
+work.say.2.1	Enter the invitation code your administrator gave you.
+work.say.2.2	By pressing I consent you say you understand what is synced and who can see it, and that you agree to this work machine syncing those folders to the team's server.
+work.say.3.1	Please confirm. Syncing starts the moment you press Start syncing, and goes on by itself.
+work.say.4.1	This machine's Documents, Downloads and Videos sync to your team's server by themselves once an administrator connects it, and your administrators can read them. You do not need to do anything.
+work.error.code	Enter the invitation code first.
+work.error.reach	The server could not be reached.
+# The sign-in page.
+signin.title	Sign in to Phiogy
+signin.why	Phiogy is for the team. Sign in with your handle and password, or make an account.
+signin.name	Your name (to make an account)
+signin.make	Make an account
+signin.test	Test members
+signin.refused	That did not work.

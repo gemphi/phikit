@@ -28,6 +28,8 @@ pub struct Type {
     line: Pixels,
     /// A heading's size and line height.
     head: (Pixels, Pixels),
+    /// What sets it apart from another type: its face, weight and size.
+    key: String,
 }
 
 impl Type {
@@ -35,7 +37,14 @@ impl Type {
         let weight = theme.size(WEIGHT).map_or(FontWeight::default(), FontWeight);
         let font = Font { weight, ..font(theme.word(FACE).unwrap_or_default().to_string()) };
         let size = |token: &str| px(theme.size(token).unwrap_or_default());
-        Type { font, size: size(SIZE), line: size(LINE), head: (size(HEAD), size(HEAD_LINE)) }
+        let key = format!("{}/{}/{}", font.family, weight.0, size(SIZE).as_f32());
+        Type { font, size: size(SIZE), line: size(LINE), head: (size(HEAD), size(HEAD_LINE)), key }
+    }
+
+    /// What sets this type apart from another: its face, its weight and
+    /// its size, as a key for what is kept of it.
+    pub fn key(&self) -> &str {
+        &self.key
     }
 
     fn run(&self, text: &str, color: Hsla) -> TextRun {
@@ -82,8 +91,8 @@ pub fn play(mark: &[PMark], face: &Type, album: &Album, window: &mut Window, cx:
         next += 1;
         match now {
             PMark::Fill { rect, radius, color } => window.paint_quad(quad(bound(rect), px(*radius), tint(color), px(0.), transparent_black(), Default::default())),
-            PMark::Blend { rect, radius, from, to, turn } => {
-                let ground = linear_gradient(*turn, linear_color_stop(tint(from), 0.0), linear_color_stop(tint(to), 1.0));
+            PMark::Blend { rect, radius, from, to, turn, stop } => {
+                let ground = linear_gradient(*turn, linear_color_stop(tint(from), stop[0]), linear_color_stop(tint(to), stop[1]));
                 window.paint_quad(quad(bound(rect), px(*radius), ground, px(0.), transparent_black(), Default::default()));
             }
             PMark::Glass { rect, radius, glass } => {

@@ -138,6 +138,7 @@ What a thing is:
 | asset | an app's files, by path | `PAsset` | an icon, a font, a picture |
 | film | an app's pictures that move, by name: the latest frame of each | `PFilm` | a caller's camera in Phiogy |
 | figure | a number on a ground of its own: an amount, a count, a price | `figure::end`, `figure::start` | the wallet and the rail's counts in Phiogy |
+| block | the shared parts a page is made of: pill, group, table, face, fit (`pui/block.rs`); a section on a ground (`pui/layout/section.rs`) | `block::group`, `block::table`, `layout::section` | Phiogy's profile pane, title tools, rooms' tabs, a thing's facts |
 | icon | a drawing by name, tinted by the theme | `PIcon` | `asset/icon/send.svg` |
 | theme | what everything looks like: tokens resolved to an appearance | `PTheme` | a palette, a font, an icon set |
 
@@ -207,7 +208,9 @@ crates/appkit/
     service/        what a part asks for that is not drawn: PTable (names from a file), PFolder (assets on disk),
                     PStore (the folder an app keeps a person's own files in),
                     PBundle (the shared assets built into the program by build.rs),
-                    PCall and PStream (a call to a server that answers over time);
+                    PCall and PStream (a call to a server that answers over time),
+                    PRoom (a room as the app's server shares it with its people: what to ask, what came back;
+                    its words data/room.tsv);
                     to come: dialog · project · command · keymap · session
     screen/         a stage in a real window, at a desk or in a browser: the one place that names gpui;
                     album (the pictures, decoded once, and the film's latest frames) and errand (what only the system can do:

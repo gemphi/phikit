@@ -71,6 +71,36 @@ fn step_38_in_a_call_i_see_its_tiles_and_turn_my_camera_and_a_screen_on_and_off(
     assert!(press(&mut stage, &look, "End the call"));
     stage.lay(DESK, PMode::of_width(DESK.width));
     assert!(!has(&stage, "Camera on") && !has(&stage, "Calling Lora Vale"));
+    // The call is kept, never what was said or seen in it: the room, when,
+    // that a camera was on, how long it lasted.
+    let kept = app.desk().history();
+    assert!(kept.len() == 1 && kept[0].room == app.desk().room() && kept[0].video && !kept[0].open, "{kept:?}");
+    // The room's Calls tab has it as a player card: when it was, how long
+    // it lasted, and Join to call the room again.
+    assert!(super::tab_to(&mut stage, &look, "room", "Calls") && press(&mut stage, &look, "Calls"));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    let text = shown(&stage, &look);
+    let lasted = format!("{}:{:02}", kept[0].seconds / 60, kept[0].seconds % 60);
+    assert!(super::said(&text, &kept[0].when) && text.contains(&lasted), "{text:?}");
+    // Its Join is at the card's foot, under the column's fold: the wheel
+    // over the column brings it up.
+    use appkit::pui::core::{PEvent, PMark, PPoint};
+    let room = super::rect(&stage, "room");
+    let column = PPoint::new(room.origin.x + room.size.width * 0.85, room.center().y);
+    let join = |stage: &appkit::pui::window::PStage| super::drawn(stage, &look).into_iter().rev().find_map(|mark| match mark {
+        PMark::Icon { name, rect, .. } if name == "phone" && room.contains(rect.center()) && rect.center().x > room.center().x => Some(rect.center()),
+        _ => None,
+    });
+    for _ in 0..16 {
+        match join(&stage) {
+            Some(_) => break,
+            None => _ = stage.send(&PEvent::Scroll(column, PPoint::new(0.0, -120.0))),
+        }
+    }
+    assert!(stage.send(&PEvent::PointerDown(join(&stage).expect("the card's Join"))));
+    until("the room is called again", || app.desk().calling().is_some());
+    let kept = app.desk().history();
+    assert!(kept.len() == 2 && kept[0].open && !kept[1].open, "{kept:?}");
 }
 
 #[cfg(not(target_family = "wasm"))]
@@ -84,8 +114,8 @@ fn the_tiles_of_a_call_fold_where_the_room_is_narrow() {
     use crate::part::call::{Shown, Tile};
     let app = Phiogy::holding(Rc::new(Phiogy::look("")), site(), Phiogy::board(), Err(String::new()), None);
     let calling = Calling::new(app.desk().clone());
-    let film = |scene: bool| Tile { shown: Shown::Film("call/a/main".to_string()), scene, name: "Ada".to_string(), said: "In the call".to_string(), loud: false };
-    let face = Tile { shown: Shown::Face(String::new(), "You".to_string()), scene: false, name: String::new(), said: "You".to_string(), loud: false };
+    let film = |scene: bool| Tile { shown: Shown::Film("call/a/main".to_string()), scene, name: "Ada".to_string(), said: "In the call".to_string(), loud: false, key: format!("a{scene}"), far: "peer-a".to_string() };
+    let face = Tile { shown: Shown::Face(String::new(), "You".to_string()), scene: false, name: String::new(), said: "You".to_string(), loud: false, key: "own".to_string(), far: String::new() };
     let tile = [face, film(false), film(true)];
     // At a desk they stand in one row: a face, a camera at four to
     // three, a screen at sixteen to nine and wider.

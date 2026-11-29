@@ -29,14 +29,23 @@ pub mod fact;
 pub mod hosted;
 pub mod hour;
 pub mod kept;
+#[cfg(not(target_family = "wasm"))]
+pub mod library;
+pub mod make;
+pub mod net;
 pub mod part;
 pub mod peer;
 pub mod phiora;
+pub mod records;
 pub mod run;
 pub mod site;
 pub mod system;
+#[cfg(not(target_family = "wasm"))]
+pub mod work;
 #[cfg(target_family = "wasm")]
 pub mod web;
+#[cfg(any(target_os = "android", target_os = "ios"))]
+pub mod phone;
 
 pub use app::Phiogy;
 pub use board::Board;

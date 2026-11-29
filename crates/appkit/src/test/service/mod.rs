@@ -3,5 +3,7 @@
 mod bundle;
 mod call;
 mod folder;
+mod room;
 mod store;
 mod table;
+mod usdz;

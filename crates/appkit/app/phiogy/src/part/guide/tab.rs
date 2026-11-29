@@ -13,17 +13,23 @@
 //! When a room was opened, and which are starred, are documents of the
 //! person's own (`data/keep.tsv`).
 
+use appkit::pui::block::{PBand, PBanner};
 use appkit::pui::core::{PPaint, PPoint, PRect};
+use appkit::pui::window::PDeed;
 use appkit::service::PTable;
-use serde_json::{Value, json};
+use appkit::pui::state::{PState, flag};
 
-use super::super::{Desk, GAP, ROW, Rung};
+use super::super::state::CHOICE;
+use super::super::{Desk, GAP, LINE, Rung};
 use crate::{data, hour};
 
 /// What the chosen tab is kept under, and the tabs by their names.
 pub const TAB: &str = "guide";
 pub const RECENT: &str = "recent";
 pub const FAVORITE: &str = "favorite";
+/// The theme's token for how many hours ago a room was opened at most
+/// for it to be a recent one.
+pub const SPAN: &str = "guide.recent";
 /// The person's own documents: when each room was opened last, and
 /// the rooms they starred.
 pub const SEEN: &str = "seen";
@@ -36,43 +42,59 @@ impl Desk {
     /// none is.
     pub fn tabs(&self) -> (Vec<String>, String) {
         let all: Vec<String> = PTable::read(data::APP).get(TAB).split_whitespace().map(str::to_string).collect();
-        let chosen = Some(self.choice.get(TAB)).filter(|name| all.contains(name)).unwrap_or_default();
+        let chosen = Some(self.get(&format!("{CHOICE}/{TAB}"))).filter(|name| all.contains(name)).unwrap_or_default();
         (all, chosen)
     }
 
     /// Choose a tab; the chosen one again lets every room back.
     pub fn sift(&self, name: &str) {
         match self.tabs().1 == name {
-            true => self.choice.put(TAB, ""),
-            false => self.choice.put(TAB, name),
+            true => self.set(&format!("{CHOICE}/{TAB}"), ""),
+            false => self.set(&format!("{CHOICE}/{TAB}"), name),
         }
     }
 
     /// Keep that a room was opened now.
     pub fn saw(&self, room: &str) {
-        self.kept.put(SEEN, &self.key(room), json!(hour::moment() as f64));
+        self.set(&format!("{SEEN}/{}", self.key(room)), &(hour::moment() as f64).to_string());
     }
 
     /// Whether a room is a recent one: opened within the hours the
     /// app's data gives, or with something waiting in it.
     pub fn lately(&self, rung: &Rung) -> bool {
-        let span = PTable::read(data::APP).get(RECENT).parse::<f64>().unwrap_or_default() * HOUR;
-        let opened = self.kept.get(SEEN).get(self.key(&rung.id)).and_then(Value::as_f64);
+        let span = f64::from(self.size(SPAN)) * HOUR;
+        let opened = self.get(&format!("{SEEN}/{}", self.key(&rung.id))).parse::<f64>().ok();
         opened.is_some_and(|at| hour::moment() as f64 - at <= span) || rung.count.max(self.waiting(&rung.id)) > 0
     }
 
     /// Whether the person starred a room; and star it, or no more.
     pub fn starred(&self, room: &str) -> bool {
-        self.kept.flag(STAR, &self.key(room)).unwrap_or(false)
+        self.has(&format!("{STAR}/{}", self.key(room)))
     }
 
     pub fn star(&self, room: &str, on: bool) {
-        self.kept.put(STAR, &self.key(room), json!(on));
+        self.set(&format!("{STAR}/{}", self.key(room)), flag(on));
     }
 
-    /// The rail as the chosen tab keeps it: every place with the rooms
-    /// the tab is for, and no place it leaves nothing of.
+    /// The rail as the chosen tab keeps it: the place open with the
+    /// rooms the tab is for. A tab that keeps none of them leaves them
+    /// all: a host opened is never an empty list (`unsifted` says so).
     pub fn sifted(&self) -> Vec<(String, Vec<Rung>)> {
+        self.opened().into_iter().map(|(label, all, kept)| match kept.is_empty() {
+            true => (label, all),
+            false => (label, kept),
+        }).filter(|(_, rung)| !rung.is_empty()).collect()
+    }
+
+    /// Whether the chosen tab keeps none of the open place's rooms, which
+    /// stand all the same.
+    pub fn unsifted(&self) -> bool {
+        !self.tabs().1.is_empty() && self.opened().is_some_and(|(_, all, kept)| kept.is_empty() && !all.is_empty())
+    }
+
+    /// The place open: its name, every room of it, and those the chosen
+    /// tab keeps.
+    fn opened(&self) -> Option<(String, Vec<Rung>, Vec<Rung>)> {
         let chosen = self.tabs().1;
         let keeps = |rung: &Rung| match chosen.as_str() {
             "" => true,
@@ -80,32 +102,95 @@ impl Desk {
             FAVORITE => self.starred(&rung.id) || (!rung.with.is_empty() && self.follows(&rung.with)),
             _ => !self.lately(rung),
         };
-        let place = self.rail().into_iter().map(|(label, rung)| (label, rung.into_iter().filter(&keeps).collect::<Vec<_>>()));
-        place.filter(|(_, rung)| !rung.is_empty()).collect()
+        // A sub-channel that is kept keeps the channels it stands under,
+        // so it is never shown without them.
+        let kept = |rung: Vec<Rung>| {
+            let mut out: Vec<Rung> = Vec::new();
+            let mut above: Vec<Rung> = Vec::new();
+            for one in rung {
+                above.truncate(one.depth as usize);
+                if keeps(&one) {
+                    let missing: Vec<Rung> = above.iter().filter(|over| !out.iter().any(|known| known.id == over.id)).cloned().collect();
+                    out.extend(missing);
+                    out.push(one.clone());
+                }
+                above.push(one);
+            }
+            out
+        };
+        // One place at a time: the place whose room is open, which the
+        // rail's row chose; a host not in the rail (opened from the hosts
+        // or a search) is shown all the same; where the open room is in no
+        // place, the first (the direct list). A tab sifts that place's
+        // rooms.
+        let all = self.rail();
+        let open = self.open.borrow().clone();
+        let host = || self.host_of(&open).and_then(|(id, label)| self.site.venue.iter().find(|venue| venue.id == id).map(|venue| (label, venue.plate.iter().map(Rung::of).collect::<Vec<_>>())));
+        let place = match all.iter().position(|(_, rung)| rung.iter().any(|rung| rung.id == open)) {
+            Some(at) => all.into_iter().nth(at),
+            None => host().or_else(|| all.into_iter().next()),
+        };
+        place.map(|(label, rung)| (label, rung.clone(), kept(rung)))
     }
 }
 
 impl super::Guide {
-    /// How high the tabs over the rows are: a row and a little under it.
+    /// How high what stands over the rows is: the banner, as it was last
+    /// drawn, then the tabs, a row and a little under it.
     pub(super) fn head(&self) -> f32 {
-        self.desk.size(ROW) + self.desk.size(GAP) / 4.0
+        self.banner.get() + self.desk.size(LINE) + self.desk.size(GAP) * 1.25
     }
 
-    /// Where each tab is, in a guide at that place: side by side over
-    /// its whole width, each as wide as its own word and its share of
-    /// the room that is left. Each with its name and what it reads.
-    pub(super) fn tabs(&self, paint: &dyn PPaint, origin: PPoint) -> Vec<(PRect, String, String)> {
-        let (gap, row) = (paint.size(GAP), paint.size(ROW));
-        let all: Vec<(String, String)> = self.desk.tabs().0.into_iter().map(|name| (self.desk.text.get(&format!("guide.tab.{name}")).to_string(), name)).collect();
-        let (count, apart) = (all.len().max(1) as f32, gap / 4.0);
-        let words: f32 = all.iter().map(|(said, _)| paint.measure(said)).sum();
-        let pad = ((self.frame.size.width - apart * (count + 1.0) - words) / count).max(0.0);
-        let mut left = origin.x + apart;
-        let place = |(said, name): (String, String)| {
-            let rect = PRect::new(left, origin.y, paint.measure(&said) + pad, row - gap / 4.0);
-            left += rect.size.width + apart;
-            (rect, name, said)
+    /// The host whose room is open, by its picture and its name, for the
+    /// banner at the top; none for a place that is no host, or a host the
+    /// book has no picture of.
+    fn shown(&self) -> Option<(String, String, String)> {
+        let open = self.desk.open.borrow().clone();
+        let (id, _) = self.desk.host_of(&open)?;
+        let venue = self.desk.site.venue.iter().find(|venue| venue.id == id)?;
+        Some((self.desk.host_picture(venue), venue.label.clone(), id)).filter(|(picture, ..)| !picture.is_empty())
+    }
+
+    /// Draw the open host's banner at the top, with its name; how high it
+    /// stands (none without one), which the rows then stand under.
+    pub(super) fn banner(&self, paint: &mut dyn PPaint, origin: PPoint) -> f32 {
+        let high = self.shown().map_or(0.0, |(picture, label, _)| (picture.as_str(), label.as_str()).banner(paint, PRect { origin, size: self.frame.size }).size.height);
+        // A little room under it, before the tabs.
+        let high = match high > 0.0 {
+            true => high + paint.size(GAP) / 2.0,
+            false => 0.0,
         };
-        all.into_iter().map(place).collect()
+        self.banner.set(high);
+        high
+    }
+
+    /// A press on the banner opens its host's own page, as a press on it
+    /// among the hosts does. `false` where it was not on the banner.
+    pub(super) fn press_banner(&self, at: PPoint) -> bool {
+        match (at.y < self.banner.get(), self.shown()) {
+            (true, Some((.., id))) => {
+                self.desk.shelf.set(super::super::venue::OPEN, &id);
+                self.desk.wish.borrow_mut().push(PDeed::Open(super::super::venue::HOST.to_string()));
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// Whether the banner stands for the host's name, which then is not
+    /// said again over its rooms.
+    pub(super) fn named(&self) -> bool {
+        self.banner.get() > 0.0
+    }
+
+    /// Draw the tabs, the kit's group of pills, from a place: where
+    /// each stands, with its name.
+    pub(super) fn tabs(&self, paint: &mut dyn PPaint, origin: PPoint) -> Vec<(PRect, String)> {
+        let (all, chosen) = self.desk.tabs();
+        let said: Vec<&str> = all.iter().map(|name| self.desk.text.get(&format!("guide.tab.{name}"))).collect();
+        let pill: Vec<(&str, &str, bool)> = said.iter().zip(&all).map(|(said, name)| ("", *said, *name == chosen)).collect();
+        // In the list's own width, a quarter of a gap in from each side.
+        let apart = paint.size(GAP) / 4.0;
+        pill.draw_in(paint, PPoint::new(origin.x + apart, origin.y), self.frame.size.width - apart * 2.0).into_iter().zip(all).collect()
     }
 }

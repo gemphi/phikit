@@ -1,0 +1,72 @@
+# How the greenhouse plays (AppState, RobotCharacter+Movement,
+# PlantAnimationProvider). Sizes are in metres, times in seconds.
+# How many plants there are to propagate.
+plant.total	3
+# The component a planter carries, and its plant's name in it.
+plant.component	BOTanistAssets.PlantComponent
+plant.type	plantType
+# A key's step, and the least a move is divided by.
+key.step	100
+move.floor	100
+# How far the robot goes a second, and while it stops.
+speed.base	0.165
+speed.end	0.001
+# How long a key's release waits before the walk ends.
+key.settle	0.1
+# How long the robot stands before it waves, and how long it turns.
+wave.after	2
+wave.turn	0.5
+# The size of the robot's model, and of the greenhouse in its volume.
+model.scale	0.065
+explore.scale	0.7
+# Where the robot stands when the game begins or is replayed.
+start.x	0
+start.y	0.065
+start.z	0
+# How near the robot's middle must come to a planter's box to touch
+# it (the sample's character controller: radius 0.2 at the robot's
+# scale). A mock: tuned so the planters are touched where they stand.
+touch.reach	0.03
+# The greenhouse's scene, and a part's scene, under the assets folder.
+scene.greenhouse	scenes/volume.usda
+scene.part	scenes/{part}{n}.usda
+# Where Apple's BOT-anist assets are, from this crate's folder.
+asset	../../../phi-old/apple-old/crates/apple/apps/botanist/BOTAnist/BOTAnist/Packages/BOTanistAssets/Sources/BOTanistAssets/BOTanistAssets.rkassets
+# How long a clip that plays once lasts, in seconds. The sample's clips
+# are binary USD the stage does not open yet: a mock until it does.
+clip.length	1
+# How far past the farthest planter the floor goes, in metres: the robot
+# walks no farther from the middle. The sample's walls stand there; a mock.
+floor.margin	0.06
+# The colours of the roles that are not a material's or the lights'.
+screen.colour	0.05 0.06 0.07
+glass.colour	0.75 0.85 0.9
+# The greenhouse's roles (paint.tsv), and anything else in it.
+leaf.colour	0.3 0.52 0.28
+flower.colour	0.86 0.36 0.3
+planter.colour	0.78 0.62 0.48
+dirt.colour	0.36 0.26 0.18
+metal.colour	0.62 0.64 0.66
+stone.colour	0.84 0.82 0.78
+scenery.colour	0.7 0.71 0.68
+# How wide the camera sees, in degrees, and where it stands over the
+# greenhouse (the sample's camera beside a volume: at (0, 0.2, 0.4),
+# looking down by half a radian).
+camera.fov	45
+camera.eye	0 0.2 0.4
+camera.at	0 -0.279 -0.478
+# The light, as a studio lights a thing: the key light's way and how
+# strong it is, the sky over it and the ground under it that light it a
+# little from all round (more from above), and the shine the key light
+# leaves on what is smooth, how bright and how tight.
+sun.way	0.45 1 0.7
+sun.key	0.62
+light.sky	0.62 0.64 0.68
+light.ground	0.28 0.27 0.26
+sun.shine	0.35
+sun.gloss	36
+# How dark the robot's shadow on the greenhouse floor is, a share.
+shadow.share	0.32
+# How sharp an edge stays sharp: faces meeting at more than this many
+# degrees keep their own shading; less, they are shaded round as one.
+smooth.crease	50

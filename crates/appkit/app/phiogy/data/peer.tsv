@@ -65,9 +65,28 @@ scene.show	640
 scene.width	1280
 scene.height	720
 scene.try	24
+# How many lines high a shared screen is sent at most: 0, as it is.
+scene.size	0
+# What a choice of a screen is (`data/gear.tsv`): a screen or a window,
+# then its number as the system gives it, apart by this mark.
+scene.screen	screen
+scene.window	window
+scene.apart	:
+# What a screen or a window with no title of its own is called.
+scene.screen.said	Screen {n}
+scene.window.said	Window {n}
 # What is heard: the share of full it is played at, and the most that
 # is kept waiting to be played, in milliseconds.
 play.loud	1
+# What a choice of the system's microphone, sound out and camera is
+# kept under (`data/gear.tsv`): the device's own name; none for the
+# system's default.
+pick.mic	mic.pick
+pick.speaker	speaker.pick
+pick.camera	camera.pick
+pick.scene	scene.pick
+pick.frame	scene.frame
+pick.size	scene.size
 play.most	200
 # How long no picture comes under a stream before it counts as over,
 # in milliseconds: a camera turned off says nothing.

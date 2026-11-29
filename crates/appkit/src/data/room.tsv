@@ -1,0 +1,47 @@
+# A room as the app's server shares it with the people in it
+# (puikit's Phiora, room.mjs and host.mjs; the same room the web's
+# pages read through the kit's room.ts), for every app (service/room.rs).
+#
+# Where a room is read, where something is said in it, a mark given
+# and a pin; {room} is its name on the line (app/room).
+read	/room/{room}
+say	/room/{room}
+give	/room/{room}/mark
+pin	/room/{room}/pin
+# The names in what the server answers: the messages, a message's id,
+# who wrote it, when, its words, the one it answers; the people who
+# wrote (by id) and the name of each; what was done to each message, a
+# mark's count and whether it is the person's own, a pin.
+answer.message	message
+answer.id	id
+answer.by	by
+answer.at	at
+answer.text	text
+answer.reply	reply
+answer.people	people
+answer.name	name
+answer.mark	mark
+answer.n	n
+answer.mine	mine
+answer.pin	pin
+# The names in what is sent: a message's own id, its words, the one it
+# answers; the message a change is to, the mark's icon, and yes or no.
+send.ref	ref
+send.text	text
+send.reply	reply
+send.message	message
+send.icon	icon
+send.on	on
+# A message as the app reads it, a row of: its id, who wrote it, their
+# name, when (milliseconds), its words, the one it answers.
+row.id	ref
+row.by	ownerId
+row.name	authorName
+row.at	at
+row.text	text
+row.reply	reply
+# The hosts somebody made that the person is in, and making one: {app}
+# is the app's name; `made` is where the answer lists them.
+host.mine	/host/{app}
+host.make	/host/{app}
+host.made	made

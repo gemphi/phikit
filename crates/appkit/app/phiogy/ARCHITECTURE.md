@@ -26,7 +26,7 @@ graph TB
     end
     subgraph win["the window"]
         w_app["Phiogy: PApp<br/>app.rs"]
-        w_part["part/<br/>title · join · present ·<br/>status · venue · guide"]
+        w_part["part/<br/>title · join · present ·<br/>status · venue · guide · search"]
         w_peer["peer/<br/>the window as a caller"]
         w_site["site.rs<br/>the web Phiogy's hosts and rooms"]
     end
@@ -232,7 +232,7 @@ graph TB
     p_desk["Desk"]
     board["Board<br/>behind one lock,<br/>changed by the line"]
     p_room["a room<br/>title, stream, present,<br/>person, viewer"]
-    p_around["around the rooms<br/>guide, venue, friend,<br/>people, shop, account"]
+    p_around["around the rooms<br/>guide, search, venue, friend,<br/>people, shop, account"]
     p_fact["fact.rs"]
     k_stage["appkit: PStage<br/>lays out, draws, sends"]
     k_bar["appkit: the bar, its menu,<br/>the profile, a modal's panel"]
@@ -259,7 +259,7 @@ graph TB
 graph TB
     subgraph win["the window"]
         j_pill["Title, Join: part/title.rs, join.rs<br/>Call, Call with the camera;<br/>or who is calling, and Join"]
-        j_call["Calling: part/call.rs<br/>the tiles; Mute, Camera, Share, End"]
+        j_call["Calling: part/call.rs<br/>the tiles; voice, camera, screen, end,<br/>each on its ground in the group's"]
         j_voice["Voice: part/voice.rs<br/>who is in a voice room;<br/>Join, Leave, Mute, Sound off"]
         j_foot["Foot: part/guide/foot.rs<br/>the voice room I am in,<br/>at the foot of the menu on every page"]
         j_desk["Desk<br/>dial · join · leave · hush · deaf<br/>camera · share · listen"]
@@ -345,6 +345,108 @@ sequenceDiagram
     P->>R: its microphone, its camera
     Note over R,P: what changes later, a camera turned on, is offered and answered the same way
 ```
+
+## Data: one source, three words
+
+What a person makes and others read (a club, a host, a message, a request,
+a like) is a **record** on Phiora, and the window asks for it by **kind**
+and **name key** with a **payload**. Nothing in a part knows a path, a
+header or a table: the part says what it wants to the desk, the desk says
+it to `Records`, and one function answers.
+
+```mermaid
+flowchart LR
+  subgraph window["The window (parts)"]
+    room["room: say, like, reply"]
+    hosts["hosts: make, publish, join"]
+    draw["drawers: publish a club, a PFT"]
+  end
+  desk["Desk (part/*.rs)\nsay, give, pin,\ncreate_with, adopt, publish_host"]
+  subgraph one["records.rs: one match"]
+    ask["Ask: Has | Get | Set(payload)"]
+    act["Records::act(kind, key, ask)"]
+    reply["Reply: Has(bool) | Got(record) | Done(Made | Changed | Same)"]
+  end
+  kept["Kept (kept.rs, kept/room.rs)\nthe person's documents, who they are,\nsay, give, pin in order on a thread,\nheard() the room as its people share it"]
+  verb["phiora.rs\nVerb: Get | Put | Post | Patch | Delete"]
+  server[("Phiora\n/room, /host (their people only),\n/tree, /tree/item, /state, /auth, /me")]
+  room --> desk
+  hosts --> desk
+  draw --> desk
+  desk -->|has, get, set| act
+  ask --> act --> reply
+  desk -->|say, give, pin, heard| kept
+  act --> verb
+  kept --> verb
+  verb --> server
+```
+
+The three words and what they do:
+
+| Word | Asks | Answers | Used for |
+|---|---|---|---|
+| `has(kind, key)` | does Phiora have it | true or false (not knowing is false) | a host that is already there |
+| `get(kind, key)` | the record | its payload with its id, or none | reading one record |
+| `set(kind, key, payload)` | make it, or change it to match | `Made(id)`, `Changed(fields)` or `Same` | every write |
+
+`set` sends only the fields that differ, so the same payload again is
+`Same` and nothing is sent. Who may change a record is Phiora's to say (its
+maker, the person it names in `userId`, an editor); a guest is refused, and
+`Kept::records()` says so before it asks.
+
+The kinds the window writes as records, each by its name key:
+
+| Kind | Name key | Payload | Written by | Read by |
+|---|---|---|---|---|
+| `club` | `club_<name>` | name, ticker, supply, tagline | the publish drawer, `--make` | Phiegg's web |
+| `profilePft` | `pft_<club>_<number>` | name, number, `clubId`, traits | the publish drawer, `--make` | Phiegg's web |
+
+A room is not records asked for by kind: it is shared by its people, and
+Phiora answers only them (`puikit/app/phiora-server/src/room.mjs`, the same
+room the web's pages read). What to ask and how to read the answer is
+appkit's, for every app (`PRoom`, `appkit/src/service/room.rs`, its words
+`appkit/src/data/room.tsv`); `kept/room.rs` only asks this window's Phiora:
+
+| What | Asked of | Written by | Read by |
+|---|---|---|---|
+| a room: its messages, marks, pins and who wrote | `GET /room/<app>/<room>` | - | the room's people, every 4 seconds (`watch`) |
+| saying something | `POST /room/<app>/<room>` | Send | the room's people, on the web too |
+| a mark, a pin | `POST /room/<app>/<room>/mark`, `/pin` | Like, Pin | the room's people |
+| a host made; the hosts somebody made that the person is in | `POST /host/<app>`, `GET /host/<app>` | Create a host | the people let into it by an invite (made on the web) |
+
+The window's people are the site's, who have no account, so friends and
+follows stay the person's own documents, as on the web for those people.
+Every path and name is appkit's `data/room.tsv`.
+
+Where the window finds Phiora, today: the place is `--phiora`, else the
+system's `PHI_API`, else the app's own row (`data/app.tsv`, `server.phiora`);
+who is asking is the session Phiora gives a person (`/me`), kept in their
+own folder. The records code (`records.rs`, `phiora.rs`, `net.rs`) is in
+Phiogy; the wire (`Verb`) and the three words are not Phiogy's alone, and
+want to move into appkit for every app to use. That is **not built**: see
+the next section.
+
+## One data source for every app: not built
+
+```mermaid
+flowchart LR
+  app["Any app (Phiogy, Phigen, ...)"]
+  src["appkit: a data source\nhas, get, set (the three words)\nand one place and key to ask with"]
+  cfg["Where and with what key:\nthe app's own row (data/app.tsv)\nor the system's, for every app"]
+  phiora[("Phiora")]
+  app -->|has, get, set| src
+  cfg --> src
+  src --> phiora
+```
+
+An app would say only `has`, `get` and `set` on a kind and a key. The place
+of Phiora and the key an app asks with would be set in the app's own table
+or once for all the apps; the app never sees a path, a verb or a header.
+Phiora's server (`puikit/app/phiora-server`) already narrows what it is
+asked (`where`, `limit`); what a record may hold, and who may change it, is
+its own to keep. Today nothing in Phiogy has a key of its own: a person is
+who Phiora says their session is, and the call line shares one word with
+Phiora (`PHI_CALL_KEY`).
 
 ## What is next: not built
 

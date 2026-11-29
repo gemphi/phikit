@@ -30,10 +30,11 @@ impl Kept {
     }
 
     /// The members Phiora lets anyone be, to try things: the id, the
-    /// name and the handle of each. None where it lets nobody.
+    /// name and the handle of each. None where it lets nobody, and none
+    /// until they came: they are asked for once, on a thread of their
+    /// own, since the page that offers them is drawn often.
     pub fn demo(&self) -> Vec<(String, String, String)> {
-        let asked = self.phiora.borrow().as_ref().and_then(|phiora| phiora.get(self.word.get("ask.list")));
-        let list = asked.and_then(|text| serde_json::from_str::<Vec<Value>>(&text).ok()).unwrap_or_default();
+        let list = self.demo.list(self, self.word.get("ask.list"));
         let said = |one: &Value, name: &str| one[self.word.get(name)].as_str().unwrap_or_default().to_string();
         list.iter().map(|one| (said(one, "me.id"), said(one, "me.name"), said(one, "me.handle"))).collect()
     }
@@ -50,13 +51,13 @@ impl Kept {
             None => {
                 let left = phiora.post(self.word.get("ask.out"), "{}");
                 phiora.cookie.clear();
-                left && phiora.enter()
+                left && phiora.enter().is_some()
             }
         };
         if done {
             *self.phiora.borrow_mut() = Some(phiora);
         }
-        self.fetch(done);
+        self.fetch(done, None);
         done
     }
 
@@ -67,7 +68,21 @@ impl Kept {
         self.settle();
         let body = json!({ self.word.get("signin.handle"): handle.trim(), self.word.get("signin.secret"): secret });
         let (done, said) = phiora.said(self.word.get("ask.signin"), &body.to_string()).unwrap_or_default();
-        self.fetch(done);
+        self.fetch(done, None);
+        match done {
+            true => Ok(()),
+            false => Err(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()),
+        }
+    }
+
+    /// Make an account on Phiora with a handle, a name and a password: it is the guest's own session
+    /// that becomes it, so what it had carries over. Why not, as Phiora says it.
+    pub fn register(&self, handle: &str, name: &str, secret: &str) -> Result<(), String> {
+        let Some(phiora) = self.phiora.borrow().clone() else { return Err(String::new()) };
+        self.settle();
+        let body = json!({ self.word.get("signin.handle"): handle.trim(), self.word.get("register.name"): name.trim(), self.word.get("signin.secret"): secret });
+        let (done, said) = phiora.said(self.word.get("ask.register"), &body.to_string()).unwrap_or_default();
+        self.fetch(done, None);
         match done {
             true => Ok(()),
             false => Err(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()),
@@ -75,16 +90,17 @@ impl Kept {
     }
 
     /// The sessions signed in as the person: what each is on, and
-    /// whether it is this one.
+    /// whether it is this one. Asked for once, as `demo` is, and again
+    /// after a sign-in or signing the others out.
     pub fn session(&self) -> Vec<(String, bool)> {
-        let asked = self.phiora.borrow().as_ref().and_then(|phiora| phiora.get(self.word.get("ask.session")));
-        let list = asked.and_then(|text| serde_json::from_str::<Vec<Value>>(&text).ok()).unwrap_or_default();
+        let list = self.session.list(self, self.word.get("ask.session"));
         list.iter().map(|one| (one[self.word.get("session.on")].as_str().unwrap_or_default().to_string(), one[self.word.get("session.this")].as_bool().unwrap_or(false))).collect()
     }
 
     /// Sign every other session out. `false` when Phiora did not.
     pub fn alone(&self) -> bool {
         let body = json!({ self.word.get("revoke.other"): true }).to_string();
+        self.session.again();
         self.phiora.borrow().as_ref().is_some_and(|phiora| phiora.post(self.word.get("ask.revoke"), &body))
     }
 

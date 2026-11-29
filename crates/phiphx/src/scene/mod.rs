@@ -241,6 +241,7 @@ mod extras;
 mod geometry;
 mod import;
 mod import_extras;
+mod import_mesh;
 mod material;
 mod object;
 pub(crate) mod polyfill;
@@ -249,9 +250,12 @@ mod share;
 pub(crate) mod texture;
 /// Find Missing Files: an image by its name under the `.blend`'s folder.
 pub(crate) mod texture_find;
+/// File - External Data - Find Missing Files: search this folder too.
+pub use texture_find::point_at as point_at_texture_folder;
 /// What a file asked for and could not be given, said once.
 pub(crate) mod texture_miss;
 mod texture_rough;
+mod texture_scale;
 mod types_ext;
 mod ui;
 

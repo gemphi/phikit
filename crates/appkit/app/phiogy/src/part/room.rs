@@ -12,6 +12,10 @@
 //! draw yet is named, so a page added to the file is never empty.
 
 use appkit::pui::core::{PDraw, PEvent, PLight, PPaint, PPoint, PRect, PView, light, send, show};
+use appkit::pui::layout::{GRIP, PSide, PSplit};
+
+mod edge;
+
 
 use super::{Calling, DIM, Desk, GAP, LINE, Person, Present, RADIUS, Stream, Voice};
 
@@ -32,24 +36,47 @@ pub struct Room {
     /// What a voice room shows in the stream's place.
     voice: Voice,
     present: Present,
-    /// The person whose face was pressed, in the people's place.
+    /// The person whose face was pressed, in the people's place; or the
+    /// thread of a message that was pressed.
     person: Person,
+    thread: Stream,
+    /// A person's card floating over the room, where their face was pressed.
+    pop: Person,
+    /// The edge between the stream and the people's column, which the
+    /// pointer drags.
+    edge: PSplit,
 }
 
 impl Room {
     pub fn new(desk: Desk) -> Room {
-        Room { frame: PRect::default(), stream: Stream::new(desk.clone()), calling: Calling::new(desk.clone()), voice: Voice::new(desk.clone()), present: Present::new(desk.clone()), person: Person::new(desk.clone()), desk }
+        Room { frame: PRect::default(), stream: Stream::new(desk.clone()), calling: Calling::new(desk.clone()), voice: Voice::new(desk.clone()), present: Present::new(desk.clone()), person: Person::new(desk.clone()), thread: Stream::thread(desk.clone()), pop: Person::pop(desk.clone()), edge: PSplit::new(PSide::End, Room::kept(&desk)), desk }
     }
 
-    /// Whether a person stands beside the room.
+
+    /// Whether a person stands beside the room, or a thread.
     fn picked(&self) -> bool {
-        self.desk.now.who.borrow().as_ref().is_some_and(|id| self.desk.site.member(id).is_some())
+        self.threaded() || self.desk.now.who.borrow().as_ref().is_some_and(|id| self.desk.person(id).is_some())
+    }
+
+    /// Whether a thread is open beside the room.
+    fn threaded(&self) -> bool {
+        self.desk.now.thread.borrow().is_some()
+    }
+
+    /// What stands in the people's place when somebody or something was
+    /// picked: the thread, else the person.
+    fn beside(&mut self) -> &mut dyn PView {
+        match self.threaded() {
+            true => &mut self.thread,
+            false => &mut self.person,
+        }
     }
 
     /// Whether the part is so narrow that the people stand over the
-    /// stream, and a person in its place.
+    /// stream, and a person in its place; or the person is widened over
+    /// the room (under a call's tiles, so the call stays in sight).
     fn narrow(&self) -> bool {
-        self.frame.size.width < self.desk.size(SPLIT)
+        self.frame.size.width < self.desk.size(SPLIT) || self.desk.now.wide.get()
     }
 
     /// How high the lines that name blocks not drawn yet are.
@@ -65,14 +92,21 @@ impl PDraw for Room {
             let said = self.desk.text.fill("room.undrawn", "kind", kind);
             paint.text(origin.plus(PPoint::new(gap, index as f32 * line)), &said, dim);
         }
-        // A person takes the people's place; narrow, the whole room.
+        // A person takes the people's place; narrow or widened, the whole
+        // room under the call this window is in.
         if self.picked() && self.narrow() {
-            return show(&self.person, paint, origin);
+            show(&self.calling, paint, origin);
+            return match self.threaded() {
+                true => show(&self.thread, paint, origin),
+                false => show(&self.person, paint, origin),
+            };
         }
-        // Each column of the room stands on a ground of its own,
-        // against the room's.
+        // A voice room's column stands on a ground of its own, against
+        // the room's. The people's column on the right has none: its
+        // sections stand straight on the room (the user, 29 Nov 2026: no
+        // extra grounds on the right-hand content).
         let radius = paint.size(RADIUS);
-        for column in [self.voice.frame(), self.present.frame()].into_iter().filter(|column| column.size.width > 0.0 && column.size.height > 0.0) {
+        for column in [self.voice.frame()].into_iter().filter(|column| column.size.width > 0.0 && column.size.height > 0.0) {
             light::label(paint, PRect { origin: origin.plus(column.origin), size: column.size }.inset(gap / 4.0), radius, PLight::Soft, true, "");
         }
         match self.desk.voice() {
@@ -82,10 +116,15 @@ impl PDraw for Room {
                 show(&self.stream, paint, origin);
             }
         }
-        match self.picked() {
-            true => show(&self.person, paint, origin),
-            false => show(&self.present, paint, origin),
+        match (self.threaded(), self.picked()) {
+            (true, _) => show(&self.thread, paint, origin),
+            (false, true) => show(&self.person, paint, origin),
+            // The people where they have a place: none in a narrow room.
+            (false, false) if self.present.frame().size.height > 0.0 => show(&self.present, paint, origin),
+            (false, false) => {}
         }
+        // Over it all, a person's card where their face was pressed.
+        show(&self.pop, paint, origin);
     }
 }
 
@@ -96,11 +135,12 @@ impl PView for Room {
             true => self.voice.hand(),
             false => [self.calling.hand(), self.stream.hand()].concat(),
         };
-        let side = match self.picked() {
-            true => self.person.hand(),
-            false => self.present.hand(),
+        let side = match (self.threaded(), self.picked()) {
+            (true, _) => self.thread.hand(),
+            (false, true) => self.person.hand(),
+            (false, false) => self.present.hand(),
         };
-        [room, side].concat()
+        [room, side, self.pop.hand()].concat()
     }
 
     fn frame(&self) -> PRect {
@@ -113,7 +153,7 @@ impl PView for Room {
         let high = (size.height - top).max(0.0);
         let (stream, present) = match size.width >= self.desk.size(SPLIT) {
             true => {
-                let side = self.desk.size(SIDE).min(size.width / 2.0);
+                let side = self.edge.width.min(size.width / 2.0);
                 (PRect::new(0.0, top, size.width - side, high), PRect::new(size.width - side, top, side, high))
             }
             false => {
@@ -134,18 +174,31 @@ impl PView for Room {
         self.stream.set_frame(PRect::new(stream.origin.x, stream.origin.y + call, stream.size.width, stream.size.height - call));
         self.present.set_frame(present);
         // A person has the people's place beside the stream, and all of
-        // the room where it is narrow.
-        self.person.set_frame(match size.width >= self.desk.size(SPLIT) {
-            true => present,
-            false => PRect::new(0.0, top, size.width, high),
-        });
+        // the room under the call where it is narrow or widened.
+        let beside = match self.narrow() {
+            false => present,
+            true => PRect::new(0.0, top + call, size.width, (high - call).max(0.0)),
+        };
+        self.person.set_frame(beside);
+        self.thread.set_frame(beside);
+        self.pop.set_frame(PRect::new(0.0, 0.0, size.width, size.height));
     }
 
     fn tick(&mut self) -> bool {
         // On another's line the open room's is listened to, so a call
         // somebody began there is seen.
         self.desk.listen();
-        self.stream.tick() | self.present.tick()
+        // A machine that joined Work sync again keeps its new key.
+        #[cfg(not(target_family = "wasm"))]
+        self.desk.work.tend();
+        // The person beside it moves its tabs' light.
+        self.stream.tick() | self.present.tick() | self.person.tick()
+    }
+
+    /// Who is on the line, and what Phiora last said of the room.
+    fn beat(&self) -> Option<u64> {
+        let heard = self.desk.kept.fresh();
+        Some(self.present.beat().unwrap_or_default() ^ heard.rotate_left(32)).filter(|_| self.present.beat().is_some() || heard > 0)
     }
 
     /// A word for the room is the stream's: a picture to post.
@@ -153,14 +206,34 @@ impl PView for Room {
         self.stream.tell(word)
     }
 
+    /// The edge between the stream and the people, where they stand
+    /// beside it.
+    fn edge(&self) -> Vec<PRect> {
+        let place = self.place();
+        let window = PRect::new(self.frame.origin.x + place.origin.x, self.frame.origin.y + place.origin.y, place.size.width, place.size.height);
+        (!self.narrow()).then(|| self.edge.grip(window, self.desk.size(GRIP))).into_iter().collect()
+    }
+
+    /// While its edge is dragged.
+    fn holds(&self) -> bool {
+        self.edge.holds()
+    }
+
     fn respond(&mut self, event: &PEvent) -> bool {
+        // A card floating over the room has every press and Escape first.
+        if self.desk.now.card.borrow().is_some() && matches!(event, PEvent::PointerDown(_) | PEvent::KeyDown(PEvent::ESCAPE)) {
+            return send(&mut self.pop, event) || self.pop.respond(event);
+        }
+        if let Some(taken) = self.drag(event) {
+            return taken;
+        }
         let room = |room: &mut Room| match room.desk.voice() {
             true => send(&mut room.voice, event),
             false => send(&mut room.calling, event) || send(&mut room.stream, event),
         };
         match (self.picked(), self.narrow()) {
-            (true, true) => send(&mut self.person, event),
-            (true, false) => send(&mut self.person, event) || room(self),
+            (true, true) => send(self.beside(), event) || send(&mut self.calling, event),
+            (true, false) => send(self.beside(), event) || room(self),
             (false, _) => send(&mut self.present, event) || room(self),
         }
     }

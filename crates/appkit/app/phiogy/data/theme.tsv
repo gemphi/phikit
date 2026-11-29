@@ -1,6 +1,13 @@
 # What Phiogy looks like: kind, token, value. One ink on one ground, and
 # one light that every surface wears (puikit's: src/tokens/tokens.scss).
 color	window.fill	#dededa
+# The whole window wears the theme's colour (the user, 25 November 2026:
+# "slight black with a mixture of the current theme colour"): the
+# window's own fill, the veil under a modal and the lines are each mixed
+# with the light's colour (shade.light, which the person can choose) by
+# this share, in every look, so no part is a bare black or grey.
+word	tint.token	window.fill modal.veil modal.tint line.ink
+size	tint.share	0.12
 color	line.ink	#c9c9c4
 color	text.ink	#1d1d1b
 color	text.dim	#5f5f5a
@@ -10,16 +17,24 @@ color	icon.ink	#1d1d1b
 # from its foot (0 degrees: the light fades upward), a label from its
 # left (90: it fades to the right). Nothing has a fill of its own.
 color	shade.light	#ffffff
-size	shade.share	0.58
+size	shade.share	0.44
 size	shade.rest	0.72
 size	shade.soft	0.48
+size	shade.strong	1
 # A ground's light is gone seven tenths of the way across it.
-size	shade.reach	0.7
-size	surface.turn	0
+size	shade.reach	1
+# Every light, as puikit's: all of it until three tenths of the way, and
+# none of it from seven tenths (--phi-light-from, --phi-light-to).
+size	light.from	0.3
+size	light.to	0.7
+size	surface.turn	90
 size	label.turn	90
+size	section.bare	0
 # No glass: the window is opaque and its panes stand on its ground. A
 # look that is glass says otherwise (data/look.tsv).
 size	window.glass	0
+# A look that lays one sweep of colours under the whole window (data/look.tsv, jingle) turns this on.
+size	window.sweep	0
 size	glass.blur	0
 size	window.width	1040
 size	window.height	720
@@ -29,9 +44,25 @@ size	text.weight	300
 size	text.advance	7.5
 size	region.header	56
 size	gap	16
+# The room between a form's groups (the hosts, the library).
+size	section.space	20
 size	line.width	1
 size	row.height	40
 size	row.radius	10
+# Every section's ground, the same in every part: a gap beside what
+# stands on it and three quarters over and under it (the user, 25
+# November 2026: room enough inside every ground, section, card and tab),
+# a little rounder than a row.
+size	section.side	16
+size	section.top	12
+size	section.radius	14
+# The room inside a row of a list, at its start and its end.
+size	row.pad	12
+# How high a pill is at least: no higher than a line and half a gap.
+size	pill.high	0
+# Text stands off its ground only in a look that says so (`text.lift`,
+# with its light's colour, `text.shade`, the look's own).
+size	text.lift	0
 size	icon.size	20
 # The column down the middle of the body, which every part there keeps
 # to; and the mark that ends a text cut short.
@@ -50,6 +81,11 @@ size	activity.low	56
 size	activity.margin	8
 size	activity.corner	16
 size	activity.row	40
+# How much of its ground a row's icon fills, and a row's picture: a
+# share of the ground's side. Two thirds of 36 is 24, six clear each
+# side (an icon's own size, 20, left eight); a picture is 28.
+size	activity.icon	0.667
+size	activity.face	0.78
 size	activity.radius	12
 # Every part of the body stands on a ground of its own: how far inside
 # the part it stands, and how round it is.
@@ -61,6 +97,14 @@ size	part.radius	12
 # stands in the system's bar's place and has the window's three
 # buttons at its right end.
 size	caption.height	44
+# In a hand the bar is a drawer the caption draws out, as the web Phiogy
+# is on a phone (the user, 28 November 2026), not a row under the thumb.
+size	activity.drawer	1
+# How much of its ground the app's own mark fills there, a share of
+# the ground's side. The ground is as the bar's icons' grounds are; the
+# mark fills more of it than an icon does, so that its two bars are
+# seen: 0.78 of 36 is 28, four clear each side.
+size	caption.mark	0.78
 color	tab.ink	#5f5f5a
 size	tab.height	52
 size	tab.width	112
@@ -81,11 +125,35 @@ size	drawer.width	400
 size	sheet.share	0.5
 size	sheet.width	776
 size	modal.head	56
-# How much of its way a modal slides in a frame, coming in and going out.
-size	modal.step	0.1
+# How long a modal takes to slide all its way, coming in and going out
+# (milliseconds, however fast the window draws): a drawer from the right
+# edge, any other up from the foot (the user, 27 November 2026: the
+# overlays and bottom sheets slid too slowly).
+size	modal.time	160
+# How many thousandths of a second pass before a window that only
+# waits, for somebody to come on a line, is looked at again.
+size	screen.beat	250
+# How many widths of text the window keeps from frame to frame, so
+# that it sets a line once and not on every frame.
+size	screen.memo	4096
+# How many hours ago a room was opened at most for it to be a recent
+# one, under the rooms' Recent tab.
+size	guide.recent	72
 size	profile.avatar	72
 size	profile.radius	14
-size	profile.split	0.34
+# A fact's name and its value take half the width each (the user,
+# 25 November 2026), as every table of the kit.
+size	profile.split	0.5
+# A kit form with a side column (a thing's picture): the share of the
+# width it takes, and the width under which it stands at the top.
+size	form.side	0.42
+size	form.split	640
+# How many tabs stand in their row at most (more are reached by the
+# arrows at its ends), centred.
+size	tabs.most	4
+# How many times as wide as high a form's banner picture is (a host's
+# beside its room).
+size	form.banner	2
 size	head.size	26
 size	head.line	34
 # What appkit's field and button ask for, in a part that has one.
@@ -100,17 +168,16 @@ size	control.radius	14
 size	button.width	84
 # The foot of a room, where the line says where it is.
 size	region.footer	56
-# A room: how high a row of who is on its line is, how round its
-# light, and how wide the mark before a name.
-size	present.row	56
-size	present.radius	14
-size	present.mark	36
 # The hosts: how far down their heading is, and how high a host's row.
 size	venue.top	72
 size	venue.row	72
 # A caller this window is connected to: how wide the bar that shows
-# how loud they are is at its loudest, and how high.
-size	present.meter	96
+# how loud they are is at its loudest (a form's row's level), and how
+# high, in a row and on a call's tiles.
+size	form.meter	96
+# How high a row of a form's list is (who is on a room's line).
+size	form.row	56
+size	form.bar	6
 size	present.bar	6
 # A call over a room's stream, as the web's stands there: how wide a
 # camera's tile is at most (15rem) and a screen's (24rem), how high
@@ -130,6 +197,10 @@ size	call.less	0.85
 size	call.least	0.3
 # How wide the room for a name under a tile is at least.
 size	call.name	96
+# A tile in focus: the share of their size the other tiles keep in the
+# row under it, and how large a face in focus is.
+size	call.strip	0.4
+size	call.face.big	192
 # A figure, which is a number on a ground of its own (appkit's
 # `figure`): a coin's amount, a sum, how many wait in a room. How high
 # its ground is, the room at each side of its text, and how round its
@@ -137,16 +208,34 @@ size	call.name	96
 size	figure.height	26
 size	figure.inset	10
 size	figure.radius	9
-# A voice room: how wide the card of one who is in it is, and how large
-# the face on it.
-size	voice.card	136
-size	voice.face	64
+# People as cards, wherever they are shown together (the kit's card):
+# how wide a card is at least, and how large the face on it.
+size	card.width	136
+size	card.face	64
 # A room: how wide its part must be for its people to stand beside what
 # was said, how wide they stand there, and the share of its height they
 # have where they stand over it.
 size	room.split	640
 size	room.side	300
-size	room.share	0.34
+# How narrow and how wide the people's column may be dragged (the room's
+# edge, the kit's PSplit), and how wide the strip an edge is dragged by.
+size	room.side.least	240
+size	room.side.most	560
+size	split.grip	8
+# How wide a person's card floats over the room (person/pop.rs).
+size	person.pop	340
+# A light that takes the colour of a picture (a person's card,
+# light::label_toned): how much stronger than the light it is, and how
+# much of the hue shows at the most, so a light look stays quiet.
+size	tone.share	4
+size	tone.most	0.18
+# How narrow and how wide the bar's menu (the guide) may be dragged.
+size	activity.width.least	160
+size	activity.width.most	420
+# How much of a narrow room its people's column takes over the stream:
+# none, as the web Phiogy is on a phone, where the room is its messages
+# and a person opens from their face (the user, 28-29 November 2026).
+size	room.share	0
 # Pictures. A face beside a message and in a direct room's title; a
 # picture posted in a room, how wide and how high; a place's mark; and
 # the viewer: the face of who posted it, a picture of its strip, the
@@ -154,10 +243,12 @@ size	room.share	0.34
 # tool, how thick the mark around the picture shown is in the strip,
 # and how many times the width of its room a picture shown larger is.
 # They are the web's: 2.75rem, 2.75rem less 0.5rem, 2px, twice.
-size	stream.face	36
-size	stream.picture	256
-size	stream.shot	160
+size	say.face	36
+size	say.wide	256
+size	say.high	160
 size	title.face	28
+# How wide the title's search field is, where there is room for it.
+size	title.search	200
 size	venue.mark	44
 size	view.face	40
 # A page that is a list (the hosts, friends, finding people, the
@@ -166,28 +257,66 @@ size	view.face	40
 # how many people a search lists at most, as on the web.
 size	list.top	16
 size	list.row	56
-size	list.mark	40
+# How large what leads a row is (the kit's row): a face, a picture.
+size	row.lead	40
 size	host.most	24
 size	people.most	30
 # The shops: how many a search lists at most; how wide a card of a
-# grid is; how many times as wide as high a landing's picture is; the
-# widest a thing's picture is on its own page; and how many more like
-# it are shown there, as on the web.
+# grid is; how many times as wide as high a landing's picture is; and
+# how many more like a thing are shown on its own page, as on the web.
 size	shop.most	32
 size	shop.card	168
 size	shop.hero	4
-size	shop.picture	360
 size	shop.more	8
-# How many of a thing's other colours stand in a row on its page.
-size	shop.kin	8
-# A person beside the room: how large their face is, how many times
-# as wide as high the picture over their profile is (the web's 3/1),
-# and how many of their pictures stand in a row.
-size	person.face	64
+# A person beside the room: how large their face is (the arrow at its
+# left widens it to the whole column, and back), and how many
+# times as wide as high the picture over their profile is (the web's 3/1).
+size	person.face	128
 size	person.banner	3
-size	person.across	3
 size	view.thumb	44
 size	view.control	44
 size	view.tool	36
 size	view.mark	2
 size	view.large	2
+# Marks on a picture: how thick a sketched line is, and an ink's dot.
+size	view.pen	4
+size	view.dot	22
+# Whether a picture's haze lies behind the viewer (0: the look's own
+# ground, as every page; the user, 25 November 2026), and how much of the
+# window's ground lies over it where it does.
+size	view.haze	0
+size	view.veil	0.78
+# The library's 3D pictures (appkit pui/core/orbit.rs): a ground the
+# window shows through, the room round a model, how much larger a
+# picture is made than shown, how far a drag turns it, how much nearer
+# the wheel brings it and how near and far it may come.
+color	scene.ground	#00000000
+size	scene.room	1.25
+size	scene.smooth	2
+size	scene.drag	180
+size	scene.zoom	0.12
+size	scene.nearest	12
+size	scene.farthest	0.6
+# The orientation ball in a 3D view's corner: its ground, its side, and
+# the colour of each way (across, up, toward), as Blender's and Reality
+# Composer Pro's; the ink of a model drawn as wire, and how wide a side
+# view sees (nearly flat).
+color	scene.ball	#80808026
+size	scene.ball.size	72
+color	scene.x	#e5484d
+color	scene.y	#46a758
+color	scene.z	#3e63dd
+color	scene.wire	#9aa0a6
+size	scene.side.fov	2
+# A couch's variants under the 3D view: a tile's side, and how round its
+# corners.
+size	scene.variant.size	64
+size	scene.variant.radius	10
+# A faint line down the sidebar's edge (appkit's activity.line and
+# activity.rim): none in the theme itself, a plain look draws one.
+color	activity.line	#00000000
+size	activity.rim	1
+# The colours a part of a model can be given, as round swatches: how
+# large one is, and the ring that marks the one chosen.
+size	swatch.size	32
+size	swatch.ring	3

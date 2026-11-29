@@ -24,7 +24,7 @@ pub use plan::PRail;
 
 use super::PCaption;
 use super::menu::{self, PItem, PSeat};
-use crate::pui::core::PRect;
+use crate::pui::core::{PPaint, PRect};
 use crate::pui::window::{PDeed, PEntry, PWindow};
 use crate::service::PTable;
 use crate::theme::PTheme;
@@ -33,7 +33,17 @@ use crate::theme::PTheme;
 /// beside it, and its fill.
 pub const LOW: &str = "activity.low";
 pub const WIDE: &str = "activity.width";
+/// How narrow and how wide a menu may be dragged from its edge.
+pub const LEAST: &str = "activity.width.least";
+pub const MOST: &str = "activity.width.most";
+/// What the app keeps the width a person dragged a menu to under.
+pub const KEPT: &str = "width/activity";
 pub const FILL: &str = "activity.fill";
+/// A faint line down the bar's side toward the page, as plain looks
+/// draw one (Apple's sidebar has a hairline at its edge): its colour,
+/// and how thick it is. A look without the colour draws none.
+pub const EDGE: &str = "activity.line";
+pub const RIM: &str = "activity.rim";
 /// How round the corners of the bar are, where it stands clear of the
 /// window's edges (`activity.margin`, which the frame reads).
 pub const CORNER: &str = "activity.corner";
@@ -58,12 +68,35 @@ pub struct PActivity {
     pub skip: usize,
     /// The user, at its foot: their name, and the modal a press opens.
     pub user: Option<PItem>,
+    /// The spaces that stand with no menu beside the bar: a page that is
+    /// its own columns, as a library's tree and what is in it.
+    pub bare: Vec<String>,
+    /// How wide a menu stands, in whole points, where the person dragged
+    /// it so (else the theme's width).
+    pub width: Option<u32>,
+    /// Whether the bar is a hand's drawer (`PFrame::hand`): standing, it
+    /// keeps a hand's way with its menu, shown while drawn out.
+    pub hand: bool,
 }
 
 /// The lines of a table that say something.
 fn line(text: &str) -> impl Iterator<Item = Vec<&str>> {
     let said = text.lines().filter(|line| !line.trim().is_empty() && !line.starts_with('#'));
     said.map(|line| line.split('\t').map(str::trim).collect())
+}
+
+/// The theme's tokens for how much of its ground a thing in the bar
+/// fills: a row's icon, and a row's picture. Each is a share of the
+/// ground's side (0.667 leaves a sixth of it clear each side). A theme
+/// without one has an icon at its own size and a picture seven fifths
+/// of that, as before there was a word for it.
+pub const SHARE: &str = "activity.icon";
+pub const FACE: &str = "activity.face";
+
+/// How large something is on a ground of that side: the share of it the
+/// theme says under that token, in whole dots; or `plain` with no word.
+pub(super) fn share(paint: &dyn PPaint, token: &str, ground: f32, plain: f32) -> f32 {
+    paint.theme().size(token).map_or(plain, |share| (ground * share).round())
 }
 
 /// The square of that side in the middle of a rectangle.
@@ -94,6 +127,13 @@ impl PActivity {
     /// The same bar with the menus of its rows, from a table: one row of
     /// a menu a line, as the slug of the row of the bar it belongs to,
     /// and then what `PItem::hold` reads.
+    /// The same bar, with no menu beside it while one of these spaces
+    /// (their names, between spaces) is shown.
+    pub fn bare(mut self, space: &str) -> PActivity {
+        self.bare = space.split_whitespace().map(str::to_string).collect();
+        self
+    }
+
     pub fn hold(mut self, text: &str) -> PActivity {
         for cell in line(text) {
             let parent = self.item.iter_mut().find(|item| Some(&item.entry.slug.as_str()) == cell.first());
@@ -103,12 +143,13 @@ impl PActivity {
     }
 
     /// The same bar with the user at its foot. The user is a table: their
-    /// `name`, and the `modal` a press opens. A table without both gives
-    /// no user.
+    /// `name`, the `modal` a press opens (`press` where it is another
+    /// than the profile), and their picture where they have one (`face`).
+    /// A table without the first two gives no user.
     pub fn with(self, user: &PTable) -> PActivity {
-        let (name, modal) = (user.get("name"), user.get("modal"));
+        let (name, modal) = (user.get("name"), Some(user.get("press")).filter(|press| !press.is_empty()).unwrap_or(user.get("modal")));
         let known = !name.is_empty() && !modal.is_empty();
-        let button = known.then(|| PItem { entry: PEntry::new("user", name, ""), deed: Some(PDeed::Open(modal.to_string())), seat: PSeat::Bottom, ..PItem::default() });
+        let button = known.then(|| PItem { entry: PEntry::new("user", name, ""), deed: Some(PDeed::Open(modal.to_string())), seat: PSeat::Bottom, face: super::picture(user), ..PItem::default() });
         PActivity { user: button, ..self }
     }
 
@@ -130,10 +171,14 @@ impl PActivity {
     /// menu is not put away. `lying` is for a bar in a hand, where a
     /// menu is drawn out over the space and starts put away.
     pub fn shown(&self, window: &PWindow, lying: bool) -> Option<&PItem> {
-        let open = match lying {
+        let open = match lying || self.hand {
             true => window.drawer(),
             false => !window.fold(),
         };
+        // A space that stands with no menu beside the bar does so at a
+        // desk; a hand's drawer always shows the menu picked.
+        let bare = !self.hand && self.bare.iter().any(|space| window.shows(&PDeed::Show(space.clone())));
+        let open = open && !bare;
         self.item.iter().find(|item| open && item.entry.slug == window.pick() && !item.group.is_empty())
     }
 
@@ -141,7 +186,7 @@ impl PActivity {
     /// is shown, and nothing otherwise.
     pub fn wide(&self, window: &PWindow, lying: bool, theme: &dyn PTheme) -> f32 {
         match self.shown(window, lying) {
-            Some(_) => theme.size(WIDE).unwrap_or_default(),
+            Some(_) => self.width.map(|width| width as f32).or_else(|| theme.size(WIDE)).unwrap_or_default(),
             None => 0.0,
         }
     }
@@ -162,6 +207,7 @@ impl PActivity {
     /// What a press on a row does. One with a menu shows it, or puts it
     /// away when it is the one shown; one with none does its own deed.
     fn press(&self, item: &PItem, window: &PWindow, lying: bool) -> Option<PDeed> {
+        let lying = lying || self.hand;
         let open = self.shown(window, lying).is_some_and(|shown| shown.entry.slug == item.entry.slug);
         match (item.group.is_empty(), open, lying) {
             (true, ..) => item.deed.clone(),
@@ -203,10 +249,4 @@ impl PActivity {
         let shown = self.shown(window, lying);
         shown.map(|shown| menu::room(&shown.group, PActivity::part(side, theme).1, theme)).unwrap_or_default()
     }
-}
-
-/// The initials of a name: the first letter of its first two words, as
-/// they are written.
-pub fn initial(name: &str) -> String {
-    name.split_whitespace().take(2).filter_map(|word| word.chars().next()).collect()
 }

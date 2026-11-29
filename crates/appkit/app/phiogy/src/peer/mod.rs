@@ -27,12 +27,11 @@ pub mod rtc;
 mod stand;
 
 pub use call::{Call, Seen, name};
-pub use engine::{Engine, Kind, Link, Made, Maker, Own, Stage};
+pub use engine::{Engine, Gear, Kind, Link, Made, Maker, Own, Stage};
 pub use line::{Heard, Line};
-pub(crate) use line::{head, reach};
 pub use mesh::{Far, Mesh, Out, Picture};
 pub use ring::Ring;
-pub use stand::Stand;
+pub use stand::{Stand, offered};
 
 /// The name a picture of a call has in the window's film: how such
 /// names begin, whose picture it is, and the stream it comes under.

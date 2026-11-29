@@ -7,14 +7,19 @@
 //! puikit's shell (`src/components/navigation/AppShell/Brand.tsx`): the
 //! header's first cell, exactly as wide as the sidebar under it.
 //!
+//! In a hand (`PFrame::hand`) the caption is the web's bar on a phone
+//! (puikit `AppShell`): at its left the button that draws the bar out
+//! (`menu`), then the mark and the app's name; at its right the user.
+//!
 //! Where the window has no bar of the system's (`bare`), the caption is
 //! what the window is moved by, and its right end carries the window's
 //! three buttons. A theme that gives the caption no height has none, and
 //! the mark and the pin are the activity bar's own.
 
-use super::activity::square;
+use super::activity::{share, square};
 use super::menu::{INK, LIT, ROUND, ROW};
 use super::{GAP, ICON, INK as TEXT, PActivity, ROW as LINE};
+use crate::pui::core::letter::draw_letter;
 use crate::pui::core::light::label;
 use crate::pui::core::{PLight, PPaint, PPoint, PRect};
 use crate::pui::window::{PDeed, PFrame, PWindow};
@@ -22,10 +27,16 @@ use crate::theme::PTheme;
 
 /// The theme's token for how high the caption is.
 pub const HIGH: &str = "caption.height";
+/// The theme's token for how much of its ground the app's mark fills,
+/// a share of the ground's side; a theme without it has the mark as
+/// large as an icon.
+pub const MARK: &str = "caption.mark";
 /// The pin's two icons, puikit's: a pill in a rounded square, wide while
 /// the menu is shown.
 pub const OPEN: &str = "pin-open";
 pub const SHUT: &str = "pin-shut";
+/// The icon of the button that draws a hand's bar out.
+pub const DRAW: &str = "menu";
 
 /// What a place on the caption is to the system's window: where it is
 /// moved by, and its three buttons.
@@ -58,6 +69,9 @@ struct Plan {
     /// Where the app's name starts, while a menu stands beside the bar.
     name: Option<f32>,
     knob: Vec<(PRect, PGrip)>,
+    /// In a hand: the button that draws the bar out, and the user.
+    draw: Option<PRect>,
+    user: Option<PRect>,
 }
 
 impl PCaption {
@@ -80,14 +94,25 @@ impl PCaption {
         let mark = PRect::new(bar.origin.x, top, wide, high);
         let beside = !lying && menu.size.width > 0.0;
         let right = row.origin.x + row.size.width;
-        let knob = PGrip::KNOB.iter().enumerate().map(|(nth, (grip, _))| (PRect::new(right - (nth + 1) as f32 * high, top, high, high), *grip));
-        Plan { mark, name: beside.then(|| menu.origin.x + theme.size(GAP).unwrap_or_default()), knob: knob.filter(|_| self.bare).collect() }
+        let knob: Vec<(PRect, PGrip)> = PGrip::KNOB.iter().enumerate().map(|(nth, (grip, _))| (PRect::new(right - (nth + 1) as f32 * high, top, high, high), *grip)).filter(|_| self.bare).collect();
+        let gap = theme.size(GAP).unwrap_or_default();
+        match frame.hand {
+            // In a hand: the button, the mark and the name from the
+            // left; the user at the right, before the window's buttons.
+            true => {
+                let draw = PRect::new(row.origin.x, top, high, high);
+                let mark = PRect::new(row.origin.x + high, top, high, high);
+                let user = PRect::new(right - (knob.len() + 1) as f32 * high, top, high, high);
+                Plan { mark, name: Some(mark.origin.x + high + gap / 4.0), knob, draw: Some(draw), user: Some(user) }
+            }
+            false => Plan { mark, name: beside.then(|| menu.origin.x + gap), knob, draw: None, user: None },
+        }
     }
 
     /// What the pin does: at a desk it puts the bar's menu away and
     /// brings it back, in a hand it draws it out and puts it away.
     fn pin(frame: &PFrame) -> PDeed {
-        match frame.activity.size.width > frame.activity.size.height {
+        match frame.hand || frame.activity.size.width > frame.activity.size.height {
             true => PDeed::Side,
             false => PDeed::Fold,
         }
@@ -118,7 +143,10 @@ impl PCaption {
             false => activity.home.clone().unwrap_or(pin),
         };
         let mark = self.mark(frame, activity, theme);
-        Some((mark, deed)).filter(|_| mark.size.width > 0.0).into_iter().collect()
+        let plan = self.plan(frame, theme);
+        let lead = plan.draw.filter(|_| !activity.is_empty()).map(|draw| (draw, PDeed::Side));
+        let user = plan.user.zip(activity.user.as_ref().and_then(|user| user.deed.clone()));
+        Some((mark, deed)).filter(|_| mark.size.width > 0.0).into_iter().chain(lead).chain(user).collect()
     }
 
     /// What the system's window is told of the caption, where it is
@@ -169,17 +197,34 @@ impl PCaption {
                 paint.icon(pin, square(plan.mark, icon), ink);
             }
             (false, false, false) => {
+                // The app's mark fills the share of its ground the
+                // theme says; it is an icon's size without a word.
+                let mark = share(paint, MARK, chip, icon);
                 label(paint, ground, round, PLight::Soft, false, "");
-                paint.icon(&activity.logo.icon, square(plan.mark, icon), ink);
+                paint.icon(&activity.logo.icon, square(plan.mark, mark), ink);
             }
             (false, false, true) => {
-                let letter: String = name.chars().take(1).collect();
-                label(paint, ground, round, PLight::Strong, false, LIT);
-                paint.text(PPoint::new(middle.x - paint.measure(&letter) / 2.0, middle.y - line / 2.0), &letter, text);
+                // A letter stands as an icon does, on no ground of its own.
+                label(paint, ground, round, PLight::Soft, false, "");
+                { let mark = square(plan.mark, share(paint, MARK, chip, icon)); draw_letter(paint, name, mark, ink) };
             }
         }
         for at in plan.name.into_iter().filter(|_| !activity.is_empty()) {
             paint.text(PPoint::new(at, middle.y - line / 2.0), name, text);
+        }
+        // In a hand, the button on a ground as the mark's, lit while the
+        // bar is drawn out; and the user as the bar draws them.
+        for draw in plan.draw.into_iter().filter(|_| !activity.is_empty()) {
+            let light = match window.drawer() {
+                true => PLight::Strong,
+                false => PLight::Soft,
+            };
+            label(paint, square(draw, chip), round, light, false, "");
+            paint.icon(DRAW, square(draw, icon), ink);
+        }
+        for (user, at) in activity.user.iter().zip(plan.user) {
+            let side = user.face.as_ref().map_or(chip, |_| share(paint, super::activity::FACE, chip, icon * 7.0 / 5.0));
+            super::person(user.face.as_ref(), &user.entry.label, square(at, side), paint);
         }
         for ((rect, _), (_, picture)) in plan.knob.iter().zip(PGrip::KNOB) {
             paint.icon(picture, square(*rect, icon * 4.0 / 5.0), ink);

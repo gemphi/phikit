@@ -1,6 +1,8 @@
 //! What a page that is a list holds: what stands at the head of a
 //! line, what can be done at its end, and the items themselves.
 
+use appkit::pui::block::PLead;
+
 use crate::site::Face;
 
 /// What stands at the head of a line.
@@ -34,6 +36,25 @@ impl<A> Deed<A> {
     pub fn icon(icon: &str, label: &str, act: A) -> Deed<A> {
         Deed { label: label.to_string(), icon: icon.to_string(), on: false, act }
     }
+
+    /// The pill it is drawn as: its icon alone where it has one, and
+    /// else its words.
+    pub fn pill(&self) -> (&str, &str, bool) {
+        match self.icon.is_empty() {
+            true => ("", self.label.as_str(), self.on),
+            false => (self.icon.as_str(), "", self.on),
+        }
+    }
+}
+
+/// A card of a grid: its picture (what leads it), its title, a line
+/// about it, and what a press on it means.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Card<A> {
+    pub seat: Seat,
+    pub title: String,
+    pub sub: String,
+    pub act: Option<A>,
 }
 
 /// One thing of a page, from its top down.
@@ -55,4 +76,21 @@ pub enum Item<A> {
     /// A line: its head, two lines of words, what a press on it means
     /// if it means something, and what can be done at its end.
     Line(Seat, String, String, Option<A>, Vec<Deed<A>>),
+    /// A picture across the page, by its key: a page's own (a record's).
+    Hero(String),
+    /// Cards in a grid, as many across as the page has room for, each
+    /// the kit's tile: its picture large over its title and its line.
+    Grid(Vec<Card<A>>),
+}
+
+impl Seat {
+    /// What leads the kit's row for it.
+    pub fn lead(&self) -> PLead<'_> {
+        match self {
+            Seat::None => PLead::None,
+            Seat::Face(face) => PLead::Face(&face.sheet, face.column, face.index),
+            Seat::Icon(name) => PLead::Icon(name),
+            Seat::Picture(key) => PLead::Picture(key),
+        }
+    }
 }

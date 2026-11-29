@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From Android 9 the window is laid into the camera's cutout too, so the
+     app's ground fills the screen with no black band over it; what the
+     app shows is laid under the cutout (gpui_mobile src/inset.rs). -->
+<resources>
+    <style name="Phiogy" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

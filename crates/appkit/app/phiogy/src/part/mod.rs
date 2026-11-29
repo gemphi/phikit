@@ -7,6 +7,10 @@
 //! what a hand does.
 
 mod account;
+#[cfg(not(target_family = "wasm"))]
+pub mod figure;
+#[cfg(not(target_family = "wasm"))]
+pub mod library;
 pub mod bond;
 pub mod call;
 pub mod crowd;
@@ -19,7 +23,10 @@ mod now;
 pub mod page;
 mod person;
 mod present;
+pub mod record;
 mod room;
+pub(crate) mod search;
+pub mod state;
 pub mod shop;
 mod status;
 mod store;
@@ -27,14 +34,24 @@ mod stream;
 mod talk;
 mod title;
 pub mod tool;
-mod venue;
+pub mod history;
+pub mod tabbed;
+pub mod publish;
+pub mod signin;
+pub mod venue;
+pub mod work;
 mod viewer;
 pub mod voice;
 
 pub use account::{Account, who};
+#[cfg(not(target_family = "wasm"))]
+pub use figure::Figure;
+#[cfg(not(target_family = "wasm"))]
+pub use library::Browse;
 pub use call::Calling;
 pub use friend::Friend;
 pub use guide::Guide;
+pub use search::{SEARCH, Search};
 pub use join::Join;
 pub use now::{Now, Shot};
 pub use page::{Page, Rung};
@@ -46,7 +63,10 @@ pub use status::Status;
 pub use stream::{Stream, VIEW};
 pub use title::Title;
 pub use tool::Tool;
+pub use publish::Publishing;
+pub use signin::Gate;
 pub use venue::Venue;
+pub use work::Working;
 pub use viewer::Viewer;
 pub use voice::Voice;
 
@@ -89,6 +109,9 @@ pub const ROOM: &str = "room";
 #[derive(Clone)]
 pub struct Desk {
     pub site: Rc<Site>,
+    /// Phiegg's records search finds and pages show, read once when first
+    /// asked for, without the window waiting (search/holder.rs).
+    pub book: Rc<search::Holder>,
     /// Who is on every room's line. The line, where there is one, runs
     /// on other threads and changes it.
     pub board: Arc<Mutex<Board>>,
@@ -100,6 +123,9 @@ pub struct Desk {
     pub shade: Rc<PShade>,
     /// What the person chose, which is kept.
     pub choice: Rc<Choice>,
+    /// The sync of this work machine: whether it was set up, and what it is doing.
+    #[cfg(not(target_family = "wasm"))]
+    pub work: Rc<crate::work::Agent>,
     /// Where a part asks the window for a deed.
     pub wish: PWish,
     /// The room that is open, by its id.
@@ -129,9 +155,49 @@ pub struct Desk {
     /// and, then, the open room's line listened to (`Desk::listen`).
     pub away: bool,
     pub ring: Rc<RefCell<Option<Ring>>>,
+    /// The asset library, and what only the window keeps of it: the
+    /// place, kind and order shown, the file opened.
+    #[cfg(not(target_family = "wasm"))]
+    pub library: Rc<crate::library::Library>,
+    pub shelf: Rc<appkit::pui::state::PMemory>,
+}
+
+/// Wear a look as it is kept: a look's name, or Auto with the look for
+/// the system's light and the one for its dark (the user, 25 November
+/// 2026). `false` when there is no such look.
+pub fn dressed(shade: &PShade, kept: &str) -> bool {
+    match kept.split_whitespace().collect::<Vec<_>>().as_slice() {
+        ["auto", light, dark] if shade.list().contains(light) && shade.list().contains(dark) => {
+            shade.auto(Some((light.to_string(), dark.to_string())));
+            true
+        }
+        _ => {
+            let turned = shade.turn(kept);
+            if turned {
+                shade.auto(None);
+            }
+            turned
+        }
+    }
 }
 
 impl Desk {
+    /// Phiegg's records (search/book.rs), read the first time they are
+    /// asked for and kept: search finds in them, a record's page shows one.
+    /// None while they are on their way from Phiora.
+    pub fn book(&self) -> &search::Book {
+        self.book.get(&self.kept, search::Book::kinds)
+    }
+
+    /// The window's film: the pictures that move, a call's and the
+    /// library's 3D ones.
+    pub fn film(&self) -> appkit::pui::core::PFilm {
+        #[cfg(not(target_family = "wasm"))]
+        return self.library.film.clone();
+        #[cfg(target_family = "wasm")]
+        return appkit::pui::core::PFilm::default();
+    }
+
     /// A size of the look; nothing for a token it does not have.
     pub fn size(&self, token: &str) -> f32 {
         self.look.size(token).unwrap_or_default()
@@ -171,7 +237,7 @@ impl Desk {
     /// The pictures posted with one message.
     fn posted(&self, one: &Message) -> Vec<Shot> {
         let when = format!("{} {} {}", one.day, self.text.get("between"), one.at);
-        one.image.iter().map(|key| Shot { key: key.clone(), who: one.who.clone(), by: one.by.clone(), when: when.clone() }).collect()
+        one.image.iter().map(|key| Shot { key: key.clone(), who: one.who.clone(), by: one.by.clone(), when: when.clone(), file: None }).collect()
     }
 
     /// The pictures posted in the open room, in order.
@@ -179,10 +245,13 @@ impl Desk {
         self.said().iter().flat_map(|one| self.posted(one)).collect()
     }
 
-    /// The pictures somebody posted, in every room the site has.
+    /// The pictures somebody posted: in every room the site has, then
+    /// those Phiegg keeps of them (their shots), newest first.
     pub fn shot_of(&self, id: &str) -> Vec<Shot> {
         let said = self.site.venue.iter().flat_map(|venue| &venue.plate).flat_map(|plate| &plate.message).filter(|one| one.who == id);
-        said.flat_map(|one| self.posted(one)).collect()
+        let own = self.site.member(id).map(|one| one.picture.clone()).unwrap_or_default();
+        let kept = own.into_iter().map(|key| Shot { key, who: id.to_string(), by: self.site.member(id).map(|one| one.name.clone()).unwrap_or_default(), when: String::new(), file: None });
+        said.flat_map(|one| self.posted(one)).chain(kept).collect()
     }
 
     /// Open the viewer on one of a list of pictures.
@@ -203,10 +272,19 @@ impl Desk {
         board.room(&self.key(room)).map(|word| (board.roster(word), board.watch(word))).unwrap_or_default()
     }
 
-    /// Show Phiogy in the look of that name from now on, and keep that.
-    /// `false` when there is no such look.
+    /// Show Phiogy as the person prefers from now on (`kind token value`
+    /// rows apart by `;`, as the profile tells it), and keep that.
+    pub fn prefer(&self, kept: &str) -> bool {
+        self.shade.prefer(kept);
+        self.choice.put("prefer", kept);
+        true
+    }
+
+    /// Show Phiogy in the look of that name from now on, or on Auto
+    /// (`auto <light look> <dark look>`, following the system), and keep
+    /// that. `false` when there is no such look.
     pub fn dress(&self, name: &str) -> bool {
-        let turned = self.shade.turn(name);
+        let turned = dressed(&self.shade, name);
         if turned {
             self.choice.put("look", name);
         }
@@ -217,17 +295,5 @@ impl Desk {
 /// `text` when it is no wider than `width`; else as much of its start
 /// as fits with the theme's mark for a text cut short after it.
 pub fn fit(text: &str, width: f32, paint: &dyn PPaint) -> String {
-    if paint.measure(text) <= width {
-        return text.to_string();
-    }
-    let mark = paint.theme().word(CUT).unwrap_or_default().to_string();
-    let mut out = String::new();
-    for letter in text.chars() {
-        out.push(letter);
-        if paint.measure(&format!("{out}{mark}")) > width {
-            out.pop();
-            break;
-        }
-    }
-    format!("{}{mark}", out.trim_end())
+    appkit::pui::block::PText::fit(text, width, paint)
 }

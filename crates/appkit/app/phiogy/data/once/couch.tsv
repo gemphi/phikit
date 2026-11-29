@@ -1,0 +1,168 @@
+# The scroll couches, from the user's red drawing of a couch's frame
+# (IMG_20260930_couCHES.jpg, 27 November 2026): seen from the front, a
+# back of lobes joined at narrow necks, each lobe a lattice of openings,
+# the largest at the couch's end and smaller towards a neck; at each end
+# an arm from the back to the front, sweeping out and up as a horn whose
+# tip has an eye, a ring; a ball foot at each corner.
+# Built as the jets are: straight lines and circles (script/chain.py),
+# nothing drawn by hand. Read by
+# script/couch.py, which writes the outlines (scroll-*.svg), their names
+# into source.tsv and the couches' rows at the foot of thing.tsv.
+#
+# Lengths in metres; in the outlines y runs down from the floor, so a
+# height is less than nothing.
+#
+# The back: one lobe a seat; a seat as wide as a seat of seat-1, -2,
+# -3 is (0.635); how far past the last seat at each end the arm stands
+# (the back runs to the arm's inner face, against it); its foot and its
+# top above the floor; its depth, and
+# where it stands (z, over the rear of the seat's base); how round its
+# corners.
+measure	seat	0.635
+measure	end	0.08
+measure	foot	0.46
+measure	top	0.8
+measure	depth	0.07
+measure	back	-0.43
+measure	corner	0.05
+# A neck: how high it is (half), how far from it the lobe's edge begins
+# to dip, and the circle it dips round.
+measure	neck	0.045
+measure	dip	0.1
+measure	sag	0.06
+# The openings: how far inside the back's edge they keep (top and
+# foot), how far from an end and from a neck, the room between two,
+# and by how much a row of them may be too long before one is left out.
+measure	inset	0.05
+measure	clear	0.11 0.12
+measure	gap	0.025
+measure	spare	1.15
+# How far in front of the middle the base and the cushions reach (z),
+# each reaching back to the back, the base under it and the cushions
+# against it (across, the base runs under the arms to their outer faces,
+# the posts and the legs at its corners); and the base's top (it is 0.2
+# high, its middle 0.2 up), which the plinth the back stands on and the
+# arms stand on, so nothing floats behind or beside the seat.
+measure	ahead	0.38 0.37
+measure	sill	0.3
+# How round the back's and the arms' edges are (a share of the back's
+# depth), and the ring's.
+measure	edge	0.3
+#
+# A lattice: its openings from the largest in, each its width and its
+# height as shares of the openings' full height, and how round (1 a
+# pill, less a share of its shorter side). `pill` is the drawing's: a
+# rounded square, a tall pill, a short one, a tall one; `bead`, circles
+# growing smaller.
+open	pill	0.85 1 0.35
+open	pill	0.48 1 1
+open	pill	0.36 0.82 1
+open	pill	0.52 1 1
+open	bead	0.85 0.85 1
+open	bead	0.62 0.62 1
+open	bead	0.44 0.44 1
+open	bead	0.62 0.62 1
+#
+# An arm: the drawing's horn, seen from the front as a chain of circles
+# taken with the clock (as jet.tsv's; x in from the couch's end, toward
+# the seat, y up from the floor, less than nothing up), swept the whole
+# depth of the couch, from the back's rear to the base's front (the user,
+# 28 November 2026: the bent sides stretch from the back to the front,
+# sit on the base and meet the posts). It stands on the base, its inner
+# face against the end of the last cushion, its outer face past the
+# posts; its top is a roll a forearm lies on, and from it the horn
+# sweeps out and up to its tip, a broad round scroll end. The first
+# circle is the tip.
+# These are where its faces are: the outline drawn is set in by its
+# rounded edge, which the solid grows back by. On each end of the tip
+# lies its eye, a round ring as the drawing's concentric rings are, as
+# large as the tip: its rim is the tip's own outline, meeting the arm's
+# leaning sides where they leave the tip (the user, 29 November 2026).
+# Its hole is so much of it across, and it stands so far proud of the
+# end it lies on.
+line	arm-tall	round	-0.27 -0.83 0.085
+line	arm-tall	round	-0.12 -0.86 0.055
+line	arm-tall	round	0 -0.66 0.0875
+line	arm-tall	round	0.0575 -0.33 0.03
+line	arm-tall	round	-0.02 -0.33 0.03
+line	arm-tall	hollow	-0.2 -0.6 0.12
+line	arm-low	round	-0.25 -0.74 0.08
+line	arm-low	round	-0.11 -0.77 0.05
+line	arm-low	round	0 -0.6 0.0875
+line	arm-low	round	0.0575 -0.33 0.03
+line	arm-low	round	-0.02 -0.33 0.03
+line	arm-low	hollow	-0.18 -0.55 0.1
+measure	ring	0.52 0.014
+#
+# The bands of the lounge chairs (thing.tsv `lounge-*`), after the photo
+# of 27 November 2026: a bar of steel bent as a letter is, seen from the
+# side, its back at the left; a chain of circles as an arm's is, and the
+# counter a chain inside it (`hole`). One stroke for every band, as a
+# weight of the font has one: the bar is 0.045 wide, its bends 0.14 round
+# outside; the frame 0.8 long and 0.62 high, the floor at 0. O a closed
+# loop; D flat at the back, round in front; n an arch on two legs; u open
+# at the top, its ends round.
+line	band-o	round	0.14 -0.48 0.14
+line	band-o	round	0.66 -0.48 0.14
+line	band-o	round	0.66 -0.14 0.14
+line	band-o	round	0.14 -0.14 0.14
+hole	band-o	round	0.14 -0.48 0.095
+hole	band-o	round	0.66 -0.48 0.095
+hole	band-o	round	0.66 -0.14 0.095
+hole	band-o	round	0.14 -0.14 0.095
+line	band-d	round	0.055 -0.565 0.055
+line	band-d	round	0.52 -0.34 0.28
+line	band-d	round	0.52 -0.28 0.28
+line	band-d	round	0.055 -0.055 0.055
+hole	band-d	round	0.055 -0.565 0.01
+hole	band-d	round	0.52 -0.34 0.235
+hole	band-d	round	0.52 -0.28 0.235
+hole	band-d	round	0.055 -0.055 0.01
+line	band-n	round	0.14 -0.48 0.14
+line	band-n	round	0.66 -0.48 0.14
+line	band-n	round	0.7775 -0.0225 0.0225
+line	band-n	hollow	0.66 -0.48 0.095
+line	band-n	hollow	0.14 -0.48 0.095
+line	band-n	round	0.0225 -0.0225 0.0225
+line	band-u	round	0.0225 -0.5975 0.0225
+line	band-u	hollow	0.14 -0.14 0.095
+line	band-u	hollow	0.66 -0.14 0.095
+line	band-u	round	0.7775 -0.5975 0.0225
+line	band-u	round	0.66 -0.14 0.14
+line	band-u	round	0.14 -0.14 0.14
+#
+# The foot at each corner behind (the post) and in front (the leg), a
+# thing each, all four alike: a ball on the floor under the base's
+# corner, its round side flush with the base's end and its back or its
+# front, its top in the base. The arms stand where the drawing's turned
+# posts stood, so nothing of a post shows above its foot. Their parts as
+# thing.tsv writes them (x 0 its middle, y up from the floor), wearing
+# `trim`, which a couch says.
+part	couch-post	foot	sphere	0.17 0.17 0.17	0 0.085 0	-	-	trim	-	-
+part	couch-leg	foot	sphere	0.17 0.17 0.17	0 0.085 0	-	-	trim	-	-
+# The seat between the ends: its base, reaching back under the back; on
+# the base, under the back and as long, the plinth the back stands on;
+# and a cushion a seat (seat-1's), its back against the plinth's front.
+part	bench	base	box	{wide} 0.2 {deep}	0 0.2 {middle}	-	0.1	frame	-	-
+part	bench	plinth	box	{long} {high} {depth}	0 {lift} {back}	-	{edge}	frame	-	-
+part	bench	seat	box	0.62 0.16 {seat}	{first} 0.38 {within}	-	0.35	cushion	-	{repeat}
+#
+# The sixteen: how many seats, which arm, which lattice, and what it
+# wears: its frame, its cushions, its trim (feet, beads, rings).
+couch	name	seats	arm	lattice	frame	cushion	trim
+couch	couch-scroll-1	1	tall	pill	scarlet	blush	gold
+couch	couch-scroll-2	2	tall	pill	ruby	pearl	brass
+couch	couch-scroll-3	3	tall	pill	jade	mint	gold
+couch	couch-scroll-4	4	tall	pill	navy	sky	pearl
+couch	couch-scroll-5	1	low	pill	amber	cream	coal
+couch	couch-scroll-6	2	low	pill	onyx	coal	gold
+couch	couch-scroll-7	3	low	pill	lilac	lavender	pearl
+couch	couch-scroll-8	4	low	pill	rose	blush	gold
+couch	couch-scroll-9	1	tall	bead	teal	ice	brass
+couch	couch-scroll-10	2	tall	bead	plum	orchid	gold
+couch	couch-scroll-11	3	tall	bead	cobalt	sky	chalk
+couch	couch-scroll-12	4	tall	bead	moss	leaf	cream
+couch	couch-scroll-13	1	low	bead	cream	stone	amber
+couch	couch-scroll-14	2	low	bead	coal	sand	brass
+couch	couch-scroll-15	3	low	bead	blossom	rose	pearl
+couch	couch-scroll-16	4	low	bead	violet	haze	gold

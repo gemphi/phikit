@@ -1,0 +1,22 @@
+# What each thing a sketch draws is made of: mesh where it needs depth (it changes the shape,
+# the outline or how light falls), texture where it only darkens or colours the surface, as a
+# make-up brush does. The user, 29 November 2026: "the other shade is texturing, like using
+# make-up brushes to darken those areas; know which one is mesh vs texture; if something needs
+# depth then mesh". A texture is never fitted by moving the mesh: the lids follow the eye's true
+# opening (the white and the iris), and the shadow round it is painted.
+#
+# layer	feature	made as	how
+layer	face outline and jaw	mesh	width profile and jaw line fit
+layer	lid edge (the eye's opening)	mesh	lid controls, fitted to the white and iris as drawn
+layer	eyeball and iris	mesh	the eye's own mesh, its colour by row
+layer	brow	mesh	the brow mesh, moved by its bones; its hair-like edge is not modelled
+layer	nose	mesh	nose controls and tip
+layer	lips (their volume and border)	mesh	lip curves, bow, the modeller's seam loop
+layer	hair	mesh	strand chains
+layer	hat and embroidery	mesh	hat profile and band scallops
+layer	eyeshadow (the smoky dark round the eye)	texture	soft brush from the lash line, wider at the outer corner (makeup.tsv)
+layer	eyeliner and its wing	texture	fine line along the upper lash line, fading (makeup.tsv)
+layer	shadow under the lower lashes	texture	soft smudge (makeup.tsv)
+layer	lipstick colour	texture	on the lip faces inside the seam loop
+layer	blush and contour shading	texture	not yet painted
+layer	pencil hatching and outlines	neither	the drawing's own marks, not part of the face

@@ -1,0 +1,124 @@
+# The lists the forms show (appkit pui/form/list.rs): the list, the
+# table its rows come from, the value's column, the words' column
+# (text: for the app's words for that column's value), the icon's
+# column, the colour's columns, the rows it keeps, whether each value is
+# kept once, when it is shown, and the columns of its picture, its line,
+# the note at its end, its depth in a tree and its face (a sheet, its
+# columns, the cell). `-` for none. The tables are the library's
+# (src/part/library.rs): the tree's sections, filter.tsv's kinds,
+# orders and tools, paint.tsv, finish.tsv, and what a place and an
+# item hold now.
+volume	volume	0	1	2	-	-	-	-	-	-	-	3	-	4
+system	system	0	1	2	-	-	-	-	-	-	-	3	-	4
+own	own	0	1	2	-	-	-	-	-	-	-	3	-	4
+folder	folder	0	1	2	-	-	-	-	-	-	-	3	-	4
+collection	collection	0	1	2	-	-	-	-	-	-	-	3	-	4
+club	club	0	1	2	-	-	-	-	-	-	-	3	-	4
+set	set	0	1	2	-	-	-	-	-	-	-	3	-	4
+path	path	0	1	2	-	-	-	-
+kind	kind	0	text:1	2	-	-	-	-
+sort	sort	0	text:1	2	-	-	-	-
+way	way	0	text:1	2	-	-	-	-
+tool	tool	0	text:1	2	-	-	-	-
+back	back	0	text:1	2	-	-	-	-
+item	item	0	1	2	-	-	-	-	3	4	5	-	6
+stat	stat	0	1	-	-	-	-	-	-	-	2
+about	about	0	1	-	-	-	-	-	-	-	2
+attribute	attribute	0	1	-	-	-	-	-	-	-	2
+part	part	0	1	-	-	-	-	-
+scene	scene	0	1	2	-	-	-	-	-	-	-	3	-	4
+paint	paint	0	text:1	-	2,3,4/255	-	-	-
+finish	finish	0	text:1	-	-	-	-	-
+material	material	0	text:1	-	-	-	-	-	2
+rough	rough	0	1	-	-	-	-	-
+metal	metal	0	1	-	-	-	-	-
+tiling	tiling	0	1	-	-	-	-	-
+relief	relief	0	1	-	-	-	-	-
+comment	comment	0	1	-	-	-	-	-
+say	say	0	text:1	-	-	-	-	-
+
+# A person's profile (part/person/held.rs): its lists are made from
+# data/profile.tsv's tabs (`held::tables`): its tabs, its order, each
+# tab's rows (facts: words and value; grids: what a press opens, title,
+# icon, picture, line, the note at the end, face) and its filter.
+
+# The hosts (part/venue.rs): the bar, the search's hint, the grids
+# (what a press opens, name, icon, picture, line, note, face), the
+# order, the steps, the name's hint, the templates (value, name, icon,
+# their rooms), Create, a host's facts, rooms and deeds.
+hosts.tool	hosts.tool	0	text:1	2
+hosts.find	hosts.find	0	text:1	-
+hosts.mine	hosts.mine	0	1	2	-	-	-	-	3	4	5	-	6
+hosts.every	hosts.every	0	1	2	-	-	-	-	3	4	5	-	6
+hosts.sort	hosts.sort	0	text:1	2
+make.help	make.help	0	text:1	-
+make.name	make.name	0	text:1	-
+make.template	make.template	0	1	2	-	-	-	-	-	3
+make.tool	make.tool	0	text:1	2
+host.head	host.head	0	1	-	-	-	-	-	-	2
+host.mark	host.mark	0	1	-	-	-	-	-	-	-	-	-	2
+host.about	host.about	0	1	-	-	-	-	-	-	-	2
+host.room	host.room	0	1	2	-	-	-	-	-	3
+host.tool	host.tool	0	text:1	2
+
+# One thing of a shop (part/shop/thing.rs): its name and what it is,
+# the way back, the bag, its picture (or face) with what can be done
+# with it, its views, its colours, its tabs, what is said of it, its facts and
+# figures (words and value), its trail (what a press opens, who to
+# whom, icon, what and when, price), and its cards (what a press
+# opens, name, icon, picture, line, price, face).
+thing.head	thing.head	0	1	-	-	-	-	-	-	2
+thing.path	thing.path	0	1
+thing.buy	thing.buy	0	text:1	2
+thing.picture	thing.picture	0	1	-	-	-	-	-	2	-	-	-	3	-	-	4
+thing.view	thing.view	0	1
+thing.swatch	thing.swatch	0	1	-	2,3,4/255
+thing.tab	thing.tab	0	1	2
+thing.about	thing.about	0	1
+thing.field	thing.field	0	1	-	-	-	-	-	-	-	2
+thing.stat	thing.stat	0	1	-	-	-	-	-	-	-	2
+thing.trail	thing.trail	0	1	2	-	-	-	-	-	3	4
+thing.owner	thing.owner	0	1	2	-	-	-	-	3	4	5	-	6
+thing.kin	thing.kin	0	1	2	-	-	-	-	3	4	5	-	6
+thing.more	thing.more	0	1	2	-	-	-	-	3	4	5	-	6
+
+# The column beside a room (part/present.rs): its name and what it is,
+# Join or Leave, its picture (or mark), the notes of its line, who is
+# on it (who, name, icon, place on the line, what the call knows, how
+# loud), its tabs, what is said of it, its facts, its rooms and
+# members (what a press opens, name, icon, picture, line, note, face),
+# its rules.
+aside.head	aside.head	0	1	-	-	-	-	-	-	2
+aside.do	aside.do	0	text:1	2
+aside.face	aside.face	0	1	-	-	-	-	-	-	-	-	-	2
+aside.picture	aside.picture	0	1	-	-	-	-	-	2
+aside.line	aside.line	0	1
+aside.call	aside.call	0	1	2	-	-	-	-	-	3	4	-	-	-	5
+aside.watch	aside.watch	0	1	2	-	-	-	-	-	3	4	-	-	-	5
+aside.tab	aside.tab	0	1	2
+aside.about	aside.about	0	1
+aside.fact	aside.fact	0	1	-	-	-	-	-	-	-	2
+aside.room	aside.room	0	1	2	-	-	-	-	3	4	5	-	6
+aside.member	aside.member	0	1	2	-	-	-	-	3	4	5	-	6
+aside.rule	aside.rule	0	1
+aside.calls	aside.calls	0	1	2	-	-	-	-	3	4	5	-	6	-	7	8
+newclub.help	newclub.help	0	text:1	-
+newclub.name	newclub.name	0	text:1	-
+newclub.ticker	newclub.ticker	0	text:1	-
+newclub.supply	newclub.supply	0	text:1	-
+newclub.tagline	newclub.tagline	0	text:1	-
+newclub.tool	newclub.tool	0	text:1	2
+newclub.say	newclub.say	0	1	-
+newpft.help	newpft.help	0	text:1	-
+newpft.name	newpft.name	0	text:1	-
+newpft.number	newpft.number	0	text:1	-
+newpft.club	newpft.club	0	1	2	-	-	-	-	-	3
+newpft.tool	newpft.tool	0	text:1	2
+newpft.say	newpft.say	0	1	-
+hosts.made	hosts.made	0	1	2	-	-	-	-	3	4	5	-	6
+hosts.say	hosts.say	0	1	-
+work.say	work.say	0	text:1	-
+work.code	work.code	0	text:1	-
+work.fact	work.fact	0	1	-	-	-	-	-	-	-	2
+work.said	work.said	0	1	-
+work.tool	work.tool	0	text:1	2

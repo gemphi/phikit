@@ -102,7 +102,10 @@ impl Account {
             false => (said("me.name"), Some(format!("@{}", said("me.handle"))).filter(|handle| handle.len() > 1).unwrap_or_default()),
         };
         let shut = Tool::read(data::ACT).of(SHUT, false, text).map(|(icon, said)| Deed::icon(icon, said, Act::Shut));
-        let mut item = vec![Item::Top(word("account.title"), shut.into_iter().collect()), Item::Line(Seat::Icon(self.desk.icon(self.desk.page.face()).to_string()), name, under, None, vec![Deed::word(text.get("account.profile"), false, Act::Profile)])];
+        // Sign out stands beside who they are, at the top, never far down.
+        let mut deed = vec![Deed::word(text.get("account.profile"), false, Act::Profile)];
+        deed.extend((kept.at.is_some() && !guest).then(|| Deed::word(text.get("account.signOut"), false, Act::Sign(None))));
+        let mut item = vec![Item::Top(word("account.title"), shut.into_iter().collect()), Item::Line(Seat::Icon(self.desk.icon(self.desk.page.face()).to_string()), name, under, None, deed)];
         item.push(Item::Head(word("account.wallet")));
         item.extend(self.wallet());
         let look = self.desk.shade.list().into_iter().map(|look| Deed::word(text.get(&format!("look.{look}")), look == self.desk.shade.name(), Act::Look(look.to_string())));
@@ -192,6 +195,10 @@ impl PView for Account {
                         // where the site begins.
                         if self.desk.kept.sign(who.as_deref()) {
                             *self.desk.now.who.borrow_mut() = None;
+                            // Nobody again: nobody browses, so the sign-in comes back.
+                            if who.is_none() {
+                                self.desk.wish.borrow_mut().push(PDeed::Open(super::signin::SIGNIN.to_string()));
+                            }
                         }
                     }
                 }

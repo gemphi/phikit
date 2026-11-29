@@ -26,7 +26,7 @@ fn a_shade_is_the_theme_s_light_at_one_of_three_strengths() {
 }
 
 #[test]
-fn a_surface_is_lit_from_its_foot_and_a_label_from_its_left_or_its_right() {
+fn a_surface_is_lit_from_its_side_and_a_label_from_its_left_or_its_right() {
     let look = PLook::read(LIT);
     let mut sheet = PSheet::new(&look);
     surface(&mut sheet, RECT, 8.0, PLight::Strong, "card.fill");
@@ -34,8 +34,30 @@ fn a_surface_is_lit_from_its_foot_and_a_label_from_its_left_or_its_right() {
     label(&mut sheet, RECT, 8.0, PLight::Strong, true, "card.fill");
     // The light fades to itself with nothing of it left, so no other
     // colour shows on the way.
-    let blend = |from: f32, to: f32, turn: f32| PMark::Blend { rect: RECT, radius: 8.0, from: white(from), to: white(to), turn };
-    assert_eq!(sheet.mark, [blend(0.5, 0.0, 0.0), blend(0.5, 0.0, 90.0), blend(0.0, 0.5, 90.0)]);
+    let blend = |from: f32, to: f32, turn: f32| PMark::Blend { rect: RECT, radius: 8.0, from: white(from), to: white(to), turn, stop: [0.0, 1.0] };
+    assert_eq!(sheet.mark, [blend(0.5, 0.0, 90.0), blend(0.5, 0.0, 90.0), blend(0.0, 0.5, 90.0)]);
+}
+
+#[test]
+fn content_runs_side_to_side_whatever_the_turn_and_only_a_pane_runs_up_or_down() {
+    let turned = |turn: f32| PLook::read(&format!("{LIT}size\tsurface.turn\t{turn}\nsize\tlabel.turn\t{turn}\n"));
+    let turn = |sheet: &PSheet| sheet.mark.iter().filter_map(|mark| match mark {
+        PMark::Blend { from, to, turn, .. } => Some((*turn, from.a > to.a)),
+        _ => None,
+    }).collect::<Vec<_>>();
+    for (look, side, pane_turn, mirrored) in [(turned(0.0), 90.0, 0.0, false), (turned(180.0), 90.0, 180.0, false), (turned(270.0), 270.0, 270.0, true), (turned(90.0), 90.0, 90.0, false)] {
+        let mut sheet = PSheet::new(&look);
+        surface(&mut sheet, RECT, 8.0, PLight::Strong, "");
+        label(&mut sheet, RECT, 8.0, PLight::Strong, false, "");
+        pane(&mut sheet, RECT, 8.0, "");
+        // The surface side to side; the label lit from its left, or from
+        // its right where the look turns the light to the left; the pane
+        // as the look turns it.
+        let got = turn(&sheet);
+        assert_eq!(got[0], (side, true));
+        assert_eq!(got[1], (90.0, !mirrored));
+        assert_eq!(got.last().copied(), Some((pane_turn, true)));
+    }
 }
 
 #[test]
@@ -63,7 +85,7 @@ fn a_pane_stands_on_the_window_s_ground_or_is_glass_where_the_theme_has_glass() 
     let mut sheet = PSheet::new(&look);
     pane(&mut sheet, RECT, 8.0, "");
     let ground = PMark::Fill { rect: RECT, radius: 8.0, color: look.color("window.fill").expect("in the look") };
-    let lit = PMark::Blend { rect: RECT, radius: 8.0, from: white(0.5 * 0.72), to: white(0.0), turn: 0.0 };
+    let lit = PMark::Blend { rect: RECT, radius: 8.0, from: white(0.5 * 0.72), to: white(0.0), turn: 0.0, stop: [0.0, 1.0] };
     assert_eq!(sheet.mark, [ground, lit.clone()]);
     // With glass, what is behind it shows through, and it has no ground.
     let glassy = look.with(GLASS);
@@ -102,7 +124,7 @@ fn a_pane_at_an_edge_of_the_window_is_lit_toward_the_page() {
     // On the window's ground; at the left edge nothing at its left and a
     // shade at rest at its right, at the right edge the other way.
     let ground = PMark::Fill { rect: RECT, radius: 0.0, color: look.color("window.fill").expect("in the look") };
-    let blend = |from: f32, to: f32| PMark::Blend { rect: RECT, radius: 0.0, from: white(from), to: white(to), turn: 90.0 };
+    let blend = |from: f32, to: f32| PMark::Blend { rect: RECT, radius: 0.0, from: white(from), to: white(to), turn: 90.0, stop: [0.0, 1.0] };
     assert_eq!(sheet.mark, [ground.clone(), blend(0.0, 0.5 * 0.72), ground, blend(0.5 * 0.72, 0.0)]);
     // Glass where the theme has glass, and in a flat theme its own fill.
     let glass = PLook::read(&format!("{LIT}{GLASS}"));
@@ -113,4 +135,31 @@ fn a_pane_at_an_edge_of_the_window_is_lit_toward_the_page() {
     let mut plain = PSheet::new(&flat);
     edge(&mut plain, RECT, 0.0, false, "card.fill");
     assert_eq!(plain.mark, [PMark::Fill { rect: RECT, radius: 0.0, color: flat.color("card.fill").expect("in the look") }]);
+}
+
+#[test]
+fn a_label_toned_by_a_picture_takes_its_pure_hue_as_strong_as_the_theme_says() {
+    use crate::pui::core::light::label_toned;
+    let look = PLook::read(&format!("{LIT}size\ttone.share\t4\nsize\ttone.most\t1\n"));
+    let blend = |tone: Option<PColor>| {
+        let mut sheet = PSheet::new(&look);
+        label_toned(&mut sheet, RECT, 8.0, PLight::Soft, false, tone);
+        match sheet.mark.first() {
+            Some(PMark::Blend { from, .. }) => *from,
+            other => panic!("{other:?}"),
+        }
+    };
+    // With no picture, or a grey one, it is the label, white.
+    let soft = blend(None);
+    assert_eq!((soft, blend(Some(PColor::new(0.4, 0.4, 0.4, 1.0)))), (white(0.5 * 0.48), soft));
+    // A dull warm picture lights it its pure hue, four times as strong:
+    // never lighter than that much white.
+    let warm = blend(Some(PColor::new(0.6, 0.45, 0.4, 1.0)));
+    assert_eq!((warm.r, warm.b), (1.0, 0.0));
+    assert!((warm.g - 0.25).abs() < 1e-5 && (warm.a - soft.a * 4.0).abs() < 1e-5, "{warm:?}");
+    // Where four times would show more than the theme's most, the most.
+    let strong = PLook::read(&format!("{LIT}size\ttone.share\t4\nsize\ttone.most\t0.3\n"));
+    let mut sheet = PSheet::new(&strong);
+    label_toned(&mut sheet, RECT, 8.0, PLight::Soft, false, Some(PColor::new(0.1, 0.2, 0.6, 1.0)));
+    assert!(matches!(sheet.mark.first(), Some(PMark::Blend { from, .. }) if (from.a - 0.3).abs() < 1e-5 && from.b == 1.0));
 }

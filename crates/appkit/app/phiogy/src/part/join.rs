@@ -5,17 +5,17 @@
 //! own (`call`). A voice room has its way in on its own page (`voice`).
 //!
 //! And what the desk does for a call: begin, join, leave, mute, the
-//! camera, a screen, the sound of the others, and who else is calling.
+//! camera, a screen, the sound of the others, how loud each is played,
+//! what devices and screen it uses, and who else is calling.
 
 use std::cell::RefCell;
 
-use appkit::pui::core::{PLight, PPaint, PPoint, PRect, light};
+use appkit::pui::block::PPill;
+use appkit::pui::core::{PPaint, PPoint, PRect};
 
-use super::{Desk, GAP, INK, LINE};
+use super::{Desk, GAP};
 use crate::peer::{self, Call, Ring, Seen};
 
-/// The theme's token for how round a pill is.
-pub const ROUND: &str = "tab.radius";
 
 /// The pill of a room's call.
 pub struct Join {
@@ -32,13 +32,15 @@ impl Join {
     /// Draw the pill so that it ends at `end`, its middle at that
     /// height. How wide it is; nothing where nobody is calling.
     pub fn draw(&self, paint: &mut dyn PPaint, end: PPoint) -> f32 {
-        let (gap, line, round, ink) = (paint.size(GAP), paint.size(LINE), paint.size(ROUND), paint.color(INK));
+        let gap = paint.size(GAP);
         let label = self.desk.text.get("call.join").to_string();
-        let rect = PRect::new(end.x - paint.measure(&label) - gap * 2.0, end.y - (line + gap) / 2.0, paint.measure(&label) + gap * 2.0, line + gap);
+        // The kit's pill, lit: it is what to press now.
+        let pill = ("", label.as_str(), true);
+        let size = pill.size(paint);
+        let rect = PRect::new(end.x - size.width, end.y - size.height / 2.0, size.width, size.height);
         let shown = self.desk.ringing().map(|_| rect);
         if shown.is_some() {
-            light::label(paint, rect, round, PLight::Strong, false, "");
-            paint.text(PPoint::new(rect.origin.x + gap, rect.center().y - line / 2.0), &label, ink);
+            pill.draw(paint, rect.origin, false);
         }
         *self.spot.borrow_mut() = shown;
         shown.map_or(0.0, |rect| rect.size.width + gap / 2.0)
@@ -140,14 +142,22 @@ impl Desk {
         let (Ok(at), Some(name)) = (self.line.as_ref(), peer::name()) else { return };
         let key = self.key(&self.room());
         match Call::start(at, &key, &name, (self.engine)()) {
-            Ok(call) => *self.call.borrow_mut() = Some(call),
+            Ok(call) => {
+                *self.call.borrow_mut() = Some(call);
+                // Every call is kept (history.rs).
+                self.began(&self.room());
+            }
             Err(error) => *self.refused.borrow_mut() = error.to_string(),
         }
     }
 
-    /// Leave the call this window is in.
+    /// Leave the call this window is in: kept as it was, who was in it
+    /// and for how long.
     pub fn leave(&self) {
-        self.call.borrow_mut().take();
+        if let Some(call) = self.call.borrow_mut().take() {
+            let people: Vec<String> = call.seen().named.into_iter().map(|(_, name)| name).collect();
+            self.lasted(&people, false, call.since.elapsed().as_secs(), true);
+        }
         self.refused.borrow_mut().clear();
     }
 
@@ -156,9 +166,12 @@ impl Desk {
         self.call.borrow().iter().for_each(|call| call.hush(quiet));
     }
 
-    /// Turn the camera on, or off.
+    /// Turn the camera on, or off; a call a camera was on in is kept so.
     pub fn camera(&self, on: bool) {
         self.call.borrow().iter().for_each(|call| call.camera(on));
+        if on && self.call.borrow().is_some() {
+            self.lasted(&[], true, self.since().unwrap_or_default(), false);
+        }
     }
 
     /// Hear nobody, or hear them again.
@@ -169,6 +182,22 @@ impl Desk {
     /// Share a screen, or stop.
     pub fn share(&self, on: bool) {
         self.call.borrow().iter().for_each(|call| call.share(on));
+    }
+
+    /// Play another caller at that share of full, here alone.
+    pub fn loud(&self, far: &str, share: f32) {
+        self.call.borrow().iter().for_each(|call| call.loud(far, share));
+    }
+
+    /// Choose a value for a row of the peer table for the call this
+    /// window is in: a device, a screen, how a screen is sent.
+    pub fn call_pick(&self, row: &str, value: &str) {
+        self.call.borrow().iter().for_each(|call| call.choose(row, value));
+    }
+
+    /// Have the call look at what the system offers to choose from.
+    pub fn survey(&self) {
+        self.call.borrow().iter().for_each(|call| call.survey());
     }
 
     /// How many seconds the call this window is in has been on.

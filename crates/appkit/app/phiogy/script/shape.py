@@ -68,15 +68,34 @@ def body(size):
     ]
 
 
-def mark(size, corner):
-    """The mark's outlines: the p, then the two holes in it, whose
-    corners are as `corner` says for the bar and for the short one. And
-    the box round them all."""
+def drawn(size, corner):
+    """The two holes of the drawing: the long bar, and the short one
+    beside it, their corners as `corner` says."""
     left = size['p.wall']
     long = (left, size['p.top'], left + size['p.bar.wide'], size['p.top'] + size['p.bar.high'])
     start = long[2] + size['p.gap']
     short = (start, size['p.dot.top'], start + size['p.dot.wide'], size['p.dot.top'] + size['p.dot.high'])
-    ring = [body(size), bar(long, size['p.bar.corner'], corner[0]), bar(short, size['p.dot.corner'], corner[1])]
+    return [bar(long, size['p.bar.corner'], corner[0]), bar(short, size['p.dot.corner'], corner[1])]
+
+
+def inside(size, part, unit):
+    """Parts of another way (`data/logo-inside.tsv`), each a box in
+    `unit`s from the long bar's top left: across, down, wide, high, how
+    round (`pill`: half its shorter side), which corners."""
+    left, top = size['p.wall'], size['p.top']
+    out = []
+    for x, y, wide, high, round, corner in part:
+        x, y, wide, high = (float(one) * unit for one in (x, y, wide, high))
+        radius = min(wide, high) / 2 if round == 'pill' else float(round) * unit
+        out.append(bar((left + x, top + y, left + x + wide, top + y + high), radius, corner))
+    return out
+
+
+def mark(size, corner, cut=None):
+    """The mark's outlines: the p, then what is cut out of it (the
+    drawing's two bars, or the outlines `cut` gives). And the box round
+    them all."""
+    ring = [body(size)] + (drawn(size, corner) if cut is None else cut)
     return ring, (0, 0, size['p.wide'], size['p.high'] + size['p.tail.drop'])
 
 

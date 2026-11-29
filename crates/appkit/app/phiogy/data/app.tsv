@@ -1,4 +1,4 @@
-# What Phiogy is to appkit: its name, what Phiora knows it by, the
+﻿# What Phiogy is to appkit: its name, what Phiora knows it by, the
 # host in front on a mobile
 # window, the host shown in the bar's menu, the space a room is shown
 # in, whether the spaces are shown as tabs over the body, the person's
@@ -15,13 +15,49 @@ setting	setting.tsv
 # the files that say more of them: from this crate's folder. Phiogy
 # asks Phiora for this document first (`data/phiora.tsv`) and reads
 # the file where Phiora does not answer; the files it names are read
-# from beside it either way, and nothing of them is copied.
+# from beside it either way. Those from the app's server are kept in
+# the scratch folder under `site.near` (a phone's cache), read from
+# there the next time and fetched fresh behind it (src/site/near.rs).
 # `phiogy --site` and a path reads another file, and asks nobody.
 site	../../../../../puikit/app/phiogy/public/data/phiogy.json
+site.near	phiogy-site
+# The app's server, for everybody who runs Phiogy on any machine (the
+# user, 25 November 2026: "for the webrtc and calls will use
+# phiegg.com/wrt|cdn etc for now"): Phiora under `server.phiora`, the
+# line the calls are on under `server.line`, the web Phiogy's own file
+# under `server.site`, and pictures by their keys (data/asset.tsv). A
+# file or a picture that is on this disk is read from here; one that is
+# not, from the server. `--local` keeps to this machine: Phiora where
+# data/phiora.tsv's `here` says, and a line served here.
+server	https://phiegg.com
+server.phiora	/api
+server.line	/wrt
+server.site	/phiogy/data/phiogy.json
+server.web	/phiogy/
+# On Android the package carries Phiogy's own files (asset/) inside
+# itself, and they are copied out into the app's folder once: the list
+# of them (one path a line, written by android/build.ps1) and
+# the folder in the app's folder they go in.
+phone.list	asset.list
+phone.asset	asset
+# The look a phone opens in while the person has kept none: Muse, the
+# web's (the user, 28 November 2026: "default theme is this: muse").
+phone.look	muse
+# What a phone prefers over that look while the person has kept no
+# Appearance of their own: Phiogy's blue, as the desk wears it (the
+# user, 27 November 2026: "Phiogy should be blue"), written as the
+# profile's Appearance keeps it.
+phone.prefer	color shade.light #3b73f7;color window.fill #0f1e46;size shade.share 0.12;size surface.turn 90;size label.turn 90
+# The house looks Phiogy wears, from appkit's own table every app shares
+# (appkit asset/look.tsv, the web's as the browser works them out):
+# never copied here by hand.
+kit.look	muse jingle
 # The setting of the system that holds a password for `phiogy
 # --signin`, so none is ever a word of a command line.
 secret	PHIOGY_SECRET
-# The tabs over the guide's rooms, in order; and how many hours ago a
-# room was opened at most for it to be a recent one.
+# The spaces that stand with no menu beside the bar: the library is its
+# own two columns, its tree and what is in it; an item opened from it
+# stands beside its inspector.
+bare	library model
+# The tabs over the guide's rooms, in order.
 guide	recent favorite older
-recent	72

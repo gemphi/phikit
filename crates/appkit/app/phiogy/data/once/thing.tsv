@@ -1,0 +1,1339 @@
+# Once City's things (phiphx geom::thing), a row each part: the thing,
+# the part, its form, its size (metres along x, y, z; a thing's: times
+# its own), where its middle stands (y up; a thing faces +z, an animal
+# walking +x), its turn (degrees about x, then y, then z), how round
+# (a share of its smallest side; a letter's of its height; a bloom's of
+# its thickness), its look (a
+# thing's: the looks it swaps, from=to), what it is made from (a
+# letter: source:letter; an outline: a source; a thing: its name),
+# how often it repeats (copies, then each copy's step: moved x y z,
+# then turned x y z about the thing's middle), and what it sits on: a
+# part of the same thing, its lowest point set on that part's highest;
+# then, where a second is named, the part its back is set by: against
+# that part's front, or, the part it sits on named again, the back of
+# its foot at that part's back (phiphx: build.rs, `settled`). Where a
+# part sits, its own y and z are only where it starts. - for none.
+thing	part	form	size	at	turn	round	look	from	repeat	on
+# A couch's body: what lies between its two side panels. Seats are
+# 0.46 high on the top of their cushion; each seat 0.62 wide. The back
+# cushion sits on the seat and leans on the board behind it.
+seat-1	base	box	0.62 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
+seat-1	board	box	0.62 0.48 0.1	0 0.54 -0.33	-	0.2	frame	-	-
+seat-1	seat	box	0.6 0.16 0.7	0 0.38 0.02	-	0.35	cushion	-	-	base
+seat-1	back	box	0.58 0.42 0.16	0 0.64 -0.2	-10 0 0	0.4	pillow	-	-	seat board
+seat-2	base	box	1.26 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
+seat-2	board	box	1.26 0.48 0.1	0 0.54 -0.33	-	0.2	frame	-	-
+seat-2	seat	box	0.62 0.16 0.7	-0.315 0.38 0.02	-	0.35	cushion	-	2 0.63 0 0	base
+seat-2	back	box	0.6 0.42 0.16	-0.315 0.64 -0.2	-10 0 0	0.4	pillow	-	2 0.63 0 0	seat board
+seat-3	base	box	1.9 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
+seat-3	board	box	1.9 0.48 0.1	0 0.54 -0.33	-	0.2	frame	-	-
+seat-3	seat	box	0.62 0.16 0.7	-0.635 0.38 0.02	-	0.35	cushion	-	3 0.635 0 0	base
+seat-3	back	box	0.6 0.42 0.16	-0.635 0.64 -0.2	-10 0 0	0.4	pillow	-	3 0.635 0 0	seat board
+# The couches: each a letter of Phi-Pill Bold as its two side panels,
+# 0.12 thick, seen from the side (the letter's left at the back), and a
+# body between them.
+couch-l	side	letter	0 0.85 0.12	-1.01 0.425 0	0 -90 0	0.02	cream	pill-bold:L	2 2.02 0 0
+couch-l	body	thing	1	0 0 0	-	-	frame=cream cushion=rose pillow=blush	seat-3	-
+couch-h	side	letter	0 0.85 0.12	-0.69 0.425 0	0 -90 0	0.02	scarlet	pill-bold:h	2 1.38 0 0
+couch-h	body	thing	1	0 0 0	-	-	frame=scarlet cushion=scarlet pillow=blush	seat-2	-
+couch-n	side	letter	0 0.66 0.12	-1.01 0.33 0	0 -90 0	0.02	jade	pill-bold:n	2 2.02 0 0
+couch-n	body	thing	1	0 0 0	-	-	frame=jade cushion=mint pillow=pearl	seat-3	-
+couch-u	side	letter	0 0.66 0.12	-0.37 0.33 0	0 -90 0	0.02	scarlet	pill-bold:u	2 0.74 0 0
+couch-u	body	thing	1	0 0 0	-	-	frame=scarlet cushion=ruby pillow=blush	seat-1	-
+couch-d	side	letter	0 0.85 0.12	-0.37 0.425 0	0 90 0	0.02	amber	pill-bold:d	2 0.74 0 0
+couch-d	body	thing	1	0 0 0	-	-	frame=amber cushion=cream pillow=pearl	seat-1	-
+couch-b	side	letter	0 0.85 0.12	-1.01 0.425 0	0 -90 0	0.02	navy	pill-bold:b	2 2.02 0 0
+couch-b	body	thing	1	0 0 0	-	-	frame=navy cushion=sky pillow=pearl	seat-3	-
+couch-r	side	letter	0 0.66 0.12	-0.37 0.33 0	0 -90 0	0.02	lilac	pill-bold:r	2 0.74 0 0
+couch-r	body	thing	1	0 0 0	-	-	frame=lilac cushion=lilac pillow=pearl	seat-1	-
+couch-e	side	letter	0 0.66 0.12	-0.69 0.33 0	0 -90 0	0.02	mint	pill-bold:e	2 1.38 0 0
+couch-e	body	thing	1	0 0 0	-	-	frame=mint cushion=pearl pillow=mint	seat-2	-
+couch-c	side	letter	0 0.66 0.12	-0.37 0.33 0	0 -90 0	0.02	rose	pill-bold:c	2 0.74 0 0
+couch-c	body	thing	1	0 0 0	-	-	frame=rose cushion=rose pillow=blush	seat-1	-
+couch-z	side	letter	0 0.66 0.12	-0.37 0.33 0	0 -90 0	0.02	onyx	pill-bold:z	2 0.74 0 0
+couch-z	body	thing	1	0 0 0	-	-	frame=onyx cushion=coal pillow=gold	seat-1	-
+couch-j	side	letter	0 0.85 0.12	-0.69 0.425 0	0 90 0	0.02	coal	pill-bold:J	2 1.38 0 0
+couch-j	body	thing	1	0 0 0	-	-	frame=coal cushion=cream pillow=pearl	seat-2	-
+couch-w	side	letter	0 0.55 0.12	-1.01 0.275 0	0 -90 0	0.02	blossom	pill-bold:w	2 2.02 0 0
+couch-w	body	thing	1	0 0 0	-	-	frame=blossom cushion=rose pillow=blush	seat-3	-
+# Four more made of a letter whole: the pill of an I lying down, as long
+# as the letter is high; the o lying flat, a ring to sit on; the m's two
+# arches under a cushion; and the bird, Phiogy's p, as the side panels
+# of the rose chaise of the lounge.
+ottoman-i	pill	letter	0 1.24 0.6	0 0.23 0	0 0 90	0.02	rose	pill-bold:I	-
+ottoman-i	top	box	1.2 0.06 0.5	0 0.47 0	-	0.4	blush	-	-
+pouf-o	ring	letter	0 0.9 0.42	0 0.21 0	90 0 0	0.03	scarlet	pill-bold:o	-
+pouf-o	button	sphere	0.22 0.1 0.22	0 0.42 0	-	-	gold	-	-
+stool-m	arch	letter	0 0.42 0.42	0 0.21 0	-	0.02	gold	pill-bold:m	-
+stool-m	seat	box	0.66 0.08 0.44	0 0.46 0	-	0.4	cushion	-	-
+couch-bird	side	outline	0 0.95 0.12	-0.69 0.475 0	0 -90 0	0.02	gold	bird	2 1.38 0 0
+couch-bird	body	thing	1	0 0 0	-	-	frame=rose cushion=rose pillow=blush	seat-2	-
+# The lioness, sitting as a gate's guardian does, facing +z: built of
+# pills and balls.
+lioness	haunch	sphere	0.68 0.55 0.9	0 0.3 -0.25	-	-	amber	-	-
+lioness	body	capsule	0.5 1.0 0.5	0 0.7 -0.08	25 0 0	-	amber	-	-
+lioness	chest	sphere	0.48 0.55 0.45	0 0.95 0.12	-	-	amber	-	-
+lioness	neck	capsule	0.34 0.5 0.32	0 1.2 0.14	20 0 0	-	amber	-	-
+lioness	leg	capsule	0.15 0.85 0.15	-0.14 0.45 0.25	-	-	amber	-	2 0.28 0 0
+lioness	paw	sphere	0.19 0.11 0.27	-0.14 0.055 0.32	-	-	amber	-	2 0.28 0 0
+lioness	hind	sphere	0.2 0.12 0.32	-0.3 0.06 0.05	-	-	amber	-	2 0.6 0 0
+lioness	head	sphere	0.4 0.38 0.5	0 1.46 0.22	-	-	amber	-	-
+lioness	muzzle	sphere	0.25 0.19 0.3	0 1.37 0.45	-	-	cream	-	-
+lioness	chin	sphere	0.16 0.1 0.16	0 1.28 0.42	-	-	cream	-	-
+lioness	nose	sphere	0.09 0.06 0.06	0 1.43 0.6	-	-	nose	-	-
+lioness	ear	sphere	0.11 0.11 0.05	-0.15 1.63 0.1	0 0 20	-	amber	-	2 0.3 0 0
+lioness	eye	sphere	0.08 0.035 0.04	-0.09 1.53 0.42	-	-	eye	-	2 0.18 0 0
+lioness	tail	capsule	0.08 0.9 0.08	0.38 0.05 0.1	90 0 0	-	amber	-	-
+lioness	tuft	sphere	0.13	0.38 0.07 0.56	-	-	brass	-	-
+# Amber, the gate's lioness, wears the lioness's own looks; Onyx is
+# black and gold; Jade is the lounge's green lion.
+lioness-amber	lioness	thing	1	0 0 0	-	-	-	lioness	-
+lioness-onyx	lioness	thing	1	0 0 0	-	-	amber=onyx cream=coal brass=gold	lioness	-
+lion-jade	lion	thing	1	0 0 0	-	-	amber=lime brass=jade	lioness	-
+# The zebra, walking +x: its neck and legs are things of their own, each
+# with its stripes.
+zebra-leg	leg	capsule	0.12 0.85 0.12	0 0.425 0	-	-	chalk	-	-
+zebra-leg	stripe	cylinder	0.13 0.04 0.13	0 0.25 0	-	-	coal	-	4 0 0.13 0
+zebra-leg	hoof	cylinder	0.13 0.08 0.13	0 0.04 0	-	-	coal	-	-
+zebra-neck	neck	capsule	0.24 0.75 0.2	0 0 0	-	-	chalk	-	-
+zebra-neck	stripe	cylinder	0.26 0.05 0.22	0 -0.24 0	-	-	coal	-	5 0 0.12 0
+zebra-neck	mane	capsule	0.06 0.7 0.05	-0.12 0.02 0	-	-	coal	-	-
+zebra	body	capsule	0.5 1.5 0.45	0 1.05 0	0 0 90	-	chalk	-	-
+zebra	stripe	cylinder	0.53 0.07 0.48	-0.5 1.05 0	0 0 90	-	coal	-	8 0.14 0 0
+zebra	neck	thing	1	0.62 1.42 0	0 0 -35	-	-	zebra-neck	-
+zebra	head	capsule	0.2 0.55 0.2	0.95 1.62 0	0 0 -110	-	chalk	-	-
+zebra	muzzle	sphere	0.17 0.16 0.17	1.18 1.53 0	-	-	coal	-	-
+zebra	ear	capsule	0.06 0.16 0.04	0.86 1.86 -0.06	-	-	chalk	-	2 0 0 0.12
+zebra	eye	sphere	0.04	1.0 1.7 -0.09	-	-	coal	-	2 0 0 0.18
+zebra	front	thing	1	0.45 0 -0.12	-	-	-	zebra-leg	2 0 0 0.24
+zebra	hind	thing	1	-0.45 0 -0.12	-	-	-	zebra-leg	2 0 0 0.24
+zebra	tail	capsule	0.05 0.6 0.05	-0.82 0.85 0	0 0 15	-	coal	-	-
+# Zebras of the city's colours: each the zebra, its white and its black
+# swapped.
+zebra-rose	zebra	thing	1	0 0 0	-	-	chalk=pearl coal=rose	zebra	-
+zebra-sky	zebra	thing	1	0 0 0	-	-	chalk=sky coal=navy	zebra	-
+zebra-gold	zebra	thing	1	0 0 0	-	-	chalk=cream coal=gold	zebra	-
+zebra-lilac	zebra	thing	1	0 0 0	-	-	chalk=lilac coal=onyx	zebra	-
+zebra-mint	zebra	thing	1	0 0 0	-	-	chalk=mint coal=jade	zebra	-
+# The trees: sixteen kinds, of pills, balls, cones and rings, and of the
+# font's letters (the Y, the T, the S and the f as trunks) and the bird.
+tree-pill	trunk	capsule	0.18 1.0 0.18	0 0.5 0	-	-	bark	-	-
+tree-pill	crown	capsule	0.9 3.2 0.9	0 2.4 0	-	-	moss	-	-
+tree-ball	trunk	capsule	0.22 1.8 0.22	0 0.9 0	-	-	bark	-	-
+tree-ball	crown	sphere	2.2	0 2.7 0	-	-	leaf	-	-
+tree-eight	trunk	capsule	0.2 1.6 0.2	0 0.8 0	-	-	bark	-	-
+tree-eight	low	sphere	1.6	0 2.2 0	-	-	jade	-	-
+tree-eight	high	sphere	1.2	0 3.45 0	-	-	jade	-	-
+tree-y	trunk	letter	0 2.0 0.3	0 1.0 0	-	0.02	bark	pill-bold:Y	-
+tree-y	crown	sphere	1.3	-0.72 2.55 0	-	-	leaf	-	2 1.44 0 0
+tree-t	trunk	letter	0 2.6 0.3	0 1.3 0	-	0.02	bark	pill-bold:T	-
+tree-t	crown	sphere	3.0 0.9 3.0	0 2.9 0	-	-	moss	-	-
+tree-palm	trunk	capsule	0.28 3.6 0.28	0 1.8 0	0 0 6	-	bark	-	-
+tree-palm	frond	capsule	0.6 2.5 0.14	1.1 3.65 0	0 0 -74	-	leaf	-	7 0 0 0 0 51.43 0
+tree-palm	nut	sphere	0.22	0.12 3.45 0	-	-	bark	-	3 0 0 0 0 120 0
+tree-fir	trunk	capsule	0.22 0.9 0.22	0 0.45 0	-	-	bark	-	-
+tree-fir	low	cone	2.2 1.4 2.2	0 1.4 0	-	-	moss	-	-
+tree-fir	mid	cone	1.7 1.2 1.7	0 2.2 0	-	-	moss	-	-
+tree-fir	top	cone	1.1 1.1 1.1	0 3.0 0	-	-	moss	-	-
+tree-lotus	trunk	capsule	0.2 2.4 0.2	0 1.2 0	-	-	bark	-	-
+tree-lotus	petal	capsule	0.5 1.4 0.22	0.42 2.75 0	0 0 -35	-	blossom	-	8 0 0 0 0 45 0
+tree-lotus	heart	sphere	0.45	0 2.55 0	-	-	gold	-	-
+tree-willow	trunk	capsule	0.26 3.0 0.26	0 1.5 0	-	-	bark	-	-
+tree-willow	crown	sphere	2.4 1.6 2.4	0 3.2 0	-	-	leaf	-	-
+tree-willow	drape	capsule	0.16 1.8 0.16	1.05 2.4 0	-	-	leaf	-	12 0 0 0 0 30 0
+tree-ring	trunk	capsule	0.18 1.6 0.18	0 0.8 0	-	-	bark	-	-
+tree-ring	ring	torus	1.8 0.45 1.8	0 2.45 0	90 0 0	-	jade	-	-
+tree-hedge	trunk	capsule	0.2 1.2 0.2	0 0.6 0	-	-	bark	-	-
+tree-hedge	low	box	1.4 1.4 1.4	0 1.6 0	-	0.3	leaf	-	-
+tree-hedge	high	box	0.9 0.9 0.9	0 2.75 0	0 45 0	0.3	leaf	-	-
+tree-spiral	trunk	capsule	0.14 3.4 0.14	0 1.7 0	-	-	bark	-	-
+tree-spiral	leaf	sphere	0.55	0.45 0.9 0	-	-	moss	-	11 0 0.22 0 0 40 0
+tree-blossom	trunk	capsule	0.22 1.8 0.22	0 0.9 0	-	-	bark	-	-
+tree-blossom	middle	sphere	1.4	0 2.6 0	-	-	blossom	-	-
+tree-blossom	cluster	sphere	1.0	0.62 2.3 0	-	-	blossom	-	5 0 0 0 0 72 0
+tree-blossom	top	sphere	0.9	0 3.3 0	-	-	blossom	-	-
+tree-bonsai	pot	cylinder	0.9 0.4 0.9	0 0.2 0	-	-	stone	-	-
+tree-bonsai	trunk	letter	0 1.5 0.24	0 1.15 0	-	0.02	bark	pill-bold:S	-
+tree-bonsai	pad	sphere	1.3 0.42 1.0	0.1 2.0 0	-	-	moss	-	-
+tree-bonsai	low	sphere	0.9 0.34 0.75	-0.5 1.3 0	-	-	moss	-	-
+tree-f	trunk	letter	0 2.4 0.3	0 1.2 0	-	0.02	bark	pill-bold:f	-
+tree-f	crown	sphere	1.4	0.62 2.75 0	-	-	leaf	-	-
+tree-bird	planter	box	1.3 0.3 0.8	0 0.15 0	-	0.2	stone	-	-
+tree-bird	hedge	outline	0 2.2 0.7	0 1.4 0	-	0.03	jade	bird	-
+# The gate: ONCE in Phi-Pill Bold, 5.5 high and gold, on two plinths
+# with the way in between them; each letter's counter a door 1.1 wide
+# and 3.4 high. Amber and Onyx sit either side of the way in, outside.
+letter-gate	plinth	box	11.55 0.5 2.0	-7.675 0.25 0	-	0.05	stone	-	-
+letter-gate	plinth	box	10.76 0.5 2.0	7.28 0.25 0	-	0.05	stone	-	-
+letter-gate	O	letter	0 5.5 0.8	-10.55 3.25 0	-	0.015	gold	pill-bold:O	-
+letter-gate	N	letter	0 5.5 0.8	-4.875 3.25 0	-	0.015	gold	pill-bold:N	-
+letter-gate	C	letter	0 5.5 0.8	4.64 3.25 0	-	0.015	gold	pill-bold:C	-
+letter-gate	E	letter	0 5.5 0.8	9.92 3.25 0	-	0.015	gold	pill-bold:E	-
+letter-gate	stand	box	2.2 1.0 3.6	-3.9 0.5 3.2	-	0.05	stone	-	2 7.8 0 0
+letter-gate	amber	thing	2.2	-3.9 1.0 3.3	-	-	-	lioness-amber	-
+letter-gate	onyx	thing	2.2	3.9 1.0 3.3	-	-	-	lioness-onyx	-
+# The lotus dome: a bowl under its floor, two rings of petals, gold ribs
+# meeting in a crown; the lounge inside it (the bird chaise, the red
+# chairs, the pouf, the stool, and Jade), and behind them the salon as
+# the stage of 28 November 2026 sets it: the red sofa at the back, red
+# and rose armchairs either side, the red chaise and the rose meridienne
+# at the ends.
+lotus-dome	bowl	dome	16 6.5 16	0 -3.25 0	180 0 0	-	pearl	-	-
+lotus-dome	floor	cylinder	16.2 0.3 16.2	0 0.15 0	-	-	pearl	-	-
+lotus-dome	petal	capsule	2.6 4.6 0.35	0 0.9 8.4	38 0 0	-	blush	-	12 0 0 0 0 30 0
+lotus-dome	inner	capsule	2.2 3.6 0.3	1.915 0.9 7.148	30 15 0	-	rose	-	12 0 0 0 0 30 0
+lotus-dome	rib	torus	12 0.16 12	0 0.3 0	90 0 0	-	gold	-	4 0 0 0 0 45 0
+lotus-dome	rim	torus	12.4 0.3 12.4	0 0.4 0	-	-	gold	-	-
+lotus-dome	crown	torus	2.2 0.3 2.2	0 6.1 0	-	-	gold	-	-
+lotus-dome	finial	sphere	0.7	0 6.65 0	-	-	gold	-	-
+lotus-dome	chaise	thing	1	0 0.3 -2.6	-	-	-	couch-bird	-
+lotus-dome	chair	thing	1	-2.4 0.3 0.4	0 60 0	-	-	couch-u	-
+lotus-dome	chair	thing	1	2.4 0.3 0.4	0 -60 0	-	-	couch-u	-
+lotus-dome	pouf	thing	1	0 0.3 0.6	-	-	-	pouf-o	-
+lotus-dome	stool	thing	1	-3.2 0.3 -2.0	0 30 0	-	-	stool-m	-
+lotus-dome	jade	thing	0.75	3.2 0.3 -2.2	0 -30 0	-	-	lion-jade	-
+lotus-dome	sofa	thing	1	0 0.3 -5.2	-	-	-	salon-sofa-red	-
+lotus-dome	armchair	thing	1	-2.4 0.3 -4.9	0 15 0	-	-	salon-chair-red	-
+lotus-dome	armchair	thing	1	2.4 0.3 -4.9	0 -15 0	-	-	salon-chair-red	-
+lotus-dome	armchair	thing	1	-4 0.3 -3.9	0 40 0	-	-	salon-chair-rose	-
+lotus-dome	armchair	thing	1	4 0.3 -3.9	0 -40 0	-	-	salon-chair-rose	-
+lotus-dome	chaise	thing	1	-5.3 0.3 -1	0 75 0	-	-	salon-chaise-red	-
+lotus-dome	meridienne	thing	1	5.3 0.3 -1	0 -75 0	-	-	salon-meridienne-rose	-
+# A lamp of the way in: the i of Phi-Pill, its dot the light.
+lamp-i	post	letter	0 3.2 0.25	0 1.6 0	-	0.02	gold	pill-bold:i	-
+# The floating city's own pieces, as the Floating City drawings of
+# February 2026 (D:\Dowloads\OLD-FEB-2026: Floating_City_Perspective,
+# Front_View, FLOWER-BUILDING) and the purple render of 24 November
+# 2026 have them: a petal dome of gold ribs and glowing lattice over the
+# middle; cake towers of scalloped tiers with an orb on top; bubble
+# domes; houses of clover tiers; blob pads with glowing rims; tubes of
+# glass for bridges; a wavy ring round it all; gliders in the air.
+petal-dome	rib	torus	48 0.5 32	0 0 0	90 0 0	-	gold	-	4 0 0 0 0 45 0
+petal-dome	rim	torus	49 0.8 49	0 0.4 0	-	-	cyan	8 0.08	-
+petal-dome	lattice	torus	47.2 0.3 47.2	0 3 0	-	-	neon	8 0.08	-
+petal-dome	lattice	torus	43.2 0.3 43.2	0 7 0	-	-	neon	8 0.08	-
+petal-dome	lattice	torus	34.8 0.3 34.8	0 11 0	-	-	neon	8 0.08	-
+petal-dome	lattice	torus	23.2 0.3 23.2	0 14 0	-	-	neon	8 0.08	-
+petal-dome	crown	sphere	2.2	0 16 0	-	-	gold	8 0.15	-
+cake-tower	base	cylinder	7 1 7	0 0.5 0	-	-	sand	10 0.06	-
+cake-tower	band	torus	6.3 0.3 6.3	0 1.15 0	-	-	neon	8 0.08	-
+cake-tower	tier	cylinder	6 1.6 6	0 1.8 0	-	-	lilac	8 0.08	-
+cake-tower	column	capsule	0.35 1.4 0.35	2.3 3.3 0	-	-	plum	-	10 0 0 0 0 36 0
+cake-tower	crown	cylinder	5 0.6 5	0 4.2 0	-	-	gold	8 0.1	-
+cake-tower	top	cylinder	3.6 1.4 3.6	0 5.2 0	-	-	violet	6 0.1	-
+cake-tower	collar	torus	3.4 0.5 3.4	0 6 0	-	-	gold	6 0.1	-
+cake-tower	orb	sphere	2.4	0 7.1 0	-	-	teal	-	-
+bubble-dome	shell	dome	8 4.2 8	0 2.1 0	-	-	orchid	6 0.06	-
+bubble-dome	lattice	torus	7.9 0.18 7.9	0 1.2 0	-	-	neon	6 0.06	-
+bubble-dome	lattice	torus	6.5 0.18 6.5	0 2.6 0	-	-	neon	6 0.06	-
+bubble-dome	lattice	torus	4.4 0.18 4.4	0 3.6 0	-	-	neon	6 0.06	-
+bubble-dome	foot	torus	8.3 0.4 8.3	0 0.2 0	-	-	gold	6 0.06	-
+bubble-dome	crown	sphere	0.8	0 4.3 0	-	-	gold	-	-
+flower-house	low	bloom	6 6 1.6	0 0.8 0	-90 0 0	0.3	lilac	3 0.4	-
+flower-house	mid	bloom	4.6 4.6 1.4	0 2.3 0	-90 60 0	0.3	orchid	3 0.4	-
+flower-house	high	bloom	3.2 3.2 1.2	0 3.6 0	-90 0 0	0.3	lilac	3 0.4	-
+flower-house	bloom	sphere	2 1 2	0 4.6 0	-	-	gold	5 0.25	-
+blob-pad	pad	bloom	18 14 1.4	0 -0.7 0	-90 0 0	0.3	violet	4 0.18	-
+blob-pad	glow	bloom	18.8 14.8 0.4	0 -1.2 0	-90 0 0	0.3	neon	4 0.18	-
+tube-bridge	tube	capsule	1.8 13 1.8	0 1.0 0	90 0 0	-	glass	-	-
+tube-bridge	deck	box	1.2 0.2 12.4	0 0.1 0	-	0.3	gold	-	-
+wave-ring	band	bloom	120 120 1.6	0 -0.8 0	-90 0 0	0.3	violet	9 0.07 0.82	-
+wave-ring	glow	bloom	121.4 121.4 0.4	0 -1.5 0	-90 0 0	0.3	neon	9 0.07 0.81	-
+glider	body	capsule	0.3 1.2 0.3	0 0 0	0 0 90	-	teal	-	-
+glider	wing	capsule	0.14 1.8 0.6	0 0.05 0	90 0 0	-	cyan	-	-
+# The ring's pads, each with what stands on it.
+pad-tower	pad	thing	1	0 0 0	-	-	-	blob-pad	-
+pad-tower	tower	thing	1	0 0 0	-	-	-	cake-tower	-
+pad-bubble	pad	thing	1	0 0 0	-	-	-	blob-pad	-
+pad-bubble	bubble	thing	1	-3.5 0 0.5	-	-	-	bubble-dome	-
+pad-bubble	bubble	thing	0.8	3.8 0 -0.8	-	-	-	bubble-dome	-
+pad-flower	pad	thing	1	0 0 0	-	-	-	blob-pad	-
+pad-flower	house	thing	1	-3 0 0	-	-	-	flower-house	-
+pad-flower	house	thing	0.75	3.5 0 1	0 40 0	-	-	flower-house	-
+# The craft, each going +x (a rocket stands up +y). Their windows and
+# lights are letters of Phiber, whose o is a rounded square; their boxes
+# are rounded by Phiber's corner (0.05 of a letter's height, so 0.05 of
+# a box's smallest side).
+#
+# Jetskis: a hull raised from the user's red sketches (hull-long.svg,
+# hull-short.svg), white; the same outline narrower and higher for the
+# blue deck; a yellow stripe, a black seat, the console, the bars, a
+# jet; Phiber o's for its lights. As the jetski of the photo of 24
+# November 2026.
+jetski-long	hull	outline	3.2 0.72 1.2	0 0.36 0	-	0.08	chalk	hull-long	-
+jetski-long	deck	outline	3.0 0.68 1.0	0 0.52 0	-	0.1	cobalt	hull-long	-
+jetski-long	stripe	box	2.0 0.05 1.22	0.1 0.3 0	0 0 8	0.05	lemon	-	-
+jetski-long	seat	capsule	0.34 1.3 0.5	-0.35 0.84 0	0 0 98	-	coal	-	-
+jetski-long	console	box	0.5 0.32 0.7	0.5 0.96 0	0 0 -14	0.25	cobalt	-	-
+jetski-long	bar	capsule	0.07 0.95 0.07	0.42 1.24 0	90 0 0	-	coal	-	-
+jetski-long	light	letter	0 0.13 0.04	0.75 0.45 0.61	-	0.02	eye	phiber:o	2 0.22 0 0
+jetski-long	light	letter	0 0.13 0.04	0.75 0.45 -0.61	-	0.02	eye	phiber:o	2 0.22 0 0
+jetski-long	jet	cylinder	0.22 0.24 0.22	-1.62 0.14 0	0 0 90	-	coal	-	-
+jetski-short	hull	outline	2.8 0.72 1.15	0 0.36 0	-	0.08	chalk	hull-short	-
+jetski-short	deck	outline	2.6 0.66 0.95	0 0.52 0	-	0.1	cobalt	hull-short	-
+jetski-short	stripe	box	1.7 0.05 1.17	0.05 0.3 0	0 0 10	0.05	lemon	-	-
+jetski-short	seat	capsule	0.32 1.1 0.48	-0.3 0.82 0	0 0 100	-	coal	-	-
+jetski-short	console	box	0.46 0.3 0.64	0.42 0.94 0	0 0 -16	0.25	cobalt	-	-
+jetski-short	bar	capsule	0.07 0.9 0.07	0.36 1.2 0	90 0 0	-	coal	-	-
+jetski-short	light	letter	0 0.12 0.04	0.6 0.45 0.585	-	0.02	eye	phiber:D	2 0.2 0 0
+jetski-short	light	letter	0 0.12 0.04	0.6 0.45 -0.585	-	0.02	eye	phiber:D	2 0.2 0 0
+jetski-short	jet	cylinder	0.2 0.22 0.2	-1.42 0.13 0	0 0 90	-	coal	-	-
+# Eight jetskis: the two hulls in four liveries each, the photo's blue
+# first.
+jetski-1	ski	thing	1	0 0 0	-	-	-	jetski-long	-
+jetski-2	ski	thing	1	0 0 0	-	-	cobalt=scarlet lemon=chalk	jetski-long	-
+jetski-3	ski	thing	1	0 0 0	-	-	chalk=onyx cobalt=gold lemon=neon	jetski-long	-
+jetski-4	ski	thing	1	0 0 0	-	-	chalk=pearl cobalt=rose lemon=lilac	jetski-long	-
+jetski-5	ski	thing	1	0 0 0	-	-	cobalt=teal	jetski-short	-
+jetski-6	ski	thing	1	0 0 0	-	-	chalk=lime cobalt=coal lemon=chalk	jetski-short	-
+jetski-7	ski	thing	1	0 0 0	-	-	chalk=sky cobalt=navy	jetski-short	-
+jetski-8	ski	thing	1	0 0 0	-	-	chalk=sand cobalt=orange lemon=scarlet	jetski-short	-
+# The Phijets, electric, from the user's cyan sketch of 24 November 2026
+# ("simple, but exact, with more windows; four variants"): the long jet
+# and the short jet raised from their outlines at their own proportions
+# (jet-long.svg, jet-short.svg). Drawn again as the house's letters are,
+# lines and circles only, every radius a share of the nose's (jet.tsv,
+# script/jet.py): the cockpit the nose's circle stepped in, the door and
+# windows pills, dark and flush. No side wings; small ducted fans. Their
+# bodies wear the house's gradients, back to front. Four of each.
+jet-long	body	outline	0 10 3.2	0 6 0	-	0.05	body	jet-long	-
+jet-long	window	outline	7.257 4.167 0.05	5.295 4.75 1.6	-	0.02	window	jet-long-window-1	-
+jet-long	window	outline	7.257 4.167 0.05	5.295 4.75 -1.6	-	0.02	window	jet-long-window-1	-
+jet-long	window	outline	1.667 4.167 0.05	0 4.333 1.6	-	0.02	window	jet-long-window-2	-
+jet-long	window	outline	1.667 4.167 0.05	0 4.333 -1.6	-	0.02	window	jet-long-window-2	-
+jet-long	window	outline	1.667 2.5 0.05	-2.5 5.167 1.6	-	0.02	window	jet-long-window-3	-
+jet-long	window	outline	1.667 2.5 0.05	-2.5 5.167 -1.6	-	0.02	window	jet-long-window-3	-
+jet-long	window	outline	1.667 2.5 0.05	-5 5.167 1.6	-	0.02	window	jet-long-window-4	-
+jet-long	window	outline	1.667 2.5 0.05	-5 5.167 -1.6	-	0.02	window	jet-long-window-4	-
+jet-long	window	outline	1.667 2.5 0.05	-7.5 5.167 1.6	-	0.02	window	jet-long-window-5	-
+jet-long	window	outline	1.667 2.5 0.05	-7.5 5.167 -1.6	-	0.02	window	jet-long-window-5	-
+jet-long	fan	torus	0.833 0.139 0.833	-6 2.667 2.225	0 0 90	-	trim	-	-
+jet-long	glow	cylinder	0.625 0.05 0.625	-6 2.667 2.225	0 0 90	-	cyan	-	-
+jet-long	fan	torus	0.833 0.139 0.833	-6 2.667 -2.225	0 0 90	-	trim	-	-
+jet-long	glow	cylinder	0.625 0.05 0.625	-6 2.667 -2.225	0 0 90	-	cyan	-	-
+jet-long	wheel	cylinder	0.5 0.26 0.5	6.4 0.25 0	90 0 0	-	coal	-	-
+jet-long	wheel	cylinder	0.7 0.32 0.7	-1.2 0.35 -1.12	90 0 0	-	coal	-	2 0 0 2.24
+jet-short	body	outline	0 7.8 2.8	0 4.9 0	-	0.05	body	jet-short	-
+jet-short	window	outline	5.66 3.25 0.05	2.83 3.925 1.4	-	0.02	window	jet-short-window-1	-
+jet-short	window	outline	5.66 3.25 0.05	2.83 3.925 -1.4	-	0.02	window	jet-short-window-1	-
+jet-short	window	outline	1.3 3.25 0.05	-1.3 3.6 1.4	-	0.02	window	jet-short-window-2	-
+jet-short	window	outline	1.3 3.25 0.05	-1.3 3.6 -1.4	-	0.02	window	jet-short-window-2	-
+jet-short	window	outline	1.3 1.95 0.05	-3.25 4.25 1.4	-	0.02	window	jet-short-window-3	-
+jet-short	window	outline	1.3 1.95 0.05	-3.25 4.25 -1.4	-	0.02	window	jet-short-window-3	-
+jet-short	window	outline	1.3 1.95 0.05	-5.2 4.25 1.4	-	0.02	window	jet-short-window-4	-
+jet-short	window	outline	1.3 1.95 0.05	-5.2 4.25 -1.4	-	0.02	window	jet-short-window-4	-
+jet-short	fan	torus	0.65 0.108 0.65	-3.9 2.3 1.887	0 0 90	-	trim	-	-
+jet-short	glow	cylinder	0.488 0.05 0.488	-3.9 2.3 1.887	0 0 90	-	cyan	-	-
+jet-short	fan	torus	0.65 0.108 0.65	-3.9 2.3 -1.887	0 0 90	-	trim	-	-
+jet-short	glow	cylinder	0.488 0.05 0.488	-3.9 2.3 -1.887	0 0 90	-	cyan	-	-
+jet-short	wheel	cylinder	0.5 0.26 0.5	4.16 0.25 0	90 0 0	-	coal	-	-
+jet-short	wheel	cylinder	0.7 0.32 0.7	-0.78 0.35 -0.98	90 0 0	-	coal	-	2 0 0 1.96
+phijet-long-1	jet	thing	1	0 0 0	-	-	body=grad-rose trim=gold	jet-long	-
+phijet-long-1	inside	thing	1	0.5 4.037 0	-	-	-	jet-inside	-
+phijet-long-2	jet	thing	1	0 0 0	-	-	body=grad-sky trim=navy	jet-long	-
+phijet-long-2	inside	thing	1	0.5 4.037 0	-	-	-	jet-inside	-
+phijet-long-3	jet	thing	1	0 0 0	-	-	body=grad-night trim=gold	jet-long	-
+phijet-long-3	inside	thing	1	0.5 4.037 0	-	-	-	jet-inside	-
+phijet-long-4	jet	thing	1	0 0 0	-	-	body=grad-gold trim=onyx	jet-long	-
+phijet-long-4	inside	thing	1	0.5 4.037 0	-	-	-	jet-inside	-
+phijet-short-1	jet	thing	1	0 0 0	-	-	body=grad-rose trim=gold	jet-short	-
+phijet-short-2	jet	thing	1	0 0 0	-	-	body=grad-sky trim=navy	jet-short	-
+phijet-short-3	jet	thing	1	0 0 0	-	-	body=grad-night trim=gold	jet-short	-
+phijet-short-4	jet	thing	1	0 0 0	-	-	body=grad-gold trim=onyx	jet-short	-
+# The cabin inside a jet, after the user's sketch of its seats: club
+# seats two by two down an aisle, facing the cockpit, oval windows, the
+# cockpit's door between two cabinets; open above. The flying car of the
+# user's pink sketch (fly-car.svg): its leaf windows, a thin canopy,
+# hover rings; four in the city's colours.
+jet-inside	floor	box	8.4 0.12 2.4	0 0.06 0	-	0.1	stone	-	-
+jet-inside	aisle	box	8.2 0.02 0.62	0 0.13 0	-	0.3	plum	-	-
+jet-inside	wall	box	8.4 1.9 0.1	0 1.0 1.22	-6 0 0	0.3	pearl	-	-
+jet-inside	wall	box	8.4 1.9 0.1	0 1.0 -1.22	6 0 0	0.3	pearl	-	-
+jet-inside	glass	cylinder	0.34 0.04 0.5	-3.2 1.25 1.16	90 0 0	-	window	-	5 1.6 0 0
+jet-inside	frame	torus	0.4 0.05 0.58	-3.2 1.25 1.16	90 0 0	-	gold	-	5 1.6 0 0
+jet-inside	glass	cylinder	0.34 0.04 0.5	-3.2 1.25 -1.16	90 0 0	-	window	-	5 1.6 0 0
+jet-inside	frame	torus	0.4 0.05 0.58	-3.2 1.25 -1.16	90 0 0	-	gold	-	5 1.6 0 0
+jet-inside	seat	thing	1	-2.6 0.12 0.72	-	-	-	club-seat	3 2.0 0 0
+jet-inside	seat	thing	1	-2.6 0.12 -0.72	-	-	-	club-seat	3 2.0 0 0
+jet-inside	bulkhead	box	0.12 1.95 2.4	4.1 1.0 0	-	0.2	pearl	-	-
+jet-inside	door	box	0.14 1.6 0.62	4.06 0.9 0	-	0.3	window	-	-
+jet-inside	doorframe	letter	0.66 1.8 0.08	4.0 0.98 0	0 90 0	0.02	gold	phiber:O	-
+jet-inside	cabinet	box	0.5 1.25 0.5	3.75 0.75 0.85	-	0.2	pearl	-	2 0 0 -1.7
+club-seat	base	box	0.72 0.34 0.7	0 0.17 0	-	0.3	cream	-	-
+club-seat	cushion	box	0.62 0.14 0.6	0.04 0.41 0	-	0.45	cream	-	-
+club-seat	back	box	0.2 0.86 0.64	-0.3 0.82 0	0 0 8	0.45	cream	-	-
+club-seat	head	capsule	0.2 0.5 0.18	-0.36 1.3 0	90 0 0	-	chalk	-	-
+club-seat	arm	box	0.66 0.3 0.12	0.02 0.52 0.33	-	0.5	cream	-	2 0 0 -0.66
+fly-car	body	outline	5.2 2.2 2.0	0 1.85 0	-	0.05	chalk	fly-car	-
+fly-car	canopy	outline	2.391 1.07 1.0	-0.962 2.839 0	-	0.06	window	car-canopy	-
+fly-car	window	outline	1.838 0.868 0.05	-0.504 1.628 0.99	-	0.02	window	car-window	-
+fly-car	window	outline	1.838 0.868 0.05	-0.504 1.628 -0.99	-	0.02	window	car-window	-
+fly-car	window	outline	1.706 0.781 0.05	1.196 1.779 0.99	-	0.02	window	car-window	-
+fly-car	window	outline	1.706 0.781 0.05	1.196 1.779 -0.99	-	0.02	window	car-window	-
+fly-car	hover	torus	0.712 0.15 0.712	1.425 0.4 0.684	-	-	steel	-	-
+fly-car	glow	cylinder	0.54 0.0375 0.54	1.425 0.38 0.684	-	-	cyan	-	-
+fly-car	hover	torus	0.712 0.15 0.712	1.425 0.4 -0.684	-	-	steel	-	-
+fly-car	glow	cylinder	0.54 0.0375 0.54	1.425 0.38 -0.684	-	-	cyan	-	-
+fly-car	hover	torus	0.712 0.15 0.712	-1.425 0.4 0.684	-	-	steel	-	-
+fly-car	glow	cylinder	0.54 0.0375 0.54	-1.425 0.38 0.684	-	-	cyan	-	-
+fly-car	hover	torus	0.712 0.15 0.712	-1.425 0.4 -0.684	-	-	steel	-	-
+fly-car	glow	cylinder	0.54 0.0375 0.54	-1.425 0.38 -0.684	-	-	cyan	-	-
+flycar-1	car	thing	1	0 0 0	-	-	-	fly-car	-
+flycar-2	car	thing	1	0 0 0	-	-	chalk=rose	fly-car	-
+flycar-3	car	thing	1	0 0 0	-	-	chalk=lilac window=onyx	fly-car	-
+flycar-4	car	thing	1	0 0 0	-	-	chalk=mint	fly-car	-
+# The rockets, as Starship is built: a can of steel, an ogive nose,
+# flaps, bells under it; Phiber o's for its windows.
+ship	body	cylinder	9 36 9	0 18 0	-	-	steel	-	-
+ship	weld	cylinder	9.06 0.12 9.06	0 3 0	-	-	stone	-	8 0 4.2 0
+ship	nose	sphere	9 16 9	0 36 0	-	-	steel	-	-
+ship	tile	box	0.6 30 6.2	-4.25 20 0	-	0.2	onyx	-	-
+ship	flap	box	3 6 0.5	5 39 0	0 0 -12	0.3	onyx	-	-
+ship	flap	box	3 6 0.5	-5 39 0	0 0 12	0.3	onyx	-	-
+ship	fin	box	4.2 9 0.6	5.6 5 0	0 0 -6	0.3	onyx	-	-
+ship	fin	box	4.2 9 0.6	-5.6 5 0	0 0 6	0.3	onyx	-	-
+ship	window	letter	0 0.9 0.1	0 31 4.52	-	0.02	glass	phiber:o	8 0 0 0 0 45 0
+ship	bell	cone	1.6 1.4 1.6	1.5 -0.5 0	-	-	coal	-	3 0 0 0 0 120 0
+ship	vacuum	cone	2.6 2.2 2.6	-1.6 -0.9 2.77	-	-	coal	-	3 0 0 0 0 120 0
+booster	body	cylinder	9 70 9	0 35 0	-	-	steel	-	-
+booster	weld	cylinder	9.06 0.12 9.06	0 4 0	-	-	stone	-	16 0 4.2 0
+booster	ring	cylinder	9.2 1.6 9.2	0 70.8 0	-	-	coal	-	-
+booster	grid	box	3.5 4 0.4	5.2 66 0	-	0.1	onyx	-	4 0 0 0 0 90 0
+booster	core	cone	1.3 1.2 1.3	1.3 -0.4 0	-	-	coal	-	3 0 0 0 0 120 0
+booster	middle	cone	1.3 1.2 1.3	3 -0.4 0	-	-	coal	-	10 0 0 0 0 36 0
+booster	outer	cone	1.2 1.1 1.2	4.05 -0.4 0	-	-	coal	-	20 0 0 0 0 18 0
+hopper	body	cylinder	9 14 9	0 9 0	-	-	steel	-	-
+hopper	nose	cone	9 6 9	0 19 0	-	-	steel	-	-
+hopper	leg	capsule	0.6 4.2 0.6	4.6 1.9 0	0 0 18	-	steel	-	3 0 0 0 0 120 0
+hopper	foot	cylinder	1.6 0.3 1.6	5.2 0.15 0	-	-	coal	-	3 0 0 0 0 120 0
+hopper	bell	cone	2 1.8 2	0 1.4 0	-	-	coal	-	-
+hopper	window	letter	0 1.1 0.1	0 12 4.52	-	0.02	glass	phiber:o	4 0 0 0 0 90 0
+# Four rockets: the hopper, the ship, the full stack, and the ship for
+# Mars and beyond, white and gold, on six legs, its sun wings open.
+rocket-hopper	rocket	thing	1	0 0 0	-	-	-	hopper	-
+rocket-ship	rocket	thing	1	0 0 0	-	-	-	ship	-
+rocket-stack	booster	thing	1	0 0 0	-	-	-	booster	-
+rocket-stack	ship	thing	1	0 72.4 0	-	-	-	ship	-
+rocket-mars	ship	thing	1	0 4 0	-	-	steel=pearl onyx=gold	ship	-
+rocket-mars	leg	capsule	0.7 6 0.7	4.9 2.4 0	0 0 22	-	gold	-	6 0 0 0 0 60 0
+rocket-mars	foot	cylinder	1.8 0.3 1.8	6 0.15 0	-	-	coal	-	6 0 0 0 0 60 0
+rocket-mars	sun	box	0.2 7 22	0 26 15.5	-	0.1	cobalt	-	2 0 0 -31
+rocket-mars	arm	capsule	0.4 6 0.4	0 26 6.5	90 0 0	-	gold	-	2 0 0 -13
+# The sixteen lands, from ice to the tropics, each a round tile 40 m
+# across in the manner of the user's pictures of 24 November 2026 (soft
+# hills one behind another, a ring of river), coloured bright as a
+# theme park's: glacier, ice field, tundra, snow pines, alpine lake,
+# taiga, misty hills, meadow, vineyard ring, lavender, canyon, dunes,
+# savanna, oasis, rainforest, a tropic island; their trees are the
+# city's. `lands` lays them out four by four, ice at one corner, the
+# tropics at the other.
+land-glacier	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	ice	7 0.04	-
+land-glacier	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	deep	7 0.04	-
+land-glacier	peak	cone	16.3 18.11 16.3	7.72 9.06 8.69	-	-	frost	5 0.12	-
+land-glacier	snow	cone	5.87 6.52 5.87	7.72 14.9 8.69	-	-	snow	5 0.12	-
+land-glacier	peak	cone	14.04 15.6 14.04	-0.27 7.8 8.45	-	-	frost	5 0.12	-
+land-glacier	snow	cone	5.05 5.61 5.05	-0.27 12.84 8.45	-	-	snow	5 0.12	-
+land-glacier	peak	cone	11.48 12.75 11.48	-6.43 6.38 -9.04	-	-	frost	5 0.12	-
+land-glacier	snow	cone	4.13 4.59 4.13	-6.43 10.51 -9.04	-	-	snow	5 0.12	-
+land-glacier	peak	cone	13.92 15.46 13.92	11.34 7.73 2.04	-	-	frost	5 0.12	-
+land-glacier	snow	cone	5.01 5.57 5.01	11.34 12.73 2.04	-	-	snow	5 0.12	-
+land-glacier	peak	cone	14.01 15.56 14.01	0.31 7.78 -4.01	-	-	frost	5 0.12	-
+land-glacier	snow	cone	5.04 5.6 5.04	0.31 12.81 -4.01	-	-	snow	5 0.12	-
+land-glacier	water	cylinder	16 0.12 10	-6 0.02 8	-	-	glacier	5 0.1	-
+land-icefield	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	deep	7 0.04	-
+land-icefield	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	night	7 0.04	-
+land-icefield	floe	bloom	5.23 4.25 0.8	12.87 0.4 -3.65	-90 43 0	0.4	ice	5 0.15	-
+land-icefield	floe	bloom	6.01 4.64 0.8	4.43 0.4 -11.42	-90 9 0	0.4	ice	5 0.15	-
+land-icefield	floe	bloom	7.55 6.41 0.8	-5.86 0.4 -12.71	-90 130 0	0.4	ice	4 0.15	-
+land-icefield	floe	bloom	6.07 4.11 0.8	-7.06 0.4 -2.01	-90 7 0	0.4	ice	4 0.15	-
+land-icefield	floe	bloom	6.52 6.68 0.8	-5.68 0.4 1.27	-90 134 0	0.4	ice	3 0.15	-
+land-icefield	floe	bloom	5.1 4.98 0.8	-4.49 0.4 -1.79	-90 34 0	0.4	ice	5 0.15	-
+land-icefield	floe	bloom	7.7 4.55 0.8	-13.96 0.4 -0.9	-90 114 0	0.4	ice	4 0.15	-
+land-icefield	floe	bloom	8.05 6.37 0.8	-1.26 0.4 -12.82	-90 90 0	0.4	ice	4 0.15	-
+land-icefield	floe	bloom	5.64 6.26 0.8	13.45 0.4 -1.61	-90 118 0	0.4	ice	5 0.15	-
+land-tundra	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	snow	7 0.04	-
+land-tundra	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	frost	7 0.04	-
+land-tundra	hill	sphere	10.43 3.63 8.21	-5.37 0 5.72	0 16 0	-	tundra	-	-
+land-tundra	hill	sphere	12.63 4.73 8.31	-7.03 0 1.38	0 120 0	-	tundra	-	-
+land-tundra	hill	sphere	12.25 3.65 8.2	-8.94 0 6.74	0 38 0	-	tundra	-	-
+land-tundra	hill	sphere	14.21 3.57 8.8	-0.46 0 -8.31	0 151 0	-	tundra	-	-
+land-tundra	hill	sphere	9.26 4.34 7.21	1.56 0 -3.14	0 99 0	-	tundra	-	-
+land-tundra	hill	sphere	13.28 4.76 9.74	-8.14 0 6.31	0 34 0	-	tundra	-	-
+land-tundra	tree	thing	0.61	0.76 0 10.05	0 309 0	-	-	tree-fir	-
+land-tundra	tree	thing	0.68	-10.41 0 1.71	0 240 0	-	-	tree-fir	-
+land-tundra	tree	thing	0.8	-0.36 0 6.04	0 240 0	-	-	tree-fir	-
+land-tundra	tree	thing	0.62	-9.81 0 -2.58	0 77 0	-	-	tree-fir	-
+land-tundra	tree	thing	0.78	0.56 0 4.94	0 199 0	-	-	tree-fir	-
+land-snowpine	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	snow	7 0.04	-
+land-snowpine	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	frost	7 0.04	-
+land-snowpine	peak	cone	14.03 15.58 14.03	0.43 7.79 4.91	-	-	frost	5 0.12	-
+land-snowpine	snow	cone	5.05 5.61 5.05	0.43 12.83 4.91	-	-	snow	5 0.12	-
+land-snowpine	peak	cone	14.05 15.61 14.05	2.59 7.8 3.8	-	-	frost	5 0.12	-
+land-snowpine	snow	cone	5.06 5.62 5.06	2.59 12.85 3.8	-	-	snow	5 0.12	-
+land-snowpine	tree	thing	0.96	0.38 0 4.32	0 79 0	-	-	tree-fir	-
+land-snowpine	tree	thing	1.02	2.75 0 1.75	0 148 0	-	-	tree-pill	-
+land-snowpine	tree	thing	0.89	4.04 0 -12.3	0 274 0	-	-	tree-fir	-
+land-snowpine	tree	thing	1.13	-8.39 0 10.11	0 134 0	-	-	tree-pill	-
+land-snowpine	tree	thing	1.13	3.34 0 14.68	0 133 0	-	-	tree-fir	-
+land-snowpine	tree	thing	0.92	1.72 0 -5.24	0 321 0	-	-	tree-pill	-
+land-snowpine	tree	thing	1.14	10.41 0 -11.47	0 190 0	-	-	tree-fir	-
+land-snowpine	tree	thing	1.07	9.3 0 5.64	0 259 0	-	-	tree-pill	-
+land-snowpine	tree	thing	0.91	0.04 0 6.22	0 280 0	-	-	tree-fir	-
+land-snowpine	tree	thing	0.92	1.67 0 -2.61	0 159 0	-	-	tree-pill	-
+land-snowpine	tree	thing	0.97	5.55 0 -7.84	0 306 0	-	-	tree-fir	-
+land-snowpine	tree	thing	0.89	-2.11 0 8.61	0 132 0	-	-	tree-pill	-
+land-snowpine	tree	thing	0.82	1.37 0 -3.29	0 320 0	-	-	tree-fir	-
+land-snowpine	tree	thing	1.06	9.74 0 -0.15	0 358 0	-	-	tree-pill	-
+land-snowpine	tree	thing	0.88	-8.79 0 13.32	0 211 0	-	-	tree-fir	-
+land-snowpine	tree	thing	0.98	9.63 0 -5.82	0 94 0	-	-	tree-pill	-
+land-alpine	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	alpine	7 0.04	-
+land-alpine	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	moss	7 0.04	-
+land-alpine	river	bloom	24 24 0.14	0 0.07 0	-90 0 0	0.3	glacier	0 0 0.55	-
+land-alpine	peak	cone	13.29 14.77 13.29	-7.65 7.39 -7.45	-	-	stone	5 0.12	-
+land-alpine	snow	cone	4.79 5.32 4.79	-7.65 12.16 -7.45	-	-	snow	5 0.12	-
+land-alpine	peak	cone	13.98 15.53 13.98	9.97 7.77 -3.77	-	-	stone	5 0.12	-
+land-alpine	snow	cone	5.03 5.59 5.03	9.97 12.79 -3.77	-	-	snow	5 0.12	-
+land-alpine	peak	cone	14.09 15.66 14.09	8.05 7.83 1.48	-	-	stone	5 0.12	-
+land-alpine	snow	cone	5.07 5.64 5.07	8.05 12.89 1.48	-	-	snow	5 0.12	-
+land-alpine	peak	cone	9.61 10.68 9.61	-7.18 5.34 -9.75	-	-	stone	5 0.12	-
+land-alpine	snow	cone	3.46 3.84 3.46	-7.18 8.81 -9.75	-	-	snow	5 0.12	-
+land-alpine	tree	thing	1.12	-9.06 0 -8.82	0 333 0	-	-	tree-fir	-
+land-alpine	tree	thing	0.99	2.98 0 -1.58	0 127 0	-	-	tree-fir	-
+land-alpine	tree	thing	0.85	-8.72 0 -11.85	0 240 0	-	-	tree-fir	-
+land-alpine	tree	thing	0.84	5.39 0 -5.85	0 127 0	-	-	tree-fir	-
+land-alpine	tree	thing	0.91	5.8 0 0.48	0 199 0	-	-	tree-fir	-
+land-alpine	tree	thing	0.86	7.19 0 11.26	0 316 0	-	-	tree-fir	-
+land-alpine	tree	thing	1.19	-4.44 0 1.6	0 2 0	-	-	tree-fir	-
+land-alpine	tree	thing	1.19	1.46 0 5.61	0 85 0	-	-	tree-fir	-
+land-taiga	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	moss	7 0.04	-
+land-taiga	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	bark	7 0.04	-
+land-taiga	hill	sphere	13.76 10.93 8.26	-3.29 0 0.31	0 169 0	-	taiga	-	-
+land-taiga	hill	sphere	12.52 11.79 7.59	-0.39 0 -4.13	0 125 0	-	taiga	-	-
+land-taiga	hill	sphere	13.81 10.38 11.11	-5.81 0 3.49	0 49 0	-	taiga	-	-
+land-taiga	hill	sphere	12.38 10.2 9.69	-1.14 0 -8.54	0 22 0	-	taiga	-	-
+land-taiga	hill	sphere	14.07 8.01 11.84	8.32 0 5.51	0 113 0	-	taiga	-	-
+land-taiga	tree	thing	0.99	3.68 0 -13.18	0 133 0	-	-	tree-fir	-
+land-taiga	tree	thing	1.03	4.76 0 1.12	0 191 0	-	-	tree-pill	-
+land-taiga	tree	thing	1	-1.39 0 2.98	0 101 0	-	-	tree-spiral	-
+land-taiga	tree	thing	1.02	-1.06 0 -8.31	0 349 0	-	-	tree-fir	-
+land-taiga	tree	thing	1.08	8.57 0 5.76	0 135 0	-	-	tree-pill	-
+land-taiga	tree	thing	0.84	-5.69 0 -9.33	0 217 0	-	-	tree-spiral	-
+land-taiga	tree	thing	1.12	-2.16 0 3.62	0 128 0	-	-	tree-fir	-
+land-taiga	tree	thing	0.88	-3.97 0 1.42	0 325 0	-	-	tree-pill	-
+land-taiga	tree	thing	0.82	1.23 0 -4.09	0 102 0	-	-	tree-spiral	-
+land-taiga	tree	thing	0.99	6.99 0 -13.12	0 99 0	-	-	tree-fir	-
+land-taiga	tree	thing	1.08	-11.33 0 -1.05	0 257 0	-	-	tree-pill	-
+land-taiga	tree	thing	0.94	3.33 0 -0.5	0 308 0	-	-	tree-spiral	-
+land-taiga	tree	thing	0.85	-6.91 0 3.27	0 256 0	-	-	tree-fir	-
+land-taiga	tree	thing	0.85	7.17 0 -6.72	0 339 0	-	-	tree-pill	-
+land-taiga	tree	thing	0.95	-1.38 0 12.27	0 114 0	-	-	tree-spiral	-
+land-taiga	tree	thing	1.15	3.7 0 4.37	0 357 0	-	-	tree-fir	-
+land-taiga	tree	thing	0.87	-5.4 0 -0.76	0 331 0	-	-	tree-pill	-
+land-taiga	tree	thing	1.05	-7.34 0 12.8	0 156 0	-	-	tree-spiral	-
+land-taiga	tree	thing	0.92	-6.95 0 6.99	0 347 0	-	-	tree-fir	-
+land-taiga	tree	thing	0.97	3.7 0 -0	0 203 0	-	-	tree-pill	-
+land-misty	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	dusk	7 0.04	-
+land-misty	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	night	7 0.04	-
+land-misty	hill	sphere	15.94 11.21 12.13	-0.49 0 -0.68	0 93 0	-	mist	-	-
+land-misty	hill	sphere	17.5 17.28 12.69	0.2 0 0.9	0 61 0	-	mist	-	-
+land-misty	hill	sphere	14.54 13.4 9.7	0.7 0 -1.34	0 160 0	-	mist	-	-
+land-misty	hill	sphere	17.5 10.49 11.66	-0.46 0 -0.27	0 142 0	-	mist	-	-
+land-misty	near	sphere	12.61 10.84 10.46	3.65 0 -0.93	0 138 0	-	dusk	-	-
+land-misty	near	sphere	13.31 6.66 10.96	4.86 0 0.83	0 64 0	-	dusk	-	-
+land-misty	near	sphere	14.3 10.81 11.69	-5.37 0 -6.53	0 35 0	-	dusk	-	-
+land-misty	near	sphere	14.99 6.37 9.67	4.03 0 -9.7	0 136 0	-	dusk	-	-
+land-misty	near	sphere	12.79 11.73 11.06	1.75 0 6.8	0 163 0	-	dusk	-	-
+land-meadow	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	meadow	7 0.04	-
+land-meadow	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	moss	7 0.04	-
+land-meadow	hill	sphere	13.36 9.81 8.36	6.34 0 6.44	0 63 0	-	spring	-	-
+land-meadow	hill	sphere	16.87 7.53 12.59	-0.27 0 0.2	0 99 0	-	spring	-	-
+land-meadow	hill	sphere	14.97 5.96 10.03	0.52 0 -0.94	0 5 0	-	spring	-	-
+land-meadow	hill	sphere	16.21 7.6 13.25	-10.25 0 1.67	0 169 0	-	spring	-	-
+land-meadow	hill	sphere	13.55 9.96 9.66	7.28 0 3.05	0 169 0	-	spring	-	-
+land-meadow	hill	sphere	12.35 6.17 9.32	10.07 0 6.05	0 53 0	-	spring	-	-
+land-meadow	tree	thing	0.85	2.26 0 15.34	0 22 0	-	-	tree-ball	-
+land-meadow	tree	thing	1.2	5.35 0 3.17	0 107 0	-	-	tree-eight	-
+land-meadow	tree	thing	0.99	-2.75 0 1.98	0 199 0	-	-	tree-blossom	-
+land-meadow	tree	thing	1.13	-5.5 0 0.17	0 45 0	-	-	tree-ball	-
+land-meadow	tree	thing	1.08	-12.81 0 1.2	0 266 0	-	-	tree-eight	-
+land-meadow	tree	thing	0.95	-12.32 0 8.07	0 58 0	-	-	tree-blossom	-
+land-meadow	tree	thing	1.13	-2.22 0 -3.64	0 197 0	-	-	tree-ball	-
+land-meadow	tree	thing	1.06	-5.76 0 -5.42	0 173 0	-	-	tree-eight	-
+land-meadow	tree	thing	1.16	0.4 0 4.1	0 264 0	-	-	tree-blossom	-
+land-vineyard	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	meadow	7 0.04	-
+land-vineyard	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	moss	7 0.04	-
+land-vineyard	river	bloom	30 30 0.14	0 0.07 0	-90 0 0	0.3	river	0 0 0.7	-
+land-vineyard	hill	sphere	11.85 5.49 7.13	7.26 0 8.61	0 128 0	-	spring	-	-
+land-vineyard	hill	sphere	11.85 6.42 9.6	-6.13 0 10.52	0 97 0	-	spring	-	-
+land-vineyard	hill	sphere	10.68 7.78 6.95	5.24 0 -1.66	0 13 0	-	spring	-	-
+land-vineyard	row	capsule	0.7 12 0.7	-6.6 0.35 0	90 0 0	-	vine	-	7 2.2 0 0
+land-lavender	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	spring	7 0.04	-
+land-lavender	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	moss	7 0.04	-
+land-lavender	row	capsule	0.7 26 0.7	-12 0.35 0	90 0 0	-	lavender	-	11 2.4 0 0
+land-lavender	tree	thing	1.03	-7.73 0 -3.72	0 105 0	-	-	tree-ball	-
+land-lavender	tree	thing	0.91	-9.13 0 2.19	0 82 0	-	-	tree-ball	-
+land-lavender	tree	thing	0.83	9.15 0 2.01	0 184 0	-	-	tree-ball	-
+land-canyon	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	clay	7 0.04	-
+land-canyon	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	rust	7 0.04	-
+land-canyon	mesa	cylinder	6.86 9.55 7.03	-8.75 4.77 2.7	0 75 0	-	rust	5 0.12	-
+land-canyon	layer	cylinder	6.74 0.6 8.05	-8.75 3.82 2.7	-	-	clay	6 0.12	-
+land-canyon	mesa	cylinder	6.21 4.56 5.36	-8.03 2.28 -8.54	0 88 0	-	rust	7 0.12	-
+land-canyon	layer	cylinder	6.17 0.6 9.93	-8.03 1.83 -8.54	-	-	clay	6 0.12	-
+land-canyon	mesa	cylinder	5.63 7.69 5.06	9.94 3.85 -2.24	0 67 0	-	rust	5 0.12	-
+land-canyon	layer	cylinder	6.24 0.6 6.76	9.94 3.08 -2.24	-	-	clay	6 0.12	-
+land-canyon	mesa	cylinder	6.76 6.78 8.37	0.17 3.39 3.33	0 66 0	-	rust	5 0.12	-
+land-canyon	layer	cylinder	8.56 0.6 8	0.17 2.71 3.33	-	-	clay	6 0.12	-
+land-canyon	mesa	cylinder	8.99 5.67 8.98	-4.2 2.83 -6.85	0 10 0	-	rust	7 0.12	-
+land-canyon	layer	cylinder	7.02 0.6 9.03	-4.2 2.27 -6.85	-	-	clay	6 0.12	-
+land-canyon	mesa	cylinder	5.43 7.38 5.43	-3.32 3.69 -0.27	0 37 0	-	rust	6 0.12	-
+land-canyon	layer	cylinder	6.27 0.6 6.07	-3.32 2.95 -0.27	-	-	clay	6 0.12	-
+land-canyon	mesa	cylinder	5.21 9.56 6.5	-2.13 4.78 -4.91	0 50 0	-	rust	6 0.12	-
+land-canyon	layer	cylinder	6.29 0.6 8.52	-2.13 3.82 -4.91	-	-	clay	6 0.12	-
+land-dunes	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	sand	7 0.04	-
+land-dunes	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	dune	7 0.04	-
+land-dunes	hill	sphere	13.8 7.29 8.32	-0.9 0 -1.55	0 95 0	-	dune	-	-
+land-dunes	hill	sphere	13.86 7.22 9.26	-10.53 0 2.69	0 0 0	-	dune	-	-
+land-dunes	hill	sphere	15.29 4.73 13.33	-1.79 0 0.71	0 15 0	-	dune	-	-
+land-dunes	hill	sphere	14.61 5 11.75	-9.95 0 -0.85	0 22 0	-	dune	-	-
+land-dunes	hill	sphere	10.15 4.3 6.37	5.7 0 -3.37	0 108 0	-	dune	-	-
+land-dunes	hill	sphere	17.57 4.56 12.19	-1.28 0 0.67	0 159 0	-	dune	-	-
+land-dunes	hill	sphere	14.47 8.88 10.88	5.12 0 -4.49	0 21 0	-	dune	-	-
+land-dunes	hill	sphere	13.2 6.09 9.45	-5.06 0 -3.49	0 7 0	-	dune	-	-
+land-dunes	cactus	capsule	0.6 3.2 0.6	6 1.6 -4	-	-	jade	-	-
+land-dunes	arm	capsule	0.45 1.6 0.45	6.6 2.4 -4	0 0 -40	-	jade	-	-
+land-savanna	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	savanna	7 0.04	-
+land-savanna	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	clay	7 0.04	-
+land-savanna	hill	sphere	15.55 3.37 10.2	-4.01 0 -9.11	0 59 0	-	grass	-	-
+land-savanna	hill	sphere	18 3.74 11.18	-1.25 0 -1.52	0 54 0	-	grass	-	-
+land-savanna	hill	sphere	18.47 2.06 16.61	4.93 0 5.01	0 70 0	-	grass	-	-
+land-savanna	tree	thing	1.17	-0.67 0 11.89	0 95 0	-	-	tree-t	-
+land-savanna	tree	thing	1.25	-6.73 0 -9.52	0 328 0	-	-	tree-t	-
+land-savanna	tree	thing	1.11	-0.47 0 -4.67	0 109 0	-	-	tree-t	-
+land-savanna	tree	thing	0.95	-0.11 0 -3.39	0 350 0	-	-	tree-t	-
+land-savanna	tree	thing	1.01	-2.48 0 -2.01	0 75 0	-	-	tree-t	-
+land-savanna	tree	thing	1.26	11.47 0 6.78	0 134 0	-	-	tree-t	-
+land-oasis	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	sand	7 0.04	-
+land-oasis	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	dune	7 0.04	-
+land-oasis	hill	sphere	9.64 6.81 6.57	-7.06 0 -9.98	0 65 0	-	dune	-	-
+land-oasis	hill	sphere	10.75 4.29 9.26	-5.77 0 1.88	0 100 0	-	dune	-	-
+land-oasis	hill	sphere	13.67 4.47 9.67	1.91 0 11.26	0 66 0	-	dune	-	-
+land-oasis	hill	sphere	11.16 6.53 8.93	-2.08 0 -0.21	0 70 0	-	dune	-	-
+land-oasis	hill	sphere	9.99 6.61 6.24	3.14 0 3.06	0 52 0	-	dune	-	-
+land-oasis	water	cylinder	12 0.12 9	0 0.02 0	-	-	lagoon	5 0.1	-
+land-oasis	tree	thing	1.06	5.65 0 4.49	0 126 0	-	-	tree-palm	-
+land-oasis	tree	thing	1.09	-0.6 0 4.49	0 337 0	-	-	tree-palm	-
+land-oasis	tree	thing	1.15	-5.51 0 1.8	0 201 0	-	-	tree-palm	-
+land-oasis	tree	thing	0.89	0.64 0 -3.66	0 161 0	-	-	tree-palm	-
+land-oasis	tree	thing	1.12	-2.86 0 3.55	0 323 0	-	-	tree-palm	-
+land-oasis	tree	thing	1.07	-3.95 0 -0.4	0 140 0	-	-	tree-palm	-
+land-rainforest	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	jungle	7 0.04	-
+land-rainforest	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	moss	7 0.04	-
+land-rainforest	hill	sphere	14.79 8.09 13.25	-0.17 0 -1.91	0 4 0	-	jade	-	-
+land-rainforest	hill	sphere	9.33 14.44 6.63	5.43 0 7.21	0 29 0	-	jade	-	-
+land-rainforest	hill	sphere	11.03 13.67 7.37	-0.65 0 3.36	0 52 0	-	jade	-	-
+land-rainforest	hill	sphere	14.25 14.38 10.73	1.9 0 11.29	0 59 0	-	jade	-	-
+land-rainforest	hill	sphere	12.46 14.73 10.47	-5.98 0 0.39	0 112 0	-	jade	-	-
+land-rainforest	tree	thing	1.44	3.08 0 -0.68	0 80 0	-	-	tree-ball	-
+land-rainforest	tree	thing	1.03	5.22 0 -3.17	0 348 0	-	-	tree-willow	-
+land-rainforest	tree	thing	1.22	7.24 0 9.61	0 59 0	-	-	tree-eight	-
+land-rainforest	tree	thing	1.17	-6.42 0 10.38	0 134 0	-	-	tree-palm	-
+land-rainforest	tree	thing	1.12	-8.47 0 12.57	0 181 0	-	-	tree-ball	-
+land-rainforest	tree	thing	1.55	1.74 0 -5.64	0 261 0	-	-	tree-willow	-
+land-rainforest	tree	thing	1.5	-9.22 0 5.03	0 250 0	-	-	tree-eight	-
+land-rainforest	tree	thing	1.22	9.09 0 4.92	0 291 0	-	-	tree-palm	-
+land-rainforest	tree	thing	1.27	-4.79 0 11.03	0 33 0	-	-	tree-ball	-
+land-rainforest	tree	thing	1.01	-15.26 0 0.94	0 71 0	-	-	tree-willow	-
+land-rainforest	tree	thing	1.47	-10.73 0 -2.32	0 8 0	-	-	tree-eight	-
+land-rainforest	tree	thing	1.53	-2.15 0 9.19	0 51 0	-	-	tree-palm	-
+land-rainforest	tree	thing	1.04	6.33 0 -5.12	0 284 0	-	-	tree-ball	-
+land-rainforest	tree	thing	1.14	-4.26 0 14.38	0 278 0	-	-	tree-willow	-
+land-rainforest	tree	thing	1.14	7.2 0 -2.43	0 159 0	-	-	tree-eight	-
+land-rainforest	tree	thing	1.23	5.7 0 9.57	0 243 0	-	-	tree-palm	-
+land-rainforest	tree	thing	1.04	-4.5 0 7.49	0 139 0	-	-	tree-ball	-
+land-rainforest	tree	thing	1.3	-4.44 0 0.72	0 192 0	-	-	tree-willow	-
+land-rainforest	tree	thing	1.58	6.35 0 0.62	0 47 0	-	-	tree-eight	-
+land-rainforest	tree	thing	1.54	-0.82 0 3.44	0 130 0	-	-	tree-palm	-
+land-rainforest	fall	box	3 7 0.4	-8 3.5 9	0 30 0	0.3	lagoon	-	-
+land-tropics	ground	cylinder	40 1.6 40	0 -0.8 0	-	-	lagoon	7 0.04	-
+land-tropics	edge	cylinder	40.6 0.5 40.6	0 -1.75 0	-	-	reef	7 0.04	-
+land-tropics	island	bloom	22 18 1.6	0 0.8 0	-90 0 0	0.4	sand	5 0.12	-
+land-tropics	tree	thing	0.97	-3.48 0 4.13	0 228 0	-	-	tree-palm	-
+land-tropics	tree	thing	1.08	7.27 0 0.27	0 121 0	-	-	tree-blossom	-
+land-tropics	tree	thing	0.92	-2.02 0 -2.29	0 171 0	-	-	tree-lotus	-
+land-tropics	tree	thing	1.04	-3.88 0 -6.72	0 11 0	-	-	tree-palm	-
+land-tropics	tree	thing	0.9	1.9 0 -7.55	0 78 0	-	-	tree-blossom	-
+land-tropics	tree	thing	0.81	2.25 0 -5.93	0 233 0	-	-	tree-lotus	-
+land-tropics	tree	thing	1.19	-5.3 0 -3.79	0 158 0	-	-	tree-palm	-
+land-tropics	tree	thing	0.83	-3.3 0 3.89	0 253 0	-	-	tree-blossom	-
+land-tropics	tree	thing	1.18	-5.5 0 2.89	0 150 0	-	-	tree-lotus	-
+land-tropics	ring	bloom	38 38 0.2	0 0.1 0	-90 0 0	0.3	reef	9 0.05 0.82	-
+lands	glacier	thing	1	-69 0 -69	-	-	-	land-glacier	-
+lands	icefield	thing	1	-23 0 -69	-	-	-	land-icefield	-
+lands	tundra	thing	1	23 0 -69	-	-	-	land-tundra	-
+lands	snowpine	thing	1	69 0 -69	-	-	-	land-snowpine	-
+lands	alpine	thing	1	-69 0 -23	-	-	-	land-alpine	-
+lands	taiga	thing	1	-23 0 -23	-	-	-	land-taiga	-
+lands	misty	thing	1	23 0 -23	-	-	-	land-misty	-
+lands	meadow	thing	1	69 0 -23	-	-	-	land-meadow	-
+lands	vineyard	thing	1	-69 0 23	-	-	-	land-vineyard	-
+lands	lavender	thing	1	-23 0 23	-	-	-	land-lavender	-
+lands	canyon	thing	1	23 0 23	-	-	-	land-canyon	-
+lands	dunes	thing	1	69 0 23	-	-	-	land-dunes	-
+lands	savanna	thing	1	-69 0 69	-	-	-	land-savanna	-
+lands	oasis	thing	1	-23 0 69	-	-	-	land-oasis	-
+lands	rainforest	thing	1	23 0 69	-	-	-	land-rainforest	-
+lands	tropics	thing	1	69 0 69	-	-	-	land-tropics	-
+# The lotus dome in lilac and sky, and in mint and jade.
+lotus-dome-lilac	dome	thing	1	0 0 0	-	-	blush=lilac rose=sky	lotus-dome	-
+lotus-dome-mint	dome	thing	1	0 0 0	-	-	blush=mint rose=jade	lotus-dome	-
+# Once City: the floating island over a sea of cloud, its plaza, the
+# way in through the gate between lamps, the lotus dome in its middle
+# and three small domes behind it, the sixteen trees twice round the
+# plaza (the outer ring from 30 degrees off the way in, every 20; the
+# inner from 40, the other way round), the sixteen couches round the
+# dome facing it, and the zebras about the way in; over the middle the
+# petal dome, round the island a wavy ring of six pads (towers, bubble
+# domes, clover houses) each with a tube of glass across to it, and
+# gliders in the air. The island and its plaza are scalloped, eight
+# lobes round, as the drawings' middle is.
+once-city	island	dome	74 16 74	0 -8.8 0	180 0 0	-	plum	8 0.06	-
+once-city	plaza	cylinder	74 0.8 74	0 -0.4 0	-	-	haze	8 0.06	-
+once-city	cloud	sphere	26 7 18	-22 -16 10	-	-	cloud	-	-
+once-city	cloud	sphere	30 8 20	18 -18 -6	-	-	cloud	-	-
+once-city	cloud	sphere	22 6 16	2 -14 28	-	-	cloud	-	-
+once-city	cloud	sphere	24 6 18	-6 -19 -26	-	-	cloud	-	-
+once-city	cloud	sphere	18 5 14	30 -12 24	-	-	cloud	-	-
+once-city	way	box	3.6 0.06 22	0 0.03 19	-	0.3	cream	-	-
+once-city	gate	thing	1	0 0 30	-	-	-	letter-gate	-
+once-city	dome	thing	1	0 0 0	-	-	-	lotus-dome	-
+once-city	dome	thing	0.55	-22 0 -14	0 30 0	-	-	lotus-dome-lilac	-
+once-city	dome	thing	0.55	21 0 -17	0 -30 0	-	-	lotus-dome-mint	-
+once-city	dome	thing	0.6	0 0 -27	-	-	-	lotus-dome	-
+once-city	tree	thing	1.6	16.5 0 28.58	0 30 0	-	-	tree-pill	-
+once-city	tree	thing	1.6	25.28 0 21.21	0 50 0	-	-	tree-ball	-
+once-city	tree	thing	1.6	31.01 0 11.28	0 70 0	-	-	tree-eight	-
+once-city	tree	thing	1.6	33 0 0	0 90 0	-	-	tree-y	-
+once-city	tree	thing	1.6	31.01 0 -11.28	0 110 0	-	-	tree-t	-
+once-city	tree	thing	1.6	25.28 0 -21.21	0 130 0	-	-	tree-palm	-
+once-city	tree	thing	1.6	16.5 0 -28.58	0 150 0	-	-	tree-fir	-
+once-city	tree	thing	1.6	5.73 0 -32.5	0 170 0	-	-	tree-lotus	-
+once-city	tree	thing	1.6	-5.73 0 -32.5	0 190 0	-	-	tree-willow	-
+once-city	tree	thing	1.6	-16.5 0 -28.58	0 210 0	-	-	tree-ring	-
+once-city	tree	thing	1.6	-25.28 0 -21.21	0 230 0	-	-	tree-hedge	-
+once-city	tree	thing	1.6	-31.01 0 -11.28	0 250 0	-	-	tree-spiral	-
+once-city	tree	thing	1.6	-33 0 0	0 270 0	-	-	tree-blossom	-
+once-city	tree	thing	1.6	-31.01 0 11.28	0 290 0	-	-	tree-bonsai	-
+once-city	tree	thing	1.6	-25.28 0 21.21	0 310 0	-	-	tree-f	-
+once-city	tree	thing	1.6	-16.5 0 28.58	0 330 0	-	-	tree-bird	-
+once-city	couch	thing	1	8 0 13.86	0 210 0	-	-	couch-l	-
+once-city	couch	thing	1	12.26 0 10.28	0 230 0	-	-	couch-h	-
+once-city	couch	thing	1	15.04 0 5.47	0 250 0	-	-	couch-n	-
+once-city	couch	thing	1	16 0 0	0 270 0	-	-	couch-u	-
+once-city	couch	thing	1	15.04 0 -5.47	0 290 0	-	-	couch-d	-
+once-city	couch	thing	1	12.26 0 -10.28	0 310 0	-	-	couch-b	-
+once-city	couch	thing	1	8 0 -13.86	0 330 0	-	-	couch-r	-
+once-city	couch	thing	1	2.78 0 -15.76	0 350 0	-	-	couch-e	-
+once-city	couch	thing	1	-2.78 0 -15.76	0 10 0	-	-	couch-c	-
+once-city	couch	thing	1	-8 0 -13.86	0 30 0	-	-	couch-z	-
+once-city	couch	thing	1	-12.26 0 -10.28	0 50 0	-	-	couch-j	-
+once-city	couch	thing	1	-15.04 0 -5.47	0 70 0	-	-	couch-w	-
+once-city	couch	thing	1	-16 0 -0	0 90 0	-	-	ottoman-i	-
+once-city	couch	thing	1	-15.04 0 5.47	0 110 0	-	-	pouf-o	-
+once-city	couch	thing	1	-12.26 0 10.28	0 130 0	-	-	stool-m	-
+once-city	couch	thing	1	-8 0 13.86	0 150 0	-	-	couch-bird	-
+once-city	zebra	thing	1	-9 0 24	0 20 0	-	-	zebra	-
+once-city	zebra	thing	1	8 0 23	0 150 0	-	-	zebra-rose	-
+once-city	zebra	thing	1	-13 0 15	0 -40 0	-	-	zebra-sky	-
+once-city	zebra	thing	1	13 0 13	0 200 0	-	-	zebra-gold	-
+once-city	zebra	thing	1	-6 0 34	0 70 0	-	-	zebra-lilac	-
+once-city	zebra	thing	1	7 0 34.5	0 110 0	-	-	zebra-mint	-
+once-city	cloud	sphere	18 4 12	39 -14 0	-	-	cloud	-	10 0 0 0 0 36 0
+once-city	cloud	sphere	16 4 12	24 -19 12	-	-	cloud	-	8 0 0 0 0 45 0
+once-city	lamp	thing	1	-2.8 0 10.5	-	-	-	lamp-i	6 0 0 3.6
+once-city	lamp	thing	1	2.8 0 10.5	-	-	-	lamp-i	6 0 0 3.6
+once-city	tree	thing	1.3	18 0 21.45	0 40 0	-	-	tree-bird	-
+once-city	tree	thing	1.3	24.25 0 14	0 60 0	-	-	tree-f	-
+once-city	tree	thing	1.3	27.57 0 4.86	0 80 0	-	-	tree-bonsai	-
+once-city	tree	thing	1.3	27.57 0 -4.86	0 100 0	-	-	tree-blossom	-
+once-city	tree	thing	1.3	24.25 0 -14	0 120 0	-	-	tree-spiral	-
+once-city	tree	thing	1.3	18 0 -21.45	0 140 0	-	-	tree-hedge	-
+once-city	tree	thing	1.3	9.58 0 -26.31	0 160 0	-	-	tree-ring	-
+once-city	tree	thing	1.3	0 0 -28	0 180 0	-	-	tree-willow	-
+once-city	tree	thing	1.3	-9.58 0 -26.31	0 200 0	-	-	tree-lotus	-
+once-city	tree	thing	1.3	-18 0 -21.45	0 220 0	-	-	tree-fir	-
+once-city	tree	thing	1.3	-24.25 0 -14	0 240 0	-	-	tree-palm	-
+once-city	tree	thing	1.3	-27.57 0 -4.86	0 260 0	-	-	tree-t	-
+once-city	tree	thing	1.3	-27.57 0 4.86	0 280 0	-	-	tree-y	-
+once-city	tree	thing	1.3	-24.25 0 14	0 300 0	-	-	tree-eight	-
+once-city	tree	thing	1.3	-18 0 21.45	0 320 0	-	-	tree-ball	-
+once-city	tree	thing	1.3	-9.58 0 26.31	0 340 0	-	-	tree-pill	-
+once-city	petal	thing	1	0 0 0	-	-	-	petal-dome	-
+once-city	ring	thing	1	0 0 0	-	-	-	wave-ring	-
+once-city	bridge	thing	1	0 0 43	0 0 0	-	-	tube-bridge	-
+once-city	pad	thing	1	0 0 55	0 0 0	-	-	pad-flower	-
+once-city	bridge	thing	1	37.24 0 21.5	0 60 0	-	-	tube-bridge	-
+once-city	pad	thing	1	47.63 0 27.5	0 60 0	-	-	pad-tower	-
+once-city	bridge	thing	1	37.24 0 -21.5	0 120 0	-	-	tube-bridge	-
+once-city	pad	thing	1	47.63 0 -27.5	0 120 0	-	-	pad-bubble	-
+once-city	bridge	thing	1	0 0 -43	0 180 0	-	-	tube-bridge	-
+once-city	pad	thing	1	0 0 -55	0 180 0	-	-	pad-tower	-
+once-city	bridge	thing	1	-37.24 0 -21.5	0 240 0	-	-	tube-bridge	-
+once-city	pad	thing	1	-47.63 0 -27.5	0 240 0	-	-	pad-bubble	-
+once-city	bridge	thing	1	-37.24 0 21.5	0 300 0	-	-	tube-bridge	-
+once-city	pad	thing	1	-47.63 0 27.5	0 300 0	-	-	pad-tower	-
+once-city	glider	thing	1.6	0 18 40	0 90 0	-	-	glider	8 0 0 0 0 45 0
+once-city	glider	thing	1.2	20 24 0	0 0 0	-	-	glider	5 0 0 0 0 72 0
+# The lounge chairs and settees of steel bands, after the photo the user
+# sent on 27 November 2026: each side a bar of polished steel bent as a
+# letter is, seen from the side (its back at the left), its counter open
+# (`couch-band-*`, drawn by script/couch.py from couch.tsv); between them
+# a seat and a tall back of white leather. One seat or two; the letters
+# O, D, n and u. Two bars join the bands' upright strokes, front and back
+# (every letter has both at the seat's height, 0.363 from the middle);
+# the seat, as deep as the bands, lies on them, and the back stands on
+# the seat's rear edge, leaning back.
+lounge-1	seat	box	0.66 0.18 0.79	0 0.4 0	-	0.15	cushion	-	-	bar
+lounge-1	back	box	0.66 0.56 0.16	0 0.7 -0.3	-8 0 0	0.17	pillow	-	-	seat seat
+lounge-1	bar	cylinder	0.03 0.7 0.03	0 0.295 -0.363	0 0 90	-	frame	-	2 0 0 0.726
+lounge-2	seat	box	0.62 0.18 0.79	-0.315 0.4 0	-	0.15	cushion	-	2 0.63 0 0	bar
+lounge-2	back	box	0.62 0.56 0.16	-0.315 0.7 -0.3	-8 0 0	0.17	pillow	-	2 0.63 0 0	seat seat
+lounge-2	bar	cylinder	0.03 1.34 0.03	0 0.295 -0.363	0 0 90	-	frame	-	2 0 0 0.726
+lounge-o-1	side	outline	0 0.62 0.04	-0.36 0.31 0	0 -90 0	0.02	chrome	couch-band-o	2 0.72 0 0
+lounge-o-1	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-1	-
+lounge-d-1	side	outline	0 0.62 0.04	-0.36 0.31 0	0 -90 0	0.02	chrome	couch-band-d	2 0.72 0 0
+lounge-d-1	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-1	-
+lounge-n-1	side	outline	0 0.62 0.04	-0.36 0.31 0	0 -90 0	0.02	chrome	couch-band-n	2 0.72 0 0
+lounge-n-1	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-1	-
+lounge-u-1	side	outline	0 0.62 0.04	-0.36 0.31 0	0 -90 0	0.02	chrome	couch-band-u	2 0.72 0 0
+lounge-u-1	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-1	-
+lounge-o-2	side	outline	0 0.62 0.04	-0.68 0.31 0	0 -90 0	0.02	chrome	couch-band-o	2 1.36 0 0
+lounge-o-2	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-2	-
+lounge-d-2	side	outline	0 0.62 0.04	-0.68 0.31 0	0 -90 0	0.02	chrome	couch-band-d	2 1.36 0 0
+lounge-d-2	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-2	-
+lounge-n-2	side	outline	0 0.62 0.04	-0.68 0.31 0	0 -90 0	0.02	chrome	couch-band-n	2 1.36 0 0
+lounge-n-2	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-2	-
+lounge-u-2	side	outline	0 0.62 0.04	-0.68 0.31 0	0 -90 0	0.02	chrome	couch-band-u	2 1.36 0 0
+lounge-u-2	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-2	-
+# The small table between them: a round top on one stem over a round
+# foot, white; on it two glasses of water.
+table-tulip	top	cylinder	0.5 0.03 0.5	0 0.52 0	-	-	snow	-	-
+table-tulip	stem	cylinder	0.05 0.5 0.05	0 0.27 0	-	-	snow	-	-
+table-tulip	foot	sphere	0.36 0.05 0.36	0 0.02 0	-	-	snow	-	-
+table-tulip	glass	cylinder	0.075 0.15 0.075	-0.06 0.61 0.04	-	-	glass	-	2 0.12 0 -0.05
+table-tulip	water	cylinder	0.066 0.1 0.066	-0.06 0.59 0.04	-	-	water	-	2 0.12 0 -0.05
+# The salon, from data/once/salon.tsv by script/salon.py.
+salon-back-chair	gilt	outline	0 0.67 0.05	0 0 0	-	0.03	trim	salon-back-chair-gilt	-
+salon-back-chair	velvet	outline	0 0.59 0.09	0 0 -0.005	-	0.059	velvet	salon-back-chair-velvet	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0 0.165 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.195 0.11 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.065 0.11 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.065 0.11 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.195 0.11 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.13 0.055 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0 0.055 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.13 0.055 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.195 0 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.065 0 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.065 0 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.195 0 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.13 -0.055 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0 -0.055 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.13 -0.055 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.065 -0.11 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.065 -0.11 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.13 -0.165 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0 -0.165 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.13 -0.165 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.195 -0.22 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	-0.065 -0.22 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.065 -0.22 0.04	-	-	button	-	-
+salon-back-chair	button	sphere	0.035 0.035 0.021	0.195 -0.22 0.04	-	-	button	-	-
+salon-back-chair	rosette	bloom	0.11 0.08 0.025	0 0.305 0.03	-	0.3	trim	6 0.22	-
+salon-back-chair	scroll	torus	0.07 0.022 0.07	-0.25 0.125 0.03	90 0 0	-	trim	-	-
+salon-back-chair	scroll	torus	0.07 0.022 0.07	0.25 0.125 0.03	90 0 0	-	trim	-	-
+salon-chair	leg	outline	0 0.3 0.05	-0.32 0.15 -0.29	0 135 0	0.15	trim	salon-leg	-
+salon-chair	leg	outline	0 0.3 0.05	-0.32 0.15 0.29	0 -135 0	0.15	trim	salon-leg	-
+salon-chair	leg	outline	0 0.3 0.05	0.32 0.15 -0.29	0 45 0	0.15	trim	salon-leg	-
+salon-chair	leg	outline	0 0.3 0.05	0.32 0.15 0.29	0 -45 0	0.15	trim	salon-leg	-
+salon-chair	apron	box	0.78 0.1 0.72	0 0.33 0	-	0.25	trim	-	-
+salon-chair	seat	box	0.65 0.13 0.64	0 0.395 0.02	-	0.5	velvet	-	-
+salon-chair	shell	bloom	0.15 0.09 0.03	0 0.315 0.368	-	0.3	trim	7 0.2	-
+salon-chair	back	thing	1	0 0.735 -0.29	-8 0 0	-	-	salon-back-chair	-
+salon-chair	pad	capsule	0.09 0.44 0.1	-0.345 0.64 -0.04	90 0 0	-	velvet	-	-
+salon-chair	side	box	0.07 0.22 0.4	-0.345 0.53 -0.04	-	0.4	velvet	-	-
+salon-chair	rail	capsule	0.03 0.48 0.03	-0.345 0.595 -0.04	90 0 0	-	trim	-	-
+salon-chair	post	capsule	0.045 0.26 0.045	-0.345 0.5 0.14	-10 0 0	-	trim	-	-
+salon-chair	scroll	torus	0.1 0.032 0.1	-0.35 0.64 0.18	90 90 0	-	trim	-	-
+salon-chair	pad	capsule	0.09 0.44 0.1	0.345 0.64 -0.04	90 0 0	-	velvet	-	-
+salon-chair	side	box	0.07 0.22 0.4	0.345 0.53 -0.04	-	0.4	velvet	-	-
+salon-chair	rail	capsule	0.03 0.48 0.03	0.345 0.595 -0.04	90 0 0	-	trim	-	-
+salon-chair	post	capsule	0.045 0.26 0.045	0.345 0.5 0.14	-10 0 0	-	trim	-	-
+salon-chair	scroll	torus	0.1 0.032 0.1	0.35 0.64 0.18	90 90 0	-	trim	-	-
+salon-back-sofa	gilt	outline	0 0.64 0.05	0 0 0	-	0.031	trim	salon-back-sofa-gilt	-
+salon-back-sofa	velvet	outline	0 0.56 0.09	0 0 -0.005	-	0.063	velvet	salon-back-sofa-velvet	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.065 0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.065 0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.39 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.26 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.13 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.13 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.26 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.39 0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.455 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.325 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.195 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.065 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.065 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.195 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.325 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.455 0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.78 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.65 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.52 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.39 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.26 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.13 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.13 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.26 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.39 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.52 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.65 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.78 -0 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.715 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.585 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.455 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.325 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.195 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.065 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.065 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.195 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.325 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.455 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.585 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.715 -0.055 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.78 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.65 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.52 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.39 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.26 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.13 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.13 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.26 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.39 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.52 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.65 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.78 -0.11 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.715 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.585 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.455 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.325 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.195 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	-0.065 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.065 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.195 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.325 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.455 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.585 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	button	sphere	0.035 0.035 0.021	0.715 -0.165 0.04	-	-	button	-	-
+salon-back-sofa	rosette	bloom	0.11 0.08 0.025	0 0.29 0.03	-	0.3	trim	6 0.22	-
+salon-back-sofa	scroll	torus	0.07 0.022 0.07	-0.85 0.04 0.03	90 0 0	-	trim	-	-
+salon-back-sofa	scroll	torus	0.07 0.022 0.07	-0.42 0.11 0.03	90 0 0	-	trim	-	-
+salon-back-sofa	scroll	torus	0.07 0.022 0.07	0.42 0.11 0.03	90 0 0	-	trim	-	-
+salon-back-sofa	scroll	torus	0.07 0.022 0.07	0.85 0.04 0.03	90 0 0	-	trim	-	-
+salon-sofa	leg	outline	0 0.3 0.05	-0.88 0.15 -0.33	0 135 0	0.15	trim	salon-leg	-
+salon-sofa	leg	outline	0 0.3 0.05	-0.88 0.15 0.33	0 -135 0	0.15	trim	salon-leg	-
+salon-sofa	leg	outline	0 0.3 0.05	0 0.15 -0.33	0 90 0	0.15	trim	salon-leg	-
+salon-sofa	leg	outline	0 0.3 0.05	0 0.15 0.33	0 -90 0	0.15	trim	salon-leg	-
+salon-sofa	leg	outline	0 0.3 0.05	0.88 0.15 -0.33	0 45 0	0.15	trim	salon-leg	-
+salon-sofa	leg	outline	0 0.3 0.05	0.88 0.15 0.33	0 -45 0	0.15	trim	salon-leg	-
+salon-sofa	apron	box	1.9 0.1 0.8	0 0.33 0	-	0.25	trim	-	-
+salon-sofa	seat	box	0.583 0.13 0.72	-0.593 0.395 0.02	-	0.5	velvet	-	-
+salon-sofa	seat	box	0.583 0.13 0.72	0 0.395 0.02	-	0.5	velvet	-	-
+salon-sofa	seat	box	0.583 0.13 0.72	0.593 0.395 0.02	-	0.5	velvet	-	-
+salon-sofa	shell	bloom	0.15 0.09 0.03	-0.559 0.315 0.408	-	0.3	trim	7 0.2	-
+salon-sofa	shell	bloom	0.15 0.09 0.03	0 0.315 0.408	-	0.3	trim	7 0.2	-
+salon-sofa	shell	bloom	0.15 0.09 0.03	0.559 0.315 0.408	-	0.3	trim	7 0.2	-
+salon-sofa	back	thing	1	0 0.72 -0.33	-8 0 0	-	-	salon-back-sofa	-
+salon-sofa	pad	capsule	0.09 0.52 0.1	-0.905 0.64 -0.04	90 0 0	-	velvet	-	-
+salon-sofa	side	box	0.07 0.22 0.48	-0.905 0.53 -0.04	-	0.4	velvet	-	-
+salon-sofa	rail	capsule	0.03 0.56 0.03	-0.905 0.595 -0.04	90 0 0	-	trim	-	-
+salon-sofa	post	capsule	0.045 0.26 0.045	-0.905 0.5 0.18	-10 0 0	-	trim	-	-
+salon-sofa	scroll	torus	0.1 0.032 0.1	-0.91 0.64 0.22	90 90 0	-	trim	-	-
+salon-sofa	pad	capsule	0.09 0.52 0.1	0.905 0.64 -0.04	90 0 0	-	velvet	-	-
+salon-sofa	side	box	0.07 0.22 0.48	0.905 0.53 -0.04	-	0.4	velvet	-	-
+salon-sofa	rail	capsule	0.03 0.56 0.03	0.905 0.595 -0.04	90 0 0	-	trim	-	-
+salon-sofa	post	capsule	0.045 0.26 0.045	0.905 0.5 0.18	-10 0 0	-	trim	-	-
+salon-sofa	scroll	torus	0.1 0.032 0.1	0.91 0.64 0.22	90 90 0	-	trim	-	-
+salon-chaise	foot	sphere	0.11 0.09 0.11	-0.85 0.045 -0.26	-	-	trim	8 0.1	-
+salon-chaise	foot	sphere	0.11 0.09 0.11	-0.85 0.045 0.26	-	-	trim	8 0.1	-
+salon-chaise	foot	sphere	0.11 0.09 0.11	0.85 0.045 -0.26	-	-	trim	8 0.1	-
+salon-chaise	foot	sphere	0.11 0.09 0.11	0.85 0.045 0.26	-	-	trim	8 0.1	-
+salon-chaise	base	box	1.9 0.2 0.72	0 0.19 0	-	0.2	velvet	-	-
+salon-chaise	seat	box	1.84 0.13 0.68	0 0.355 0	-	0.5	velvet	-	-
+salon-chaise	end	outline	0 0.65 0.7	0.735 0.615 0	-	0.092	velvet	salon-chaise-end	-
+salon-chaise	back	outline	0 0.56 0.16	-0.035 0.57 -0.28	-	0.089	velvet	salon-chaise-back	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.795 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.665 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.535 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.405 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.275 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.145 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.015 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.115 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.245 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.375 0.42 -0.105	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.73 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.6 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.47 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.34 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.21 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.08 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.05 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.18 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.31 0.42 -0.05	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.795 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.665 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.535 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.405 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.275 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.145 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.015 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.115 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.245 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.375 0.42 0.005	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.73 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.6 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.47 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.34 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.21 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.08 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.05 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.18 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.31 0.42 0.06	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.795 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.665 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.535 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.405 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.275 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.145 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.015 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.115 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.245 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.375 0.42 0.115	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.73 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.6 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.47 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.34 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.21 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.08 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.05 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.18 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.31 0.42 0.17	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.795 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.665 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.535 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.405 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.275 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.145 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	-0.015 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.115 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.245 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.021 0.035	0.375 0.42 0.225	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.485 0.68 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.29 0.625 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.42 0.625 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.095 0.57 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.225 0.57 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.355 0.57 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.485 0.57 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	-0.1 0.515 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.03 0.515 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.16 0.515 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.29 0.515 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.42 0.515 -0.2	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.865 0.862 0.35	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.865 0.752 0.35	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.865 0.642 0.35	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.8 0.587 0.35	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.865 0.532 0.35	-	-	button	-	-
+salon-chaise	button	sphere	0.035 0.035 0.021	0.8 0.477 0.35	-	-	button	-	-
+salon-chaise	rosette	bloom	0.135 0.135 0.03	0.89 0.85 0.36	-	0.3	trim	8 0.15	-
+salon-meridienne	leg	outline	0 0.3 0.05	-0.88 0.15 -0.29	0 135 0	0.15	trim	salon-leg	-
+salon-meridienne	leg	outline	0 0.3 0.05	-0.88 0.15 0.29	0 -135 0	0.15	trim	salon-leg	-
+salon-meridienne	leg	outline	0 0.3 0.05	0.88 0.15 -0.29	0 45 0	0.15	trim	salon-leg	-
+salon-meridienne	leg	outline	0 0.3 0.05	0.88 0.15 0.29	0 -45 0	0.15	trim	salon-leg	-
+salon-meridienne	rail	box	1.9 0.08 0.72	0 0.3 0	-	0.3	trim	-	-
+salon-meridienne	shell	bloom	0.15 0.09 0.03	0 0.3 0.368	-	0.3	trim	7 0.2	-
+salon-meridienne	seat	box	1.84 0.13 0.68	0 0.405 0	-	0.5	velvet	-	-
+salon-meridienne	end	outline	0 0.65 0.7	0.735 0.665 0	-	0.092	velvet	salon-chaise-end	-
+salon-meridienne	back	outline	0 0.56 0.16	-0.035 0.62 -0.28	-	0.089	velvet	salon-chaise-back	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.795 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.665 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.535 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.405 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.275 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.145 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.015 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.115 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.245 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.375 0.47 -0.105	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.73 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.6 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.47 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.34 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.21 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.08 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.05 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.18 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.31 0.47 -0.05	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.795 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.665 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.535 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.405 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.275 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.145 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.015 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.115 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.245 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.375 0.47 0.005	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.73 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.6 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.47 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.34 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.21 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.08 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.05 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.18 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.31 0.47 0.06	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.795 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.665 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.535 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.405 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.275 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.145 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.015 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.115 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.245 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.375 0.47 0.115	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.73 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.6 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.47 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.34 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.21 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.08 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.05 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.18 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.31 0.47 0.17	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.795 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.665 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.535 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.405 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.275 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.145 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	-0.015 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.115 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.245 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.021 0.035	0.375 0.47 0.225	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.485 0.73 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.29 0.675 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.42 0.675 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.095 0.62 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.225 0.62 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.355 0.62 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.485 0.62 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	-0.1 0.565 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.03 0.565 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.16 0.565 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.29 0.565 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.42 0.565 -0.2	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.865 0.912 0.35	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.865 0.802 0.35	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.865 0.692 0.35	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.8 0.637 0.35	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.865 0.582 0.35	-	-	button	-	-
+salon-meridienne	button	sphere	0.035 0.035 0.021	0.8 0.527 0.35	-	-	button	-	-
+salon-meridienne	rosette	bloom	0.135 0.135 0.03	0.89 0.9 0.36	-	0.3	trim	8 0.15	-
+salon-chair-red	body	thing	1	0 0 0	-	-	velvet=velvet-red button=velvet-wine trim=gold	salon-chair	-
+salon-sofa-red	body	thing	1	0 0 0	-	-	velvet=velvet-red button=velvet-wine trim=gold	salon-sofa	-
+salon-chaise-red	body	thing	1	0 0 0	-	-	velvet=velvet-red button=velvet-wine trim=gold	salon-chaise	-
+salon-meridienne-rose	body	thing	1	0 0 0	-	-	velvet=velvet-rose button=velvet-blush trim=gold	salon-meridienne	-
+salon-chair-rose	body	thing	1	0 0 0	-	-	velvet=velvet-rose button=velvet-blush trim=gold	salon-chair	-
+salon-sofa-rose	body	thing	1	0 0 0	-	-	velvet=velvet-rose button=velvet-blush trim=gold	salon-sofa	-
+# The scroll couches, from data/once/couch.tsv by script/couch.py.
+couch-post	foot	sphere	0.17 0.17 0.17	0 0.085 0	-	-	trim	-	-
+couch-leg	foot	sphere	0.17 0.17 0.17	0 0.085 0	-	-	trim	-	-
+bench-1	base	box	0.895 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-2	base	box	1.53 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-3	base	box	2.165 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-4	base	box	2.8 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-1	plinth	box	0.62 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-2	plinth	box	1.255 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-3	plinth	box	1.89 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-4	plinth	box	2.525 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-1	seat	box	0.62 0.16 0.765	0 0.38 -0.013	-	0.35	cushion	-	-
+bench-2	seat	box	0.62 0.16 0.765	-0.318 0.38 -0.013	-	0.35	cushion	-	2 0.635 0 0
+bench-3	seat	box	0.62 0.16 0.765	-0.635 0.38 -0.013	-	0.35	cushion	-	3 0.635 0 0
+bench-4	seat	box	0.62 0.16 0.765	-0.953 0.38 -0.013	-	0.35	cushion	-	4 0.635 0 0
+couch-scroll-1	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	scarlet	scroll-back-1-pill	-
+couch-scroll-1	arm	outline	0 0.615 0.845	-0.531 0.608 -0.042	-	0.03665	scarlet	couch-arm-tall	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	arm	outline	0 0.615 0.845	0.531 0.608 -0.042	0 180 0	0.03665	scarlet	couch-arm-tall	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	0.6675 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	0.6675 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	post	thing	1	-0.3625 0 -0.38	-	-	frame=scarlet trim=gold	couch-post	2 0.725 0 0
+couch-scroll-1	leg	thing	1	-0.3625 0 0.295	-	-	frame=scarlet trim=gold	couch-leg	2 0.725 0 0
+couch-scroll-1	body	thing	1	0 0 0	-	-	frame=scarlet cushion=blush	bench-1	-
+couch-scroll-2	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	ruby	scroll-back-2-pill	-
+couch-scroll-2	arm	outline	0 0.615 0.845	-0.849 0.608 -0.042	-	0.03665	ruby	couch-arm-tall	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	-0.985 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	-0.985 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	arm	outline	0 0.615 0.845	0.849 0.608 -0.042	0 180 0	0.03665	ruby	couch-arm-tall	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	0.985 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	0.985 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	post	thing	1	-0.68 0 -0.38	-	-	frame=ruby trim=brass	couch-post	2 1.36 0 0
+couch-scroll-2	leg	thing	1	-0.68 0 0.295	-	-	frame=ruby trim=brass	couch-leg	2 1.36 0 0
+couch-scroll-2	body	thing	1	0 0 0	-	-	frame=ruby cushion=pearl	bench-2	-
+couch-scroll-3	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	jade	scroll-back-3-pill	-
+couch-scroll-3	arm	outline	0 0.615 0.845	-1.166 0.608 -0.042	-	0.03665	jade	couch-arm-tall	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	arm	outline	0 0.615 0.845	1.166 0.608 -0.042	0 180 0	0.03665	jade	couch-arm-tall	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	1.3025 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	1.3025 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	post	thing	1	-0.9975 0 -0.38	-	-	frame=jade trim=gold	couch-post	2 1.995 0 0
+couch-scroll-3	leg	thing	1	-0.9975 0 0.295	-	-	frame=jade trim=gold	couch-leg	2 1.995 0 0
+couch-scroll-3	body	thing	1	0 0 0	-	-	frame=jade cushion=mint	bench-3	-
+couch-scroll-4	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	navy	scroll-back-4-pill	-
+couch-scroll-4	arm	outline	0 0.615 0.845	-1.484 0.608 -0.042	-	0.03665	navy	couch-arm-tall	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	-1.62 0.83 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	-1.62 0.83 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	arm	outline	0 0.615 0.845	1.484 0.608 -0.042	0 180 0	0.03665	navy	couch-arm-tall	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	1.62 0.83 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	1.62 0.83 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	post	thing	1	-1.315 0 -0.38	-	-	frame=navy trim=pearl	couch-post	2 2.63 0 0
+couch-scroll-4	leg	thing	1	-1.315 0 0.295	-	-	frame=navy trim=pearl	couch-leg	2 2.63 0 0
+couch-scroll-4	body	thing	1	0 0 0	-	-	frame=navy cushion=sky	bench-4	-
+couch-scroll-5	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	amber	scroll-back-1-pill	-
+couch-scroll-5	arm	outline	0 0.52 0.845	-0.519 0.56 -0.042	-	0.04393	amber	couch-arm-low	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 0.387	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 -0.472	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	arm	outline	0 0.52 0.845	0.519 0.56 -0.042	0 180 0	0.04393	amber	couch-arm-low	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	0.6475 0.74 0.387	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	0.6475 0.74 -0.472	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	post	thing	1	-0.3625 0 -0.38	-	-	frame=amber trim=coal	couch-post	2 0.725 0 0
+couch-scroll-5	leg	thing	1	-0.3625 0 0.295	-	-	frame=amber trim=coal	couch-leg	2 0.725 0 0
+couch-scroll-5	body	thing	1	0 0 0	-	-	frame=amber cushion=cream	bench-1	-
+couch-scroll-6	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	onyx	scroll-back-2-pill	-
+couch-scroll-6	arm	outline	0 0.52 0.845	-0.836 0.56 -0.042	-	0.04393	onyx	couch-arm-low	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	-0.965 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	-0.965 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	arm	outline	0 0.52 0.845	0.836 0.56 -0.042	0 180 0	0.04393	onyx	couch-arm-low	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	0.965 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	0.965 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	post	thing	1	-0.68 0 -0.38	-	-	frame=onyx trim=gold	couch-post	2 1.36 0 0
+couch-scroll-6	leg	thing	1	-0.68 0 0.295	-	-	frame=onyx trim=gold	couch-leg	2 1.36 0 0
+couch-scroll-6	body	thing	1	0 0 0	-	-	frame=onyx cushion=coal	bench-2	-
+couch-scroll-7	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	lilac	scroll-back-3-pill	-
+couch-scroll-7	arm	outline	0 0.52 0.845	-1.154 0.56 -0.042	-	0.04393	lilac	couch-arm-low	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	arm	outline	0 0.52 0.845	1.154 0.56 -0.042	0 180 0	0.04393	lilac	couch-arm-low	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	post	thing	1	-0.9975 0 -0.38	-	-	frame=lilac trim=pearl	couch-post	2 1.995 0 0
+couch-scroll-7	leg	thing	1	-0.9975 0 0.295	-	-	frame=lilac trim=pearl	couch-leg	2 1.995 0 0
+couch-scroll-7	body	thing	1	0 0 0	-	-	frame=lilac cushion=lavender	bench-3	-
+couch-scroll-8	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	rose	scroll-back-4-pill	-
+couch-scroll-8	arm	outline	0 0.52 0.845	-1.471 0.56 -0.042	-	0.04393	rose	couch-arm-low	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	-1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	-1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	arm	outline	0 0.52 0.845	1.471 0.56 -0.042	0 180 0	0.04393	rose	couch-arm-low	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	post	thing	1	-1.315 0 -0.38	-	-	frame=rose trim=gold	couch-post	2 2.63 0 0
+couch-scroll-8	leg	thing	1	-1.315 0 0.295	-	-	frame=rose trim=gold	couch-leg	2 2.63 0 0
+couch-scroll-8	body	thing	1	0 0 0	-	-	frame=rose cushion=blush	bench-4	-
+couch-scroll-9	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	teal	scroll-back-1-bead	-
+couch-scroll-9	arm	outline	0 0.615 0.845	-0.531 0.608 -0.042	-	0.03665	teal	couch-arm-tall	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	arm	outline	0 0.615 0.845	0.531 0.608 -0.042	0 180 0	0.03665	teal	couch-arm-tall	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	0.6675 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	0.6675 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	post	thing	1	-0.3625 0 -0.38	-	-	frame=teal trim=brass	couch-post	2 0.725 0 0
+couch-scroll-9	leg	thing	1	-0.3625 0 0.295	-	-	frame=teal trim=brass	couch-leg	2 0.725 0 0
+couch-scroll-9	body	thing	1	0 0 0	-	-	frame=teal cushion=ice	bench-1	-
+couch-scroll-10	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	plum	scroll-back-2-bead	-
+couch-scroll-10	arm	outline	0 0.615 0.845	-0.849 0.608 -0.042	-	0.03665	plum	couch-arm-tall	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	-0.985 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	-0.985 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	arm	outline	0 0.615 0.845	0.849 0.608 -0.042	0 180 0	0.03665	plum	couch-arm-tall	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	0.985 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	0.985 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	post	thing	1	-0.68 0 -0.38	-	-	frame=plum trim=gold	couch-post	2 1.36 0 0
+couch-scroll-10	leg	thing	1	-0.68 0 0.295	-	-	frame=plum trim=gold	couch-leg	2 1.36 0 0
+couch-scroll-10	body	thing	1	0 0 0	-	-	frame=plum cushion=orchid	bench-2	-
+couch-scroll-11	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	cobalt	scroll-back-3-bead	-
+couch-scroll-11	arm	outline	0 0.615 0.845	-1.166 0.608 -0.042	-	0.03665	cobalt	couch-arm-tall	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 0.387	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 -0.472	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	arm	outline	0 0.615 0.845	1.166 0.608 -0.042	0 180 0	0.03665	cobalt	couch-arm-tall	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	1.3025 0.83 0.387	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	1.3025 0.83 -0.472	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	post	thing	1	-0.9975 0 -0.38	-	-	frame=cobalt trim=chalk	couch-post	2 1.995 0 0
+couch-scroll-11	leg	thing	1	-0.9975 0 0.295	-	-	frame=cobalt trim=chalk	couch-leg	2 1.995 0 0
+couch-scroll-11	body	thing	1	0 0 0	-	-	frame=cobalt cushion=sky	bench-3	-
+couch-scroll-12	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	moss	scroll-back-4-bead	-
+couch-scroll-12	arm	outline	0 0.615 0.845	-1.484 0.608 -0.042	-	0.03665	moss	couch-arm-tall	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	-1.62 0.83 0.387	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	-1.62 0.83 -0.472	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	arm	outline	0 0.615 0.845	1.484 0.608 -0.042	0 180 0	0.03665	moss	couch-arm-tall	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	1.62 0.83 0.387	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	1.62 0.83 -0.472	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	post	thing	1	-1.315 0 -0.38	-	-	frame=moss trim=cream	couch-post	2 2.63 0 0
+couch-scroll-12	leg	thing	1	-1.315 0 0.295	-	-	frame=moss trim=cream	couch-leg	2 2.63 0 0
+couch-scroll-12	body	thing	1	0 0 0	-	-	frame=moss cushion=leaf	bench-4	-
+couch-scroll-13	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	cream	scroll-back-1-bead	-
+couch-scroll-13	arm	outline	0 0.52 0.845	-0.519 0.56 -0.042	-	0.04393	cream	couch-arm-low	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 0.387	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 -0.472	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	arm	outline	0 0.52 0.845	0.519 0.56 -0.042	0 180 0	0.04393	cream	couch-arm-low	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	0.6475 0.74 0.387	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	0.6475 0.74 -0.472	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	post	thing	1	-0.3625 0 -0.38	-	-	frame=cream trim=amber	couch-post	2 0.725 0 0
+couch-scroll-13	leg	thing	1	-0.3625 0 0.295	-	-	frame=cream trim=amber	couch-leg	2 0.725 0 0
+couch-scroll-13	body	thing	1	0 0 0	-	-	frame=cream cushion=stone	bench-1	-
+couch-scroll-14	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	coal	scroll-back-2-bead	-
+couch-scroll-14	arm	outline	0 0.52 0.845	-0.836 0.56 -0.042	-	0.04393	coal	couch-arm-low	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	-0.965 0.74 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	-0.965 0.74 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	arm	outline	0 0.52 0.845	0.836 0.56 -0.042	0 180 0	0.04393	coal	couch-arm-low	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	0.965 0.74 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	0.965 0.74 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	post	thing	1	-0.68 0 -0.38	-	-	frame=coal trim=brass	couch-post	2 1.36 0 0
+couch-scroll-14	leg	thing	1	-0.68 0 0.295	-	-	frame=coal trim=brass	couch-leg	2 1.36 0 0
+couch-scroll-14	body	thing	1	0 0 0	-	-	frame=coal cushion=sand	bench-2	-
+couch-scroll-15	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	blossom	scroll-back-3-bead	-
+couch-scroll-15	arm	outline	0 0.52 0.845	-1.154 0.56 -0.042	-	0.04393	blossom	couch-arm-low	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	arm	outline	0 0.52 0.845	1.154 0.56 -0.042	0 180 0	0.04393	blossom	couch-arm-low	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	post	thing	1	-0.9975 0 -0.38	-	-	frame=blossom trim=pearl	couch-post	2 1.995 0 0
+couch-scroll-15	leg	thing	1	-0.9975 0 0.295	-	-	frame=blossom trim=pearl	couch-leg	2 1.995 0 0
+couch-scroll-15	body	thing	1	0 0 0	-	-	frame=blossom cushion=rose	bench-3	-
+couch-scroll-16	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	violet	scroll-back-4-bead	-
+couch-scroll-16	arm	outline	0 0.52 0.845	-1.471 0.56 -0.042	-	0.04393	violet	couch-arm-low	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	-1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	-1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	arm	outline	0 0.52 0.845	1.471 0.56 -0.042	0 180 0	0.04393	violet	couch-arm-low	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	post	thing	1	-1.315 0 -0.38	-	-	frame=violet trim=gold	couch-post	2 2.63 0 0
+couch-scroll-16	leg	thing	1	-1.315 0 0.295	-	-	frame=violet trim=gold	couch-leg	2 2.63 0 0
+couch-scroll-16	body	thing	1	0 0 0	-	-	frame=violet cushion=haze	bench-4	-

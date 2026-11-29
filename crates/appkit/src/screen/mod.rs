@@ -2,7 +2,8 @@
 //! place in appkit that names gpui; `pui` draws on a sheet and never
 //! learns what shows it. The window is opened as gpui's `hello_world`
 //! example opens one (`gpu/examples/hello_world.rs`), and gpui picks the
-//! system from the target: Windows, macOS, Linux or the web.
+//! system from the target: Windows, macOS, Linux, the web, or a phone
+//! (Android and iOS, `gpu/gpui_mobile`; its start is `phone.rs`).
 //!
 //! Where the app's theme gives the window a caption, on Windows the
 //! system's own title bar is left out and the caption stands in its
@@ -15,9 +16,12 @@
 
 pub mod album;
 pub mod errand;
+mod gauge;
 pub mod key;
+pub mod phone;
 pub(crate) mod play;
 mod source;
+mod tone;
 
 use std::borrow::Cow;
 use std::rc::Rc;
@@ -35,6 +39,11 @@ pub const HEIGHT: &str = "window.height";
 /// app's assets.
 pub const FACE: &str = "text.face";
 pub const FILE: &str = "text.file";
+/// How many thousandths of a second pass before a window that only
+/// waits is looked at again.
+pub const BEAT: &str = "screen.beat";
+/// The shortest a beat is, in thousandths of a second: a frame.
+const FRAME: u64 = 16;
 
 /// A stage in a window.
 pub struct PScreen {
@@ -44,6 +53,11 @@ pub struct PScreen {
     glass: Option<bool>,
     /// The pictures it has shown.
     album: album::Album,
+    /// Whether a look after the theme's beat was asked for and has not
+    /// come yet.
+    resting: bool,
+    /// How wide each line of text was set, kept from frame to frame.
+    gauge: gauge::Gauge,
 }
 
 impl PScreen {
@@ -72,8 +86,10 @@ impl PScreen {
 
     fn wheel(&mut self, event: &ScrollWheelEvent, window: &mut Window, cx: &mut Context<Self>) {
         let (at, by) = (event.position, event.delta.pixel_delta(window.line_height()));
-        self.stage.send(&PEvent::Scroll(PPoint::new(at.x.as_f32(), at.y.as_f32()), PPoint::new(by.x.as_f32(), by.y.as_f32())));
-        cx.notify();
+        // A turn that moves nothing, at the end of a list, draws nothing.
+        if self.stage.send(&PEvent::Scroll(PPoint::new(at.x.as_f32(), at.y.as_f32()), PPoint::new(by.x.as_f32(), by.y.as_f32()))) {
+            cx.notify();
+        }
     }
 
     fn key(&mut self, event: &KeyDownEvent, _: &mut Window, cx: &mut Context<Self>) {
@@ -91,6 +107,11 @@ impl Render for PScreen {
         let view = window.viewport_size();
         let size = PSize { width: view.width.as_f32(), height: view.height.as_f32() };
         let look = Rc::clone(self.stage.theme());
+        // A look on Auto follows the system's light and dark.
+        let dark = matches!(window.appearance(), gpui::WindowAppearance::Dark | gpui::WindowAppearance::VibrantDark);
+        if look.system(dark) {
+            window.request_animation_frame();
+        }
         // A look with a window of glass has the system blur what is
         // behind the window; the window is told when the look changes.
         let glass = PGlass::window(look.as_ref());
@@ -103,16 +124,47 @@ impl Render for PScreen {
         // What the parts asked for that only the system can do is done
         // now: every event that could ask is followed by a frame.
         self.stage.errand().into_iter().for_each(|deed| errand::run(deed, cx));
-        // While a view has more to come by itself, another frame follows.
-        if self.stage.tick() {
-            window.request_animation_frame();
+        // While a view has more to come by itself, another frame follows
+        // at once. One that only watches something outside is asked on
+        // the theme's beat whether that changed, and only then is the
+        // window drawn again: one such watch runs at a time.
+        match (self.stage.tick(), self.stage.beat() && !self.resting) {
+            (true, _) => window.request_animation_frame(),
+            (false, true) => {
+                self.resting = true;
+                self.stage.turned();
+                let pause = std::time::Duration::from_millis((look.size(BEAT).unwrap_or_default() as u64).max(FRAME));
+                cx.spawn(async move |screen, cx| {
+                    loop {
+                        cx.background_executor().timer(pause).await;
+                        let turned = screen.update(cx, |screen, cx| {
+                            let turned = screen.stage.turned();
+                            turned.then(|| {
+                                screen.resting = false;
+                                cx.notify();
+                            });
+                            turned
+                        });
+                        match turned {
+                            Ok(false) => {}
+                            _ => break,
+                        }
+                    }
+                })
+                .detach();
+            }
+            (false, false) => {}
         }
+        // On a phone the window runs under the camera's cutout: what it
+        // shows is laid under that, in points.
+        self.stage.inset(phone::inset() / window.scale_factor());
         self.stage.lay(size, PMode::of_width(size.width));
         let face = Type::of(look.as_ref());
-        let gauge = |text: &str| face.width(text, window);
+        let gauge = |text: &str| self.gauge.width(text, &face, look.as_ref(), window);
         let album = self.album.clone();
         let known = |name: &str| album.size(name).map(|(width, height)| PSize { width, height });
-        let mut sheet = PSheet::gauged(look.as_ref(), &gauge).sized(&known);
+        let tone = |name: &str, fit| album.tone(name, fit);
+        let mut sheet = PSheet::gauged(look.as_ref(), &gauge).sized(&known).toned(&tone);
         self.stage.draw(&mut sheet);
         let mark = sheet.mark;
         let paint = move |window: &mut Window, cx: &mut App| {
@@ -138,9 +190,11 @@ impl Render for PScreen {
             };
             div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).window_control_area(area)
         });
-        // And a hand where a press does something.
+        // And a hand where a press does something; where a part is
+        // resized from, the cursor for that.
         let hand = self.stage.hand().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_pointer());
-        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(grip)
+        let edge = self.stage.edge().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_col_resize());
+        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
     }
 }
 
@@ -176,12 +230,19 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
         added.and_then(Result::err).into_iter().for_each(|error| warn(&format!("the typeface could not be registered: {error:#}")));
         let bounds = Bounds::centered(None, size(px(look.size(WIDTH).unwrap_or_default()), px(look.size(HEIGHT).unwrap_or_default())), cx);
         let titlebar = TitlebarOptions { title: Some(stage.window.title.clone().into()), appears_transparent: bare, ..Default::default() };
-        let option = WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), titlebar: Some(titlebar), ..Default::default() };
+        // The window stays hidden until its first frame is drawn: shown at
+        // once, it stood on the screen while that frame was made, answering
+        // nothing, and Windows put a "not responding" ghost in its place,
+        // behind the window that started it, whose X did nothing.
+        let option = WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), titlebar: Some(titlebar), show: false, ..Default::default() };
         let opened = cx.open_window(option, move |window, cx| {
             cx.new(|cx| {
                 let focus = cx.focus_handle();
                 window.focus(&focus, cx);
-                PScreen { stage, focus, glass: None, album: album::Album::of(film) }
+                // Shown, and brought to the front, once the first frame is
+                // drawn (the platform runs this after the window is built).
+                window.activate_window();
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, gauge: gauge::Gauge::default() }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

@@ -17,34 +17,46 @@ fn step_1_it_opens_on_the_room_i_begin_in_with_my_rooms_beside_it() {
     assert_eq!(app.desk().open.borrow().as_str(), "lora");
     assert_eq!(part(&stage), ["title", "room", "status", "guide"]);
     let text = shown(&stage, &look);
-    // The room over the body, and beside the bar the places I joined.
-    assert!(["Lora Vale", "On the line", "Start", "Hosts", "Direct", "Phiace", "lobby", "Lounge", "Opal Atelier", "front-row"].iter().all(|line| text.contains(&line.to_string())), "{text:?}");
+    // The room over the body, and beside the bar the one place its room
+    // is in: the direct list, alone.
+    assert!(["Lora Vale", "On the line", "Start", "Hosts", "Direct"].iter().all(|line| text.contains(&line.to_string())), "{text:?}");
+    assert!(!["Phiace", "Opal Atelier"].iter().any(|line| text.contains(&line.to_string())), "{text:?}");
+    // A host's row of the bar shows that host, and only it.
+    assert!(app.desk().visit("phiace"));
+    let text = shown(&stage, &look);
+    assert!(["Phiace", "lobby", "Lounge"].iter().all(|line| text.contains(&line.to_string())) && !text.contains(&"Opal Atelier".to_string()), "{text:?}");
+    assert!(app.desk().visit("h_opal") && shown(&stage, &look).contains(&"front-row".to_string()));
 }
 
 #[test]
 fn step_3_a_press_on_a_room_in_the_bar_opens_it() {
     let (app, mut stage, look) = staged(DESK);
-    assert!(row(&mut stage, &look, "lobby"));
+    assert!(app.desk().visit("phiace") && row(&mut stage, &look, "lobby"));
     assert_eq!(app.desk().open.borrow().as_str(), "lobby");
     let text = shown(&stage, &look);
-    assert!(text.contains(&"Say hello, tell us what you are building.".to_string()), "{text:?}");
+    // Its topic is after its name, cut where the search field needs the room.
+    assert!(text.iter().any(|said| said.starts_with("Say hello, tell us")), "{text:?}");
     // Its line is the room's own.
     assert!(text.concat().contains(&format!("http://{AT}/call/phiogy/lobby")));
 }
 
 #[test]
-fn step_4_the_hosts_row_lists_every_place_and_a_press_on_one_opens_its_first_room() {
+fn step_4_the_hosts_row_lists_every_place_and_a_host_opened_goes_to_its_first_room() {
     let (app, mut stage, look) = staged(DESK);
     assert!(icon(&mut stage, &look, "globe"));
     assert_eq!(part(&stage), ["venue", "guide"]);
+    // A host opens in its drawer; Open there goes to its first room.
     assert!(press(&mut stage, &look, "The Swan Salon"));
+    assert_eq!(stage.window.modal(), Some("host"));
+    assert!(press(&mut stage, &look, app.desk().text.get("host.open")));
+    stage.lay(DESK, appkit::pui::core::PMode::of_width(DESK.width));
     assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("n_swan", vec!["title", "room", "status", "guide"]));
 }
 
 #[test]
 fn step_5_start_brings_me_back_to_the_room_i_begin_in() {
     let (app, mut stage, look) = staged(DESK);
-    assert!(row(&mut stage, &look, "lobby") && icon(&mut stage, &look, "globe"));
+    assert!(app.desk().visit("phiace") && row(&mut stage, &look, "lobby") && icon(&mut stage, &look, "globe"));
     assert!(row(&mut stage, &look, "Start"));
     assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lora", vec!["title", "room", "status", "guide"]));
 }
@@ -57,19 +69,20 @@ fn step_6_a_look_is_chosen_in_the_menu_and_phiogy_opens_the_way_i_left_it() {
     let open = |store: Option<PStore>| Phiogy::holding(Rc::new(Phiogy::look("")), site(), Phiogy::board(), Ok(AT.to_string()), store);
     let left = |app: &Phiogy| (app.desk().shade.name().to_string(), app.desk().open.borrow().clone());
     let app = open(Some(kept.clone()));
-    assert_eq!(left(&app), ("light".to_string(), "lora".to_string()));
+    // Phiogy opens in Glass, the default look.
+    assert_eq!(left(&app), ("glass".to_string(), "lora".to_string()));
     let mut stage = app.stage();
     stage.lay(DESK, PMode::of_width(DESK.width));
     let look = Rc::new(Phiogy::look(""));
     // The Menu row holds the looks; a room is opened from the Rooms row.
     assert!(icon(&mut stage, &look, "layout-grid") && row(&mut stage, &look, "Dark"));
-    assert!(icon(&mut stage, &look, "chat") && row(&mut stage, &look, "lobby"));
+    assert!(icon(&mut stage, &look, "chat") && app.desk().visit("phiace") && row(&mut stage, &look, "lobby"));
     assert_eq!(left(&app), ("dark".to_string(), "lobby".to_string()));
     // A look there is not, and a room there is not, change nothing.
-    assert!(!app.desk().dress("dusk") && !app.desk().show("nowhere"));
+    assert!(!app.desk().dress("no-such-look") && !app.desk().show("nowhere"));
     assert_eq!(left(&open(Some(kept))), ("dark".to_string(), "lobby".to_string()));
-    // Opened with nowhere to keep things, it is as it ships.
-    assert_eq!(left(&open(None)), ("light".to_string(), "lora".to_string()));
+    // Opened with nowhere to keep things, it is as it ships: in Glass.
+    assert_eq!(left(&open(None)), ("glass".to_string(), "lora".to_string()));
 }
 
 #[test]
@@ -79,7 +92,7 @@ fn step_7_my_profile_says_where_the_line_is_and_how_many_are_on_it() {
     opened(&mut lock(&app.desk().board), "phiogy/lobby", "peer-bbbbbbbb", 2);
     post(&mut lock(&app.desk().board), "phiogy/lobby", "guest_2", &joining("peer-bbbbbbbb", true)).unwrap();
     let said = fact::fact(app.desk());
-    assert_eq!((said.get("Line"), said.get("Rooms open"), said.get("In calls"), said.get("Hosts"), said.get("Look")), (AT, "2", "1", "4", "Light"));
+    assert_eq!((said.get("Line"), said.get("Rooms open"), said.get("In calls"), said.get("Hosts"), said.get("Look")), (AT, "2", "1", "4", "Glass"));
     assert_eq!(said.get("Kept in"), app.desk().text.get("fact.nowhere"));
     // Where its hosts and rooms were read from: here, nobody was asked.
     assert_eq!(said.get("Read from"), app.desk().text.get("fact.file"));
@@ -94,13 +107,15 @@ fn step_7_my_profile_says_where_the_line_is_and_how_many_are_on_it() {
 }
 
 #[test]
-fn step_8_in_a_hand_the_room_is_alone_and_the_rooms_row_draws_my_rooms_out() {
+fn step_8_in_a_hand_the_room_is_alone_and_the_caption_draws_my_rooms_out() {
     let (app, mut stage, look) = staged(HAND);
     assert_eq!(part(&stage), ["title", "room", "status"]);
-    assert!(icon(&mut stage, &look, "chat"));
+    // The caption's button draws the bar out, my rooms beside it.
+    assert!(icon(&mut stage, &look, "menu"));
     assert_eq!(part(&stage), ["guide"]);
-    assert!(press(&mut stage, &look, "lobby"));
-    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lobby", vec!["title", "room", "status"]));
+    // The Rooms row draws out the direct list; a press on one opens it.
+    assert!(press(&mut stage, &look, "Lora Vale"));
+    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lora", vec!["title", "room", "status"]));
 }
 
 #[test]
@@ -110,7 +125,9 @@ fn step_9_phiogy_s_mark_is_in_the_caption_over_the_bar_and_is_the_pin() {
     let (mark, room) = (pictured(&stage, &look, "phiogy").expect("the mark"), pictured(&stage, &look, "chat").expect("the Rooms row"));
     assert!(stage.frame().caption.contains(mark) && mark.y < room.y && mark.x == room.x, "{mark:?} {room:?}");
     // The mark and every icon of the bar under it stand on grounds of
-    // one size, and are drawn as large as each other.
+    // one size; each fills the share of its ground the theme says
+    // (`caption.mark`, `activity.icon`), the mark more than an icon, so
+    // that its two bars are seen.
     let ground = |stage: &appkit::pui::window::PStage, name: &str| {
         let mark = super::drawn(stage, &look);
         mark.windows(2).find_map(|pair| match (&pair[0], &pair[1]) {
@@ -119,8 +136,10 @@ fn step_9_phiogy_s_mark_is_in_the_caption_over_the_bar_and_is_the_pin() {
         })
     };
     let (own, row) = (ground(&stage, "phiogy").expect("the mark's ground"), ground(&stage, "chat").expect("a row's ground"));
-    assert_eq!(own, row);
-    assert!(own.0 > own.1.height);
+    let side = |token: &str| (own.0 * app.desk().size(token)).round();
+    let (large, small) = (side("caption.mark"), side("activity.icon"));
+    assert_eq!((own.0, own.1.width, own.1.height, row.1.width), (row.0, large, large, small));
+    assert!(own.0 > large && large > small && small > app.desk().size("icon.size"));
     // Its name is beside it, in one case, while the menu is shown.
     let named = |stage: &appkit::pui::window::PStage| shown(stage, &look).contains(&"phiogy".to_string());
     assert!(named(&stage) && !shown(&stage, &look).contains(&"Phiogy".to_string()));
@@ -194,10 +213,11 @@ fn step_44_the_hosts_i_am_in_stand_in_the_bar_each_with_its_mark() {
     };
     let chat = pictured(&stage, &look, "chat").expect("the Rooms row");
     let all = rows(&stage);
-    assert!(all >= 3 + 1 + 2, "the three rows that go somewhere, Menu, and two hosts: {all}");
+    assert!(all >= 4 + 1 + 2, "the four rows that go somewhere, Menu, and two hosts: {all}");
     // A press on a host's row goes to its first room, and marks it.
     let row = stage.theme().size("activity.row").unwrap_or_default();
-    let first = appkit::pui::core::PPoint::new(chat.x, chat.y + row * 3.0);
+    // Under Rooms: Hosts, Shops and the Library, then the first host.
+    let first = appkit::pui::core::PPoint::new(chat.x, chat.y + row * 4.0);
     assert!(stage.send(&PEvent::PointerDown(first)));
     assert_eq!(app.desk().open.borrow().as_str(), "lobby");
     assert_eq!(app.desk().place().iter().map(|row| row.on).collect::<Vec<_>>(), [true, false]);

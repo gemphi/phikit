@@ -1,0 +1,21 @@
+# The other way to the same faces (script/character/mannequin.py): the mannequin's plain head
+# with every feature put on it where the sketch has it, from the abstract to the detail, by
+# measure. The user, 29 November 2026: find the mannequin in the latest Blender files, create
+# the face on it, and always compare with the current way; both are based on the sketches and
+# the visual guides.
+#
+# `blend`: the place and name of the mannequin's file (only read). `body`: its mesh. `align`:
+# where its head is set to stand, to share the current faces' frame - the crown's height, the
+# chin's height and how far forward the face's front is (metres). `skin`: the colour both ways
+# are shown in (as seen). `nose`: how far the nose's tip, wings, base and bridge stand off the
+# head (mm). `lip`: how full the upper and lower lip are, as shares of each one's height.
+blend	reference	blend/MANNEQUIN-01-RIGGED-LS-LOOK-05.blend
+body	Female-Mannequin-Body-01.003
+align	1.7264	1.513	-0.103
+skin	#e5a5ab
+nose	14	2.5	5	1
+lip	0.30	0.40
+brow	#2b2320
+lash	#141012
+white	#f1eeea
+pupil	#0a0a0a

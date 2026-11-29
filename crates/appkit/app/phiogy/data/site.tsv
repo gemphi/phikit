@@ -118,6 +118,7 @@ shop.wear	wear
 shop.page	page
 shop.view	viewList
 shop.body	body
+shop.point	pointList
 shop.field	fieldList
 shop.swatch	swatch
 # A picture the person posts from this disk: how its key begins (the
@@ -138,3 +139,17 @@ with	with
 # The fact of a thing that is its colour, as the site calls it: the
 # same thing in its other colours is found by it.
 shop.colour	Colour
+# The web's icons that say only what kind a host is (a club is `users`),
+# apart by spaces. A host with one of these and no picture of its own
+# shows the letter its name begins with in the rail, so that no two
+# hosts wear the same mark.
+host.kind	users
+# A person's profile, as Phiegg has it (puikit app/phiogy/server.py
+# `profile`): what Phiegg counts of them (word and how many), the
+# pictures they posted, their clubs (each with how many hold it), and
+# whether Phiegg says they are who they say.
+person.count	count
+picture	picture
+club	club
+club.holder	holder
+verified	verified

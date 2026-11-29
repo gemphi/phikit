@@ -1,0 +1,81 @@
+Name	Phigal 01 D
+After	The model in the tweed dress and hat: wide cheekbones, open eyes, a narrow chin
+Made from	LS-FEMALE-MODEL-FACE-01.blend
+Height	175 cm
+Hair	strand
+Iris	#b07a2e
+Wearing	body, earring, dress, jacket, belt, necklace, shoe
+Rig	204 joints
+Parts	49, 146216 triangles
+Hat	worn
+brow.high	-16.886
+brow.in.high	14
+brow.out.high	-14
+brow.thin	0.6
+brow.tilt	13.175
+cheek.full	5
+cheek.width	0.93
+chin.long	-0.777
+chin.width	0.95
+ear.close	-3.5
+eye.apart	3.423
+eye.high	-0.657
+eye.in.high	2.739
+eye.size	0.7
+eye.tilt	-5
+eye.width	1.1
+face.long	1.076
+hair.l.long	0.972
+hair.l.swing	0.037
+hair.r.long	0.975
+hair.r.swing	0.161
+jaw.width	0.9
+lid.low	8
+lid.top	15.126
+lip.bow	-0.5
+lip.bow.at	8.5
+lip.bow.dip	0
+lip.bow.peak	0
+lip.full	0.7
+lip.low.high	-1.706
+lip.top.high	3.114
+mouth.corner	1.131
+mouth.high	-0.752
+mouth.width	1.047
+nose.long	0.949
+nose.tip	0.8
+nose.width	1.103
+width.1	1.2
+width.2	1.2
+width.3	1.2
+width.4	1.2
+width.5	1.168
+width.6	1.18
+width.7	1.2
+Face height	188.0 mm
+Face width	133.7 mm
+Cheekbone width	126.3 mm
+Jaw width	113.7 mm
+Jaw width at the mouth	78.1 mm
+Chin width	60.1 mm
+Chin height	39.0 mm
+Forehead height	43.0 mm
+Eye width	34.4 mm
+Eye opening	14.0 mm
+Eye tilt	7.0 deg
+Between the pupils	78.2 mm
+Between the eyes	46.2 mm
+Brow over the eye	3.3 mm
+Brow tilt	-10.6 deg
+Nose length	51.0 mm
+Nose width	37.5 mm
+Nose tip forward	9.5 mm
+Mouth width	57.5 mm
+Lips height	16.2 mm
+Lip to nose	16.6 mm
+Face width to height	0.71
+Jaw to cheekbone	0.90
+Eye gap to eye width	1.35
+Eye opening to width	0.41
+Mouth to nose width	1.53
+Nose length to face	0.27

@@ -1,0 +1,229 @@
+"""One face made of another: `data/character/control.tsv`'s controls move the bones of the face,
+and each mesh follows by its own weights, as it would if the rig were posed. The result is
+kept on the mesh as a shape key named after the character, beside the original."""
+import fnmatch
+import math
+import re
+
+from mathutils import Matrix, Vector
+
+import face
+import table
+
+ALONG = {'wide': 0, 'deep': 1, 'high': 2}
+
+
+def side(name):
+    """A bone's side: 1 the left, -1 the right, 0 the middle."""
+    found = re.search(r'\.([LR])(\.|$)', name)
+    return {'L': 1, 'R': -1}[found.group(1)] if found else 0
+
+
+def about(mark, name, s):
+    """The landmark a control works about, for a bone of that side: the left's as written, the right's its twin, the middle's on the middle."""
+    if name in ('middle', '-'):
+        return Vector((0.0, 0.0, 0.0))
+    p = face.point(mark, name)
+    if not s:
+        return p.copy()  # a bone of no side (a hair chain) works about the landmark as it is
+    return Vector((p.x * s, p.y, p.z))
+
+
+def change(does, along, value, centre, s):
+    """What one control does to a bone of a side, as a matrix."""
+    there, back = Matrix.Translation(centre), Matrix.Translation(-centre)
+    match does:
+        case 'scale':
+            factor = [1.0, 1.0, 1.0]
+            for word in along.split():
+                factor[ALONG[word]] = value
+            return there @ Matrix.Diagonal((*factor, 1.0)) @ back
+        case 'turn' if along == 'down':
+            return there @ Matrix.Rotation(math.radians(value), 4, 'X') @ back
+        case 'turn':
+            return there @ Matrix.Rotation(-math.radians(value) * s, 4, 'Y') @ back
+        case 'swing':
+            # In the face's plane, the same way for any side: a hair chain swung about its root.
+            return there @ Matrix.Rotation(math.radians(value), 4, 'Y') @ back
+        case 'move':
+            way = {'apart': Vector((s, 0, 0)), 'up': Vector((0, 0, 1)), 'out': Vector((0, -1, 0))}[along]
+            return Matrix.Translation(way * value / 1000)
+    raise ValueError(does)
+
+
+def shaped(base, value):
+    """A face's bones moved: each bone's matrix, and its landmarks where they now stand.
+    `base` the original's landmarks, `value` the character's figure for each control it sets."""
+    mark, moved = dict(base), {}
+    bone = sorted({name.split(':')[0] for name in base})
+    for key, does, along, centre, pattern in table.of(table.rows('control'), 'control'):
+        if key not in value:
+            continue
+        for name in bone:
+            if not any(fnmatch.fnmatchcase(name, p) for p in pattern.split()):
+                continue
+            s = side(name)
+            m = change(does, along, value[key], about(mark, centre, s), s)
+            moved[name] = m @ moved.get(name, Matrix.Identity(4))
+            for end in (':head', ':tail'):
+                mark[name + end] = m @ mark[name + end]
+    return moved, mark
+
+
+# The face's width, height by height (`profile` rows of control.tsv): each a control and the
+# height it sets the width at; between them the factor runs straight, beyond the first and the
+# last it eases back to 1 within 30 mm. Only the outline moves: a point's share of the factor
+# is its weight on bones that are no feature's (the rigger's own split of the face).
+FEATURE = ('lid', 'eye', 'lip', 'nose', 'brow', 'teeth', 'tongue', 'ear')
+_profile = []
+
+
+def profile_rows():
+    """The profile's controls and heights, lowest first; read once."""
+    if not _profile:
+        _profile.extend(sorted(((float(z), key) for key, z in table.of(table.rows('control'), 'profile'))))
+    return _profile
+
+
+def width(z, values):
+    """The width factor at a height."""
+    rows = profile_rows()
+    if not rows or not any(key in values for _, key in rows):
+        return 1.0
+    at = [(h, values.get(key, 1.0)) for h, key in rows]
+    if z <= at[0][0]:
+        return 1.0 + (at[0][1] - 1.0) * max(0.0, 1.0 - (at[0][0] - z) / 0.03)
+    if z >= at[-1][0]:
+        return 1.0 + (at[-1][1] - 1.0) * max(0.0, 1.0 - (z - at[-1][0]) / 0.03)
+    for (h0, f0), (h1, f1) in zip(at, at[1:]):
+        if h0 <= z <= h1:
+            return f0 + (f1 - f0) * (z - h0) / (h1 - h0)
+    return 1.0
+
+
+def outline_share(held):
+    """How much of a point is outline, not feature, by its weights (a dict or pairs)."""
+    pairs = held.items() if isinstance(held, dict) else held
+    pairs = list(pairs)
+    total = sum(w for _, w in pairs)
+    if not total:
+        return 1.0
+    return max(0.0, 1.0 - sum(w for b, w in pairs if b.startswith(FEATURE)) / total)
+
+
+def widened(point, held, values):
+    """A point (in the world) with the face's width profile put on it."""
+    share = outline_share(held)
+    if not share:
+        return point
+    f = width(point.z, values)
+    out = point.copy()
+    out.x *= 1.0 + (f - 1.0) * share
+    return out
+
+
+# The upper lip's bow (Cupid's bow): the rig has a bone only at the lip's middle and halfway
+# to the corner, so the M of two peaks and a dip between is made on the skin itself, along
+# the modeller's lip border (the seam loop): `lip.bow.peak` raises the border at the two peaks
+# (mm), `lip.bow.dip` lowers it at the middle (mm), `lip.bow.at` is how far out the peaks are
+# (mm). A point moves by how near it is to the border, nothing below the mouth line.
+_lip = {}
+
+
+def lip_border(skin):
+    """The upper lip's border at rest, by distance from the middle ((|x|, z) pairs, sorted), and
+    the mouth line's height (the corners'), from the seam loop round the lips; read once."""
+    if 'upper' not in _lip:
+        world = skin.matrix_world
+        loop = {v for e in skin.data.edges if e.use_seam for v in e.vertices}
+        ring = [world @ skin.data.vertices[v].co for v in loop]
+        corner = sum(p.z for p in sorted(ring, key=lambda p: -abs(p.x))[:2]) / 2
+        upper = sorted((abs(p.x), p.z) for p in ring if p.z > corner + 0.0005)
+        _lip.update(upper=upper, line=corner, corner=max(abs(p.x) for p in ring))
+    return _lip
+
+
+def bowed(rest, point, values):
+    """A point with the lip's bow put on it, judged by where it stood at rest."""
+    peak, dip = values.get('lip.bow.peak', 0.0), values.get('lip.bow.dip', 0.0)
+    if (not peak and not dip) or 'upper' not in _lip or abs(rest.x) > _lip['corner'] + 0.002:
+        return point
+    upper, line = _lip['upper'], _lip['line']
+    xs = [x for x, _ in upper]
+    border = upper[0][1] if abs(rest.x) <= xs[0] else upper[-1][1] if abs(rest.x) >= xs[-1] else next(
+        z0 + (z1 - z0) * (abs(rest.x) - x0) / (x1 - x0) for (x0, z0), (x1, z1) in zip(upper, upper[1:]) if x0 <= abs(rest.x) <= x1)
+    if rest.z <= line:
+        return point
+    ease = lambda a, b, v: 0.0 if v <= a else 1.0 if v >= b else ((v - a) / (b - a)) ** 2 * (3 - 2 * (v - a) / (b - a))
+    near = ease(line, border, rest.z) if rest.z <= border else 1.0 - ease(border, border + 0.004, rest.z)
+    if not near:
+        return point
+    at = values.get('lip.bow.at', 8.5) / 1000
+    bell = lambda d, w: math.exp(-(d / w) ** 2)
+    out = point.copy()
+    out.z += near * (peak * bell(abs(rest.x) - at, 0.0035) - dip * bell(rest.x, 0.003)) / 1000
+    return out
+
+
+def clear_of_eyes(skin, eyes, name, margin=0.0008):
+    """Lids slide over the eyeball; they never pass into it. After a character's face is
+    keyed, every point of its skin shape that has gone inside an eyeball (the iris bulges in
+    front of the ball) is pushed back out to `margin` off the eye's surface, along that
+    surface's normal. Returns how many points moved."""
+    from mathutils.bvhtree import BVHTree
+    key = skin.data.shape_keys.key_blocks.get(name) if skin.data.shape_keys else None
+    if key is None:
+        return 0
+    world, back = skin.matrix_world, skin.matrix_world.inverted()
+    moved = 0
+    for eye in eyes:
+        block = eye.data.shape_keys.key_blocks.get(name) if eye.data.shape_keys else None
+        points = [eye.matrix_world @ (block.data[v.index].co if block else v.co) for v in eye.data.vertices]
+        tree = BVHTree.FromPolygons(points, [list(f.vertices) for f in eye.data.polygons])
+        low = Vector([min(p[i] for p in points) for i in range(3)])
+        high = Vector([max(p[i] for p in points) for i in range(3)])
+        centre, reach = (low + high) / 2, (high - low).length / 2 + 0.004
+        for index, point in enumerate(key.data):
+            at = world @ point.co
+            if (at - centre).length > reach:
+                continue
+            hit, normal, _, _ = tree.find_nearest(at)
+            if hit is None:
+                continue
+            if normal.dot(hit - centre) < 0:
+                normal = -normal
+            depth = (at - hit).dot(normal)
+            if depth < margin:
+                point.co = back @ (hit + normal * margin)
+                moved += 1
+    return moved
+
+
+def keyed(part, name, moved, values=None):
+    """Keep a part's shape under those bones as a shape key of that name; say how far its furthest point went."""
+    if part.data.shape_keys is None:
+        part.shape_key_add(name='Basis', from_mix=False)
+    key = part.shape_key_add(name=name, from_mix=False)
+    group = {g.index: g.name.removeprefix('DEF-') for g in part.vertex_groups if g.name.startswith('DEF-')}
+    # The bones moved in the world; a part's points are in its own space.
+    world = part.matrix_world
+    moved = {bone: world.inverted() @ m @ world for bone, m in moved.items()}
+    furthest = 0.0
+    for vertex in part.data.vertices:
+        held = [(group[g.group], g.weight) for g in vertex.groups if g.group in group and g.weight > 0]
+        total = sum(w for _, w in held)
+        if not total:
+            continue
+        at = Vector((0.0, 0.0, 0.0))
+        for b, w in held:
+            at += (moved[b] @ vertex.co if b in moved else vertex.co) * (w / total)
+        if values:
+            at = widened(world @ at, held, values)
+            if part.name == 'skin':
+                at = bowed(world @ vertex.co, at, values)
+            at = world.inverted() @ at
+        if (at - vertex.co).length < 1e-9:
+            continue
+        furthest = max(furthest, (at - vertex.co).length)
+        key.data[vertex.index].co = at
+    return furthest

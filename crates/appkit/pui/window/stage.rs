@@ -4,17 +4,19 @@
 //! bar, the tabs, an open modal's panel) and routes; the app's parts draw
 //! and answer. `stage/laid.rs` is what it says of itself.
 
+mod float;
+mod hold;
 mod laid;
+
+pub use hold::KEEP;
 
 use std::rc::Rc;
 
 use super::{PActivity, PBar, PCaption, PDeed, PFrame, PHost, PLevel, PModal, PPanel, PProfile, PRail, PSet, PSlot, PTab, PWindow, PWish};
 use crate::pui::PApp;
+use crate::pui::block::{PMenu, PMenuSpot};
 use crate::pui::core::{PEvent, PMode, PPaint, PPoint, PRect, PSize, PView, send, show};
 use crate::theme::PTheme;
-
-/// The theme's token the window is filled with behind its parts.
-pub const FILL: &str = "window.fill";
 
 /// An app's window with the content of its parts built.
 pub struct PStage {
@@ -46,6 +48,10 @@ pub struct PStage {
     /// where the pointer is.
     spot: Vec<(PRect, PDeed)>,
     over: Option<PPoint>,
+    /// The part that holds the pointer, while one does, and the edge of
+    /// the bar's menu, which the stage itself is dragged by (stage/hold.rs).
+    holder: Option<String>,
+    menu_edge: crate::pui::layout::PSplit,
     /// Where the button is held down, while it is; and how the modal
     /// that is open, and the one that is going, slide.
     down: Option<PPoint>,
@@ -58,6 +64,14 @@ pub struct PStage {
     home: Option<String>,
     /// The part that has the keys now: the last one pressed.
     focus: Option<String>,
+    /// Where the parts said a press does something when last drawn.
+    drawn: std::cell::RefCell<Vec<PRect>>,
+    /// The menu a part floats, as drawn last: whose, where it stands, and
+    /// where a press on each of its rows is (`PView::float`).
+    floated: std::cell::RefCell<Option<(String, PRect, Vec<PMenuSpot>)>>,
+    /// How far down the screen the system keeps for itself (a phone's
+    /// cutout): the frame is laid under it (`PFrame::lowered`).
+    inset: f32,
 }
 
 impl PStage {
@@ -78,7 +92,7 @@ impl PStage {
         let content = part.chain(modal).filter_map(built).collect();
         let home = Some(app.focus().to_string()).filter(|part| !part.is_empty());
         let (frame, size, focus) = (PFrame::default(), PSize::default(), home.clone());
-        let mut stage = PStage { window: app.open(), theme: app.theme(), host: app.host().clone(), modal: app.modal().clone(), content, activity: app.activity().with(&user), rail: app.rail(), caption: PCaption::default(), tab: PTab, tabbed: app.tab(), front: app.front().to_string(), side: app.side().to_string(), wish: app.wish(), errand: Vec::new(), frame, slot: Vec::new(), spot: Vec::new(), over: None, down: None, slide: laid::PSlide::default(), panel: None, size, mode: PMode::Desktop, home, focus };
+        let mut stage = PStage { window: app.open(), theme: app.theme(), host: app.host().clone(), modal: app.modal().clone(), content, activity: app.activity().with(&user), rail: app.rail(), caption: PCaption::default(), tab: PTab, tabbed: app.tab(), front: app.front().to_string(), side: app.side().to_string(), wish: app.wish(), errand: Vec::new(), frame, slot: Vec::new(), spot: Vec::new(), over: None, holder: None, menu_edge: crate::pui::layout::PSplit::default(), down: None, slide: laid::PSlide::default(), panel: None, size, mode: PMode::Desktop, home, focus, drawn: std::cell::RefCell::default(), floated: std::cell::RefCell::default(), inset: 0.0 };
         let pick = stage.activity.first(&stage.window).to_string();
         stage.window.choose(&pick);
         stage.face();
@@ -92,17 +106,39 @@ impl PStage {
         }
     }
 
+    /// How far down the screen the system keeps for itself: what the
+    /// window lays out starts under it. `true` when that changed.
+    pub fn inset(&mut self, top: f32) -> bool {
+        std::mem::replace(&mut self.inset, top) != top
+    }
+
     /// Lay the window out for a size and a mode: its frame, the parts of
     /// the space shown, the open modal. Every view is given its rectangle.
     pub fn lay(&mut self, size: PSize, mode: PMode) {
         let theme = Rc::clone(&self.theme);
         let tabbed = self.tabbed && self.window.space.len() > 1;
         (self.size, self.mode) = (size, mode);
+        // What was drawn is let go: laid out anew, the parts are asked.
+        self.drawn.borrow_mut().clear();
         self.fresh();
         let lying = mode == PMode::Mobile;
         let (thick, menu) = (self.activity.thick(theme.as_ref()), self.activity.wide(&self.window, lying, theme.as_ref()));
-        self.frame = PFrame::of(size, mode, theme.as_ref(), thick, menu, tabbed);
-        let body = self.frame.body;
+        self.frame = PFrame::of(size, mode, theme.as_ref(), thick, menu, tabbed).lowered(self.inset);
+        // A hand's drawer (under a caption) is drawn out or away.
+        self.activity.hand = self.frame.hand;
+        let drawn = !self.frame.hand || self.window.drawer();
+        // A modal's panel is laid in the room under the caption; a docked
+        // drawer leaves the page the room left of it, and the page is
+        // laid out anew in that room.
+        let caption = self.frame.caption.origin.y + self.frame.caption.size.height;
+        let (top, under) = (caption, PSize { width: size.width, height: size.height - caption });
+        let known = |name: &str| self.modal.find(name).map(|modal| (modal.shape, modal.bare, modal.docked)).unwrap_or_default();
+        self.panel = self.window.modal().map(|name| PPanel::of(under, known(name).0, self.window.wide(), lying, theme.as_ref()).bared(known(name).1).docked(known(name).2 && !lying).lower(top));
+        let mut body = self.frame.body;
+        if let Some(panel) = self.panel.filter(|panel| panel.docked) {
+            let gap = theme.size(super::panel::MARGIN).unwrap_or_default();
+            body.size.width = (panel.rect.origin.x - gap - body.origin.x).max(0.0).min(body.size.width);
+        }
         let place = self.window.place(body.size, mode);
         let laid = place.iter().filter_map(|place| Some(self.host.find(&place.host)?.lay(place.rect.moved(body.origin), theme.as_ref())));
         self.slot = laid.flatten().collect();
@@ -113,17 +149,17 @@ impl PStage {
             true => self.host.find(&self.side).map(|host| host.lay(room, theme.as_ref())).unwrap_or_default(),
             false => Vec::new(),
         };
-        match lying && menu > 0.0 {
+        // A hand's drawer drawn out takes the body's place, menu or none.
+        match lying && (menu > 0.0 || (self.frame.hand && drawn)) {
             true => self.slot = beside,
             false => self.slot.extend(beside),
         }
-        self.spot = self.activity.spot(self.frame.activity, self.frame.menu, &self.window, theme.as_ref());
+        self.spot = match drawn {
+            true => self.activity.spot(self.frame.activity, self.frame.menu, &self.window, theme.as_ref()),
+            false => Vec::new(),
+        };
         self.spot.extend(self.tab.spot(self.frame.tab, &self.window, theme.as_ref()).into_iter().filter(|_| tabbed));
         self.spot.extend(self.caption.spot(&self.frame, &self.activity, theme.as_ref()));
-        // A modal's panel is laid in the room under the caption.
-        let (top, under) = (self.frame.caption.size.height, PSize { width: size.width, height: size.height - self.frame.caption.size.height });
-        let known = |name: &str| self.modal.find(name).map(|modal| (modal.shape, modal.bare)).unwrap_or_default();
-        self.panel = self.window.modal().map(|name| PPanel::of(under, known(name).0, self.window.wide(), lying, theme.as_ref()).bared(known(name).1).lower(top));
         let over = self.panel.iter().filter_map(|panel| Some((self.window.modal()?.to_string(), panel.body)));
         let frame: Vec<(String, PRect)> = self.slot.iter().map(|slot| (slot.part.clone(), slot.rect)).chain(over).collect();
         for (name, rect) in frame {
@@ -135,25 +171,52 @@ impl PStage {
     /// Draw the window: its ground, the tabs, the bar and the caption,
     /// every part that is shown, and over them the modal that is open.
     pub fn draw(&self, paint: &mut dyn PPaint) {
-        let ground = paint.color(FILL);
-        paint.fill(PRect { origin: PPoint::default(), size: self.size }, ground);
+        // The window's ground: one colour, or a coloured look's sweep.
+        crate::pui::core::light::ground(paint, PRect { origin: PPoint::default(), size: self.size });
         if self.tabbed && self.window.space.len() > 1 {
             self.tab.draw(self.frame.tab, &self.window, paint);
         }
-        if !self.activity.is_empty() {
+        // A hand's drawer only while it is drawn out.
+        if !self.activity.is_empty() && (!self.frame.hand || self.window.drawer()) {
             self.activity.draw(self.frame.activity, self.frame.menu, &self.window, self.over, paint);
         }
         self.caption.draw(&self.frame, &self.activity, &self.window, paint);
         // A part draws inside its own rectangle and nowhere else, on a
         // ground of its own where it stands in the body.
         for (slot, view) in self.slot.iter().filter_map(|slot| Some((slot, self.view(&slot.part)?))) {
-            self.ground(slot.rect, paint);
+            self.ground(slot.rect, &slot.region, paint);
             paint.clip(slot.rect);
             show(view, paint, PPoint::default());
             paint.unclip();
         }
+        // A menu a part floats, over everything, beside its control.
+        let floated = self.slot.iter().find_map(|slot| Some((slot.part.clone(), self.view(&slot.part)?.float()?)));
+        // Inside the window, half a gap clear of its edges.
+        let clear = paint.size(crate::pui::block::GAP) / 2.0;
+        let window = PRect::new(clear, clear, (self.size.width - clear * 2.0).max(0.0), (self.size.height - clear * 2.0).max(0.0));
+        *self.floated.borrow_mut() = floated.map(|(part, (at, row))| {
+            let place = row.place(&*paint, at, window);
+            let spot = row.draw(paint, place);
+            (part, PRect { origin: place, size: row.size(&*paint) }, spot)
+        });
+        let under = paint.pressed().len();
         self.sheet(paint);
+        // What can be pressed is what was just drawn: what the kit's
+        // blocks said as they were drawn (with a modal open, only those
+        // drawn over it), and what each part says of itself. Kept, so
+        // that a move of the pointer need not ask every part again.
+        let said = paint.pressed();
+        let said = match self.window.modal().filter(|_| !self.docked()) {
+            Some(_) => said.get(under..).map(<[PRect]>::to_vec).unwrap_or_default(),
+            None => said,
+        };
+        *self.drawn.borrow_mut() = self.pressed().into_iter().chain(said).collect();
         self.glow(paint);
+    }
+
+    /// Whether the modal open is a drawer docked beside the page.
+    pub fn docked(&self) -> bool {
+        self.panel.is_some_and(|panel| panel.docked)
     }
 
     /// The view of a part or a modal, if it shows something.
@@ -166,14 +229,34 @@ impl PStage {
     /// content's, and Escape closes it. Otherwise an event goes to the
     /// parts (`pass`). `true` when it was handled.
     pub fn send(&mut self, event: &PEvent) -> bool {
+        if let Some(taken) = self.floating(event) {
+            return taken;
+        }
+        if let Some(taken) = self.menu_drag(event) {
+            return taken;
+        }
         let deed = match (event, self.panel) {
-            (PEvent::PointerDown(at), Some(panel)) => panel.deed(*at),
+            (PEvent::PointerDown(at), Some(panel)) => panel.deed(*at).or_else(|| self.spot.iter().find(|(rect, _)| panel.beside(*at) && rect.contains(*at)).map(|(_, deed)| deed.clone())),
             (PEvent::PointerDown(at), None) => self.spot.iter().find(|(rect, _)| rect.contains(*at)).map(|(_, deed)| deed.clone()),
             (PEvent::KeyDown(PEvent::ESCAPE), Some(_)) => Some(PDeed::Close),
             _ => None,
         };
+        // Beside a docked drawer an event is the page's, and so are the
+        // keys once the page was pressed.
+        let beside = match (event.at(), self.panel) {
+            (Some(at), Some(panel)) => panel.beside(at),
+            (None, Some(_)) => self.docked() && self.focus.as_deref() != self.window.modal(),
+            _ => false,
+        };
+        if let (PEvent::PointerDown(_), false, true) = (event, beside, self.docked()) {
+            self.focus = self.window.modal().map(str::to_string);
+        }
+        // What the person does cannot put away a modal the app made a must.
+        let must = self.window.modal().is_some_and(|name| self.modal.find(name).is_some_and(|modal| modal.must));
+        let deed = deed.filter(|deed| !(must && *deed == PDeed::Close));
         let handled = match (deed, self.window.modal().map(str::to_string)) {
             (Some(deed), _) => self.act(&deed),
+            (None, Some(_)) if beside => self.pass(event),
             (None, Some(modal)) => self.give(&modal, event),
             (None, None) => self.pass(event),
         };
@@ -213,6 +296,10 @@ impl PStage {
         if let PDeed::Show(_) = deed {
             self.face();
         }
+        // A drawer docked beside a page is about that page: another page, and it is put away.
+        if matches!(deed, PDeed::Show(_) | PDeed::Front(_) | PDeed::Pick(_)) && self.docked() {
+            self.window.apply(&PDeed::Close);
+        }
         self.lay(self.size, self.mode);
         done
     }
@@ -223,6 +310,9 @@ impl PStage {
     /// the others, each only if it is shown, until one takes it. Before
     /// the window was laid out none is shown, and the first two are asked.
     fn pass(&mut self, event: &PEvent) -> bool {
+        if let Some(taken) = self.held_on(event) {
+            return taken;
+        }
         let Some(at) = event.at() else {
             let named = [self.focus.clone(), self.home.clone()].into_iter().flatten();
             let shown = named.chain(self.slot.iter().map(|slot| slot.part.clone())).filter(|part| self.slot.is_empty() || self.slot.iter().any(|slot| slot.part == *part));
@@ -234,7 +324,11 @@ impl PStage {
         if let (PEvent::PointerDown(_), Some(part)) = (event, &under) {
             self.focus = Some(part.clone());
         }
-        under.is_some_and(|part| self.give(&part, event))
+        let taken = under.as_ref().is_some_and(|part| self.give(part, event));
+        if let (PEvent::PointerDown(_), Some(part)) = (event, &under) {
+            self.hold(part);
+        }
+        taken
     }
 
     fn give(&mut self, name: &str, event: &PEvent) -> bool {

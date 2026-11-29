@@ -34,6 +34,16 @@ p.wide	1.054	round
 p.high	1	tall
 p.corner	0.52	round
 p.corner.low	0.33	round
+# Other marks, the same p with a smaller chin: the bottom right of its
+# bowl as round as this, as a mannequin's side turns tighter than its
+# shoulder. Each `chin` row is one mark in asset/icon, named after the
+# row with its dots as dashes (`chin.mid` is phiogy-chin-mid.svg). Of
+# the chins tried on 29 November 2026 the user kept this one; the rest
+# are in _temp/phiogy-icon-options-2026-11-29.
+chin.mid	0.22	round
+# The mark whose bowl is cut each other way data/logo-inside.tsv names,
+# each written as asset/icon/phiogy-<chin>-<way>.svg.
+inside	chin.mid
 # Its two left corners are round too: the top left, and the stem's
 # foot at the left (the heel). The picture's own file cuts them square;
 # the user saw it in the conversation with its corners round, chose
@@ -64,11 +74,14 @@ p.bar.corner	0.4	stem
 # The short bar beside it: how far apart, how wide, where it starts
 # under the bowl's top, how high; its round corners are half its width.
 p.gap	0.85	thin
-p.dot.wide	0.58	stem
+# Two thirds as wide as the long bar (0.88 of a stem): the user's word
+# on 23 November 2026. The picture's own was 0.58.
+p.dot.wide	0.5867	stem
 p.dot.top	0.283	tall
-# Half as high as the long bar (1 to 2), as the user asked on 23
-# November 2026; the picture's own was 0.418 of the o's height, about
-# two thirds of the long bar. It keeps its top and is shorter at its foot.
+# Half as high as the long bar (2 to 1), so that the two are seen to
+# differ: the user's word on 23 November 2026, after two thirds (3 to
+# 2) had been tried that day. The picture's own was 0.418 of the o's
+# height. It keeps its top.
 p.dot.high	0.325	tall
 p.dot.corner	0.29	stem
 # In the mark's file a round corner is a true curve. Where the mark is
@@ -81,6 +94,7 @@ p.fine	2	one
 # many times as large it is drawn before it is brought down; the
 # sheet's own ground, ink and size of text.
 sheet.side	128	48	36	20
+sheet.across	8
 sheet.gap	16
 sheet.room	0.1
 sheet.fine	4

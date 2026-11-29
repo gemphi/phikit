@@ -7,24 +7,39 @@
 //!
 //! A page says what it holds as a list of items and what a press on each
 //! means; `Lister` lays them out, scrolls them, and says what was pressed.
+//!
+//! A page that begins with its picture (`Item::Hero`) stands as a video
+//! player does (the user, 25 November 2026): the picture stays; what can
+//! be done stands along its foot; a scroll brings the rest up from the
+//! foot, what can be done riding on it, no higher than the middle, and the
+//! rest scrolls on in the lower half. It never opens on the picture alone
+//! (the user, 28 November 2026): the rest already stands up far enough to
+//! show what the page is, its heading and the words under it, and the
+//! picture lies whole in the room above, so a window made larger shows all
+//! of it and cuts nothing of a face away.
 
 use std::cell::{Cell, RefCell};
 
+use appkit::pui::block::{PBand, PFacts, PRow};
+use appkit::pui::core::PLight;
 use appkit::pui::control::{PControl, PField, inside};
-use appkit::pui::core::{PFit, PLight, PPaint, PPoint, PRect, PView, figure, light, show};
+use appkit::pui::core::light::pane;
+use appkit::pui::core::{PFit, PPaint, PPoint, PRect, PView, show};
 use appkit::pui::layout::{PDry, PScroll, ground, wrap};
 
 mod item;
 
 pub use super::tool::grouped;
-pub use item::{Deed, Item, Seat};
-use super::{DIM, Desk, GAP, ICON, INK, LINE, RADIUS, ROW, fit, tool};
+pub use item::{Card, Deed, Item, Seat};
+use super::{DIM, Desk, GAP, INK, LINE, ROW, fit};
 
-/// The theme's tokens: how high a line of a list is, how large what
-/// stands at its head, and how far down a page begins.
+/// The theme's tokens: how high a line of a list is, and how far
+/// down a page begins. How large what leads a line is, is the kit's
+/// (`row.lead`).
 pub const HIGH: &str = "list.row";
-pub const MARK: &str = "list.mark";
 pub const TOP: &str = "list.top";
+/// How wide a card of a grid is at least: the kit's card.
+pub const CARD: &str = "card.width";
 
 /// Where a field of a page stands in itself: as wide as the page's
 /// column, as high as a row. The page puts it where its item is.
@@ -45,41 +60,49 @@ impl<A> Default for Lister<A> {
     }
 }
 
+/// A page that begins with its picture, as it stands now: the picture,
+/// where the rest's ground begins (no higher than the middle), how far
+/// the rest is scrolled inside the lower half, and how much of it stands
+/// up before any scroll.
+struct Stage {
+    key: String,
+    rise: f32,
+    inner: f32,
+    peek: f32,
+}
+
 impl<A: Clone> Lister<A> {
-    /// A pill with words in it, lit as `light` says.
-    fn pill(paint: &mut dyn PPaint, at: PPoint, said: &str, light: PLight) -> PRect {
-        let (gap, line, ink, radius) = (paint.size(GAP), paint.size(LINE), paint.color(INK), paint.size(RADIUS));
-        let rect = PRect::new(at.x, at.y, paint.measure(said) + gap, line + gap / 2.0);
-        light::label(paint, rect, radius, light, false, "");
-        paint.text(PPoint::new(at.x + gap / 2.0, at.y + gap / 4.0), said, ink);
-        rect
+    /// How a page that begins with its picture stands at the scroll.
+    fn stage(&self, paint: &dyn PPaint, origin: PPoint, frame: PRect, wide: f32, item: &[Item<A>]) -> Option<Stage> {
+        let Some(Item::Hero(key)) = item.first() else { return None };
+        let half = frame.size.height / 2.0;
+        let peek = Lister::<A>::peek(paint, wide, item).min(half);
+        let lift = self.scroll.get().at() + peek;
+        Some(Stage { key: key.clone(), rise: origin.y + frame.size.height - lift.min(half), inner: (lift - half).max(0.0), peek })
     }
 
-    /// What can be done, drawn so that the last ends at `end`, their
-    /// middle at its height; where the first begins.
+    /// How much of the rest stands up over the picture before any scroll:
+    /// the heading after the picture and the words under it, which say
+    /// what the page is.
+    fn peek(paint: &dyn PPaint, wide: f32, item: &[Item<A>]) -> f32 {
+        let gap = paint.size(GAP);
+        let said: f32 = item.iter().skip(1).take(2).map(|one| match one {
+            Item::Head(_) | Item::Top(..) => paint.size("head.line") + gap,
+            Item::Note(said) => wrap(said, wide, &|text| paint.measure(text)).len() as f32 * paint.size(LINE) + gap / 2.0,
+            _ => 0.0,
+        }).sum();
+        said + gap * 2.0
+    }
+
+    /// What can be done, the kit's group of pills, drawn so that it
+    /// ends at `end`, its middle at that height; where it begins.
     fn deeds(&self, paint: &mut dyn PPaint, end: PPoint, deed: &[Deed<A>], spot: &mut Vec<(PRect, A)>) -> f32 {
-        let (gap, line) = (paint.size(GAP), paint.size(LINE));
-        let mut right = end.x;
-        for one in deed.iter().rev() {
-            let light = match one.on {
-                true => PLight::Strong,
-                false => PLight::Rest,
-            };
-            let rect = match one.icon.is_empty() {
-                true => {
-                    let wide = paint.measure(&one.label) + gap;
-                    Self::pill(paint, PPoint::new(right - wide, end.y - (line + gap / 2.0) / 2.0), &one.label, light)
-                }
-                false => {
-                    let rect = PRect::new(right - line - gap / 2.0, end.y - (line + gap / 2.0) / 2.0, line + gap / 2.0, line + gap / 2.0);
-                    tool::button(paint, rect, &one.icon, Some(light));
-                    rect
-                }
-            };
-            spot.push((rect, one.act.clone()));
-            right = rect.origin.x - gap / 4.0;
-        }
-        right
+        let pill: Vec<(&str, &str, bool)> = deed.iter().map(Deed::pill).collect();
+        let high = pill.high(paint);
+        let rect = pill.draw_end(paint, PPoint::new(end.x, end.y - high / 2.0));
+        let begin = rect.first().map_or(end.x, |rect| rect.origin.x);
+        spot.extend(rect.into_iter().zip(deed.iter().map(|one| one.act.clone())));
+        begin - paint.size(GAP) / 4.0
     }
 
     /// Draw a page: its items down the column of `frame`, which is the
@@ -90,7 +113,23 @@ impl<A: Clone> Lister<A> {
     pub fn draw(&self, paint: &mut dyn PPaint, origin: PPoint, frame: PRect, desk: &Desk, item: &[Item<A>], field: &[&PField]) {
         let stand = self.pass(&mut PDry(&*paint), origin, frame, desk, item, field);
         let ((start, wide), gap) = (desk.column(frame.size.width), paint.size(GAP));
-        paint.clip(PRect { origin, size: frame.size });
+        let whole = PRect { origin, size: frame.size };
+        // The picture lies whole on the window's ground above what stands
+        // up of the rest; the rest stands on that ground over its lower part.
+        let room = match self.stage(&*paint, origin, frame, wide, item) {
+            Some(stage) => {
+                paint.clip(whole);
+                pane(paint, whole, 0.0, "");
+                let above = PRect::new(origin.x, origin.y, frame.size.width, frame.size.height - stage.peek);
+                paint.picture(&stage.key, above, 0.0, PFit::Whole);
+                let rest = PRect::new(origin.x, stage.rise, frame.size.width, (origin.y + frame.size.height - stage.rise).max(0.0));
+                pane(paint, rest, 0.0, "");
+                paint.unclip();
+                rest
+            }
+            None => whole,
+        };
+        paint.clip(room);
         let mut from = None;
         for index in 0..=item.len() {
             let head = item.get(index).is_none_or(|one| matches!(one, Item::Head(_) | Item::Top(..)));
@@ -109,14 +148,21 @@ impl<A: Clone> Lister<A> {
 
     /// Draw the items; where each begins, and where the last ends.
     fn pass(&self, paint: &mut dyn PPaint, origin: PPoint, frame: PRect, desk: &Desk, item: &[Item<A>], field: &[&PField]) -> Vec<f32> {
-        let (gap, line, row, high, mark) = (paint.size(GAP), paint.size(LINE), paint.size(ROW), paint.size(HIGH), paint.size(MARK));
-        let (ink, dim, icon) = (paint.color(INK), paint.color(DIM), paint.size(ICON));
+        let (gap, line, row, high) = (paint.size(GAP), paint.size(LINE), paint.size(ROW), paint.size(HIGH));
+        let (ink, dim) = (paint.color(INK), paint.color(DIM));
         let (start, wide) = desk.column(frame.size.width);
         let left = origin.x + start;
-        let begin = origin.y + paint.size(TOP) - self.scroll.get().at();
+        let stage = self.stage(&*paint, origin, frame, wide, item);
+        let whole = PRect { origin, size: frame.size };
+        let (begin, room) = match &stage {
+            Some(stage) => (stage.rise + gap - stage.inner, PRect::new(origin.x, stage.rise, frame.size.width, (origin.y + frame.size.height - stage.rise).max(0.0))),
+            None => (origin.y + paint.size(TOP) - self.scroll.get().at(), whole),
+        };
         let (mut top, mut spot, mut stand) = (begin, Vec::new(), Vec::new());
-        paint.clip(PRect { origin, size: frame.size });
-        for one in item {
+        // What can be done on a page with its picture rides over the rest.
+        let mut ride: &[Deed<A>] = &[];
+        paint.clip(room);
+        for (index, one) in item.iter().enumerate() {
             stand.push(top);
             match one {
                 Item::Head(said) => {
@@ -126,7 +172,10 @@ impl<A: Clone> Lister<A> {
                 Item::Top(said, deed) => {
                     let high = paint.size("head.line");
                     paint.head(PPoint::new(left, top + gap / 2.0), said, ink);
-                    self.deeds(paint, PPoint::new(left + wide, top + gap / 2.0 + high / 2.0), deed, &mut spot);
+                    match (stage.is_some() && ride.is_empty(), deed.is_empty()) {
+                        (true, false) => ride = deed,
+                        _ => _ = self.deeds(paint, PPoint::new(left + wide, top + gap / 2.0 + high / 2.0), deed, &mut spot),
+                    }
                     top += high + gap;
                 }
                 Item::Note(said) => {
@@ -136,14 +185,16 @@ impl<A: Clone> Lister<A> {
                     }
                     top += gap / 2.0;
                 }
-                Item::Sum(name, sum) => {
-                    // What it is a sum of at the left; the sum at the
-                    // right, on its ground.
-                    let size = figure::size(paint, sum);
-                    let middle = top + size.height / 2.0;
-                    paint.text(PPoint::new(left, middle - line / 2.0), &fit(name, wide - size.width - gap, paint), dim);
-                    figure::end(paint, PPoint::new(left + wide, middle), sum, false);
-                    top += size.height + gap / 4.0;
+                // Sums one after another are one table of the kit's: what
+                // each is a sum of in the left half, the sum in the right
+                // half on its ground. The first of them draws them all.
+                Item::Sum(..) if index > 0 && matches!(item[index - 1], Item::Sum(..)) => {}
+                Item::Sum(..) => {
+                    let run: Vec<(String, String)> = item[index..].iter().map_while(|one| match one {
+                        Item::Sum(name, sum) => Some((name.clone(), sum.clone())),
+                        _ => None,
+                    }).collect();
+                    top = run.table(paint, PPoint::new(left, top), wide) + gap / 2.0;
                 }
                 Item::Field(index, hint, act) => {
                     let rect = PRect::new(left, top, wide, row);
@@ -157,55 +208,63 @@ impl<A: Clone> Lister<A> {
                     top += row + gap / 2.0;
                 }
                 Item::Tabs(tab) => {
-                    let mut across = left;
-                    for one in tab {
-                        let light = match one.on {
-                            true => PLight::Strong,
-                            false => PLight::Soft,
-                        };
-                        let rect = Self::pill(paint, PPoint::new(across, top), &one.label, light);
-                        spot.push((rect, one.act.clone()));
-                        across += rect.size.width + gap / 4.0;
+                    // As many on a line as the page is wide, the rest on
+                    // the lines under it.
+                    let pill: Vec<(&str, &str, bool)> = tab.iter().map(Deed::pill).collect();
+                    let (rect, high) = pill.draw_lines(paint, PPoint::new(left, top), wide);
+                    spot.extend(rect.into_iter().zip(tab.iter().map(|one| one.act.clone())));
+                    top += high + gap / 2.0;
+                }
+                // The first, the page's own picture, fills the page (`draw`).
+                Item::Hero(_) if index == 0 => {}
+                Item::Hero(key) => {
+                    // Further down: as wide as the page, sixteen to nine, filled.
+                    let rect = PRect::new(left, top, wide, wide * 9.0 / 16.0);
+                    paint.picture(key, rect, paint.size(super::RADIUS), PFit::Cover);
+                    top += rect.size.height + gap;
+                }
+                Item::Grid(card) => {
+                    // As many across as fit, sharing the width; each the
+                    // kit's tile, its picture square over its words.
+                    let across = ((wide + gap / 2.0) / (paint.size(CARD).max(1.0) + gap / 2.0)).floor().max(1.0) as usize;
+                    let side = (wide - (across - 1) as f32 * gap / 2.0) / across as f32;
+                    let tall = side + line * 2.0 + gap * 1.5;
+                    for (index, one) in card.iter().enumerate() {
+                        let rect = PRect::new(left + (index % across) as f32 * (side + gap / 2.0), top + (index / across) as f32 * (tall + gap / 2.0), side, tall);
+                        (one.seat.lead(), one.title.as_str(), one.sub.as_str()).tile(paint, rect, PLight::Soft);
+                        one.act.iter().for_each(|act| spot.push((rect, act.clone())));
                     }
-                    top += line + gap;
+                    top += card.len().div_ceil(across) as f32 * (tall + gap / 2.0) + gap / 2.0;
                 }
                 Item::Line(seat, title, sub, open, deed) => {
+                    // The kit's row, with what can be done at its end.
                     let rect = PRect::new(left, top, wide, high);
                     open.iter().for_each(|act| spot.push((rect, act.clone())));
-                    let place = PRect::new(left, rect.center().y - mark / 2.0, mark, mark);
-                    let radius = paint.size(RADIUS);
-                    match seat {
-                        Seat::None => {}
-                        Seat::Face(face) => paint.picture(&face.sheet, place, mark / 2.0, PFit::Cell { column: face.column, index: face.index }),
-                        Seat::Icon(name) => paint.icon(name, PRect::new(place.center().x - icon / 2.0, place.center().y - icon / 2.0, icon, icon), ink),
-                        Seat::Picture(key) => paint.picture(key, place, radius, PFit::Whole),
-                    }
-                    let beside = match seat {
-                        Seat::None => left,
-                        _ => left + mark + gap / 2.0,
-                    };
                     let end = self.deeds(paint, PPoint::new(left + wide, rect.center().y), deed, &mut spot);
-                    let room = (end - beside - gap / 2.0).max(0.0);
-                    let both = !sub.is_empty();
-                    let up = match both {
-                        true => line,
-                        false => line / 2.0,
-                    };
-                    paint.text(PPoint::new(beside, rect.center().y - up), &fit(title, room, paint), ink);
-                    if both {
-                        paint.text(PPoint::new(beside, rect.center().y), &fit(sub, room, paint), dim);
-                    }
+                    (seat.lead(), title.as_str(), sub.as_str()).row(paint, rect, left + wide - end);
                     top += high;
                 }
             }
         }
         paint.unclip();
+        // What is out of sight is no place to press.
+        spot.retain(|(rect, _)| room.contains(rect.center()));
         let mut scroll = self.scroll.get();
-        scroll.fit(top - begin + paint.size(TOP) + gap, frame.size.height);
+        match &stage {
+            // The rest rises to the middle, then scrolls on inside the lower half.
+            Some(stage) => {
+                let half = frame.size.height / 2.0;
+                let long = top - (stage.rise + gap - stage.inner) + gap;
+                scroll.fit(half - stage.peek + (long - half).max(0.0) + frame.size.height, frame.size.height);
+                if !ride.is_empty() {
+                    let high = ride.iter().map(Deed::pill).collect::<Vec<_>>().high(paint);
+                    self.deeds(paint, PPoint::new(left + wide, stage.rise - gap / 2.0 - high / 2.0), ride, &mut spot);
+                }
+            }
+            None => scroll.fit(top - begin + paint.size(TOP) + gap, frame.size.height),
+        }
         self.scroll.set(scroll);
         self.origin.set(origin);
-        // What is out of sight is no place to press.
-        spot.retain(|(rect, _)| PRect { origin, size: frame.size }.contains(rect.center()));
         *self.spot.borrow_mut() = spot;
         stand.push(top);
         stand

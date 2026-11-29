@@ -5,7 +5,9 @@
 //! with somebody on its line says how many. A press on a room opens it;
 //! the word `start`, from a row of the menu, opens the room a person
 //! begins in; a look chosen in the menu or the profile is kept; and the
-//! word of a host's row of the bar goes to that host's first room.
+//! word of a host's row of the bar goes to that host's first room, and
+//! `direct`, the bar's Rooms row, to the direct list. Only one place is
+//! shown at a time: the one whose room is open (`tab.rs`, `sifted`).
 //! While the person is in a voice room, that room stands at its foot
 //! (`foot`), whichever page is open. Over its rows are its tabs (`tab`):
 //! Recent, Favorites, Older.
@@ -23,10 +25,15 @@ use appkit::pui::layout::PScroll;
 use super::{DIM, Desk, GAP, ICON, INK, LINE, RADIUS, ROW, Rung, fit};
 use crate::board::lock;
 
+/// The kit's token for the thin line a sub-channel hangs from.
+const RULE: &str = "line.ink";
+
 /// The word a row of the menu tells to open the room a person begins
 /// in; and the word before a look's name when one was chosen.
 pub const START: &str = "start";
 pub const LOOK: &str = "look ";
+/// What the profile tells, before all that is preferred.
+pub const PREFER: &str = "prefer ";
 
 /// A row of the guide: a place's heading, or one of its rooms.
 enum Row {
@@ -51,18 +58,30 @@ pub struct Guide {
     /// window.
     point: Cell<Option<PPoint>>,
     tab: RefCell<Vec<(PRect, String)>>,
+    /// How high the open host's banner stood when last drawn (none
+    /// without one).
+    banner: Cell<f32>,
 }
 
 impl Guide {
     pub fn new(desk: Desk) -> Guide {
-        Guide { frame: PRect::default(), foot: Foot::new(desk.clone()), desk, scroll: Cell::default(), origin: Cell::default(), over: Cell::default(), point: Cell::default(), tab: RefCell::default() }
+        Guide { frame: PRect::default(), foot: Foot::new(desk.clone()), desk, scroll: Cell::default(), origin: Cell::default(), over: Cell::default(), point: Cell::default(), tab: RefCell::default(), banner: Cell::default() }
     }
 
-    /// Every row, in order.
+    /// Every row, in order: each place's name, its categories, their
+    /// channels and, a step in, the channels' sub-channels.
     fn row(&self) -> Vec<Row> {
         let mut list = Vec::new();
+        let (chosen, unsifted) = (self.desk.tabs().1, self.desk.unsifted());
         for (label, rung) in self.desk.sifted() {
-            list.push(Row::Head(label));
+            // The banner says the host's name already.
+            if !self.named() {
+                list.push(Row::Head(label));
+            }
+            // The tab keeps none of them: it says so over them all.
+            if unsifted {
+                list.push(Row::Under(self.desk.text.get(&format!("guide.none.{chosen}")).to_string()));
+            }
             let mut under = String::new();
             for rung in rung {
                 if rung.head != under {
@@ -86,17 +105,8 @@ impl PDraw for Guide {
         self.origin.set(origin);
         self.foot.draw(paint, PRect { origin, size: self.frame.size });
         let chosen = self.desk.tabs().1;
-        let tab = self.tabs(&*paint, origin);
-        for (rect, name, said) in &tab {
-            let lit = match (*name == chosen, self.point.get().is_some_and(|at| rect.contains(at))) {
-                (true, _) => PLight::Strong,
-                (false, true) => PLight::Rest,
-                (false, false) => PLight::Soft,
-            };
-            light::label(paint, *rect, radius, lit, true, "");
-            paint.text(PPoint::new(rect.center().x - paint.measure(said) / 2.0, rect.center().y - line / 2.0), said, ink);
-        }
-        *self.tab.borrow_mut() = tab.into_iter().map(|(rect, name, _)| (rect, name)).collect();
+        let banner = self.banner(paint, origin);
+        *self.tab.borrow_mut() = self.tabs(paint, origin.plus(PPoint::new(0.0, banner)));
         let head = self.head();
         let origin = origin.plus(PPoint::new(0.0, head));
         let high = self.frame.size.height - self.foot.high() - head;
@@ -119,13 +129,14 @@ impl PDraw for Guide {
         // Only the rows the part has room for are drawn.
         let shown = |index: &usize| (*index + 1) as f32 * row > scroll.at() && *index as f32 * row < scroll.at() + high;
         // Each run of rooms under a heading is a group, on a ground of
-        // its own against the menu's; the open room is lit against that.
+        // its own lit from the right, against the column's (lit from the
+        // left); the open room is lit against that, from the left.
         let mut from = None;
         for index in 0..=list.len() {
             match (matches!(list.get(index), Some(Row::Room(_))), from) {
                 (true, None) => from = Some(index),
                 (false, Some(first)) => {
-                    light::label(paint, PRect::new(origin.x + gap / 4.0, origin.y + first as f32 * row, width - gap / 2.0, (index - first) as f32 * row), radius, PLight::Soft, false, "");
+                    light::label(paint, PRect::new(origin.x + gap / 4.0, origin.y + first as f32 * row, width - gap / 2.0, (index - first) as f32 * row), radius, PLight::Soft, true, "");
                     from = None;
                 }
                 _ => {}
@@ -139,13 +150,23 @@ impl PDraw for Guide {
                 Row::Room(plate) => {
                     // Against the group it stands in, as a menu's own
                     // row is; more softly under the pointer.
-                    let place = PRect::new(origin.x + gap / 2.0, top, width - gap, row);
+                    // A sub-channel stands an icon in for each step down,
+                    // a thin line coming to it from its channel.
+                    let indent = plate.depth as f32 * icon;
+                    if plate.depth > 0 {
+                        let (x, mid, rule) = (origin.x + gap + icon / 2.0 + indent - icon, top + row / 2.0, paint.color(RULE));
+                        // From under the icon of the row above to this row's middle.
+                        let from = top - (row - icon) / 2.0;
+                        paint.fill(PRect::new(x - 0.5, from, 1.0, mid - from), rule);
+                        paint.fill(PRect::new(x, mid - 0.5, icon / 2.0 + gap / 4.0, 1.0), rule);
+                    }
+                    let place = PRect::new(origin.x + gap / 2.0 + indent, top, width - gap - indent, row);
                     match (plate.id == *open, self.over.get() == Some(index)) {
-                        (true, _) => light::label(paint, place, radius, PLight::Rest, true, ""),
-                        (false, true) => light::label(paint, place, radius, PLight::Soft, true, ""),
+                        (true, _) => light::label(paint, place, radius, PLight::Rest, false, ""),
+                        (false, true) => light::label(paint, place, radius, PLight::Soft, false, ""),
                         (false, false) => {}
                     }
-                    let seat = PRect::new(origin.x + gap, top + (row - icon) / 2.0, icon, icon);
+                    let seat = PRect::new(origin.x + gap + indent, top + (row - icon) / 2.0, icon, icon);
                     match self.desk.site.face(&plate.with) {
                         Some(cell) => paint.picture(&cell.sheet, seat.inset(-gap / 8.0), icon, PFit::Cell { column: cell.column, index: cell.index }),
                         None => paint.icon(self.desk.icon(&plate.icon), seat, ink),
@@ -155,8 +176,8 @@ impl PDraw for Guide {
                     let count = held.iter().find(|(key, ..)| *key == self.desk.key(&plate.id)).map(|(_, _, line)| line.to_string()).or(waits).unwrap_or_default();
                     // The count stands on a ground of its own, which runs
                     // against the row's where the row is the open one.
-                    let room = width - gap * 3.0 - icon - figure::size(paint, &count).width;
-                    paint.text(PPoint::new(origin.x + gap * 1.5 + icon, top + down), &fit(&plate.label, room, paint), ink);
+                    let room = width - gap * 3.0 - icon - indent - figure::size(paint, &count).width;
+                    paint.text(PPoint::new(origin.x + gap * 1.5 + icon + indent, top + down), &fit(&plate.label, room, paint), ink);
                     figure::end(paint, PPoint::new(origin.x + width - gap, top + row / 2.0), &count, plate.id != *open);
                 }
             }
@@ -181,6 +202,7 @@ impl PView for Guide {
             // comes in this part's own measure.
             PEvent::PointerDown(at) if self.foot.press(at.plus(self.origin.get())) => return true,
             // A press on a tab chooses it, and the rows begin again.
+            PEvent::PointerDown(at) if self.press_banner(at) => return true,
             PEvent::PointerDown(at) if at.y < self.head() => {
                 let tab = self.tab.borrow().iter().find(|(rect, _)| rect.contains(at.plus(self.origin.get()))).cloned();
                 tab.iter().for_each(|(_, name)| self.desk.sift(name));
@@ -227,7 +249,15 @@ impl PView for Guide {
     fn tell(&mut self, word: &str) -> bool {
         match (word, word.strip_prefix(LOOK), word.strip_prefix(super::host::GO)) {
             (START, ..) => self.desk.show(&self.desk.site.start),
+            // The bar's Rooms row: the direct list, led by friends.
+            (super::page::DIRECT, ..) => self.desk.show(self.desk.page.id(super::page::FRIEND)),
             (_, Some(look), _) => self.desk.dress(look),
+            (_, _, _) if word.starts_with(PREFER) => self.desk.prefer(&word[PREFER.len()..]),
+            // What the window asks to be kept (a menu's width): among the person's choices.
+            (_, _, _) if word.starts_with(appkit::pui::window::KEEP) => word[appkit::pui::window::KEEP.len()..].split_once(' ').is_some_and(|(name, value)| {
+                self.desk.choice.put(name, value);
+                true
+            }),
             (_, _, Some(host)) => self.desk.visit(host),
             _ => false,
         }

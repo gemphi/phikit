@@ -9,7 +9,8 @@
 //! its content's, which has its own way out; Escape closes it still.
 
 use super::{PDeed, PShape};
-use crate::pui::core::light::pane;
+use crate::pui::core::light::{label, pane};
+use crate::pui::core::PLight;
 use crate::pui::core::{PPaint, PPoint, PRect, PSize};
 use crate::theme::PTheme;
 
@@ -28,6 +29,10 @@ pub const VEIL: &str = "modal.veil";
 pub const FILL: &str = "modal.fill";
 pub const ROUND: &str = "modal.radius";
 pub const HEAD: &str = "modal.head";
+/// A colour laid over the panel's glass, where the theme has one: a
+/// modal is read over what it floats on, so in a glass look it is less
+/// see-through than the window (`modal.tint`, with its own alpha).
+pub const TINT: &str = "modal.tint";
 /// How far a drawer and a sheet stay from the window's edges, how wide a
 /// drawer is, how much of the window's height a sheet takes, and the
 /// most a sheet is wide. Neither is ever wider than the window leaves.
@@ -52,6 +57,9 @@ pub struct PPanel {
     pub wide: bool,
     /// Whether it has no head: its body is all of it.
     pub bare: bool,
+    /// Whether it is a drawer docked beside the page: no veil, and a
+    /// press beside it is the page's.
+    pub docked: bool,
 }
 
 impl PPanel {
@@ -59,6 +67,12 @@ impl PPanel {
     pub fn lower(self, by: f32) -> PPanel {
         let down = |rect: PRect| rect.moved(PPoint::new(0.0, by));
         PPanel { whole: down(self.whole), rect: down(self.rect), body: down(self.body), expand: down(self.expand), close: down(self.close), ..self }
+    }
+
+    /// The same panel docked beside the page, when `docked` and it is
+    /// not as large as the window.
+    pub fn docked(self, docked: bool) -> PPanel {
+        PPanel { docked: docked && !self.wide, ..self }
     }
 
     /// The same panel with no head, when `bare`: its body is all of it,
@@ -96,20 +110,31 @@ impl PPanel {
             }
         };
         let head = theme.size(HEAD).unwrap_or_default();
-        let button = |nth: f32| PRect::new(rect.origin.x + rect.size.width - nth * head, rect.origin.y, head, head);
+        // Its head is a row of three: the title at the start, the buttons
+        // at the end (expand, then close), the middle free.
+        let bar = PRect::new(rect.origin.x, rect.origin.y, rect.size.width, head);
+        let [_, _, tools] = crate::pui::layout::places(bar, crate::pui::layout::PRun::Across, [None, None, Some(PSize { width: head * 2.0, height: head })], 0.0);
+        let tools = tools.unwrap_or_default();
+        let button = |nth: f32| PRect::new(tools.origin.x + nth * head, tools.origin.y, head, head);
         let body = PRect::new(rect.origin.x, rect.origin.y + head, rect.size.width, rect.size.height - head);
-        PPanel { whole, rect, body, expand: button(2.0), close: button(1.0), wide, bare: false }
+        PPanel { whole, rect, body, expand: button(0.0), close: button(1.0), wide, bare: false, docked: false }
     }
 
     /// What a press at `at` does. `None` for a press on the panel that is
-    /// on neither button: it is the content's.
+    /// on neither button: it is the content's; and for one beside a
+    /// docked panel, which is the page's.
     pub fn deed(&self, at: PPoint) -> Option<PDeed> {
         match (self.close.contains(at), self.expand.contains(at), self.rect.contains(at)) {
             (true, _, _) => Some(PDeed::Close),
             (false, true, _) => Some(PDeed::Expand),
             (false, false, true) => None,
-            (false, false, false) => Some(PDeed::Close),
+            (false, false, false) => (!self.docked).then_some(PDeed::Close),
         }
+    }
+
+    /// Whether a point is beside a docked panel: on the page.
+    pub fn beside(&self, at: PPoint) -> bool {
+        self.docked && !self.rect.contains(at)
     }
 
     /// The same panel while it slides, `out` of its way still to come
@@ -143,12 +168,25 @@ impl PPanel {
             false => paint.size(ROUND),
         };
         let head = self.close.size.height;
-        paint.fill(self.whole, veil);
-        // A panel floats: it is a pane, glass where the theme has glass.
+        // A docked panel stands beside the page, which is not veiled.
+        if !self.docked {
+            paint.fill(self.whole, veil);
+        }
+        // A panel floats: it is a pane, glass where the theme has glass,
+        // and over the glass the theme's tint for a modal, so it reads.
         pane(paint, self.rect, round, FILL);
+        // Only a look with glass has a tint for a modal, and only a tint
+        // with some colour is laid.
+        if crate::pui::core::PGlass::of(paint.theme()).is_some()
+            && let Some(tint) = paint.theme().color(TINT).filter(|tint| tint.a > 0.0)
+        {
+            paint.round(self.rect, round, tint);
+        }
         if self.bare {
             return;
         }
+        // Its head stands on a ground of its own, against the panel's.
+        label(paint, PRect::new(self.rect.origin.x, self.rect.origin.y, self.rect.size.width, head), round, PLight::Soft, true, "");
         paint.text(self.rect.origin.plus(PPoint::new(gap, (head - line) / 2.0)), title, ink);
         paint.icon("maximize", self.expand.inset((head - icon) / 2.0), ink);
         paint.icon("x", self.close.inset((head - icon) / 2.0), ink);

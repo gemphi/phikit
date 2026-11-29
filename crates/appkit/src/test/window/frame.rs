@@ -51,9 +51,19 @@ fn under_a_caption_everything_else_starts_lower_and_the_bar_has_no_margin_at_its
     let frame = PFrame::of(SIZE, PMode::Desktop, &look, 50.0, 200.0, true);
     assert_eq!((frame.caption, frame.activity, frame.menu), (PRect::new(0.0, 0.0, 800.0, 30.0), PRect::new(10.0, 30.0, 50.0, 560.0), PRect::new(60.0, 30.0, 200.0, 560.0)));
     assert_eq!((frame.tab, frame.body), (PRect::new(260.0, 30.0, 540.0, 40.0), PRect::new(260.0, 70.0, 540.0, 530.0)));
-    // In a hand the tabs are under it, and a menu drawn out starts where
-    // the body does.
+    assert!(!frame.hand);
+}
+
+#[test]
+fn in_a_hand_under_a_caption_the_body_runs_to_the_foot_and_the_bar_is_a_drawer() {
+    // The web's window on a phone (the user, 28 November 2026): no bar
+    // at the foot; the bar stands at the left, under the tabs, with its
+    // menu beside it filling the rest, while the caption draws it out.
+    let look = PLook::read(&format!("{LOOK}size\tactivity.margin\t10\nsize\tcaption.height\t30\nsize\tactivity.drawer\t1\n"));
     let frame = PFrame::of(SIZE, PMode::Mobile, &look, 50.0, 200.0, true);
-    assert_eq!((frame.caption, frame.tab, frame.body), (PRect::new(0.0, 0.0, 800.0, 30.0), PRect::new(0.0, 30.0, 800.0, 40.0), PRect::new(0.0, 70.0, 800.0, 460.0)));
-    assert_eq!((frame.menu, frame.activity), (PRect::new(10.0, 70.0, 780.0, 460.0), PRect::new(10.0, 540.0, 780.0, 50.0)));
+    assert_eq!((frame.caption, frame.tab, frame.body), (PRect::new(0.0, 0.0, 800.0, 30.0), PRect::new(0.0, 30.0, 800.0, 40.0), PRect::new(0.0, 70.0, 800.0, 530.0)));
+    assert_eq!((frame.activity, frame.menu, frame.hand), (PRect::new(10.0, 70.0, 50.0, 520.0), PRect::new(60.0, 70.0, 730.0, 520.0), true));
+    // With no menu shown, none is laid; with no caption, the bar lies at the foot.
+    assert_eq!(PFrame::of(SIZE, PMode::Mobile, &look, 50.0, 0.0, true).menu, PRect::default());
+    assert!(!PFrame::of(SIZE, PMode::Mobile, &PLook::read(LOOK), 50.0, 0.0, true).hand);
 }

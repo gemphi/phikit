@@ -3,12 +3,13 @@
 //! foot what is being answered and the field a message is written in;
 //! between them the messages, scrolled with the wheel.
 
+use appkit::pui::block::{PBand, PTip};
 use appkit::pui::control::{PControl, inside};
 use appkit::pui::core::{PDraw, PLight, PPaint, PPoint, PRect, PView, light, show};
 
 use super::{Act, POST, SEND, Spot, Stream, UNANSWER};
 use appkit::pui::layout::PDry;
-use crate::part::{DIM, GAP, ICON, INK, LINE, RADIUS, ROW, fit, tool};
+use crate::part::{DIM, GAP, ICON, INK, LINE, RADIUS, ROW, fit};
 use crate::site::Message;
 
 impl PDraw for Stream {
@@ -17,7 +18,7 @@ impl PDraw for Stream {
     /// brought into sight. Either is laid out once with nothing drawn,
     /// to learn where things are.
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
-        let now = (self.desk.room(), self.desk.said().len());
+        let now = (self.desk.room(), self.said().len());
         let sought = self.desk.now.seek.borrow_mut().take();
         let fresh = *self.seen.borrow() != now;
         if fresh || sought.is_some() {
@@ -38,7 +39,7 @@ impl PDraw for Stream {
 
 impl Stream {
     /// A line of a message: who said it and how it began.
-    fn line(&self, one: &Message) -> String {
+    pub(super) fn line(&self, one: &Message) -> String {
         let words = match one.text.is_empty() {
             true => self.desk.text.get("stream.media"),
             false => one.text.as_str(),
@@ -49,12 +50,15 @@ impl Stream {
     /// The head: the search field, and the pinned messages when they
     /// are asked for. How high it is.
     fn head(&self, paint: &mut dyn PPaint, origin: PPoint, all: &[Message], spot: &mut Vec<Spot>) -> f32 {
+        if self.thread {
+            return self.thread_head(paint, origin, all, spot);
+        }
         let (gap, line, row, radius) = (paint.size(GAP), paint.size(LINE), paint.size(ROW), paint.size(RADIUS));
         let (dim, text) = (paint.color(DIM), &self.desk.text);
         let (start, wide) = self.desk.column(self.frame.size.width);
         let label = self.desk.plate(&self.desk.room()).map(|plate| plate.label).unwrap_or_default();
         let mut high = 0.0;
-        if self.desk.now.finding.get() {
+        if self.finding() {
             show(&self.find, paint, origin);
             if self.find.value().is_empty() {
                 let frame = self.find.frame();
@@ -95,18 +99,15 @@ impl Stream {
         light::label(paint, PRect::new(origin.x + frame.origin.x - gap / 4.0, origin.y + frame.origin.y - gap / 4.0, frame.size.width + (row + gap / 2.0) * 2.0 + gap / 2.0, row + gap / 2.0), radius, PLight::Rest, true, "");
         show(&self.write, paint, origin);
         if self.write.value().is_empty() {
-            paint.text(origin.plus(frame.origin).plus(inside(paint, frame.size.height)), &fit(&text.fill("stream.write", "room", &label), frame.size.width - gap, paint), dim);
+            paint.text(origin.plus(frame.origin).plus(inside(paint, frame.size.height)), &fit(&self.hint(&label), frame.size.width - gap, paint), dim);
         }
-        // After the field: post a picture, then say what was written.
-        let mut left = origin.x + frame.origin.x + frame.size.width + gap / 2.0;
-        for (name, act) in [(POST, Act::Post), (SEND, Act::Send)] {
-            let rect = PRect::new(left, origin.y + frame.origin.y, row, row);
-            if let Some((icon, word)) = self.tool.of(name, false, text) {
-                tool::button(paint, rect, icon, Some(self.lit(&act, false)));
-                spot.push(Spot { rect, act, word: word.to_string() });
-            }
-            left += row + gap / 2.0;
-        }
+        // After the field: post a picture, then say what was written,
+        // the kit's band.
+        let list: Vec<(&str, &str, Act)> = [(POST, Act::Post), (SEND, Act::Send)].into_iter().filter_map(|(name, act)| self.tool.of(name, false, text).map(|(icon, word)| (icon, word, act))).collect();
+        let pill: Vec<(&str, &str, bool)> = list.iter().map(|(icon, ..)| (*icon, "", false)).collect();
+        let under = origin.y + frame.origin.y + (row - pill.high(paint)) / 2.0;
+        let rect = pill.draw(paint, PPoint::new(origin.x + frame.origin.x + frame.size.width + gap / 4.0, under));
+        spot.extend(rect.into_iter().zip(list).map(|(rect, (_, word, act))| Spot { rect, act, word: word.to_string() }));
         let mut high = row + gap;
         let answer = self.desk.now.answer.borrow().clone();
         if let Some(one) = all.iter().find(|one| !answer.is_empty() && one.id == answer) {
@@ -126,20 +127,11 @@ impl Stream {
         high
     }
 
-    /// How strong the ground of a control is: more under the pointer,
-    /// and when it is on.
-    pub(super) fn lit(&self, act: &Act, on: bool) -> PLight {
-        match (self.hand.borrow().as_ref() == Some(act), on) {
-            (true, _) | (_, true) => PLight::Strong,
-            (false, false) => PLight::Rest,
-        }
-    }
-
     /// Draw the stream with that painter, and keep where things are.
     pub(super) fn lay(&self, paint: &mut dyn PPaint, origin: PPoint) {
         let (gap, line, dim) = (paint.size(GAP), paint.size(LINE), paint.color(DIM));
         let (start, wide) = self.desk.column(self.frame.size.width);
-        let all = self.desk.said();
+        let all = self.said();
         let mut spot = Vec::new();
         self.origin.set(origin);
         // The messages are between the head and the foot. They are laid
@@ -147,7 +139,7 @@ impl Stream {
         let over = self.band(&*paint, &all);
         let body = PRect::new(origin.x, origin.y + over.0, self.frame.size.width, (self.frame.size.height - over.0 - over.1).max(0.0));
         self.body.set(body);
-        let shown = match self.desk.now.finding.get() {
+        let shown = match self.finding() {
             true => self.desk.sought(&self.find.value()),
             false => all.clone(),
         };
@@ -167,9 +159,15 @@ impl Stream {
         let mut place = Vec::new();
         for (index, one) in shown.iter().enumerate() {
             let before = index.checked_sub(1).and_then(|index| shown.get(index));
-            // A new day is named between the messages.
+            // A new day is named between the messages, a line either
+            // side of its name, as the web has it.
             if before.is_none_or(|before| before.day != one.day) {
-                paint.text(PPoint::new(left + (wide - paint.measure(&one.day)) / 2.0, next), &one.day, dim);
+                let named = paint.measure(&one.day);
+                let middle = left + (wide - named) / 2.0;
+                paint.text(PPoint::new(middle, next), &one.day, dim);
+                let (rule, ruled) = (paint.size(crate::part::title::WIDTH), paint.color(crate::part::title::RULE));
+                let side = (middle - left - gap / 2.0).max(0.0);
+                [left, middle + named + gap / 2.0].into_iter().for_each(|from| paint.fill(PRect::new(from, next + line / 2.0, side, rule), ruled));
                 next += line + gap / 2.0;
             }
             // What a muted person said is not shown: a line says so
@@ -189,9 +187,20 @@ impl Stream {
             // Every message stands on a ground of its own, against the
             // room's: how high is learned with nothing drawn.
             let high = self.message(&mut PDry(&*paint), PRect::new(left, next, wide, 0.0), one, follows, &all, &mut Vec::new()) - next;
-            let radius = paint.size(RADIUS);
-            light::label(paint, PRect::new(left - gap / 2.0, next - gap / 4.0, wide + gap, high + gap / 4.0), radius, PLight::Soft, true, "");
-            let foot = self.message(paint, PRect::new(left, next, wide, 0.0), one, follows, &all, &mut spot);
+            let foot = next + high;
+            // The one the pointer is over has its controls: found here,
+            // where it now stands, and not by the move that follows.
+            let pointed = self.point.get().is_some_and(|point| body.contains(point) && next <= point.y && point.y < foot);
+            pointed.then(|| *self.over.borrow_mut() = one.id.clone());
+            // One out of sight is measured, and not drawn.
+            match foot < body.origin.y || next > body.origin.y + body.size.height {
+                true => {}
+                false => {
+                    let radius = paint.size(RADIUS);
+                    light::label(paint, PRect::new(left - gap / 2.0, next - gap / 4.0, wide + gap, high + gap / 4.0), radius, PLight::Soft, true, "");
+                    self.message(paint, PRect::new(left, next, wide, 0.0), one, follows, &all, &mut spot);
+                }
+            }
             place.push((one.id.clone(), next, foot));
             next = foot;
         }
@@ -200,10 +209,15 @@ impl Stream {
         spot.retain(|spot| body.contains(spot.rect.center()));
         self.head(paint, origin, &all, &mut spot);
         self.foot(paint, origin, &all, &mut spot);
-        // What the control under the pointer is called, by it.
+        // The control under the pointer, where the stream now stands;
+        // and what it is called, by it.
+        let under = self.point.get().and_then(|point| spot.iter().rev().find(|spot| spot.rect.contains(point)).map(|spot| spot.act.clone()));
+        self.point.get().is_some().then(|| *self.hand.borrow_mut() = under);
         let hand = self.hand.borrow().clone();
-        let said = hand.and_then(|act| spot.iter().find(|spot| spot.act == act).cloned());
-        said.into_iter().for_each(|spot| tool::say(paint, spot.rect, &spot.word, PRect { origin, size: self.frame.size }));
+        // None while a person's card floats over it: the card is what is said.
+        let floats = self.desk.now.card.borrow().is_some();
+        let said = hand.filter(|_| !floats).and_then(|act| spot.iter().find(|spot| spot.act == act).cloned());
+        said.into_iter().for_each(|spot| _ = spot.word.tip(paint, spot.rect, PRect { origin, size: self.frame.size }));
         // Keep how long it is, for the wheel.
         let mut scroll = self.scroll.get();
         scroll.fit(next - begin + gap, body.size.height);

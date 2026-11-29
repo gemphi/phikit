@@ -16,6 +16,8 @@ pub enum Act {
     Reply(String),
     Pin(String),
     Unanswer,
+    /// Close the thread open beside the room.
+    Close,
     Send,
     /// Ask for a picture of this disk, to post it.
     Post,

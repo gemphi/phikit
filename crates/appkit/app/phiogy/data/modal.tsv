@@ -10,3 +10,21 @@ account	You	user	drawer	bare
 # A picture posted in a room, looked at alone: over the whole window,
 # with its own controls and no head.
 view	Picture	image	whole	bare
+search	Search	search
+# A record's page: a world, a club, a show found by search.
+record	About	globe
+# Making a host, and a host opened from the hosts: drawers at the right
+# edge (part/venue.rs). The host's is docked beside the hosts, which
+# are laid out in the room left of it, so a press on another host
+# shows that one in it.
+make	Create a host	plus	drawer
+host	Host	users	drawer	docked
+# Work sync: the steps a person is taken through once, then what it is doing (part/work.rs).
+work	Work sync	check	drawer
+# Publishing a club, and a PFT, on Phiora: drawers at the right edge
+# (part/publish.rs).
+newclub	Publish a club	plus	drawer
+newpft	Publish a PFT	plus	drawer
+
+# The sign-in: nobody browses as a guest. It covers the window and only signing in puts it away (part/signin.rs).
+signin	Sign in	user	whole	bare	must

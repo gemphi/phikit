@@ -1,0 +1,34 @@
+# The make-up, as a runway artist lays it: nothing flat painted on the
+# face. The lid shadow is a soft smoky gradient - darkest at the lash
+# line, fading up to the crease, lifted out at the outer corner into
+# the wing - with a fine liner tight along the upper lash line and a
+# breath of the same smudged under the lower lashes. Every amount is
+# measured from the eye opening the model already has (distance along
+# the skin, in millimetres), so nothing is drawn by hand. The lips are
+# the faces inside the modeller's seam loop, edge to edge.
+#
+# key	value
+# How far the shadow reaches from the lash line, and how much further
+# at the outer corner (the wing), in mm.
+reach	8
+wing	6
+# Where the fade begins, as a share of the reach (full colour inside).
+hold	0.2
+# How strongly the shadow covers the skin at its darkest (0 to 1).
+strength	0.78
+# How far the shadow leans up and out: a point counts as upper lid when
+# its height over the eye's centre, plus this share of how far out it
+# is, is above the line.
+lift	0.45
+# The smudge under the lower lashes: its reach in mm and its strength.
+under	2.5
+under.strength	0.3
+# The liner: how thick it is along the upper lash line (mm, full then
+# fading), its strength and its colour (as seen).
+liner	0.7
+liner.fade	1.6
+liner.strength	0.85
+liner.colour	#1c1416
+# Whether the make-up is laid at all (1) or the faces are shown bare (0).
+# The user, 29 November 2026: positions, shapes and angles first; no paint.
+paint	0

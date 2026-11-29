@@ -1,5 +1,5 @@
-//! The system's camera: its first one, through Windows' Media
-//! Foundation. It is open only while the camera is on in a call: turned
+//! The system's camera: the one chosen in the call, or its first,
+//! through Windows' Media Foundation. It is open only while the camera is on in a call: turned
 //! off, the device is closed, so its light goes out and nothing of the
 //! room is taken.
 //!
@@ -17,8 +17,14 @@ pub fn open(_kit: &std::sync::Arc<super::link::Kit>) -> Result<(super::sent::Hol
     Err(String::new())
 }
 
+/// The names of the system's cameras: none yet where it is not Windows.
+#[cfg(not(target_os = "windows"))]
+pub fn list() -> Vec<String> {
+    Vec::new()
+}
+
 #[cfg(target_os = "windows")]
-pub use system::open;
+pub use system::{list, open};
 
 #[cfg(target_os = "windows")]
 mod system {
@@ -32,7 +38,7 @@ mod system {
     use libwebrtc::video_source::native::NativeVideoSource;
     use libwebrtc::video_track::RtcVideoTrack;
     use windows::Win32::Media::MediaFoundation::{
-        IMFActivate, IMFAttributes, IMFMediaSource, IMFSourceReader, MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE, MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE_VIDCAP_GUID, MF_MT_FRAME_SIZE, MF_MT_MAJOR_TYPE, MF_MT_SUBTYPE,
+        IMFActivate, IMFAttributes, IMFMediaSource, IMFSourceReader, MF_DEVSOURCE_ATTRIBUTE_FRIENDLY_NAME, MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE, MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE_VIDCAP_GUID, MF_MT_FRAME_SIZE, MF_MT_MAJOR_TYPE, MF_MT_SUBTYPE,
         MF_SOURCE_READER_ENABLE_ADVANCED_VIDEO_PROCESSING, MF_SOURCE_READER_FIRST_VIDEO_STREAM, MF_VERSION, MFCreateAttributes, MFCreateMediaType, MFCreateSourceReaderFromMediaSource, MFEnumDeviceSources, MFMediaType_Video,
         MFSTARTUP_FULL, MFShutdown, MFStartup, MFVideoFormat_NV12,
     };
@@ -52,20 +58,48 @@ mod system {
         size: (u32, u32),
     }
 
-    /// Open the first camera the system lists, and ask it for pictures
-    /// as a plane of light and a plane of colour.
-    unsafe fn first() -> windows::core::Result<Option<Open>> {
+    /// Every camera the system lists, each with its name.
+    unsafe fn cameras() -> windows::core::Result<Vec<(IMFActivate, String)>> {
         unsafe {
             let mut wanted: Option<IMFAttributes> = None;
             MFCreateAttributes(&mut wanted, 1)?;
-            let Some(wanted) = wanted else { return Ok(None) };
+            let Some(wanted) = wanted else { return Ok(Vec::new()) };
             wanted.SetGUID(&MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE, &MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE_VIDCAP_GUID)?;
             let (mut list, mut count) = (std::ptr::null_mut::<Option<IMFActivate>>(), 0u32);
             MFEnumDeviceSources(&wanted, &mut list, &mut count)?;
-            // Every camera listed is let go again but the first.
             let found: Vec<IMFActivate> = (0..count as usize).filter_map(|index| (*list.add(index)).take()).collect();
             CoTaskMemFree(Some(list as *const _));
-            let Some(camera) = found.first() else { return Ok(None) };
+            let named = |camera: IMFActivate| {
+                let (mut word, mut length) = (windows::core::PWSTR::null(), 0u32);
+                let name = camera.GetAllocatedString(&MF_DEVSOURCE_ATTRIBUTE_FRIENDLY_NAME, &mut word, &mut length).ok().and_then(|()| word.to_string().ok()).unwrap_or_default();
+                CoTaskMemFree(Some(word.as_ptr() as *const _));
+                (camera, name)
+            };
+            Ok(found.into_iter().map(named).collect())
+        }
+    }
+
+    /// The names of the system's cameras. Asked on a thread of its own,
+    /// which the system's services are begun and ended on.
+    pub fn list() -> Vec<String> {
+        let ask = || unsafe {
+            _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+            let named = MFStartup(MF_VERSION, MFSTARTUP_FULL).and_then(|()| cameras()).map(|found| found.into_iter().map(|(_, name)| name).collect()).unwrap_or_default();
+            _ = MFShutdown();
+            CoUninitialize();
+            named
+        };
+        std::thread::spawn(ask).join().unwrap_or_default()
+    }
+
+    /// Open the camera of that name, or the first the system lists where
+    /// none has it, and ask it for pictures as a plane of light and a
+    /// plane of colour.
+    unsafe fn first(name: &str) -> windows::core::Result<Option<Open>> {
+        unsafe {
+            // Every camera listed is let go again but the one opened.
+            let found = cameras()?;
+            let Some((camera, _)) = found.iter().find(|(_, own)| !name.is_empty() && own == name).or(found.first()) else { return Ok(None) };
             let source: IMFMediaSource = camera.ActivateObject()?;
             // The reader may change the camera's own form into the one asked for.
             let mut how: Option<IMFAttributes> = None;
@@ -113,12 +147,13 @@ mod system {
     /// The camera's thread: open it, say how that went, and read it
     /// until told to stop. The device is closed before the thread ends.
     fn read(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, String>>, stop: Arc<AtomicBool>, name: String) {
+        let chosen = kit.state.chose(kit.set.word("pick.camera"));
         // What sends pictures is made inside the engine's runtime.
         let _inside = kit.handle.enter();
         unsafe {
             _ = CoInitializeEx(None, COINIT_MULTITHREADED);
             let begun = MFStartup(MF_VERSION, MFSTARTUP_FULL);
-            let opened = begun.and_then(|()| first()).map_err(|error| error.message().to_string()).and_then(|open| open.ok_or_else(|| kit.set.word("none").to_string()));
+            let opened = begun.and_then(|()| first(&chosen)).map_err(|error| error.message().to_string()).and_then(|open| open.ok_or_else(|| kit.set.word("none").to_string()));
             let source = opened.as_ref().map(|open| NativeVideoSource::new(VideoResolution { width: open.size.0, height: open.size.1 }, false)).map_err(String::clone);
             _ = went.send(source.clone());
             if let (Ok(open), Ok(source)) = (opened, source) {

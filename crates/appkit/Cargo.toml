@@ -21,3 +21,7 @@ gpui_platform.workspace = true
 log.workspace = true
 # What decodes a picture's file: the crate gpui itself decodes with.
 image.workspace = true
+# What reads a server's answers and writes what is sent to it (service/room.rs).
+serde_json.workspace = true
+# A clock that also runs in a browser: how long a modal's slide has gone.
+web-time.workspace = true

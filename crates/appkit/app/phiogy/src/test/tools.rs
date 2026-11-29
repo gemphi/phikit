@@ -30,6 +30,17 @@ pub(super) fn tool(stage: &mut PStage, look: &PLook, name: &str) -> bool {
     stage.send(&PEvent::PointerDown(at))
 }
 
+/// Where the control with that icon of the message with that line is:
+/// every message has its controls at its foot (as the web has them), so
+/// it is the first such drawn under the line.
+pub(super) fn control(stage: &PStage, look: &PLook, wanted: &str, line: &str) -> Option<PRect> {
+    let under = written(stage, look, line)?;
+    drawn(stage, look).iter().find_map(|mark| match mark {
+        PMark::Icon { name, rect, .. } if name == wanted && rect.origin.y > under.y => Some(*rect),
+        _ => None,
+    })
+}
+
 /// Type some words, a key a letter.
 pub(super) fn typed(stage: &mut PStage, words: &str) {
     words.chars().for_each(|key| _ = stage.send(&PEvent::KeyDown(key)));
@@ -69,11 +80,13 @@ fn step_20_what_i_write_in_a_room_is_said_in_it_at_once() {
 fn step_21_a_message_under_the_pointer_is_answered_liked_and_pinned() {
     let (app, mut stage, look) = lobby();
     let desk = app.desk();
-    // No message has its controls until the pointer is over one.
-    assert!(icon(&stage, &look, "reply").is_none());
-    assert!(over(&mut stage, &look, "Good. Show it at the stand up."));
+    // Every message has its controls at its foot, as the web has them
+    // (the user, 28 November 2026).
+    const GOOD: &str = "Good. Show it at the stand up.";
+    assert!(icon(&stage, &look, "reply").is_some());
+    assert!(over(&mut stage, &look, GOOD));
     // What a control is called is shown by it under the pointer.
-    let reply = icon(&stage, &look, "reply").expect("its controls").center();
+    let reply = control(&stage, &look, "reply", GOOD).expect("its controls").center();
     assert!(stage.send(&PEvent::PointerMove(reply)));
     assert!(shown(&stage, &look).contains(&desk.text.get("room.reply").to_string()));
     // Answer it: the field says whom, and what is written answers it.
@@ -89,13 +102,15 @@ fn step_21_a_message_under_the_pointer_is_answered_liked_and_pinned() {
     assert!(over(&mut stage, &look, "Good. Show it at the stand up.") | tool(&mut stage, &look, "reply"));
     assert!(tool(&mut stage, &look, "x") && desk.now.answer.borrow().is_empty());
     // Like it, and its heart counts me; a press on the mark takes it back.
-    assert!(tool(&mut stage, &look, "heart") && desk.gave("d2", "heart"));
+    let heart = control(&stage, &look, "heart", GOOD).expect("its heart").center();
+    assert!(stage.send(&PEvent::PointerDown(heart)) && desk.gave("d2", "heart"));
     assert!(shown(&stage, &look).contains(&"2".to_string()));
     let thumb = icon(&stage, &look, "thumbs-up").expect("its mark").center();
     assert!(stage.send(&PEvent::PointerDown(thumb)) && shown(&stage, &look).contains(&"4".to_string()));
     assert!(stage.send(&PEvent::PointerDown(thumb)) && !shown(&stage, &look).contains(&"4".to_string()));
     // Pin it: the control turns to unpinning, and it is among the pinned.
-    assert!(tool(&mut stage, &look, "pin") && desk.pinned(&desk.said()[1]));
+    let pin = control(&stage, &look, "pin", GOOD).expect("its pin").center();
+    assert!(stage.send(&PEvent::PointerDown(pin)) && desk.pinned(&desk.said()[1]));
     assert!(icon(&stage, &look, "pin-off").is_some());
 }
 
@@ -134,4 +149,32 @@ fn step_22_a_room_is_searched_and_its_pinned_messages_listed_from_its_title() {
     stage.tick();
     let text = shown(&stage, &look);
     assert!(text.contains(&"I will bring both versions.".to_string()) && !text.contains(&"standzzz".to_string()), "{text:?}");
+}
+
+#[test]
+fn where_the_title_is_narrow_its_tools_fold_into_more_which_floats_them() {
+    // As the web's room head is on a phone (the user, 28 November 2026).
+    let (app, mut stage, look) = staged(super::HAND);
+    let desk = app.desk();
+    assert!(desk.show("lobby"));
+    let title = rect(&stage, "title");
+    let in_title = |stage: &PStage, name: &str| drawn(stage, &look).iter().any(|mark| matches!(mark, PMark::Icon { name: known, rect, .. } if known == name && title.contains(rect.center())));
+    // One More where the tools were, and no way to the room before its name.
+    assert!(in_title(&stage, "more") && !in_title(&stage, "search") && !in_title(&stage, "star"));
+    let more = drawn(&stage, &look).iter().find_map(|mark| match mark {
+        PMark::Icon { name, rect, .. } if name == "more" && title.contains(rect.center()) => Some(rect.center()),
+        _ => None,
+    });
+    // A press floats the tools as a menu over the room; one picked is
+    // turned as its own control is, and the menu is put away.
+    assert!(stage.send(&PEvent::PointerDown(more.expect("More"))));
+    let search = desk.text.get("room.find").to_string();
+    assert!(shown(&stage, &look).contains(&search), "{:?}", shown(&stage, &look));
+    let row = written(&stage, &look, &search).expect("the Search row");
+    assert!(stage.send(&PEvent::PointerDown(row)) && desk.now.finding.get());
+    assert!(!shown(&stage, &look).contains(&search));
+    // At a desk they stand in a row, as they did.
+    let (_, wide, look) = staged(DESK);
+    let title = rect(&wide, "title");
+    assert!(drawn(&wide, &look).iter().any(|mark| matches!(mark, PMark::Icon { name, rect, .. } if name == "search" && title.contains(rect.center()))));
 }

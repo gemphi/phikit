@@ -1,0 +1,148 @@
+# The forms: parts made only of the kit's blocks (appkit pui/form.rs).
+# A row is a block: the form, its kind (head, tools, tabs, band, swatch,
+# text, rows, cards, grid, tree, facts, picture, field, fill), its key,
+# its heading (a word of text.tsv), the list its content comes from
+# (data/listing.tsv), the path a press keeps its value at, the tabs it
+# stands under, and its variation: `fold` puts a fold at its heading's
+# right, `layout` a switch between a grid and a list, as the web kit's
+# sections have them. `-` for none. A path's `{path}` is what that path
+# keeps.
+#
+# The library's tree, its left column, as Reality Composer Pro's
+# navigator and Blender's file browser have one: the drives, the
+# person's own folders, Phiogy's, the folders down to where they are,
+# Phiegg's collections and clubs, and the sets they made.
+tree	tree	volume	tree.volume	volume	ui/folder	-	fold
+tree	tree	system	tree.system	system	ui/folder	-	fold
+tree	tree	own	tree.own	own	ui/folder	-	fold
+tree	tree	folder	tree.folder	folder	ui/folder	-	fold
+tree	tree	collection	tree.collection	collection	ui/folder	-	fold
+tree	tree	club	tree.club	club	ui/folder	-	fold
+tree	tree	set	tree.set	set	ui/folder	-	fold
+# What the place chosen holds, its right column. Its toolbar (`bar`):
+# back and forward through the places shown, the way to where it is,
+# each step pressed to go back there, and Up and Import at the right.
+# Then its items under their heading: beside it how they lie (a drop of
+# three), at its right what kind to show and in what order (drops) and
+# its fold; and what the place is.
+library	tools	way	-	way	ui/do	-	bar
+library	crumb	path	-	path	ui/folder	-	bar
+library	tools	tool	-	tool	ui/do	-	bar end
+library	grid	item	library.item	item	ui/item	-	fold layout drop=filter:kind:ui/kind drop=sort:sort:ui/sort
+library	facts	stat	library.stat	stat	-	-	fold
+# The inspector beside an item opened: back, and a set made of it; what
+# it is; a material and its controls (as Reality Composer Pro's), a
+# colour for each part and a finish; its attributes; comments
+# on it, and a line to write one.
+item	head	-	item.head	-	-	-	-
+item	tools	back	-	back	ui/do	-	-
+item	facts	about	item.about	about	-	-	fold
+item	tree	scene	item.scene	scene	ui/part	-	fold
+item	small	material	item.material	material	look/{ui/item}/{ui/part}/material	-	fold
+item	slider	rough	item.rough	rough	look/{ui/item}/{ui/part}/rough	-	-
+item	slider	metal	item.metal	metal	look/{ui/item}/{ui/part}/metal	-	-
+item	slider	tiling	item.tiling	tiling	look/{ui/item}/{ui/part}/tiling	-	-
+item	slider	relief	item.relief	relief	look/{ui/item}/{ui/part}/relief	-	-
+item	swatch	second	item.second	paint	look/{ui/item}/{ui/part}/second	-	fold
+item	swatch	paint	item.paint	paint	look/{ui/item}/{ui/part}	-	fold
+item	wheel	wheel	item.wheel	-	look/{ui/item}/{ui/part}	-	fold
+item	band	finish	item.finish	finish	look/{ui/item}/finish	-	fold
+item	facts	attribute	item.attribute	attribute	-	-	fold
+item	text	comment	item.comment	comment	-	-	fold
+item	field	say	-	say	note/{ui/item}	-	-
+
+# A person's profile under who they are (part/person/held.rs): its tabs,
+# then each tab's block, shown while its tab is on: the facts of info and
+# stats, and the rest as grids that switch their layout, with a filter
+# and an order where their records have them. Its rows are made from
+# data/profile.tsv's tabs (`held::tables`), one tab one row there.
+
+# The hosts (part/venue.rs): the page, its bar with Create a host, the
+# line that searches as it is typed, the hosts that are the person's and
+# every host to join, each a grid laid out as the person chooses. The
+# drawer a host is made in: the steps in words, its name, how it starts,
+# Create. The drawer a host opens in: what it is, what can be done, its
+# rooms.
+hosts	head	-	host.title	-	-	-	-
+hosts	band	do	-	hosts.tool	hosts/do	-	bar end
+hosts	field	find	-	hosts.find	hosts/find	-	live
+hosts	text	say	-	hosts.say	-	-	-
+hosts	grid	mine	host.mine	hosts.mine	hosts/open	-	fold layout
+hosts	grid	made	host.byothers	hosts.made	hosts/open	-	fold layout
+hosts	grid	every	host.join	hosts.every	hosts/open	-	fold layout drop=sort:hosts.sort:hosts/sort
+make	band	do	-	make.tool	make/do	-	bar end
+make	text	help	host.how	make.help	-	-	fold
+make	field	name	host.name	make.name	make/name	-	live
+make	rows	template	host.template	make.template	make/template	-	-
+host	head	-	-	host.head	-	-	-
+host	band	do	-	host.tool	host/do	-	bar end
+host	picture	mark	-	host.mark	-	-	banner
+host	facts	about	host.about	host.about	-	-	fold
+host	grid	room	host.rooms	host.room	host/room	-	fold layout
+
+# One thing of a shop (part/shop/thing.rs), as Phiegg's item page: its
+# name and what it is at the head; in the bar the way back to its shop
+# and its page, and the bag at the end; at the left, held in view, its
+# picture (a press shows it large), its views, its colours where it is
+# a theme, and what can be done with it floating down its corner (like,
+# the bag, full screen); at the right its tabs, each of folding sections
+# (data/thing.tsv).
+thing	head	-	-	thing.head	-	-	-
+thing	crumb	path	-	thing.path	thing/go	-	bar
+thing	band	buy	-	thing.buy	thing/bag	-	bar end
+thing	picture	picture	-	thing.picture	thing/full	-	side
+thing	band	view	-	thing.view	thing/view	-	side
+thing	swatch	swatch	-	thing.swatch	-	-	side
+thing	tabs	tab	-	thing.tab	thing/tab	-	-
+thing	text	about	thing.about	thing.about	-	tab	fold
+thing	facts	field	thing.details	thing.field	-	tab	fold
+thing	facts	stat	thing.figures	thing.stat	-	tab	fold
+thing	rows	trail	thing.trail	thing.trail	thing/open	tab	fold
+thing	grid	owner	thing.owner	thing.owner	thing/open	tab	fold layout
+thing	grid	kin	shop.colours	thing.kin	thing/go	tab	fold layout
+thing	grid	more	shop.more	thing.more	thing/go	tab	fold layout
+
+# The column beside a room (part/present.rs, data/aside.tsv), as
+# Phiegg's host page: the host's name and what it is at the head, Join
+# or Leave at its bar's end; at its top its face and who is on the
+# room's line; then its tabs (Info: its world's picture, what is said of
+# it, its facts; Rooms, Members, Rules), each of folding sections.
+aside	head	-	-	aside.head	-	-	-
+aside	band	do	-	aside.do	aside/do	-	bar end
+aside	picture	face	-	aside.face	-	-	side banner
+aside	text	line	present.head	aside.line	-	-	side fold
+aside	rows	call	present.call	aside.call	-	-	side fold strong
+aside	rows	watch	present.watch	aside.watch	-	-	side fold soft
+aside	tabs	tab	-	aside.tab	aside/tab	-	-
+aside	picture	world	aside.world	aside.picture	-	tab	banner fold
+aside	text	about	aside.about	aside.about	-	tab	fold
+aside	facts	fact	aside.details	aside.fact	-	tab	fold
+aside	grid	room	aside.rooms	aside.room	aside/room	tab	fold layout list
+aside	grid	member	present.member	aside.member	aside/who	tab	fold layout
+aside	text	rule	aside.rules	aside.rule	-	tab	fold
+# Every call kept in the room (part/history.rs), each a card as a
+# speaker's screen stands a song: Join to call again, Leave while on.
+aside	player	calls	aside.calls	aside.calls	aside/call	tab	fold
+# Publishing a club, and a PFT of one of the person's clubs, on Phiora
+# (part/publish.rs): the steps, the fields, the club to put the PFT in,
+# and what Phiora said.
+newclub	band	do	-	newclub.tool	newclub/do	-	bar end
+newclub	text	help	host.how	newclub.help	-	-	fold
+newclub	field	name	newclub.name	newclub.name	newclub/name	-	live
+newclub	field	ticker	newclub.ticker	newclub.ticker	newclub/ticker	-	live
+newclub	field	supply	newclub.supply	newclub.supply	newclub/supply	-	live
+newclub	field	tagline	newclub.tagline	newclub.tagline	newclub/tagline	-	live
+newclub	text	say	-	newclub.say	-	-	-
+newpft	band	do	-	newpft.tool	newpft/do	-	bar end
+newpft	text	help	host.how	newpft.help	-	-	fold
+newpft	field	name	newpft.name	newpft.name	newpft/name	-	live
+newpft	field	number	newpft.number	newpft.number	newpft/number	-	live
+newpft	rows	club	newpft.clubs	newpft.club	newpft/club	-	-
+newpft	text	say	-	newpft.say	-	-	-
+# Work sync: what step the person is at, its words, the invitation code at the step that asks for it, what is
+# known (who, where, which folders; and how it is going), and the buttons.
+work	head	-	work.title	-	-	-	-
+work	text	say	-	work.say	-	-	-
+work	facts	know	work.know	work.fact	-	-	-
+work	text	said	-	work.said	-	-	-
+work	band	do	-	work.tool	work/do	-	bar end

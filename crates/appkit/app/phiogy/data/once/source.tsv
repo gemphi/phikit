@@ -1,0 +1,58 @@
+# Where Once City's letters and drawings come from (phiphx geom::thing):
+# a source's name, as a thing's `from` names it (`name:letter` for a
+# font), and its file from this folder.
+#
+# Phi-Pill Bold: its upright strokes are 235 of its 635 units of
+# capital height, its lying ones 118 (`thin`), its small letters 495
+# high, and every letter's counter 130 wide, whatever the weight.
+source	file
+pill-bold	../../../../../phiber/assets/phi-fonts/Phi-Pill/PhiPill-Bold.otf
+pill	../../../../../phiber/assets/phi-fonts/Phi-Pill/PhiPill-Regular.otf
+# Phiogy's mark: the p, the bird (asset/README.md).
+bird	../../asset/icon/phiogy.svg
+# Phiber: its letters rounded squares (its o 462 wide, its strokes 110),
+# its corners 0.05 of its capital height. The craft's lights and windows.
+phiber	../../../../../phiber/assets/phi-fonts/Phiber/Phiber-Regular.otf
+# The jetskis' hulls, drawn from the user's red sketches.
+hull-long	hull-long.svg
+hull-short	hull-short.svg
+# The jets and the flying car, from the user's sketch of their sides
+# (24 November 2026), and their wings, fin, canopy and windows.
+fly-car	fly-car.svg
+car-canopy	car-canopy.svg
+car-window	car-window.svg
+# The jets, from data/once/jet.tsv by script/jet.py.
+jet-long	jet-long.svg
+jet-long-window-1	jet-long-window-1.svg
+jet-long-window-2	jet-long-window-2.svg
+jet-long-window-3	jet-long-window-3.svg
+jet-long-window-4	jet-long-window-4.svg
+jet-long-window-5	jet-long-window-5.svg
+jet-short	jet-short.svg
+jet-short-window-1	jet-short-window-1.svg
+jet-short-window-2	jet-short-window-2.svg
+jet-short-window-3	jet-short-window-3.svg
+jet-short-window-4	jet-short-window-4.svg
+# The salon's outlines, from data/once/salon.tsv by script/salon.py.
+salon-leg	salon-leg.svg
+salon-back-chair-gilt	salon-back-chair-gilt.svg
+salon-back-chair-velvet	salon-back-chair-velvet.svg
+salon-back-sofa-gilt	salon-back-sofa-gilt.svg
+salon-back-sofa-velvet	salon-back-sofa-velvet.svg
+salon-chaise-end	salon-chaise-end.svg
+salon-chaise-back	salon-chaise-back.svg
+# The couches' backs, arms and bands, from data/once/couch.tsv by script/couch.py.
+couch-arm-tall	couch-arm-tall.svg
+couch-arm-low	couch-arm-low.svg
+couch-band-o	couch-band-o.svg
+couch-band-d	couch-band-d.svg
+couch-band-n	couch-band-n.svg
+couch-band-u	couch-band-u.svg
+scroll-back-1-pill	scroll-back-1-pill.svg
+scroll-back-2-pill	scroll-back-2-pill.svg
+scroll-back-3-pill	scroll-back-3-pill.svg
+scroll-back-4-pill	scroll-back-4-pill.svg
+scroll-back-1-bead	scroll-back-1-bead.svg
+scroll-back-2-bead	scroll-back-2-bead.svg
+scroll-back-3-bead	scroll-back-3-bead.svg
+scroll-back-4-bead	scroll-back-4-bead.svg

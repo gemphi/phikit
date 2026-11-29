@@ -36,7 +36,6 @@ with another caller, [`doc/call-rtc.png`](doc/call-rtc.png).
 | `asset/` | files only Phiogy has: its mark. Its other icons and its face are the ones every app shares |
 | `script/logo.py` (`shape.py`, `sheet.py`) | draws the mark on the measures of Phiogy's face, from `data/logo.tsv` and the corner options of `data/logo-corner.tsv`, into `asset/icon/`, `doc/logo/`, `doc/logo.html` and `doc/logo-option.png` |
 | `script/line.mjs` | runs the Node line's own tests, unchanged, against this line |
-| `script/icon.mjs` | writes lucide's drawings as Phiogy's own icons, from the copy of lucide the web kit is built on |
 | `script/phiora.mjs` | starts the real Node Phiora and has the program say what it read: of Phiora, after an edit made in Phiora, of nobody, and of a Phiora that is closed; and write a message, which is then looked for on Phiora |
 | `script/peer.mjs` | the web's own two-Chrome call check with one Chrome replaced by this program, as a caller with no window or (`WINDOW=1`) as the window itself; each side measured |
 | `src/entity/` | what there is in a call: `room`, `caller`, `line` |
@@ -47,6 +46,8 @@ with another caller, [`doc/call-rtc.png`](doc/call-rtc.png).
 | `src/peer/` | this window as a caller: `line` (a room's line as a page holds it), `mesh` (a connection to each other caller, and who gives way), `engine` and `stand` (what a connection is asked, and one that carries nothing), `call` (a call on a thread of its own), `rtc/` (the real WebRTC, with the `rtc` feature) |
 | `src/site.rs`, `src/site/read.rs` | the web Phiogy's own hosts, rooms, people's faces and pages, and how they are read from its files |
 | `src/phiora.rs` | Phiora asked as a page asks it, over plain HTTP: an app's document, who the one asking is, and their own documents, read and kept |
+| `src/records.rs` | every record the window keeps on Phiora, as `has`, `get` and `set` by kind and name key with a payload: one `match` over an `Ask` enum answers with a `Reply`; `phiora.rs`'s `Verb` enum is the wire |
+| `src/make.rs`, `src/part/publish.rs` | a sheet of clubs and PFTs read and published (`--make`), and the two drawers that publish one at a time |
 | `src/kept.rs`, `src/hour.rs` | a person's own documents, in their folder and on Phiora; the hour on their clock, for what they write |
 | `src/hosted.rs` | where a picture's key is on disk: the public folder of the app it names |
 | `src/app.rs` | `Phiogy`, which is `PApp`: the four sets read from `data/`, and the view of each part |
@@ -56,10 +57,30 @@ with another caller, [`doc/call-rtc.png`](doc/call-rtc.png).
 | `src/test/` | the tests, in the same folders |
 | `web/` | the page a browser loads it into; `pkg/` is built, not kept |
 
+## Clubs and PFTs, published to Phiegg's web
+A sheet of rows (a TSV, one club or PFT to a row) is published on
+Phiora, which Phiegg's web reads at boot, so what is made here is on the
+web the next time it loads. A row is made, or changed to match when
+Phiora already has a record of its `ref`, so the same sheet can be run
+again. A PFT's `clubId` cell is `@` and its club's `ref`, which becomes
+the id Phiora gave the club. The columns are in `data/make.tsv`; an
+example is [`doc/club-sheet.tsv`](doc/club-sheet.tsv).
+```bash
+phiogy --phiora localhost:4300 --demo u_noor --make doc/club-sheet.tsv --dry
+phiogy --phiora https://phiegg.com/api --signin HANDLE --make clubs.tsv
+```
+`--dry` says what would be done and writes nothing. A guest cannot
+publish: sign in first (`--signin` with the password in `PHIOGY_SECRET`,
+or `--demo` where Phiora allows it). Phiora lets a person change 30
+records a minute, so a big sheet waits between runs of 28. `node
+script/make.mjs` checks the whole of it against the real Phiora.
+
 The diagrams are in [`ARCHITECTURE.md`](ARCHITECTURE.md), the folders
 and the order of work in [`PLAN.md`](PLAN.md), each piece and its test
 in [`SPECS.md`](SPECS.md), what a person does in [`FLOW.md`](FLOW.md),
-and what is left in [`TODO.md`](TODO.md).
+and what is left in [`TODO.md`](TODO.md). How to launch it, test it with
+other people, build it for Windows and macOS, and what Discord allows:
+[`RUN.md`](RUN.md).
 
 ## What it does
 
@@ -94,8 +115,11 @@ and what is left in [`TODO.md`](TODO.md).
   page belongs to; `GET` and `PUT /state/NAME` keep a person's own
   documents while the line runs. So the web Phiogy pointed at the line
   gets its config there. The wallet, the shop and accounts are not here.
-- **A room as the web has it.** The bar's menu is the web's own `nav`:
-  each place, its Text and Voice headings, its rooms. A page is its
+- **A room as the web has it.** The bar's menu is the web's own `nav`,
+  each place as Discord shows a server: its categories, as Phiegg keeps
+  them, are headings over their channels; a channel's own channels (a
+  world's cities) stand an icon in under it, a thin line coming to each;
+  a place of no category is one group, with no made-up heading. A page is its
   blocks, as the app's file writes them: a block that is a room shows
   what was said in it (who, when, the words, what it answers, its marks,
   its pictures by name, a pin), the newest at the foot, with the room's
@@ -126,9 +150,23 @@ and what is left in [`TODO.md`](TODO.md).
   gives it or takes it back. In the title: search the room, and list
   what is pinned in it; a press on a pinned line or on what a message
   answers brings that message into sight. A press on a face puts that
-  person beside the room: who they are, what to do (write to them,
-  follow them), the spaces they are in, who they are linked to, and
-  their pictures, which open in the viewer.
+  person beside the room as Phiegg's profile card: the picture over it
+  with their face standing over its foot, their name, handle, role and
+  how they stand, how many links, spaces and pictures, the bio, tags
+  and since when; what to do (write to them, follow them); the spaces
+  they are in as rows with each one's mark and how many are in it, a
+  press going to its first room; who they are linked to; and their
+  pictures, which open in the viewer. The actions and panes wrap to the
+  column.
+- **Search, Phiegg's.** The title's field opens it in the middle of the
+  window: the field, then tabs of what it finds (`data/search.tsv`:
+  All, Rooms, People, Hosts, Worlds, Clubs, Shows). Before anything is
+  sought it shows what Phiegg says is sought most often; a press on one
+  seeks it. Worlds, clubs and shows are Phiegg's own records, asked of
+  Phiora's `/tree` where Phiora gave the site, else read from Phiegg's
+  files by the manifest Phiora seeds from (`src/part/search/book.rs`).
+  Nothing of them is written in the code. Tabs and chips wrap to the
+  window's width.
 - **Pages around the rooms, the web's.** What the window is opened on
   is a page: a room, a room of a host the person made, a direct
   conversation with anybody, or one of the pages that are no room
@@ -177,8 +215,10 @@ and what is left in [`TODO.md`](TODO.md).
   stream, as the web's call stands there: this window's own tile, the
   screen it shares, each other caller's camera or face, a screen they
   share, and the room's person ringing; under them its buttons, as the
-  web's call has them: Mute, Camera on, Share a screen, End the call
-  (`src/part/call.rs`). A voice room has, in the stream's place, who
+  web's call has them: the voice, the camera, the screen and the end,
+  each with its icon (`data/act.tsv`) and one height, the group on a
+  ground and each button on one of its own in it, the one that is on
+  lit full (`src/part/call.rs`, the kit's bands). A voice room has, in the stream's place, who
   is in it, Join and Leave, Mute, and Sound off for the others
   (`src/part/voice.rs`); while a person is in one it stands at the
   foot of the menu on every page, with the microphone, the others'
@@ -192,6 +232,20 @@ and what is left in [`TODO.md`](TODO.md).
   device=stand` sends a tone and a grey ramp and plays nothing: the
   tests and every picture in `doc/` are made so, and nothing of a room
   or a screen is kept.
+- **The asset library**, a row of the bar (`src/library*`,
+  `src/part/library*`, `src/part/figure.rs`), as Reality Composer Pro's
+  Project Browser and Blender's file browser are: two columns, a tree
+  (Volumes, System, Phiogy's own, the Folders down to where one is,
+  Phiegg's Collections and Clubs, Sets) and what the place holds (where
+  it is, Up and Import, what to show and in what order, the items as a
+  grid or a list, what the place is), every section folding. An item
+  opens beside the inspector: a model in 3D, its parts' colours, a
+  finish, its attributes, comments. A set made of a model draws each
+  part's colour by weight, as a 10,000-piece collection is made from
+  its traits. Phiogy shows USD only; a Blender file brought in is turned
+  into USD by phiphx. Phiegg's collections and clubs come from puikit's
+  `app/phiogy/library.py`. All of it the kit's form, fed by
+  `data/form.tsv` and `data/listing.tsv`.
 - Nothing has a fill of its own: every surface wears appkit's light,
   and every colour and size is `data/theme.tsv`. Four looks, kept with
   the room that was open.

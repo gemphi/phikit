@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phiogy's window on Android: no bar of the system's, the screen whole. -->
+<resources>
+    <style name="Phiogy" parent="@android:style/Theme.Material.NoActionBar.Fullscreen" />
+</resources>
