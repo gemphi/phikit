@@ -1,100 +1,96 @@
-# Humanoid characters from one base
+# Phigal: humanoid characters from one base
 
-How every Lora's Spark character is made from one modelled base
-(`LS-FEMALE-MODEL-FACE-01.blend`), step by step, so the next set - male,
-pup, or a new base - follows the same road. Everything is tables in
-`data/character/`; no face is sculpted by hand. The user, 29 November
-2026: at least sixteen attributes change from one character to the next
-(brow shapes, eye shapes and proportions, mouth, lips, chins, earrings,
-hair styles, hats), and these are what our female users will select
-from.
+How every character of the Phigal collection is made from one modelled
+base (`LS-FEMALE-MODEL-FACE-01.blend`), step by step, so the next set -
+male, pup, a new base - follows the same road. This file is both the
+brief being worked to and the method; `data/character/*.tsv` holds every
+number, and nothing is sculpted or painted by hand.
 
-Run from `crates/appkit/app/phiogy`, each step reading the tables:
+## The rules (the brief, 28-29 November 2026)
 
-    py -3.13 -I script/character cut        (once per base)
-    py -3.13 -I script/character bone       (lists the face's landmarks)
-    py -3.13 -I script/character study      (the base face measured)
-    py -3.13 -I script/character make       (every character: USD + pictures)
-    py -3.13 -I script/character overlay    (each sketch over its character)
+1. **Faces first.** All the faces are made and shown on one sheet for
+   approval before any other work (library wiring, outfits, scenes).
+2. **The original is the base.** `LS-FEMALE-MODEL-FACE-01.blend` is only
+   ever read. New characters are its mesh re-proportioned, never a new
+   sculpt; the head stays the head.
+3. **Replicate the drawings.** Each face follows one runway sketch. The
+   client pays only if the features replicate, so nothing is judged by
+   eye: each sketch is laid over its render, pupil on pupil, and the
+   camera turns to the sketch's own head angle first - measures at
+   different angles mean nothing.
+4. **Nothing is manual.** Regions come from the file's own data: the
+   lipstick fills edge-to-edge inside the seam loop the modeller marked
+   around the vermilion (the mesh's only seams); features move through
+   the rigger's bones and painted weights; the hair is posed through its
+   own ponytail bones. Look for marks (seams, sharps, creases) before
+   inventing a boundary.
+5. **Precision and cleanness.** A boundary that crosses the cage's faces
+   is jagged and wrong; a boundary on a marked loop subdivides to a
+   smooth curve. Measure, correct, re-measure.
+6. **The whole look.** Renders carry the hat, the hair, the jewels and
+   the clothes, soft-lit like the pencil, or the comparison misleads.
+7. **At least 16 attributes** differ between characters - brows, eye
+   shape and spacing, nose, mouth, lips, chin, jaw, cheeks, ears, hair
+   style, hat, iris, eyeshadow, lipstick, pearls - all as data rows that
+   the app can one day expose for our female users to pick from.
+8. **Phigal has no dot.** The mole is removed from the whole collection;
+   it is different and unique.
+9. **After approval**, the characters are delivered in the runway form
+   (LOOK sheets, walking pose, scene). Posing and jewels reuse what
+   exists: the pose-from-data pipelines and repeating bead parts.
 
-Blender is only a library here (`bpy` for Python 3.13); the person's
-own file is never written.
+## The approach, step by step
 
-## 1. Cut the base out (`cut.py`, `source.tsv`)
+Run from `crates/appkit/app/phiogy` (Blender is only a Python library,
+`bpy` 5.2 on 3.13; each step reads the tables in `data/character/`):
 
-`source.tsv` names the base file, its rig, and every part worth
-keeping: for each, the folder and file of `asset/character` it is
-written to, its key, and the object it is in the base file. `cut`
-copies those parts and the rig into a small working file
-(`character.blend`, ~7 MB from a 700 MB base), gives any unrigged part
-the rig (its own weights are the binding), and names everything by its
-key. Blender's `libraries.write` crashes on a whole Scene: write the
-objects loose, then assemble them in a fresh file.
+    py -3.13 -I script/character cut        once per base
+    py -3.13 -I script/character bone       list the face's landmarks
+    py -3.13 -I script/character study      the base face measured
+    py -3.13 -I script/character make       every character: USD, tables, pictures
+    py -3.13 -I script/character overlay    each sketch over its character
 
-## 2. The face is the rig (`face.py`, `measure.tsv`)
+1. **Cut** (`cut.py`, `source.tsv`): copy the named parts and the rig
+   out of the 700 MB base into a 7 MB working file; give any loose part
+   the rig; name everything by key.
+2. **Landmarks** (`face.py`): the rigger already marked every feature -
+   the 113 deform bones under `ORG-face` (plus the ponytail's) are the
+   landmarks. `measure.tsv` defines 27 figures between them (widths,
+   heights, tilts, ratios): how a face is measured, never guessed.
+3. **Controls** (`control.tsv`, `morph.py`): a control scales, turns or
+   moves a set of bones about a landmark, and every mesh follows by its
+   painted weights, as a pose would. Lids close by turning round the
+   eyeball, never by shrinking the eye. Kept as one shape key per
+   character.
+4. **Characters are rows** (`variant.tsv`): per character its control
+   values, its colours (iris, eyeshadow, lipstick, pearls), its hair
+   file, whether it wears the hat; plus the shared wear block and the
+   shared hair pose. Changing a face is editing rows and rerunning.
+5. **Make** (`make.py`): writes per character the reshaped head USD,
+   the shared files once (body, hair, jewels, clothes, hat), the whole
+   character (SkelRoot, 204 joints moved to match the face) and its
+   attribute table; renders the sheet of all faces to approve from.
+   Make-up: lips flood the seam loop; the lid shadow fills the shelf
+   band (no marked loop exists there yet - mark one and it snaps to it).
+6. **Prove** (`overlay.py`, `sketch.tsv`): render whole, turn the camera
+   to the sketch's yaw, pin the sketch pupil-on-pupil over the render,
+   print the outline in pupil-distances. Correct the rows, rerun (about
+   two minutes), compare again. The original stays untouched beside the
+   corrected faces as the reference.
 
-The rigger already marked every feature with bones: the deform bones
-under `ORG-face` are the face's landmarks (113 here: lids, brows, nose,
-lips, jaw, chin, ears). `bone` lists them; `measure.tsv` defines the
-figures a face is known by - widths, heights, tilts and their ratios
-(eye width and opening, nose length, jaw at the mouth...), each taken
-between two landmarks. `study` prints them for the base. This is how a
-face is *measured*, never guessed by eye.
+## What the overlays taught here
 
-## 3. One face becomes another (`control.tsv`, `morph.py`)
+Against the sketches the base was: eyes too large and twice too open,
+brows 8 mm too high and too thick, nose part too big and dark, cheeks
+reading gaunt (cavity shading off; `cheek.full` fills the hollow), then
+chins over-thinned (edges must agree, not one width), hats first too
+low then too big, boxes jagged until the seam loop replaced them. Each
+fix is one control or one rule, so every character keeps it.
 
-A control moves a set of face bones - scale about a landmark, a turn,
-or a move in millimetres - and every mesh follows by the weights the
-rigger painted, exactly as a pose would move it. So a feature changes
-where the rigger said it lives, and the head stays the head. The lids
-close by *turning about the eye's centre* (`lid.top`, `lid.low`), round
-the eyeball as real lids do; scaling the eye small instead breaks the
-socket. The result is kept as one shape key per character, beside the
-original, in `character-set.blend`.
+## State and next
 
-## 4. A character is rows (`variant.tsv`)
-
-One character = its `character` row (key, name, hair style, what sketch
-it is after) plus:
-
-- `set` rows: its figures, 16+ controls per face (brow height, tilt and
-  thinness; eye size, opening, tilt and spacing; nose width, length,
-  tip and projection; mouth width, lip fullness; jaw, chin, cheeks,
-  ears; face length).
-- `colour` rows: its iris, its nose tint, its pearls (the pink jewels).
-- `hat` rows: who wears the hat (`hat.py` spins it from a profile:
-  crown, dark band, wide brim, on the head bone).
-- the shared `wear` block: body, earrings, dress, jacket, belt,
-  necklace, shoes.
-
-These rows are the attributes a picker in the app can expose: every
-value is data, so a user choosing "eyes further apart, fuller lips,
-the tail, no hat" is just another row set.
-
-## 5. Make and check (`make.py`, `usd.py`, `overlay.py`, `sketch.tsv`)
-
-`make` writes, per character: `asset/character/head/<key>.usda` (the
-reshaped face meshes, skinned), the shared files once (`body`, `hair/
-strand|tail`, `jewel/earring`, `clothing/*`, `clothing/hat`), the
-character itself (`<key>.usda`: a `SkelRoot`, its 204-joint skeleton
-with the face's bones moved to match, each file referenced and bound),
-and `<key>.tsv` - its attribute table: name, sketch, height, hat, every
-control value, every measured figure. Pictures land in the work
-folder, one sheet of all faces to choose from.
-
-`overlay` is the proof: `sketch.tsv` crops each sketch, names two
-points read off it (the pupils; nose and chin in profile), and the
-camera *turns to the sketch's own yaw* - the angles must agree or the
-measures mean nothing. The sketch is laid pupil-on-pupil over the
-render, whole (hair, hat, jewels), and the face outline is printed in
-pupil-distances to compare with the drawing. Correct `variant.tsv`,
-rerun `make`, look again: the loop is about two minutes.
-
-## What came out of the overlays here
-
-Against these sketches the base renders were wrong in the same ways:
-eyes too large and twice too open, brows 8 mm too high and too thick,
-the nose part too big and too dark, cheeks reading gaunt (cavity
-shading off now; `cheek.full` fills the sculpted hollow), chins then
-over-thinned (the face's edges must agree, not just one width). Each
-fix is a control, so it is written once and every character keeps it.
+Waiting on face approval (`doc/character/faces.png`). A, B and F still
+lack their sketch files on disk (three-model runway, turnaround), so
+they carry the shared corrections unproven. After approval: library
+place and attributes in Phiogy, then the runway form - outfits from the
+LOOK sheets, poses from the pose pipeline, the scene. Nothing committed.
