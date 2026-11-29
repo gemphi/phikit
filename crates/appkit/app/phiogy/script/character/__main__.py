@@ -17,6 +17,7 @@ Steps, in order (each reads `data/character/*.tsv`):
     look       each drawing's make-up measured into paint.tsv (shadow strength, reach, liner, colour)
     bases      the 16 base faces (shape only) mixed between four fitted faces, into base.tsv
     overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
+    versus   every generated character beside its original drawing (after overlay and make)
 
 The person's own file is only read.
 """
@@ -35,6 +36,7 @@ STEP = {
     'look': ('look', 'look'),
     'bases': ('base', 'bases'),
     'mannequin': ('mannequin', 'mannequin'),
+    'versus': ('versus', 'versus'),
     'snapshot': ('version', 'snapshot'),
     'round': ('version', 'round_'),
 }

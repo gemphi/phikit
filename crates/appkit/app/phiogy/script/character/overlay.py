@@ -104,6 +104,7 @@ def overlay():
         else:
             a_, b_ = (seen(mark[m], quat) for m in MARK[view])
             sketch = fitted(piece, complex(float(ax), float(ay)), complex(float(bx), float(by)), a_, b_)
+        sketch.save(folder / ('%s-%s-sketch.png' % (key, view)))  # the drawing alone, placed (versus.py)
         mask = outlines(scene, own, source, str(folder / ('%s-%s-mask.png' % (key, view))))
         lines_ = []
         if pose:
