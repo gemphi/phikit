@@ -58,11 +58,14 @@ pub struct Guide {
     /// window.
     point: Cell<Option<PPoint>>,
     tab: RefCell<Vec<(PRect, String)>>,
+    /// How high the open host's banner stood when last drawn (none
+    /// without one).
+    banner: Cell<f32>,
 }
 
 impl Guide {
     pub fn new(desk: Desk) -> Guide {
-        Guide { frame: PRect::default(), foot: Foot::new(desk.clone()), desk, scroll: Cell::default(), origin: Cell::default(), over: Cell::default(), point: Cell::default(), tab: RefCell::default() }
+        Guide { frame: PRect::default(), foot: Foot::new(desk.clone()), desk, scroll: Cell::default(), origin: Cell::default(), over: Cell::default(), point: Cell::default(), tab: RefCell::default(), banner: Cell::default() }
     }
 
     /// Every row, in order: each place's name, its categories, their
@@ -71,7 +74,10 @@ impl Guide {
         let mut list = Vec::new();
         let (chosen, unsifted) = (self.desk.tabs().1, self.desk.unsifted());
         for (label, rung) in self.desk.sifted() {
-            list.push(Row::Head(label));
+            // The banner says the host's name already.
+            if !self.named() {
+                list.push(Row::Head(label));
+            }
             // The tab keeps none of them: it says so over them all.
             if unsifted {
                 list.push(Row::Under(self.desk.text.get(&format!("guide.none.{chosen}")).to_string()));
@@ -99,7 +105,8 @@ impl PDraw for Guide {
         self.origin.set(origin);
         self.foot.draw(paint, PRect { origin, size: self.frame.size });
         let chosen = self.desk.tabs().1;
-        *self.tab.borrow_mut() = self.tabs(paint, origin);
+        let banner = self.banner(paint, origin);
+        *self.tab.borrow_mut() = self.tabs(paint, origin.plus(PPoint::new(0.0, banner)));
         let head = self.head();
         let origin = origin.plus(PPoint::new(0.0, head));
         let high = self.frame.size.height - self.foot.high() - head;
@@ -195,6 +202,7 @@ impl PView for Guide {
             // comes in this part's own measure.
             PEvent::PointerDown(at) if self.foot.press(at.plus(self.origin.get())) => return true,
             // A press on a tab chooses it, and the rows begin again.
+            PEvent::PointerDown(at) if self.press_banner(at) => return true,
             PEvent::PointerDown(at) if at.y < self.head() => {
                 let tab = self.tab.borrow().iter().find(|(rect, _)| rect.contains(at.plus(self.origin.get()))).cloned();
                 tab.iter().for_each(|(_, name)| self.desk.sift(name));
@@ -245,6 +253,11 @@ impl PView for Guide {
             (super::page::DIRECT, ..) => self.desk.show(self.desk.page.id(super::page::FRIEND)),
             (_, Some(look), _) => self.desk.dress(look),
             (_, _, _) if word.starts_with(PREFER) => self.desk.prefer(&word[PREFER.len()..]),
+            // What the window asks to be kept (a menu's width): among the person's choices.
+            (_, _, _) if word.starts_with(appkit::pui::window::KEEP) => word[appkit::pui::window::KEEP.len()..].split_once(' ').is_some_and(|(name, value)| {
+                self.desk.choice.put(name, value);
+                true
+            }),
             (_, _, Some(host)) => self.desk.visit(host),
             _ => false,
         }

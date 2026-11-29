@@ -25,7 +25,7 @@
 //! * `head` with a list: its first choice's words are the heading, its
 //!   line under them in the dim ink (a record's name and what it is).
 //!
-//! A block whose list is empty is not shown. Blocks under no tabs stand
+//! A block whose list is empty is not shown, a field too where it names a list. Blocks under no tabs stand
 //! after the tabs, each on its own ground under its heading.
 
 mod bar;

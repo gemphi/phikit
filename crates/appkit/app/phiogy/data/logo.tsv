@@ -34,6 +34,16 @@ p.wide	1.054	round
 p.high	1	tall
 p.corner	0.52	round
 p.corner.low	0.33	round
+# Other marks, the same p with a smaller chin: the bottom right of its
+# bowl as round as this, as a mannequin's side turns tighter than its
+# shoulder. Each `chin` row is one mark in asset/icon, named after the
+# row with its dots as dashes (`chin.mid` is phiogy-chin-mid.svg). Of
+# the chins tried on 29 November 2026 the user kept this one; the rest
+# are in _temp/phiogy-icon-options-2026-11-29.
+chin.mid	0.22	round
+# The mark whose bowl is cut each other way data/logo-inside.tsv names,
+# each written as asset/icon/phiogy-<chin>-<way>.svg.
+inside	chin.mid
 # Its two left corners are round too: the top left, and the stem's
 # foot at the left (the heel). The picture's own file cuts them square;
 # the user saw it in the conversation with its corners round, chose
@@ -84,6 +94,7 @@ p.fine	2	one
 # many times as large it is drawn before it is brought down; the
 # sheet's own ground, ink and size of text.
 sheet.side	128	48	36	20
+sheet.across	8
 sheet.gap	16
 sheet.room	0.1
 sheet.fine	4

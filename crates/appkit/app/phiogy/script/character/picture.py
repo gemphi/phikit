@@ -1,0 +1,96 @@
+"""Pictures to choose a face by: each character's head from the front and from three quarters,
+whole as the sketches have it (its hair, its hat where it wears one, its jewels and clothes),
+soft-lit as the pencil is, and one sheet of them all, named. In the work folder."""
+import bpy
+from mathutils import Vector
+
+import table
+import usd
+
+VIEW = (('front', (0, -1, 0)), ('side', (-0.75, -0.66, 0)))
+CENTRE, WIDE, SIDE = (0, -0.03, 1.595), 0.31, 560
+
+
+def seen(c):
+    """A linear colour as it is seen (sRGB)."""
+    return c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def camera(scene):
+    """The scene's picture camera, made once; the solid view's look, its creases left soft."""
+    found = bpy.data.objects.get('PICTURE')
+    if found is None:
+        found = bpy.data.objects.new('PICTURE', bpy.data.cameras.new('PICTURE'))
+        scene.collection.objects.link(found)
+        found.data.type, found.data.clip_end, found.data.ortho_scale = 'ORTHO', 100, WIDE
+        scene.camera = found
+        scene.render.engine = 'BLENDER_WORKBENCH'
+        shading = scene.display.shading
+        shading.light, shading.color_type, shading.show_cavity = 'STUDIO', 'MATERIAL', False
+        scene.render.image_settings.file_format = 'PNG'
+        scene.render.resolution_x = scene.render.resolution_y = SIDE
+        scene.render.resolution_percentage = 100
+    return found
+
+
+def shown(person, source):
+    """What a character's picture shows: every part, in its own hair, the hat only on a
+    hat-wearer."""
+    hair = {one['key']: one['file'] for one in source['part'] if one['folder'] == 'hair'}
+    out = {one['key'] for one in source['part'] if hair.get(one['key'], person['hair']) == person['hair']}
+    match person.get('hat'):
+        case True:
+            out.add('hat')
+        case _:
+            out.discard('hat')
+    return out
+
+
+def worn_colour(person, source):
+    """Every material a character colours (its `colour` rows, by look), set; what to put back."""
+    kept = []
+    for look, colour in person['colour'].items():
+        for material in bpy.data.materials:
+            if table.look_name(material.name, source['look']) == look:
+                kept.append((material, tuple(material.diffuse_color)))
+                material.diffuse_color = (*usd.hexed(colour), 1.0)
+    return kept
+
+
+def take(person, source, thing, iris):
+    """Picture one character's head, whole, in its own colours."""
+    scene = bpy.context.scene
+    eye = camera(scene)
+    show = shown(person, source)
+    for item in scene.objects:
+        item.hide_render = item.type != 'MESH' or item.name not in show
+    kept = worn_colour(person, source)
+    folder = source['work'] / 'picture'
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, way in VIEW:
+        eye.location = Vector(CENTRE) + Vector(way).normalized() * 10
+        eye.rotation_euler = (Vector(CENTRE) - eye.location).to_track_quat('-Z', 'Y').to_euler()
+        scene.render.filepath = str(folder / ('%s-%s.png' % (person['key'], name)))
+        bpy.ops.render.render(write_still=True)
+    for material, colour in kept:
+        material.diffuse_color = colour
+
+
+def sheet(people, work):
+    """One picture of every character: a column each, front over three quarters, its name under."""
+    from PIL import Image, ImageDraw, ImageFont
+    gap, foot = 12, 54
+    page = Image.new('RGB', (len(people) * (SIDE + gap) + gap, 2 * (SIDE + gap) + gap + foot), (18, 18, 20))
+    draw = ImageDraw.Draw(page)
+    try:
+        face = ImageFont.truetype('segoeui.ttf', 30)
+    except OSError:
+        face = ImageFont.load_default()
+    for column, person in enumerate(people):
+        left = gap + column * (SIDE + gap)
+        for row, (name, _) in enumerate(VIEW):
+            page.paste(Image.open(work / 'picture' / ('%s-%s.png' % (person['key'], name))).convert('RGB'), (left, gap + row * (SIDE + gap)))
+        draw.text((left + 8, 2 * (SIDE + gap) + gap), person['name'], font=face, fill=(235, 235, 235))
+    out = work / 'picture' / 'faces.png'
+    page.save(out)
+    print('pictures: %s' % out)

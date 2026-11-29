@@ -1,6 +1,7 @@
 //! An item's attributes as a person sets them: a colour and a material
 //! (`look/<item>/<part>/material`) for each part of its model and a finish, kept with what they chose (`look/<item>/<part>`
-//! and `look/<item>/finish`), so it is so again when Phiogy opens; and
+//! and `look/<item>/finish`), and the variant a couch wears
+//! (`look/<item>/variant`), so it is so again when Phiogy opens; and
 //! the comments they wrote on it (`note/<item>`). The colours are
 //! `data/paint.tsv`, the finishes `data/finish.tsv`.
 
@@ -45,7 +46,10 @@ impl Attribute {
         };
         let row = data::row(data::FINISH).into_iter().find(|cell| cell.first() == Some(&finish.as_str())).unwrap_or_default();
         let number = |at: usize| row.get(at).and_then(|v| v.parse().ok()).unwrap_or_default();
-        PSun { way: three("sun.way"), key: set.get("sun.key").parse().unwrap_or(1.0), sky: three("light.sky"), ground: three("light.ground"), shine: number(2), gloss: number(3) }
+        // The table gives the way the light falls; the sun is told the way
+        // toward it, as a material's ball is (material.rs), so what faces
+        // up and toward the eye is what the key light lights.
+        PSun { way: three("sun.way").map(|v| -v), key: set.get("sun.key").parse().unwrap_or(1.0), sky: three("light.sky"), ground: three("light.ground"), shine: number(2), gloss: number(3) }
     }
 
     /// The comments written on an item, the first first.
@@ -57,7 +61,7 @@ impl Attribute {
     pub fn mark(&self, item: &str, parts: usize) -> String {
         let tuned = |part: usize| super::tune::control_names().iter().chain(["second".to_string()].iter()).map(|name| self.get(&format!("look/{item}/{part}/{name}"))).collect::<Vec<_>>().join(";");
         let colour: Vec<String> = (0..parts).map(|part| format!("{}:{}:{}", self.get(&format!("look/{item}/{part}")), self.material(item, part), tuned(part))).collect();
-        format!("{}|{}", colour.join(","), self.get(&format!("look/{item}/finish")))
+        format!("{}|{}|{}", colour.join(","), self.get(&format!("look/{item}/finish")), self.get(&format!("look/{item}/variant")))
     }
 }
 

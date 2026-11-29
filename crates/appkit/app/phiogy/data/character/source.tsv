@@ -1,0 +1,84 @@
+# Where the characters come from: a Blender file of the person's own,
+# cut down to one character and written as USD into asset/character by
+# `script/character` (Blender's own Python module does the reading, so
+# every modifier is as Blender makes it). The user, 28 November 2026:
+# the original is LS-FEMALE-MODEL-FACE-01; convert it to USD, put it in
+# the library under a directory of characters with its attributes, its
+# clothing and its rig, rig what is not rigged, study its face and make
+# new characters from its mesh.
+#
+# `blend`: the place the file is in (a place of data/place.tsv's
+# `where`) and its name there. `work`: the folder the cut file, the
+# pictures and the checks are kept in (never in the repository). `rig`:
+# the armature that carries the character. `face`: the bone its face
+# hangs on; a bone that shapes the mesh and stands under it is a bone
+# of the face. `head`: the bone the head itself follows.
+blend	download	LS-FEMALE-MODEL-FACE-01.blend
+work	download	phiber/LS-CHARACTER
+rig	rig.
+face	ORG-face
+head	DEF-spine.006
+#
+# The parts: the folder of asset/character each is kept in and the file
+# there it is written into (`face`: a file for each character, named
+# after it, since these change with the face), its key (its mesh's
+# name, and its object's in the cut file), how finely it is made
+# (`file`: as the file's own Subdivision modifier says; a number: that
+# many levels; 0 the cage), and the object of the person's file it is,
+# by its name (spaces at its ends dropped). A part of several materials
+# is written as one mesh for each.
+#
+# part	folder	file	key	level	object
+part	head	face	skin	file	Full-body
+part	head	face	eye_l	file	Eye.L
+part	head	face	eye_r	file	Eye.R
+part	head	face	lash	file	Eyelashes
+part	head	face	brow	file	Eyebrows
+part	head	face	nose	file	Nose
+part	head	face	teeth	file	Teeth
+part	head	face	tongue	file	Tongue
+part	body	body	body	0	Full-body .001
+part	hair	strand	strand_front	file	Hair-framing-face.
+part	hair	strand	strand_1	file	Hair-Strands.001
+part	hair	strand	strand_2	file	Hair-Strands.002
+part	hair	strand	strand_3	file	Hair-Strands.003
+part	hair	strand	strand_4	file	Hair-Strands.004
+part	hair	tail	tail_base	file	Hair-base
+part	hair	tail	tail	file	Pony-Tail
+part	jewel	earring	earring_holder	file	Earring ball holder
+part	jewel	earring	earring_loop	file	Earring metal loop
+part	jewel	earring	earring_pearl	file	Earring pearl
+part	jewel	earring	earring_pin	file	Earring pin
+part	clothing	dress	dress	file	Dress
+part	clothing	dress	dress_top	file	Top-Dress
+part	clothing	jacket	jacket	file	Jacket.004
+part	clothing	belt	belt	0	Geo_Belt1_Detail1
+part	clothing	necklace	necklace	0	Necklace string
+part	clothing	shoe	shoe	0	Shoe-Base.001
+#
+# What a material of the file is called as a look: the material, its
+# look. A material not named here takes its own name, its number and
+# marks dropped. A look's colour is the material's own, as Blender's
+# solid view shows it.
+#
+# look	material	look
+look	Skin.001	skin
+look	Eye White.001	eye_white
+look	Eye Iris.001	iris
+look	Eye pupil.001	pupil
+look	Eyelash.002	lash
+look	nose.001	nose
+look	Gum	gum
+look	Teeth	tooth
+look	Tongue.003	tongue
+look	Hair-Pony-tail	hair
+look	metal.001	gold
+look	pearl.003	pearl
+look	dress 2.002	dress
+look	dress 2	dress_top
+look	jacket.001	jacket
+look	Make-up shadow	shadow
+look	Make-up lip	lip
+look	Sole 1	sole
+look	Stitches.003	stitch
+look	Base.001	shoe

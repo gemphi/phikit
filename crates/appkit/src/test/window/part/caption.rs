@@ -40,6 +40,13 @@ fn the_mark_is_over_the_bar_and_is_the_pin_of_the_bar_s_menu() {
     // caption's start, and draws the menu out and puts it away.
     let spot = PCaption::default().spot(&frame(&window, PMode::Mobile, &look), &bar(), &look);
     assert_eq!(spot, [(PRect::new(0.0, 0.0, 40.0, 40.0), PDeed::Side)]);
+    // Where the bar is a drawer, the caption is the web's bar on a
+    // phone: the button at its start draws the bar out, as the mark
+    // after it does, and the user at its end opens what their row does.
+    let look = PLook::read(&format!("{LOOK}size\tcaption.height\t40\nsize\tactivity.drawer\t1\n"));
+    let spot = PCaption::default().spot(&frame(&window, PMode::Mobile, &look), &bar(), &look);
+    let user = PDeed::Open("profile".to_string());
+    assert_eq!(spot, [(PRect::new(40.0, 0.0, 40.0, 40.0), PDeed::Side), (PRect::new(0.0, 0.0, 40.0, 40.0), PDeed::Side), (PRect::new(760.0, 0.0, 40.0, 40.0), user)]);
 }
 
 #[test]

@@ -55,3 +55,9 @@ newpft.help	3	newpft.help.3	-
 newpft.name	name	newpft.name	-
 newpft.number	number	newpft.number	-
 newpft.tool	publish	newclub.publish	check
+
+# Work sync: the lines said at each step, and its buttons: the step, the line's id and its words.
+work.say.0	1	work.notice	-
+work.tool.0	start	work.start	check
+work.say.4	1	work.say.4.1	-
+work.tool.4	withdraw	work.withdraw	trash

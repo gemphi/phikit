@@ -57,6 +57,19 @@ dark	color	tab.ink	#9a9a94
 dark	color	modal.veil	#000000aa
 dark	size	shade.share	0.08
 dark	size	shade.strong	3.5
+# Jingle, the web Phiogy's look: its rows are appkit's house looks (the
+# web's as the browser works them out, appkit asset/look.tsv, named in
+# data/app.tsv `kit.look`), never copied here. A phone opens in it (data/app.tsv `phone.look`; the user,
+# 28 November 2026: the phone's look is to be the web's). Here only what
+# the web has no token for: a modal's tint, the window's middle colour
+# let through, and the veil over the window under it.
+jingle	color	modal.tint	#642671d9
+jingle	color	modal.veil	#00000055
+# Muse, the web's look a phone opens in: its rows are appkit's house
+# looks too; here only a modal's tint, its ground let through, and the
+# veil under it. (Its two faint glows, radial, are not laid yet.)
+muse	color	modal.tint	#0a1317d9
+muse	color	modal.veil	#00000077
 frost	color	window.fill	#dededae6
 frost	color	modal.tint	#dededad9
 frost	color	line.ink	#1d1d1b24

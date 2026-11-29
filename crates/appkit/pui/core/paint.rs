@@ -171,6 +171,15 @@ pub trait PPaint {
         self.round(rect, radius, color);
     }
 
+    /// Lay colours across a rectangle from its left edge to its right,
+    /// each at an even step along the way and none held at either end:
+    /// the window's ground in the coloured looks (puikit's
+    /// `--phi-gradient-main`). A painter with one colour to a fill fills
+    /// it with the middle one.
+    fn sweep(&mut self, rect: PRect, colours: &[PColor]) {
+        colours.get(colours.len() / 2).into_iter().for_each(|middle| self.fill(rect, *middle));
+    }
+
     /// Lay glass over a rounded rectangle: what was drawn so far shows
     /// through it blurred, as the theme's glass says. A painter that has
     /// no glass, and a theme that has none, draw nothing.
@@ -222,6 +231,12 @@ pub trait PPaint {
     /// the painter has it. One not read yet, and a painter with no
     /// pictures, say nothing.
     fn natural(&self, _name: &str) -> Option<PSize> {
+        None
+    }
+
+    /// The colour the part of that picture `fit` shows has on the whole,
+    /// when the painter has it (`src/screen/tone.rs`); else nothing.
+    fn tone(&self, _name: &str, _fit: PFit) -> Option<PColor> {
         None
     }
 

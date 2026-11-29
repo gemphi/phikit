@@ -25,7 +25,7 @@ mod person;
 mod present;
 pub mod record;
 mod room;
-mod search;
+pub(crate) mod search;
 pub mod state;
 pub mod shop;
 mod status;
@@ -37,7 +37,9 @@ pub mod tool;
 pub mod history;
 pub mod tabbed;
 pub mod publish;
+pub mod signin;
 pub mod venue;
+pub mod work;
 mod viewer;
 pub mod voice;
 
@@ -62,7 +64,9 @@ pub use stream::{Stream, VIEW};
 pub use title::Title;
 pub use tool::Tool;
 pub use publish::Publishing;
+pub use signin::Gate;
 pub use venue::Venue;
+pub use work::Working;
 pub use viewer::Viewer;
 pub use voice::Voice;
 
@@ -106,8 +110,8 @@ pub const ROOM: &str = "room";
 pub struct Desk {
     pub site: Rc<Site>,
     /// Phiegg's records search finds and pages show, read once when first
-    /// asked for.
-    pub book: Rc<std::cell::OnceCell<search::Book>>,
+    /// asked for, without the window waiting (search/holder.rs).
+    pub book: Rc<search::Holder>,
     /// Who is on every room's line. The line, where there is one, runs
     /// on other threads and changes it.
     pub board: Arc<Mutex<Board>>,
@@ -119,6 +123,9 @@ pub struct Desk {
     pub shade: Rc<PShade>,
     /// What the person chose, which is kept.
     pub choice: Rc<Choice>,
+    /// The sync of this work machine: whether it was set up, and what it is doing.
+    #[cfg(not(target_family = "wasm"))]
+    pub work: Rc<crate::work::Agent>,
     /// Where a part asks the window for a deed.
     pub wish: PWish,
     /// The room that is open, by its id.
@@ -177,11 +184,9 @@ pub fn dressed(shade: &PShade, kept: &str) -> bool {
 impl Desk {
     /// Phiegg's records (search/book.rs), read the first time they are
     /// asked for and kept: search finds in them, a record's page shows one.
+    /// None while they are on their way from Phiora.
     pub fn book(&self) -> &search::Book {
-        self.book.get_or_init(|| {
-            let kinds = search::Book::kinds();
-            search::Book::read(&self.kept, &kinds.iter().map(String::as_str).collect::<Vec<_>>())
-        })
+        self.book.get(&self.kept, search::Book::kinds)
     }
 
     /// The window's film: the pictures that move, a call's and the

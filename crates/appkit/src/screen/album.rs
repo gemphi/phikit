@@ -15,7 +15,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use gpui::{App, RenderImage};
 
-use crate::pui::core::{PFilm, PStill};
+use crate::pui::core::{PColor, PFilm, PFit, PStill};
 
 /// Where a picture stands: being decoded, ready, or not to be had.
 enum Held {
@@ -34,6 +34,8 @@ pub struct Album {
     film: Option<PFilm>,
     /// Frames no longer shown, for the window to let go.
     stale: Arc<Mutex<Vec<Arc<RenderImage>>>>,
+    /// The tones worked out so far (`tone.rs`), by the name and the cell.
+    tone: Arc<Mutex<HashMap<String, Option<PColor>>>>,
 }
 
 /// A frame of a film as the renderer takes it. Its bytes are already in
@@ -112,6 +114,25 @@ impl Album {
             Some(Held::Ready(picture) | Held::Live(_, picture)) => Some((picture.size(0).width.0 as f32, picture.size(0).height.0 as f32)),
             _ => None,
         }
+    }
+
+    /// The colour the part of a picture that `fit` shows has on the
+    /// whole, once the picture is ready; worked out once.
+    pub fn tone(&self, name: &str, fit: PFit) -> Option<PColor> {
+        let key = match fit {
+            PFit::Cell { column, index } => format!("{name}#{column}/{index}"),
+            _ => name.to_string(),
+        };
+        if let Some(known) = self.tone.lock().unwrap_or_else(PoisonError::into_inner).get(&key) {
+            return *known;
+        }
+        let picture = match self.held.lock().unwrap_or_else(PoisonError::into_inner).get(name) {
+            Some(Held::Ready(picture)) => Arc::clone(picture),
+            _ => return None,
+        };
+        let tone = super::tone::of(&picture, fit);
+        self.tone.lock().unwrap_or_else(PoisonError::into_inner).insert(key, tone);
+        tone
     }
 
     /// The picture of that name, when it is ready. Asked for the first

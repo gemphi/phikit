@@ -12,10 +12,12 @@
 //! Where there is no folder and no Phiora, a document lasts as long as
 //! the window. The names are `data/keep.tsv`.
 
+mod fetch;
+mod room;
 mod who;
 
-use std::cell::RefCell;
-use std::collections::HashMap;
+use std::cell::{Cell, RefCell};
+use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -48,11 +50,31 @@ pub struct Kept {
     me: RefCell<Value>,
     /// What everybody said, by room, as Phiora has it; kept up to date by
     /// a thread of its own while Phiora answers.
-    said: Arc<Mutex<HashMap<String, Vec<Value>>>>,
+    pub(crate) said: Arc<Mutex<HashMap<String, Vec<Value>>>>,
     /// The room the person is in, and who they are to Phiora (its key for
     /// them): what the thread asks for.
     want: Arc<Mutex<String>>,
     mine: Arc<Mutex<String>>,
+    /// How many times Phiora's answers were put in what was heard: a
+    /// room's part is drawn again when it turns.
+    fresh: Arc<std::sync::atomic::AtomicU64>,
+    /// Whether the thread is asking: a room just gone to is then asked
+    /// for there, and the window does not wait for Phiora.
+    asking: Cell<bool>,
+    /// Told to ask again now, after the person changed something.
+    again: Arc<std::sync::atomic::AtomicBool>,
+    /// The documents being read from Phiora (kept/fetch.rs): which
+    /// reading is the last, what it brought, the thread reading them, and
+    /// the documents changed since it began, which it leaves as they are.
+    round: Cell<u64>,
+    coming: fetch::Coming,
+    gathering: RefCell<Option<JoinHandle<()>>>,
+    touched: RefCell<HashSet<String>>,
+    /// The members Phiora lets anyone be, and the sessions signed in as
+    /// the person (kept/who.rs): each asked for once, off the window's
+    /// thread.
+    demo: fetch::Once,
+    session: fetch::Once,
 }
 
 impl Kept {
@@ -71,7 +93,8 @@ impl Kept {
 
     /// Phiora's records, by kind and name key (`get`, `has`, `set`): for the
     /// person who is signed in. `Err` is why not: nobody signed in (a guest
-    /// is refused there anyway), or Phiora not answering.
+    /// is refused there anyway), or Phiora not answering. A room's records
+    /// are not among them: they are the room's (`kept/room.rs`).
     pub fn records(&self) -> Result<crate::records::Records, String> {
         let word = PTable::read(data::MAKE);
         let phiora = self.phiora.borrow().clone().ok_or_else(|| word.get("say.nowhere").to_string())?;
@@ -81,19 +104,16 @@ impl Kept {
         }
     }
 
-    /// Set a record in its own time, on the thread that keeps the person's
-    /// changes in order, so the window does not wait (what is said, a
-    /// like). Where nobody is signed in, nothing is sent.
-    pub fn send(&self, kind: &str, key: &str, payload: Value) {
-        if self.guest() {
-            return;
-        }
-        self.post.borrow().iter().for_each(|(post, _)| _ = post.send(Sent::Record(kind.to_string(), key.to_string(), payload.clone())));
-    }
-
     /// Documents kept nowhere: they last as long as the window.
     pub fn none() -> Kept {
         Kept { word: PTable::read(data::KEEP), ..Kept::default() }
+    }
+
+    /// The session that Phiora gave the person, as it is kept in their
+    /// folder; empty where none is.
+    pub fn session_kept(store: Option<&PStore>, phiora: &Phiora) -> String {
+        let word = PTable::read(data::KEEP);
+        store.and_then(|store| store.read(&phiora.kept_as(&word))).unwrap_or_default().trim().to_string()
     }
 
     /// The documents of that folder and, when Phiora is given and
@@ -103,13 +123,16 @@ impl Kept {
         let word = PTable::read(data::KEEP);
         let read = store.as_ref().and_then(|store| store.read(word.get("file")));
         let mut doc = read.and_then(|text| serde_json::from_str::<Map<String, Value>>(&text).ok()).unwrap_or_default();
+        // Who the person is comes with the session: entering asks it.
+        let mut me = None;
         let known = phiora.and_then(|mut phiora| {
-            phiora.cookie = store.as_ref().and_then(|store| store.read(word.get("session"))).unwrap_or_default().trim().to_string();
-            phiora.enter().then_some(phiora)
+            phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
+            me = (0..3).find_map(|_| phiora.enter());
+            me.is_some().then_some(phiora)
         });
         let at = known.as_ref().map(|phiora| phiora.at.clone());
-        let kept = Kept { doc: RefCell::new(std::mem::take(&mut doc)), word, store, post: RefCell::default(), at, phiora: RefCell::new(known), me: RefCell::default(), said: Arc::default(), want: Arc::default(), mine: Arc::default() };
-        kept.fetch(false);
+        let kept = Kept { doc: RefCell::new(std::mem::take(&mut doc)), word, store, at, phiora: RefCell::new(known), ..Kept::default() };
+        kept.fetch(false, me);
         kept.watch();
         kept
     }
@@ -119,31 +142,18 @@ impl Kept {
     /// does not answer. Asking says which room the person is in, so the
     /// thread asks for that one only.
     pub fn heard(&self, room: &str) -> Vec<Value> {
-        if room != BONDS && room != MARKS {
+        if room != MARKS {
             let new = self.want.lock().map(|mut want| (*want != room).then(|| *want = room.to_string()).is_some()).unwrap_or(false);
-            // A room the person has just gone to is asked for at once, so it opens with what was said in it.
-            if new && self.phiora.borrow().is_some() {
+            // A room the person has just gone to is asked for at once: on
+            // the thread, which looks every fifth of a second, or here
+            // where there is no thread.
+            if new && !self.asking.get() && self.phiora.borrow().is_some() {
                 self.refresh();
             }
         }
         self.said.lock().map(|said| said.get(room).cloned().unwrap_or_default()).unwrap_or_default()
     }
 
-    /// Who else gave a message which marks, by Phiora's records of the room
-    /// the person is in: each icon with how many people (not the person
-    /// themself, whose own is theirs) gave it.
-    pub fn marked(&self, message: &str, me: &str) -> Vec<(String, u64)> {
-        let Ok(said) = self.said.lock() else { return Vec::new() };
-        let mut out: Vec<(String, u64)> = Vec::new();
-        for row in said.get(MARKS).into_iter().flatten().filter(|row| row["messageId"] == message && row["state"] == "on" && row["ownerId"].as_str() != Some(me)) {
-            let icon = row["icon"].as_str().unwrap_or_default().to_string();
-            match out.iter_mut().find(|(known, _)| *known == icon) {
-                Some((_, count)) => *count += 1,
-                None => out.push((icon, 1)),
-            }
-        }
-        out
-    }
     /// Ask Phiora what has been said in the room the person is in and how
     /// they stand with people, once now (so a room opens with it) and then
     /// when the room changes and every few seconds, on a thread of its
@@ -151,60 +161,44 @@ impl Kept {
     fn watch(&self) {
         let every = self.word.get("watch").parse::<u64>().unwrap_or_default();
         let (Some(phiora), true) = (self.phiora.borrow().clone(), every > 0) else { return };
-        self.refresh();
-        let (said, want, mine, word, make) = (Arc::clone(&self.said), Arc::clone(&self.want), Arc::clone(&self.mine), self.word.clone(), PTable::read(data::MAKE));
-        _ = std::thread::Builder::new().spawn(move || {
-            let (mut last, mut asked, began) = (String::new(), 0u64, std::time::Instant::now());
+        let (said, want, fresh, again) = (Arc::clone(&self.said), Arc::clone(&self.want), Arc::clone(&self.fresh), Arc::clone(&self.again));
+        let thread = std::thread::Builder::new().spawn(move || {
+            let (mut last, mut asked, began) = (String::new(), None::<u64>, std::time::Instant::now());
             while Arc::strong_count(&said) > 1 {
                 std::thread::sleep(Duration::from_millis(200));
-                let (room, me) = (want.lock().map(|room| room.clone()).unwrap_or_default(), mine.lock().map(|me| me.clone()).unwrap_or_default());
+                let room = want.lock().map(|room| room.clone()).unwrap_or_default();
                 let now = began.elapsed().as_millis() as u64;
-                // At once when the person went to another room, else every few seconds.
-                if room != last || now.saturating_sub(asked) >= every {
-                    hear(&phiora, &word, &make, &room, &me, &said);
-                    (last, asked) = (room, now);
+                // At once as the window opens, when the person went to another room or changed something, else every few seconds.
+                if again.swap(false, std::sync::atomic::Ordering::Relaxed) | (room != last) | asked.is_none_or(|asked| now.saturating_sub(asked) >= every) {
+                    hear(&phiora, &room, &said);
+                    fresh.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    (last, asked) = (room, Some(now));
                 }
             }
         });
+        self.asking.set(thread.is_ok());
+    }
+
+    /// How many times what was heard was brought up to date (and the
+    /// documents read from Phiora put in place, once they came).
+    pub fn fresh(&self) -> u64 {
+        self.land();
+        self.fresh.load(std::sync::atomic::Ordering::Relaxed)
     }
 
     /// Ask Phiora now what has been said in the room the person is in and
     /// how they stand, as the thread does: after the person changed
-    /// something.
+    /// something. With the thread asking it is told to, and the window
+    /// does not wait.
     pub fn refresh(&self) {
-        let Some(phiora) = self.phiora.borrow().clone() else { return };
-        let (room, me) = (self.want.lock().map(|room| room.clone()).unwrap_or_default(), self.mine.lock().map(|me| me.clone()).unwrap_or_default());
-        hear(&phiora, &self.word, &PTable::read(data::MAKE), &room, &me, &self.said);
-    }
-    /// Read what Phiora has for the session: who the person is, and
-    /// each of their documents. What Phiora has is what is true; what
-    /// it never had stays, unless the person is another one now
-    /// (`fresh`), who begins with what Phiora has alone. Changes go
-    /// there from now on under that session, which the folder keeps.
-    fn fetch(&self, fresh: bool) {
-        let Some(phiora) = self.phiora.borrow().clone() else { return };
-        self.store.iter().for_each(|store| _ = store.write(self.word.get("session"), &phiora.cookie));
-        *self.me.borrow_mut() = phiora.me().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default();
-        // Who they are to Phiora, unless a guest (a guest asks nobody), for the thread that asks it for what is theirs.
-        let mine = self.me.borrow()[self.word.get("me.id")].as_str().filter(|_| self.me.borrow()[self.word.get("me.guest")] != true).unwrap_or_default().to_string();
-        if let Ok(mut key) = self.mine.lock() {
-            *key = mine;
+        if self.asking.get() {
+            self.again.store(true, std::sync::atomic::Ordering::Relaxed);
+            return;
         }
-        let mut doc = match fresh {
-            true => Map::new(),
-            false => self.doc.borrow().clone(),
-        };
-        let name = self.word.list().iter().filter(|(name, _)| name.starts_with(DOC)).map(|(_, name)| name.clone());
-        for name in name {
-            let had = phiora.state(&name).and_then(|text| serde_json::from_str::<Value>(&text).ok());
-            had.into_iter().for_each(|value| _ = doc.insert(name.clone(), value));
-        }
-        let all = Value::Object(doc.clone()).to_string();
-        self.store.iter().for_each(|store| _ = store.write(self.word.get("file"), &all));
-        *self.doc.borrow_mut() = doc;
-        *self.post.borrow_mut() = carry(phiora);
+        let Some(phiora) = self.phiora.borrow().clone() else { return };
+        let room = self.want.lock().map(|room| room.clone()).unwrap_or_default();
+        hear(&phiora, &room, &self.said);
     }
-
     /// The name Phiora keeps a document under.
     fn name(&self, doc: &str) -> String {
         self.word.get(&format!("{DOC}{doc}")).to_string()
@@ -212,6 +206,7 @@ impl Kept {
 
     /// A document; nothing where none was kept.
     pub fn get(&self, doc: &str) -> Value {
+        self.land();
         self.doc.borrow().get(&self.name(doc)).cloned().unwrap_or_default()
     }
 
@@ -221,6 +216,7 @@ impl Kept {
         // What is Phiora's to write is never sent to it as a document.
         let server = self.word.get("server").split(' ').any(|known| known == name);
         self.post.borrow().iter().filter(|_| !server).for_each(|(post, _)| _ = post.send(Sent::Keep(name.clone(), value.to_string())));
+        self.touched.borrow_mut().insert(name.clone());
         self.doc.borrow_mut().insert(name, value);
         let all = Value::Object(self.doc.borrow().clone()).to_string();
         self.store.iter().for_each(|store| _ = store.write(self.word.get("file"), &all));
@@ -265,7 +261,6 @@ type Carry = (Sender<Sent>, JoinHandle<()>);
 enum Sent {
     Keep(String, String),
     Ask(String, String),
-    Record(String, String, Value),
 }
 
 /// A thread that keeps on Phiora what it is sent, in order; nothing
@@ -276,41 +271,21 @@ fn carry(phiora: Phiora) -> Option<Carry> {
         sent.iter().for_each(|sent| match sent {
             Sent::Keep(name, document) => _ = phiora.keep(&name, &document),
             Sent::Ask(path, body) => _ = phiora.post(&path, &body),
-            Sent::Record(kind, key, payload) => _ = crate::records::Records::new(phiora.clone()).set(&kind, &key, payload),
         })
     });
     kept.ok().map(|kept| (post, kept))
 }
 
-/// What was said in a room (the latest messages of it) and, under `BONDS`,
-/// the requests the person made and was made: as Phiora has it now, put in
-/// what was heard. Phiora is asked for the one room and the one person, not
+/// What is said in a room and what was done to its messages, as Phiora
+/// shares them with the people of the room (kept/room.rs, appkit's
+/// `PRoom`), put in what was heard. Phiora is asked for the one room, not
 /// for everything there is.
-fn hear(phiora: &Phiora, word: &PTable, make: &PTable, room: &str, me: &str, said: &Mutex<HashMap<String, Vec<Value>>>) {
-    let enc = crate::make::enc;
-    let rows = |path: String| {
-        let tree = phiora.get(&path).and_then(|text| serde_json::from_str::<Value>(&text).ok())?;
-        Some(tree[make.get("answer.sources")].as_array()?.iter().filter_map(|source| source[make.get("answer.rows")].as_array()).flatten().cloned().collect::<Vec<Value>>())
-    };
-    let most = word.get("most");
-    // A Phiora that does not narrow what it is asked (an older one) sends everything: it is narrowed here too.
-    let said_in = (!room.is_empty()).then(|| rows(format!("{}&where=room:{}&limit={most}", word.get("list.message"), enc(room)))).flatten().map(|rows| rows.into_iter().filter(|row| row["room"] == room).collect::<Vec<_>>());
-    // The marks given in that room (a like on a message), for every message there is at once.
-    let marks = (!room.is_empty()).then(|| rows(format!("{}&where=room:{}&limit=2000", word.get("list.mark"), enc(room)))).flatten().map(|rows| rows.into_iter().filter(|row| row["room"] == room).collect::<Vec<_>>());
-    let bonds = (!me.is_empty()).then(|| {
-        let mut all = rows(format!("{}&where=from:{}", word.get("list.bond"), enc(me)))?;
-        all.extend(rows(format!("{}&where=to:{}", word.get("list.bond"), enc(me)))?);
-        all.retain(|row| row["from"] == me || row["to"] == me);
-        Some(all)
-    }).flatten();
-    if let Ok(mut said) = said.lock() {
-        said_in.into_iter().for_each(|rows| _ = said.insert(room.to_string(), rows));
-        marks.into_iter().for_each(|rows| _ = said.insert(MARKS.to_string(), rows));
-        bonds.into_iter().for_each(|rows| _ = said.insert(BONDS.to_string(), rows));
+fn hear(phiora: &Phiora, room: &str, said: &Mutex<HashMap<String, Vec<Value>>>) {
+    let heard = (!room.is_empty()).then(|| room::hear(phiora, room)).flatten();
+    if let (Some((rows, marks)), Ok(mut said)) = (heard, said.lock()) {
+        said.insert(room.to_string(), rows);
+        said.insert(MARKS.to_string(), vec![marks]);
     }
 }
-/// Where the marks given in the room the person is in are kept among what was heard.
+/// Where what was done to the messages of the room the person is in is kept among what was heard.
 pub const MARKS: &str = "~mark";
-
-/// Where how people stand is kept among what was heard.
-pub const BONDS: &str = "~bond";

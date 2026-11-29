@@ -27,6 +27,11 @@ members = [
     "crates/appkit/gpu",
     "crates/appkit/gpu/gpui_macros",
     "crates/appkit/gpu/gpui_platform",
+    # gpui on a phone: Android and iOS. What both share (the queue, the
+    # one window over wgpu, touches as presses and scrolls) compiles on
+    # every system, so it is checked and tested at a desk too; only
+    # `android.rs` and `ios.rs` are the phone's own.
+    "crates/appkit/gpu/gpui_mobile",
     "crates/appkit/gpu/gpui_shared_string",
     "crates/appkit/gpu/gpui_util",
     "crates/appkit/gpu/gpui_windows",
@@ -107,6 +112,7 @@ gpui_shared_string = { path = "crates/appkit/gpu/gpui_shared_string" }
 gpui_linux = { path = "crates/appkit/gpu/gpui_linux", default-features = false }
 gpui_macos = { path = "crates/appkit/gpu/gpui_macos", default-features = false }
 gpui_macros = { path = "crates/appkit/gpu/gpui_macros" }
+gpui_mobile = { path = "crates/appkit/gpu/gpui_mobile" }
 gpui_platform = { path = "crates/appkit/gpu/gpui_platform", default-features = false }
 # `default-features = false` turns off gpui_web's `multithreaded`, which
 # pulls `wasm_thread`, which opens with

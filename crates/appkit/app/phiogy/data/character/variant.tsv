@@ -1,0 +1,247 @@
+# The characters: the original and the faces made of its mesh. The
+# user, 28 November 2026: the original is the base; make several for us
+# to choose from, six new ones after the other models of the runway
+# sketches; only the features of the face change, the head is the
+# same, the eyes a little different too; and the earlier head
+# (character 03) was wrong because it left the sketches. So each new
+# face is set towards its sketch: a longer, slimmer face, a finer nose,
+# almond eyes, fuller lips. Which sketch each follows and the figures
+# chosen for it are my reading of the drawings, for the user to judge.
+#
+# A character: its key (its files' name), its name, the hair it wears
+# (a file of asset/character/hair), and what it is after.
+#
+# character	key	name	hair	after
+character	ls-face-01	Phigal 01	strand	The original, as modelled: the model in the hat, second on the runway
+character	ls-face-01-s	Phigal 01 S	strand	The original brought to its own sketch: smaller, calmer eyes, lower brows, a finer jaw
+character	ls-face-01-a	Phigal 01 A	tail	The runway's first model: hair drawn back from a middle parting, strong level brows, full lips
+character	ls-face-01-b	Phigal 01 B	strand	The runway's third model, in the hat: a small soft face, lighter features
+character	ls-face-01-c	Phigal 01 C	tail	The model walking in profile: a straight nose set forward, a firm chin, a long tail of hair
+character	ls-face-01-d	Phigal 01 D	strand	The model in the tweed dress and hat: wide cheekbones, open eyes, a narrow chin
+character	ls-face-01-e	Phigal 01 E	strand	The proposed look, in the hat: narrow lifted eyes, a small full mouth, a fine jaw
+character	ls-face-01-f	Phigal 01 F	tail	The turnaround sheet's model: a long face, high cheekbones, calm level eyes
+#
+# Who wears the hat (the sketches': a domed crown, a dark band, a wide
+# brim), built by script/character/hat.py, carried by the head bone.
+#
+# hat	character
+hat	ls-face-01
+hat	ls-face-01-s
+hat	ls-face-01-b
+hat	ls-face-01-d
+hat	ls-face-01-e
+#
+# What every character wears: files of asset/character, by folder.
+#
+# wear	folder	file
+wear	body	body
+wear	jewel	earring
+wear	clothing	dress
+wear	clothing	jacket
+wear	clothing	belt
+wear	clothing	necklace
+wear	clothing	shoe
+#
+# A face's figures: the character, a control of control.tsv, its value.
+# A control not set is left as the original has it.
+#
+# set	character	control	value
+# A pose every character shares: the hair put as the drawings have it
+# (the high tail swung down to the nape), through the hair's own bones.
+pose	tail.down	-60
+set	ls-face-01-s	lip.bow	-0.5
+set	ls-face-01-s	mouth.corner	0.3
+set	ls-face-01-a	lip.bow	-0.6
+set	ls-face-01-a	mouth.corner	0.4
+set	ls-face-01-b	lip.bow	-0.4
+set	ls-face-01-b	mouth.corner	0.6
+set	ls-face-01-c	lip.bow	-0.6
+set	ls-face-01-c	mouth.corner	0.2
+set	ls-face-01-d	lip.bow	-0.5
+set	ls-face-01-d	mouth.corner	0.5
+set	ls-face-01-e	lip.bow	-0.8
+set	ls-face-01-e	mouth.corner	-0.4
+set	ls-face-01-f	lip.bow	-0.5
+set	ls-face-01-f	mouth.corner	0.3
+set	ls-face-01-s	cheek.width	0.98
+set	ls-face-01-s	jaw.width	0.9
+set	ls-face-01-s	chin.width	0.97
+set	ls-face-01-s	cheek.full	4
+set	ls-face-01-s	ear.close	-3
+set	ls-face-01-s	eye.size	0.9
+set	ls-face-01-s	lid.top	9
+set	ls-face-01-s	lid.low	-8
+set	ls-face-01-s	eye.tilt	-4.7
+set	ls-face-01-s	eye.high	0.5
+set	ls-face-01-s	brow.high	-8
+set	ls-face-01-s	brow.thin	0.6
+set	ls-face-01-s	nose.width	0.92
+set	ls-face-01-s	nose.long	0.94
+set	ls-face-01-s	nose.tip	0.82
+set	ls-face-01-s	mouth.width	0.98
+set	ls-face-01-s	lip.full	1.05
+set	ls-face-01-a	face.long	1.02
+set	ls-face-01-a	jaw.width	0.92
+set	ls-face-01-a	chin.width	0.98
+set	ls-face-01-a	chin.long	-2
+set	ls-face-01-a	cheek.full	4
+set	ls-face-01-a	ear.close	-3
+set	ls-face-01-a	eye.size	0.9
+set	ls-face-01-a	lid.top	9
+set	ls-face-01-a	lid.low	-8
+set	ls-face-01-a	eye.tilt	-5
+set	ls-face-01-a	brow.high	-9
+set	ls-face-01-a	brow.tilt	-3
+set	ls-face-01-a	brow.thin	0.65
+set	ls-face-01-a	nose.width	0.84
+set	ls-face-01-a	nose.tip	0.82
+set	ls-face-01-a	mouth.width	0.96
+set	ls-face-01-a	lip.full	1.15
+set	ls-face-01-b	face.long	0.97
+set	ls-face-01-b	jaw.width	0.9
+set	ls-face-01-b	chin.width	0.96
+set	ls-face-01-b	chin.long	1.5
+set	ls-face-01-b	cheek.full	4
+set	ls-face-01-b	ear.close	-3
+set	ls-face-01-b	eye.size	0.88
+set	ls-face-01-b	lid.top	7
+set	ls-face-01-b	lid.low	-6
+set	ls-face-01-b	eye.tilt	-4
+set	ls-face-01-b	brow.high	-7
+set	ls-face-01-b	brow.thin	0.55
+set	ls-face-01-b	nose.width	0.82
+set	ls-face-01-b	nose.long	0.92
+set	ls-face-01-b	nose.tip	0.8
+set	ls-face-01-b	mouth.width	0.9
+set	ls-face-01-b	lip.full	1.05
+set	ls-face-01-b	mouth.high	0.5
+set	ls-face-01-c	face.long	1.02
+set	ls-face-01-c	jaw.width	0.94
+set	ls-face-01-c	chin.width	0.97
+set	ls-face-01-c	chin.long	-1.5
+set	ls-face-01-c	chin.out	2
+set	ls-face-01-c	cheek.full	4
+set	ls-face-01-c	ear.close	-3
+set	ls-face-01-c	eye.size	0.9
+set	ls-face-01-c	lid.top	10
+set	ls-face-01-c	lid.low	-8
+set	ls-face-01-c	eye.tilt	-6
+set	ls-face-01-c	brow.high	-9
+set	ls-face-01-c	brow.thin	0.65
+set	ls-face-01-c	nose.width	0.84
+set	ls-face-01-c	nose.long	1.02
+set	ls-face-01-c	nose.out	1.5
+set	ls-face-01-c	nose.tip	0.85
+set	ls-face-01-c	lip.full	1.15
+set	ls-face-01-d	cheek.width	0.93
+set	ls-face-01-d	jaw.width	0.9
+set	ls-face-01-d	chin.width	0.95
+set	ls-face-01-d	cheek.full	5
+set	ls-face-01-d	ear.close	-3.5
+set	ls-face-01-d	eye.size	0.9
+set	ls-face-01-d	lid.top	10
+set	ls-face-01-d	lid.low	-6
+set	ls-face-01-d	eye.tilt	-3.7
+set	ls-face-01-d	eye.apart	0.5
+set	ls-face-01-d	brow.high	-8
+set	ls-face-01-d	brow.thin	0.6
+set	ls-face-01-d	nose.width	0.8
+set	ls-face-01-d	nose.long	0.88
+set	ls-face-01-d	nose.tip	0.8
+set	ls-face-01-d	mouth.width	0.97
+set	ls-face-01-d	lip.full	1.1
+set	ls-face-01-e	face.long	0.96
+set	ls-face-01-e	cheek.width	0.97
+set	ls-face-01-e	jaw.width	1.0
+set	ls-face-01-e	chin.width	1.02
+set	ls-face-01-e	cheek.full	4
+set	ls-face-01-e	ear.close	-3
+set	ls-face-01-e	eye.size	0.82
+set	ls-face-01-e	lid.top	11
+set	ls-face-01-e	lid.low	-7
+set	ls-face-01-e	brow.high	-6
+set	ls-face-01-e	brow.tilt	3
+set	ls-face-01-e	brow.thin	0.55
+set	ls-face-01-e	nose.width	0.93
+set	ls-face-01-e	nose.long	0.96
+set	ls-face-01-e	nose.tip	0.82
+set	ls-face-01-e	mouth.width	0.96
+set	ls-face-01-e	lip.full	1.1
+set	ls-face-01-f	face.long	1.04
+set	ls-face-01-f	jaw.width	0.92
+set	ls-face-01-f	chin.width	0.97
+set	ls-face-01-f	chin.long	-1.5
+set	ls-face-01-f	cheek.full	4
+set	ls-face-01-f	ear.close	-3
+set	ls-face-01-f	eye.size	0.88
+set	ls-face-01-f	lid.top	10
+set	ls-face-01-f	lid.low	-8
+set	ls-face-01-f	eye.tilt	-8
+set	ls-face-01-f	brow.high	-7
+set	ls-face-01-f	brow.thin	0.6
+set	ls-face-01-f	nose.width	0.8
+set	ls-face-01-f	nose.long	1.03
+set	ls-face-01-f	nose.tip	0.85
+set	ls-face-01-f	mouth.width	0.97
+set	ls-face-01-f	lip.full	1.05
+#
+# A look a character wears in its own colour (as seen, sRGB): the
+# character, the look, the colour. The eyes are a little different too.
+#
+# colour	character	look	colour
+colour	ls-face-01	shadow	#9b939c
+colour	ls-face-01	lip	#b06a66
+colour	ls-face-01-s	shadow	#9b939c
+colour	ls-face-01-s	lip	#ad615e
+colour	ls-face-01-a	shadow	#8e8a90
+colour	ls-face-01-a	lip	#b4615f
+colour	ls-face-01-b	shadow	#8a8894
+colour	ls-face-01-b	lip	#c08479
+colour	ls-face-01-c	shadow	#99887e
+colour	ls-face-01-c	lip	#a85a58
+colour	ls-face-01-d	shadow	#a7a5ae
+colour	ls-face-01-d	lip	#9e4f46
+colour	ls-face-01-e	shadow	#6f6d78
+colour	ls-face-01-e	lip	#8f3a3c
+colour	ls-face-01-f	shadow	#8d8a92
+colour	ls-face-01-f	lip	#a05a60
+colour	ls-face-01-s	iris	#6e7f6a
+colour	ls-face-01-s	nose	#d79a96
+colour	ls-face-01-s	pearl	#e8a7c4
+colour	ls-face-01-a	iris	#5a3a22
+colour	ls-face-01-a	nose	#d79a96
+colour	ls-face-01-a	pearl	#d897b8
+colour	ls-face-01-b	iris	#6f8fa8
+colour	ls-face-01-b	nose	#d79a96
+colour	ls-face-01-b	pearl	#f0b9d2
+colour	ls-face-01-c	iris	#7a6a3a
+colour	ls-face-01-c	nose	#d79a96
+colour	ls-face-01-c	pearl	#e39ec0
+colour	ls-face-01-d	iris	#b07a2e
+colour	ls-face-01-d	nose	#d79a96
+colour	ls-face-01-d	pearl	#efaec9
+colour	ls-face-01-e	iris	#3b2618
+colour	ls-face-01-e	nose	#d79a96
+colour	ls-face-01-e	pearl	#d68fb4
+colour	ls-face-01-f	iris	#2e2a26
+colour	ls-face-01-f	nose	#d79a96
+colour	ls-face-01-f	pearl	#c986ab
+#
+# The words a character's own table shows its facts under.
+#
+# word	key	words
+word	name	Name
+word	after	After
+word	from	Made from
+word	hair	Hair
+word	iris	Iris
+word	height	Height
+word	wear	Wearing
+word	rig	Rig
+word	part	Parts
+word	joint	joints
+word	triangle	triangles
+word	unit.height	cm
+word	hat	Hat
+word	hat.yes	worn
+word	hat.no	none

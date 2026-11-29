@@ -93,6 +93,28 @@ fn a_modal_s_shape_is_the_cell_after_its_icon_and_a_square_when_it_says_none() {
 }
 
 #[test]
+fn a_modal_that_is_a_must_is_the_apps_to_put_away() {
+    let set = PSet::<PModal>::read("signin\tSign in\tuser\twhole\tbare\tmust\nabout\tAbout\tinfo\n");
+    let must: Vec<(bool, bool)> = set.list().iter().map(|modal| (modal.must, modal.bare)).collect();
+    assert_eq!(must, [(true, true), (false, false)]);
+}
+
+#[test]
+fn a_docked_drawer_leaves_a_press_beside_it_to_the_page() {
+    let set = PSet::<PModal>::read("host\tHost\tusers\tdrawer\tdocked\nfind\tFind\tsearch\tdrawer\tbare\nodd\tOdd\tbox\tsheet\tdocked\n");
+    let docked: Vec<(bool, bool)> = set.list().iter().map(|modal| (modal.docked, modal.bare)).collect();
+    // Only a drawer docks.
+    assert_eq!(docked, [(true, false), (false, true), (false, false)]);
+    let look = PLook::read(&format!("{LOOK}size\tmodal.margin\t10\nsize\tdrawer.width\t300\n"));
+    let drawer = PPanel::of(SIZE, PShape::Drawer, false, false, &look).docked(true);
+    let (page, inside) = (PPoint::new(100.0, 300.0), PPoint::new(600.0, 300.0));
+    assert_eq!((drawer.deed(page), drawer.beside(page), drawer.beside(inside)), (None, true, false));
+    assert_eq!(drawer.deed(PPoint::new(760.0, 20.0)), Some(PDeed::Close));
+    // Made as large as the window, it is docked no more.
+    assert!(!PPanel::of(SIZE, PShape::Drawer, true, false, &look).docked(true).docked);
+}
+
+#[test]
 fn a_modal_of_the_whole_shape_fills_the_window() {
     use crate::pui::window::{PPanel, PShape};
     let look = crate::theme::PLook::read("size\tmodal.head\t56\nsize\tmodal.margin\t8\n");

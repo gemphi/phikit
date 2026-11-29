@@ -9,10 +9,14 @@
 //! means; `Lister` lays them out, scrolls them, and says what was pressed.
 //!
 //! A page that begins with its picture (`Item::Hero`) stands as a video
-//! player does (the user, 25 November 2026): the picture fills the page
-//! and stays; what can be done stands along its foot; a scroll brings the
-//! rest up from the foot, what can be done riding on it, no higher than
-//! the middle, and the rest scrolls on in the lower half.
+//! player does (the user, 25 November 2026): the picture stays; what can
+//! be done stands along its foot; a scroll brings the rest up from the
+//! foot, what can be done riding on it, no higher than the middle, and the
+//! rest scrolls on in the lower half. It never opens on the picture alone
+//! (the user, 28 November 2026): the rest already stands up far enough to
+//! show what the page is, its heading and the words under it, and the
+//! picture lies whole in the room above, so a window made larger shows all
+//! of it and cuts nothing of a face away.
 
 use std::cell::{Cell, RefCell};
 
@@ -57,20 +61,37 @@ impl<A> Default for Lister<A> {
 }
 
 /// A page that begins with its picture, as it stands now: the picture,
-/// where the rest's ground begins (no higher than the middle), and how
-/// far the rest is scrolled inside the lower half.
+/// where the rest's ground begins (no higher than the middle), how far
+/// the rest is scrolled inside the lower half, and how much of it stands
+/// up before any scroll.
 struct Stage {
     key: String,
     rise: f32,
     inner: f32,
+    peek: f32,
 }
 
 impl<A: Clone> Lister<A> {
     /// How a page that begins with its picture stands at the scroll.
-    fn stage(&self, origin: PPoint, frame: PRect, item: &[Item<A>]) -> Option<Stage> {
+    fn stage(&self, paint: &dyn PPaint, origin: PPoint, frame: PRect, wide: f32, item: &[Item<A>]) -> Option<Stage> {
         let Some(Item::Hero(key)) = item.first() else { return None };
-        let (at, half) = (self.scroll.get().at(), frame.size.height / 2.0);
-        Some(Stage { key: key.clone(), rise: origin.y + frame.size.height - at.min(half), inner: (at - half).max(0.0) })
+        let half = frame.size.height / 2.0;
+        let peek = Lister::<A>::peek(paint, wide, item).min(half);
+        let lift = self.scroll.get().at() + peek;
+        Some(Stage { key: key.clone(), rise: origin.y + frame.size.height - lift.min(half), inner: (lift - half).max(0.0), peek })
+    }
+
+    /// How much of the rest stands up over the picture before any scroll:
+    /// the heading after the picture and the words under it, which say
+    /// what the page is.
+    fn peek(paint: &dyn PPaint, wide: f32, item: &[Item<A>]) -> f32 {
+        let gap = paint.size(GAP);
+        let said: f32 = item.iter().skip(1).take(2).map(|one| match one {
+            Item::Head(_) | Item::Top(..) => paint.size("head.line") + gap,
+            Item::Note(said) => wrap(said, wide, &|text| paint.measure(text)).len() as f32 * paint.size(LINE) + gap / 2.0,
+            _ => 0.0,
+        }).sum();
+        said + gap * 2.0
     }
 
     /// What can be done, the kit's group of pills, drawn so that it
@@ -93,12 +114,14 @@ impl<A: Clone> Lister<A> {
         let stand = self.pass(&mut PDry(&*paint), origin, frame, desk, item, field);
         let ((start, wide), gap) = (desk.column(frame.size.width), paint.size(GAP));
         let whole = PRect { origin, size: frame.size };
-        // The picture fills the page; the rest stands on the window's
-        // ground over its lower part.
-        let room = match self.stage(origin, frame, item) {
+        // The picture lies whole on the window's ground above what stands
+        // up of the rest; the rest stands on that ground over its lower part.
+        let room = match self.stage(&*paint, origin, frame, wide, item) {
             Some(stage) => {
                 paint.clip(whole);
-                paint.picture(&stage.key, whole, 0.0, PFit::Cover);
+                pane(paint, whole, 0.0, "");
+                let above = PRect::new(origin.x, origin.y, frame.size.width, frame.size.height - stage.peek);
+                paint.picture(&stage.key, above, 0.0, PFit::Whole);
                 let rest = PRect::new(origin.x, stage.rise, frame.size.width, (origin.y + frame.size.height - stage.rise).max(0.0));
                 pane(paint, rest, 0.0, "");
                 paint.unclip();
@@ -129,7 +152,7 @@ impl<A: Clone> Lister<A> {
         let (ink, dim) = (paint.color(INK), paint.color(DIM));
         let (start, wide) = desk.column(frame.size.width);
         let left = origin.x + start;
-        let stage = self.stage(origin, frame, item);
+        let stage = self.stage(&*paint, origin, frame, wide, item);
         let whole = PRect { origin, size: frame.size };
         let (begin, room) = match &stage {
             Some(stage) => (stage.rise + gap - stage.inner, PRect::new(origin.x, stage.rise, frame.size.width, (origin.y + frame.size.height - stage.rise).max(0.0))),
@@ -232,7 +255,7 @@ impl<A: Clone> Lister<A> {
             Some(stage) => {
                 let half = frame.size.height / 2.0;
                 let long = top - (stage.rise + gap - stage.inner) + gap;
-                scroll.fit(half + (long - half).max(0.0) + frame.size.height, frame.size.height);
+                scroll.fit(half - stage.peek + (long - half).max(0.0) + frame.size.height, frame.size.height);
                 if !ride.is_empty() {
                     let high = ride.iter().map(Deed::pill).collect::<Vec<_>>().high(paint);
                     self.deeds(paint, PPoint::new(left + wide, stage.rise - gap / 2.0 - high / 2.0), ride, &mut spot);

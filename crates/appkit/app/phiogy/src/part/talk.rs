@@ -1,10 +1,12 @@
 //! A room's talk, as the web's room has it
 //! (`puikit/app/phi-kit/src/blocks/RoomStream.tsx`): what the site says
-//! was said in it, and after that what the person wrote; which
-//! messages are pinned, which marks the person gave, and which
-//! messages hold what is searched for. What the person adds is their
-//! own documents (`kept.rs`), under the room's name on the line
-//! (`app/room`), spelled as the web spells them.
+//! was said in it, and after that what its people wrote; which
+//! messages are pinned, which marks were given, and which messages
+//! hold what is searched for. What the people of a room write, mark
+//! and pin is Phiora's, shared by them and the web's pages alike
+//! (`kept/room.rs`); what the person adds is kept in their own
+//! documents (`kept.rs`) as well, under the room's name on the line
+//! (`app/room`), so it shows at once and without Phiora.
 
 use serde_json::{Value, json};
 
@@ -33,6 +35,28 @@ impl Desk {
         self.key(&self.room())
     }
 
+    /// The message a thread begins with: the one a message answers, and
+    /// the one that answers, back to one that answers none (or one no
+    /// longer here).
+    pub fn root_of(&self, id: &str) -> String {
+        let all = self.said();
+        let mut at = id.to_string();
+        // No further than there are messages: a loop of answers ends.
+        for _ in 0..all.len() {
+            match all.iter().find(|one| one.id == at).map(|one| one.reply.clone()).filter(|reply| all.iter().any(|one| one.id == *reply)) {
+                Some(reply) => at = reply,
+                None => break,
+            }
+        }
+        at
+    }
+
+    /// A thread: the message it begins with, and every message whose
+    /// answers lead back to it, in the order they were said.
+    pub fn thread(&self, root: &str) -> Vec<Message> {
+        self.said().into_iter().filter(|one| self.root_of(&one.id) == root).collect()
+    }
+
     /// Everything said in the open room: what the site has, then what
     /// the person wrote, each by the name of who said it.
     pub fn said(&self) -> Vec<Message> {
@@ -42,13 +66,13 @@ impl Desk {
         let own = self.kept.get(SENT).get(self.store()).and_then(Value::as_array).cloned().unwrap_or_default();
         let name = |id: &str| self.site.member(id).map_or_else(|| id.to_string(), |member| member.name.clone());
         let own = own.iter().map(|one| spoken(one, &key)).map(|one| Message { by: name(&one.who), ..one }).collect::<Vec<_>>();
-        // What other people wrote in it, as Phiora has it (not what this person wrote: that is theirs, above).
-        let me = self.kept.me();
-        let mine = me[self.kept.word("me.id")].as_str().unwrap_or_default().to_string();
+        // What the room's people wrote in it, as Phiora has it (the person too, in a web page or another window), but
+        // for what this window already has from them, above.
         let text = |row: &Value, name: &str| row[name].as_str().unwrap_or_default().to_string();
         let today = hour::now("%Y-%m-%d");
-        let others = self.kept.heard(&self.store()).into_iter().filter(|row| text(row, "ownerId") != mine && !own.iter().any(|one| one.id == text(row, "ref"))).map(|row| {
-            let at = moment_of(&text(&row, "ref"));
+        let others = self.kept.heard(&self.store()).into_iter().filter(|row| !own.iter().any(|one| one.id == text(row, "ref"))).map(|row| {
+            // When it was said, as Phiora has it; else as its id says.
+            let at = row["at"].as_u64().map_or_else(|| moment_of(&text(&row, "ref")), u128::from);
             let day = Some(hour::of(at, "%Y-%m-%d")).map(|day| if day == today { self.text.get("stream.today").to_string() } else { day }).unwrap_or_default();
             let who = text(&row, "ownerId");
             let by = Some(text(&row, "authorName")).filter(|by| !by.is_empty()).unwrap_or_else(|| name(&who));
@@ -92,13 +116,11 @@ impl Desk {
             one[key.get("reply")] = json!(answer);
         }
         picture.into_iter().for_each(|picture| one[key.get("image")] = json!([picture]));
-        // What was said in words is also made a record on Phiora, so the others in the room read it; a guest's is
-        // refused there and stays with them.
+        // What was said in words is said in the room on Phiora too, so its people read it; a guest says nothing there
+        // and it stays with them.
         if !words.is_empty() {
-            let me = self.kept.me();
-            let by = me[self.kept.word("me.name")].as_str().unwrap_or_default().to_string();
             let id = one[key.get("id")].as_str().unwrap_or_default().to_string();
-            self.kept.send("message", &id, json!({ "room": self.store(), "text": words, "reply": one[key.get("reply")], "authorName": by }));
+            self.kept.say(&self.store(), &id, words, one[key.get("reply")].as_str().unwrap_or_default());
         }
         let mut all = self.kept.get(SENT).get(self.store()).and_then(Value::as_array).cloned().unwrap_or_default();
         all.push(one);
@@ -106,15 +128,18 @@ impl Desk {
         true
     }
 
-    /// Whether a message is among the room's pinned: as the person
-    /// last said, or as the site has it.
+    /// Whether a message is among the room's pinned: as the room's
+    /// people last said, else as the person last said, or as the site
+    /// has it.
     pub fn pinned(&self, one: &Message) -> bool {
-        self.kept.flag(PIN, &format!("{}/{}", self.store(), one.id)).unwrap_or(one.pin)
+        self.kept.pinned(&one.id).or_else(|| self.kept.flag(PIN, &format!("{}/{}", self.store(), one.id))).unwrap_or(one.pin)
     }
 
-    /// Pin a message, or unpin it.
+    /// Pin a message, or unpin it, for everyone in the room.
     pub fn pin(&self, one: &Message) {
-        self.kept.put(PIN, &format!("{}/{}", self.store(), one.id), json!(!self.pinned(one)));
+        let on = !self.pinned(one);
+        self.kept.put(PIN, &format!("{}/{}", self.store(), one.id), json!(on));
+        self.kept.pin(&self.store(), &one.id, on);
     }
 
     /// Whether the person gave a message that mark.
@@ -127,10 +152,7 @@ impl Desk {
         let on = !self.gave(id, icon);
         self.kept.put(MARK, &format!("{}/{id}/{icon}", self.store()), json!(on));
         // And on Phiora, so the others in the room count it.
-        if let Some(me) = self.my_key() {
-            let room = self.store();
-            self.kept.send("mark", &format!("mk:{me}:{room}:{id}:{icon}"), json!({ "room": room, "messageId": id, "icon": icon, "state": if on { "on" } else { "off" } }));
-        }
+        self.kept.give(&self.store(), id, icon, on);
     }
 
     /// The mark a like is.
@@ -148,7 +170,7 @@ impl Desk {
             list.push((like, 0, true));
         }
         // What others gave it on Phiora counts with the rest.
-        let others = self.kept.marked(&one.id, &self.my_key().unwrap_or_default());
+        let others = self.kept.marked(&one.id);
         for (icon, n) in others {
             match list.iter_mut().find(|(known, ..)| *known == icon) {
                 Some((_, count, _)) => *count += n,
@@ -194,14 +216,9 @@ impl Desk {
         self.kept.flag(FOLLOW, id).unwrap_or(false)
     }
 
+    /// Whom the person follows is theirs alone, as on the web.
     pub fn follow(&self, id: &str) {
-        let on = !self.follows(id);
-        self.kept.put(FOLLOW, id, json!(on));
-        // Told to Phiora too (the person followed, by their key there if they are one of its persons).
-        if let Some(me) = self.my_key() {
-            let them = Self::person_key(id).unwrap_or_else(|| id.to_string());
-            self.kept.send("follow", &format!("fl:{me}>{them}"), json!({ "from": me, "to": them, "state": if on { "on" } else { "off" } }));
-        }
+        self.kept.put(FOLLOW, id, json!(!self.follows(id)));
     }
 }
 

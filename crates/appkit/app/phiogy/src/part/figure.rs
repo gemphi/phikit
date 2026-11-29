@@ -3,13 +3,19 @@
 //! tipped by a drag and brought nearer by the wheel (the kit's orbit);
 //! in its corner the orientation ball, a press on whose balls looks along
 //! that way; at its foot the viewport's tools (`data/viewport.tsv`): the
-//! view as it began, four views, and the model as wire. With four views
+//! view as it began, four views, the model as wire, the model kept as
+//! USDZ, and the view kept as a picture (`picture.rs`). A couch of Once
+//! City has its variants under the view, a tile each, a press wearing
+//! one (`library/couch.rs`, as Phiora keeps them). With four views
 //! the model is seen from the top, the front and the right as well, each
 //! from a camera of its own, nearly flat, as wire. A picture is drawn
 //! again only when what it shows changes. Any other item is its own
 //! picture or face, at the top.
 
+mod picture;
 mod view;
+
+pub use view::strip;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -46,11 +52,21 @@ pub struct Figure {
     /// The camera the main view was last drawn from, and where it was.
     seen: Cell<Option<PCamera>>,
     main: Cell<PRect>,
+    /// A couch's variants along the foot: where each tile is, and its
+    /// number.
+    variant: RefCell<Vec<(PRect, usize)>>,
 }
 
 impl Figure {
     pub fn new(desk: Desk) -> Figure {
-        Figure { frame: PRect::default(), desk, orbit: POrbit::default(), way: Cell::default(), drawn: RefCell::default(), origin: Cell::default(), ball: RefCell::default(), tool: RefCell::default(), seen: Cell::default(), main: Cell::default() }
+        Figure { frame: PRect::default(), desk, orbit: POrbit::default(), way: Cell::default(), drawn: RefCell::default(), origin: Cell::default(), ball: RefCell::default(), tool: RefCell::default(), seen: Cell::default(), main: Cell::default(), variant: RefCell::default() }
+    }
+
+    /// Wear a variant of the couch opened, by its number: kept with what
+    /// the person chose, as its colours are.
+    fn wear(&self, number: usize) {
+        let key = self.desk.shelf.get("ui/item");
+        Attribute::new(self.desk.choice.clone()).set(&format!("look/{key}/variant"), &number.to_string());
     }
 
     /// Do what a tool does.
@@ -67,6 +83,7 @@ impl Figure {
             "four" => flip(FOUR),
             "wire" => flip(WIRE),
             "save" => self.save(),
+            "picture" => self.picture(),
             _ => {}
         }
     }
@@ -130,7 +147,8 @@ impl PView for Figure {
 
     fn hand(&self) -> Vec<PRect> {
         let ball = self.ball.borrow().iter().map(|(rect, _)| *rect).collect::<Vec<_>>();
-        ball.into_iter().chain(self.tool.borrow().iter().map(|(rect, _)| *rect)).collect()
+        let tile = self.variant.borrow().iter().map(|(rect, _)| *rect).collect::<Vec<_>>();
+        ball.into_iter().chain(self.tool.borrow().iter().map(|(rect, _)| *rect)).chain(tile).collect()
     }
 
     /// A press on a tool does what it does; a drag turns the model, and a
@@ -141,12 +159,18 @@ impl PView for Figure {
         match *event {
             PEvent::PointerDown(at) => {
                 let tool = self.tool.borrow().iter().find(|(rect, _)| rect.contains(place(at))).map(|(_, name)| name.clone());
-                match tool {
-                    Some(name) => {
+                let tile = self.variant.borrow().iter().find(|(rect, _)| rect.contains(place(at))).map(|(_, number)| *number);
+                match (tool, tile) {
+                    (Some(name), _) => {
                         self.act(&name);
                         true
                     }
-                    None => {
+                    // A press on a variant's tile wears it.
+                    (None, Some(number)) => {
+                        self.wear(number);
+                        true
+                    }
+                    (None, None) => {
                         self.orbit.down(at);
                         false
                     }
@@ -164,7 +188,7 @@ impl PView for Figure {
                     }
                     // A press on the model that did not drag picks the
                     // part under it, as a viewport's selection does.
-                    (true, None) => self.pick(place(at)),
+                    (true, None) => Figure::pick(self, place(at)),
                     _ => false,
                 }
             }

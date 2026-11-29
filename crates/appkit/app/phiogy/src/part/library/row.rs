@@ -10,16 +10,22 @@ use appkit::pui::state::{PMemory, PState};
 use appkit::service::PTable;
 use appkit::theme::PShade;
 
-use crate::data;
-use crate::library::{Attribute, Item, Library, folders, item};
+use serde_json::Value;
 
-/// The lists, and what they are read from.
+use crate::data;
+use crate::kept::Kept;
+use crate::library::{Attribute, Item, Library, folders, item};
+use crate::part::search::said;
+
+/// The lists, and what they are read from: the person's own documents
+/// too, through whose Phiora the couches are asked for.
 pub struct List {
     pub library: Rc<Library>,
     pub text: Rc<PTable>,
     pub shade: Rc<PShade>,
     pub attribute: Rc<Attribute>,
     pub ui: Rc<PMemory>,
+    pub kept: Rc<Kept>,
 }
 
 /// A row of words.
@@ -108,10 +114,17 @@ impl List {
             "finish" => every(data::FINISH),
             // The kit's materials, each with its ball.
             "material" => self.library.material.iter().map(|m| vec![m.name.clone(), format!("material.{}", m.name), self.library.ball(m, self.shade.as_ref())]).collect(),
-            "item" => self.items(&at),
+            // A couch's tile wears its variant once the couches are read.
+            "item" => {
+                self.library.couches(&self.kept);
+                self.items(&at)
+            }
             "stat" => self.stat(&at),
             "about" => self.open().map(|one| self.about(&one)).unwrap_or_default(),
-            "attribute" => self.open().map(|one| one.attribute.iter().map(|(name, value)| vec![name.clone(), name.clone(), value.clone()]).collect()).unwrap_or_default(),
+            "attribute" => self.open().map(|one| {
+                let own = one.attribute.iter().map(|(name, value)| vec![name.clone(), name.clone(), value.clone()]);
+                own.chain(self.couch(&one)).collect()
+            }).unwrap_or_default(),
             "scene" => self.open().filter(|one| one.kind == "model").map(|one| self.library.model(&one.path).tree().into_iter().map(|node| {
                 let (icon, fold) = match node.holds {
                     true => (self.library.own.get("group"), "1"),
@@ -133,7 +146,7 @@ impl List {
         let Some(("dir", path)) = at.split_once(':') else { return Vec::new() };
         let icon = self.library.own.get("folder");
         let path = Path::new(path);
-        let over: Vec<&Path> = path.ancestors().collect::<Vec<_>>().into_iter().rev().collect();
+        let over = over(path);
         let mut out: Vec<Row> = over.iter().enumerate().map(|(depth, folder)| line(format!("dir:{}", folder.to_string_lossy()), &named(folder), icon, depth, "1")).collect();
         out.extend(folders(path).iter().map(|folder| line(format!("dir:{}", folder.to_string_lossy()), &named(folder), icon, over.len(), "0")));
         out
@@ -144,8 +157,7 @@ impl List {
     fn path(&self, at: &str) -> Vec<Row> {
         match at.split_once(':') {
             Some(("dir", path)) => {
-                let over: Vec<&Path> = Path::new(path).ancestors().collect::<Vec<_>>().into_iter().rev().collect();
-                over.iter().map(|folder| vec![format!("dir:{}", folder.to_string_lossy()), named(folder), String::new()]).collect()
+                over(Path::new(path)).iter().map(|folder| vec![format!("dir:{}", folder.to_string_lossy()), named(folder), String::new()]).collect()
             }
             Some(("club", id)) => {
                 let club = self.library.shelf.club(id);
@@ -198,6 +210,34 @@ impl List {
         first.into_iter().chain(rest).collect()
     }
 
+    /// What a couch's record says of it, as Phiora keeps it: its name,
+    /// family, seats, size and seat's height; the variant it wears and
+    /// what each role of its parts is made of in it; and where the record
+    /// was read. Nothing for a model that is no couch.
+    fn couch(&self, one: &Item) -> Vec<Row> {
+        self.library.couches(&self.kept);
+        let Some(couch) = self.library.couch(one) else { return Vec::new() };
+        let row = |key: &str, value: String| vec![key.to_string(), self.text.get(&format!("couch.{key}")).to_string(), value];
+        let field = |name: &str| said(couch.row.get(name));
+        let mut out = vec![row("name", couch.name.clone()), row("family", field("family")), row("seats", field("seats"))];
+        out.push(row("size", format!("{} × {} × {} cm", field("width"), field("depth"), field("height"))));
+        out.push(row("seatHeight", format!("{} cm", field("seatHeight"))));
+        if let Some(on) = couch.variant(self.library.variant(one, &self.attribute)) {
+            out.push(row("variant", format!("{} {}", on.number, on.name)));
+            for role in couch.row.get("parts").and_then(Value::as_object).into_iter().flat_map(|parts| parts.keys()) {
+                let worn = said(on.row.get(role));
+                let (material, colour) = worn.split_once(' ').unwrap_or((worn.as_str(), ""));
+                out.push(row(role, format!("{} {colour}", self.text.get(&format!("material.{material}"))).trim().to_string()));
+            }
+        }
+        let from = match self.library.couches_from_phiora() {
+            true => "couch.phiora",
+            false => "couch.file",
+        };
+        out.push(row("from", self.text.get(from).to_string()));
+        out
+    }
+
     /// What an item is: its name, kind, where it is, its size, and of a
     /// model its parts and triangles.
     fn about(&self, one: &Item) -> Vec<Row> {
@@ -214,4 +254,13 @@ impl List {
         }
         out
     }
+}
+
+/// The folders a folder is in, the farthest first, and it last. On a
+/// phone, from the app's own files only: the folders over them are the
+/// system's, never the person's (appkit `screen::phone::asset`).
+fn over(path: &Path) -> Vec<&Path> {
+    let top = appkit::screen::phone::asset().filter(|top| path.starts_with(top));
+    let all: Vec<&Path> = path.ancestors().take_while(|folder| top.as_ref().is_none_or(|top| folder.starts_with(top))).collect();
+    all.into_iter().rev().collect()
 }

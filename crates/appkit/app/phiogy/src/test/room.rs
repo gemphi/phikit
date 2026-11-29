@@ -1,9 +1,12 @@
 //! A room as the web's own config gives it: what was said in it, the
 //! headings of the rail, and pages made of blocks.
 
-use appkit::pui::core::{PEvent, PMode, PPoint, PSize};
+use appkit::pui::core::{PEvent, PMark, PMode, PPoint, PSize};
+use appkit::pui::window::PStage;
+use appkit::theme::PLook;
 
-use super::{DESK, HAND, part, rect, row, shown, site, staged};
+use super::tools::typed;
+use super::{DESK, HAND, drawn, part, rect, row, shown, site, staged};
 
 #[test]
 fn the_site_reads_what_was_said_the_headings_and_the_pages() {
@@ -34,7 +37,8 @@ fn step_12_a_room_shows_what_was_said_in_it_the_newest_at_its_foot() {
     // Each day is named, then who said what and when, the oldest first.
     assert!(at("Yesterday") < at("The mark is drawn on the font now.") && at("The mark is drawn on the font now.") < at("Today"));
     assert!(at("Today") < at("Good. Show it at the stand up.") && at("Good. Show it at the stand up.") < at("I will bring both versions."));
-    assert!(text.contains(&"Tavi Reyes".to_string()) && text.contains(&"Yesterday · 21:15".to_string()) && text.contains(&"You".to_string()));
+    // The day heads its messages, each of which says its time at its foot.
+    assert!(text.contains(&"Tavi Reyes".to_string()) && text.contains(&"21:15".to_string()) && text.contains(&"You".to_string()));
     // Whom a message answers, how that began; its marks with their
     // counts. (Its pictures are drawn: `picture.rs`.)
     assert!(text.contains(&"Tavi Reyes: The mark is drawn on the font now.".to_string()), "{text:?}");
@@ -45,20 +49,21 @@ fn step_12_a_room_shows_what_was_said_in_it_the_newest_at_its_foot() {
 }
 
 #[test]
-fn at_a_desk_the_people_stand_beside_what_was_said_and_in_a_hand_over_it() {
-    for (size, beside) in [(DESK, true), (HAND, false)] {
-        let (app, stage, look) = staged(size);
-        assert!(app.desk().show("lobby"));
-        let mark = super::drawn(&stage, &look);
-        let place = |wanted: &str| mark.iter().find_map(|mark| match mark {
-            appkit::pui::core::PMark::Text { at, text, .. } | appkit::pui::core::PMark::Head { at, text, .. } if text == wanted => Some(*at),
-            _ => None,
-        });
-        let (said, people) = (place("I will bring both versions.").expect("the stream"), place("On the line").expect("the people"));
-        let room = rect(&stage, "room");
-        assert!(room.contains(said) && room.contains(people));
-        assert_eq!((people.x > said.x + 200.0, people.y < said.y && people.x <= said.x + 1.0), (beside, !beside), "{said:?} {people:?}");
-    }
+fn at_a_desk_the_people_stand_beside_what_was_said_and_in_a_hand_the_room_is_its_messages() {
+    let place = |stage: &PStage, look: &PLook, wanted: &str| super::drawn(stage, look).iter().find_map(|mark| match mark {
+        appkit::pui::core::PMark::Text { at, text, .. } | appkit::pui::core::PMark::Head { at, text, .. } if text == wanted => Some(*at),
+        _ => None,
+    });
+    let (app, stage, look) = staged(DESK);
+    assert!(app.desk().show("lobby"));
+    let (said, people) = (place(&stage, &look, "I will bring both versions.").expect("the stream"), place(&stage, &look, "On the line").expect("the people"));
+    let room = rect(&stage, "room");
+    assert!(room.contains(said) && room.contains(people) && people.x > said.x + 200.0, "{said:?} {people:?}");
+    // In a hand, as the web is on a phone (28-29 November 2026): no column
+    // of people over the stream; a person opens from their face.
+    let (app, stage, look) = staged(HAND);
+    assert!(app.desk().show("lobby"));
+    assert!(part(&stage).contains(&"room") && place(&stage, &look, "On the line").is_none(), "{:?}", part(&stage));
 }
 
 #[test]
@@ -106,4 +111,85 @@ fn how_many_wait_in_a_room_stands_on_a_ground_of_its_own_in_the_rail() {
     // The lobby's place, by its other room, so the lobby stays unread.
     assert!(app.desk().show("lounge"));
     assert!(super::grounded(&stage, &look, "2") && !super::grounded(&stage, &look, "lobby"));
+}
+
+#[test]
+fn the_people_s_column_is_dragged_wider_from_its_edge_and_keeps_its_width() {
+    let (app, mut stage, _) = staged(DESK);
+    let desk = app.desk();
+    assert!(desk.show("lobby"));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    // At a desk the people stand beside the stream, and their edge is
+    // where the window shows the resize cursor.
+    // The bar's menu's comes first, the room's own after it.
+    let edge = stage.edge();
+    let [_, grip] = edge.as_slice() else { panic!("{edge:?}") };
+    let from = grip.center();
+    assert!(stage.send(&PEvent::PointerDown(from)));
+    // Dragged a long way left, past the room's own place: the stage brings
+    // every move to the room while it holds the edge, and the column grows
+    // no wider than the theme lets it.
+    assert!(stage.send(&PEvent::PointerMove(PPoint::new(from.x - 80.0, from.y))));
+    assert!(stage.send(&PEvent::PointerUp(PPoint::new(from.x - 80.0, from.y))));
+    let kept: f32 = desk.choice.get("width/room.side").parse().expect("the width is kept");
+    assert_eq!(kept, desk.size("room.side") + 80.0);
+    let moved = stage.edge()[1].center().x;
+    assert!((moved - (from.x - 80.0)).abs() < 1.0, "{moved} {}", from.x);
+    // Let go, a move goes where the pointer is again.
+    assert!(!stage.send(&PEvent::PointerMove(PPoint::new(2000.0, 2000.0))));
+}
+
+#[test]
+fn the_guide_is_dragged_wider_from_its_edge_and_the_app_keeps_its_width() {
+    let (app, mut stage, _) = staged(DESK);
+    let desk = app.desk();
+    assert!(desk.show("lobby"));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    // The bar's menu is the window's own: its edge is the first of the
+    // window's edges, at its right.
+    let first = stage.edge()[0];
+    let from = first.center();
+    assert!(stage.send(&PEvent::PointerDown(from)));
+    assert!(stage.send(&PEvent::PointerMove(PPoint::new(from.x + 60.0, from.y))));
+    assert!(stage.send(&PEvent::PointerUp(PPoint::new(from.x + 60.0, from.y))));
+    // The window told the app to keep it, and the app did, among the
+    // person's choices: the next window opens with the menu as wide.
+    let kept: f32 = desk.choice.get(appkit::pui::window::MENU_WIDTH).parse().expect("kept");
+    assert_eq!(kept, desk.size("activity.width") + 60.0);
+    assert!((stage.edge()[0].center().x - (from.x + 60.0)).abs() < 1.0);
+    assert_eq!(appkit::pui::PApp::activity(&app).width, Some(kept as u32));
+}
+
+#[test]
+fn a_message_pressed_opens_its_thread_beside_the_room_with_a_field_of_its_own() {
+    let (app, mut stage, look) = staged(DESK);
+    let desk = app.desk();
+    assert!(desk.show("lobby"));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    let (_, lobby) = desk.site.plate("lobby").expect("the lobby");
+    let (first, second) = (lobby.message[0].clone(), lobby.message[1].clone());
+    assert_eq!(second.reply, first.id);
+    // A press on the answer opens the thread it stands in: the one of the
+    // message it answers, in the people's place.
+    let begins: String = second.text.chars().take(12).collect();
+    let at = drawn(&stage, &look).into_iter().filter_map(|mark| match mark {
+        PMark::Text { at, text, .. } if text.starts_with(&begins) => Some(at.plus(PPoint::new(2.0, 2.0))),
+        _ => None,
+    });
+    let at = at.last().expect("the answer is drawn");
+    assert!(stage.send(&PEvent::PointerDown(at)));
+    assert_eq!(desk.now.thread.borrow().clone(), Some(first.id.clone()));
+    let ids: Vec<String> = desk.thread(&first.id).into_iter().map(|one| one.id).collect();
+    assert!(ids.starts_with(&[first.id.clone(), second.id.clone()]) && ids.len() < lobby.message.len(), "{ids:?}");
+    // Its field says it answers the thread.
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    let text = shown(&stage, &look).join(" ");
+    assert!(text.contains(&desk.text.fill("stream.thread", "thread", &first.by)), "{text:?}");
+    // What is written there answers what began the thread.
+    typed(&mut stage, "Same here");
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
+    assert!(desk.thread(&first.id).iter().any(|one| one.text == "Same here" && one.reply == first.id));
+    // Escape closes it, and the people stand there again.
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ESCAPE)));
+    assert!(desk.now.thread.borrow().is_none());
 }

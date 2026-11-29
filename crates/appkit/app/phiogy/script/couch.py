@@ -51,20 +51,36 @@ def hole(x0, y0, x1, y1, r):
             + 'L%s %s' % (n(x1), n(y0 + r)) + 'A%s %s 0 0 0 %s %s' % (n(r), n(r), n(x1 - r), n(y0)) + 'Z')
 
 
-def ring(m, seats):
-    """The back's outline: its lobes' corners, and round each neck the
-    lobes' edges dipping in, at the top and at the foot."""
-    a, top, foot, c = seats * m['seat'][0] / 2 + m['end'][0], -m['top'][0], -m['foot'][0], m['corner'][0]
+def ring(m, seats, a):
+    """The back's outline, `a` across from its middle to each end: its
+    lobes' corners, and round each neck the lobes' edges dipping in, at
+    the top and at the foot. At its ends it meets the arms, its corners
+    there as round as its edges only (`end`), so it stands against each
+    arm's inner face the whole of its height."""
+    top, foot, c, end = -m['top'][0], -m['foot'][0], m['corner'][0], meets(m)
     mid, neck, dip, sag = (top + foot) / 2, m['neck'][0], m['dip'][0], m['sag'][0]
     necks = [-a + k * 2 * a / seats for k in range(1, seats)]
-    chain = [((-a + c, top + c), c)]
+    chain = [((-a + end, top + end), end)]
     for x in necks:
         chain += [((x - dip, top + c), c), ((x, mid - neck - sag), -sag), ((x + dip, top + c), c)]
-    chain += [((a - c, top + c), c), ((a - c, foot - c), c)]
+    chain += [((a - end, top + end), end), ((a - end, foot - end), end)]
     for x in reversed(necks):
         chain += [((x + dip, foot - c), c), ((x, mid + neck + sag), -sag), ((x - dip, foot - c), c)]
-    chain.append(((-a + c, foot - c), c))
-    return chain, a
+    chain.append(((-a + end, foot - end), end))
+    return chain
+
+
+def reach(m, seats):
+    """How far the couch reaches from its middle to the line its arms
+    stand at (the back runs to their inner faces)."""
+    return seats * m['seat'][0] / 2 + m['end'][0]
+
+
+def meets(m):
+    """How round a corner is where two parts meet: as round as the back's
+    and the arms' edges, and a hair more, so the corner set in by them
+    stays a corner."""
+    return m['edge'][0] * m['depth'][0] + 0.001
 
 
 def openings(m, pattern, seats, a):
@@ -109,61 +125,102 @@ def openings(m, pattern, seats, a):
     return out
 
 
+def inset(chain, by):
+    """A chain of circles set in by a width: what is drawn of an outline
+    whose solid grows back out by its rounded edge, so its faces are where
+    the chain was. A round corner is that much less round, a hollow that
+    much more."""
+    out = [((x, y), r - by) for (x, y), r in chain]
+    for ((x, y), r), (_, was) in zip(out, chain):
+        assert was <= 0 or r > 0, 'a corner less round than %s cannot be set in by it, at %s %s' % (by, x, y)
+    return out
+
+
 def main():
     table = read()
     m, sources, rows, made = table['measure'], [], [], set()
-    depth, back, front, edge = m['depth'][0], m['back'][0], m['front'][0], m['edge'][0]
+    depth, back, edge = m['depth'][0], m['back'][0], m['edge'][0]
     top, foot = m['top'][0], m['foot'][0]
+    # How large each corner's foot is: the ball of its thing.
+    feet = {part[0]: float(part[3].split()[0]) / 2 for part in table['part'] if part[1] == 'foot'}
+    # How round the back's and the arms' edges are; the outlines of both
+    # are drawn set in by it, so their faces are where the table says.
+    bevel = edge * depth
     # The arms and the bands, one outline each, its counter cut out of
     # it; where each stands is a couch's or a chair's.
     arm = {}
     for kind, chain in table['line'].items():
-        path, point = outline(chain['line'])
+        drawn = inset(chain['line'], bevel) if kind.startswith('arm-') else chain['line']
+        path, point = outline(drawn)
         path += outline(chain['hole'], True)[0] if chain['hole'] else ''
         name = 'couch-' + kind
         write(name, path, point, 'The %s of the couches: lines and circles, from data/once/couch.tsv by script/couch.py.' % kind)
         sources.append(name)
-        arm[kind] = (chain['line'][0], box(point))
+        # The arm's faces: the box of the chain the table gives.
+        arm[kind] = (chain['line'], box(outline(chain['line'])[1]))
     # The post, the leg and a bench of each length.
     seats_of = sorted({int(c[1]) for c in table['couch']})
+    # The base reaches back to the back's rear, under it; the cushions
+    # back to its front, against the plinth it stands on. Across, it runs
+    # under the arms to their outer faces, the posts at its corners.
+    rear, face = back - depth / 2, back + depth / 2
+    (base_front, seat_front), sill = m['ahead'], m['sill'][0]
+    bottom = max(y for (_, y), _ in arm['arm-tall'][0])
+    under = -min(x - r for (x, y), r in arm['arm-tall'][0] if y == bottom)
+    # Each arm's inner face, in from the line it stands at: the back and
+    # the plinth under it run from one arm's inner face to the other's,
+    # meeting them and going into neither.
+    inner = max(x + r for (x, y), r in arm['arm-tall'][0] if r > 0)
     for part in table['part']:
         for n in (seats_of if part[0] == 'bench' else [0]):
             cell = [part[0] + ('-%d' % n if n else '')] + part[1:]
-            fill = {'{wide}': g(n * m['seat'][0] - m['base'][0]), '{first}': g(-(n - 1) * m['seat'][0] / 2), '{repeat}': '-' if n == 1 else '%d %s 0 0' % (n, g(m['seat'][0]))}
+            out = reach(m, max(n, 1))
+            fill = {'{wide}': g(2 * (out + under)), '{first}': g(-(n - 1) * m['seat'][0] / 2), '{repeat}': '-' if n == 1 else '%d %s 0 0' % (n, g(m['seat'][0])),
+                    '{deep}': g(base_front - rear), '{middle}': g((base_front + rear) / 2), '{seat}': g(seat_front - face), '{within}': g((seat_front + face) / 2),
+                    '{long}': number(2 * (out - inner)), '{high}': g(foot - sill), '{depth}': g(depth), '{lift}': g((foot + sill) / 2), '{back}': g(back), '{edge}': number(meets(m) / min(depth, foot - sill))}
             text = '\t'.join(cell)
             for key, value in fill.items():
                 text = text.replace(key, value)
             rows.append(text)
     for name, seats, kind, lattice, frame, cushion, trim in table['couch']:
         seats = int(seats)
-        chain, a = ring(m, seats)
+        a = reach(m, seats)
+        inner = max(x + r for (x, y), r in arm['arm-' + kind][0] if r > 0)
+        chain = ring(m, seats, a - inner)
         back_name = 'scroll-back-%d-%s' % (seats, lattice)
+        # The back, its faces where the table says (from post to post, from
+        # the plinth up): drawn set in by its rounded edge, which the solid
+        # grows back by. Its openings are drawn as they are: the edge grows
+        # into them too, so the bars between them are that much wider
+        # (two openings are nearer than two edges' rounding).
         if back_name not in made:
-            path, point = outline(chain)
-            path += ''.join(hole(*o) for o in openings(m, table['open'][lattice], seats, a))
+            path, point = outline(inset(chain, bevel))
+            path += ''.join(hole(*o) for o in openings(m, table['open'][lattice], seats, a - inner))
             write(back_name, path, point, 'The back of a scroll couch of %d seats, its lattice %s: lines and circles, from data/once/couch.tsv by script/couch.py.' % (seats, lattice))
             sources.append(back_name)
             made.add(back_name)
         high = top - foot
-        rows.append('\t'.join([name, 'back', 'outline', '0 %s %s' % (g(high), g(depth)), '0 %s %s' % (g((top + foot) / 2), g(back)), '-', g(edge * depth / high), frame, back_name, '-']))
-        # Each arm: a rest along its side, from the post behind to the leg
-        # in front, the side closed under it (seen from the side, turned as a letter side panel is);
-        # on its front end the horn, seen from the front, sweeping out, the
-        # right one turned to face the other way, its ring at its tip.
-        _, (r0, s0, r1, s1) = arm['rest-' + kind]
-        _, (p0, q0, p1, q1) = arm['side-' + kind]
-        ((tx, ty), tr), (x0, y0, x1, y1) = arm['horn-' + kind]
-        wide, rest = m['arm'][0], -s0
-        tall, across = y1 - y0, (x0 + x1) / 2
+        rows.append('\t'.join([name, 'back', 'outline', '0 %s %s' % (g(high), g(depth)), '0 %s %s' % (g((top + foot) / 2), g(back)), '-', number(bevel / (high - 2 * bevel)), frame, back_name, '-']))
+        # Each arm: the horn seen from the front, swept from the back's rear
+        # to the base's front, standing on the base, the right one turned to
+        # face the other way. Its eye lies on each end of its tip: a round
+        # ring as large as the tip, centred on it, so its rim is the tip's
+        # outline and meets the arm's leaning sides where they leave it.
+        chain_of, (x0, y0, x1, y1) = arm['arm-' + kind]
+        (tx, ty), tr = chain_of[0]
+        tall, across, deep = y1 - y0, (x0 + x1) / 2, base_front - rear
+        (hollow, proud) = m['ring']
         for side, turn in ((-1, '-'), (1, '0 180 0')):
-            rows.append('	'.join([name, 'rest', 'outline', '0 %s %s' % (g(s1 - s0), g(wide)), '%s %s %s' % (g(side * a), g(-(s0 + s1) / 2), g(back + (r0 + r1) / 2)), '0 -90 0', g(edge * wide / (s1 - s0)), frame, 'couch-rest-' + kind, '-']))
-            # The side closed under the rest.
-            rows.append('	'.join([name, 'side', 'outline', '0 %s %s' % (g(q1 - q0), g(m['side'][0])), '%s %s %s' % (g(side * a), g(-(q0 + q1) / 2), g(back + (p0 + p1) / 2)), '0 -90 0', g(edge * m['side'][0] / (q1 - q0)), frame, 'couch-side-' + kind, '-']))
-            rows.append('	'.join([name, 'horn', 'outline', '0 %s %s' % (g(tall), g(wide)), '%s %s %s' % (g(side * (a - across)), g(rest - (y0 + y1) / 2), g(front)), turn, g(edge * wide / tall), frame, 'couch-horn-' + kind, '-']))
-            rows.append('	'.join([name, 'ring', 'letter', '0 %s %s' % (g(m['ring'][0] * tr), g(m['ring'][1] * wide)), '%s %s %s' % (g(side * (a - tx)), g(rest - ty), g(front)), '-', '0.03', trim, 'pill-bold:o', '-']))
+            rows.append('\t'.join([name, 'arm', 'outline', '0 %s %s' % (g(tall), g(deep)), '%s %s %s' % (g(side * (a - across)), g(-(y0 + y1) / 2), g((base_front + rear) / 2)), turn, number(bevel / (tall - 2 * bevel)), frame, 'couch-arm-' + kind, '-']))
+            for z in (base_front + proud / 2, rear - proud / 2):
+                rows.append('\t'.join([name, 'ring', 'bloom', '%s %s %s' % (number(2 * tr), number(2 * tr), number(proud)), '%s %s %s' % (number(side * (a - tx)), number(-ty), number(z)), '-', '0.3', trim, '0 0 %s' % number(hollow), '-']))
+        # A foot at each corner: flush with the base's end and its back or
+        # its front, the post's behind, the leg's in front.
         swap = 'frame=%s trim=%s' % (frame, trim)
-        for part, z in (('couch-post', back), ('couch-leg', front)):
-            rows.append('\t'.join([name, part[6:], 'thing', '1', '%s 0 %s' % (g(-a), g(z)), '-', '-', swap, part, '2 %s 0 0' % g(2 * a)]))
+        for part, z in (('couch-post', rear), ('couch-leg', base_front)):
+            r = feet[part]
+            x, z = a + under - r, z + r if z < 0 else z - r
+            rows.append('\t'.join([name, part[6:], 'thing', '1', '%s 0 %s' % (number(-x), number(z)), '-', '-', swap, part, '2 %s 0 0' % number(2 * x)]))
         rows.append('\t'.join([name, 'body', 'thing', '1', '0 0 0', '-', '-', 'frame=%s cushion=%s' % (frame, cushion), 'bench-%d' % seats, '-']))
     # thing.tsv: the old rows of these things go; the new at the foot.
     named = {row.split('\t')[0] for row in rows}

@@ -48,6 +48,26 @@ pub fn side(turn: f32) -> f32 {
 /// What a pane that is not glass stands on, and the ink on anything lit.
 pub const GROUND: &str = "window.fill";
 pub const INK: &str = "text.ink";
+/// Whether a look lays a sweep under the whole window (more than none),
+/// and its colours, from the window's left edge to its right (puikit's
+/// Jingle: one sweep of the look's own colours, the kit's plain light
+/// on everything over it).
+pub const SWEEP: &str = "window.sweep";
+pub const SWEPT: [&str; 3] = ["window.from", "window.mid", "window.to"];
+
+/// The window's ground: the look's sweep where it lays one, else its
+/// one colour (`window.fill`).
+pub fn ground(paint: &mut dyn PPaint, rect: PRect) {
+    let swept = paint.size(SWEEP) > 0.0;
+    let colours: Vec<PColor> = SWEPT.iter().filter(|_| swept).filter_map(|token| paint.theme().color(token)).collect();
+    match colours.len() {
+        0 | 1 => {
+            let fill = paint.color(GROUND);
+            paint.fill(rect, fill);
+        }
+        _ => paint.sweep(rect, &colours),
+    }
+}
 
 /// How strong a light is: the faintest for what is at rest, the
 /// strongest for what was chosen or is pressed.
@@ -106,10 +126,42 @@ pub const REACH: &str = "shade.reach";
 /// the theme says how far it reaches. With `end` it runs the other way;
 /// where the look turns the light to the left, every label is mirrored.
 pub fn label(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, end: bool, token: &str) {
+    let shade = light.shade(paint.theme());
+    lay_label(paint, rect, radius, shade, end, token);
+}
+
+/// The theme's tokens for a light that takes the colour of a picture
+/// (`label_toned`): how much stronger than the theme's own light it is,
+/// and how much of the hue shows at the most. A theme without them has
+/// it as strong as the light, and no most.
+pub const TONE: &str = "tone.share";
+pub const TONE_MOST: &str = "tone.most";
+
+/// The label, its light the colour of a picture (`PPaint::tone`): its
+/// hue, pure, as strong as the theme says a toned light is. The light
+/// is white, the lightest there is, so the hue is never lighter than
+/// that much of the light would be: a dark ground stays dark. A
+/// picture with no hue (grey), or none, lights it as the label does.
+pub fn label_toned(paint: &mut dyn PPaint, rect: PRect, radius: f32, light: PLight, end: bool, tone: Option<PColor>) {
+    let (share, most) = (paint.theme().size(TONE).unwrap_or(1.0), paint.theme().size(TONE_MOST).unwrap_or(1.0));
+    let hue = tone.and_then(|tone| {
+        let (high, low) = (tone.r.max(tone.g).max(tone.b), tone.r.min(tone.g).min(tone.b));
+        let pure = |part: f32| (part - low) / (high - low);
+        (high - low > f32::EPSILON).then(|| PColor::new(pure(tone.r), pure(tone.g), pure(tone.b), 1.0))
+    });
+    let shade = light.shade(paint.theme()).map(|shade| match hue {
+        Some(hue) => PColor { a: (shade.a * share).min(most), ..hue },
+        None => shade,
+    });
+    lay_label(paint, rect, radius, shade, end, "");
+}
+
+/// A label lit with that shade.
+fn lay_label(paint: &mut dyn PPaint, rect: PRect, radius: f32, shade: Option<PColor>, end: bool, token: &str) {
     let reach = paint.theme().size(REACH).unwrap_or(1.0).clamp(0.0, 1.0);
     let wide = rect.size.width * reach;
     let back = side(paint.theme().size(LABEL).unwrap_or(90.0)) == 270.0;
-    match (light.shade(paint.theme()), end != back) {
+    match (shade, end != back) {
         (Some(shade), false) => paint.blend(PRect::new(rect.origin.x, rect.origin.y, wide, rect.size.height), radius, shade, PColor { a: 0.0, ..shade }, 90.0),
         (Some(shade), true) => {
             paint.blend(PRect::new(rect.origin.x + rect.size.width - wide, rect.origin.y, wide, rect.size.height), radius, PColor { a: 0.0, ..shade }, shade, 90.0)

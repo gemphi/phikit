@@ -97,7 +97,10 @@ fn step_15_a_press_on_a_posted_picture_opens_it_in_the_viewer() {
     // A press beside the picture puts it away; so does Escape.
     assert!(stage.send(&PEvent::PointerDown(PPoint::new(panel.body.origin.x + 4.0, panel.body.center().y - 150.0))));
     assert_eq!(stage.window.modal(), None);
-    assert!(stage.send(&PEvent::PointerDown(cover(&stage)[0].1.center())));
+    // A picture in sight in the room opens it again.
+    let room = super::rect(&stage, "room");
+    let seen = cover(&stage).into_iter().find(|(_, rect, _)| room.contains(rect.center())).expect("a picture in sight").1;
+    assert!(stage.send(&PEvent::PointerDown(seen.center())));
     assert_eq!(stage.window.modal(), Some("view"));
     assert!(stage.send(&PEvent::KeyDown(PEvent::ESCAPE)));
     assert_eq!(stage.window.modal(), None);

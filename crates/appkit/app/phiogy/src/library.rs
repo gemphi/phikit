@@ -8,6 +8,7 @@
 //! table of `data/`.
 
 mod attribute;
+mod couch;
 pub mod item;
 mod material;
 mod model;
@@ -27,6 +28,7 @@ use appkit::service::PTable;
 use appkit::theme::PTheme;
 
 pub use attribute::{Attribute, paint};
+pub use couch::{Couch, Couches, Variant};
 pub use item::Item;
 pub use model::{Model, Part};
 pub use place::{Place, folders};
@@ -58,6 +60,8 @@ pub struct Library {
     shot: RefCell<HashSet<String>>,
     /// The kit's materials, a part of a model may wear one.
     pub material: Vec<Rc<PMaterial>>,
+    /// Once City's couches and their variants, as Phiora keeps them.
+    couch: couch::Reading,
 }
 
 impl Library {
@@ -73,7 +77,7 @@ impl Library {
     pub fn at(place: Vec<Place>, choice: Rc<Choice>) -> Library {
         let kind = data::row(data::KIND).into_iter().map(|cell| cell.into_iter().map(str::to_string).collect()).collect();
         let (set, own) = (PTable::read(data::MODEL), PTable::read(data::SHELF));
-        Library { place, shelf: Shelf::default(), kind, set, own, film: PFilm::default(), choice, model: RefCell::default(), listed: RefCell::default(), shot: RefCell::default(), material: material::read() }
+        Library { place, shelf: Shelf::default(), kind, set, own, film: PFilm::default(), choice, model: RefCell::default(), listed: RefCell::default(), shot: RefCell::default(), material: material::read(), couch: couch::Reading::default() }
     }
 
     /// Where the library opens: Phiogy's own shapes.
@@ -171,12 +175,20 @@ impl Library {
     }
 
     /// A model's pieces, each part in the colour the person chose for it,
-    /// or the one its variant drew, or its own; and of the material they
-    /// chose for it, where they chose one.
+    /// or the one its set's variant drew, or the one its couch's variant
+    /// gives, or its own; and of the material they chose for it, or its
+    /// couch's variant's (the one they chose, or the first).
     pub fn dressed(&self, item: &Item, attribute: &Attribute) -> Vec<PPiece> {
+        self.dressed_as(item, attribute, self.variant(item, attribute))
+    }
+
+    /// The same in a variant of its couch, by its number: what that
+    /// variant's tile shows.
+    pub fn dressed_as(&self, item: &Item, attribute: &Attribute, number: usize) -> Vec<PPiece> {
         self.model(&item.path).dressed(|part| {
-            let colour = attribute.colour(&item.key, part).or_else(|| item.variant.get(part).and_then(|key| paint(key)));
-            (colour, self.worn(item, part, attribute))
+            let couch = self.dress(item, part, number).and_then(|(_, colour)| colour);
+            let colour = attribute.colour(&item.key, part).or_else(|| item.variant.get(part).and_then(|key| paint(key))).or(couch);
+            (colour, self.worn_as(item, part, attribute, number))
         })
     }
 
@@ -192,7 +204,9 @@ impl Library {
             return item.picture.clone();
         }
         let model = self.model(&item.path);
-        let name = format!("library/{}/{}", item.key, attribute.mark(&item.key, model.part.len()));
+        // A couch's tile is drawn again once its variants are known.
+        let couch = self.couch(item).map_or(String::new(), |_| format!("/{}", self.variant(item, attribute)));
+        let name = format!("library/{}/{}{couch}", item.key, attribute.mark(&item.key, model.part.len()));
         if self.shot.borrow().contains(&name) || model.part.is_empty() {
             return name;
         }

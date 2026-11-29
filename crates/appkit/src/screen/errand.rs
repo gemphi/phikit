@@ -43,8 +43,11 @@ pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
                 // A dialog that was closed, or could not open, keeps nothing.
                 let Ok(Ok(Some(to))) = asked.await else { return };
                 let to = place(&from, to);
-                let copied = std::fs::copy(&from, &to);
-                copied.err().into_iter().for_each(|error| warn(&format!("a copy could not be kept at {}: {error}", to.display())));
+                match std::fs::copy(&from, &to) {
+                    // A phone's own apps are told of it (`phone::kept`).
+                    Ok(_) => super::phone::kept(&to),
+                    Err(error) => warn(&format!("a copy could not be kept at {}: {error}", to.display())),
+                }
             };
             cx.background_executor().spawn(kept).detach();
         }

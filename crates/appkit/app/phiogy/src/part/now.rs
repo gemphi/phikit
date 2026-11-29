@@ -29,6 +29,11 @@ pub struct Now {
     /// whether it is widened over the room (under a call's tiles).
     pub who: RefCell<Option<String>>,
     pub wide: Cell<bool>,
+    /// The person whose card floats over the room, by their id, and where
+    /// it was asked for, in the window.
+    pub card: RefCell<Option<(String, appkit::pui::core::PPoint)>>,
+    /// The message whose thread is open beside the room, by its id.
+    pub thread: RefCell<Option<String>>,
     /// A message the stream is to bring into sight, by its id.
     pub seek: RefCell<Option<String>>,
     /// The pictures the viewer steps through.

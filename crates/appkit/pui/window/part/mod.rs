@@ -6,7 +6,7 @@
 //! An app's own part is its entry here and a view the app builds
 //! (`PApp::content`).
 
-mod activity;
+pub(crate) mod activity;
 mod caption;
 pub mod menu;
 mod profile;

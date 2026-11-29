@@ -1,0 +1,37 @@
+# A face measured: the figures that define a character, read off the
+# bones its rigger set on its features (`script/character bone` lists
+# them). A landmark is a bone's name without `DEF-` and its `:head` or
+# `:tail`; `a+b` is the middle of two. Each figure: its key, the words
+# it is shown under, its unit, how it is taken (`span` the distance,
+# `wide` `high` `deep` the distance along one axis, `tilt` the slope
+# of the line in degrees, its outer end up), and its two landmarks. A
+# `ratio` is one figure over another, both before it. Millimetres.
+#
+# measure	key	words	unit	how	from	to
+measure	face.height	Face height	mm	high	chin:head	forehead.L:head
+measure	face.width	Face width	mm	wide	temple.L:head	temple.R:head
+measure	cheek.width	Cheekbone width	mm	wide	cheek.T.L:head	cheek.T.R:head
+measure	jaw.width	Jaw width	mm	wide	jaw.L:head	jaw.R:head
+measure	jaw.low	Jaw width at the mouth	mm	wide	jaw.L.001:head	jaw.R.001:head
+measure	chin.width	Chin width	mm	wide	chin.L:head	chin.R:head
+measure	chin.height	Chin height	mm	high	chin:head	lip.B.L:head
+measure	forehead.height	Forehead height	mm	high	brow.T.L.003:head	forehead.L:head
+measure	eye.width	Eye width	mm	span	lid.T.L.003:tail	lid.T.L:head
+measure	eye.height	Eye opening	mm	high	lid.B.L.001:tail	lid.T.L.001:tail
+measure	eye.tilt	Eye tilt	deg	tilt	lid.T.L.003:tail	lid.T.L:head
+measure	eye.apart	Between the pupils	mm	wide	eye.L:head	eye.R:head
+measure	eye.between	Between the eyes	mm	wide	lid.T.L.003:tail	lid.T.R.003:tail
+measure	brow.height	Brow over the eye	mm	high	lid.T.L.001:tail	brow.T.L.001:tail
+measure	brow.tilt	Brow tilt	deg	tilt	brow.T.L.003:head	brow.T.L.001:head
+measure	nose.length	Nose length	mm	high	nose.004:head	nose:head
+measure	nose.width	Nose width	mm	wide	nose.L.001:head	nose.R.001:head
+measure	nose.out	Nose tip forward	mm	deep	nose.004:head	nose.002:head
+measure	mouth.width	Mouth width	mm	wide	lip.T.L.001:tail	lip.T.R.001:tail
+measure	lip.height	Lips height	mm	high	lip.B.L:head	lip.T.L:head
+measure	lip.nose	Lip to nose	mm	high	lip.T.L:head	nose.004:head
+ratio	face.shape	Face width to height	-	face.width	face.height
+ratio	jaw.cheek	Jaw to cheekbone	-	jaw.width	cheek.width
+ratio	eye.spacing	Eye gap to eye width	-	eye.between	eye.width
+ratio	eye.shape	Eye opening to width	-	eye.height	eye.width
+ratio	mouth.nose	Mouth to nose width	-	mouth.width	nose.width
+ratio	nose.face	Nose length to face	-	nose.length	face.height

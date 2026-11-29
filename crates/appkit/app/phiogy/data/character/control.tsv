@@ -1,0 +1,49 @@
+# How one face is made of another: the controls. Each moves bones of
+# the face's rig, and the mesh follows by the weights its rigger
+# painted, so a feature changes where the rigger said it is and the
+# head stays the head. In this order, each from where the one before
+# left the face. A control: its key, what it does, along what, about
+# which landmark, and the bones it takes (their names without `DEF-`,
+# `*` any run of letters, `?` one; a left bone's right twin is taken
+# the same, mirrored).
+#
+# `scale`: its value a factor; along `wide` (across the face), `high`,
+# `deep`, or several; about a landmark, or `middle` (the face's middle).
+# `turn`: degrees about the landmark, the outer end up; along `down`,
+# about the line across the face through it, the front going down (a
+# lid closing over its eye as a lid does, round the eyeball).
+# `move`: millimetres; `apart` (away from the middle), `up`, `out`
+# (towards the front).
+#
+# The eye's size takes the eyeball with its lids, about the eye's front,
+# so a smaller eye is a smaller eye and not a closing one.
+#
+# control	key	does	along	about	bones
+control	face.long	scale	high	eye.L:head	nose.00? nose.?.001 lip.* chin* jaw* cheek.B.* teeth.* tongue*
+control	cheek.width	scale	wide	middle	cheek.T.? temple.? brow.T.?
+control	jaw.width	scale	wide	middle	jaw.? jaw.?.001 chin.? cheek.B.*
+control	chin.width	scale	wide	middle	chin.? jaw.?.001
+control	cheek.full	move	apart	-	cheek.B.? cheek.B.?.001
+control	ear.close	move	apart	-	ear.? ear.?.00?
+control	chin.long	move	up	-	chin chin.001 jaw chin.? jaw.?.001
+control	chin.out	move	out	-	chin chin.001 jaw
+control	eye.size	scale	wide high deep	eye_iris.L:tail	lid.* eye*
+control	eye.open	scale	high	eye.L:head	lid.*
+control	lid.top	turn	down	eye.L:head	lid.T.*
+control	lid.low	turn	down	eye.L:head	lid.B.*
+control	eye.tilt	turn	-	eye.L:head	lid.*
+control	eye.apart	move	apart	-	lid.* eye* brow.B.?.00? brow.B.?
+control	eye.high	move	up	-	lid.* eye*
+control	brow.high	move	up	-	brow.T.?.00?
+control	brow.tilt	turn	-	brow.T.L.002:head	brow.T.?.00?
+control	brow.thin	scale	high	brow.T.L.002:head	brow.T.?.00?
+control	nose.width	scale	wide	middle	nose.?.001 nose.?
+control	nose.long	scale	high	nose:head	nose.00? nose.?.001
+control	nose.out	move	out	-	nose.001 nose.002 nose.003
+control	nose.tip	scale	wide high deep	nose.002:head	nose.002 nose.003 nose.004 nose.?.001
+control	mouth.width	scale	wide	middle	lip.*
+control	lip.full	scale	high	lip.T.L:head+lip.B.L:head	lip.*
+control	mouth.high	move	up	-	lip.* teeth.* tongue*
+control	mouth.corner	move	up	-	lip.?.?.001
+control	lip.bow	move	up	-	lip.T.?
+control	tail.down	turn	down	ponytail.002:head	ponytail.002 ponytail.003 ponytail.004 ponytail.005

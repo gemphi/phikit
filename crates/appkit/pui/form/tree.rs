@@ -90,7 +90,7 @@ pub fn facts(choice: &[PChoice], paint: &mut dyn PPaint, at: PPoint, wide: f32) 
 }
 
 /// The theme's token for how many times as wide as high a banner is.
-pub const BANNER: &str = "form.banner";
+pub use super::super::block::BANNER;
 
 /// The first choice's picture, as wide as the block and as high, at the
 /// top of its frame; as a banner, as wide as the theme says times its

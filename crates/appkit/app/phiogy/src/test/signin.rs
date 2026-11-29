@@ -127,6 +127,9 @@ fn step_37_signed_in_i_see_my_sessions_sign_the_others_out_and_take_my_data_out(
     typed(&mut stage, "not-it");
     // Enter signs in, as the control does.
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)) && !desk.kept.guest());
+    // The sessions are asked for off the window's thread: here they are waited for.
+    _ = desk.kept.session();
+    desk.kept.arrive();
     foot(&mut stage, &look);
     let text = shown(&stage, &look);
     let wanted = ["Noor Hale".to_string(), "@noor.hale".to_string(), word("account.signOut"), word("account.session"), "Phiogy on Windows".to_string(), word("account.this"), "Chrome on Windows".to_string(), word("account.other"), word("account.alone"), word("account.data")];

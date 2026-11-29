@@ -37,6 +37,19 @@ impl PCard for Seat {
 }
 
 impl Desk {
+    /// Somebody by their id: one of the site's people, or one Phiora
+    /// knows who spoke in the open room, by the name they spoke under
+    /// and with a word for where they are known from.
+    pub fn person(&self, id: &str) -> Option<crate::site::Member> {
+        if let Some(one) = self.site.member(id) {
+            return Some(one.clone());
+        }
+        let heard = self.kept.heard(&self.store());
+        let row = heard.iter().find(|row| !id.is_empty() && row["ownerId"].as_str() == Some(id))?;
+        let name = row["authorName"].as_str().filter(|name| !name.is_empty()).unwrap_or(id);
+        Some(crate::site::Member { id: id.to_string(), name: name.to_string(), role: self.text.get("person.phiora").to_string(), ..Default::default() })
+    }
+
     /// The picture of the person of that id, as a cell of a sheet.
     pub fn cell(&self, id: &str) -> Option<(&str, u32, u32)> {
         self.site.face(id).map(|cell| (cell.sheet.as_str(), cell.column, cell.index))

@@ -33,6 +33,11 @@ use crate::theme::PTheme;
 /// beside it, and its fill.
 pub const LOW: &str = "activity.low";
 pub const WIDE: &str = "activity.width";
+/// How narrow and how wide a menu may be dragged from its edge.
+pub const LEAST: &str = "activity.width.least";
+pub const MOST: &str = "activity.width.most";
+/// What the app keeps the width a person dragged a menu to under.
+pub const KEPT: &str = "width/activity";
 pub const FILL: &str = "activity.fill";
 /// A faint line down the bar's side toward the page, as plain looks
 /// draw one (Apple's sidebar has a hairline at its edge): its colour,
@@ -66,6 +71,12 @@ pub struct PActivity {
     /// The spaces that stand with no menu beside the bar: a page that is
     /// its own columns, as a library's tree and what is in it.
     pub bare: Vec<String>,
+    /// How wide a menu stands, in whole points, where the person dragged
+    /// it so (else the theme's width).
+    pub width: Option<u32>,
+    /// Whether the bar is a hand's drawer (`PFrame::hand`): standing, it
+    /// keeps a hand's way with its menu, shown while drawn out.
+    pub hand: bool,
 }
 
 /// The lines of a table that say something.
@@ -132,10 +143,11 @@ impl PActivity {
     }
 
     /// The same bar with the user at its foot. The user is a table: their
-    /// `name`, the `modal` a press opens, and their picture where they
-    /// have one (`face`). A table without the first two gives no user.
+    /// `name`, the `modal` a press opens (`press` where it is another
+    /// than the profile), and their picture where they have one (`face`).
+    /// A table without the first two gives no user.
     pub fn with(self, user: &PTable) -> PActivity {
-        let (name, modal) = (user.get("name"), user.get("modal"));
+        let (name, modal) = (user.get("name"), Some(user.get("press")).filter(|press| !press.is_empty()).unwrap_or(user.get("modal")));
         let known = !name.is_empty() && !modal.is_empty();
         let button = known.then(|| PItem { entry: PEntry::new("user", name, ""), deed: Some(PDeed::Open(modal.to_string())), seat: PSeat::Bottom, face: super::picture(user), ..PItem::default() });
         PActivity { user: button, ..self }
@@ -159,11 +171,13 @@ impl PActivity {
     /// menu is not put away. `lying` is for a bar in a hand, where a
     /// menu is drawn out over the space and starts put away.
     pub fn shown(&self, window: &PWindow, lying: bool) -> Option<&PItem> {
-        let open = match lying {
+        let open = match lying || self.hand {
             true => window.drawer(),
             false => !window.fold(),
         };
-        let bare = self.bare.iter().any(|space| window.shows(&PDeed::Show(space.clone())));
+        // A space that stands with no menu beside the bar does so at a
+        // desk; a hand's drawer always shows the menu picked.
+        let bare = !self.hand && self.bare.iter().any(|space| window.shows(&PDeed::Show(space.clone())));
         let open = open && !bare;
         self.item.iter().find(|item| open && item.entry.slug == window.pick() && !item.group.is_empty())
     }
@@ -172,7 +186,7 @@ impl PActivity {
     /// is shown, and nothing otherwise.
     pub fn wide(&self, window: &PWindow, lying: bool, theme: &dyn PTheme) -> f32 {
         match self.shown(window, lying) {
-            Some(_) => theme.size(WIDE).unwrap_or_default(),
+            Some(_) => self.width.map(|width| width as f32).or_else(|| theme.size(WIDE)).unwrap_or_default(),
             None => 0.0,
         }
     }
@@ -193,6 +207,7 @@ impl PActivity {
     /// What a press on a row does. One with a menu shows it, or puts it
     /// away when it is the one shown; one with none does its own deed.
     fn press(&self, item: &PItem, window: &PWindow, lying: bool) -> Option<PDeed> {
+        let lying = lying || self.hand;
         let open = self.shown(window, lying).is_some_and(|shown| shown.entry.slug == item.entry.slug);
         match (item.group.is_empty(), open, lying) {
             (true, ..) => item.deed.clone(),

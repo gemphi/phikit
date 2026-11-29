@@ -101,13 +101,9 @@ impl Aside {
     }
 
     /// Phiegg's records of the host and of its club, where the book has
-    /// them.
+    /// them (the desk's, which the guide's banner reads too).
     fn record(&self, venue: &Venue) -> (Option<Found>, Option<Found>) {
-        let book = self.desk.book();
-        let Some(row) = table("host").into_iter().next().filter(|row| row.len() >= 3) else { return (None, None) };
-        let host = book.record(row[0], &book.key(row[0], &venue.id)).cloned();
-        let club = host.as_ref().and_then(|host| values(host.row.get(row[1])).into_iter().next()).and_then(|id| book.record(row[2], &id).or_else(|| book.named(&id)).cloned());
-        (host, club)
+        self.desk.host_record(venue)
     }
 
     /// A field of the host's record or its club's, as words: an id named

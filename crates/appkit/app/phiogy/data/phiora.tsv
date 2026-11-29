@@ -31,8 +31,20 @@ fine	200
 made	201
 kept	204
 session	set-cookie
-# What the window calls itself to Phiora, which names a session by it.
-agent	Phiogy (Windows)
+# The head that says the server ends the wire after this answer, and its
+# word for that; else the wire is kept for the next ask (src/phiora.rs).
+connection	connection
+close	close
+# What the window calls itself to Phiora, which names a session by it:
+# {system} is the system it runs on, by the name Phiora reads (its
+# server.mjs: Windows, iPhone, Mac OS X, Android, Linux), after the
+# system's own name (Rust's `std::env::consts::OS`).
+agent	Phiogy ({system})
+system.windows	Windows
+system.android	Android
+system.ios	iPhone
+system.macos	Mac OS X
+system.linux	Linux
 # What is asked: the kind of ask, then a line of its head. `get` reads,
 # `put` keeps a document, and `post` asks for something to be done.
 # {path} is what is asked for, {speak} the protocol, {host} where
@@ -43,21 +55,21 @@ get	Host: {host}
 get	User-Agent: {agent}
 get	Cookie: {cookie}
 get	Accept: application/json
-get	Connection: close
+get	Connection: keep-alive
 put	PUT {path} {speak}
 put	Host: {host}
 put	User-Agent: {agent}
 put	Cookie: {cookie}
 put	Content-Type: application/json
 put	Content-Length: {length}
-put	Connection: close
+put	Connection: keep-alive
 post	POST {path} {speak}
 post	Host: {host}
 post	User-Agent: {agent}
 post	Cookie: {cookie}
 post	Content-Type: application/json
 post	Content-Length: {length}
-post	Connection: close
+post	Connection: keep-alive
 # patch changes a record and delete takes one away (Phiora's /tree/item).
 patch	PATCH {path} {speak}
 patch	Host: {host}
@@ -65,9 +77,9 @@ patch	User-Agent: {agent}
 patch	Cookie: {cookie}
 patch	Content-Type: application/json
 patch	Content-Length: {length}
-patch	Connection: close
+patch	Connection: keep-alive
 delete	DELETE {path} {speak}
 delete	Host: {host}
 delete	User-Agent: {agent}
 delete	Cookie: {cookie}
-delete	Connection: close
+delete	Connection: keep-alive

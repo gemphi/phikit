@@ -12,7 +12,8 @@ use super::{Block, Face, Message, Plate, Site, Venue, extra, member};
 /// The files, and how to read a room out of them.
 struct Read<'a> {
     key: &'a PTable,
-    room: Value,
+    /// The rooms of the rooms' file, borrowed: it is large.
+    room: &'a Value,
     name: HashMap<String, String>,
     /// The sheet a face is on when its person names none, and how many
     /// faces every sheet has across.
@@ -24,8 +25,8 @@ impl Read<'_> {
         value.get(self.key.get(name)).and_then(Value::as_str).unwrap_or_default().to_string()
     }
 
-    fn list(&self, value: &Value, name: &str) -> Vec<Value> {
-        value.get(self.key.get(name)).and_then(Value::as_array).cloned().unwrap_or_default()
+    fn list<'v>(&self, value: &'v Value, name: &str) -> &'v [Value] {
+        value.get(self.key.get(name)).and_then(Value::as_array).map(Vec::as_slice).unwrap_or_default()
     }
 
     fn count(&self, value: &Value, name: &str) -> u64 {
@@ -59,10 +60,10 @@ impl Read<'_> {
     /// and what the rooms' file adds.
     fn plate(&self, item: &Value, head: &str, depth: u32) -> Plate {
         let id = self.text(item, "id");
-        let more = self.room.get(&id).cloned().unwrap_or_default();
-        let member = self.list(&more, "member").iter().filter_map(Value::as_str).map(|id| self.named(id)).collect();
-        let message = self.list(&more, "message").iter().map(|one| self.message(one)).collect();
-        Plate { label: self.text(item, "label"), icon: self.text(item, "icon"), voice: self.text(&more, "kind") == self.key.get("voice"), topic: self.text(&more, "topic"), member, head: head.to_string(), depth, unread: self.count(&more, "unread"), with: self.text(&more, "with"), message, id }
+        let more = self.room.get(&id).unwrap_or(&Value::Null);
+        let member = self.list(more, "member").iter().filter_map(Value::as_str).map(|id| self.named(id)).collect();
+        let message = self.list(more, "message").iter().map(|one| self.message(one)).collect();
+        Plate { label: self.text(item, "label"), icon: self.text(item, "icon"), voice: self.text(more, "kind") == self.key.get("voice"), topic: self.text(more, "topic"), member, head: head.to_string(), depth, unread: self.count(more, "unread"), with: self.text(more, "with"), message, id }
     }
 
     /// The rooms of a list, as Discord nests a server: what a heading
@@ -71,10 +72,10 @@ impl Read<'_> {
     fn rooms(&self, list: &[Value], head: &str, depth: u32, out: &mut Vec<Plate>) {
         for item in list {
             match item.get(self.key.get("head")).and_then(Value::as_bool).unwrap_or(false) {
-                true => self.rooms(&self.list(item, "item"), &self.text(item, "label"), 0, out),
+                true => self.rooms(self.list(item, "item"), &self.text(item, "label"), 0, out),
                 false => {
                     out.push(self.plate(item, head, depth));
-                    self.rooms(&self.list(item, "item"), head, depth + 1, out);
+                    self.rooms(self.list(item, "item"), head, depth + 1, out);
                 }
             }
         }
@@ -88,7 +89,7 @@ impl Read<'_> {
     /// A venue: its rooms are what it holds, and what its headings hold.
     fn venue(&self, item: &Value, joined: bool) -> Venue {
         let mut plate = Vec::new();
-        self.rooms(&self.list(item, "item"), "", 0, &mut plate);
+        self.rooms(self.list(item, "item"), "", 0, &mut plate);
         Venue { id: self.text(item, "id"), label: self.text(item, "label"), icon: self.text(item, "icon"), count: self.count(item, "count"), online: self.count(item, "online"), joined, mark: self.mark(item), plate }
     }
 }
@@ -120,18 +121,18 @@ impl Site {
         let doc = parsed(Some(doc.to_string()));
         let file = |name: &str| parsed(doc.get(key.get(name)).and_then(Value::as_str).and_then(load));
         let (people, host) = (file("people"), file("host"));
-        let mut read = Read { key, room: Value::Null, name: HashMap::new(), sheet: Face::default() };
+        let room = people.get(key.get("room")).unwrap_or(&Value::Null);
+        let mut read = Read { key, room, name: HashMap::new(), sheet: Face::default() };
         let shared = people.get(key.get("sheet")).cloned().unwrap_or_default();
         read.sheet = Face { sheet: read.text(&shared, "sheet.src"), column: read.count(&shared, "sheet.column") as u32, index: 0 };
         read.name = read.list(&people, "member").iter().map(|one| (read.text(one, "id"), read.text(one, "name"))).collect();
-        read.room = people.get(key.get("room")).cloned().unwrap_or_default();
         // A face is drawn only where a sheet is named for it.
         let face = read.list(&people, "member").iter().map(|one| (read.text(one, "id"), read.face(one))).filter(|(_, face)| !face.sheet.is_empty()).collect();
         let joined: Vec<String> = read.list(&doc, "joined").iter().filter_map(Value::as_str).map(str::to_string).collect();
-        let rail = read.list(&doc, "nav").into_iter().map(|item| read.venue(&item, true));
-        let other = read.list(&host, "host").into_iter().map(|item| read.venue(&item, joined.contains(&read.text(&item, "id"))));
+        let rail = read.list(&doc, "nav").iter().map(|item| read.venue(item, true));
+        let other = read.list(&host, "host").iter().map(|item| read.venue(item, joined.contains(&read.text(item, "id"))));
         let page = doc.get(key.get("view")).and_then(Value::as_object).cloned().unwrap_or_default();
         let view = page.iter().map(|(id, page)| (id.clone(), read.block(page))).collect();
-        Site { app: read.text(&doc, "app"), start: read.text(&doc, "start"), venue: rail.chain(other).collect(), view, own: (key.get("block.kind").to_string(), key.get("block.variant").to_string()), face, extra: extra::read(&doc, &people, &host, &file("shop"), key), member: member::read(&people, key), me: read.text(&people, "me"), link: read.text(&people, "link"), from: String::new(), asked: None }
+        Site { app: read.text(&doc, "app"), start: read.text(&doc, "start"), venue: rail.chain(other).collect(), view, own: (key.get("block.kind").to_string(), key.get("block.variant").to_string()), face, extra: extra::read(&doc, &people, &host, &file("shop"), key), member: member::read(&people, key), me: read.text(&people, "me"), link: read.text(&people, "link"), from: String::new(), asked: None, cookie: String::new() }
     }
 }

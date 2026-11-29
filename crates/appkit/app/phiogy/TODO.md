@@ -20,6 +20,25 @@ lock, with the crates they need, all from its cache. One entry was added to the 
 `.claude/launch.json`: `phiogy-line`, the web Phiogy pointed at this
 line on port 4311.
 
+## Rooms shared with accounts (28 November 2026)
+
+A room's messages, likes and pins are Phiora's now, shared by the room's
+people and private to them (appkit's `PRoom`, wired in `kept/room.rs`;
+puikit's `room.mjs`), the
+same room the web's pages read; `node script/phiora.mjs` step 9 has the
+window and a web page meet in the lobby. Left for the window:
+
+- [ ] **People with accounts.** The window's people are the site's. Somebody
+  with an account who writes in a room shows by name, but has no profile,
+  no friend button and no direct room here: the web finds them by handle,
+  asks them to be friends (`/bond`) and writes to them in the room the two
+  share (`dm-<a>.<b>`, `POST /direct`).
+- [ ] **Invites and Host settings.** The web makes and opens invites, and
+  sets roles and rooms' rights; Phiora keeps everyone to them, the window
+  too, but the window cannot change them or show why a room is closed.
+- [ ] **Polls and votes, status and Show me as** of other people.
+- [ ] **A picture posted from this disk** stays on it: there is no upload.
+
 ## Not in this round
 
 These were left out of round one on purpose. The first was done in

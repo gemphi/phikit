@@ -67,7 +67,26 @@ pub fn current_platform(headless: bool) -> Rc<dyn Platform> {
         let _ = headless;
         Rc::new(gpui_web::WebPlatform::new(true))
     }
+
+    // A phone has one platform; the host is the system's own part, and
+    // the face is the system's typeface for text the app brought none for.
+    #[cfg(target_os = "android")]
+    {
+        let _ = headless;
+        Rc::new(gpui_mobile::MobilePlatform::new(Rc::new(gpui_mobile::android::AndroidHost::new()), "Roboto"))
+    }
+
+    #[cfg(target_os = "ios")]
+    {
+        let _ = headless;
+        Rc::new(gpui_mobile::MobilePlatform::new(Rc::new(gpui_mobile::ios::IosHost::new()), "Helvetica Neue"))
+    }
 }
+
+/// The phone's own part, for the app's entry: Android's `android_main`
+/// hands its activity to `gpui_mobile::android::begin`.
+#[cfg(any(target_os = "android", target_os = "ios"))]
+pub use gpui_mobile;
 
 /// Returns a new [`HeadlessRenderer`] for the current platform, if available.
 #[cfg(feature = "test-support")]

@@ -161,22 +161,25 @@ pub fn publish_from(desk: &Desk, kind: &str) -> String {
 /// A drawer to publish in: the club's or the PFT's.
 pub struct Publishing {
     form: PForm,
+    /// Asked of Phiora for the clubs to choose from the first time the
+    /// drawer is drawn: opened, not as the window opens.
+    ask: std::cell::RefCell<Option<Rc<Publish>>>,
 }
 
 impl Publishing {
     pub fn new(name: &str, desk: Desk) -> Publishing {
         let publish = Rc::new(Publish { desk: desk.clone() });
-        // The clubs to choose from are asked of Phiora when the drawer is made.
-        publish.ask();
+        let ask = std::cell::RefCell::new(Some(publish.clone()));
         let rows = publish.clone();
         let state: Vec<(String, Rc<dyn PState>)> = vec![(CLUB.to_string(), publish.clone()), (PFT.to_string(), publish), ("ui".to_string(), desk.shelf.clone())];
         let source = Rc::new(PListed::new(data::LISTING, Rc::new(move |list: &str| rows.rows(list)), desk.text.clone(), state));
-        Publishing { form: PForm::new(name, data::FORM, source, desk.text.clone(), desk.shade.clone()) }
+        Publishing { form: PForm::new(name, data::FORM, source, desk.text.clone(), desk.shade.clone()), ask }
     }
 }
 
 impl PDraw for Publishing {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
+        self.ask.borrow_mut().take().into_iter().for_each(|publish| publish.ask());
         self.form.draw(paint, origin);
     }
 }

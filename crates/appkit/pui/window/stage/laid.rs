@@ -20,9 +20,10 @@ pub const INSET: &str = "part.inset";
 pub const RADIUS: &str = "part.radius";
 pub const GLASS: &str = "part.glass";
 
-/// The theme's token for how much of its way a modal slides in a frame.
-/// A theme without it has modals stand where they are at once.
-pub const STEP: &str = "modal.step";
+/// The theme's token for how long a modal takes to slide all its way
+/// (milliseconds), however fast the window draws. A theme without it has
+/// modals stand where they are at once.
+pub const TIME: &str = "modal.time";
 
 /// How the window's modals slide: the one that is open comes in from
 /// the window's edge, and the one that was closed goes out the same
@@ -39,6 +40,8 @@ pub struct PSlide {
     gone: Option<(String, PPanel, f32)>,
     /// What each view that watches something saw when last asked.
     seen: Vec<Option<u64>>,
+    /// When a slide last took a step: how far the next goes is how long ago that was.
+    last: Option<web_time::Instant>,
 }
 
 /// Of the places a point is in, the smallest: a button on a row, not
@@ -59,9 +62,15 @@ impl PStage {
         if turned {
             self.lay(self.size, self.mode);
         }
-        // What slides goes a step further.
-        let step = self.theme.size(STEP).unwrap_or(1.0);
+        // What slides goes as far as the time since its last step allows.
         let moving = self.slide.out > 0.0 || self.slide.gone.is_some();
+        let now = web_time::Instant::now();
+        let since = self.slide.last.replace(now).map_or(0.0, |at| now.duration_since(at).as_secs_f32() * 1000.0);
+        let step = match self.theme.size(TIME) {
+            Some(time) if time > 0.0 => (since / time).min(1.0),
+            _ => 1.0,
+        };
+        self.slide.last = Some(now).filter(|_| moving);
         self.slide.out = (self.slide.out - step).max(0.0);
         self.slide.gone = self.slide.gone.take().map(|(name, panel, out)| (name, panel, out + step)).filter(|(.., out)| *out < 1.0);
         busy || turned || moving
@@ -88,10 +97,12 @@ impl PStage {
         // Another modal than before: the one that was open goes out
         // from where it is, and the one that is open now comes in.
         let now = self.window.modal().map(str::to_string);
-        if self.slide.lively && self.theme.size(STEP).is_some() && now != self.slide.name {
+        if self.slide.lively && self.theme.size(TIME).is_some() && now != self.slide.name {
             let was = self.slide.name.take().zip(self.panel);
             self.slide.gone = was.map(|(name, panel)| (name, panel, self.slide.out));
             self.slide.out = now.as_ref().map_or(0.0, |_| 1.0);
+            // It begins now: the time before was not the slide's.
+            self.slide.last = Some(web_time::Instant::now());
         }
         self.slide.name = now;
         let live = self.rail.as_ref().map(|rail| rail()).unwrap_or_default();
@@ -123,7 +134,7 @@ impl PStage {
             true => 1,
             false => -1,
         };
-        let turned = self.frame.activity.contains(at) && self.window.modal().is_none() && self.activity.roll(by, self.frame.activity, self.theme.as_ref());
+        let turned = self.frame.activity.contains(at) && (self.window.modal().is_none() || self.docked()) && self.activity.roll(by, self.frame.activity, self.theme.as_ref());
         if turned {
             self.lay(self.size, self.mode);
         }
@@ -141,12 +152,15 @@ impl PStage {
     }
 
     /// What the parts shown say can be pressed. With a modal open, only
-    /// what the modal's content says.
+    /// what the modal's content says; beside a docked drawer, the page's
+    /// too.
     pub(super) fn pressed(&self) -> Vec<PRect> {
         let part = |name: &str| self.content.iter().find(|(known, _)| known == name).map(|(_, view)| view.hand()).unwrap_or_default();
-        match self.window.modal() {
-            Some(modal) => part(modal),
-            None => self.slot.iter().flat_map(|slot| part(&slot.part)).collect(),
+        let page = || self.slot.iter().flat_map(|slot| part(&slot.part)).collect::<Vec<_>>();
+        match (self.window.modal(), self.docked()) {
+            (Some(modal), true) => page().into_iter().chain(part(modal)).collect(),
+            (Some(modal), false) => part(modal),
+            (None, _) => page(),
         }
     }
 
@@ -154,7 +168,7 @@ impl PStage {
     /// own furniture does something, and what each part shown says of
     /// itself.
     pub fn hand(&self) -> Vec<PRect> {
-        let own = self.spot.iter().map(|(rect, _)| *rect).filter(|_| self.window.modal().is_none());
+        let own = self.spot.iter().map(|(rect, _)| *rect).filter(|_| self.window.modal().is_none() || self.docked());
         own.chain(self.drawn()).collect()
     }
 

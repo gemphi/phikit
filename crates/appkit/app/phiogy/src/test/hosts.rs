@@ -239,3 +239,31 @@ fn step_26b_i_publish_a_club_and_a_pft_from_their_drawers_and_a_guest_is_told_wh
     stage.lay(DESK, PMode::of_width(DESK.width));
     assert!(said(&stage, &look, &word("publish.club")), "{:?}", shown(&stage, &look));
 }
+
+#[test]
+fn a_host_opened_stands_beside_the_hosts_and_another_pressed_takes_its_place() {
+    let (app, mut stage, look) = staged(DESK);
+    assert!(stage.window.apply(&PDeed::Show("venue".to_string())));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    let wide = rect(&stage, "venue").size.width;
+    assert!(press(&mut stage, &look, "venue", "The Swan Salon"));
+    let panel = stage.panel().expect("the host's drawer");
+    // Docked: the hosts are laid out anew in the room left of it.
+    let venue = rect(&stage, "venue");
+    assert!(stage.docked() && venue.size.width < wide && venue.origin.x + venue.size.width <= panel.rect.origin.x, "{venue:?} {panel:?}");
+    let named = |stage: &PStage| drawn(stage, &look).iter().filter_map(|mark| match mark {
+        PMark::Head { at, text, .. } if panel.rect.contains(*at) => Some(text.clone()),
+        _ => None,
+    }).collect::<Vec<_>>();
+    assert!(named(&stage).contains(&"The Swan Salon".to_string()), "{:?}", named(&stage));
+    // Another host pressed beside it: the drawer shows that one.
+    assert!(press(&mut stage, &look, "venue", "Opal Atelier"));
+    assert_eq!(stage.window.modal(), Some("host"));
+    assert!(named(&stage).contains(&"Opal Atelier".to_string()) && !named(&stage).contains(&"The Swan Salon".to_string()), "{:?}", named(&stage));
+    assert!(app.desk().shelf.get("hosts/open").ends_with("opal"), "{}", app.desk().shelf.get("hosts/open"));
+    // Another page is shown: the drawer, which was about the hosts, is put away.
+    app.desk().wish.borrow_mut().push(PDeed::Show("shop".to_string()));
+    stage.send(&PEvent::KeyUp(' '));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert_eq!(stage.window.modal(), None);
+}

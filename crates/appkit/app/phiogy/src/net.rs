@@ -95,6 +95,9 @@ impl Place {
 pub struct Wire {
     socket: TcpStream,
     secure: Option<tls::Secure>,
+    /// When reading it ends, however much still comes: none for a wire
+    /// kept open.
+    until: Option<std::time::Instant>,
 }
 
 impl Wire {
@@ -114,6 +117,9 @@ impl Wire {
 
 impl Read for Wire {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        if self.until.is_some_and(|until| std::time::Instant::now() > until) {
+            return Err(Error::from(std::io::ErrorKind::TimedOut));
+        }
         match self.secure.as_mut() {
             Some(secure) => secure.read(buf),
             None => self.socket.read(buf),
@@ -150,7 +156,7 @@ pub fn reach(place: &Place, wait: Duration) -> std::io::Result<Wire> {
                     true => Some(tls::over(&place.host, socket.try_clone()?)?),
                     false => None,
                 };
-                return Ok(Wire { socket, secure });
+                return Ok(Wire { socket, secure, until: None });
             }
             Err(error) => last = error,
         }
@@ -185,6 +191,13 @@ pub fn named(said: &[String], name: &str) -> Option<String> {
     found.map(|(_, value)| value.trim().to_ascii_lowercase())
 }
 
+/// Whether the head says where its body ends (how long it is, or that it
+/// comes in pieces): only then can the wire carry another ask after it.
+pub fn framed(said: &[String]) -> bool {
+    let word = PTable::read(data::NET);
+    named(said, word.get("length")).is_some() || named(said, word.get("pieces")).is_some_and(|how| how.contains(word.get("piece")))
+}
+
 /// The body of an answer whose head was read: as long as the head says,
 /// in pieces where it says so, else to the wire's end.
 pub fn body(reader: &mut impl BufRead, said: &[String]) -> Option<Vec<u8>> {
@@ -206,7 +219,9 @@ pub fn body(reader: &mut impl BufRead, said: &[String]) -> Option<Vec<u8>> {
 }
 
 /// A body that comes in pieces: each is its length on a line, in
-/// sixteens, then that many bytes; a piece of no length ends it.
+/// sixteens, then that many bytes; a piece of no length ends it, and
+/// the empty line after it (and any lines before that) is read too, so
+/// a wire kept open begins its next answer clean.
 fn pieces(reader: &mut impl BufRead) -> Option<Vec<u8>> {
     let mut body = Vec::new();
     loop {
@@ -214,7 +229,15 @@ fn pieces(reader: &mut impl BufRead) -> Option<Vec<u8>> {
         reader.read_line(&mut line).ok()?;
         let size = usize::from_str_radix(line.split(';').next()?.trim(), 16).ok()?;
         if size == 0 {
-            return Some(body);
+            loop {
+                let mut end = String::new();
+                match reader.read_line(&mut end) {
+                    Ok(0) => return Some(body),
+                    Ok(_) if end.trim().is_empty() => return Some(body),
+                    Ok(_) => {}
+                    Err(_) => return Some(body),
+                }
+            }
         }
         let from = body.len();
         body.resize(from + size, 0);
@@ -226,8 +249,15 @@ fn pieces(reader: &mut impl BufRead) -> Option<Vec<u8>> {
 
 /// A file read whole from an address (`https://phiegg.com/cdn/...`):
 /// nothing when it is not there, refused, or slower than it is waited
-/// for (`wait`, `far`).
+/// for (`wait`, `far` for each read, `whole` for all of it).
 pub fn fetch(address: &str) -> Option<Vec<u8>> {
+    fetch_as(address, "")
+}
+
+/// The same, asked as somebody Phiora knows (its session, `cookie`): a
+/// members' app's files are given only to people who are in. Asked as
+/// nobody where the session is empty.
+pub fn fetch_as(address: &str, cookie: &str) -> Option<Vec<u8>> {
     let word = PTable::read(data::NET);
     let place = Place::read(address);
     let wait = Duration::from_millis(word.get("wait").parse().unwrap_or_default());
@@ -235,9 +265,16 @@ pub fn fetch(address: &str) -> Option<Vec<u8>> {
         true => "/".to_string(),
         false => place.base.clone(),
     };
-    let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", word.get("speak")).replace("{host}", &place.authority()).replace("{agent}", word.get("agent"));
-    let asked: String = data::row(data::NET).into_iter().filter(|cell| cell.first() == Some(&"get")).filter_map(|cell| Some(fill(cell.get(1)?) + "\r\n")).collect::<String>() + "\r\n";
+    let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", word.get("speak")).replace("{host}", &place.authority()).replace("{agent}", word.get("agent")).replace("{cookie}", cookie);
+    let kind = |cell: &Vec<&str>| match cell.first().copied() {
+        Some("get") => true,
+        Some("as") => !cookie.is_empty(),
+        _ => false,
+    };
+    let asked: String = data::row(data::NET).into_iter().filter(kind).filter_map(|cell| Some(fill(cell.get(1)?) + "\r\n")).collect::<String>() + "\r\n";
     let mut wire = reach(&place, place.patience(wait)).ok()?;
+    // However slowly it comes, a file is read whole within `whole`.
+    wire.until = Some(std::time::Instant::now() + Duration::from_millis(word.get("whole").parse().unwrap_or_default()));
     wire.write_all(asked.as_bytes()).ok()?;
     let mut reader = BufReader::new(wire);
     let (status, said) = head(&mut reader).ok()?;

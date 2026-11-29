@@ -25,6 +25,18 @@ pub struct PStill {
     pub pixel: Arc<Vec<u8>>,
 }
 
+impl PStill {
+    /// The still as the bytes of a PNG file, as a picture is kept on a
+    /// disk (red, green, blue, solid); none where it cannot be made.
+    pub fn png(&self) -> Option<Vec<u8>> {
+        let rgba: Vec<u8> = self.pixel.chunks_exact(POINT).flat_map(|p| [p[2], p[1], p[0], p[3]]).collect();
+        let picture = image::RgbaImage::from_raw(self.width, self.height, rgba)?;
+        let mut out = std::io::Cursor::new(Vec::new());
+        picture.write_to(&mut out, image::ImageFormat::Png).ok()?;
+        Some(out.into_inner())
+    }
+}
+
 /// The pictures that move, by name. A copy of a film is the same film.
 #[derive(Debug, Clone, Default)]
 pub struct PFilm {

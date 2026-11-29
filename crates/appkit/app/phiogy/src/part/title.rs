@@ -3,12 +3,16 @@
 //! begun, with the camera or without, the room searched, what is pinned
 //! in it. While somebody else is calling there, the two that begin a
 //! call give way to Join, and who is calling is said after the name.
+//!
+//! Where it is narrow, as the web's is on a phone, the tools fold into
+//! More, which floats them as a menu (`PView::float`), and the way to the
+//! room is left out: its name has the room.
 
 use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
 
 use std::cell::{Cell, RefCell};
 
-use appkit::pui::block::{PBand, PCrumb, PPill};
+use appkit::pui::block::{PBand, PCrumb, PItem, PPill};
 use appkit::pui::window::PDeed;
 
 use super::{DIM, Desk, GAP, ICON, INK, Join, LINE, Tool, fit};
@@ -32,6 +36,10 @@ pub const SEARCH: &str = "title.search";
 /// And the two that begin a call: without the camera, and with it.
 pub const CALL: &str = "call";
 pub const VIDEO: &str = "video";
+/// The tool the others fold into where the title is narrow.
+pub const MORE: &str = "more";
+/// The most of the title's width its tools take before they fold.
+const FOLD: f32 = 1.0 / 3.0;
 
 /// What is over a room.
 pub struct Title {
@@ -49,11 +57,16 @@ pub struct Title {
     /// Where each step of the way to the room was drawn last, and the
     /// host a press on it goes to.
     crumb: RefCell<Vec<(PRect, String)>>,
+    /// The tools folded into More, in order, while they are; where More
+    /// was drawn last, in the window; and whether its menu floats.
+    folded: RefCell<Vec<&'static str>>,
+    more_at: Cell<PRect>,
+    more: Cell<bool>,
 }
 
 impl Title {
     pub fn new(desk: Desk) -> Title {
-        Title { frame: PRect::default(), join: Join::new(desk.clone()), tool: Tool::read(data::ACT), spot: RefCell::default(), over: Cell::default(), crumb: RefCell::default(), face: Cell::default(), desk }
+        Title { frame: PRect::default(), join: Join::new(desk.clone()), tool: Tool::read(data::ACT), spot: RefCell::default(), over: Cell::default(), crumb: RefCell::default(), face: Cell::default(), folded: RefCell::default(), more_at: Cell::default(), more: Cell::default(), desk }
     }
 
     /// Whether a tool is on: one that begins a call never is.
@@ -75,6 +88,7 @@ impl Title {
             SEEK => self.desk.wish.borrow_mut().push(PDeed::Open(super::SEARCH.to_string())),
             PINS => now.pins.set(!now.pins.get()),
             FAVE => self.desk.star(&self.desk.room(), !self.desk.starred(&self.desk.room())),
+            MORE => self.more.set(!self.more.get()),
             CALL => self.desk.dial(false),
             _ => self.desk.dial(true),
         }
@@ -87,13 +101,27 @@ impl Title {
         let text = &self.desk.text;
         // In reading order; a call is begun only where one can be.
         let call = [CALL, VIDEO].into_iter().filter(|_| self.desk.callable());
-        let list: Vec<(&'static str, &str, &str, bool)> = call.chain([FIND, PINS, FAVE]).filter_map(|name| self.tool.of(name, self.on(name), text).map(|(icon, word)| (name, icon, word, self.on(name)))).collect();
+        let every: Vec<(&'static str, &str, &str, bool)> = call.chain([FIND, PINS, FAVE]).filter_map(|name| self.tool.of(name, self.on(name), text).map(|(icon, word)| (name, icon, word, self.on(name)))).collect();
+        // Where they would take more than their share of the title, they
+        // fold into More.
+        let all: Vec<(&str, &str, bool)> = every.iter().map(|(_, icon, _, on)| (*icon, "", *on)).collect();
+        let fold = all.span(paint) > (end.x - from) * FOLD;
+        *self.folded.borrow_mut() = match fold {
+            true => every.iter().map(|(name, ..)| *name).collect(),
+            false => Vec::new(),
+        };
+        let more = self.tool.of(MORE, self.more.get(), text).map(|(icon, word)| (MORE, icon, word, self.more.get()));
+        let list: Vec<(&'static str, &str, &str, bool)> = match fold {
+            true => more.into_iter().collect(),
+            false => every,
+        };
         // The tools belong together: the kit's group, on one ground.
         let pill: Vec<(&str, &str, bool)> = list.iter().map(|(_, icon, _, on)| (*icon, "", *on)).collect();
         let high = pill.high(paint);
         let rect = pill.draw_end(paint, PPoint::new(end.x, end.y - high / 2.0));
         let said = list.iter().find(|(name, ..)| self.over.get() == Some(*name)).map(|(_, _, word, _)| word.to_string()).unwrap_or_default();
         let mut spot: Vec<(PRect, &'static str)> = rect.into_iter().zip(list.iter().map(|(name, ..)| *name)).collect();
+        spot.iter().filter(|(_, name)| *name == MORE).for_each(|(rect, _)| self.more_at.set(*rect));
         // Left of them the search field: the kit's pill, as wide as the
         // theme says, with its icon and what it finds.
         let gap = paint.size(GAP);
@@ -129,8 +157,9 @@ impl PDraw for Title {
         // Its tools stand left of them: search, and what is pinned.
         let (tools, said) = self.tools(paint, PPoint::new(origin.x + start + full - pill - gap / 2.0, middle), origin.x + start);
         let wide = full - pill - tools - gap / 2.0;
-        // Before it the way to it: the host it is a room of, as a crumb.
-        let host = self.desk.host_of(&open);
+        // Before it the way to it: the host it is a room of, as a crumb;
+        // none where the tools folded, so that its name has the room.
+        let host = self.desk.host_of(&open).into_iter().filter(|_| self.folded.borrow().is_empty()).collect::<Vec<_>>();
         let way: Vec<&str> = host.iter().map(|(_, label)| label.as_str()).collect();
         let (crumb, begun) = way.lead(paint, PPoint::new(origin.x + start, middle - line / 2.0));
         *self.crumb.borrow_mut() = crumb.into_iter().zip(host.iter().map(|(id, _)| id.clone())).collect();
@@ -169,6 +198,24 @@ impl PDraw for Title {
 }
 
 impl PView for Title {
+    /// More's menu, while it floats: the tools folded into it.
+    fn float(&self) -> Option<(PRect, Vec<PItem>)> {
+        let text = &self.desk.text;
+        let row = self.folded.borrow().iter().filter_map(|name| self.tool.of(name, self.on(name), text).map(|(icon, word)| PItem::Pick(icon.to_string(), word.to_string(), self.on(name)))).collect();
+        self.more.get().then(|| (self.more_at.get(), row))
+    }
+
+    /// A tool picked from More's menu is turned as its own control is.
+    fn floated(&mut self, row: Option<usize>) -> bool {
+        // The press that closed the menu took the pointer off More: its
+        // name is not left standing.
+        self.more.set(false);
+        self.over.set(None);
+        let name = row.and_then(|row| self.folded.borrow().get(row).copied());
+        name.into_iter().for_each(|name| self.turn(name));
+        true
+    }
+
     /// Where a press on it does something.
     fn hand(&self) -> Vec<PRect> {
         let crumb: Vec<PRect> = self.crumb.borrow().iter().map(|(rect, _)| *rect).collect();
@@ -189,6 +236,9 @@ impl PView for Title {
             // window. A tool is turned on, or off again.
             PEvent::PointerDown(at) => {
                 let place = at.plus(self.frame.origin);
+                // A finger leaves no pointer over a tool: what it is
+                // called is not left standing after the press.
+                self.over.set(None);
                 let tool = self.spot.borrow().iter().find(|(rect, _)| rect.contains(place)).map(|(_, name)| *name);
                 tool.into_iter().for_each(|name| self.turn(name));
                 // A press on the face of a direct room's person opens

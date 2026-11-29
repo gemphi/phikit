@@ -12,12 +12,14 @@ pin.on	pin-off	room.unpin
 # At the stream's foot: say what was written; answer nobody after all.
 send	send	room.send
 unanswer	x	room.unanswer
+close	x	stream.close
 # In the room's title: search it, and list what is pinned in it; and
 # begin a call there, without the camera and with it.
 fave	star	room.fave
 fave.on	star	room.unfave
 find	search	room.find
 pins	pin	room.pins
+more	more	room.more
 call	phone	call.start
 video	video	call.video
 # Beside the room, on a person: back to who is here; write to them;

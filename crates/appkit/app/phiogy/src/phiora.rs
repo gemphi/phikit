@@ -10,14 +10,57 @@
 //! app's server (`https://phiegg.com/api`, net.rs), where everything is
 //! asked under its place's path. Where it is, how long it is waited for
 //! and every word of an ask are `data/phiora.tsv`.
+//!
+//! The wire is kept open after an answer and the next ask goes over it:
+//! over the internet reaching Phiora and its TLS cost more than most
+//! answers do. Each copy of a Phiora has a wire of its own, so a thread
+//! that asks never waits for another's answer.
 
-use std::io::{BufReader, Write};
+use std::io::{BufReader, ErrorKind, Write};
+use std::sync::Mutex;
 use std::time::Duration;
 
 use appkit::service::PTable;
 
 use crate::data;
-use crate::net::{self, Place, head, reach};
+use crate::net::{self, Place, Wire, head, reach};
+
+/// The wire an answer came over, kept for the next ask. A copy of it
+/// starts with none: a wire is never shared.
+#[derive(Default)]
+struct Held(Mutex<Option<BufReader<Wire>>>);
+
+impl Held {
+    fn take(&self) -> Option<BufReader<Wire>> {
+        self.0.lock().ok()?.take()
+    }
+
+    fn keep(&self, wire: BufReader<Wire>) {
+        if let Ok(mut held) = self.0.lock() {
+            *held = Some(wire);
+        }
+    }
+}
+
+impl Clone for Held {
+    fn clone(&self) -> Held {
+        Held::default()
+    }
+}
+
+impl std::fmt::Debug for Held {
+    fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        out.write_str("Held")
+    }
+}
+
+/// Why an ask came to nothing: the wire kept from before had been let go
+/// (it may be asked again on a new one), or it failed (it may not: it
+/// may have been done).
+enum Fault {
+    Gone,
+    Failed,
+}
 
 /// The kinds of ask `data/phiora.tsv` has a head for: it reads (`Get`), keeps
 /// a document (`Put`), asks for something to be done or a record made
@@ -58,12 +101,20 @@ pub struct Phiora {
     word: PTable,
     line: Vec<(String, String)>,
     speak: String,
+    held: Held,
 }
 
 /// What Phiora answered: its status, the lines of its head, its words.
 type Answer = (String, Vec<String>, String);
 
 impl Phiora {
+    /// What the window calls itself, with the system it runs on by the
+    /// name Phiora reads (`data/phiora.tsv` `agent`, `system.*`).
+    fn agent(&self) -> String {
+        let system = self.word.get(&format!("system.{}", std::env::consts::OS));
+        self.word.get("agent").replace("{system}", system)
+    }
+
     /// Phiora where the command line said, or the system's setting, or
     /// on the app's server, in that order. Nobody, when the place is the
     /// word for none.
@@ -75,10 +126,24 @@ impl Phiora {
         (!at.is_empty() && at != word.get("none")).then(|| Phiora::at(at))
     }
 
+    /// The name the session this Phiora gave is kept under in the person's folder (`data/keep.tsv`): the app's own
+    /// server's under `session`, any other's (a test one on this machine, `--local`, `--phiora`) under a name of its
+    /// own, so a window on a test Phiora never takes the place of the person's session on the real one.
+    pub fn kept_as(&self, word: &PTable) -> String {
+        let place = self.at.chars().map(|c| match c.is_ascii_alphanumeric() {
+            true => c,
+            false => '-',
+        });
+        match self.at == crate::Phiogy::server("server.phiora").trim_end_matches('/') {
+            true => word.get("session").to_string(),
+            false => word.get("session.other").replace("{place}", place.collect::<String>().trim_matches('-')),
+        }
+    }
+
     /// Phiora at that place, asked by nobody it knows yet.
     pub fn at(at: &str) -> Phiora {
         let line = data::row(data::PHIORA).into_iter().filter(|cell| Verb::ALL.iter().any(|verb| verb.row() == cell[0])).filter_map(|cell| Some((cell[0].to_string(), cell.get(1)?.to_string())));
-        Phiora { at: at.trim_end_matches('/').to_string(), place: Place::read(at), cookie: String::new(), word: PTable::read(data::PHIORA), line: line.collect(), speak: PTable::read(data::LINE).get("speak").to_string() }
+        Phiora { at: at.trim_end_matches('/').to_string(), place: Place::read(at), cookie: String::new(), word: PTable::read(data::PHIORA), line: line.collect(), speak: PTable::read(data::LINE).get("speak").to_string(), held: Held::default() }
     }
 
     /// How long it is waited for: a Phiora over the internet the longer.
@@ -91,16 +156,46 @@ impl Phiora {
     fn ask(&self, verb: Verb, path: &str, body: &str) -> Option<Answer> {
         let kind = verb.row();
         let path = format!("{}{path}", self.place.base);
-        let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", &self.speak).replace("{host}", &self.place.authority()).replace("{agent}", self.word.get("agent")).replace("{cookie}", &self.cookie).replace("{length}", &body.len().to_string());
+        let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", &self.speak).replace("{host}", &self.place.authority()).replace("{agent}", &self.agent()).replace("{cookie}", &self.cookie).replace("{length}", &body.len().to_string());
         let lines = self.line.iter().filter(|(known, _)| known == kind).map(|(_, line)| fill(line) + "\r\n");
         let asked = lines.collect::<String>() + "\r\n" + body;
-        let mut wire = reach(&self.place, self.time("wait")).ok()?;
+        // Over the wire kept from the last answer; where the server let
+        // that go while it waited, over a new one.
+        match self.held.take().map(|wire| self.over(wire, &asked)) {
+            Some(Ok(answer)) => Some(answer),
+            Some(Err(Fault::Failed)) => None,
+            Some(Err(Fault::Gone)) | None => self.over(self.wire()?, &asked).ok(),
+        }
+    }
+
+    /// A new wire to Phiora.
+    fn wire(&self) -> Option<BufReader<Wire>> {
+        let wire = reach(&self.place, self.time("wait")).ok()?;
         wire.set_read_timeout(Some(self.time("answer"))).ok()?;
-        wire.write_all(asked.as_bytes()).ok()?;
-        let mut reader = BufReader::new(wire);
-        let (status, said) = head(&mut reader).ok()?;
-        let body = net::body(&mut reader, &said)?;
-        Some((status, said, String::from_utf8(body).ok()?))
+        Some(BufReader::new(wire))
+    }
+
+    /// Send an ask over a wire and read its answer; the wire is kept for
+    /// the next one unless the server said it ends it, or did not say
+    /// where its answer ends.
+    fn over(&self, mut wire: BufReader<Wire>, asked: &str) -> Result<Answer, Fault> {
+        wire.get_mut().write_all(asked.as_bytes()).map_err(|_| Fault::Gone)?;
+        let (status, said) = match head(&mut wire) {
+            Ok((status, _)) if status.is_empty() => return Err(Fault::Gone),
+            Ok(answer) => answer,
+            Err(error) if matches!(error.kind(), ErrorKind::TimedOut | ErrorKind::WouldBlock) => return Err(Fault::Failed),
+            Err(_) => return Err(Fault::Gone),
+        };
+        // An answer that is only its head (a document kept) has no body to read.
+        let body = match status == self.word.get("kept") {
+            true => Vec::new(),
+            false => net::body(&mut wire, &said).ok_or(Fault::Failed)?,
+        };
+        let ends = net::named(&said, self.word.get("connection")).is_some_and(|how| how == self.word.get("close"));
+        if !ends && (net::framed(&said) || status == self.word.get("kept")) {
+            self.held.keep(wire);
+        }
+        Ok((status, said, String::from_utf8(body).map_err(|_| Fault::Failed)?))
     }
 
     /// What Phiora answers a path with. Nothing when it is not there,
@@ -115,14 +210,14 @@ impl Phiora {
     }
 
     /// Be somebody to Phiora: with the session it gave before, or a new
-    /// one, which it gives whoever asks who they are. `false` when it
-    /// does not answer.
-    pub fn enter(&mut self) -> bool {
-        let Some((status, said, _)) = self.ask(Verb::Get, self.word.get("me"), "") else { return false };
+    /// one, which it gives whoever asks who they are. Who they are, as
+    /// it says it; nothing when it does not answer.
+    pub fn enter(&mut self) -> Option<String> {
+        let (status, said, me) = self.ask(Verb::Get, self.word.get("me"), "")?;
         // A session it no longer knows is answered with another.
         let given = said.iter().filter_map(|line| line.split_once(':')).find(|(name, _)| name.trim().eq_ignore_ascii_case(self.word.get("session")));
         given.and_then(|(_, value)| value.split(';').next()).into_iter().for_each(|cookie| self.cookie = cookie.trim().to_string());
-        status == self.word.get("fine") && !self.cookie.is_empty()
+        (status == self.word.get("fine") && !self.cookie.is_empty()).then_some(me)
     }
 
     /// Who the one asking is, as Phiora says it.

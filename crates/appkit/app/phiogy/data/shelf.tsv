@@ -14,3 +14,8 @@ group	layers
 mesh	box
 count	64
 drive	CDEFGHIJKLMNOPQRSTUVWXYZ
+# The kinds of Phiora's records Once City's couches and their variants
+# are (data/once/variant.tsv): a model whose file is a couch's thing
+# wears its variants.
+couch	couch
+variant	couchVariant

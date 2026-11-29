@@ -22,24 +22,26 @@ pub(crate) fn ball(material: &PMaterial, side: u32) -> Vec<u8> {
 }
 
 #[test]
-fn sixteen_materials_each_a_ball_its_pattern_showing() {
+fn every_material_is_a_ball_its_pattern_showing() {
     let all = table();
-    assert_eq!(all.len(), 16, "{:?}", all.iter().map(|m| &m.name).collect::<Vec<_>>());
+    // The watch bands' sixteen and the furniture's eight.
+    assert_eq!(all.len(), 24, "{:?}", all.iter().map(|m| &m.name).collect::<Vec<_>>());
     let side = 192u32;
-    let mut sheet = vec![255u8; (side * 4 * side * 4 * 4) as usize];
+    let (across, down) = (5u32, (all.len() as u32).div_ceil(5));
+    let mut sheet = vec![255u8; (side * across * side * down * 4) as usize];
     let drawn: Vec<Vec<u8>> = all.iter().map(|material| ball(material, side)).collect();
     for (index, pixel) in drawn.iter().enumerate() {
-        // Its points, row by row, into the sheet of four by four.
-        let (cx, cy) = ((index % 4) as u32 * side, (index / 4) as u32 * side);
+        // Its points, row by row, into the sheet, five across.
+        let (cx, cy) = ((index as u32 % across) * side, (index as u32 / across) * side);
         for row in 0..side {
             let from = (row * side * 4) as usize;
-            let to = (((cy + row) * side * 4 + cx) * 4) as usize;
+            let to = (((cy + row) * side * across + cx) * 4) as usize;
             sheet[to..to + side as usize * 4].copy_from_slice(&pixel[from..from + side as usize * 4]);
         }
     }
     let rgba: Vec<u8> = sheet.chunks(4).flat_map(|p| [p[2], p[1], p[0], 255]).collect();
     let file = std::env::temp_dir().join("appkit-material-ball.png");
-    image::save_buffer(&file, &rgba, side * 4, side * 4, image::ColorType::Rgba8).expect("the sheet");
+    image::save_buffer(&file, &rgba, side * across, side * down, image::ColorType::Rgba8).expect("the sheet");
     for (material, pixel) in all.iter().zip(&drawn) {
         // A pattern shows: across the ball's middle, along or down, it is
         // not one smooth sweep.

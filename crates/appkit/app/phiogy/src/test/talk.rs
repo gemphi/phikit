@@ -110,7 +110,7 @@ fn step_23_with_phiora_answering_what_a_person_keeps_is_kept_there_under_their_s
     let kept = Kept::open(Some(store.clone()), Some(Phiora::at(&line.at())));
     assert_eq!(kept.at, Some(line.at()));
     // The session it was given is kept, to be the same person again.
-    let session = store.read(word.get("session")).expect("the session is kept");
+    let session = store.read(&Phiora::at(&line.at()).kept_as(&word)).expect("the session is kept");
     assert!(session.starts_with("phi_sid="), "{session}");
     kept.put("mark", "phiogy/lobby/d2/heart", json!(true));
     kept.settle();
@@ -118,11 +118,31 @@ fn step_23_with_phiora_answering_what_a_person_keeps_is_kept_there_under_their_s
     // the same session.
     assert!(store.write(word.get("file"), "{}"));
     let again = Kept::open(Some(store.clone()), Some(Phiora::at(&line.at())));
-    assert_eq!((again.flag("mark", "phiogy/lobby/d2/heart"), store.read(word.get("session"))), (Some(true), Some(session)));
+    again.arrive();
+    assert_eq!((again.flag("mark", "phiogy/lobby/d2/heart"), store.read(&Phiora::at(&line.at()).kept_as(&word))), (Some(true), Some(session)));
     // Another person has none of it; and with nobody answering the
     // folder is all there is.
     let other = Kept::open(Some(folder("other")), Some(Phiora::at(&line.at())));
     assert_eq!(other.flag("mark", "phiogy/lobby/d2/heart"), None);
     let alone = Kept::open(Some(folder("alone")), Some(Phiora::at("127.0.0.1:9")));
     assert_eq!(alone.at, None);
+}
+
+#[test]
+fn a_test_phiora_keeps_its_session_apart_from_the_app_s_own_server() {
+    // The user, 2026-11-28: a test window on this machine's Phiora (`--local`) had put its session in the place of
+    // theirs on the app's server, so the next Phiogy opened signed out. Each Phiora's session has a file of its own.
+    let word = PTable::read(data::KEEP);
+    let own = Phiora::at(&crate::Phiogy::server("server.phiora")).kept_as(&word);
+    let (here, there) = (Phiora::at("localhost:4300").kept_as(&word), Phiora::at("http://localhost:4391").kept_as(&word));
+    assert_eq!(own, word.get("session"));
+    assert!(here != own && there != own && here != there, "{own} {here} {there}");
+    // One folder, two Phiora: the test one's session is kept, and the app's own server's is still there as it was.
+    let store = folder("apart");
+    assert!(store.write(&own, "phi_sid=theirs"));
+    let line = line();
+    let test = Kept::open(Some(store.clone()), Some(Phiora::at(&line.at())));
+    assert_eq!(test.at, Some(line.at()));
+    assert!(store.read(&Phiora::at(&line.at()).kept_as(&word)).is_some_and(|sid| sid.starts_with("phi_sid=")));
+    assert_eq!(store.read(&own).as_deref(), Some("phi_sid=theirs"));
 }

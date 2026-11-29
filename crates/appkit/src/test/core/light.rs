@@ -136,3 +136,30 @@ fn a_pane_at_an_edge_of_the_window_is_lit_toward_the_page() {
     edge(&mut plain, RECT, 0.0, false, "card.fill");
     assert_eq!(plain.mark, [PMark::Fill { rect: RECT, radius: 0.0, color: flat.color("card.fill").expect("in the look") }]);
 }
+
+#[test]
+fn a_label_toned_by_a_picture_takes_its_pure_hue_as_strong_as_the_theme_says() {
+    use crate::pui::core::light::label_toned;
+    let look = PLook::read(&format!("{LIT}size\ttone.share\t4\nsize\ttone.most\t1\n"));
+    let blend = |tone: Option<PColor>| {
+        let mut sheet = PSheet::new(&look);
+        label_toned(&mut sheet, RECT, 8.0, PLight::Soft, false, tone);
+        match sheet.mark.first() {
+            Some(PMark::Blend { from, .. }) => *from,
+            other => panic!("{other:?}"),
+        }
+    };
+    // With no picture, or a grey one, it is the label, white.
+    let soft = blend(None);
+    assert_eq!((soft, blend(Some(PColor::new(0.4, 0.4, 0.4, 1.0)))), (white(0.5 * 0.48), soft));
+    // A dull warm picture lights it its pure hue, four times as strong:
+    // never lighter than that much white.
+    let warm = blend(Some(PColor::new(0.6, 0.45, 0.4, 1.0)));
+    assert_eq!((warm.r, warm.b), (1.0, 0.0));
+    assert!((warm.g - 0.25).abs() < 1e-5 && (warm.a - soft.a * 4.0).abs() < 1e-5, "{warm:?}");
+    // Where four times would show more than the theme's most, the most.
+    let strong = PLook::read(&format!("{LIT}size\ttone.share\t4\nsize\ttone.most\t0.3\n"));
+    let mut sheet = PSheet::new(&strong);
+    label_toned(&mut sheet, RECT, 8.0, PLight::Soft, false, Some(PColor::new(0.1, 0.2, 0.6, 1.0)));
+    assert!(matches!(sheet.mark.first(), Some(PMark::Blend { from, .. }) if (from.a - 0.3).abs() < 1e-5 && from.b == 1.0));
+}

@@ -58,8 +58,18 @@ fn pills<'a>(piece: &'a Piece) -> Vec<(&'a str, &'a str, bool)> {
     piece.choice.iter().map(|c| (c.icon.as_str(), label(c), piece.block.kind != "tools" && c.value == piece.now)).collect()
 }
 
-/// Draw a piece from a place: where each of its choices stands.
-fn draw(piece: &Piece, paint: &mut dyn PPaint, at: PPoint) -> Vec<PRect> {
+/// Draw a piece from a place, in no more than `most` across: where each
+/// of its choices stands, and how high it is. Pills too many for the
+/// width fold to lines, as a phone's narrow bar needs.
+fn draw(piece: &Piece, paint: &mut dyn PPaint, at: PPoint, most: f32) -> (Vec<PRect>, f32) {
+    match (piece.block.kind.as_str(), piece.wide > most) {
+        ("crumb", _) | (_, false) => (one(piece, paint, at), piece.high),
+        (_, true) => pills(piece).draw_lines(paint, at, most),
+    }
+}
+
+/// Draw a piece on one line from a place: where each of its choices stands.
+fn one(piece: &Piece, paint: &mut dyn PPaint, at: PPoint) -> Vec<PRect> {
     match piece.block.kind.as_str() {
         "crumb" => {
             let step: Vec<&str> = piece.choice.iter().map(|c| c.label.as_str()).collect();
@@ -126,17 +136,20 @@ impl PForm {
         for one in &lines {
             let high = one.iter().map(|p| p.high).fold(0.0, f32::max);
             let end: f32 = one.iter().filter(|p| p.end).map(|p| p.wide + gap / 2.0).sum();
-            let (mut x, mut right) = (left, left + wide - (end - gap / 2.0).max(0.0));
+            // The right end never starts left of the line's own start.
+            let (mut x, mut right) = (left, (left + wide - (end - gap / 2.0).max(0.0)).max(left));
+            let mut tall = high;
             for p in one {
                 let place = match p.end {
                     true => &mut right,
                     false => &mut x,
                 };
-                let rect = draw(p, paint, PPoint::new(*place, y + (high - p.high) / 2.0));
+                let (rect, drawn) = draw(p, paint, PPoint::new(*place, y + (high - p.high) / 2.0), wide);
+                tall = tall.max(drawn);
                 *place += p.wide + gap / 2.0;
                 spot.extend(rect.into_iter().zip(&p.choice).map(|(r, c)| (r, p.block.path.clone(), c.value.clone())));
             }
-            y += high + gap / 2.0;
+            y += tall + gap / 2.0;
         }
         (y, spot)
     }

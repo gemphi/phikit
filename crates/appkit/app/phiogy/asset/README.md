@@ -73,7 +73,21 @@ the tables. Nothing in a file is drawn by hand.
   `lounge-u-2`), after the photo of 27 November 2026: each side a bar of
   polished steel bent as O, D, n or u is (`couch-band-*`), white leather
   between; and their small round table with two glasses of water
-  (`table-tulip`).
+  (`table-tulip`). Two bars join the bands' upright strokes; the seat
+  lies on them and the back stands on the seat's rear edge.
+- Every couch sits as a couch does (28 November 2026): a part's `on`
+  in `thing.tsv` sets it on another, its lowest point on that part's
+  highest, its back against the part it leans on or at the back of the
+  one it stands on, so a back never goes into its seat or hangs behind
+  it. The scroll couches' backs stand on a plinth on the base, the
+  cushions against it.
+- Each couch is a record of Phiora (kind `couch`, its attributes) with
+  eight variants (kind `couchVariant`): what each role of its parts is
+  made of, a material of the kit's and its colour, chosen for it
+  (`data/once/variant.tsv`, written by `script/variant.py` into
+  Phiegg's `couch.json`, which Phiora seeds from). The 3D view shows
+  the eight as tiles along its foot, and keeps the view as a picture
+  with them.
 - Sixteen trees of pills, balls, cones and rings, four with letters
   as their trunks (Y, T, S, f) and one a hedge cut as the bird.
 - The lionesses Amber and Onyx, Jade the green lion, and six zebras of

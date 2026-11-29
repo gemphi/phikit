@@ -33,6 +33,8 @@ size	section.bare	0
 # No glass: the window is opaque and its panes stand on its ground. A
 # look that is glass says otherwise (data/look.tsv).
 size	window.glass	0
+# A look that lays one sweep of colours under the whole window (data/look.tsv, jingle) turns this on.
+size	window.sweep	0
 size	glass.blur	0
 size	window.width	1040
 size	window.height	720
@@ -95,6 +97,9 @@ size	part.radius	12
 # stands in the system's bar's place and has the window's three
 # buttons at its right end.
 size	caption.height	44
+# In a hand the bar is a drawer the caption draws out, as the web Phiogy
+# is on a phone (the user, 28 November 2026), not a row under the thumb.
+size	activity.drawer	1
 # How much of its ground the app's own mark fills there, a share of
 # the ground's side. The ground is as the bar's icons' grounds are; the
 # mark fills more of it than an icon does, so that its two bars are
@@ -120,10 +125,11 @@ size	drawer.width	400
 size	sheet.share	0.5
 size	sheet.width	776
 size	modal.head	56
-# How much of its way a modal slides in a frame, coming in and going out:
-# a drawer from the right edge, any other up from the foot (the user,
-# 25 November 2026: slow enough to be seen as a slide).
-size	modal.step	0.07
+# How long a modal takes to slide all its way, coming in and going out
+# (milliseconds, however fast the window draws): a drawer from the right
+# edge, any other up from the foot (the user, 27 November 2026: the
+# overlays and bottom sheets slid too slowly).
+size	modal.time	160
 # How many thousandths of a second pass before a window that only
 # waits, for somebody to come on a line, is looked at again.
 size	screen.beat	250
@@ -211,7 +217,25 @@ size	card.face	64
 # have where they stand over it.
 size	room.split	640
 size	room.side	300
-size	room.share	0.34
+# How narrow and how wide the people's column may be dragged (the room's
+# edge, the kit's PSplit), and how wide the strip an edge is dragged by.
+size	room.side.least	240
+size	room.side.most	560
+size	split.grip	8
+# How wide a person's card floats over the room (person/pop.rs).
+size	person.pop	340
+# A light that takes the colour of a picture (a person's card,
+# light::label_toned): how much stronger than the light it is, and how
+# much of the hue shows at the most, so a light look stays quiet.
+size	tone.share	4
+size	tone.most	0.18
+# How narrow and how wide the bar's menu (the guide) may be dragged.
+size	activity.width.least	160
+size	activity.width.most	420
+# How much of a narrow room its people's column takes over the stream:
+# none, as the web Phiogy is on a phone, where the room is its messages
+# and a person opens from their face (the user, 28-29 November 2026).
+size	room.share	0
 # Pictures. A face beside a message and in a direct room's title; a
 # picture posted in a room, how wide and how high; a place's mark; and
 # the viewer: the face of who posted it, a picture of its strip, the
@@ -284,6 +308,10 @@ color	scene.y	#46a758
 color	scene.z	#3e63dd
 color	scene.wire	#9aa0a6
 size	scene.side.fov	2
+# A couch's variants under the 3D view: a tile's side, and how round its
+# corners.
+size	scene.variant.size	64
+size	scene.variant.radius	10
 # A faint line down the sidebar's edge (appkit's activity.line and
 # activity.rim): none in the theme itself, a plain look draws one.
 color	activity.line	#00000000

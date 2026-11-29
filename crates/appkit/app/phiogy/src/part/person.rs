@@ -14,14 +14,15 @@
 //! `data/text.tsv`.
 
 mod card;
+mod pop;
 mod held;
 
 use std::cell::{Cell, RefCell};
 
 use appkit::pui::block::PBand;
-use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
+use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
 use appkit::pui::form::PForm;
-use appkit::pui::layout::section;
+use appkit::pui::layout::section_toned;
 
 use super::{Desk, GAP, Tool};
 use crate::data;
@@ -68,18 +69,30 @@ pub struct Person {
     /// that says so was drawn.
     big: Cell<bool>,
     grow: Cell<PRect>,
+    /// Whether it is the card floating over the room (person/pop.rs), and
+    /// where it floated when it was drawn last, in the window.
+    pop: bool,
+    placed: Cell<PRect>,
 }
 
 impl Person {
     pub fn new(desk: Desk) -> Person {
         let form = RefCell::new(held::form(&desk));
-        Person { frame: PRect::default(), desk, tool: Tool::read(data::ACT), origin: Cell::default(), spot: RefCell::default(), form, under: Cell::default(), lift: Cell::default(), fixed: Cell::default(), big: Cell::default(), grow: Cell::default() }
+        Person { frame: PRect::default(), desk, tool: Tool::read(data::ACT), origin: Cell::default(), spot: RefCell::default(), form, under: Cell::default(), lift: Cell::default(), fixed: Cell::default(), big: Cell::default(), grow: Cell::default(), pop: false, placed: Cell::default() }
     }
 
     /// Who it is about.
     fn who(&self) -> Option<Member> {
         let id = self.desk.now.who.borrow().clone()?;
-        self.desk.site.member(&id).cloned()
+        self.desk.person(&id)
+    }
+
+    /// The colour their picture has on the whole, for the card's ground:
+    /// the picture over the profile, else their face.
+    fn tone(&self, paint: &dyn PPaint, one: &Member) -> Option<appkit::pui::core::PColor> {
+        let face = self.desk.site.face(&one.id);
+        let banner = Some(one.banner.as_str()).filter(|banner| !banner.is_empty()).and_then(|banner| paint.tone(banner, PFit::Cover));
+        banner.or_else(|| face.and_then(|cell| paint.tone(&cell.sheet, PFit::Cell { column: cell.column, index: cell.index })))
     }
 }
 
@@ -88,6 +101,9 @@ impl PDraw for Person {
     /// ground of its own: the way back; who they are; what can be done
     /// with them; and their tabs, the kit's form, in the room left.
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
+        if self.pop {
+            return self.draw_pop(paint, origin);
+        }
         let Some(one) = self.who() else { return };
         let (gap, text) = (paint.size(GAP), &self.desk.text);
         let (left, wide) = (origin.x + gap, (self.frame.size.width - gap * 2.0).max(0.0));
@@ -109,7 +125,8 @@ impl PDraw for Person {
         paint.clip(PRect::new(origin.x, fixed, self.frame.size.width, (self.frame.size.height - (fixed - origin.y)).max(0.0)));
         let from = fixed - self.lift.get();
         // Who they are, as Phiegg's card has it (person/card.rs).
-        let mut top = section(paint, PPoint::new(left, from), wide, &mut |paint| self.card(paint, PPoint::new(left, from), wide, &one)) + gap * 0.75;
+        let tone = self.tone(paint, &one);
+        let mut top = section_toned(paint, PPoint::new(left, from), wide, tone, &mut |paint| self.card(paint, PPoint::new(left, from), wide, &one)) + gap * 0.75;
         spot.push((self.grow.get(), Act::Big));
         // What can be done: write to them, follow them, mute them.
         let direct = Some(self.desk.direct_room(&one.id)).filter(|_| one.id != self.desk.site.me);
@@ -160,6 +177,13 @@ impl PView for Person {
     /// What lies under who they are is the form's: told it as it stands
     /// there. A press over it is the profile's own.
     fn respond(&mut self, event: &PEvent) -> bool {
+        // The floating card: a press on it or outside it, and Escape.
+        match (self.pop, *event) {
+            (true, PEvent::PointerDown(at)) => return self.press_pop(at.plus(self.origin.get())),
+            (true, PEvent::KeyDown(PEvent::ESCAPE)) => return self.desk.now.card.borrow_mut().take().is_some(),
+            (true, _) => return false,
+            (false, _) => {}
+        }
         let under = self.under.get();
         let below = |at: PPoint| (at.y >= under).then(|| at.minus(PPoint::new(0.0, under)));
         // A scroll down lifts who they are away first, then scrolls the

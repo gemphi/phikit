@@ -29,7 +29,7 @@ pub const HOST: &str = "host";
 const FIND: &str = "hosts/find";
 const SORT: &str = "hosts/sort";
 const DO: &str = "hosts/do";
-const OPEN: &str = "hosts/open";
+pub const OPEN: &str = "hosts/open";
 const NAME: &str = "make/name";
 const TEMPLATE: &str = "make/template";
 const MADE: &str = "make/do";
@@ -110,6 +110,10 @@ impl Hosts {
                 let room = template.room.iter().map(|(label, ..)| label.as_str()).collect::<Vec<_>>().join(&format!(" {} ", text.get("between")));
                 vec![index.to_string(), template.label.clone(), self.desk.icon(&template.icon).to_string(), room]
             }).collect(),
+            // Its name, and how many are in it, at the drawer's top; its
+            // mark under, where it has one.
+            "host.head" => self.open().map(|place| vec![vec![place.id.clone(), place.label.clone(), text.fill("host.members", "n", &grouped(place.count))]]).unwrap_or_default(),
+            "host.mark" => self.open().and_then(|place| self.card(&place).get(6).filter(|face| !face.is_empty()).map(|face| vec![vec![place.id.clone(), place.label.clone(), face.clone()]])).unwrap_or_default(),
             "host.about" => self.open().map(|place| {
                 let rows = [("host.fact.name", place.label.clone()), ("host.fact.members", grouped(place.count)), ("host.fact.here", grouped(place.online)), ("host.fact.rooms", grouped(place.plate.len() as u64))];
                 rows.into_iter().map(|(word, value)| vec![word.to_string(), text.get(word).to_string(), value]).collect()
@@ -139,7 +143,7 @@ impl Hosts {
         let (Some(template), false) = (template, name.trim().is_empty()) else { return };
         if let Some((id, room)) = self.desk.create_with(name.trim(), &template) {
             // Published on Phiora, so others can see it and join it; if that cannot be, it is the person's own.
-            let said = self.desk.publish_host(&id, name.trim(), &template);
+            let said = self.desk.publish_host(&id, name.trim());
             let text = &self.desk.text;
             let published = said.starts_with("made ") || said.starts_with("changed ") || said.starts_with("same ");
             self.desk.shelf.set(SAID, &if published { text.get("host.published").to_string() } else { format!("{}: {said}", text.get("host.local")) });
@@ -200,24 +204,26 @@ impl PState for Hosts {
 /// A form of the hosts: the page (`hosts`) or a drawer (`make`, `host`).
 pub struct Venue {
     form: PForm,
+    /// The hosts page asks Phiora for the hosts others published the
+    /// first time it is drawn, not as the window opens: a window that
+    /// opens on a room waits for nobody.
+    ask: std::cell::RefCell<Option<Desk>>,
 }
 
 impl Venue {
     pub fn new(name: &str, desk: Desk) -> Venue {
-        // The hosts page asks Phiora for the hosts others published when it is made.
-        if name == "hosts" {
-            desk.refresh_published();
-        }
+        let ask = std::cell::RefCell::new(Some(desk.clone()).filter(|_| name == "hosts"));
         let hosts = Rc::new(Hosts { desk: desk.clone() });
         let rows = hosts.clone();
         let state: Vec<(String, Rc<dyn PState>)> = vec![("hosts".to_string(), hosts.clone()), ("make".to_string(), hosts.clone()), ("host".to_string(), hosts), ("ui".to_string(), desk.shelf.clone())];
         let source = Rc::new(PListed::new(data::LISTING, Rc::new(move |list: &str| rows.rows(list)), desk.text.clone(), state));
-        Venue { form: PForm::new(name, data::FORM, source, desk.text.clone(), desk.shade.clone()) }
+        Venue { form: PForm::new(name, data::FORM, source, desk.text.clone(), desk.shade.clone()), ask }
     }
 }
 
 impl PDraw for Venue {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
+        self.ask.borrow_mut().take().into_iter().for_each(|desk| desk.refresh_published());
         self.form.draw(paint, origin);
     }
 }

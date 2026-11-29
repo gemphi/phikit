@@ -17,6 +17,10 @@ far	6000
 # How long a file read whole is waited for (net.rs `fetch`), where its
 # place is here; one over the internet, as long as `far`.
 wait	1500
+# How long a file read whole may take in all, however slowly it comes:
+# the site's room file is some 7 MB, which a phone on a slow line takes
+# a while over, and a wire that stalls is given up (net.rs `fetch`).
+whole	120000
 # The head of an answer: how long what follows is; that it comes in
 # pieces, and the word for that; its status when it is what was asked.
 length	content-length
@@ -34,3 +38,6 @@ get	Host: {host}
 get	User-Agent: {agent}
 get	Accept: */*
 get	Connection: close
+# Sent besides by one who is somebody to Phiora (`net::fetch_as`): a members' app's
+# files (its `data/`) are given only to people who are in, as Phiora knows them.
+as	Cookie: {cookie}

@@ -14,10 +14,17 @@ use super::{Item, Library};
 use crate::data;
 
 impl Library {
-    /// The material a part wears: the one chosen, or a plain one where
-    /// only its controls were set, tuned as they say; none where neither.
+    /// The material a part wears: the one chosen, or its couch's variant's,
+    /// or a plain one where only its controls were set, tuned as they say;
+    /// none where none of these.
     pub fn worn(&self, item: &Item, part: usize, attribute: &Attribute) -> Option<Rc<PMaterial>> {
-        let chosen = self.material(&attribute.material(&item.key, part));
+        self.worn_as(item, part, attribute, self.variant(item, attribute))
+    }
+
+    /// The same in a variant of its couch, by its number.
+    pub fn worn_as(&self, item: &Item, part: usize, attribute: &Attribute, number: usize) -> Option<Rc<PMaterial>> {
+        let dressed = || self.dress(item, part, number).and_then(|(name, _)| self.material(&name));
+        let chosen = self.material(&attribute.material(&item.key, part)).or_else(dressed);
         let set = |name: &str| attribute.get(&format!("look/{}/{part}/{name}", item.key));
         let named = control_names();
         let touched = named.iter().any(|name| !set(name).is_empty()) || !set("second").is_empty();

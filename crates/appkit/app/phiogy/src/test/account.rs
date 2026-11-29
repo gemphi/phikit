@@ -191,11 +191,15 @@ fn the_profile_offers_silver_and_sixteen_glass_looks_as_vision_pro_and_horizon_w
     let text = shown(&stage, &look);
     assert!([word("axis.lens"), word("value.silver"), word("value.vision"), word("value.horizon"), word("value.graphite")].iter().all(|said| text.contains(said)), "{text:?}");
     // A glass chosen is that look, as dark or light as it is; Silver is
-    // brushed steel. (The profile is scrolled to its Glass row.)
-    let surface = super::written(&stage, &look, &word("axis.surface")).expect("the surface row");
-    stage.send(&PEvent::Scroll(surface, PPoint::new(0.0, -400.0)));
-    stage.lay(DESK, PMode::of_width(DESK.width));
-    assert!(press(&mut stage, &look, &word("value.vision")));
+    // brushed steel. (The profile is scrolled to its Glass row where
+    // that is out of sight.)
+    let pressed = press(&mut stage, &look, &word("value.vision")) || {
+        let surface = super::written(&stage, &look, &word("axis.surface")).expect("the surface row");
+        stage.send(&PEvent::Scroll(surface, PPoint::new(0.0, -400.0)));
+        stage.lay(DESK, PMode::of_width(DESK.width));
+        press(&mut stage, &look, &word("value.vision"))
+    };
+    assert!(pressed);
     assert_eq!(desk.shade.name(), "vision");
     assert!(press(&mut stage, &look, &word("value.silver")));
     assert_eq!(desk.shade.name(), "silver");

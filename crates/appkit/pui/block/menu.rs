@@ -9,12 +9,9 @@
 //! the app's, by the row's place in the list.
 
 use super::{DIM, GAP, ICON, INK, LINE, RADIUS};
-use crate::pui::core::light::{label, surface};
+use crate::pui::core::light::label;
 use crate::pui::core::{PLight, PPaint, PPoint, PRect, PSize};
 use crate::pui::form::PChoice;
-
-/// The theme's token for the window's own ground.
-const GROUND: &str = "window.fill";
 
 /// One row of a menu.
 #[derive(Debug, Clone, PartialEq)]
@@ -77,8 +74,7 @@ pub trait PMenu {
         let (gap, line, icon, radius) = (paint.size(GAP), paint.size(LINE), paint.size(ICON), paint.size(RADIUS));
         let (ink, dim) = (paint.color(INK), paint.color(DIM));
         let ground = PRect { origin: at, size };
-        paint.round(ground, radius, paint.color(GROUND));
-        surface(paint, ground, radius, PLight::Rest, "");
+        super::pop::ground(paint, ground);
         let (mut top, mut spot) = (at.y + gap / 4.0, Vec::new());
         for (index, item) in self.item().iter().enumerate() {
             let high = self.row_high(paint, item);

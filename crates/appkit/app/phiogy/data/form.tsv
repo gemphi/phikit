@@ -74,7 +74,9 @@ make	band	do	-	make.tool	make/do	-	bar end
 make	text	help	host.how	make.help	-	-	fold
 make	field	name	host.name	make.name	make/name	-	live
 make	rows	template	host.template	make.template	make/template	-	-
+host	head	-	-	host.head	-	-	-
 host	band	do	-	host.tool	host/do	-	bar end
+host	picture	mark	-	host.mark	-	-	banner
 host	facts	about	host.about	host.about	-	-	fold
 host	grid	room	host.rooms	host.room	host/room	-	fold layout
 
@@ -137,3 +139,10 @@ newpft	field	name	newpft.name	newpft.name	newpft/name	-	live
 newpft	field	number	newpft.number	newpft.number	newpft/number	-	live
 newpft	rows	club	newpft.clubs	newpft.club	newpft/club	-	-
 newpft	text	say	-	newpft.say	-	-	-
+# Work sync: what step the person is at, its words, the invitation code at the step that asks for it, what is
+# known (who, where, which folders; and how it is going), and the buttons.
+work	head	-	work.title	-	-	-	-
+work	text	say	-	work.say	-	-	-
+work	facts	know	work.know	work.fact	-	-	-
+work	text	said	-	work.said	-	-	-
+work	band	do	-	work.tool	work/do	-	bar end

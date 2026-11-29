@@ -5,24 +5,30 @@
 # (a share of its smallest side; a letter's of its height; a bloom's of
 # its thickness), its look (a
 # thing's: the looks it swaps, from=to), what it is made from (a
-# letter: source:letter; an outline: a source; a thing: its name) and
+# letter: source:letter; an outline: a source; a thing: its name),
 # how often it repeats (copies, then each copy's step: moved x y z,
-# then turned x y z about the thing's middle). - for none.
-thing	part	form	size	at	turn	round	look	from	repeat
+# then turned x y z about the thing's middle), and what it sits on: a
+# part of the same thing, its lowest point set on that part's highest;
+# then, where a second is named, the part its back is set by: against
+# that part's front, or, the part it sits on named again, the back of
+# its foot at that part's back (phiphx: build.rs, `settled`). Where a
+# part sits, its own y and z are only where it starts. - for none.
+thing	part	form	size	at	turn	round	look	from	repeat	on
 # A couch's body: what lies between its two side panels. Seats are
-# 0.46 high on the top of their cushion; each seat 0.62 wide.
+# 0.46 high on the top of their cushion; each seat 0.62 wide. The back
+# cushion sits on the seat and leans on the board behind it.
 seat-1	base	box	0.62 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
 seat-1	board	box	0.62 0.48 0.1	0 0.54 -0.33	-	0.2	frame	-	-
-seat-1	seat	box	0.6 0.16 0.7	0 0.38 0.02	-	0.35	cushion	-	-
-seat-1	back	box	0.58 0.42 0.16	0 0.64 -0.2	-10 0 0	0.4	pillow	-	-
+seat-1	seat	box	0.6 0.16 0.7	0 0.38 0.02	-	0.35	cushion	-	-	base
+seat-1	back	box	0.58 0.42 0.16	0 0.64 -0.2	-10 0 0	0.4	pillow	-	-	seat board
 seat-2	base	box	1.26 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
 seat-2	board	box	1.26 0.48 0.1	0 0.54 -0.33	-	0.2	frame	-	-
-seat-2	seat	box	0.62 0.16 0.7	-0.315 0.38 0.02	-	0.35	cushion	-	2 0.63 0 0
-seat-2	back	box	0.6 0.42 0.16	-0.315 0.64 -0.2	-10 0 0	0.4	pillow	-	2 0.63 0 0
+seat-2	seat	box	0.62 0.16 0.7	-0.315 0.38 0.02	-	0.35	cushion	-	2 0.63 0 0	base
+seat-2	back	box	0.6 0.42 0.16	-0.315 0.64 -0.2	-10 0 0	0.4	pillow	-	2 0.63 0 0	seat board
 seat-3	base	box	1.9 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
 seat-3	board	box	1.9 0.48 0.1	0 0.54 -0.33	-	0.2	frame	-	-
-seat-3	seat	box	0.62 0.16 0.7	-0.635 0.38 0.02	-	0.35	cushion	-	3 0.635 0 0
-seat-3	back	box	0.6 0.42 0.16	-0.635 0.64 -0.2	-10 0 0	0.4	pillow	-	3 0.635 0 0
+seat-3	seat	box	0.62 0.16 0.7	-0.635 0.38 0.02	-	0.35	cushion	-	3 0.635 0 0	base
+seat-3	back	box	0.6 0.42 0.16	-0.635 0.64 -0.2	-10 0 0	0.4	pillow	-	3 0.635 0 0	seat board
 # The couches: each a letter of Phi-Pill Bold as its two side panels,
 # 0.12 thick, seen from the side (the letter's left at the back), and a
 # body between them.
@@ -782,13 +788,16 @@ once-city	glider	thing	1.2	20 24 0	0 0 0	-	-	glider	5 0 0 0 0 72 0
 # letter is, seen from the side (its back at the left), its counter open
 # (`couch-band-*`, drawn by script/couch.py from couch.tsv); between them
 # a seat and a tall back of white leather. One seat or two; the letters
-# O, D, n and u.
-lounge-1	seat	box	0.66 0.18 0.62	0 0.4 0.02	-	0.3	cushion	-	-
-lounge-1	back	box	0.66 0.56 0.16	0 0.7 -0.27	-8 0 0	0.3	pillow	-	-
-lounge-1	bar	cylinder	0.03 0.7 0.03	0 0.31 -0.2	0 0 90	-	frame	-	2 0 0 0.4
-lounge-2	seat	box	0.62 0.18 0.62	-0.315 0.4 0.02	-	0.3	cushion	-	2 0.63 0 0
-lounge-2	back	box	0.62 0.56 0.16	-0.315 0.7 -0.27	-8 0 0	0.3	pillow	-	2 0.63 0 0
-lounge-2	bar	cylinder	0.03 1.34 0.03	0 0.31 -0.2	0 0 90	-	frame	-	2 0 0 0.4
+# O, D, n and u. Two bars join the bands' upright strokes, front and back
+# (every letter has both at the seat's height, 0.363 from the middle);
+# the seat, as deep as the bands, lies on them, and the back stands on
+# the seat's rear edge, leaning back.
+lounge-1	seat	box	0.66 0.18 0.79	0 0.4 0	-	0.15	cushion	-	-	bar
+lounge-1	back	box	0.66 0.56 0.16	0 0.7 -0.3	-8 0 0	0.17	pillow	-	-	seat seat
+lounge-1	bar	cylinder	0.03 0.7 0.03	0 0.295 -0.363	0 0 90	-	frame	-	2 0 0 0.726
+lounge-2	seat	box	0.62 0.18 0.79	-0.315 0.4 0	-	0.15	cushion	-	2 0.63 0 0	bar
+lounge-2	back	box	0.62 0.56 0.16	-0.315 0.7 -0.3	-8 0 0	0.17	pillow	-	2 0.63 0 0	seat seat
+lounge-2	bar	cylinder	0.03 1.34 0.03	0 0.295 -0.363	0 0 90	-	frame	-	2 0 0 0.726
 lounge-o-1	side	outline	0 0.62 0.04	-0.36 0.31 0	0 -90 0	0.02	chrome	couch-band-o	2 0.72 0 0
 lounge-o-1	body	thing	1	0 0 0	-	-	frame=chrome cushion=leather pillow=leather	lounge-1	-
 lounge-d-1	side	outline	0 0.62 0.04	-0.36 0.31 0	0 -90 0	0.02	chrome	couch-band-d	2 0.72 0 0
@@ -1154,213 +1163,177 @@ salon-meridienne-rose	body	thing	1	0 0 0	-	-	velvet=velvet-rose button=velvet-bl
 salon-chair-rose	body	thing	1	0 0 0	-	-	velvet=velvet-rose button=velvet-blush trim=gold	salon-chair	-
 salon-sofa-rose	body	thing	1	0 0 0	-	-	velvet=velvet-rose button=velvet-blush trim=gold	salon-sofa	-
 # The scroll couches, from data/once/couch.tsv by script/couch.py.
-couch-post	foot	sphere	0.18 0.18 0.18	0 0.09 0	-	-	trim	-	-
-couch-post	waist	cylinder	0.06 0.1 0.06	0 0.21 0	-	-	frame	-	-
-couch-post	bead	sphere	0.14 0.12 0.14	0 0.31 0	-	-	trim	-	-
-couch-post	column	capsule	0.08 0.4 0.08	0 0.54 0	-	-	frame	-	-
-couch-post	head	sphere	0.13 0.15 0.13	0 0.78 0	-	-	trim	-	-
-couch-post	spike	capsule	0.04 0.34 0.04	0 0.5 0	0 0 90	-	frame	-	-
-couch-leg	foot	sphere	0.16 0.16 0.16	0 0.08 0	-	-	trim	-	-
-couch-leg	waist	cylinder	0.06 0.08 0.06	0 0.18 0	-	-	frame	-	-
-couch-leg	bead	sphere	0.12 0.1 0.12	0 0.27 0	-	-	trim	-	-
-couch-leg	column	capsule	0.07 0.36 0.07	0 0.43 0	-	-	frame	-	-
-bench-1	base	box	0.62 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
-bench-2	base	box	1.255 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
-bench-3	base	box	1.89 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
-bench-4	base	box	2.525 0.2 0.76	0 0.2 0	-	0.1	frame	-	-
-bench-1	seat	box	0.62 0.16 0.7	0 0.38 0.02	-	0.35	cushion	-	-
-bench-2	seat	box	0.62 0.16 0.7	-0.318 0.38 0.02	-	0.35	cushion	-	2 0.635 0 0
-bench-3	seat	box	0.62 0.16 0.7	-0.635 0.38 0.02	-	0.35	cushion	-	3 0.635 0 0
-bench-4	seat	box	0.62 0.16 0.7	-0.953 0.38 0.02	-	0.35	cushion	-	4 0.635 0 0
-couch-scroll-1	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	scarlet	scroll-back-1-pill	-
-couch-scroll-1	rest	outline	0 0.07 0.1	-0.398 0.645 -0.042	0 -90 0	0.429	scarlet	couch-rest-tall	-
-couch-scroll-1	side	outline	0 0.49 0.05	-0.398 0.365 -0.042	0 -90 0	0.031	scarlet	couch-side-tall	-
-couch-scroll-1	horn	outline	0 0.435 0.1	-0.48 0.832 0.3	-	0.069	scarlet	couch-horn-tall	-
-couch-scroll-1	ring	letter	0 0.17 0.16	-0.637 1 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-1	rest	outline	0 0.07 0.1	0.398 0.645 -0.042	0 -90 0	0.429	scarlet	couch-rest-tall	-
-couch-scroll-1	side	outline	0 0.49 0.05	0.398 0.365 -0.042	0 -90 0	0.031	scarlet	couch-side-tall	-
-couch-scroll-1	horn	outline	0 0.435 0.1	0.48 0.832 0.3	0 180 0	0.069	scarlet	couch-horn-tall	-
-couch-scroll-1	ring	letter	0 0.17 0.16	0.637 1 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-1	post	thing	1	-0.398 0 -0.43	-	-	frame=scarlet trim=gold	couch-post	2 0.795 0 0
-couch-scroll-1	leg	thing	1	-0.398 0 0.3	-	-	frame=scarlet trim=gold	couch-leg	2 0.795 0 0
+couch-post	foot	sphere	0.17 0.17 0.17	0 0.085 0	-	-	trim	-	-
+couch-leg	foot	sphere	0.17 0.17 0.17	0 0.085 0	-	-	trim	-	-
+bench-1	base	box	0.895 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-2	base	box	1.53 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-3	base	box	2.165 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-4	base	box	2.8 0.2 0.845	0 0.2 -0.042	-	0.1	frame	-	-
+bench-1	plinth	box	0.62 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-2	plinth	box	1.255 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-3	plinth	box	1.89 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-4	plinth	box	2.525 0.16 0.07	0 0.38 -0.43	-	0.31429	frame	-	-
+bench-1	seat	box	0.62 0.16 0.765	0 0.38 -0.013	-	0.35	cushion	-	-
+bench-2	seat	box	0.62 0.16 0.765	-0.318 0.38 -0.013	-	0.35	cushion	-	2 0.635 0 0
+bench-3	seat	box	0.62 0.16 0.765	-0.635 0.38 -0.013	-	0.35	cushion	-	3 0.635 0 0
+bench-4	seat	box	0.62 0.16 0.765	-0.953 0.38 -0.013	-	0.35	cushion	-	4 0.635 0 0
+couch-scroll-1	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	scarlet	scroll-back-1-pill	-
+couch-scroll-1	arm	outline	0 0.615 0.845	-0.531 0.608 -0.042	-	0.03665	scarlet	couch-arm-tall	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	arm	outline	0 0.615 0.845	0.531 0.608 -0.042	0 180 0	0.03665	scarlet	couch-arm-tall	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	0.6675 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	ring	bloom	0.17 0.17 0.014	0.6675 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-1	post	thing	1	-0.3625 0 -0.38	-	-	frame=scarlet trim=gold	couch-post	2 0.725 0 0
+couch-scroll-1	leg	thing	1	-0.3625 0 0.295	-	-	frame=scarlet trim=gold	couch-leg	2 0.725 0 0
 couch-scroll-1	body	thing	1	0 0 0	-	-	frame=scarlet cushion=blush	bench-1	-
-couch-scroll-2	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	ruby	scroll-back-2-pill	-
-couch-scroll-2	rest	outline	0 0.07 0.1	-0.715 0.645 -0.042	0 -90 0	0.429	ruby	couch-rest-tall	-
-couch-scroll-2	side	outline	0 0.49 0.05	-0.715 0.365 -0.042	0 -90 0	0.031	ruby	couch-side-tall	-
-couch-scroll-2	horn	outline	0 0.435 0.1	-0.798 0.832 0.3	-	0.069	ruby	couch-horn-tall	-
-couch-scroll-2	ring	letter	0 0.17 0.16	-0.955 1 0.3	-	0.03	brass	pill-bold:o	-
-couch-scroll-2	rest	outline	0 0.07 0.1	0.715 0.645 -0.042	0 -90 0	0.429	ruby	couch-rest-tall	-
-couch-scroll-2	side	outline	0 0.49 0.05	0.715 0.365 -0.042	0 -90 0	0.031	ruby	couch-side-tall	-
-couch-scroll-2	horn	outline	0 0.435 0.1	0.798 0.832 0.3	0 180 0	0.069	ruby	couch-horn-tall	-
-couch-scroll-2	ring	letter	0 0.17 0.16	0.955 1 0.3	-	0.03	brass	pill-bold:o	-
-couch-scroll-2	post	thing	1	-0.715 0 -0.43	-	-	frame=ruby trim=brass	couch-post	2 1.43 0 0
-couch-scroll-2	leg	thing	1	-0.715 0 0.3	-	-	frame=ruby trim=brass	couch-leg	2 1.43 0 0
+couch-scroll-2	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	ruby	scroll-back-2-pill	-
+couch-scroll-2	arm	outline	0 0.615 0.845	-0.849 0.608 -0.042	-	0.03665	ruby	couch-arm-tall	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	-0.985 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	-0.985 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	arm	outline	0 0.615 0.845	0.849 0.608 -0.042	0 180 0	0.03665	ruby	couch-arm-tall	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	0.985 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	ring	bloom	0.17 0.17 0.014	0.985 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-2	post	thing	1	-0.68 0 -0.38	-	-	frame=ruby trim=brass	couch-post	2 1.36 0 0
+couch-scroll-2	leg	thing	1	-0.68 0 0.295	-	-	frame=ruby trim=brass	couch-leg	2 1.36 0 0
 couch-scroll-2	body	thing	1	0 0 0	-	-	frame=ruby cushion=pearl	bench-2	-
-couch-scroll-3	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	jade	scroll-back-3-pill	-
-couch-scroll-3	rest	outline	0 0.07 0.1	-1.032 0.645 -0.042	0 -90 0	0.429	jade	couch-rest-tall	-
-couch-scroll-3	side	outline	0 0.49 0.05	-1.032 0.365 -0.042	0 -90 0	0.031	jade	couch-side-tall	-
-couch-scroll-3	horn	outline	0 0.435 0.1	-1.115 0.832 0.3	-	0.069	jade	couch-horn-tall	-
-couch-scroll-3	ring	letter	0 0.17 0.16	-1.272 1 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-3	rest	outline	0 0.07 0.1	1.032 0.645 -0.042	0 -90 0	0.429	jade	couch-rest-tall	-
-couch-scroll-3	side	outline	0 0.49 0.05	1.032 0.365 -0.042	0 -90 0	0.031	jade	couch-side-tall	-
-couch-scroll-3	horn	outline	0 0.435 0.1	1.115 0.832 0.3	0 180 0	0.069	jade	couch-horn-tall	-
-couch-scroll-3	ring	letter	0 0.17 0.16	1.272 1 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-3	post	thing	1	-1.032 0 -0.43	-	-	frame=jade trim=gold	couch-post	2 2.065 0 0
-couch-scroll-3	leg	thing	1	-1.032 0 0.3	-	-	frame=jade trim=gold	couch-leg	2 2.065 0 0
+couch-scroll-3	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	jade	scroll-back-3-pill	-
+couch-scroll-3	arm	outline	0 0.615 0.845	-1.166 0.608 -0.042	-	0.03665	jade	couch-arm-tall	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	arm	outline	0 0.615 0.845	1.166 0.608 -0.042	0 180 0	0.03665	jade	couch-arm-tall	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	1.3025 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	ring	bloom	0.17 0.17 0.014	1.3025 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-3	post	thing	1	-0.9975 0 -0.38	-	-	frame=jade trim=gold	couch-post	2 1.995 0 0
+couch-scroll-3	leg	thing	1	-0.9975 0 0.295	-	-	frame=jade trim=gold	couch-leg	2 1.995 0 0
 couch-scroll-3	body	thing	1	0 0 0	-	-	frame=jade cushion=mint	bench-3	-
-couch-scroll-4	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	navy	scroll-back-4-pill	-
-couch-scroll-4	rest	outline	0 0.07 0.1	-1.35 0.645 -0.042	0 -90 0	0.429	navy	couch-rest-tall	-
-couch-scroll-4	side	outline	0 0.49 0.05	-1.35 0.365 -0.042	0 -90 0	0.031	navy	couch-side-tall	-
-couch-scroll-4	horn	outline	0 0.435 0.1	-1.433 0.832 0.3	-	0.069	navy	couch-horn-tall	-
-couch-scroll-4	ring	letter	0 0.17 0.16	-1.59 1 0.3	-	0.03	pearl	pill-bold:o	-
-couch-scroll-4	rest	outline	0 0.07 0.1	1.35 0.645 -0.042	0 -90 0	0.429	navy	couch-rest-tall	-
-couch-scroll-4	side	outline	0 0.49 0.05	1.35 0.365 -0.042	0 -90 0	0.031	navy	couch-side-tall	-
-couch-scroll-4	horn	outline	0 0.435 0.1	1.433 0.832 0.3	0 180 0	0.069	navy	couch-horn-tall	-
-couch-scroll-4	ring	letter	0 0.17 0.16	1.59 1 0.3	-	0.03	pearl	pill-bold:o	-
-couch-scroll-4	post	thing	1	-1.35 0 -0.43	-	-	frame=navy trim=pearl	couch-post	2 2.7 0 0
-couch-scroll-4	leg	thing	1	-1.35 0 0.3	-	-	frame=navy trim=pearl	couch-leg	2 2.7 0 0
+couch-scroll-4	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	navy	scroll-back-4-pill	-
+couch-scroll-4	arm	outline	0 0.615 0.845	-1.484 0.608 -0.042	-	0.03665	navy	couch-arm-tall	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	-1.62 0.83 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	-1.62 0.83 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	arm	outline	0 0.615 0.845	1.484 0.608 -0.042	0 180 0	0.03665	navy	couch-arm-tall	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	1.62 0.83 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	ring	bloom	0.17 0.17 0.014	1.62 0.83 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-4	post	thing	1	-1.315 0 -0.38	-	-	frame=navy trim=pearl	couch-post	2 2.63 0 0
+couch-scroll-4	leg	thing	1	-1.315 0 0.295	-	-	frame=navy trim=pearl	couch-leg	2 2.63 0 0
 couch-scroll-4	body	thing	1	0 0 0	-	-	frame=navy cushion=sky	bench-4	-
-couch-scroll-5	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	amber	scroll-back-1-pill	-
-couch-scroll-5	rest	outline	0 0.07 0.1	-0.398 0.605 -0.042	0 -90 0	0.429	amber	couch-rest-low	-
-couch-scroll-5	side	outline	0 0.45 0.05	-0.398 0.345 -0.042	0 -90 0	0.033	amber	couch-side-low	-
-couch-scroll-5	horn	outline	0 0.3 0.1	-0.477 0.725 0.3	-	0.1	amber	couch-horn-low	-
-couch-scroll-5	ring	letter	0 0.153 0.16	-0.637 0.83 0.3	-	0.03	coal	pill-bold:o	-
-couch-scroll-5	rest	outline	0 0.07 0.1	0.398 0.605 -0.042	0 -90 0	0.429	amber	couch-rest-low	-
-couch-scroll-5	side	outline	0 0.45 0.05	0.398 0.345 -0.042	0 -90 0	0.033	amber	couch-side-low	-
-couch-scroll-5	horn	outline	0 0.3 0.1	0.477 0.725 0.3	0 180 0	0.1	amber	couch-horn-low	-
-couch-scroll-5	ring	letter	0 0.153 0.16	0.637 0.83 0.3	-	0.03	coal	pill-bold:o	-
-couch-scroll-5	post	thing	1	-0.398 0 -0.43	-	-	frame=amber trim=coal	couch-post	2 0.795 0 0
-couch-scroll-5	leg	thing	1	-0.398 0 0.3	-	-	frame=amber trim=coal	couch-leg	2 0.795 0 0
+couch-scroll-5	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	amber	scroll-back-1-pill	-
+couch-scroll-5	arm	outline	0 0.52 0.845	-0.519 0.56 -0.042	-	0.04393	amber	couch-arm-low	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 0.387	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 -0.472	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	arm	outline	0 0.52 0.845	0.519 0.56 -0.042	0 180 0	0.04393	amber	couch-arm-low	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	0.6475 0.74 0.387	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	ring	bloom	0.16 0.16 0.014	0.6475 0.74 -0.472	-	0.3	coal	0 0 0.52	-
+couch-scroll-5	post	thing	1	-0.3625 0 -0.38	-	-	frame=amber trim=coal	couch-post	2 0.725 0 0
+couch-scroll-5	leg	thing	1	-0.3625 0 0.295	-	-	frame=amber trim=coal	couch-leg	2 0.725 0 0
 couch-scroll-5	body	thing	1	0 0 0	-	-	frame=amber cushion=cream	bench-1	-
-couch-scroll-6	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	onyx	scroll-back-2-pill	-
-couch-scroll-6	rest	outline	0 0.07 0.1	-0.715 0.605 -0.042	0 -90 0	0.429	onyx	couch-rest-low	-
-couch-scroll-6	side	outline	0 0.45 0.05	-0.715 0.345 -0.042	0 -90 0	0.033	onyx	couch-side-low	-
-couch-scroll-6	horn	outline	0 0.3 0.1	-0.795 0.725 0.3	-	0.1	onyx	couch-horn-low	-
-couch-scroll-6	ring	letter	0 0.153 0.16	-0.955 0.83 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-6	rest	outline	0 0.07 0.1	0.715 0.605 -0.042	0 -90 0	0.429	onyx	couch-rest-low	-
-couch-scroll-6	side	outline	0 0.45 0.05	0.715 0.345 -0.042	0 -90 0	0.033	onyx	couch-side-low	-
-couch-scroll-6	horn	outline	0 0.3 0.1	0.795 0.725 0.3	0 180 0	0.1	onyx	couch-horn-low	-
-couch-scroll-6	ring	letter	0 0.153 0.16	0.955 0.83 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-6	post	thing	1	-0.715 0 -0.43	-	-	frame=onyx trim=gold	couch-post	2 1.43 0 0
-couch-scroll-6	leg	thing	1	-0.715 0 0.3	-	-	frame=onyx trim=gold	couch-leg	2 1.43 0 0
+couch-scroll-6	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	onyx	scroll-back-2-pill	-
+couch-scroll-6	arm	outline	0 0.52 0.845	-0.836 0.56 -0.042	-	0.04393	onyx	couch-arm-low	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	-0.965 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	-0.965 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	arm	outline	0 0.52 0.845	0.836 0.56 -0.042	0 180 0	0.04393	onyx	couch-arm-low	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	0.965 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	ring	bloom	0.16 0.16 0.014	0.965 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-6	post	thing	1	-0.68 0 -0.38	-	-	frame=onyx trim=gold	couch-post	2 1.36 0 0
+couch-scroll-6	leg	thing	1	-0.68 0 0.295	-	-	frame=onyx trim=gold	couch-leg	2 1.36 0 0
 couch-scroll-6	body	thing	1	0 0 0	-	-	frame=onyx cushion=coal	bench-2	-
-couch-scroll-7	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	lilac	scroll-back-3-pill	-
-couch-scroll-7	rest	outline	0 0.07 0.1	-1.032 0.605 -0.042	0 -90 0	0.429	lilac	couch-rest-low	-
-couch-scroll-7	side	outline	0 0.45 0.05	-1.032 0.345 -0.042	0 -90 0	0.033	lilac	couch-side-low	-
-couch-scroll-7	horn	outline	0 0.3 0.1	-1.112 0.725 0.3	-	0.1	lilac	couch-horn-low	-
-couch-scroll-7	ring	letter	0 0.153 0.16	-1.272 0.83 0.3	-	0.03	pearl	pill-bold:o	-
-couch-scroll-7	rest	outline	0 0.07 0.1	1.032 0.605 -0.042	0 -90 0	0.429	lilac	couch-rest-low	-
-couch-scroll-7	side	outline	0 0.45 0.05	1.032 0.345 -0.042	0 -90 0	0.033	lilac	couch-side-low	-
-couch-scroll-7	horn	outline	0 0.3 0.1	1.112 0.725 0.3	0 180 0	0.1	lilac	couch-horn-low	-
-couch-scroll-7	ring	letter	0 0.153 0.16	1.272 0.83 0.3	-	0.03	pearl	pill-bold:o	-
-couch-scroll-7	post	thing	1	-1.032 0 -0.43	-	-	frame=lilac trim=pearl	couch-post	2 2.065 0 0
-couch-scroll-7	leg	thing	1	-1.032 0 0.3	-	-	frame=lilac trim=pearl	couch-leg	2 2.065 0 0
+couch-scroll-7	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	lilac	scroll-back-3-pill	-
+couch-scroll-7	arm	outline	0 0.52 0.845	-1.154 0.56 -0.042	-	0.04393	lilac	couch-arm-low	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	arm	outline	0 0.52 0.845	1.154 0.56 -0.042	0 180 0	0.04393	lilac	couch-arm-low	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	ring	bloom	0.16 0.16 0.014	1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-7	post	thing	1	-0.9975 0 -0.38	-	-	frame=lilac trim=pearl	couch-post	2 1.995 0 0
+couch-scroll-7	leg	thing	1	-0.9975 0 0.295	-	-	frame=lilac trim=pearl	couch-leg	2 1.995 0 0
 couch-scroll-7	body	thing	1	0 0 0	-	-	frame=lilac cushion=lavender	bench-3	-
-couch-scroll-8	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	rose	scroll-back-4-pill	-
-couch-scroll-8	rest	outline	0 0.07 0.1	-1.35 0.605 -0.042	0 -90 0	0.429	rose	couch-rest-low	-
-couch-scroll-8	side	outline	0 0.45 0.05	-1.35 0.345 -0.042	0 -90 0	0.033	rose	couch-side-low	-
-couch-scroll-8	horn	outline	0 0.3 0.1	-1.43 0.725 0.3	-	0.1	rose	couch-horn-low	-
-couch-scroll-8	ring	letter	0 0.153 0.16	-1.59 0.83 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-8	rest	outline	0 0.07 0.1	1.35 0.605 -0.042	0 -90 0	0.429	rose	couch-rest-low	-
-couch-scroll-8	side	outline	0 0.45 0.05	1.35 0.345 -0.042	0 -90 0	0.033	rose	couch-side-low	-
-couch-scroll-8	horn	outline	0 0.3 0.1	1.43 0.725 0.3	0 180 0	0.1	rose	couch-horn-low	-
-couch-scroll-8	ring	letter	0 0.153 0.16	1.59 0.83 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-8	post	thing	1	-1.35 0 -0.43	-	-	frame=rose trim=gold	couch-post	2 2.7 0 0
-couch-scroll-8	leg	thing	1	-1.35 0 0.3	-	-	frame=rose trim=gold	couch-leg	2 2.7 0 0
+couch-scroll-8	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	rose	scroll-back-4-pill	-
+couch-scroll-8	arm	outline	0 0.52 0.845	-1.471 0.56 -0.042	-	0.04393	rose	couch-arm-low	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	-1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	-1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	arm	outline	0 0.52 0.845	1.471 0.56 -0.042	0 180 0	0.04393	rose	couch-arm-low	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	ring	bloom	0.16 0.16 0.014	1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-8	post	thing	1	-1.315 0 -0.38	-	-	frame=rose trim=gold	couch-post	2 2.63 0 0
+couch-scroll-8	leg	thing	1	-1.315 0 0.295	-	-	frame=rose trim=gold	couch-leg	2 2.63 0 0
 couch-scroll-8	body	thing	1	0 0 0	-	-	frame=rose cushion=blush	bench-4	-
-couch-scroll-9	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	teal	scroll-back-1-bead	-
-couch-scroll-9	rest	outline	0 0.07 0.1	-0.398 0.645 -0.042	0 -90 0	0.429	teal	couch-rest-tall	-
-couch-scroll-9	side	outline	0 0.49 0.05	-0.398 0.365 -0.042	0 -90 0	0.031	teal	couch-side-tall	-
-couch-scroll-9	horn	outline	0 0.435 0.1	-0.48 0.832 0.3	-	0.069	teal	couch-horn-tall	-
-couch-scroll-9	ring	letter	0 0.17 0.16	-0.637 1 0.3	-	0.03	brass	pill-bold:o	-
-couch-scroll-9	rest	outline	0 0.07 0.1	0.398 0.645 -0.042	0 -90 0	0.429	teal	couch-rest-tall	-
-couch-scroll-9	side	outline	0 0.49 0.05	0.398 0.365 -0.042	0 -90 0	0.031	teal	couch-side-tall	-
-couch-scroll-9	horn	outline	0 0.435 0.1	0.48 0.832 0.3	0 180 0	0.069	teal	couch-horn-tall	-
-couch-scroll-9	ring	letter	0 0.17 0.16	0.637 1 0.3	-	0.03	brass	pill-bold:o	-
-couch-scroll-9	post	thing	1	-0.398 0 -0.43	-	-	frame=teal trim=brass	couch-post	2 0.795 0 0
-couch-scroll-9	leg	thing	1	-0.398 0 0.3	-	-	frame=teal trim=brass	couch-leg	2 0.795 0 0
+couch-scroll-9	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	teal	scroll-back-1-bead	-
+couch-scroll-9	arm	outline	0 0.615 0.845	-0.531 0.608 -0.042	-	0.03665	teal	couch-arm-tall	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	-0.6675 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	arm	outline	0 0.615 0.845	0.531 0.608 -0.042	0 180 0	0.03665	teal	couch-arm-tall	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	0.6675 0.83 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	ring	bloom	0.17 0.17 0.014	0.6675 0.83 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-9	post	thing	1	-0.3625 0 -0.38	-	-	frame=teal trim=brass	couch-post	2 0.725 0 0
+couch-scroll-9	leg	thing	1	-0.3625 0 0.295	-	-	frame=teal trim=brass	couch-leg	2 0.725 0 0
 couch-scroll-9	body	thing	1	0 0 0	-	-	frame=teal cushion=ice	bench-1	-
-couch-scroll-10	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	plum	scroll-back-2-bead	-
-couch-scroll-10	rest	outline	0 0.07 0.1	-0.715 0.645 -0.042	0 -90 0	0.429	plum	couch-rest-tall	-
-couch-scroll-10	side	outline	0 0.49 0.05	-0.715 0.365 -0.042	0 -90 0	0.031	plum	couch-side-tall	-
-couch-scroll-10	horn	outline	0 0.435 0.1	-0.798 0.832 0.3	-	0.069	plum	couch-horn-tall	-
-couch-scroll-10	ring	letter	0 0.17 0.16	-0.955 1 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-10	rest	outline	0 0.07 0.1	0.715 0.645 -0.042	0 -90 0	0.429	plum	couch-rest-tall	-
-couch-scroll-10	side	outline	0 0.49 0.05	0.715 0.365 -0.042	0 -90 0	0.031	plum	couch-side-tall	-
-couch-scroll-10	horn	outline	0 0.435 0.1	0.798 0.832 0.3	0 180 0	0.069	plum	couch-horn-tall	-
-couch-scroll-10	ring	letter	0 0.17 0.16	0.955 1 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-10	post	thing	1	-0.715 0 -0.43	-	-	frame=plum trim=gold	couch-post	2 1.43 0 0
-couch-scroll-10	leg	thing	1	-0.715 0 0.3	-	-	frame=plum trim=gold	couch-leg	2 1.43 0 0
+couch-scroll-10	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	plum	scroll-back-2-bead	-
+couch-scroll-10	arm	outline	0 0.615 0.845	-0.849 0.608 -0.042	-	0.03665	plum	couch-arm-tall	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	-0.985 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	-0.985 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	arm	outline	0 0.615 0.845	0.849 0.608 -0.042	0 180 0	0.03665	plum	couch-arm-tall	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	0.985 0.83 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	ring	bloom	0.17 0.17 0.014	0.985 0.83 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-10	post	thing	1	-0.68 0 -0.38	-	-	frame=plum trim=gold	couch-post	2 1.36 0 0
+couch-scroll-10	leg	thing	1	-0.68 0 0.295	-	-	frame=plum trim=gold	couch-leg	2 1.36 0 0
 couch-scroll-10	body	thing	1	0 0 0	-	-	frame=plum cushion=orchid	bench-2	-
-couch-scroll-11	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	cobalt	scroll-back-3-bead	-
-couch-scroll-11	rest	outline	0 0.07 0.1	-1.032 0.645 -0.042	0 -90 0	0.429	cobalt	couch-rest-tall	-
-couch-scroll-11	side	outline	0 0.49 0.05	-1.032 0.365 -0.042	0 -90 0	0.031	cobalt	couch-side-tall	-
-couch-scroll-11	horn	outline	0 0.435 0.1	-1.115 0.832 0.3	-	0.069	cobalt	couch-horn-tall	-
-couch-scroll-11	ring	letter	0 0.17 0.16	-1.272 1 0.3	-	0.03	chalk	pill-bold:o	-
-couch-scroll-11	rest	outline	0 0.07 0.1	1.032 0.645 -0.042	0 -90 0	0.429	cobalt	couch-rest-tall	-
-couch-scroll-11	side	outline	0 0.49 0.05	1.032 0.365 -0.042	0 -90 0	0.031	cobalt	couch-side-tall	-
-couch-scroll-11	horn	outline	0 0.435 0.1	1.115 0.832 0.3	0 180 0	0.069	cobalt	couch-horn-tall	-
-couch-scroll-11	ring	letter	0 0.17 0.16	1.272 1 0.3	-	0.03	chalk	pill-bold:o	-
-couch-scroll-11	post	thing	1	-1.032 0 -0.43	-	-	frame=cobalt trim=chalk	couch-post	2 2.065 0 0
-couch-scroll-11	leg	thing	1	-1.032 0 0.3	-	-	frame=cobalt trim=chalk	couch-leg	2 2.065 0 0
+couch-scroll-11	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	cobalt	scroll-back-3-bead	-
+couch-scroll-11	arm	outline	0 0.615 0.845	-1.166 0.608 -0.042	-	0.03665	cobalt	couch-arm-tall	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 0.387	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	-1.3025 0.83 -0.472	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	arm	outline	0 0.615 0.845	1.166 0.608 -0.042	0 180 0	0.03665	cobalt	couch-arm-tall	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	1.3025 0.83 0.387	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	ring	bloom	0.17 0.17 0.014	1.3025 0.83 -0.472	-	0.3	chalk	0 0 0.52	-
+couch-scroll-11	post	thing	1	-0.9975 0 -0.38	-	-	frame=cobalt trim=chalk	couch-post	2 1.995 0 0
+couch-scroll-11	leg	thing	1	-0.9975 0 0.295	-	-	frame=cobalt trim=chalk	couch-leg	2 1.995 0 0
 couch-scroll-11	body	thing	1	0 0 0	-	-	frame=cobalt cushion=sky	bench-3	-
-couch-scroll-12	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	moss	scroll-back-4-bead	-
-couch-scroll-12	rest	outline	0 0.07 0.1	-1.35 0.645 -0.042	0 -90 0	0.429	moss	couch-rest-tall	-
-couch-scroll-12	side	outline	0 0.49 0.05	-1.35 0.365 -0.042	0 -90 0	0.031	moss	couch-side-tall	-
-couch-scroll-12	horn	outline	0 0.435 0.1	-1.433 0.832 0.3	-	0.069	moss	couch-horn-tall	-
-couch-scroll-12	ring	letter	0 0.17 0.16	-1.59 1 0.3	-	0.03	cream	pill-bold:o	-
-couch-scroll-12	rest	outline	0 0.07 0.1	1.35 0.645 -0.042	0 -90 0	0.429	moss	couch-rest-tall	-
-couch-scroll-12	side	outline	0 0.49 0.05	1.35 0.365 -0.042	0 -90 0	0.031	moss	couch-side-tall	-
-couch-scroll-12	horn	outline	0 0.435 0.1	1.433 0.832 0.3	0 180 0	0.069	moss	couch-horn-tall	-
-couch-scroll-12	ring	letter	0 0.17 0.16	1.59 1 0.3	-	0.03	cream	pill-bold:o	-
-couch-scroll-12	post	thing	1	-1.35 0 -0.43	-	-	frame=moss trim=cream	couch-post	2 2.7 0 0
-couch-scroll-12	leg	thing	1	-1.35 0 0.3	-	-	frame=moss trim=cream	couch-leg	2 2.7 0 0
+couch-scroll-12	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	moss	scroll-back-4-bead	-
+couch-scroll-12	arm	outline	0 0.615 0.845	-1.484 0.608 -0.042	-	0.03665	moss	couch-arm-tall	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	-1.62 0.83 0.387	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	-1.62 0.83 -0.472	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	arm	outline	0 0.615 0.845	1.484 0.608 -0.042	0 180 0	0.03665	moss	couch-arm-tall	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	1.62 0.83 0.387	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	ring	bloom	0.17 0.17 0.014	1.62 0.83 -0.472	-	0.3	cream	0 0 0.52	-
+couch-scroll-12	post	thing	1	-1.315 0 -0.38	-	-	frame=moss trim=cream	couch-post	2 2.63 0 0
+couch-scroll-12	leg	thing	1	-1.315 0 0.295	-	-	frame=moss trim=cream	couch-leg	2 2.63 0 0
 couch-scroll-12	body	thing	1	0 0 0	-	-	frame=moss cushion=leaf	bench-4	-
-couch-scroll-13	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	cream	scroll-back-1-bead	-
-couch-scroll-13	rest	outline	0 0.07 0.1	-0.398 0.605 -0.042	0 -90 0	0.429	cream	couch-rest-low	-
-couch-scroll-13	side	outline	0 0.45 0.05	-0.398 0.345 -0.042	0 -90 0	0.033	cream	couch-side-low	-
-couch-scroll-13	horn	outline	0 0.3 0.1	-0.477 0.725 0.3	-	0.1	cream	couch-horn-low	-
-couch-scroll-13	ring	letter	0 0.153 0.16	-0.637 0.83 0.3	-	0.03	amber	pill-bold:o	-
-couch-scroll-13	rest	outline	0 0.07 0.1	0.398 0.605 -0.042	0 -90 0	0.429	cream	couch-rest-low	-
-couch-scroll-13	side	outline	0 0.45 0.05	0.398 0.345 -0.042	0 -90 0	0.033	cream	couch-side-low	-
-couch-scroll-13	horn	outline	0 0.3 0.1	0.477 0.725 0.3	0 180 0	0.1	cream	couch-horn-low	-
-couch-scroll-13	ring	letter	0 0.153 0.16	0.637 0.83 0.3	-	0.03	amber	pill-bold:o	-
-couch-scroll-13	post	thing	1	-0.398 0 -0.43	-	-	frame=cream trim=amber	couch-post	2 0.795 0 0
-couch-scroll-13	leg	thing	1	-0.398 0 0.3	-	-	frame=cream trim=amber	couch-leg	2 0.795 0 0
+couch-scroll-13	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	cream	scroll-back-1-bead	-
+couch-scroll-13	arm	outline	0 0.52 0.845	-0.519 0.56 -0.042	-	0.04393	cream	couch-arm-low	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 0.387	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	-0.6475 0.74 -0.472	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	arm	outline	0 0.52 0.845	0.519 0.56 -0.042	0 180 0	0.04393	cream	couch-arm-low	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	0.6475 0.74 0.387	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	ring	bloom	0.16 0.16 0.014	0.6475 0.74 -0.472	-	0.3	amber	0 0 0.52	-
+couch-scroll-13	post	thing	1	-0.3625 0 -0.38	-	-	frame=cream trim=amber	couch-post	2 0.725 0 0
+couch-scroll-13	leg	thing	1	-0.3625 0 0.295	-	-	frame=cream trim=amber	couch-leg	2 0.725 0 0
 couch-scroll-13	body	thing	1	0 0 0	-	-	frame=cream cushion=stone	bench-1	-
-couch-scroll-14	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	coal	scroll-back-2-bead	-
-couch-scroll-14	rest	outline	0 0.07 0.1	-0.715 0.605 -0.042	0 -90 0	0.429	coal	couch-rest-low	-
-couch-scroll-14	side	outline	0 0.45 0.05	-0.715 0.345 -0.042	0 -90 0	0.033	coal	couch-side-low	-
-couch-scroll-14	horn	outline	0 0.3 0.1	-0.795 0.725 0.3	-	0.1	coal	couch-horn-low	-
-couch-scroll-14	ring	letter	0 0.153 0.16	-0.955 0.83 0.3	-	0.03	brass	pill-bold:o	-
-couch-scroll-14	rest	outline	0 0.07 0.1	0.715 0.605 -0.042	0 -90 0	0.429	coal	couch-rest-low	-
-couch-scroll-14	side	outline	0 0.45 0.05	0.715 0.345 -0.042	0 -90 0	0.033	coal	couch-side-low	-
-couch-scroll-14	horn	outline	0 0.3 0.1	0.795 0.725 0.3	0 180 0	0.1	coal	couch-horn-low	-
-couch-scroll-14	ring	letter	0 0.153 0.16	0.955 0.83 0.3	-	0.03	brass	pill-bold:o	-
-couch-scroll-14	post	thing	1	-0.715 0 -0.43	-	-	frame=coal trim=brass	couch-post	2 1.43 0 0
-couch-scroll-14	leg	thing	1	-0.715 0 0.3	-	-	frame=coal trim=brass	couch-leg	2 1.43 0 0
+couch-scroll-14	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	coal	scroll-back-2-bead	-
+couch-scroll-14	arm	outline	0 0.52 0.845	-0.836 0.56 -0.042	-	0.04393	coal	couch-arm-low	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	-0.965 0.74 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	-0.965 0.74 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	arm	outline	0 0.52 0.845	0.836 0.56 -0.042	0 180 0	0.04393	coal	couch-arm-low	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	0.965 0.74 0.387	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	ring	bloom	0.16 0.16 0.014	0.965 0.74 -0.472	-	0.3	brass	0 0 0.52	-
+couch-scroll-14	post	thing	1	-0.68 0 -0.38	-	-	frame=coal trim=brass	couch-post	2 1.36 0 0
+couch-scroll-14	leg	thing	1	-0.68 0 0.295	-	-	frame=coal trim=brass	couch-leg	2 1.36 0 0
 couch-scroll-14	body	thing	1	0 0 0	-	-	frame=coal cushion=sand	bench-2	-
-couch-scroll-15	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	blossom	scroll-back-3-bead	-
-couch-scroll-15	rest	outline	0 0.07 0.1	-1.032 0.605 -0.042	0 -90 0	0.429	blossom	couch-rest-low	-
-couch-scroll-15	side	outline	0 0.45 0.05	-1.032 0.345 -0.042	0 -90 0	0.033	blossom	couch-side-low	-
-couch-scroll-15	horn	outline	0 0.3 0.1	-1.112 0.725 0.3	-	0.1	blossom	couch-horn-low	-
-couch-scroll-15	ring	letter	0 0.153 0.16	-1.272 0.83 0.3	-	0.03	pearl	pill-bold:o	-
-couch-scroll-15	rest	outline	0 0.07 0.1	1.032 0.605 -0.042	0 -90 0	0.429	blossom	couch-rest-low	-
-couch-scroll-15	side	outline	0 0.45 0.05	1.032 0.345 -0.042	0 -90 0	0.033	blossom	couch-side-low	-
-couch-scroll-15	horn	outline	0 0.3 0.1	1.112 0.725 0.3	0 180 0	0.1	blossom	couch-horn-low	-
-couch-scroll-15	ring	letter	0 0.153 0.16	1.272 0.83 0.3	-	0.03	pearl	pill-bold:o	-
-couch-scroll-15	post	thing	1	-1.032 0 -0.43	-	-	frame=blossom trim=pearl	couch-post	2 2.065 0 0
-couch-scroll-15	leg	thing	1	-1.032 0 0.3	-	-	frame=blossom trim=pearl	couch-leg	2 2.065 0 0
+couch-scroll-15	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	blossom	scroll-back-3-bead	-
+couch-scroll-15	arm	outline	0 0.52 0.845	-1.154 0.56 -0.042	-	0.04393	blossom	couch-arm-low	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	-1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	arm	outline	0 0.52 0.845	1.154 0.56 -0.042	0 180 0	0.04393	blossom	couch-arm-low	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	1.2825 0.74 0.387	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	ring	bloom	0.16 0.16 0.014	1.2825 0.74 -0.472	-	0.3	pearl	0 0 0.52	-
+couch-scroll-15	post	thing	1	-0.9975 0 -0.38	-	-	frame=blossom trim=pearl	couch-post	2 1.995 0 0
+couch-scroll-15	leg	thing	1	-0.9975 0 0.295	-	-	frame=blossom trim=pearl	couch-leg	2 1.995 0 0
 couch-scroll-15	body	thing	1	0 0 0	-	-	frame=blossom cushion=rose	bench-3	-
-couch-scroll-16	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.062	violet	scroll-back-4-bead	-
-couch-scroll-16	rest	outline	0 0.07 0.1	-1.35 0.605 -0.042	0 -90 0	0.429	violet	couch-rest-low	-
-couch-scroll-16	side	outline	0 0.45 0.05	-1.35 0.345 -0.042	0 -90 0	0.033	violet	couch-side-low	-
-couch-scroll-16	horn	outline	0 0.3 0.1	-1.43 0.725 0.3	-	0.1	violet	couch-horn-low	-
-couch-scroll-16	ring	letter	0 0.153 0.16	-1.59 0.83 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-16	rest	outline	0 0.07 0.1	1.35 0.605 -0.042	0 -90 0	0.429	violet	couch-rest-low	-
-couch-scroll-16	side	outline	0 0.45 0.05	1.35 0.345 -0.042	0 -90 0	0.033	violet	couch-side-low	-
-couch-scroll-16	horn	outline	0 0.3 0.1	1.43 0.725 0.3	0 180 0	0.1	violet	couch-horn-low	-
-couch-scroll-16	ring	letter	0 0.153 0.16	1.59 0.83 0.3	-	0.03	gold	pill-bold:o	-
-couch-scroll-16	post	thing	1	-1.35 0 -0.43	-	-	frame=violet trim=gold	couch-post	2 2.7 0 0
-couch-scroll-16	leg	thing	1	-1.35 0 0.3	-	-	frame=violet trim=gold	couch-leg	2 2.7 0 0
+couch-scroll-16	back	outline	0 0.34 0.07	0 0.63 -0.43	-	0.07047	violet	scroll-back-4-bead	-
+couch-scroll-16	arm	outline	0 0.52 0.845	-1.471 0.56 -0.042	-	0.04393	violet	couch-arm-low	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	-1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	-1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	arm	outline	0 0.52 0.845	1.471 0.56 -0.042	0 180 0	0.04393	violet	couch-arm-low	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	1.6 0.74 0.387	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	ring	bloom	0.16 0.16 0.014	1.6 0.74 -0.472	-	0.3	gold	0 0 0.52	-
+couch-scroll-16	post	thing	1	-1.315 0 -0.38	-	-	frame=violet trim=gold	couch-post	2 2.63 0 0
+couch-scroll-16	leg	thing	1	-1.315 0 0.295	-	-	frame=violet trim=gold	couch-leg	2 2.63 0 0
 couch-scroll-16	body	thing	1	0 0 0	-	-	frame=violet cushion=haze	bench-4	-

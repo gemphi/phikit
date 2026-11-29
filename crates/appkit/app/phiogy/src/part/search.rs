@@ -11,9 +11,11 @@
 //! club or a show to its page (`record.rs`).
 
 mod book;
+mod holder;
 pub mod rank;
 
 pub use book::{Book, Found, said, values};
+pub use holder::Holder;
 
 use std::cell::Cell;
 

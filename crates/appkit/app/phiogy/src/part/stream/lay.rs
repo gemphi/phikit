@@ -18,7 +18,7 @@ impl PDraw for Stream {
     /// brought into sight. Either is laid out once with nothing drawn,
     /// to learn where things are.
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
-        let now = (self.desk.room(), self.desk.said().len());
+        let now = (self.desk.room(), self.said().len());
         let sought = self.desk.now.seek.borrow_mut().take();
         let fresh = *self.seen.borrow() != now;
         if fresh || sought.is_some() {
@@ -39,7 +39,7 @@ impl PDraw for Stream {
 
 impl Stream {
     /// A line of a message: who said it and how it began.
-    fn line(&self, one: &Message) -> String {
+    pub(super) fn line(&self, one: &Message) -> String {
         let words = match one.text.is_empty() {
             true => self.desk.text.get("stream.media"),
             false => one.text.as_str(),
@@ -50,12 +50,15 @@ impl Stream {
     /// The head: the search field, and the pinned messages when they
     /// are asked for. How high it is.
     fn head(&self, paint: &mut dyn PPaint, origin: PPoint, all: &[Message], spot: &mut Vec<Spot>) -> f32 {
+        if self.thread {
+            return self.thread_head(paint, origin, all, spot);
+        }
         let (gap, line, row, radius) = (paint.size(GAP), paint.size(LINE), paint.size(ROW), paint.size(RADIUS));
         let (dim, text) = (paint.color(DIM), &self.desk.text);
         let (start, wide) = self.desk.column(self.frame.size.width);
         let label = self.desk.plate(&self.desk.room()).map(|plate| plate.label).unwrap_or_default();
         let mut high = 0.0;
-        if self.desk.now.finding.get() {
+        if self.finding() {
             show(&self.find, paint, origin);
             if self.find.value().is_empty() {
                 let frame = self.find.frame();
@@ -96,7 +99,7 @@ impl Stream {
         light::label(paint, PRect::new(origin.x + frame.origin.x - gap / 4.0, origin.y + frame.origin.y - gap / 4.0, frame.size.width + (row + gap / 2.0) * 2.0 + gap / 2.0, row + gap / 2.0), radius, PLight::Rest, true, "");
         show(&self.write, paint, origin);
         if self.write.value().is_empty() {
-            paint.text(origin.plus(frame.origin).plus(inside(paint, frame.size.height)), &fit(&text.fill("stream.write", "room", &label), frame.size.width - gap, paint), dim);
+            paint.text(origin.plus(frame.origin).plus(inside(paint, frame.size.height)), &fit(&self.hint(&label), frame.size.width - gap, paint), dim);
         }
         // After the field: post a picture, then say what was written,
         // the kit's band.
@@ -128,7 +131,7 @@ impl Stream {
     pub(super) fn lay(&self, paint: &mut dyn PPaint, origin: PPoint) {
         let (gap, line, dim) = (paint.size(GAP), paint.size(LINE), paint.color(DIM));
         let (start, wide) = self.desk.column(self.frame.size.width);
-        let all = self.desk.said();
+        let all = self.said();
         let mut spot = Vec::new();
         self.origin.set(origin);
         // The messages are between the head and the foot. They are laid
@@ -136,7 +139,7 @@ impl Stream {
         let over = self.band(&*paint, &all);
         let body = PRect::new(origin.x, origin.y + over.0, self.frame.size.width, (self.frame.size.height - over.0 - over.1).max(0.0));
         self.body.set(body);
-        let shown = match self.desk.now.finding.get() {
+        let shown = match self.finding() {
             true => self.desk.sought(&self.find.value()),
             false => all.clone(),
         };
@@ -156,9 +159,15 @@ impl Stream {
         let mut place = Vec::new();
         for (index, one) in shown.iter().enumerate() {
             let before = index.checked_sub(1).and_then(|index| shown.get(index));
-            // A new day is named between the messages.
+            // A new day is named between the messages, a line either
+            // side of its name, as the web has it.
             if before.is_none_or(|before| before.day != one.day) {
-                paint.text(PPoint::new(left + (wide - paint.measure(&one.day)) / 2.0, next), &one.day, dim);
+                let named = paint.measure(&one.day);
+                let middle = left + (wide - named) / 2.0;
+                paint.text(PPoint::new(middle, next), &one.day, dim);
+                let (rule, ruled) = (paint.size(crate::part::title::WIDTH), paint.color(crate::part::title::RULE));
+                let side = (middle - left - gap / 2.0).max(0.0);
+                [left, middle + named + gap / 2.0].into_iter().for_each(|from| paint.fill(PRect::new(from, next + line / 2.0, side, rule), ruled));
                 next += line + gap / 2.0;
             }
             // What a muted person said is not shown: a line says so
@@ -205,7 +214,9 @@ impl Stream {
         let under = self.point.get().and_then(|point| spot.iter().rev().find(|spot| spot.rect.contains(point)).map(|spot| spot.act.clone()));
         self.point.get().is_some().then(|| *self.hand.borrow_mut() = under);
         let hand = self.hand.borrow().clone();
-        let said = hand.and_then(|act| spot.iter().find(|spot| spot.act == act).cloned());
+        // None while a person's card floats over it: the card is what is said.
+        let floats = self.desk.now.card.borrow().is_some();
+        let said = hand.filter(|_| !floats).and_then(|act| spot.iter().find(|spot| spot.act == act).cloned());
         said.into_iter().for_each(|spot| _ = spot.word.tip(paint, spot.rect, PRect { origin, size: self.frame.size }));
         // Keep how long it is, for the wheel.
         let mut scroll = self.scroll.get();

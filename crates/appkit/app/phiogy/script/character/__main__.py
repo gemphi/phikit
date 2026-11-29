@@ -1,0 +1,39 @@
+"""Characters of the library, from the person's Blender file.
+
+    py -3.13 -I script/character <step>      (from crates/appkit/app/phiogy)
+
+Steps, in order (each reads `data/character/*.tsv`):
+
+    cut      the character alone, rigged, as a small Blender file in the work folder
+    bone     the rig's face bones and where they stand (to write the tables from)
+    study    the face measured: `data/character/measure.tsv` filled in for the original
+    make     every character of `variant.tsv`: its face shaped from the original's
+             mesh, written as USD into `asset/character`, with pictures to choose by
+    overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
+
+The person's own file is only read.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+STEP = {
+    'cut': ('cut', 'cut'),
+    'bone': ('face', 'bones'),
+    'study': ('face', 'study'),
+    'make': ('make', 'make'),
+    'overlay': ('overlay', 'overlay'),
+}
+
+
+def main():
+    step = sys.argv[1] if len(sys.argv) > 1 else ''
+    if step not in STEP:
+        print(__doc__)
+        sys.exit(2)
+    module, function = STEP[step]
+    getattr(__import__(module), function)(*sys.argv[2:])
+
+
+main()

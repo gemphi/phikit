@@ -44,6 +44,60 @@ Two things are called Phiogy on the web.
   open it in a browser with WebGPU. Built, not yet opened: it has no
   line and no site there (`TODO.md`, "In a browser").
 
+## 1c. On a phone
+
+The same Phiogy, on appkit, through `gpui_mobile` (gpui on Android and
+iOS, `crates/appkit/gpu/gpui_mobile`). It reads the site from
+phiegg.com and is on its line, as a copy on another machine is.
+
+- **Android**, built on this Windows machine with no Gradle:
+
+  ```powershell
+  crates\appkit\app\phiogy\android\build.ps1
+  ```
+
+  gives a signed debug package at `target\mobile\phiogy.apk`. With a
+  phone on USB (developer options, USB debugging on), `-Install` puts
+  it there. It uses the kit under the person's folder: `Android\android-ndk-r27c`,
+  `Android\sdk` (build-tools 34.0.0, platform android-34,
+  platform-tools) and `.jdks\jdk-17*`. `-Check` only type-checks.
+- **The Android emulator, on this PC**: the emulator's phone is an
+  x86_64 one (`Android\sdk\emulator`, image android-34 google_apis
+  x86_64, phone `phiogy`), so its package is built for that:
+
+  ```powershell
+  crates\appkit\app\phiogy\android\emulator.ps1 -Build
+  ```
+
+  builds `target\mobile\phiogy-x86_64.apk`, starts the phone in a
+  window, puts Phiogy on it and opens it. The phone package
+  (`phiogy.apk`, arm64) does not run there: the emulator's ARM
+  translation fails in Java calls. A desk's words go in the start's
+  `args`; with the local Phiora reached through `adb reverse`, Phiogy
+  opens signed in as a seeded member, with no password:
+
+  ```powershell
+  adb reverse tcp:4300 tcp:4300
+  adb shell am start -S -n com.phiegg.phiogy/android.app.NativeActivity --es args "'--local --demo u_noor'"
+  ```
+
+  A file kept on a phone (the download buttons, "Save a copy") asks
+  nowhere: it goes to the phone's `Download` folder, numbered when its
+  name is taken, and the Files app lists it at once. At a desk the
+  system's save dialog asks where.
+- **iPhone and iPad**, on a Mac with Xcode and rustup, one line:
+
+  ```sh
+  crates/appkit/app/phiogy/apple/build.sh ios TEAMID
+  ```
+
+  builds the Rust library, then the app (`apple/Phiogy.xcodeproj`),
+  signs it with that team and puts it on the iPhone plugged in.
+  `build.sh sim` runs it in the simulator; the project also opens and
+  runs from Xcode.
+- **Mac**: `apple/build.sh mac` builds the desk app through gpui's own
+  Mac backend into `target/mac/Phiogy.app`.
+
 ## 2. Testing with other people
 
 **Works now, on one machine.** Several callers meet on one line: the

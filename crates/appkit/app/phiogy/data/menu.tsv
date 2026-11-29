@@ -23,6 +23,7 @@ menu	center	look	plain-dark	Plain Dark	square	tell	look plain-dark
 menu	center	look	silver	Silver	circle	tell	look silver
 menu	bottom	you	account	Account	wallet	modal	account
 menu	bottom	you	profile	Profile	user	modal	profile
+menu	bottom	you	work	Work sync	check	modal	work
 shop	top	go	start	Start	home	tell	start
 shop	top	go	venue	Hosts	globe	space	venue
 shop	center	joined	guide	Rooms	chat	side

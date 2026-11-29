@@ -25,6 +25,7 @@
 mod act;
 mod lay;
 mod one;
+mod thread;
 
 pub use act::{Act, Spot};
 
@@ -49,6 +50,7 @@ pub const PIN: &str = "pin";
 pub const SEND: &str = "send";
 pub const POST: &str = "post";
 pub const UNANSWER: &str = "unanswer";
+pub const CLOSE: &str = "close";
 
 /// What was said in the open room, and where more is said.
 pub struct Stream {
@@ -80,22 +82,30 @@ pub struct Stream {
     write: PField,
     find: PField,
     aim: Cell<bool>,
+    /// Whether it is a thread's, beside the room (stream/thread.rs).
+    thread: bool,
+    /// Where it was pressed last, in the window: a person's card floats there.
+    pressed: Cell<PPoint>,
 }
 
 impl Stream {
     pub fn new(desk: Desk) -> Stream {
         let mut write = PField::new(PRect::default());
         write.focused = true;
-        Stream { frame: PRect::default(), desk, tool: Tool::read(data::ACT), scroll: Cell::default(), seen: RefCell::default(), origin: Cell::default(), spot: RefCell::default(), body: Cell::default(), place: RefCell::default(), over: RefCell::default(), hand: RefCell::default(), point: Cell::default(), write, find: PField::new(PRect::default()), aim: Cell::default() }
+        Stream { frame: PRect::default(), desk, tool: Tool::read(data::ACT), scroll: Cell::default(), seen: RefCell::default(), origin: Cell::default(), spot: RefCell::default(), body: Cell::default(), place: RefCell::default(), over: RefCell::default(), hand: RefCell::default(), point: Cell::default(), write, find: PField::new(PRect::default()), aim: Cell::default(), thread: false, pressed: Cell::default() }
     }
 
     /// Whether the keys are the search field's.
     fn seeking(&self) -> bool {
-        self.desk.now.finding.get() && !self.aim.get()
+        self.finding() && !self.aim.get()
     }
 
-    /// Say what the field holds, and empty it.
+    /// Say what the field holds, and empty it. In a thread it answers
+    /// what began the thread.
     fn say(&mut self) -> bool {
+        if let Some(root) = self.root() {
+            *self.desk.now.answer.borrow_mut() = root;
+        }
         let said = self.desk.write(&self.write.value());
         if said {
             self.write.store(String::new());
@@ -108,7 +118,7 @@ impl Stream {
         let now = &self.desk.now;
         match act {
             Act::Shot(number) => self.desk.look(self.desk.shot(), number),
-            Act::Face(id) => *now.who.borrow_mut() = Some(id),
+            Act::Face(id) => *now.card.borrow_mut() = Some((id, self.pressed.get())),
             Act::Seek(id) => {
                 now.pins.set(false);
                 *now.seek.borrow_mut() = Some(id);
@@ -118,8 +128,9 @@ impl Stream {
                 let answered = *now.answer.borrow() == id;
                 *now.answer.borrow_mut() = Some(id).filter(|_| !answered).unwrap_or_default();
             }
-            Act::Pin(id) => self.desk.said().iter().filter(|one| one.id == id).for_each(|one| self.desk.pin(one)),
+            Act::Pin(id) => self.said().iter().filter(|one| one.id == id).for_each(|one| self.desk.pin(one)),
             Act::Unanswer => now.answer.borrow_mut().clear(),
+            Act::Close => *now.thread.borrow_mut() = None,
             Act::Send => _ = self.say(),
             // The system asks which file; its answer comes as a word.
             Act::Post => self.desk.wish.borrow_mut().push(PDeed::Choose(POST.to_string())),
@@ -136,7 +147,12 @@ impl Stream {
     /// A key: Enter says what was written, Escape leaves the search or
     /// what is being answered, and any other is the field's.
     fn key(&mut self, event: &PEvent, key: char) -> bool {
-        let (finding, answering) = (self.desk.now.finding.get(), !self.desk.now.answer.borrow().is_empty());
+        let (finding, answering) = (self.finding(), !self.desk.now.answer.borrow().is_empty());
+        // Escape closes a thread that answers nothing just now.
+        if self.thread && key == PEvent::ESCAPE && !answering {
+            *self.desk.now.thread.borrow_mut() = None;
+            return true;
+        }
         match (key, self.seeking(), finding, answering) {
             (PEvent::ENTER, false, ..) => self.say(),
             (PEvent::ENTER, true, ..) => false,
@@ -179,7 +195,7 @@ impl PView for Stream {
     /// A search that was left is forgotten, and the keys are the
     /// writing's again.
     fn tick(&mut self) -> bool {
-        if !self.desk.now.finding.get() {
+        if !self.finding() {
             self.find.store(String::new());
             self.aim.set(false);
         }
@@ -226,12 +242,18 @@ impl PView for Stream {
                 moved
             }
             PEvent::PointerDown(at) => {
+                self.pressed.set(window(at));
                 let (found, message) = (under(at), self.at(window(at).y));
                 // A press in a field gives it the keys.
-                let searched = self.desk.now.finding.get() && self.find.frame().contains(at);
-                self.aim.set(self.desk.now.finding.get() && !searched && (self.aim.get() || self.write.frame().contains(at)));
+                let searched = self.finding() && self.find.frame().contains(at);
+                self.aim.set(self.finding() && !searched && (self.aim.get() || self.write.frame().contains(at)));
                 let typed = send(&mut self.write, event) | (searched && send(&mut self.find, event));
                 let known = found.is_some() || !message.is_empty();
+                // A press on a message, not on one of its controls, opens
+                // its thread beside the room.
+                if found.is_none() && !message.is_empty() && !self.thread {
+                    self.open(&message);
+                }
                 found.into_iter().for_each(|act| self.act(act));
                 if !message.is_empty() {
                     *self.over.borrow_mut() = message;

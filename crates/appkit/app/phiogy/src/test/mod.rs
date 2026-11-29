@@ -8,6 +8,7 @@ mod beside;
 mod board;
 mod call;
 mod comp;
+mod couch;
 #[cfg(not(target_family = "wasm"))]
 mod exchange;
 mod flow;
@@ -20,6 +21,9 @@ mod material;
 #[cfg(not(target_family = "wasm"))]
 mod once;
 mod salon;
+mod gate;
+#[cfg(not(target_family = "wasm"))]
+mod work;
 mod net;
 mod pace;
 mod pill;

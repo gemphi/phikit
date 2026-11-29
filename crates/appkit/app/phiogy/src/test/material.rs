@@ -19,7 +19,7 @@ fn step_66_a_part_wears_a_material_chosen_from_its_balls_and_is_picked_in_the_vi
         PMark::Picture { name, .. } if name.starts_with("material/") => Some(name.clone()),
         _ => None,
     }).collect();
-    assert_eq!(desk.library.material.len(), 16);
+    assert_eq!(desk.library.material.len(), 24);
     assert!(!ball.is_empty() && ball.iter().all(|name| desk.library.film.frame(name).is_some()), "{ball:?}");
     // One chosen for the dice's part: its pieces wear it, in its colour.
     let item = desk.library.get(&desk.shelf.get("ui/item")).expect("the dice");

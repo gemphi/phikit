@@ -1,0 +1,22 @@
+// Phiogy's Xcode settings. The Rust library is built by build.sh (or
+// by the project's own "Rust" phase) into phikit/target/ios, for the
+// device or the simulator as Xcode builds for; it is linked whole.
+// local.xcconfig, which build.sh writes, adds what is the person's own
+// (their team) and the system libraries the Rust library needs.
+
+PRODUCT_NAME = Phiogy
+PRODUCT_BUNDLE_IDENTIFIER = com.phiegg.phiogy
+INFOPLIST_FILE = Info.plist
+IPHONEOS_DEPLOYMENT_TARGET = 16.0
+TARGETED_DEVICE_FAMILY = 1,2
+CODE_SIGN_STYLE = Automatic
+ENABLE_BITCODE = NO
+ARCHS = arm64
+
+RUST_TRIPLE[sdk=iphoneos*] = aarch64-apple-ios
+RUST_TRIPLE[sdk=iphonesimulator*] = aarch64-apple-ios-sim
+RUST_LIBRARY = $(PROJECT_DIR)/../../../../../target/ios/$(RUST_TRIPLE)/quick/libphiogy.a
+RUST_SYSTEM = -framework UIKit -framework Metal -framework QuartzCore -framework CoreGraphics -framework CoreFoundation -framework Foundation -framework Security -framework SystemConfiguration -lc++ -liconv -lSystem
+OTHER_LDFLAGS = $(inherited) $(RUST_LIBRARY) $(RUST_SYSTEM)
+
+#include? "local.xcconfig"

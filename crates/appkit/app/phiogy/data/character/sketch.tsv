@@ -1,0 +1,26 @@
+# The sketches the faces are made after, to lay each over its
+# character's render and see where they differ (`script/character
+# overlay`). The user, 29 November 2026: provide, one by one, the
+# sketch overlaid on the model, and correct the differences; the
+# render must carry the hat, the hair and the jewels, and the camera
+# must turn to the sketch's own angle, or the measures mean nothing.
+#
+# A sketch: the character it is of, the view it is drawn in (`front`
+# or `side`, the face looking to the right), how far the head is
+# turned in it (`yaw`, degrees; the camera swings that far round, a
+# positive turn towards the face's left cheek), the place its picture
+# is in (data/place.tsv's `where`) and its name there, the part of
+# the picture the face is in (left, top, right, bottom, as shares of
+# the picture), and two points of the face in that part, in
+# thousandths of its width, read off the drawing: from the front the
+# two pupils (the left of the picture first), from the side the top
+# of the nose between the eyes and the foot of the chin. The picture
+# is turned, sized and moved so these two points lie on the model's
+# own.
+#
+# sketch	character	view	yaw	where	picture	left	top	right	bottom	ax	ay	bx	by
+sketch	ls-face-01	front	0	download	LS-POSE-01-REF-INSPO (1).jpg	0.145	0.07	0.255	0.25	430	370	595	380
+sketch	ls-face-01-s	front	0	download	LS-POSE-01-REF-INSPO (1).jpg	0.145	0.07	0.255	0.25	430	370	595	380
+sketch	ls-face-01-d	front	3	download	LS-POSE-01-REF-INSPO (1).jpg	0.755	0.07	0.865	0.25	408	352	568	345
+sketch	ls-face-01-e	front	10	download	Gemini_Generated_Image_eecxkqeecxkqeecx (2).jpg	0.44	0.07	0.60	0.185	350	375	640	372
+sketch	ls-face-01-c	side	0	download	LS-POSE-01-REF-INSPO (1).jpg	0.47	0.13	0.58	0.31	606	305	585	550

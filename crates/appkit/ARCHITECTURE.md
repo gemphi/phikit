@@ -20,7 +20,7 @@ graph TB
     end
     subgraph src["src: beside the kit"]
         s_theme["theme<br/>PTheme · PLook"]
-        s_service["service<br/>PTable · PFolder · PBundle · PStore · PCall"]
+        s_service["service<br/>PTable · PFolder · PBundle · PStore · PCall · PRoom"]
         s_screen["screen<br/>the one place that names gpui"]
     end
     subgraph gpu["gpu: Zed's gpui"]

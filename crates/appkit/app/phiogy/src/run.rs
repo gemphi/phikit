@@ -35,7 +35,9 @@
 //! opens it with that person beside it.
 //!
 //! `--wheel -400` turns the wheel that far over the modal that is
-//! open, or over the window's middle.
+//! open, or over the window's middle. `--item` and a path opens that
+//! file of the library as a press on its tile does: a model in the 3D
+//! view, a couch of Once City with its variants.
 //!
 //! `--view 0` opens it on the first picture posted in its room, in the
 //! viewer, and `--tool zoom` has a tool of the viewer pressed, by its
@@ -159,11 +161,21 @@ pub fn run(word: &[String]) {
         true => Phiogy::server("server.site"),
         false => Phiogy::source(),
     };
-    let site = Site::first(phiora.as_ref(), own.get("key"), &named.unwrap_or_else(source));
+    // Read over the network on a phone, so the system is answered the
+    // while (`phone::meanwhile`).
+    let path = named.unwrap_or_else(source);
     // What the person keeps is in their own folder and, where Phiora
     // gave the site, on Phiora too; asked to forget, it is nowhere.
     let keep = !has("--forget");
     let store = PStore::user(own.get("folder")).filter(|_| keep);
+    // The site is asked for as the person Phiora knew last (the session
+    // kept in their folder): a members' app gives itself only to people
+    // who are in.
+    let phiora = phiora.map(|mut phiora| {
+        phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
+        phiora
+    });
+    let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
     let kept = Kept::open(store, phiora.filter(|_| keep && site.asked.as_ref().is_some_and(|(_, gave)| *gave)));
     let row = |flag: &str, token: &str| given(word, flag).last().map(|value| format!("size\t{token}\t{value}\n")).unwrap_or_default();
     let look = Rc::new(Phiogy::look(&(row("--width", screen::WIDTH) + &row("--height", screen::HEIGHT))));
@@ -251,11 +263,24 @@ pub fn run(word: &[String]) {
     app.desk().view.set(view);
     *app.desk().now.album.borrow_mut() = app.desk().shot();
     let viewed = view.map(|_| PDeed::Open(crate::part::VIEW.to_string()));
-    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed);
+    // A machine not yet set up for work sync is taken through it as the window opens, every time, until it is.
+    // Nobody browses as a guest: one who is not signed in meets the sign-in first, which then takes them there.
+    let (kept, guest) = (!has("--forget"), app.desk().kept.guest());
+    let asked = kept && app.desk().kept.at.is_some();
+    // One signed in by any way (the sign-in page, `--demo`, `--signin`) joins it, no code: an administrator connects it.
+    #[cfg(not(target_family = "wasm"))]
+    if asked {
+        _ = app.desk().work.join(&app.desk().kept, text.get("work.notice"));
+    }
+    let welcome = (kept && guest).then(|| PDeed::Open(crate::part::signin::SIGNIN.to_string())).or_else(|| (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())));
+    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(welcome);
     deed.for_each(|deed| _ = stage.window.apply(&deed));
     // A tool is told to the viewer as a word: the stage does what was
     // wished for after an event, and what that wished for after another.
     app.desk().wish.borrow_mut().extend(given(word, "--tool").into_iter().map(PDeed::Tell));
+    // A file of the library opened as a press on its tile opens it.
+    #[cfg(not(target_family = "wasm"))]
+    given(word, "--item").iter().for_each(|path| crate::part::library::source(app.desk()).set("ui/item", &format!("dir:{path}")));
     (0..2).for_each(|_| _ = stage.send(&appkit::pui::core::PEvent::KeyUp(' ')));
     // A room opened searched, with its pinned listed, with a person
     // beside it; and keys typed into whichever field has them.

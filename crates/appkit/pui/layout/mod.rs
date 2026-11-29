@@ -6,12 +6,14 @@
 
 mod scroll;
 mod section;
+mod split;
 mod stack;
 mod three;
 mod wrap;
 
 pub use scroll::PScroll;
-pub use section::{PDry, ground, section};
+pub use split::{GRIP, PSide, PSplit};
+pub use section::{PDry, ground, section, section_toned};
 pub use stack::{BARE, PDrawn, PGrouped, SPACE, bare, level, stack, tabbed};
 pub use three::{PRun, places};
 pub use wrap::{fold, wrap};

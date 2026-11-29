@@ -137,7 +137,34 @@ def main():
         write(text, 'doc', 'logo', name + '.svg')
     chosen = '-'.join(word['mark'])
     write(made[chosen], 'asset', 'icon', NAME + '.svg')
-    write(sheet([NAME]), 'doc', 'logo.html')
+    # Other marks: the same p, its chin (the bottom right of the bowl)
+    # rounder by less, one for each `chin` row, shown beside the mark.
+    file = lambda *name: '-'.join((NAME,) + name).replace('.', '-')
+    draw = lambda low, cut=None: shape.mark({**size, 'p.corner.low': low}, corner[word['mark'][-1]], cut)
+    other = [name for name in size if name.split('.')[0] == 'chin']
+    for name in other:
+        chin = draw(size[name])
+        write(picture(['<path fill-rule="evenodd" d="%s"/>' % shape.path(chin[0], number)], chin[1], size['room'], NAME), 'asset', 'icon', file(name) + '.svg')
+    # The mark `inside` names, its bowl cut each other way the inside
+    # table has: rows of one name are the parts of one way.
+    base, way, unit = word['inside'][0], {}, None
+    for line in io.open(os.path.join(HERE, 'data', 'logo-inside.tsv'), encoding='utf-8').read().splitlines():
+        cell = [part.strip() for part in line.split('\t')]
+        if not line.strip() or line.startswith('#'):
+            continue
+        if cell[0] == 'unit':
+            unit = measure[cell[1]]
+            continue
+        way.setdefault(cell[0], []).append(cell[1:])
+    flat = lambda mark: ([shape.flat(one, size['p.fine']) for one in mark[0]], mark[1])
+    seen = {base: flat(draw(size[base]))}
+    for name, part in way.items():
+        cut = draw(size[base], shape.inside(size, part, unit))
+        write(picture(['<path fill-rule="evenodd" d="%s"/>' % shape.path(cut[0], number)], cut[1], size['room'], NAME), 'asset', 'icon', file(base, name) + '.svg')
+        seen[name] = flat(cut)
+    # The ways side by side, as the corner options are (doc/logo-inside.png).
+    option.sheet(seen, word, HERE, font, os.path.join(HERE, 'doc', 'logo-inside.png'))
+    write(sheet([NAME] + [file(name) for name in other] + [file(base, name) for name in way]), 'doc', 'logo.html')
     # The mark's two bars alone, as an icon: what a message is marked
     # with, in the place of a star with a plus.
     bars, _ = ring[word['mark'][-1]]

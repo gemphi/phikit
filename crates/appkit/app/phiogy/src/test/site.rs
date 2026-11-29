@@ -78,3 +78,17 @@ fn a_host_is_as_discord_shows_a_server_its_categories_its_channels_and_their_sub
     // A host of no category stands in one group: no heading at all.
     assert!(opal.plate.iter().all(|plate| plate.head.is_empty()));
 }
+
+#[test]
+fn a_file_of_the_server_kept_near_is_read_from_its_copy_without_the_network() {
+    // An address nobody answers: only its copy can give it.
+    let address = "https://phiogy.invalid/data/near.json";
+    let copy = crate::site::near::copy(address);
+    std::fs::create_dir_all(copy.parent().expect("a folder")).expect("made");
+    std::fs::write(&copy, "{\"kept\":1}").expect("kept");
+    assert_eq!(crate::site::near::read(address, "").as_deref(), Some("{\"kept\":1}"));
+    // Nothing kept and nobody answering is nothing, and nothing is kept.
+    let gone = "https://phiogy.invalid/data/none.json";
+    assert_eq!(crate::site::near::read(gone, ""), None);
+    assert!(!crate::site::near::copy(gone).exists());
+}

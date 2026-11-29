@@ -156,7 +156,7 @@ impl PState for Ui {
 pub fn source(desk: &Desk) -> Rc<PListed> {
     let attribute = Rc::new(Attribute::new(desk.choice.clone()));
     let ui = Rc::new(Ui { memory: desk.shelf.clone(), wish: desk.wish.clone(), library: desk.library.clone(), set: desk.text.get("set.word").to_string(), desk: desk.clone() });
-    let list = row::List { library: desk.library.clone(), text: desk.text.clone(), shade: desk.shade.clone(), attribute: attribute.clone(), ui: desk.shelf.clone() };
+    let list = row::List { library: desk.library.clone(), text: desk.text.clone(), shade: desk.shade.clone(), attribute: attribute.clone(), ui: desk.shelf.clone(), kept: desk.kept.clone() };
     let rows = move |name: &str| list.rows(name);
     let tune = Rc::new(Tune { attribute: attribute.clone(), library: desk.library.clone() });
     let state: Vec<(String, Rc<dyn PState>)> = vec![("ui".to_string(), ui), ("look".to_string(), tune), ("note".to_string(), attribute)];

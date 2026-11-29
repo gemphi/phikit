@@ -18,6 +18,8 @@ pub(super) fn read(desk: &Desk, text: &PTable) -> Vec<String> {
         std::iter::once(head).chain(room).collect::<Vec<_>>()
     });
     let room = desk.room();
+    // The room as its people share it, heard now: what is read once is not left to the watching thread.
+    desk.kept.listen(&desk.store());
     // Each message, and under it the marks it holds (a like, and how many gave it).
     let said = desk.said().into_iter().flat_map(|one| {
         let line = text.fill("read.said", "room", &room).replace("{by}", &one.by).replace("{at}", &one.at).replace("{text}", &one.text);

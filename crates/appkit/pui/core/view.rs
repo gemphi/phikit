@@ -49,11 +49,38 @@ pub trait PView: PDraw {
         false
     }
 
+    /// A menu it floats beside one of its controls: drawn by the stage
+    /// last, over everything and past its own rectangle, as the web's
+    /// More opens. The control, in the window, and the rows; none while
+    /// it floats none.
+    fn float(&self) -> Option<(PRect, Vec<crate::pui::block::PItem>)> {
+        None
+    }
+
+    /// The row of its floating menu that was picked, by its place in the
+    /// rows; none when a press elsewhere or Escape put it away. `true`
+    /// when that changed something.
+    fn floated(&mut self, _row: Option<usize>) -> bool {
+        false
+    }
+
     /// Where a press on it does something, in the window: the pointer
     /// is a hand there. A view that says nothing has the pointer as it
     /// is everywhere.
     fn hand(&self) -> Vec<PRect> {
         Vec::new()
+    }
+
+    /// Where it is resized from, in the window: the edges between its
+    /// columns (`PSplit`), where the pointer is the resize cursor.
+    fn edge(&self) -> Vec<PRect> {
+        Vec::new()
+    }
+
+    /// Whether it holds the pointer: a drag it began on a press. While
+    /// it does, every move and the let-go come to it, wherever they are.
+    fn holds(&self) -> bool {
+        false
     }
 
     /// The views it holds, the lowest first: a later one is drawn over an

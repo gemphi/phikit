@@ -7,6 +7,8 @@
 name	Guest
 mail	not signed in
 modal	profile
+# The user's button opens the account, where they sign in and out.
+press	account
 about	About
 appearance	Appearance
 # What can be preferred of how Phiogy appears, under the looks: each

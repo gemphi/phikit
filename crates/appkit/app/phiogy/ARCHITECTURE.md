@@ -359,25 +359,23 @@ flowchart LR
   subgraph window["The window (parts)"]
     room["room: say, like, reply"]
     hosts["hosts: make, publish, join"]
-    friends["friends: ask, accept, remove"]
     draw["drawers: publish a club, a PFT"]
   end
-  desk["Desk (part/*.rs)\nsay, give, follow, bind,\ncreate_with, adopt, publish_host"]
+  desk["Desk (part/*.rs)\nsay, give, pin,\ncreate_with, adopt, publish_host"]
   subgraph one["records.rs: one match"]
     ask["Ask: Has | Get | Set(payload)"]
     act["Records::act(kind, key, ask)"]
     reply["Reply: Has(bool) | Got(record) | Done(Made | Changed | Same)"]
   end
-  kept["Kept (kept.rs)\nthe person's documents, who they are,\nsend() in order on a thread,\nheard() what others said"]
+  kept["Kept (kept.rs, kept/room.rs)\nthe person's documents, who they are,\nsay, give, pin in order on a thread,\nheard() the room as its people share it"]
   verb["phiora.rs\nVerb: Get | Put | Post | Patch | Delete"]
-  server[("Phiora\n/tree (where, limit), /tree/item,\n/state, /auth, /me")]
+  server[("Phiora\n/room, /host (their people only),\n/tree, /tree/item, /state, /auth, /me")]
   room --> desk
   hosts --> desk
-  friends --> desk
   draw --> desk
   desk -->|has, get, set| act
   ask --> act --> reply
-  desk -->|send, heard| kept
+  desk -->|say, give, pin, heard| kept
   act --> verb
   kept --> verb
   verb --> server
@@ -394,25 +392,31 @@ The three words and what they do:
 `set` sends only the fields that differ, so the same payload again is
 `Same` and nothing is sent. Who may change a record is Phiora's to say (its
 maker, the person it names in `userId`, an editor); a guest is refused, and
-`Kept::records()` says so before it asks. Where what is said or liked must
-not hold the window up, `Kept::send(kind, key, payload)` does the same `set`
-on the thread that keeps the person's changes in order.
+`Kept::records()` says so before it asks.
 
-The kinds now, each by its name key:
+The kinds the window writes as records, each by its name key:
 
 | Kind | Name key | Payload | Written by | Read by |
 |---|---|---|---|---|
 | `club` | `club_<name>` | name, ticker, supply, tagline | the publish drawer, `--make` | Phiegg's web |
 | `profilePft` | `pft_<club>_<number>` | name, number, `clubId`, traits | the publish drawer, `--make` | Phiegg's web |
-| `host` | the host's id (`m...`) | name, genre, icon, rooms | Create a host | the Hosts page of others (Join) |
-| `message` | the message's id (`m<moment>`) | room, text, reply, author's name | Send | everyone in the room, every 4 seconds |
-| `bond` | `<from>><to>` | from, to, `userId` (the one asked), state | Add friend, Accept, Remove | both of them |
-| `mark` | `mk:<me>:<room>:<message>:<icon>` | room, message, icon, on or off | Like | everyone in the room |
-| `follow` | `fl:<me>><them>` | from, to, on or off | Follow | nobody yet |
 
-What the window asks of Phiora is narrowed there: `GET /tree?kind=...&where=
-field:value&limit=N` returns the last N rows that match (a room, the
-requests that name the person, one record by its key), not every record.
+A room is not records asked for by kind: it is shared by its people, and
+Phiora answers only them (`puikit/app/phiora-server/src/room.mjs`, the same
+room the web's pages read). What to ask and how to read the answer is
+appkit's, for every app (`PRoom`, `appkit/src/service/room.rs`, its words
+`appkit/src/data/room.tsv`); `kept/room.rs` only asks this window's Phiora:
+
+| What | Asked of | Written by | Read by |
+|---|---|---|---|
+| a room: its messages, marks, pins and who wrote | `GET /room/<app>/<room>` | - | the room's people, every 4 seconds (`watch`) |
+| saying something | `POST /room/<app>/<room>` | Send | the room's people, on the web too |
+| a mark, a pin | `POST /room/<app>/<room>/mark`, `/pin` | Like, Pin | the room's people |
+| a host made; the hosts somebody made that the person is in | `POST /host/<app>`, `GET /host/<app>` | Create a host | the people let into it by an invite (made on the web) |
+
+The window's people are the site's, who have no account, so friends and
+follows stay the person's own documents, as on the web for those people.
+Every path and name is appkit's `data/room.tsv`.
 
 Where the window finds Phiora, today: the place is `--phiora`, else the
 system's `PHI_API`, else the app's own row (`data/app.tsv`, `server.phiora`);

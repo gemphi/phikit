@@ -75,6 +75,25 @@ impl Desk {
     }
 
     /// The host a room is a room of: its id and what it is called.
+    /// Phiegg's records of a host and of its club, where the book has
+    /// them (`data/aside.tsv`'s `host` row: the kind, the field naming
+    /// its club, the club's kind).
+    pub fn host_record(&self, venue: &Venue) -> (Option<super::search::Found>, Option<super::search::Found>) {
+        let book = self.book();
+        let row = data::row(data::ASIDE).into_iter().find(|row| row.first() == Some(&"host")).map(|row| row[1..].to_vec());
+        let Some(row) = row.filter(|row| row.len() >= 3) else { return (None, None) };
+        let host = book.record(row[0], &book.key(row[0], &venue.id)).cloned();
+        let club = host.as_ref().and_then(|host| super::search::values(host.row.get(row[1])).into_iter().next()).and_then(|id| book.record(row[2], &id).or_else(|| book.named(&id)).cloned());
+        (host, club)
+    }
+
+    /// A host's picture: its record's own, else its club's; none where
+    /// the book has neither.
+    pub fn host_picture(&self, venue: &Venue) -> String {
+        let (host, club) = self.host_record(venue);
+        [host, club].into_iter().flatten().map(|found| found.picture).find(|picture| !picture.is_empty()).unwrap_or_default()
+    }
+
     pub fn host_of(&self, room: &str) -> Option<(String, String)> {
         let made = self.made();
         let host = self.site.venue.iter().chain(&made).find(|venue| venue.plate.iter().any(|plate| plate.id == room));
@@ -178,27 +197,41 @@ impl Desk {
         self.kept.put(MADE, &self.site.app, Value::Array(kept));
     }
 
-    /// Publish a host just made on Phiora, as Phiegg's own hosts are, so
-    /// others can see it and join it. What Phiora said, or why it could
-    /// not (a guest cannot publish).
-    pub fn publish_host(&self, id: &str, name: &str, template: &Template) -> String {
-        let rooms: Vec<Value> = template.room.iter().map(|(label, under, voice)| json!({ "label": label, "under": under, "voice": voice })).collect();
-        let payload = json!({ "name": name.trim(), "genre": template.label, "icon": template.icon, "members": 1, "online": 1, "rooms": rooms });
-        match self.kept.records().and_then(|records| records.set("host", id, payload)) {
-            Ok(set) => set.said("host", id),
+    /// Make a host just made on Phiora too (its menu group and rooms, as
+    /// the person's own document has them), so the people let into it
+    /// (by an invite, which the web's pages make) read its rooms with the
+    /// person, and the web's rail has it. What Phiora said, or why it
+    /// could not (a guest cannot).
+    pub fn publish_host(&self, id: &str, name: &str) -> String {
+        let key = PTable::read(data::SITE);
+        let made = self.kept.get(MADE).get(&self.site.app).and_then(Value::as_array).cloned().unwrap_or_default();
+        let host = made.into_iter().find(|one| one[key.get("group")][key.get("id")] == json!(id)).unwrap_or_default();
+        match self.kept.make_host(&self.site.app, &host) {
+            Ok(()) => crate::records::Done::Made(id.to_string()).said("host", name),
             Err(why) => why,
         }
     }
 
-    /// Ask Phiora for the hosts other people published, and keep them
-    /// for the hosts' page to list.
+    /// Ask Phiora for the hosts somebody made that the person is in (let
+    /// in by an invite, or made in another window or a web page), and
+    /// keep them for the hosts' page to list.
     pub fn refresh_published(&self) {
-        let word = PTable::read(data::MAKE);
-        let me = self.kept.me();
-        let mine = me[self.kept.word("me.id")].as_str().unwrap_or_default().to_string();
-        let tree = self.kept.read(&word.fill("list", "kind", "host")).and_then(|text| serde_json::from_str::<Value>(&text).ok());
-        let rows = tree.iter().filter_map(|tree| tree[word.get("answer.sources")].as_array()).flatten().filter(|source| source[word.get("answer.kind")] == "host").filter_map(|source| source[word.get("answer.rows")].as_array()).flatten();
-        let list: Vec<Value> = rows.filter(|row| row["ref"].is_string() && row["rooms"].is_array() && row["ownerId"].as_str().is_some_and(|owner| owner != mine)).map(|row| json!({ "ref": row["ref"], "name": row["name"], "icon": row["icon"], "members": row["members"], "online": row["online"], "rooms": row["rooms"] })).collect();
+        let key = PTable::read(data::SITE);
+        let word = |name: &str| key.get(name).to_string();
+        let text = |value: &Value| value.as_str().unwrap_or_default().to_string();
+        let made = self.kept.made_hosts(&self.site.app);
+        let list: Vec<Value> = made.iter().map(|one| {
+            let group = &one[word("group")];
+            // Its rooms under their headings, as the menu group has them; a voice room is one its rooms say is.
+            let rooms: Vec<Value> = group[word("item")].as_array().into_iter().flatten().flat_map(|head| {
+                let under = text(&head[word("label")]);
+                head[word("item")].as_array().cloned().unwrap_or_default().into_iter().map(move |room| (under.clone(), room))
+            }).map(|(under, room)| {
+                let voice = one[word("room")][text(&room[word("id")])][word("kind")] == json!(word("voice"));
+                json!({ "label": room[word("label")], "under": under, "voice": voice })
+            }).collect();
+            json!({ "ref": one[word("id")], "name": group[word("label")], "icon": group[word("icon")], "members": 1, "online": 1, "rooms": rooms })
+        }).collect();
         self.shelf.set(PUBLISHED, &Value::Array(list).to_string());
     }
 

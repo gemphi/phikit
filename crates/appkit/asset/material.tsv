@@ -20,5 +20,17 @@ leather	grain	#6c3a1f	#6c3a1f	0.6	0	7	0.8
 chrome	plain	#e3e6ea	#e3e6ea	0.06	1	1	0
 quilted	quilt	#f2efe9	#c9c3b8	0.5	0	4	1.6
 channel	channel	#2f4f6f	#2f4f6f	0.8	0	6	1.2
-walnut	wood	#6c4628	#3f2817	0.55	0	1.5	0.1
+walnut	wood	#6c4628	#553621	0.55	0	11	0.08
 terrazzo	speckle	#e8e2d6	#c46a4a	0.4	0	9	0
+# For furniture, as Once City's couches wear them (28 November 2026):
+# a soft nappa leather, its grain fine for a seat's size; velvet's soft
+# pile, a bouclé of little loops, linen's fine weave, a lacquer's gloss,
+# brushed brass and bright gilt, and pale oak.
+nappa	grain	#6c3a1f	#6c3a1f	0.45	0	24	0.3
+velvet	plain	#5c0816	#5c0816	0.92	0	1	0
+boucle	weave	#efe9df	#e2dbcf	0.95	0	70	0.9
+linen	canvas	#d8cfc0	#cdc3b2	0.85	0	110	0.5
+lacquer	plain	#1f1d22	#1f1d22	0.16	0	1	0
+brass	brushed	#c49a4a	#c49a4a	0.32	1	6	0.15
+gilt	plain	#d8b35c	#d8b35c	0.24	1	1	0
+oak	wood	#c9a476	#b08d62	0.6	0	11	0.08

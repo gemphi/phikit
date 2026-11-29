@@ -16,8 +16,8 @@ pub(super) fn own(desk: &Desk, word: &[String]) {
     for name in given(word, "--host") {
         let made = desk.made().iter().any(|venue| venue.label == name.trim());
         // Made, and published on Phiora where the person is signed in, so others can join it; what Phiora said is said.
-        if let Some((id, template)) = template.filter(|_| !made).and_then(|template| desk.create_with(&name, template).map(|(id, _)| (id, template))) {
-            println!("{}", desk.publish_host(&id, &name, template));
+        if let Some((id, _)) = template.filter(|_| !made).and_then(|template| desk.create_with(&name, template)) {
+            println!("{}", desk.publish_host(&id, &name));
         }
     }
     // `--bond u_ines=sent` says how the person stands with somebody (`sent` asks, `with` accepts or befriends,

@@ -13,8 +13,9 @@
 //! When a room was opened, and which are starred, are documents of the
 //! person's own (`data/keep.tsv`).
 
-use appkit::pui::block::PBand;
+use appkit::pui::block::{PBand, PBanner};
 use appkit::pui::core::{PPaint, PPoint, PRect};
+use appkit::pui::window::PDeed;
 use appkit::service::PTable;
 use appkit::pui::state::{PState, flag};
 
@@ -134,9 +135,52 @@ impl Desk {
 }
 
 impl super::Guide {
-    /// How high the tabs over the rows are: a row and a little under it.
+    /// How high what stands over the rows is: the banner, as it was last
+    /// drawn, then the tabs, a row and a little under it.
     pub(super) fn head(&self) -> f32 {
-        self.desk.size(LINE) + self.desk.size(GAP) * 1.25
+        self.banner.get() + self.desk.size(LINE) + self.desk.size(GAP) * 1.25
+    }
+
+    /// The host whose room is open, by its picture and its name, for the
+    /// banner at the top; none for a place that is no host, or a host the
+    /// book has no picture of.
+    fn shown(&self) -> Option<(String, String, String)> {
+        let open = self.desk.open.borrow().clone();
+        let (id, _) = self.desk.host_of(&open)?;
+        let venue = self.desk.site.venue.iter().find(|venue| venue.id == id)?;
+        Some((self.desk.host_picture(venue), venue.label.clone(), id)).filter(|(picture, ..)| !picture.is_empty())
+    }
+
+    /// Draw the open host's banner at the top, with its name; how high it
+    /// stands (none without one), which the rows then stand under.
+    pub(super) fn banner(&self, paint: &mut dyn PPaint, origin: PPoint) -> f32 {
+        let high = self.shown().map_or(0.0, |(picture, label, _)| (picture.as_str(), label.as_str()).banner(paint, PRect { origin, size: self.frame.size }).size.height);
+        // A little room under it, before the tabs.
+        let high = match high > 0.0 {
+            true => high + paint.size(GAP) / 2.0,
+            false => 0.0,
+        };
+        self.banner.set(high);
+        high
+    }
+
+    /// A press on the banner opens its host's own page, as a press on it
+    /// among the hosts does. `false` where it was not on the banner.
+    pub(super) fn press_banner(&self, at: PPoint) -> bool {
+        match (at.y < self.banner.get(), self.shown()) {
+            (true, Some((.., id))) => {
+                self.desk.shelf.set(super::super::venue::OPEN, &id);
+                self.desk.wish.borrow_mut().push(PDeed::Open(super::super::venue::HOST.to_string()));
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// Whether the banner stands for the host's name, which then is not
+    /// said again over its rooms.
+    pub(super) fn named(&self) -> bool {
+        self.banner.get() > 0.0
     }
 
     /// Draw the tabs, the kit's group of pills, from a place: where

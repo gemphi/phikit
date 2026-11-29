@@ -60,6 +60,8 @@ guide.none	No rooms
 look.light	Light
 look.dark	Dark
 look.glass	Glass
+look.jingle	Jingle
+look.muse	Muse
 look.frost	Glass Light
 look.liquid	Liquid Glass
 look.liquid-dark	Liquid Glass Dark
@@ -203,6 +205,8 @@ stream.none	Nothing was said here yet.
 stream.today	Today
 stream.hour	%H:%M
 stream.write	Message {room}
+stream.thread	Answer {thread}
+stream.close	Close the thread
 stream.answer	Replying to {name}
 stream.find	Search {room}
 stream.unfound	No message here holds that
@@ -340,6 +344,7 @@ person.following	Following
 person.mute	Mute
 person.unmute	Unmute
 person.since	Member since
+person.phiora	On Phiora
 number.thousand	{n}k
 number.million	{n}M
 person.linked	Linked
@@ -394,6 +399,7 @@ room.post	Post a picture
 room.unanswer	Answer nobody
 room.find	Search this room
 room.pins	Pinned messages
+room.more	More
 stream.reply	{name}: {text}
 room.undrawn	This page has a block this window does not draw yet: {kind}
 # A thing's page: its other colours, and liking it.
@@ -465,6 +471,8 @@ viewport.reset	Reset the view
 viewport.four	Four views
 viewport.wire	Wireframe
 viewport.save	Save as USDZ
+viewport.picture	Save as a picture
+variant.of	{name}, {number} of {count}
 view3d.main	Perspective
 view3d.top	Top
 view3d.front	Front
@@ -552,6 +560,29 @@ material.quilted	Quilted
 material.channel	Channel
 material.walnut	Walnut
 material.terrazzo	Terrazzo
+material.nappa	Nappa leather
+material.velvet	Velvet
+material.boucle	Bouclé
+material.linen	Linen
+material.lacquer	Lacquer
+material.brass	Brass
+material.gilt	Gilt
+material.oak	Oak
+couch.name	Couch
+couch.family	Family
+couch.seats	Seats
+couch.size	Size
+couch.seatHeight	Seat height
+couch.variant	Variant
+couch.frame	Frame
+couch.cushion	Cushion
+couch.pillow	Back cushion
+couch.trim	Trim
+couch.velvet	Upholstery
+couch.button	Buttons
+couch.from	Kept on
+couch.phiora	Phiora
+couch.file	Phiegg's files
 item.paint	Colour
 item.finish	Finish
 item.attribute	Attributes
@@ -617,7 +648,54 @@ newpft.clubs	In which club
 publish.name	Give it a name first.
 publish.number	The number must be a whole number, 0 or more.
 publish.club	Choose the club first.
-host.byothers	Published by people
+host.byothers	Hosts you were let into
 host.published	Published on Phiora, so others can see it and join it.
 host.local	Kept for you only
 host.adopted	joined {name}, with {rooms} rooms
+# Work sync: the steps (data/filter.tsv says which lines are at which), the buttons, what is known.
+work.title	Work sync
+work.code	Invitation code from your administrator
+work.know	Your machine
+work.next	Next
+work.back	Back
+work.consent	I consent
+work.start	Join the team's server
+work.withdraw	Withdraw my consent
+work.fact.person	Person
+work.fact.machine	Machine
+work.fact.folders	Synced folders
+work.fact.seen	Seen by
+work.fact.seen.value	Administrators
+work.fact.state	State
+work.fact.last	Last sync
+work.fact.waiting	Files waiting
+work.state.syncing	Syncing
+work.state.idle	Up to date
+work.state.paused	Waiting for an administrator to connect it
+work.notice	This machine's Documents, Downloads and Videos are synced to your team's server, where your administrators can read them. An administrator connects it; you do not need to do anything.
+work.state.error	Not syncing
+work.state.revoked	Taken off by an administrator
+work.state.off	Not set up
+work.never	Not yet
+work.ago	{n} min ago
+work.now	Just now
+work.say.0.1	Work was lost last week because syncing was left to each person to remember.
+work.say.0.2	From now on nobody has to remember: once this is set up, this machine syncs your work folders by itself, in the background.
+work.say.0.3	It takes four short steps. Nothing is copied until you have consented and confirmed.
+work.say.1.1	This is a work machine. Only the folders the administrators choose are synced: at first, Videos and Downloads.
+work.say.1.2	Every file in them, and every later version of it, is copied to the team's server. Administrators can see the folder names, the files and their history, and can download them.
+work.say.1.3	Nothing outside those folders is read.
+work.say.1.4	Administrators, not you, start, pause and force a sync. You can withdraw your consent here at any time: syncing then stops and the administrators are told.
+work.say.2.1	Enter the invitation code your administrator gave you.
+work.say.2.2	By pressing I consent you say you understand what is synced and who can see it, and that you agree to this work machine syncing those folders to the team's server.
+work.say.3.1	Please confirm. Syncing starts the moment you press Start syncing, and goes on by itself.
+work.say.4.1	This machine's Documents, Downloads and Videos sync to your team's server by themselves once an administrator connects it, and your administrators can read them. You do not need to do anything.
+work.error.code	Enter the invitation code first.
+work.error.reach	The server could not be reached.
+# The sign-in page.
+signin.title	Sign in to Phiogy
+signin.why	Phiogy is for the team. Sign in with your handle and password, or make an account.
+signin.name	Your name (to make an account)
+signin.make	Make an account
+signin.test	Test members
+signin.refused	That did not work.

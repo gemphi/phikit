@@ -29,6 +29,8 @@ size	section.bare	0
 # No glass: the window is opaque and its panes stand on its ground. A
 # look that is glass says otherwise (data/look.tsv).
 size	window.glass	0
+# A look that lays one sweep of colours under the whole window turns this on (appkit light::ground).
+size	window.sweep	0
 size	glass.blur	0
 size	window.width	1040
 size	window.height	720

@@ -89,15 +89,16 @@ pub fn read(people: &Value, key: &PTable) -> Vec<Member> {
         own.into_iter().filter(|own| !own.iter().any(|known| known == space)).for_each(|own| own.push(space.to_string()));
     };
     // The rooms that name them, then the spaces that list them.
-    let room = people.get(key.get("room")).and_then(Value::as_object).cloned().unwrap_or_default();
-    for room in room.values() {
+    // Borrowed, not copied: the rooms' file is large.
+    let room = people.get(key.get("room")).and_then(Value::as_object);
+    for room in room.into_iter().flat_map(|room| room.values()) {
         let space = text(room, "space");
-        let named = list(room, "member");
+        let named = room.get(key.get("member")).and_then(Value::as_array).map(Vec::as_slice).unwrap_or_default();
         let inside = named.iter().filter_map(Value::as_str).filter_map(|id| place.get(id)).filter(|_| !space.is_empty());
         inside.for_each(|index| join(*index, &space));
     }
-    let space = people.get(key.get("space")).and_then(Value::as_object).cloned().unwrap_or_default();
-    for (name, listed) in &space {
+    let space = people.get(key.get("space")).and_then(Value::as_object);
+    for (name, listed) in space.into_iter().flatten() {
         let inside = listed.as_array().into_iter().flatten().filter_map(Value::as_u64);
         inside.for_each(|index| join(index as usize, name));
     }

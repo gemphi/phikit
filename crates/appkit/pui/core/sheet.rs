@@ -36,6 +36,8 @@ pub enum PMark {
 
 /// What tells a sheet how large the picture of a name is, when it has it.
 pub type PKnown<'a> = &'a dyn Fn(&str) -> Option<PSize>;
+/// What tells a sheet the colour a picture has on the whole, when it has it.
+pub type PToned<'a> = &'a dyn Fn(&str, PFit) -> Option<PColor>;
 
 /// A painter that keeps what was drawn on it.
 pub struct PSheet<'a> {
@@ -44,6 +46,7 @@ pub struct PSheet<'a> {
     gauge: Option<&'a dyn Fn(&str) -> f32>,
     /// How large a picture is, when the screen has it.
     known: Option<PKnown<'a>>,
+    toned: Option<PToned<'a>>,
     /// What was drawn, the first mark the lowest.
     pub mark: Vec<PMark>,
     /// Where a press acts, as the kit's blocks said while drawn, each cut
@@ -56,17 +59,23 @@ pub struct PSheet<'a> {
 impl<'a> PSheet<'a> {
     /// An empty sheet in that theme. Text is measured by counting.
     pub fn new(theme: &'a dyn PTheme) -> PSheet<'a> {
-        PSheet { theme, gauge: None, known: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new() }
+        PSheet { theme, gauge: None, known: None, toned: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new() }
     }
 
     /// An empty sheet whose text is measured by the screen it is for.
     pub fn gauged(theme: &'a dyn PTheme, gauge: &'a dyn Fn(&str) -> f32) -> PSheet<'a> {
-        PSheet { theme, gauge: Some(gauge), known: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new() }
+        PSheet { theme, gauge: Some(gauge), known: None, toned: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new() }
     }
 
     /// The same sheet, told how large each picture is by what has them.
     pub fn sized(mut self, known: PKnown<'a>) -> PSheet<'a> {
         self.known = Some(known);
+        self
+    }
+
+    /// The same sheet, told the colour of each picture by what has them.
+    pub fn toned(mut self, toned: PToned<'a>) -> PSheet<'a> {
+        self.toned = Some(toned);
         self
     }
 
@@ -128,6 +137,21 @@ impl PPaint for PSheet<'_> {
         self.mark.push(PMark::Blend { rect, radius, from, to, turn, stop });
     }
 
+    /// One blend from each colour to the next over its share of the
+    /// width, all the way (stops 0 and 1), so the shares meet unbroken.
+    fn sweep(&mut self, rect: PRect, colours: &[PColor]) {
+        let steps = colours.len().saturating_sub(1).max(1) as f32;
+        let wide = rect.size.width / steps;
+        colours.windows(2).enumerate().for_each(|(at, pair)| {
+            let part = PRect::new(rect.origin.x + wide * at as f32, rect.origin.y, wide, rect.size.height);
+            self.mark.push(PMark::Blend { rect: part, radius: 0.0, from: pair[0], to: pair[1], turn: 90.0, stop: [0.0, 1.0] });
+        });
+        match colours {
+            [one] => self.fill(rect, *one),
+            _ => {}
+        }
+    }
+
     fn glass(&mut self, rect: PRect, radius: f32) {
         let glass = PGlass::of(self.theme);
         self.mark.extend(glass.map(|glass| PMark::Glass { rect, radius, glass }));
@@ -153,6 +177,10 @@ impl PPaint for PSheet<'_> {
 
     fn natural(&self, name: &str) -> Option<PSize> {
         self.known.and_then(|known| known(name))
+    }
+
+    fn tone(&self, name: &str, fit: PFit) -> Option<PColor> {
+        self.toned.and_then(|toned| toned(name, fit))
     }
 
     fn clip(&mut self, rect: PRect) {

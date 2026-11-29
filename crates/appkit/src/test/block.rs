@@ -255,12 +255,18 @@ fn a_message_says_whom_it_answers_who_said_it_what_and_what_it_was_marked_with()
     let laid = Said("Good. Show it.", "Tavi: the mark", false).say(&mut sheet, PRect::new(0.0, 0.0, 400.0, 0.0));
     // What it answers is a line over it; its own head begins under that.
     assert_eq!((laid.quote.map(|rect| rect.origin.y), laid.head), (Some(0.0), line));
-    assert_eq!(sheet.text_list(), ["Tavi: the mark", "Lora Vale", "Today - 09:02", "Good. Show it.", "2"]);
-    // Its face at the left of its head, its picture under its words, its mark under that.
-    assert_eq!(laid.face, Some(PRect::new(0.0, line, 36.0, 36.0)));
-    assert_eq!(laid.image, [PRect::new(36.0 + gap / 2.0, line * 3.0 + gap / 4.0, 200.0, 100.0)]);
+    // As the web draws one (28 November 2026): who at its head, when at its foot.
+    assert_eq!(sheet.text_list(), ["Tavi: the mark", "Lora Vale", "Good. Show it.", "2", "Today - 09:02"]);
+    // Its face on a square ground half a gap larger at the left of its
+    // head, its words beside that, its picture under its words, its mark
+    // under that, and under all its foot, as wide as its words.
+    assert_eq!(laid.face, Some(PRect::new(gap / 4.0, line + gap / 4.0, 36.0, 36.0)));
+    let left = 36.0 + gap;
+    assert_eq!(laid.image, [PRect::new(left, line * 3.0 + gap / 4.0, 200.0, 100.0)]);
     assert_eq!(laid.mark.len(), 1);
-    assert_eq!(laid.end, line * 3.0 + 100.0 + gap / 2.0 + line + gap);
+    let foot = line * 4.0 + 100.0 + gap * 1.5;
+    assert_eq!(laid.foot, PRect::new(left, foot, 400.0 - left, line + gap / 2.0));
+    assert_eq!(laid.end, foot + line + gap);
     // One that goes on from the one before has no head: no face, no name.
     let mut on = PSheet::new(&look);
     let follows = Said("And more.", "", true).say(&mut on, PRect::new(0.0, 0.0, 400.0, 0.0));

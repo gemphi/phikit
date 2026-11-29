@@ -1,0 +1,68 @@
+# The sync of a work machine: Phiogy copies the folders the administrators
+# chose, by itself, to the team's server (puikit: phiora-server/src/machine.mjs).
+# Nobody syncs by hand; a person is taken through the steps once (the Work sync
+# drawer, part/work.rs), consents and confirms, and then it runs.
+#
+# Where the person's own files are: the first of these settings that is set.
+home	USERPROFILE
+home	HOME
+# What a person's choices keep: the machine's id and the key it asks with, and
+# the server and the person they are for (a key of another server, or of
+# somebody else, is not this machine's now: it joins again).
+keep.id	work.id
+keep.key	work.key
+keep.at	work.at
+keep.who	work.who
+# Seconds between a machine's beats, seconds between its scans of the folders,
+# files named in one ask, the most bytes of one file (the server's own limit is
+# the same), milliseconds waited to reach the server and for the answer to one
+# file, the most files a scan lists, and the status of an answer that is one
+# and of one that says the machine is not known.
+beat	30
+scan	300
+batch	400
+largest	2147483648
+wait	4000
+answer	120000
+most	20000
+fine	200
+refused	401
+# The system's own folders, by the name the server gives them and the id
+# Windows knows them by: a Documents kept in OneDrive is found where it is,
+# not as the empty folder of that name in the person's own (scan.rs).
+known	Desktop	B4BFCC3A-DB2C-424C-B029-7FE99A87C641
+known	Documents	FDD39AD0-238F-46AF-ADB4-6C85480369C7
+known	Downloads	374DE290-123F-4565-9164-39C4925E467B
+known	Pictures	33E28130-4E1E-4676-835A-98395C3BC3BB
+known	Videos	18989B1D-99B5-455B-841C-AB7C74E4DDFC
+known	Music	4BD8D571-6D19-48D3-BE97-422220080E43
+# Previews for the administrators (peek.rs): the longer side of the picture
+# of a file, in pixels, and how fine it is kept, of 100. While one of them is
+# watching, the server says how soon to beat again (`soon` in its answer).
+thumb.side	256
+thumb.quality	80
+# What is not synced: temporary files and what the system keeps (a name that
+# ends so, or begins so), and the folders of a profile that are not work.
+skip.end	.tmp
+skip.end	.part
+skip.end	.crdownload
+skip.end	thumbs.db
+skip.end	desktop.ini
+skip.begin	~$
+skip.folder	AppData
+# What the machine says when it cannot.
+error.reach	The server could not be reached.
+error.home	This machine has no folder of its own to look in.
+error.refused	This machine was taken off the server by an administrator.
+error.rejoin	The server no longer knew this machine, and it could not join again.
+# What it asks by, a line of the head each: {verb} {path} {speak} {host} {agent} {key} {type} {length}.
+ask	{verb} {path} {speak}
+ask	Host: {host}
+ask	User-Agent: {agent}
+ask	X-Machine-Key: {key}
+ask	Content-Type: {type}
+ask	Content-Length: {length}
+ask	Connection: close
+agent	Phiogy work sync
+json	application/json
+file	application/octet-stream

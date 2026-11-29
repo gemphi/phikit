@@ -1,0 +1,126 @@
+# Once City's couches as Phiora keeps them: each couch a record of kind
+# `couch`, its attributes the thing's (its name, its family, its seats,
+# its model, how large it is), and eight records of kind `couchVariant`
+# each, what its parts are made of. The user, 28 November 2026: each
+# couch has eight variants, and the best textures are chosen for them,
+# not left to the person. `script/variant.py` writes the records into
+# the Phiegg data Phiora seeds from (puikit app/phiegg/src/data/
+# couch.json, named in its tree.json), measuring each couch from its
+# file in asset/once.
+#
+# A family's roles: which parts take each, by their names in thing.tsv
+# (a part named again in a file, `rest_1`, is the same part).
+role	family	role	part
+role	lounge	frame	side bar
+role	lounge	cushion	seat back
+role	letter	frame	side base board
+role	letter	cushion	seat
+role	letter	pillow	back
+role	scroll	frame	back arm waist column base plinth
+role	scroll	trim	ring foot bead head
+role	scroll	cushion	seat
+role	salon	trim	gilt rosette scroll leg apron shell rail post foot
+role	salon	velvet	velvet seat pad side base end back
+role	salon	button	button
+role	piece	frame	pill arch
+role	piece	cushion	top ring seat
+role	piece	trim	button
+#
+# The couches: the thing, its family, how many it seats, and its name.
+couch	thing	family	seats	name
+couch	lounge-o-1	lounge	1	Lounge chair O
+couch	lounge-d-1	lounge	1	Lounge chair D
+couch	lounge-n-1	lounge	1	Lounge chair n
+couch	lounge-u-1	lounge	1	Lounge chair u
+couch	lounge-o-2	lounge	2	Lounge settee O
+couch	lounge-d-2	lounge	2	Lounge settee D
+couch	lounge-n-2	lounge	2	Lounge settee n
+couch	lounge-u-2	lounge	2	Lounge settee u
+couch	couch-l	letter	3	Couch L
+couch	couch-h	letter	2	Couch h
+couch	couch-n	letter	3	Couch n
+couch	couch-u	letter	1	Couch u
+couch	couch-d	letter	1	Couch d
+couch	couch-b	letter	3	Couch b
+couch	couch-r	letter	1	Couch r
+couch	couch-e	letter	2	Couch e
+couch	couch-c	letter	1	Couch c
+couch	couch-z	letter	1	Couch z
+couch	couch-j	letter	2	Couch J
+couch	couch-w	letter	3	Couch w
+couch	couch-bird	letter	2	Bird chaise
+couch	ottoman-i	piece	2	Ottoman I
+couch	pouf-o	piece	1	Pouf o
+couch	stool-m	piece	1	Stool m
+couch	couch-scroll-1	scroll	1	Scroll chair, tall arms, pill lattice
+couch	couch-scroll-2	scroll	2	Scroll settee, tall arms, pill lattice
+couch	couch-scroll-3	scroll	3	Scroll sofa, tall arms, pill lattice
+couch	couch-scroll-4	scroll	4	Scroll grand sofa, tall arms, pill lattice
+couch	couch-scroll-5	scroll	1	Scroll chair, low arms, pill lattice
+couch	couch-scroll-6	scroll	2	Scroll settee, low arms, pill lattice
+couch	couch-scroll-7	scroll	3	Scroll sofa, low arms, pill lattice
+couch	couch-scroll-8	scroll	4	Scroll grand sofa, low arms, pill lattice
+couch	couch-scroll-9	scroll	1	Scroll chair, tall arms, bead lattice
+couch	couch-scroll-10	scroll	2	Scroll settee, tall arms, bead lattice
+couch	couch-scroll-11	scroll	3	Scroll sofa, tall arms, bead lattice
+couch	couch-scroll-12	scroll	4	Scroll grand sofa, tall arms, bead lattice
+couch	couch-scroll-13	scroll	1	Scroll chair, low arms, bead lattice
+couch	couch-scroll-14	scroll	2	Scroll settee, low arms, bead lattice
+couch	couch-scroll-15	scroll	3	Scroll sofa, low arms, bead lattice
+couch	couch-scroll-16	scroll	4	Scroll grand sofa, low arms, bead lattice
+couch	salon-chair	salon	1	Salon armchair
+couch	salon-sofa	salon	3	Salon sofa
+couch	salon-chaise	salon	1	Salon chaise
+couch	salon-meridienne	salon	1	Salon meridienne
+couch	salon-chair-red	salon	1	Salon armchair, red
+couch	salon-sofa-red	salon	3	Salon sofa, red
+couch	salon-chaise-red	salon	1	Salon chaise, red
+couch	salon-meridienne-rose	salon	1	Salon meridienne, rose
+couch	salon-chair-rose	salon	1	Salon armchair, rose
+couch	salon-sofa-rose	salon	3	Salon sofa, rose
+#
+# The eight variants of each family, the first what a couch opens in:
+# its name, and for each role a material of the kit's (appkit
+# asset/material.tsv) and its colour as seen (#rrggbb; none for the
+# material's own).
+variant	family	number	name	frame	cushion	pillow	trim	velvet	button
+variant	lounge	1	Bianco	chrome	nappa #f1ece3	-	-	-	-
+variant	lounge	2	Cognac	chrome	nappa #9a5a2e	-	-	-	-
+variant	lounge	3	Nero	chrome #3a3c40	nappa #24211f	-	-	-	-
+variant	lounge	4	Bouclé	brass	boucle	-	-	-	-
+variant	lounge	5	Sage	titanium	linen #a7b39a	-	-	-	-
+variant	lounge	6	Oxblood	chrome	nappa #5e1b1f	-	-	-	-
+variant	lounge	7	Navy	chrome	channel #263a5c	-	-	-	-
+variant	lounge	8	Blush	gilt	velvet #d39aa2	-	-	-	-
+variant	letter	1	Cream	lacquer #efe4cf	velvet #c9798f	velvet #e9b8c4	-	-	-
+variant	letter	2	Walnut	walnut	nappa #9a5a2e	nappa #9a5a2e	-	-	-
+variant	letter	3	Oak	oak	linen	linen #e6dfd2	-	-	-
+variant	letter	4	Noir	lacquer	nappa #24211f	velvet #3a3840	-	-	-
+variant	letter	5	Terrazzo	terrazzo	boucle	boucle	-	-	-
+variant	letter	6	Emerald	lacquer #1f5a45	velvet #2e6b52	boucle	-	-	-
+variant	letter	7	Riviera	lacquer #263c76	quilted #9cc7e8	linen #f1ece3	-	-	-
+variant	letter	8	Scarlet	lacquer #b0232a	velvet #9c1730	velvet #d39a4a	-	-	-
+variant	scroll	1	Walnut	walnut	linen	-	brass	-	-
+variant	scroll	2	Ebony	lacquer	velvet #5c0816	-	gilt	-	-
+variant	scroll	3	Oak	oak	boucle	-	brass	-	-
+variant	scroll	4	Scarlet	lacquer #b0232a	velvet #e9b8c4	-	gilt	-	-
+variant	scroll	5	Jade	lacquer #2f7d58	linen #cfe6d8	-	gilt	-	-
+variant	scroll	6	Navy	lacquer #263c76	quilted #9cc7e8	-	brass	-	-
+variant	scroll	7	Ivory	lacquer #efe6d6	velvet #c9798f	-	gilt	-	-
+variant	scroll	8	Plum	lacquer #3a1f6e	velvet #b98ad6	-	gilt	-	-
+variant	salon	1	Ruby	-	-	-	gilt	velvet	velvet #360410
+variant	salon	2	Rose	-	-	-	gilt	velvet #c0587f	velvet #93305e
+variant	salon	3	Emerald	-	-	-	gilt	velvet #1f5a45	velvet #143d2f
+variant	salon	4	Sapphire	-	-	-	gilt	velvet #1c3770	velvet #12254d
+variant	salon	5	Ivory	-	-	-	gilt	quilted #efe6d6	gilt
+variant	salon	6	Noir	-	-	-	lacquer	velvet #1d1b20	gilt
+variant	salon	7	Champagne	-	-	-	brass	velvet #cdb48c	brass
+variant	salon	8	Amethyst	-	-	-	gilt	velvet #4b2a6b	velvet #2f1846
+variant	piece	1	Rose	lacquer #ee8fb5	velvet #f2b3c8	-	gilt	-	-
+variant	piece	2	Scarlet	lacquer #b0232a	velvet #9c1730	-	gilt	-	-
+variant	piece	3	Bouclé	lacquer #efe6d6	boucle	-	brass	-	-
+variant	piece	4	Cognac	walnut	nappa #9a5a2e	-	brass	-	-
+variant	piece	5	Noir	lacquer	nappa #24211f	-	gilt	-	-
+variant	piece	6	Sage	oak	linen #a7b39a	-	brass	-	-
+variant	piece	7	Navy	lacquer #263c76	channel #263a5c	-	chrome	-	-
+variant	piece	8	Gold	gilt	velvet #efe6d6	-	gilt	-	-

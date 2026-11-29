@@ -35,7 +35,9 @@ pub use place::PPlace;
 pub use region::PRegion;
 pub use set::{PEntry, PSet};
 pub use space::PSpace;
-pub use stage::PStage;
+pub use stage::{KEEP, PStage};
+/// What the app keeps the width a person dragged the bar's menu to under.
+pub use part::activity::KEPT as MENU_WIDTH;
 pub use zone::PZone;
 
 /// A level an app supplies entries of: a space, a zone, a host, a part, a

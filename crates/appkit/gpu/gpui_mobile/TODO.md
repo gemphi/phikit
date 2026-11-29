@@ -1,0 +1,38 @@
+﻿# gpui_mobile to do
+
+## On a phone
+- [ ] Run the APK on an Android phone (`android/build.ps1 -Install`) and look: the room, a tap, a scroll, the dark look.
+- [x] The Android emulator on this PC (`android/emulator.ps1 -Build`, x86_64): signed in as a seeded member, the room, the account drawer, a tap, a swipe that scrolls, "Save a copy" into Download (2026-11-28).
+- [x] Phiogy's site, read over the network before the window, no longer makes Android call it not responding: it is read on a thread of its own while the app answers the system (`said::meanwhile`), and a whole download ends within `whole` (Phiogy `data/net.tsv`).
+- [x] The site's files kept on the phone: what the app's server gave is kept in the phone's cache and read from there on the next start, with a fresh copy fetched behind it for the time after (Phiogy `src/site/near.rs`, `site.near` in `data/app.tsv`).
+- [ ] The window first, with what is read coming in behind it, so even the first start shows the app at once (Phiogy builds its app from the site, so it needs to stand without one first).
+- [x] Phiogy tells Phiora the system it runs on (`data/phiora.tsv` `agent` with `{system}`), so a phone's session reads "Browser on Android".
+- [ ] The room's picture card is cut on the phone's width (the landscape shows under the face).
+- [ ] Run on an iPhone (`apple/build.sh ios TEAMID`) and in the simulator (`apple/build.sh sim`).
+
+## touch
+- [x] A tap: press and let-go on the lift; a pan: the wheel.
+- [ ] A pan that coasts after the finger lifts (fling), slowing as a phone's lists do.
+- [ ] Two fingers: gpui's `PinchEvent`.
+- [ ] A long press as the right button, where the app has a menu there.
+
+## keyboard
+- [x] Letters, backspace and enter reach gpui as keys (Android key events, iOS `UIKeyInput`).
+- [ ] appkit says when a field is pressed, so the host shows the keyboard (`Host::keyboard`), and puts it away after. The way: every caret is drawn through one `PPaint::caret`, the sheet keeps that one was, and the screen calls the keyboard when that changes. Waits for the uncommitted tone work in `pui/core/paint.rs`, `sheet.rs` and `src/screen/mod.rs` (another session's) to land.
+- [ ] Android: text the keyboard sends as a whole (`InputEvent::TextEvent` is GameActivity's; NativeActivity gets keys).
+
+## window
+- [ ] Safe areas: the notch and the home bar, as insets the stage lays out inside.
+- [ ] Android: draw on the choreographer's beat rather than polling a frame's time.
+- [ ] iOS: the UIScene life cycle (a scene delegate, `UIWindow(windowScene:)`), which Apple will ask for; today the window is made on the main screen.
+- [ ] Recover a lost GPU device (`WgpuRenderer::recover`).
+
+## host
+- [x] A file kept (`Save`, the download buttons): no dialog; it goes to the phone's downloads under its own name, numbered when taken (`kept.rs`). Android: the shared `Download` folder, and the media index is told at once (`media.rs`), so Files lists it; iOS: the app's Documents, shown in Files.
+- [x] Android: HTTPS trusts the phone's own roots (`SSL_CERT_DIR`), and `temp_dir` is the app's cache (appkit `screen/phone.rs`).
+- [x] Android: the words a desk takes on its command line come in the start intent's `args` (`intent.rs`).
+- [ ] Android 8 and 9: ask for `WRITE_EXTERNAL_STORAGE` at run time (JNI), or the copy into Download is refused.
+- [ ] Tell the person where the file went (a notice on the stage), since no dialog showed it.
+- [ ] Android: open a link and copy through Java (`ClipboardManager`, an `ACTION_VIEW` intent).
+- [ ] iOS: open a link (`openURL:options:completionHandler:`).
+- [ ] The package's icon (Android `mipmap`, iOS `AppIcon`) from Phiogy's mark.

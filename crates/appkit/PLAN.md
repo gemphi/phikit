@@ -208,7 +208,9 @@ crates/appkit/
     service/        what a part asks for that is not drawn: PTable (names from a file), PFolder (assets on disk),
                     PStore (the folder an app keeps a person's own files in),
                     PBundle (the shared assets built into the program by build.rs),
-                    PCall and PStream (a call to a server that answers over time);
+                    PCall and PStream (a call to a server that answers over time),
+                    PRoom (a room as the app's server shares it with its people: what to ask, what came back;
+                    its words data/room.tsv);
                     to come: dialog · project · command · keymap · session
     screen/         a stage in a real window, at a desk or in a browser: the one place that names gpui;
                     album (the pictures, decoded once, and the film's latest frames) and errand (what only the system can do:

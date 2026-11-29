@@ -9,6 +9,9 @@
 # person is the same one there.
 file	state.json
 session	session
+# Another Phiora's (a test one, `--local`): a file of its own, by its place, so it never signs the
+# person out of the app's own server.
+session.other	session-{place}
 # The documents: `doc.` and what the code calls it, then the name
 # Phiora keeps it under.
 #
@@ -84,13 +87,14 @@ ask.revoke	/auth/session/revoke
 revoke.other	others
 ask.export	/me/export
 export.file	phiogy-export.json
-# What a person says in a room is also made a record on Phiora (what is asked
-# it by, and the record's kind), and what everybody said is asked of Phiora
-# every watch milliseconds (0: never), so a room shows what others wrote.
-list.message	/tree?kind=message
+# The room the person is in is heard from Phiora every watch
+# milliseconds (0: never), so a room shows what others wrote; its paths
+# and names are appkit's (appkit/src/data/room.tsv, service/room.rs).
 watch	4000
-list.bond	/tree?kind=bond
-# The most messages asked of a room at once (the latest).
-most	200
-list.mark	/tree?kind=mark
-list.follow	/tree?kind=follow
+# How many of a person's documents are read from Phiora at once, each
+# over a wire of its own, when the window opens and after signing in
+# (src/kept/fetch.rs).
+fetch.together	4
+# Making an account on Phiora: where, and what it is told besides the handle and the password.
+ask.register	/auth/register
+register.name	name

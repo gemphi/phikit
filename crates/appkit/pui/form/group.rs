@@ -33,7 +33,7 @@ impl PForm {
             };
             (*b, list, self.source.get(&b.path), head)
         };
-        let shown: Vec<(&Block, Vec<PChoice>, String, PHead)> = block.iter().map(one).filter(|(b, c, _, _)| !c.is_empty() || b.kind == "field").collect();
+        let shown: Vec<(&Block, Vec<PChoice>, String, PHead)> = block.iter().map(one).filter(|(b, c, _, _)| !c.is_empty() || (b.kind == "field" && b.list.is_empty())).collect();
         let (typing, draft) = (self.typing.borrow().clone(), self.draft.borrow().clone());
         let group = shown.iter().map(|(b, choice, now, head)| {
             let kind = match (b.kind.as_str(), head.layout.as_str()) {

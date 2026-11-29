@@ -44,6 +44,14 @@ pub fn fact(desk: &Desk) -> PTable {
         ("fact.keep", place),
         ("fact.version", env!("CARGO_PKG_VERSION").to_string()),
     ];
-    let line: String = row.iter().filter(|(_, value)| !value.is_empty()).map(|(name, value)| format!("{}\t{value}\n", text.get(name))).collect();
+    let mut line: String = row.iter().filter(|(_, value)| !value.is_empty()).map(|(name, value)| format!("{}\t{value}\n", text.get(name))).collect();
+    // Who is signed in, for the profile's head: never the table's Guest when somebody is.
+    let (kept, me) = (&desk.kept, desk.kept.me());
+    let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
+    let (name, mail) = match kept.guest() {
+        true => (text.get("account.guest").to_string(), text.get("account.nobody").to_string()),
+        false => (said("me.name"), format!("@{}", said("me.handle"))),
+    };
+    line.push_str(&format!("name\t{name}\nmail\t{mail}\n"));
     PTable::read(&line)
 }

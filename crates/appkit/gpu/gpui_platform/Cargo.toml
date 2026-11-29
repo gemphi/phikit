@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "gpui_platform"
 version = "0.1.0"
 edition.workspace = true
@@ -32,6 +32,10 @@ gpui = { workspace = true, features = ["windows-manifest"] }
 
 [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
 gpui_linux.workspace = true
+
+# A phone: Android and iOS share one platform, each with a host of its own.
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+gpui_mobile.workspace = true
 
 [target.'cfg(target_family = "wasm")'.dependencies]
 gpui_web.workspace = true

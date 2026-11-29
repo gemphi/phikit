@@ -60,8 +60,17 @@ impl Book {
     /// The records of these kinds, from Phiora where `kept` reaches it,
     /// else from Phiegg's files.
     pub fn read(kept: &Kept, kinds: &[&str]) -> Book {
-        let ask = cells("ask").first().copied().unwrap_or_default().replace("{kind}", &kinds.join(","));
-        let asked: Option<Value> = kept.read(&ask).and_then(|text| serde_json::from_str(&text).ok());
+        Book::from_tree(kept.read(&Book::ask(kinds)).and_then(|text| serde_json::from_str(&text).ok()), kinds)
+    }
+
+    /// What Phiora is asked for the records of these kinds.
+    pub fn ask(kinds: &[&str]) -> String {
+        cells("ask").first().copied().unwrap_or_default().replace("{kind}", &kinds.join(","))
+    }
+
+    /// The records of these kinds from what Phiora answered (`asked`),
+    /// else from Phiegg's files.
+    pub fn from_tree(asked: Option<Value>, kinds: &[&str]) -> Book {
         let phiora = |kind: &str| asked.as_ref().and_then(|tree| tree.get("sources")?.as_array()?.iter().find(|s| s.get("kind").and_then(Value::as_str) == Some(kind))?.get("rows")?.as_array().cloned());
         let rows = |kind: &str| -> Vec<Value> { phiora(kind).unwrap_or_else(|| Book::files(kind)) };
         let given: Vec<String> = kinds.iter().filter(|kind| phiora(kind).is_some()).map(|kind| kind.to_string()).collect();

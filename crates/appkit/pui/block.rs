@@ -11,6 +11,8 @@
 //! * `PFacts`: a table: a row each, what it is at the left, its value
 //!   ending at the right. Any list of two texts is one.
 //! * `PFace`: somebody's face on its ground: `(cell of a sheet, name)`.
+//! * `PBanner`: a picture across the top of a place, as the theme shapes
+//!   banners, with words over its foot: `(picture, words)`.
 //! * `PCard`: a face large on a ground with a name and a line about
 //!   them: `(cell of a sheet, name, line)`. `PDeck`: cards that belong
 //!   together, in rows that fold; any list of cards is one.
@@ -25,6 +27,8 @@
 //! * `PMenu`: what can be done with one thing, open by the control
 //!   that asked: heads, choices and levels (`PItem`). Any list of
 //!   them is one; a form's drop is one.
+//! * `pop`: a card floating beside where it was asked for, inside its
+//!   place, on a float's ground; a press outside puts it away.
 //! * `PTip`: what something is called, said by it under the pointer,
 //!   on a ground that floats. Any text is one.
 //!
@@ -33,17 +37,20 @@
 //! on grounds with `layout::section`.
 
 mod band;
+mod banner;
 mod card;
 mod swatch;
 mod crumb;
 mod face;
 mod menu;
+pub mod pop;
 mod row;
 mod say;
 mod tip;
 pub mod wheel;
 
 pub use band::{PBand, PTabMove};
+pub use banner::{BANNER, PBanner};
 pub use card::{CARD, FACE, PCard, PDeck};
 pub use crumb::PCrumb;
 pub use face::PFace;

@@ -36,9 +36,11 @@ pub const SPLIT: &str = "profile.split";
 /// The rows of a user's table that are not shown as rows: `name` and
 /// `mail` head the profile, `modal` says which modal it is, and `about`
 /// and `appearance` are the headings over the rows and over the looks;
-/// `prefer`, where it has one, over what the person prefers. A row whose name
+/// `prefer`, where it has one, over what the person prefers; `auto`,
+/// `press` and `face` are settings the kit reads (Auto's two looks, what a
+/// press on the user opens, their picture), never facts. A row whose name
 /// starts with `look.` is what a look is called.
-const HEAD: [&str; 7] = ["name", "mail", "modal", "about", "appearance", "prefer", axis::AXIS];
+const HEAD: [&str; 10] = ["name", "mail", "modal", "about", "appearance", "prefer", axis::AXIS, axis::AUTO, "press", super::PICTURE];
 pub const LOOK: &str = "look.";
 /// The word the app is told when a look is chosen, before its name.
 pub const TOLD: &str = "look";
@@ -89,8 +91,8 @@ impl PProfile {
     fn row(&self) -> Vec<(&str, &str)> {
         let words = ["axis.", "value.", "place."];
         let shown = |name: &str| !HEAD.contains(&name) && !name.starts_with(LOOK) && !name.starts_with(prefer::WORD) && !words.iter().any(|word| name.starts_with(word));
-        let own = self.user.list().iter().filter(|(name, _)| shown(name));
-        own.chain(self.live.list()).map(|(name, value)| (name.as_str(), value.as_str())).collect()
+        let own = self.user.list().iter().chain(self.live.list()).filter(|(name, _)| shown(name));
+        own.map(|(name, value)| (name.as_str(), value.as_str())).collect()
     }
 
     /// A group as an accordion: its heading, pressed to fold or open it,
@@ -131,11 +133,13 @@ impl PDraw for PProfile {
         let (room, mut scroll) = (PRect { origin, size: self.frame.size }, self.scroll.get());
         let origin = origin.minus(PPoint::new(0.0, scroll.at()));
         paint.clip(room);
-        let (left, name) = (origin.x + gap, self.user.get("name"));
+        // Who they are now, where the app says it live; else the user's table.
+        let head = |word: &str| Some(self.live.get(word)).filter(|said| !said.is_empty()).unwrap_or(self.user.get(word));
+        let (left, name) = (origin.x + gap, head("name"));
         person(super::picture(&self.user).as_ref(), name, PRect::new(left, origin.y + gap, face, face), paint);
         let beside = PPoint::new(left + face + gap, origin.y + gap + face / 2.0 - line);
         paint.text(beside, name, ink);
-        paint.text(beside.plus(PPoint::new(0.0, line)), self.user.get("mail"), dim);
+        paint.text(beside.plus(PPoint::new(0.0, line)), head("mail"), dim);
         // What is known of them, how the app appears and what the person
         // prefers: each a group that folds, on a ground of its own.
         let split = wide * paint.theme().size(SPLIT).unwrap_or(0.5);
