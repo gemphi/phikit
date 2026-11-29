@@ -7,7 +7,7 @@ import math
 
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 import face
 import make
@@ -29,16 +29,121 @@ def bone_of(name, point):
     return bone + ':' + end
 
 
-def project(mark, keys, point, pose):
+def project(mark, keys, point, pose, seen=None, moved=None):
     """The landmarks of the model as the drawing would show them: turned, then flat (x, and
-    height downward), then sized and moved."""
+    height downward), then sized and moved. A landmark read off a visible mesh is that mesh's
+    own points there, each moved by its own weights as the rig moves it."""
     yaw, pitch, roll, scale, x, y = pose
     turn = rotation(yaw, pitch, roll)
     out = []
     for key in keys:
-        p = turn @ mark[bone_of(key, point[key.removesuffix('.r')])]
+        base = key.removesuffix('.r')
+        on = (seen or {}).get(base)
+        if on is not None:
+            side = on['.r' if key.endswith('.r') else '.l']
+            p = sum((carried(co, held, moved or {}) for co, held in side), Vector()) / len(side)
+        else:
+            p = mark[bone_of(key, point[base])]
+        p = turn @ p
         out.append((scale * p.x + x, -scale * p.z + y))
     return np.array(out)
+
+
+def carried(co, held, moved):
+    """A point of a mesh where the moved bones carry it, by its weights (unmoved bones keep it)."""
+    total = sum(held.values())
+    if not total:
+        return co.copy()
+    at = Vector()
+    for bone, weight in held.items():
+        at += (moved[bone] @ co if bone in moved else co) * (weight / total)
+    return at
+
+
+def seen_on(rig, base, point, mesh):
+    """For each landmark that names a visible mesh: that mesh's points within 2.5 mm across
+    of the landmark's bone, on each side, with their weights - the brow is drawn where the
+    brow mesh is, not where its bones lie, and the upper lid's line is the lash line. A mesh
+    kept as one half and mirrored lends its points to the other side mirrored."""
+    rig.data.pose_position = 'REST'
+    out = {}
+    for key, named in mesh.items():
+        name, _, mode = named.partition(':')
+        anchor = base[point[key]]
+        thing = bpy.data.objects[name]
+        group = {g.index: g.name.removeprefix('DEF-') for g in thing.vertex_groups if g.name.startswith('DEF-')}
+        every = [(thing.matrix_world @ v.co, {group[g.group]: g.weight for g in v.groups if g.group in group and g.weight > 1e-4}) for v in thing.data.vertices]
+        left = [(co, held) for co, held in every if co.x > 0 and abs(co.x - anchor.x) < 0.0025]
+        right = [(co, held) for co, held in every if co.x < 0 and abs(co.x + anchor.x) < 0.0025]
+        if mode.startswith('rim'):
+            # The lid's edge as seen from the front, on the finished (subdivided) surface: the
+            # first skin above the pupil (or below it) that stands in front of the eyeball,
+            # the eyeball measured from its own mesh.
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            shown = thing.evaluated_get(graph)
+            made = shown.to_mesh()
+            every = [(shown.matrix_world @ v.co, {group[g.group]: g.weight for g in v.groups if g.group in group and g.weight > 1e-4}) for v in made.vertices]
+            shown.to_mesh_clear()
+            ball = bpy.data.objects['eye_l'].evaluated_get(graph)
+            seen_ball = ball.to_mesh()
+            pts = [ball.matrix_world @ v.co for v in seen_ball.vertices]
+            ball.to_mesh_clear()
+            low = Vector([min(p[i] for p in pts) for i in range(3)])
+            high = Vector([max(p[i] for p in pts) for i in range(3)])
+            c_left, r = (low + high) / 2, (high.x - low.x) / 2
+            left = [(co, held) for co, held in every if co.x > 0 and abs(co.x - anchor.x) < 0.0015]
+            right = [(co, held) for co, held in every if co.x < 0 and abs(co.x + anchor.x) < 0.0015]
+            def rim(side, mirror):
+                c = Vector((-c_left.x, c_left.y, c_left.z)) if mirror else c_left
+                above = mode == 'rim-top'
+                over = []
+                for co, held in side:
+                    dz, dx = co.z - c.z, co.x - c.x
+                    if (dz > 0) != above or co.y > c.y:
+                        continue
+                    inside = r * r - dx * dx - dz * dz
+                    if inside <= 0 or co.y < c.y - math.sqrt(inside) + 0.0003:
+                        over.append((co, held))
+                if not over:
+                    return over
+                edge = (min if above else max)(co.z for co, _ in over)
+                return [one for one in over if abs(one[0].z - edge) < 0.0004]
+            left, right = rim(left, False), rim(right, True)
+        if mode == 'side':
+            # The outermost points of the mesh on each side: a nose's wings as seen from the front.
+            left = [(co, held) for co, held in every if co.x > 0]
+            right = [(co, held) for co, held in every if co.x < 0]
+            if left:
+                far = max(co.x for co, _ in left)
+                left = [one for one in left if one[0].x > far - 0.0005]
+            if right:
+                far = min(co.x for co, _ in right)
+                right = [one for one in right if one[0].x < far + 0.0005]
+        if mode == 'low':
+            # The lid's edge is the lash's root, its lowest row there, not the curl above it.
+            root = lambda side: [one for one in side if one[0].z <= min(co.z for co, _ in side) + 0.0006] if side else side
+            left, right = root(left), root(right)
+        if not right:
+            swap = lambda bone: bone.replace('.L', '.R')
+            right = [(Vector((-co.x, co.y, co.z)), {swap(b): w for b, w in held.items()}) for co, held in left]
+        if left:
+            out[key] = {'.l': left, '.r': right}
+            centre = sum((co for co, _ in left), Vector()) / len(left)
+            shift = centre - anchor
+            print('%s is read off the %s mesh (%d points): %.1f mm deep, %.1f up from its bone' % (key, name, len(left), shift.y * 1000, shift.z * 1000))
+    return out
+
+def axes(key):
+    """What a landmark measures: a brow and a lid edge only their height over the eye (their
+    place across is where the eye's corner or pupil is, not their own), the face's outline
+    only its width; every other landmark both."""
+    base = key.removesuffix('.r')
+    if base.startswith('brow.') or base in ('eye.top', 'eye.low'):
+        return (0.0, 1.0)
+    if base.startswith('edge.'):
+        return (1.0, 0.0)
+    return (1.0, 1.0)
 
 
 def solve(residual, start, low, high, rounds=60):
@@ -70,9 +175,11 @@ def fit():
     source, rig = face.opened()
     people, _, _, _ = make.read()
     rows = table.rows('landmark')
-    point = dict(table.of(rows, 'point'))
+    point = {row[0]: row[1] for row in table.of(rows, 'point')}
+    on = {row[0]: row[2] for row in table.of(rows, 'point') if len(row) > 2}
     free = [(c, float(a), float(b)) for c, a, b in table.of(rows, 'free')]
     base = face.landmark(rig, face.of_face(rig, source['face']))
+    offset = seen_on(rig, base, point, on)
     lines = ['# Written by script/character fit from landmark.tsv: each sketch\'s pose and the',
              '# controls that bring the model\'s landmarks onto the drawing. Do not edit; edit the',
              '# landmarks or the bounds and fit again.', '#', '# pose\tcharacter\tyaw\tpitch\troll\tscale\tx\ty',
@@ -82,6 +189,7 @@ def fit():
         seen = {key: (float(x), float(y)) for char, key, x, y in table.of(rows, 'at') if char == who and key.removesuffix('.r') in point}
         keys = list(seen)
         target = np.array([seen[k] for k in keys])
+        mask = np.array([axes(k) for k in keys])
         apart = abs(seen['pupil'][0] - seen['pupil.r'][0])
         own = dict(person['set'])
         start = [0.0, 0.0, 0.0, apart / 0.0714, 500.0, 500.0]
@@ -89,12 +197,12 @@ def fit():
         highp = [35, 25, 20, 50000, 100000, 100000]
 
         def pose_miss(p, values=own):
-            _, mark = morph.shaped(base, values)
-            return (project(mark, keys, point, p) - target).ravel()
+            moved, mark = morph.shaped(base, values)
+            return ((project(mark, keys, point, p, offset, moved) - target) * mask).ravel()
 
         p0 = start[:]
-        _, mark0 = morph.shaped(base, own)
-        anchor = project(mark0, keys, point, [0, 0, 0, 1, 0, 0])
+        moved0, mark0 = morph.shaped(base, own)
+        anchor = project(mark0, keys, point, [0, 0, 0, 1, 0, 0], offset, moved0)
         p0[3] = apart / abs(anchor[keys.index('pupil')][0] - anchor[keys.index('pupil.r')][0])
         p0[4], p0[5] = (target - anchor * p0[3]).mean(axis=0)
         pose, miss = solve(lambda p: pose_miss(p), p0, lowp, highp)

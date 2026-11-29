@@ -10,18 +10,22 @@
 point	pupil	eye_iris.L:tail
 point	eye.out	lid.T.L:head
 point	eye.in	lid.T.L.003:tail
-point	brow.in	brow.T.L.003:head
-point	brow.peak	brow.T.L.002:head
-point	brow.out	brow.T.L.001:head
-point	nose.wing	nose.L.001:head
+# The brow is read by its height over the inner corner, the pupil and the outer corner
+# - the same places on the drawing and on the brow mesh - not by a peak, which sits
+# elsewhere on every face.
+point	brow.in	lid.T.L.003:tail	brow
+point	brow.mid	eye_iris.L:tail	brow
+point	brow.out	lid.T.L:head	brow
+point	nose.wing	nose.L.001:head	nose:side
 point	nose.tip	nose.002:head
 point	mouth.corner	lip.T.L.001:tail
 point	lip.top	lip.T.L:head
 point	lip.bottom	lip.B.L:head
 point	chin	chin:head
-# eye.top and eye.low (the lid lines over and under the pupil) are read but not
-# fitted: the lid bones lie far outside the visible lid line, so pinning them to
-# the drawn lines shuts the eye. The lids' openness stays in variant.tsv.
+# The lids' edges are read off the skin itself: seen from the front, where the skin
+# meets the eyeball above the pupil and below it (the file's own surface, no guess).
+point	eye.top	eye_iris.L:tail	skin:rim-top
+point	eye.low	eye_iris.L:tail	skin:rim-low
 point	edge.eye	temple.L:head
 point	edge.jaw	jaw.L.001:head
 #
@@ -40,12 +44,12 @@ at	ls-face-01-s	eye.out.r	394.0	367.0
 at	ls-face-01-s	eye.in.r	464.0	384.0
 at	ls-face-01-s	eye.in	553.0	396.0
 at	ls-face-01-s	eye.out	628.0	380.0
-at	ls-face-01-s	brow.out.r	362.9	344.3
-at	ls-face-01-s	brow.peak.r	434.3	325.7
-at	ls-face-01-s	brow.in.r	480.0	341.4
-at	ls-face-01-s	brow.in	558.6	341.4
-at	ls-face-01-s	brow.peak	611.4	327.1
-at	ls-face-01-s	brow.out	657.1	338.6
+at	ls-face-01-s	brow.out.r	394.0	338.9
+at	ls-face-01-s	brow.mid.r	428.0	332.8
+at	ls-face-01-s	brow.in.r	464.0	342.5
+at	ls-face-01-s	brow.in	553.0	343.7
+at	ls-face-01-s	brow.mid	591.4	331.6
+at	ls-face-01-s	brow.out	628.0	334.0
 at	ls-face-01-s	nose.tip	511.4	500.0
 at	ls-face-01-s	nose.wing.r	464.3	485.7
 at	ls-face-01-s	nose.wing	555.7	485.7
@@ -68,18 +72,24 @@ at	ls-face-01-d	mouth.corner	557.9	511.1
 at	ls-face-01-d	lip.top	490.0	490.7
 at	ls-face-01-d	lip.bottom	490.0	547.7
 at	ls-face-01-d	chin	495.4	611.5
+at	ls-face-01-d	brow.out.r	372.2	322.0
+at	ls-face-01-d	brow.mid.r	407.9	321.0
+at	ls-face-01-d	brow.in.r	434.9	329.0
+at	ls-face-01-d	brow.in	535.1	326.0
+at	ls-face-01-d	brow.mid	566.0	320.0
+at	ls-face-01-d	brow.out	598.8	318.0
 at	ls-face-01-e	pupil.r	346.0	376.3
 at	ls-face-01-e	pupil	620.3	378.0
 at	ls-face-01-e	eye.out.r	279.1	371.1
 at	ls-face-01-e	eye.in.r	428.3	400.3
 at	ls-face-01-e	eye.in	534.6	395.1
 at	ls-face-01-e	eye.out	685.4	367.7
-at	ls-face-01-e	brow.out.r	225.7	287.1
-at	ls-face-01-e	brow.peak.r	317.1	273.4
-at	ls-face-01-e	brow.in.r	420.0	303.1
-at	ls-face-01-e	brow.in	552.6	294.0
-at	ls-face-01-e	brow.peak	650.9	273.4
-at	ls-face-01-e	brow.out	744.6	287.1
+at	ls-face-01-e	brow.out.r	279.1	276.9
+at	ls-face-01-e	brow.mid.r	346.0	279.0
+at	ls-face-01-e	brow.in.r	428.3	299.7
+at	ls-face-01-e	brow.in	534.6	303.9
+at	ls-face-01-e	brow.mid	620.3	281.1
+at	ls-face-01-e	brow.out	685.4	274.9
 at	ls-face-01-e	nose.tip	490.9	582.0
 at	ls-face-01-e	nose.wing.r	408.6	545.4
 at	ls-face-01-e	nose.wing	566.3	545.4
@@ -125,10 +135,14 @@ free	eye.size	0.7	1.0
 free	eye.width	0.88	1.1
 free	eye.in.high	-3	6
 free	eye.tilt	-5	5
+free	lid.top	-8	28
+free	lid.low	-20	8
 free	eye.apart	-6	6
-free	eye.high	-2	2
-free	brow.high	-14	6
-free	brow.tilt	-18	18
+free	eye.high	-1	0.5
+free	brow.high	-20	8
+free	brow.in.high	-14	14
+free	brow.out.high	-14	14
+free	brow.tilt	-28	28
 free	nose.width	0.7	1.2
 free	nose.long	0.8	1.2
 free	mouth.width	0.75	1.2

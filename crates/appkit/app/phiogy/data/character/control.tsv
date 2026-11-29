@@ -37,7 +37,9 @@ control	eye.tilt	turn	-	eye.L:head	lid.*
 control	eye.in.high	move	up	-	lid.T.?.003 lid.B.?
 control	eye.apart	move	apart	-	lid.* eye* brow.B.?.00? brow.B.?
 control	eye.high	move	up	-	lid.* eye*
-control	brow.high	move	up	-	brow.T.?.00?
+control	brow.high	move	up	-	brow.T.? brow.T.?.00? brow.B.? brow.B.?.00?
+control	brow.in.high	move	up	-	brow.T.?.003 brow.B.?.003 brow.B.?.004
+control	brow.out.high	move	up	-	brow.T.?.001 brow.T.? brow.B.? brow.B.?.001
 control	brow.tilt	turn	-	brow.T.L.002:head	brow.T.?.00?
 control	brow.thin	scale	high	brow.T.L.002:head	brow.T.?.00?
 control	nose.width	scale	wide	middle	nose.?.001 nose.?
