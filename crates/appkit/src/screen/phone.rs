@@ -75,14 +75,15 @@ pub fn kept(path: &std::path::Path) {
     let _ = path;
 }
 
-/// How far down the screen the system keeps for itself, in pixels: an
-/// Android phone's cutout, which the window is laid into
+/// How much of the screen the system keeps for itself, in pixels, at the
+/// top and at the foot: an Android phone's cutout and the bar its
+/// gestures are made on, which the window is laid over
 /// (`gpui_mobile/src/inset.rs`); nothing anywhere else.
-pub fn inset() -> f32 {
+pub fn inset() -> (f32, f32) {
     #[cfg(target_os = "android")]
-    return gpui_platform::gpui_mobile::android::app().map_or(0.0, gpui_platform::gpui_mobile::inset::top);
+    return gpui_platform::gpui_mobile::android::app().map_or((0.0, 0.0), gpui_platform::gpui_mobile::inset::kept);
     #[cfg(not(target_os = "android"))]
-    0.0
+    (0.0, 0.0)
 }
 
 /// Do slow work an app has before its window (reading what it shows over

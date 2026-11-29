@@ -151,7 +151,7 @@ impl PhiView {
         let Some(shown) = shown() else { return };
         touches.iter().for_each(|touch| {
             let at = touch.locationInView(Some(&**self));
-            shown.feel(Retained::as_ptr(&touch) as u64, phase, gpui::Point { x: px(at.x as f32), y: px(at.y as f32) });
+            shown.feel(Retained::as_ptr(&touch) as u64, phase, gpui::Point { x: px(at.x as f32), y: px(at.y as f32) }, std::time::Instant::now());
         });
     }
 }
@@ -190,6 +190,8 @@ fn launch(mtm: MainThreadMarker) {
     let window = UIWindow::initWithFrame(UIWindow::alloc(mtm), frame);
     let view: Retained<PhiView> = unsafe { msg_send![PhiView::alloc(mtm), initWithFrame: frame] };
     view.setContentScaleFactor(screen.scale());
+    // Two fingers are a pinch (touch.rs): UIKit sends a view one only unless told.
+    view.setMultipleTouchEnabled(true);
     let controller = UIViewController::new(mtm);
     controller.setView(Some(&view));
     window.setRootViewController(Some(&controller));

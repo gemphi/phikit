@@ -10,6 +10,8 @@
 //!   close the dialog. A system that hides a file's ending in its
 //!   dialog gives back a name without one: the copy is then given the
 //!   file's own ending, unless something stands there under that name.
+//!   Once kept, the app is told `kept` and the path (a phone asks
+//!   nowhere, so this is all the person learns of where it went).
 //! * `Choose` asks the person for a file, in the system's own dialog,
 //!   and tells the app its word with the file's path after it.
 
@@ -19,6 +21,10 @@ use gpui::{ClipboardItem, Context, PathPromptOptions};
 
 use super::{PScreen, warn};
 use crate::pui::window::PDeed;
+
+/// The word the app is told when a copy was kept, with its path after
+/// it: the app says where it went (Phiogy's status line).
+pub const KEPT: &str = "kept";
 
 /// Where a copy is kept: where the person said, with the file's own
 /// ending when they gave none and nothing has that name already.
@@ -39,17 +45,28 @@ pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
             let name = from.file_name().map(|name| name.to_string_lossy().to_string());
             let folder = std::env::home_dir().unwrap_or_default();
             let asked = cx.prompt_for_new_path(&folder, name.as_deref());
-            let kept = async move {
+            let background = cx.background_executor().clone();
+            let kept = cx.spawn(async move |screen, cx| {
                 // A dialog that was closed, or could not open, keeps nothing.
                 let Ok(Ok(Some(to))) = asked.await else { return };
                 let to = place(&from, to);
-                match std::fs::copy(&from, &to) {
-                    // A phone's own apps are told of it (`phone::kept`).
-                    Ok(_) => super::phone::kept(&to),
+                let (source, copy) = (from.clone(), to.clone());
+                match background.spawn(async move { std::fs::copy(&source, &copy) }).await {
+                    // A phone's own apps are told of it (`phone::kept`), and
+                    // the app is told where it went (`kept <path>`): a phone
+                    // asked nowhere, so nothing showed the person yet.
+                    Ok(_) => {
+                        super::phone::kept(&to);
+                        let word = format!("{KEPT} {}", to.display());
+                        _ = screen.update(cx, |screen, cx| {
+                            screen.stage.tell(&word);
+                            cx.notify();
+                        });
+                    }
                     Err(error) => warn(&format!("a copy could not be kept at {}: {error}", to.display())),
                 }
-            };
-            cx.background_executor().spawn(kept).detach();
+            });
+            kept.detach();
         }
         PDeed::Choose(word) => {
             let asked = cx.prompt_for_paths(PathPromptOptions { files: true, directories: false, multiple: false, prompt: None });

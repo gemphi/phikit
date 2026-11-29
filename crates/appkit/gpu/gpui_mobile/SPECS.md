@@ -13,6 +13,13 @@ in the crate cargo keeps (`~/.cargo/registry/src/index.crates.io-*/`);
 | window | keep its pictures when the surface goes and comes back | `android-activity-0.6.1/src/lib.rs:470,477` `InitWindow`, `TerminateWindow` | `gpui_wgpu/src/wgpu_renderer.rs:1700,1717` `unconfigure_surface`, `replace_surface` | built |
 | window | never block on present while the app comes and goes | - | `gpui_wgpu/src/wgpu_renderer.rs:72` (Mailbox, "mobile platforms") | built |
 | touch | a tap is a press and a let-go; a pan turns the wheel | `android-activity-0.6.1/src/input.rs:223` `MotionAction`; `objc2-ui-kit-0.3.2/src/generated/UITouch.rs:181` `locationInView` | `gpu/src/gestures.rs` (gpui's own words for it) | built |
+| touch | a pan let go while moving coasts on, slower each frame | - | Android's `OverScroller` (a list's fling) | built |
+| touch | a finger held still is the right button | - | `gpu/src/interactive.rs` `MouseButton::Right` | built; appkit listens to the left button only |
+| touch | two fingers are a pinch by how far apart they grow | `UIView.rs` `setMultipleTouchEnabled` | `gpui_linux/src/linux/wayland/client.rs:2384` `PinchEvent` | built; appkit has nothing that zooms yet |
+| window | lay out between the cutout and the bar of the gestures | `WindowInsets` `getDisplayCutout`, `getStableInsetBottom` | `appkit/pui/window/stage.rs` `inset` | Android built; iOS to do |
+| files | a copy into Download on Android 8 to 10 | `Activity.checkSelfPermission`, `requestPermissions` | - | built (asked for; the app's own folder until granted) |
+| link | an address opened in the phone's browser | `Intent.ACTION_VIEW`, `startActivity` | `gpui_web/src/platform.rs` `open_url` | Android built; iOS to do |
+| icon | the launcher's icon and the start screen from the app's mark | `<adaptive-icon>`, `windowBackground` | `phiogy/asset/icon/phiogy.svg` | Android built; iOS to do |
 | keys | letters typed, backspace, enter | `android-activity-0.6.1/src/lib.rs:1250` `device_key_character_map`; `UITextInput.rs:18-26` `UIKeyInput` | `appkit/src/screen/key.rs` | built |
 | keyboard | shown where the person types | `android-activity-0.6.1/src/lib.rs:1071` `show_soft_input`; `UIResponder.rs:365` `becomeFirstResponder` | - | the host can; appkit does not ask yet |
 | iOS view | a Metal layer | `UIView.rs:400` `layerClass` | `gpui_macos` (Metal) | built |

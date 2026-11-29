@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Phiogy's window on Android: no bar of the system's, the screen whole. -->
+<!-- Phiogy's window on Android: no bar of the system's, the screen whole.
+     While the app starts, the system shows its ground with the mark in
+     the middle (drawable/start, made by android/res.ps1). -->
 <resources>
-    <style name="Phiogy" parent="@android:style/Theme.Material.NoActionBar.Fullscreen" />
+    <style name="Phiogy" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/start</item>
+    </style>
 </resources>

@@ -9,7 +9,7 @@ use appkit::pui::core::{PColor, PMark, PMode, PRect, PSheet};
 use appkit::pui::window::{PDeed, PLevel};
 use appkit::theme::{PLook, PTheme};
 
-use super::{DESK, HAND, drawn, opened, part, rect, staged};
+use super::{DESK, HAND, drawn, opened, part, rect, shown, staged};
 use crate::Phiogy;
 use crate::board::lock;
 
@@ -48,6 +48,28 @@ fn narrowed_it_is_a_mobile_app_and_shows_the_room_alone() {
     // to it, and the bar is a drawer the caption draws out.
     let frame = stage.frame();
     assert!(frame.hand && frame.body.origin.y + frame.body.size.height == HAND.height, "{frame:?}");
+}
+
+#[test]
+fn on_a_phone_what_is_laid_stands_between_the_cutout_and_the_bar_of_the_gestures() {
+    let (_, mut stage, _) = staged(HAND);
+    // The system keeps 30 at the top (a camera) and 24 at the foot.
+    assert!(stage.inset(30.0, 24.0));
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    let frame = stage.frame();
+    assert_eq!(frame.caption.origin.y, 30.0);
+    assert_eq!(frame.body.origin.y + frame.body.size.height, HAND.height - 24.0, "{frame:?}");
+    let status = rect(&stage, "status");
+    assert_eq!(status.origin.y + status.size.height, HAND.height - 24.0, "{status:?}");
+}
+
+#[test]
+fn a_copy_kept_is_said_in_the_status_line_with_its_folder_and_name() {
+    let (_, mut stage, look) = staged(HAND);
+    // A phone asks nowhere: the screen tells the app where it went.
+    assert!(stage.tell(&format!("{} /storage/emulated/0/Download/lake light (2).png", appkit::screen::errand::KEPT)));
+    let text = shown(&stage, &look);
+    assert!(super::said(&text, "Saved to Download/lake light (2).png"), "{text:?}");
 }
 
 /// A theme that writes down every token it is asked for and does not have.

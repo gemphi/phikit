@@ -4,6 +4,7 @@
 //! turned); gpui's side (`window.rs`) reads it and draws through it.
 
 use std::cell::RefCell;
+use std::time::Instant;
 
 use gpui::{DevicePixels, DispatchEventResult, KeyDownEvent, KeyUpEvent, Keystroke, Modifiers, Pixels, PlatformInput, PlatformInputHandler, Point, RequestFrameOptions, Size, WindowControlArea, px};
 use gpui_wgpu::{GpuContext, WgpuRenderer, WgpuSurfaceConfig};
@@ -81,16 +82,21 @@ impl Shown {
         self.with_callback(|callbacks| &mut callbacks.input, |callback| callback(input));
     }
 
-    /// A frame is due: gpui draws it if anything changed.
+    /// A frame is due: what the touch does by itself goes first (a pan
+    /// coasting, a finger held), then gpui draws it if anything changed.
     pub fn frame(&self) {
+        let input = self.touch.borrow_mut().step(Instant::now());
+        input.into_iter().for_each(|input| self.send(input));
         let live = self.state.borrow().live;
         live.then(|| self.with_callback(|callbacks| &mut callbacks.request_frame, |callback| callback(RequestFrameOptions { require_presentation: true, force_render: false })));
     }
 
-    /// What a finger did, where, in points.
-    pub fn feel(&self, id: u64, phase: Phase, at: Point<Pixels>) {
+    /// What a finger did, where, in points, and when the system says it
+    /// did: a phone hands touches on in batches, and how fast a finger
+    /// went (a fling) is read from when each move was made.
+    pub fn feel(&self, id: u64, phase: Phase, at: Point<Pixels>, when: Instant) {
         self.state.borrow_mut().mouse = at;
-        let input = self.touch.borrow_mut().feel(id, phase, at);
+        let input = self.touch.borrow_mut().feel(id, phase, at, when);
         input.into_iter().for_each(|input| self.send(input));
     }
 

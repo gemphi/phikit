@@ -1,8 +1,15 @@
 //! The status: at the foot of a room, where the line is and what it
 //! holds. On one surface: at the left that the line is open and where,
 //! or why it is not; at the right its limits, as the board has them.
+//! A copy just kept (appkit's errand `kept`) is said in the line's place
+//! for a while (`status.kept` of data/theme.tsv, in seconds): on a phone
+//! nothing else shows where it went.
+
+use std::path::Path;
+use std::time::{Duration, Instant};
 
 use appkit::pui::core::{PDraw, PLight, PPaint, PPoint, PRect, PView, light};
+use appkit::screen::errand::KEPT;
 
 use super::{DIM, Desk, GAP, INK, LINE, RADIUS, fit};
 use crate::board::lock;
@@ -11,11 +18,22 @@ use crate::board::lock;
 pub struct Status {
     frame: PRect,
     desk: Desk,
+    /// A copy kept: its folder and name, as a person reads them, and when.
+    kept: Option<(String, Instant)>,
 }
+
+/// How long a kept copy is said, in seconds (data/theme.tsv).
+const KEPT_FOR: &str = "status.kept";
 
 impl Status {
     pub fn new(desk: Desk) -> Status {
-        Status { frame: PRect::default(), desk }
+        Status { frame: PRect::default(), desk, kept: None }
+    }
+
+    /// The copy kept, while it is still said.
+    fn kept(&self) -> Option<&str> {
+        let shown = Duration::from_secs_f32(self.desk.size(KEPT_FOR).max(0.0));
+        self.kept.as_ref().filter(|(_, when)| when.elapsed() < shown).map(|(said, _)| said.as_str())
     }
 
     /// The line's limits, as a person reads them.
@@ -39,9 +57,10 @@ impl PDraw for Status {
         let rect = PRect::new(origin.x + start, origin.y + gap / 2.0, wide, (self.frame.size.height - gap).max(0.0));
         light::surface(paint, rect, radius, PLight::Soft, "");
         let text = &self.desk.text;
-        let said = match self.desk.line.as_ref() {
-            Ok(at) => text.fill("status.open", "at", at),
-            Err(why) => text.fill("status.shut", "why", why),
+        let said = match (self.kept(), self.desk.line.as_ref()) {
+            (Some(kept), _) => text.fill("status.kept", "at", kept),
+            (None, Ok(at)) => text.fill("status.open", "at", at),
+            (None, Err(why)) => text.fill("status.shut", "why", why),
         };
         let top = rect.center().y - line / 2.0;
         let inside = wide - gap * 2.0;
@@ -63,5 +82,20 @@ impl PView for Status {
 
     fn set_frame(&mut self, frame: PRect) {
         self.frame = frame;
+    }
+
+    /// A copy was kept (`kept <path>`): its folder and name are said.
+    fn tell(&mut self, word: &str) -> bool {
+        let Some(path) = word.strip_prefix(KEPT).and_then(|rest| rest.strip_prefix(' ')) else { return false };
+        let path = Path::new(path);
+        let named = [path.parent().and_then(Path::file_name), path.file_name()].into_iter().flatten().map(|part| part.to_string_lossy()).collect::<Vec<_>>().join("/");
+        self.kept = Some((named, Instant::now()));
+        true
+    }
+
+    /// While a kept copy is said, every frame is drawn, so it goes when
+    /// its time is up.
+    fn tick(&mut self) -> bool {
+        self.kept.as_ref().is_some_and(|(_, when)| when.elapsed() < Duration::from_secs_f32(self.desk.size(KEPT_FOR).max(0.0) + 1.0))
     }
 }

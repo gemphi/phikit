@@ -12,7 +12,7 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 use std::sync::{Arc, OnceLock};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use android_activity::input::{InputEvent, KeyAction, KeyMapChar, Keycode, MotionAction, MotionEvent};
 pub use android_activity::AndroidApp;
@@ -42,6 +42,18 @@ const DOWNLOAD: &str = "Download";
 /// Where Android keeps its fonts.
 const FONTS: &str = "/system/fonts";
 const SHARED: &str = "Android";
+
+/// When the system says an input happened, as an `Instant`: its time is
+/// `System.nanoTime`, the monotonic clock `Instant` reads too, so it is
+/// the time that long before now.
+fn when(event: i64) -> Instant {
+    let mut now = libc::timespec { tv_sec: 0, tv_nsec: 0 };
+    // SAFETY: `now` is a timespec the call writes into.
+    unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut now) };
+    let ago = (now.tv_sec as i64 * 1_000_000_000 + now.tv_nsec as i64 - event).max(0) as u64;
+    let here = Instant::now();
+    here.checked_sub(Duration::from_nanos(ago)).unwrap_or(here)
+}
 
 /// Keep the activity, before gpui starts: `android_main` calls this first.
 pub fn begin(app: AndroidApp) {
@@ -94,18 +106,19 @@ impl AndroidHost {
         let pointer = motion.pointer_at_index(motion.pointer_index());
         let at = gpui::Point { x: px(pointer.x() / scale), y: px(pointer.y() / scale) };
         let id = pointer.pointer_id() as u64;
+        let when = when(motion.event_time());
         let phase = match motion.action() {
             MotionAction::Down | MotionAction::PointerDown => Phase::Down,
             MotionAction::Up | MotionAction::PointerUp => Phase::Up,
             MotionAction::Cancel => Phase::Cancel,
             MotionAction::Move => {
                 // A move says where every finger is: each is told.
-                motion.pointers().for_each(|pointer| shown.feel(pointer.pointer_id() as u64, Phase::Move, gpui::Point { x: px(pointer.x() / scale), y: px(pointer.y() / scale) }));
+                motion.pointers().for_each(|pointer| shown.feel(pointer.pointer_id() as u64, Phase::Move, gpui::Point { x: px(pointer.x() / scale), y: px(pointer.y() / scale) }, when));
                 return InputStatus::Handled;
             }
             _ => return InputStatus::Unhandled,
         };
-        shown.feel(id, phase, at);
+        shown.feel(id, phase, at, when);
         InputStatus::Handled
     }
 
@@ -207,11 +220,24 @@ impl Host for AndroidHost {
     }
 
     /// The shared Download folder: the app's own folder of the shared
-    /// storage is `<storage>/Android/data/<package>/files`.
+    /// storage is `<storage>/Android/data/<package>/files`. Where the
+    /// phone has not let the app write there yet (Android 8 to 10,
+    /// `permit.rs`), a Download folder of the app's own, and the person
+    /// is asked, for the copies after.
     fn kept(&self) -> Option<PathBuf> {
         let own = self.app.external_data_path()?;
         let shared = own.ancestors().find(|folder| folder.file_name().is_some_and(|name| name == SHARED))?;
-        Some(shared.parent()?.join(DOWNLOAD))
+        match crate::permit::granted(&self.app) {
+            true => Some(shared.parent()?.join(DOWNLOAD)),
+            false => {
+                crate::permit::ask(&self.app);
+                Some(own.join(DOWNLOAD))
+            }
+        }
+    }
+
+    fn open_url(&self, url: &str) {
+        crate::link::open(&self.app, url);
     }
 }
 

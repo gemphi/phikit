@@ -27,11 +27,13 @@ flowchart TB
     platform --> display["display.rs<br/>the one screen"]
     platform --> host["host.rs<br/>Host trait, Surface, Ground"]
     window --> shown["shown.rs<br/>the window shown: renderer, size, callbacks"]
-    shown --> touch["touch.rs<br/>finger: tap or pan"]
+    shown --> touch["touch.rs<br/>fingers: tap, pan, long press, pinch"]
+    touch --> coast["coast.rs<br/>a pan that coasts (fling)"]
     host --> android["android.rs<br/>AndroidHost: NativeActivity"]
     host --> ios["ios.rs<br/>IosHost: UIKit, PhiView"]
-    shown -.-> fling["fling: a pan that coasts"]
-    shown -.-> pinch["pinch: two fingers"]
+    android --> inset["inset.rs<br/>cutout and gesture bar"]
+    android --> permit["permit.rs<br/>Download on Android 8 to 10"]
+    android --> link["link.rs<br/>an address opened"]
 ```
 
 ## One turn of a phone's loop
@@ -49,8 +51,9 @@ sequenceDiagram
     D->>G: run main-thread work
     S->>H: touches, keys
     H->>W: feel(id, phase, at) / key(name, text)
-    W->>G: mouse down+up (tap), scroll wheel (pan), key down
+    W->>G: mouse down+up (tap), scroll wheel (pan), pinch, key down
     H->>W: frame()
+    W->>G: what the touch does alone: a coast's wheel, a long press's right button
     W->>G: request_frame: draw if dirty
 ```
 
@@ -62,8 +65,18 @@ stateDiagram-v2
     Down --> Down: Move within the slop
     Down --> Pan: Move past the slop (wheel Started, the whole way)
     Pan --> Pan: Move (wheel Moved, by the step)
+    Down --> Held: held still HOLD (right button down+up)
+    Held --> [*]: Up (nothing more)
     Down --> [*]: Up (press and let-go where it went down)
-    Pan --> [*]: Up (wheel Ended)
+    Pan --> [*]: Up slow (wheel Ended)
+    Pan --> Coast: Up moving (a fling)
+    Coast --> Coast: each frame (wheel Moved, smaller)
+    Coast --> [*]: slow enough, or a finger down (wheel Ended)
+    Down --> Pinch: a second finger (pinch Started)
+    Pan --> Pinch: a second finger (wheel Ended, pinch Started)
+    Pinch --> Pinch: a finger moves (pinch Moved, by how far apart)
+    Pinch --> Spent: a finger lifts (pinch Ended)
+    Spent --> [*]: the other lifts
     Down --> [*]: Cancel (nothing)
     Pan --> [*]: Cancel (wheel Cancelled)
 ```

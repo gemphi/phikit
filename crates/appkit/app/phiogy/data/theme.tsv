@@ -236,6 +236,8 @@ size	activity.width.most	420
 # none, as the web Phiogy is on a phone, where the room is its messages
 # and a person opens from their face (the user, 28-29 November 2026).
 size	room.share	0
+# How long the status says where a copy was saved, in seconds.
+size	status.kept	6
 # Pictures. A face beside a message and in a direct room's title; a
 # picture posted in a room, how wide and how high; a place's mark; and
 # the viewer: the face of who posted it, a picture of its strip, the

@@ -60,9 +60,12 @@ $names = Get-ChildItem "$stage\assets" -Recurse -File | ForEach-Object { $_.Full
 # The manifest and the files, then the library beside them.
 $name = @{ 'arm64-v8a' = 'phiogy'; 'x86_64' = 'phiogy-x86_64' }[$Abi]
 $bare = "$out\$name.bare.apk"
-# The window's theme (android\res) first, compiled, then linked in with the manifest.
+# The window's theme (android\res) with what is made from the app's mark
+# and look (android\res.ps1) first, compiled, then linked in with the manifest.
+$made = "$out\android-res-$Abi"
+& "$PSScriptRoot\res.ps1" -Out $made
 $res = "$out\android-res-$Abi.zip"
-& "$tools\aapt2.exe" compile --dir "$crate\android\res" -o $res
+& "$tools\aapt2.exe" compile --dir $made -o $res
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 & "$tools\aapt2.exe" link -o $bare -I $jar --manifest "$crate\android\AndroidManifest.xml" $res
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }

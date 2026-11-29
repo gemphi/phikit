@@ -33,6 +33,8 @@ android-activity = { version = "0.6", features = ["native-activity"] }
 ndk = { version = "0.9", features = ["rwh_06"] }
 # The intent the app was started with (intent.rs): android-activity's own.
 jni = "0.22"
+# The monotonic clock a touch's time is on (android.rs `when`).
+libc.workspace = true
 
 # iOS: UIKit through objc2, the crates gpui_macos already builds.
 [target.'cfg(target_os = "ios")'.dependencies]

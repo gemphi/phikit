@@ -44,6 +44,7 @@ aside.fact.tags	Tags
 # The line, at the foot of a room.
 status.open	The line is open at {at}
 status.shut	The line is not open: {why}
+status.kept	Saved to {at}
 status.browser	a browser has no line of its own
 status.off	it was not asked for
 status.caller	{count} in a call

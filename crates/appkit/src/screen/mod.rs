@@ -155,9 +155,11 @@ impl Render for PScreen {
             }
             (false, false) => {}
         }
-        // On a phone the window runs under the camera's cutout: what it
-        // shows is laid under that, in points.
-        self.stage.inset(phone::inset() / window.scale_factor());
+        // On a phone the window runs under the camera's cutout and over
+        // the bar the system's gestures are made on: what it shows is
+        // laid between the two, in points.
+        let (top, foot) = phone::inset();
+        self.stage.inset(top / window.scale_factor(), foot / window.scale_factor());
         self.stage.lay(size, PMode::of_width(size.width));
         let face = Type::of(look.as_ref());
         let gauge = |text: &str| self.gauge.width(text, &face, look.as_ref(), window);

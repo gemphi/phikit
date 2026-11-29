@@ -69,9 +69,11 @@ pub struct PStage {
     /// The menu a part floats, as drawn last: whose, where it stands, and
     /// where a press on each of its rows is (`PView::float`).
     floated: std::cell::RefCell<Option<(String, PRect, Vec<PMenuSpot>)>>,
-    /// How far down the screen the system keeps for itself (a phone's
-    /// cutout): the frame is laid under it (`PFrame::lowered`).
-    inset: f32,
+    /// How much of the screen the system keeps for itself on a phone: at
+    /// the top (a camera's cutout) the frame is laid under it
+    /// (`PFrame::lowered`); at the foot (the bar its gestures are made
+    /// on) the frame ends over it. The ground fills both.
+    inset: (f32, f32),
 }
 
 impl PStage {
@@ -92,7 +94,7 @@ impl PStage {
         let content = part.chain(modal).filter_map(built).collect();
         let home = Some(app.focus().to_string()).filter(|part| !part.is_empty());
         let (frame, size, focus) = (PFrame::default(), PSize::default(), home.clone());
-        let mut stage = PStage { window: app.open(), theme: app.theme(), host: app.host().clone(), modal: app.modal().clone(), content, activity: app.activity().with(&user), rail: app.rail(), caption: PCaption::default(), tab: PTab, tabbed: app.tab(), front: app.front().to_string(), side: app.side().to_string(), wish: app.wish(), errand: Vec::new(), frame, slot: Vec::new(), spot: Vec::new(), over: None, holder: None, menu_edge: crate::pui::layout::PSplit::default(), down: None, slide: laid::PSlide::default(), panel: None, size, mode: PMode::Desktop, home, focus, drawn: std::cell::RefCell::default(), floated: std::cell::RefCell::default(), inset: 0.0 };
+        let mut stage = PStage { window: app.open(), theme: app.theme(), host: app.host().clone(), modal: app.modal().clone(), content, activity: app.activity().with(&user), rail: app.rail(), caption: PCaption::default(), tab: PTab, tabbed: app.tab(), front: app.front().to_string(), side: app.side().to_string(), wish: app.wish(), errand: Vec::new(), frame, slot: Vec::new(), spot: Vec::new(), over: None, holder: None, menu_edge: crate::pui::layout::PSplit::default(), down: None, slide: laid::PSlide::default(), panel: None, size, mode: PMode::Desktop, home, focus, drawn: std::cell::RefCell::default(), floated: std::cell::RefCell::default(), inset: (0.0, 0.0) };
         let pick = stage.activity.first(&stage.window).to_string();
         stage.window.choose(&pick);
         stage.face();
@@ -106,10 +108,11 @@ impl PStage {
         }
     }
 
-    /// How far down the screen the system keeps for itself: what the
-    /// window lays out starts under it. `true` when that changed.
-    pub fn inset(&mut self, top: f32) -> bool {
-        std::mem::replace(&mut self.inset, top) != top
+    /// How much of the screen the system keeps for itself, at the top
+    /// and at the foot: what the window lays out stands between the two.
+    /// `true` when that changed.
+    pub fn inset(&mut self, top: f32, foot: f32) -> bool {
+        std::mem::replace(&mut self.inset, (top, foot)) != (top, foot)
     }
 
     /// Lay the window out for a size and a mode: its frame, the parts of
@@ -123,7 +126,9 @@ impl PStage {
         self.fresh();
         let lying = mode == PMode::Mobile;
         let (thick, menu) = (self.activity.thick(theme.as_ref()), self.activity.wide(&self.window, lying, theme.as_ref()));
-        self.frame = PFrame::of(size, mode, theme.as_ref(), thick, menu, tabbed).lowered(self.inset);
+        // What the system keeps at the foot is left out of what is laid.
+        let kept = PSize { width: size.width, height: (size.height - self.inset.1).max(0.0) };
+        self.frame = PFrame::of(kept, mode, theme.as_ref(), thick, menu, tabbed).lowered(self.inset.0);
         // A hand's drawer (under a caption) is drawn out or away.
         self.activity.hand = self.frame.hand;
         let drawn = !self.frame.hand || self.window.drawer();
@@ -131,7 +136,7 @@ impl PStage {
         // drawer leaves the page the room left of it, and the page is
         // laid out anew in that room.
         let caption = self.frame.caption.origin.y + self.frame.caption.size.height;
-        let (top, under) = (caption, PSize { width: size.width, height: size.height - caption });
+        let (top, under) = (caption, PSize { width: size.width, height: kept.height - caption });
         let known = |name: &str| self.modal.find(name).map(|modal| (modal.shape, modal.bare, modal.docked)).unwrap_or_default();
         self.panel = self.window.modal().map(|name| PPanel::of(under, known(name).0, self.window.wide(), lying, theme.as_ref()).bared(known(name).1).docked(known(name).2 && !lying).lower(top));
         let mut body = self.frame.body;
