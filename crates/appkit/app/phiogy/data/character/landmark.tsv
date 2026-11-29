@@ -81,6 +81,38 @@ at	ls-face-01-d	brow.in.r	434.9	329.0
 at	ls-face-01-d	brow.in	535.1	326.0
 at	ls-face-01-d	brow.mid	566.0	320.0
 at	ls-face-01-d	brow.out	598.8	318.0
+# ls-face-01-b: read off its own sketch (sketch.tsv, 29 November 2026) - landmarks only, no
+# jaw line, lip curves, eyelid or hair edge measured yet. Tried: the pose solve went to a bad
+# place with only these to hold it (turned -3, nodding 17, a huge scale/position), and the
+# render at that pose came out narrow and wrong against the drawing - worse than B's prior
+# hand-set look, so it is commented out rather than used. Needs the same curve measuring as
+# D, E and S before it is turned back on.
+# at	ls-face-01-b	pupil.r	267.0	298.5
+# at	ls-face-01-b	pupil	505.0	308.5
+# at	ls-face-01-b	eye.out.r	260.8	288.0
+# at	ls-face-01-b	eye.in.r	347.5	289.7
+# at	ls-face-01-b	eye.in	429.2	294.7
+# at	ls-face-01-b	eye.out	539.2	293.0
+# at	ls-face-01-b	nose.tip	382.1	418.0
+# at	ls-face-01-b	nose.wing.r	344.6	396.3
+# at	ls-face-01-b	nose.wing	419.6	398.4
+# at	ls-face-01-b	chin	376.7	548.4
+# at	ls-face-01-b	lip.peak.r	355.4	442.2
+# at	ls-face-01-b	lip.peak	407.1	440.9
+# at	ls-face-01-b	lip.top	382.1	440.9
+# at	ls-face-01-b	lip.bottom	382.1	478.4
+# at	ls-face-01-b	mouth.corner.r	322.5	449.3
+# at	ls-face-01-b	mouth.corner	432.1	449.3
+# at	ls-face-01-b	brow.out.r	245.8	246.3
+# at	ls-face-01-b	brow.mid.r	305.8	234.7
+# at	ls-face-01-b	brow.in.r	352.5	243.0
+# at	ls-face-01-b	brow.in	429.2	246.3
+# at	ls-face-01-b	brow.mid	476.7	234.7
+# at	ls-face-01-b	brow.out	529.2	248.0
+# at	ls-face-01-b	eye.top.r	305.8	269.7
+# at	ls-face-01-b	eye.low.r	305.8	306.3
+# at	ls-face-01-b	eye.top	475.8	276.3
+# at	ls-face-01-b	eye.low	475.8	313.0
 at	ls-face-01-e	pupil.r	346.0	376.3
 at	ls-face-01-e	pupil	620.3	378.0
 at	ls-face-01-e	eye.out.r	279.1	371.1

@@ -205,17 +205,20 @@ def paint(skin, person, rig, base_mark, path):
 
 
 def blurred(rgb, r):
-    """A soft blend: three box blurs of half-width r each way (close to a Gaussian)."""
-    out = rgb.astype(np.float64)
+    """A soft blend: three box blurs of half-width r each way (close to a Gaussian). Stays in
+    float32 throughout (colours in 0..1, summed over at most a few thousand pixels: float64
+    buys no real precision here, only twice the memory of a 2048x2048 image - the one time
+    `make` ran out of memory on this machine, it was this allocation)."""
+    out = np.ascontiguousarray(rgb, dtype=np.float32)
     for axis in (0, 1):
         for _ in range(3):
             pad = [(0, 0)] * 3
             pad[axis] = (r + 1, r)
-            c = np.cumsum(np.pad(out, pad, mode='edge'), axis=axis)
+            c = np.cumsum(np.pad(out, pad, mode='edge'), axis=axis, dtype=np.float32)
             hi = np.take(c, np.arange(2 * r + 1, c.shape[axis]), axis=axis)
             lo = np.take(c, np.arange(0, c.shape[axis] - 2 * r - 1), axis=axis)
-            out = (hi - lo) / (2 * r + 1)
-    return out.astype(np.float32)
+            out = (hi - lo) / np.float32(2 * r + 1)
+    return out
 
 
 def raster(image, corner, colour):

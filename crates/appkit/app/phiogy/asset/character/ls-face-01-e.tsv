@@ -8,74 +8,74 @@ Wearing	body, earring, dress, jacket, belt, necklace, shoe
 Rig	204 joints
 Parts	49, 146216 triangles
 Hat	worn
-brow.high	-6.501
+brow.high	-6.42
 brow.in.high	14
 brow.out.high	-14
 brow.thin	0.55
 brow.tilt	28
 cheek.full	4
 cheek.width	0.97
-chin.long	-2.438
+chin.long	-2.642
 chin.width	1.02
 ear.close	-3
-eye.apart	0.796
+eye.apart	0.728
 eye.high	0.5
-eye.in.high	0.507
-eye.size	0.772
+eye.in.high	0.517
+eye.size	0.762
 eye.tilt	-5
 eye.width	1.1
-face.long	1.05
-hair.l.long	0.711
-hair.l.swing	5.568
-hair.r.long	0.711
-hair.r.swing	-5.666
+face.long	1.043
+hair.l.long	0.723
+hair.l.swing	5.678
+hair.r.long	0.721
+hair.r.swing	-5.857
 jaw.width	1
 lid.low	8
-lid.top	24.549
+lid.top	23.653
 lip.bow	-0.8
 lip.bow.at	8.5
-lip.bow.dip	0.192
+lip.bow.dip	0.122
 lip.bow.peak	0
 lip.full	0.7
-lip.low.high	-3.759
-lip.top.high	1.628
-mouth.corner	1.58
-mouth.high	-1.468
-mouth.width	0.882
-nose.long	1.057
+lip.low.high	-3.778
+lip.top.high	1.666
+mouth.corner	1.501
+mouth.high	-1.458
+mouth.width	0.885
+nose.long	1.062
 nose.tip	0.82
 nose.width	1.2
 width.1	1.2
 width.2	1.2
 width.3	1.2
-width.4	1.15
-width.5	1.153
+width.4	1.138
+width.5	1.143
 width.6	1.2
 width.7	1.2
-Face height	186.6 mm
+Face height	185.9 mm
 Face width	139.4 mm
 Cheekbone width	131.7 mm
 Jaw width	126.4 mm
 Jaw width at the mouth	93.2 mm
 Chin width	71.7 mm
-Chin height	36.9 mm
-Forehead height	35.4 mm
-Eye width	38.3 mm
+Chin height	36.8 mm
+Forehead height	35.3 mm
+Eye width	37.8 mm
 Eye opening	13.0 mm
-Eye tilt	12.7 deg
-Between the pupils	73.0 mm
-Between the eyes	37.4 mm
-Brow over the eye	16.0 mm
+Eye tilt	12.5 deg
+Between the pupils	72.8 mm
+Between the eyes	37.8 mm
+Brow over the eye	15.8 mm
 Brow tilt	-1.4 deg
-Nose length	55.4 mm
+Nose length	55.3 mm
 Nose width	41.8 mm
 Nose tip forward	9.8 mm
-Mouth width	48.4 mm
-Lips height	16.2 mm
-Lip to nose	12.9 mm
+Mouth width	48.6 mm
+Lips height	16.1 mm
+Lip to nose	12.5 mm
 Face width to height	0.75
 Jaw to cheekbone	0.96
-Eye gap to eye width	0.98
-Eye opening to width	0.34
+Eye gap to eye width	1.00
+Eye opening to width	0.35
 Mouth to nose width	1.16
 Nose length to face	0.30

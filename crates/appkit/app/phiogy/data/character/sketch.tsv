@@ -28,5 +28,7 @@ sketch	ls-face-01-c	side	0	reference	drawing/LS-POSE-01-REF-INSPO.jpg	0.47	0.13	
 # Added 29 November 2026: the Runway Compositions / Clear PVC Boot Study sheet, pasted in
 # chat, saved here. Its right-hand model is D's own tweed look again (D's row above already
 # measures it) and its middle model is C's profile again; its left-hand model - a hat, smoky
-# closed eyes, a full mouth, a soft round face - is B's, which had no sketch before.
+# closed eyes, a full mouth, a soft round face - is B's, which had no sketch before. The crop
+# below is kept for a future, careful measuring (landmark.tsv's commented-out `at` rows for
+# b did not fit well on landmarks alone; it needs jaw, lip and lid curves measured too).
 sketch	ls-face-01-b	front	5	reference	drawing/LS-RUNWAY-COMPOSITIONS-BOOT-STUDY.webp	0.155	0.08	0.275	0.28	267	299	505	309

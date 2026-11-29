@@ -24,11 +24,9 @@ nose	nose.width
 nose	nose.long
 nose	nose.out
 nose	nose.tip
-chin	chin.width
 chin	chin.out
 cheek	cheek.width
 cheek	cheek.full
-cheek	jaw.width
 cheek	ear.close
 mouth	mouth.width
 mouth	lip.full
