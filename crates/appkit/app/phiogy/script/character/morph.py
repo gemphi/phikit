@@ -165,6 +165,40 @@ def bowed(rest, point, values):
     return out
 
 
+def clear_of_eyes(skin, eyes, name, margin=0.0008):
+    """Lids slide over the eyeball; they never pass into it. After a character's face is
+    keyed, every point of its skin shape that has gone inside an eyeball (the iris bulges in
+    front of the ball) is pushed back out to `margin` off the eye's surface, along that
+    surface's normal. Returns how many points moved."""
+    from mathutils.bvhtree import BVHTree
+    key = skin.data.shape_keys.key_blocks.get(name) if skin.data.shape_keys else None
+    if key is None:
+        return 0
+    world, back = skin.matrix_world, skin.matrix_world.inverted()
+    moved = 0
+    for eye in eyes:
+        block = eye.data.shape_keys.key_blocks.get(name) if eye.data.shape_keys else None
+        points = [eye.matrix_world @ (block.data[v.index].co if block else v.co) for v in eye.data.vertices]
+        tree = BVHTree.FromPolygons(points, [list(f.vertices) for f in eye.data.polygons])
+        low = Vector([min(p[i] for p in points) for i in range(3)])
+        high = Vector([max(p[i] for p in points) for i in range(3)])
+        centre, reach = (low + high) / 2, (high - low).length / 2 + 0.004
+        for index, point in enumerate(key.data):
+            at = world @ point.co
+            if (at - centre).length > reach:
+                continue
+            hit, normal, _, _ = tree.find_nearest(at)
+            if hit is None:
+                continue
+            if normal.dot(hit - centre) < 0:
+                normal = -normal
+            depth = (at - hit).dot(normal)
+            if depth < margin:
+                point.co = back @ (hit + normal * margin)
+                moved += 1
+    return moved
+
+
 def keyed(part, name, moved, values=None):
     """Keep a part's shape under those bones as a shape key of that name; say how far its furthest point went."""
     if part.data.shape_keys is None:

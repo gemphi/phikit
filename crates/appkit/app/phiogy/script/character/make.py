@@ -71,7 +71,9 @@ def facts(person, word, source, figure, count, joints, wear, height):
 
 
 def make():
+    import shutil
     source, rig = face.opened()
+    shutil.rmtree(source['work'] / 'makeup', ignore_errors=True)  # painted again on the new faces
     people, wear, word, pose = read()
     rig.data.pose_position = 'REST'
     deform = {b.name for b in rig.data.bones if b.use_deform}
@@ -100,7 +102,8 @@ def make():
     for person in people:
         person['moved'], person['mark'] = morph.shaped(base, person['set'])
         far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own + hair)
-        print('%-14s %2d controls, its furthest point moved %.1f mm' % (person['key'], len(person['set']), far * 1000))
+        cleared = morph.clear_of_eyes(thing['skin'], [thing['eye_l'], thing['eye_r']], person['key'])
+        print('%-14s %2d controls, its furthest point moved %.1f mm; %d lid points kept clear of the eyes' % (person['key'], len(person['set']), far * 1000, cleared))
     bpy.ops.wm.save_as_mainfile(filepath=str(source['work'] / 'character-set.blend'), compress=True, copy=True)
 
     joint, _, _ = usd.skeleton(rig, deform, {})

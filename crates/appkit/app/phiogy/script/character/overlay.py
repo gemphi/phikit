@@ -70,7 +70,7 @@ def overlay():
         for item in scene.objects:
             item.hide_render = item.type != 'MESH' or item.name not in show
         kept = picture.worn_colour(person, source)
-        makeup.paint([item for item in scene.objects if not item.hide_render], thing['skin'], person)
+        picture.made_up(scene, person, source, thing['skin'])
         centre = Vector(picture.CENTRE)
         pose = posed.get(key) if view == 'front' else None
         if pose:

@@ -61,6 +61,19 @@ def worn_colour(person, source):
     return kept
 
 
+def made_up(scene, person, source, skin):
+    """The character's make-up, painted as a texture (brush.py) and worn: painted once and
+    kept in the work folder's `makeup`, read back after that. The picture then shows the
+    painted skin (Blender's texture view); every other part keeps its own colour."""
+    import brush
+    folder = source['work'] / 'makeup'
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / ('%s.png' % person['key'])
+    image = brush.paint(skin, person, None, None, path) if not path.exists() else bpy.data.images.load(str(path), check_existing=True)
+    brush.wear(skin, image)
+    scene.display.shading.color_type = 'TEXTURE'
+
+
 def take(person, source, thing, iris):
     """Picture one character's head, whole, in its own colours."""
     scene = bpy.context.scene
@@ -69,7 +82,7 @@ def take(person, source, thing, iris):
     for item in scene.objects:
         item.hide_render = item.type != 'MESH' or item.name not in show
     kept = worn_colour(person, source)
-    makeup.paint([item for item in scene.objects if not item.hide_render], thing['skin'], person)
+    made_up(scene, person, source, thing['skin'])
     folder = source['work'] / 'picture'
     folder.mkdir(parents=True, exist_ok=True)
     for name, way in VIEW:
