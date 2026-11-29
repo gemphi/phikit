@@ -56,14 +56,8 @@ def triangles(meshes):
     return sum(n - 2 for one in meshes.values() for n in one['count'])
 
 
-# The face's make-up, as regions of the skin. The lid shadow is a box
-# (|x| across the face, how far forward, heights; metres, the cage's own
-# points): the shelf between lash line and brow. The lips are found by
-# the weights the rigger painted for the lip bones - their faces are the
-# vermilion, so the edge follows the sculpt, not a box - held inside a
-# loose box so the philtrum and chin stay skin. A character without a
-# `colour` row for a look wears plain skin there.
-SHADOW = ((0.014, 0.062), -0.068, (1.6375, 1.6545))
+# The lips are the faces inside the modeller's seam loop; the rest of the make-up is laid
+# as a smooth gradient by makeup.py.
 
 
 def lips(skin):
@@ -95,21 +89,14 @@ def lips(skin):
 
 
 def zones(skin):
-    """Mark the make-up regions on the skin as materials of their own: the lips by the
-    file's own seam loop, the lid shadow by its box (the file marks no loop there)."""
-    for name in ('Make-up shadow', 'Make-up lip'):
-        if name in skin.data.materials:
-            return
-        worn = bpy.data.materials.get(name) or bpy.data.materials.new(name)
-        worn.diffuse_color = tuple(skin.material_slots[0].material.diffuse_color) if skin.material_slots else (0.8, 0.5, 0.5, 1.0)
-        skin.data.materials.append(worn)
-    slot = {one.material.name: index for index, one in enumerate(skin.material_slots)}
-    (near, far), front, (low, high) = SHADOW
-    for polygon in skin.data.polygons:
-        centre = polygon.center
-        if near <= abs(centre.x) <= far and centre.y < front and low <= centre.z <= high:
-            polygon.material_index = slot['Make-up shadow']
-    worn = lips(skin)
-    for index in worn:
-        skin.data.polygons[index].material_index = slot['Make-up lip']
-    print('lips: %d faces, edge to edge along the seam loop' % len(worn))
+    """Mark the lips on the skin as a material of their own, by the file's own seam loop."""
+    if 'Make-up lip' in skin.data.materials:
+        return
+    worn = bpy.data.materials.get('Make-up lip') or bpy.data.materials.new('Make-up lip')
+    worn.diffuse_color = tuple(skin.material_slots[0].material.diffuse_color) if skin.material_slots else (0.8, 0.5, 0.5, 1.0)
+    skin.data.materials.append(worn)
+    slot = len(skin.material_slots) - 1
+    found = lips(skin)
+    for index in found:
+        skin.data.polygons[index].material_index = slot
+    print('lips: %d faces, edge to edge along the seam loop' % len(found))

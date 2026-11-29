@@ -1,0 +1,67 @@
+# Written by script/character fit from landmark.tsv: each sketch's pose and the
+# controls that bring the model's landmarks onto the drawing. Do not edit; edit the
+# landmarks or the bounds and fit again.
+#
+# pose	character	yaw	pitch	roll	scale	x	y
+# set	character	control	value
+# error	character	before	after (thousandths of the crop, the mean miss)
+pose	ls-face-01-d	-7.44	5.31	-3.83	2251.49	755.76	3975.57
+set	ls-face-01-d	face.long	0.942
+set	ls-face-01-d	cheek.width	0.879
+set	ls-face-01-d	jaw.width	1.027
+set	ls-face-01-d	chin.width	1.035
+set	ls-face-01-d	eye.size	0.700
+set	ls-face-01-d	eye.width	0.955
+set	ls-face-01-d	eye.in.high	3.151
+set	ls-face-01-d	eye.tilt	-4.731
+set	ls-face-01-d	eye.apart	0.201
+set	ls-face-01-d	eye.high	0.066
+set	ls-face-01-d	brow.high	-0.000
+set	ls-face-01-d	brow.tilt	0.000
+set	ls-face-01-d	nose.width	1.057
+set	ls-face-01-d	nose.long	1.007
+set	ls-face-01-d	mouth.width	1.018
+set	ls-face-01-d	mouth.high	-3.434
+set	ls-face-01-d	lip.full	1.673
+set	ls-face-01-d	chin.long	-6.144
+error	ls-face-01-d	11.3	4.9
+pose	ls-face-01-e	-0.98	6.06	-1.11	4054.06	619.55	6908.79
+set	ls-face-01-e	face.long	0.885
+set	ls-face-01-e	cheek.width	0.949
+set	ls-face-01-e	jaw.width	0.962
+set	ls-face-01-e	chin.width	0.963
+set	ls-face-01-e	eye.size	0.871
+set	ls-face-01-e	eye.width	0.983
+set	ls-face-01-e	eye.in.high	2.515
+set	ls-face-01-e	eye.tilt	-4.686
+set	ls-face-01-e	eye.apart	-3.759
+set	ls-face-01-e	eye.high	-0.010
+set	ls-face-01-e	brow.high	-7.659
+set	ls-face-01-e	brow.tilt	-0.768
+set	ls-face-01-e	nose.width	1.116
+set	ls-face-01-e	nose.long	1.151
+set	ls-face-01-e	mouth.width	0.977
+set	ls-face-01-e	mouth.high	-5.000
+set	ls-face-01-e	lip.full	1.649
+set	ls-face-01-e	chin.long	-9.468
+error	ls-face-01-e	17.1	10.4
+pose	ls-face-01-s	6.27	7.26	2.79	2373.09	299.52	4186.33
+set	ls-face-01-s	face.long	0.909
+set	ls-face-01-s	cheek.width	0.965
+set	ls-face-01-s	jaw.width	1.003
+set	ls-face-01-s	chin.width	1.006
+set	ls-face-01-s	eye.size	0.726
+set	ls-face-01-s	eye.width	0.994
+set	ls-face-01-s	eye.in.high	0.557
+set	ls-face-01-s	eye.tilt	-2.430
+set	ls-face-01-s	eye.apart	-1.767
+set	ls-face-01-s	eye.high	1.695
+set	ls-face-01-s	brow.high	-10.555
+set	ls-face-01-s	brow.tilt	-8.926
+set	ls-face-01-s	nose.width	1.108
+set	ls-face-01-s	nose.long	1.132
+set	ls-face-01-s	mouth.width	0.940
+set	ls-face-01-s	mouth.high	-5.000
+set	ls-face-01-s	lip.full	1.572
+set	ls-face-01-s	chin.long	-7.929
+error	ls-face-01-s	11.1	7.3

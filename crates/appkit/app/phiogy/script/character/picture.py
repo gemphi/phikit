@@ -4,6 +4,7 @@ soft-lit as the pencil is, and one sheet of them all, named. In the work folder.
 import bpy
 from mathutils import Vector
 
+import makeup
 import table
 import usd
 
@@ -19,6 +20,7 @@ def seen(c):
 def camera(scene):
     """The scene's picture camera, made once; the solid view's look, its creases left soft."""
     found = bpy.data.objects.get('PICTURE')
+    scene.display.shading.color_type = 'VERTEX'
     if found is None:
         found = bpy.data.objects.new('PICTURE', bpy.data.cameras.new('PICTURE'))
         scene.collection.objects.link(found)
@@ -26,7 +28,7 @@ def camera(scene):
         scene.camera = found
         scene.render.engine = 'BLENDER_WORKBENCH'
         shading = scene.display.shading
-        shading.light, shading.color_type, shading.show_cavity = 'STUDIO', 'MATERIAL', False
+        shading.light, shading.color_type, shading.show_cavity = 'STUDIO', 'VERTEX', False
         scene.render.image_settings.file_format = 'PNG'
         scene.render.resolution_x = scene.render.resolution_y = SIDE
         scene.render.resolution_percentage = 100
@@ -65,6 +67,7 @@ def take(person, source, thing, iris):
     for item in scene.objects:
         item.hide_render = item.type != 'MESH' or item.name not in show
     kept = worn_colour(person, source)
+    makeup.paint([item for item in scene.objects if not item.hide_render], thing['skin'], person)
     folder = source['work'] / 'picture'
     folder.mkdir(parents=True, exist_ok=True)
     for name, way in VIEW:

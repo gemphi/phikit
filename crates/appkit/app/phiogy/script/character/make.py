@@ -24,6 +24,11 @@ def read():
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
         person['hat'] = any(row[0] == person['key'] for row in table.of(rows, 'hat'))
     pose = {control: float(value) for control, value in table.of(rows, 'pose')}
+    found = (table.DATA / 'fit.tsv')
+    if found.exists():
+        fitted = table.rows('fit')
+        for person in people:
+            person['set'].update({c: float(v) for who, c, v in table.of(fitted, 'set') if who == person['key']})
     return people, table.of(rows, 'wear'), dict(table.of(rows, 'word')), pose
 
 

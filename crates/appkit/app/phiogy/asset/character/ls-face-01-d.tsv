@@ -6,51 +6,58 @@ Hair	strand
 Iris	#b07a2e
 Wearing	body, earring, dress, jacket, belt, necklace, shoe
 Rig	204 joints
-Parts	50, 146216 triangles
+Parts	49, 146216 triangles
 Hat	worn
-brow.high	-8
+brow.high	-0
 brow.thin	0.6
+brow.tilt	0
 cheek.full	5
-cheek.width	0.93
-chin.width	0.95
+cheek.width	0.879
+chin.long	-6.144
+chin.width	1.035
 ear.close	-3.5
-eye.apart	0.5
-eye.size	0.9
-eye.tilt	-3.7
-jaw.width	0.9
-lid.low	-6
-lid.top	10
+eye.apart	0.201
+eye.high	0.066
+eye.in.high	3.151
+eye.size	0.7
+eye.tilt	-4.731
+eye.width	0.955
+face.long	0.942
+jaw.width	1.027
+lid.low	-3
+lid.top	6
 lip.bow	-0.5
-lip.full	1.1
+lip.full	1.673
 mouth.corner	0.5
-mouth.width	0.97
-nose.long	0.88
+mouth.high	-3.434
+mouth.width	1.018
+nose.long	1.007
 nose.tip	0.8
-nose.width	0.8
-Face height	178.2 mm
-Face width	133.7 mm
-Cheekbone width	126.3 mm
-Jaw width	113.7 mm
-Jaw width at the mouth	78.1 mm
-Chin width	60.1 mm
-Chin height	34.8 mm
-Forehead height	40.2 mm
-Eye width	41.2 mm
-Eye opening	16.2 mm
-Eye tilt	13.1 deg
-Between the pupils	72.4 mm
-Between the eyes	35.4 mm
-Brow over the eye	17.1 mm
+nose.width	1.057
+Face height	177.5 mm
+Face width	126.3 mm
+Cheekbone width	119.4 mm
+Jaw width	129.8 mm
+Jaw width at the mouth	97.1 mm
+Chin width	74.7 mm
+Chin height	31.3 mm
+Forehead height	32.2 mm
+Eye width	30.4 mm
+Eye opening	14.1 mm
+Eye tilt	5.4 deg
+Between the pupils	71.8 mm
+Between the eyes	44.1 mm
+Brow over the eye	25.5 mm
 Brow tilt	3.2 deg
-Nose length	43.6 mm
-Nose width	27.2 mm
+Nose length	46.7 mm
+Nose width	35.9 mm
 Nose tip forward	9.5 mm
-Mouth width	53.3 mm
-Lips height	16.3 mm
-Lip to nose	18.3 mm
-Face width to height	0.75
-Jaw to cheekbone	0.90
-Eye gap to eye width	0.86
-Eye opening to width	0.39
-Mouth to nose width	1.96
-Nose length to face	0.24
+Mouth width	55.9 mm
+Lips height	25.2 mm
+Lip to nose	9.1 mm
+Face width to height	0.71
+Jaw to cheekbone	1.09
+Eye gap to eye width	1.45
+Eye opening to width	0.46
+Mouth to nose width	1.56
+Nose length to face	0.26

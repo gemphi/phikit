@@ -9,6 +9,7 @@ Steps, in order (each reads `data/character/*.tsv`):
     study    the face measured: `data/character/measure.tsv` filled in for the original
     make     every character of `variant.tsv`: its face shaped from the original's
              mesh, written as USD into `asset/character`, with pictures to choose by
+    fit      each sketch's pose and the face controls found from its landmarks (fit.tsv)
     overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
 
 The person's own file is only read.
@@ -24,6 +25,7 @@ STEP = {
     'study': ('face', 'study'),
     'make': ('make', 'make'),
     'overlay': ('overlay', 'overlay'),
+    'fit': ('fit', 'fit'),
 }
 
 

@@ -68,9 +68,9 @@ set	ls-face-01-s	jaw.width	0.9
 set	ls-face-01-s	chin.width	0.97
 set	ls-face-01-s	cheek.full	4
 set	ls-face-01-s	ear.close	-3
-set	ls-face-01-s	eye.size	0.9
-set	ls-face-01-s	lid.top	9
-set	ls-face-01-s	lid.low	-8
+set	ls-face-01-s	eye.size	0.92
+set	ls-face-01-s	lid.top	6
+set	ls-face-01-s	lid.low	-5
 set	ls-face-01-s	eye.tilt	-4.7
 set	ls-face-01-s	eye.high	0.5
 set	ls-face-01-s	brow.high	-8
@@ -138,9 +138,9 @@ set	ls-face-01-d	jaw.width	0.9
 set	ls-face-01-d	chin.width	0.95
 set	ls-face-01-d	cheek.full	5
 set	ls-face-01-d	ear.close	-3.5
-set	ls-face-01-d	eye.size	0.9
-set	ls-face-01-d	lid.top	10
-set	ls-face-01-d	lid.low	-6
+set	ls-face-01-d	eye.size	0.92
+set	ls-face-01-d	lid.top	6
+set	ls-face-01-d	lid.low	-3
 set	ls-face-01-d	eye.tilt	-3.7
 set	ls-face-01-d	eye.apart	0.5
 set	ls-face-01-d	brow.high	-8
@@ -156,7 +156,7 @@ set	ls-face-01-e	jaw.width	1.0
 set	ls-face-01-e	chin.width	1.02
 set	ls-face-01-e	cheek.full	4
 set	ls-face-01-e	ear.close	-3
-set	ls-face-01-e	eye.size	0.82
+set	ls-face-01-e	eye.size	0.92
 set	ls-face-01-e	lid.top	11
 set	ls-face-01-e	lid.low	-7
 set	ls-face-01-e	brow.high	-6

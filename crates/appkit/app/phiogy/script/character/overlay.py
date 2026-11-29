@@ -6,11 +6,13 @@ the work folder's `overlay`."""
 import math
 
 import bpy
-from mathutils import Vector
-from PIL import Image
+from mathutils import Matrix, Vector
+from PIL import Image, ImageDraw
 
 import face
+import fit
 import make
+import makeup
 import morph
 import picture
 import table
@@ -57,6 +59,8 @@ def overlay():
     scene.render.resolution_x = scene.render.resolution_y = SIDE
     folder = source['work'] / 'overlay'
     folder.mkdir(parents=True, exist_ok=True)
+    found = table.DATA / 'fit.tsv'
+    posed = {row[0]: [float(v) for v in row[1:]] for row in table.of(table.rows('fit'), 'pose')} if found.exists() else {}
     for key, view, yaw, where, name, left, top, right, bottom, ax, ay, bx, by in table.of(table.rows('sketch'), 'sketch'):
         person = next(one for one in people if one['key'] == key)
         _, mark = morph.shaped(base, person['set'])
@@ -65,10 +69,21 @@ def overlay():
         for item in scene.objects:
             item.hide_render = item.type != 'MESH' or item.name not in show
         kept = picture.worn_colour(person, source)
-        way = turned(view, float(yaw))
-        eye.location = Vector(picture.CENTRE) + way.normalized() * 10
-        quat = (Vector(picture.CENTRE) - eye.location).to_track_quat('-Z', 'Y')
-        eye.rotation_euler = quat.to_euler()
+        makeup.paint([item for item in scene.objects if not item.hide_render], thing['skin'], person)
+        centre = Vector(picture.CENTRE)
+        pose = posed.get(key) if view == 'front' else None
+        if pose:
+            # The camera turned the other way round the face, so the face is seen as the
+            # drawing has it; the sketch is then placed by the fit itself.
+            turn = fit.rotation(*pose[:3])
+            back = turn.inverted()
+            front = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
+            eye.matrix_world = Matrix.Translation(centre + back @ Vector((0, -10, 0))) @ (back @ front).to_4x4()
+        else:
+            way = turned(view, float(yaw))
+            eye.location = centre + way.normalized() * 10
+            quat = (centre - eye.location).to_track_quat('-Z', 'Y')
+            eye.rotation_euler = quat.to_euler()
         scene.render.filepath = str(folder / ('%s-%s-render.png' % (key, view)))
         bpy.ops.render.render(write_still=True)
         for material, colour in kept:
@@ -78,12 +93,20 @@ def overlay():
         box = (int(float(left) * whole.width), int(float(top) * whole.height), int(float(right) * whole.width), int(float(bottom) * whole.height))
         piece = whole.crop(box)
         piece = piece.resize((1000, round(piece.height * 1000 / piece.width)), Image.LANCZOS)
-        a, b = (seen(mark[m], quat) for m in MARK[view])
-        sketch = fitted(piece, complex(float(ax), float(ay)), complex(float(bx), float(by)), a, b)
+        if pose:
+            scale, sx, sy = pose[3:6]
+            hc = turn @ centre
+            k = SIDE / picture.WIDE
+            a = k / scale
+            bx_, by_ = SIDE / 2 - k * (sx / scale + hc.x), SIDE / 2 + k * (-sy / scale + hc.z)
+            sketch = piece.transform((SIDE, SIDE), Image.AFFINE, (1 / a, 0, -bx_ / a, 0, 1 / a, -by_ / a), resample=Image.BICUBIC, fillcolor=(255, 255, 255))
+        else:
+            a_, b_ = (seen(mark[m], quat) for m in MARK[view])
+            sketch = fitted(piece, complex(float(ax), float(ay)), complex(float(bx), float(by)), a_, b_)
         page = Image.new('RGB', (3 * SIDE + 40, SIDE), (18, 18, 20))
-        page.paste(render, (0, 0))
-        page.paste(Image.blend(render, sketch, 0.55), (SIDE + 20, 0))
-        page.paste(sketch, (2 * SIDE + 40, 0))
+        page.paste(ruled(render), (0, 0))
+        page.paste(ruled(Image.blend(render, sketch, 0.55)), (SIDE + 20, 0))
+        page.paste(ruled(sketch), (2 * SIDE + 40, 0))
         out = folder / ('%s-%s.png' % (key, view))
         page.save(out)
         print('overlay: %s; %s' % (out, outline(own['skin'], mark)))
@@ -100,3 +123,19 @@ def outline(skin, mark):
     mouth = (mark['lip.T.L:head'].z + mark['lip.B.L:head'].z) / 2
     wide = lambda z: 2 * max(abs(p.x) for p in point if abs(p.z - z) < 0.003 and p.y < -0.035) / apart
     return 'outline at the eyes %.2f, at the mouth %.2f pupil distances' % (wide(mark['eye.L:head'].z), wide(mouth))
+
+
+def ruled(picture_):
+    """The same grid on every panel, so a feature lands in the same square on the model, the
+    blend and the drawing: a line every 5 mm of the face (the view's own scale), stronger every
+    25 mm, both through the view's centre."""
+    out = picture_.copy()
+    draw = ImageDraw.Draw(out)
+    step = SIDE / picture.WIDE * 0.005
+    for n in range(-int(SIDE / step / 2) - 1, int(SIDE / step / 2) + 2):
+        at = SIDE / 2 + n * step
+        colour = (255, 40, 120) if n % 5 == 0 else (120, 170, 255)
+        width = 2 if n % 5 == 0 else 1
+        draw.line([(at, 0), (at, SIDE)], fill=colour, width=width)
+        draw.line([(0, at), (SIDE, at)], fill=colour, width=width)
+    return out
