@@ -1,142 +1,136 @@
-//! The prims a stage is made of, as `UsdaWriter` writes them: a mesh
-//! (faces, per-corner normals, UVs, colour, material binding and
-//! per-face material subsets) and a `UsdPreviewSurface` material —
-//! RealityKit ignores `displayColor`, so the material is what it shows.
+//! `SceneModel` to a USD text layer: the one scene writer.
+//!
+//! One walk over what the scene holds, so what the viewport draws and what
+//! a USD tool opens are the same list of things:
+//!
+//! ```text
+//! /World                       Xform, the layer's defaultPrim
+//!   /<Collection>...           Scope per collection, objects inside
+//!     /<Object>                Xform; children nest by Blender's parent chain
+//!       /Mesh                  UsdGeomMesh, or an instance of a prototype
+//!     /<Camera>, /<Light>      UsdGeomCamera, UsdLux lights
+//!   /Material/<Name>           UsdPreviewSurface materials
+//!   /Prototype/<Name>          meshes the scene shares
+//!   /Environment               DomeLight of the world
+//! ```
+//!
+//! ## Frame and units
+//!
+//! `upAxis = "Z"` and `metersPerUnit = 1`: Blender is Z-up and counts one
+//! unit as a metre (its own USD exporter writes the same), and the scene's
+//! matrices are already in that frame, so no axis fix-up is applied.
+//! Lens and film stay in millimetres (`camera.rs`); light units are
+//! explained in `light.rs`.
+//!
+//! Not written: UsdSkel, animation (`timeSamples`), modifiers' inputs
+//! (meshes are the evaluated result), packed image bytes, node graphs.
+mod camera;
+pub mod check;
+mod head;
+mod light;
+mod material;
+mod mesh;
+mod name;
+mod node;
+mod out;
+mod proto;
+mod text;
+mod texture;
+mod tree;
+mod world;
+#[cfg(test)]
+mod test;
 
-use super::UsdaWriter;
-use super::name::usd_word;
-use crate::format::PreviewSurfaceMaterial;
-use std::fmt::Write;
+use crate::scene::SceneModel;
+use material::MaterialBook;
+use name::UsdNameBook;
+use node::NodeList;
+use out::UsdOut;
+use proto::ProtoList;
+use std::collections::HashSet;
+use text::UsdText;
 
-/// One mesh prim as the writer takes it: polygons of `count` corners over
-/// `point`, one normal per corner (`normal`, may be empty; one per point
-/// where `normal_by_point`), one UV per
-/// point (`uv`, may be empty), a constant display colour, the material
-/// path it is bound to, and faces bound to other materials.
-#[derive(Clone, Debug, Default)]
-pub struct UsdMesh<'a> {
-    pub name: &'a str,
-    pub point: &'a [[f32; 3]],
-    pub count: &'a [u32],
-    pub index: &'a [u32],
-    pub normal: &'a [[f32; 3]],
-    pub normal_by_point: bool,
-    pub uv: &'a [[f32; 2]],
-    pub colour: [f32; 3],
-    /// A colour for each point, where its colour turns across it (may
-    /// be empty: then `colour`, constant).
-    pub colours: &'a [[f32; 3]],
-    pub look: Option<String>,
-    /// `(subset name, material path, face indices)`.
-    pub subset: Vec<(String, String, Vec<u32>)>,
+/// A scene being written. Build with [`UsdStage::write`].
+pub struct UsdStage<'a> {
+    scene: &'a SceneModel,
+    out: UsdOut,
+    names: UsdNameBook,
+    node: NodeList,
+    material: MaterialBook<'a>,
+    proto: ProtoList,
+    emitted: Vec<bool>,
+    /// Names of objects the file disables in renders or viewports.
+    hidden: HashSet<&'a str>,
 }
 
-const BINDING: &str = "prepend apiSchemas = [\"MaterialBindingAPI\"]";
-
-impl UsdaWriter {
-    /// A mesh prim (see [`UsdMesh`]).
-    pub fn mesh(&mut self, mesh: &UsdMesh<'_>) {
-        self.push_scope_with(mesh.name, "Mesh", &[BINDING]);
-        let [lo, hi] = extent(mesh.point);
-        self.line(&format!("float3[] extent = [{}, {}]", three(lo), three(hi)));
-        self.line(&format!("int[] faceVertexCounts = [{}]", list(mesh.count.iter())));
-        self.line(&format!("int[] faceVertexIndices = [{}]", list(mesh.index.iter())));
-        self.line(&format!("point3f[] points = [{}]", list(mesh.point.iter().map(|p| three(*p)))));
-        if !mesh.normal.is_empty() {
-            self.line(&format!("normal3f[] normals = [{}] (", list(mesh.normal.iter().map(|n| three(*n)))));
-            match mesh.normal_by_point {
-                true => self.line("    interpolation = \"vertex\""),
-                false => self.line("    interpolation = \"faceVarying\""),
-            }
-            self.line(")");
+impl<'a> UsdStage<'a> {
+    /// The USDA text of `scene`.
+    pub fn write(scene: &'a SceneModel) -> String {
+        let mut names = UsdNameBook::default();
+        // The fixed children of /World claim their names before any object does.
+        for fixed in ["Material", "Prototype", "Environment"] {
+            names.claim("/World", fixed);
         }
-        if !mesh.uv.is_empty() && mesh.uv.len() == mesh.point.len() {
-            self.line(&format!("texCoord2f[] primvars:st = [{}] (", list(mesh.uv.iter().map(|t| format!("({}, {})", t[0], t[1])))));
-            self.line("    interpolation = \"vertex\"");
-            self.line(")");
-        }
-        match mesh.colours.len() == mesh.point.len() && !mesh.colours.is_empty() {
-            true => {
-                self.line(&format!("color3f[] primvars:displayColor = [{}] (", list(mesh.colours.iter().map(|c| three(*c)))));
-                self.line("    interpolation = \"vertex\"");
-            }
-            false => {
-                self.line(&format!("color3f[] primvars:displayColor = [{}] (", three(mesh.colour)));
-                self.line("    interpolation = \"constant\"");
-            }
-        }
-        self.line(")");
-        self.line("uniform token subdivisionScheme = \"none\"");
-        if let Some(look) = &mesh.look {
-            self.line(&format!("rel material:binding = <{look}>"));
-        }
-        if !mesh.subset.is_empty() {
-            self.line("uniform token subsetFamily:materialBind:familyType = \"partition\"");
-        }
-        for (name, look, face) in &mesh.subset {
-            self.push_scope_with(name, "GeomSubset", &[BINDING]);
-            self.line("uniform token elementType = \"face\"");
-            self.line("uniform token familyName = \"materialBind\"");
-            self.line(&format!("int[] indices = [{}]", list(face.iter())));
-            self.line(&format!("rel material:binding = <{look}>"));
-            self.pop_scope();
-        }
-        self.pop_scope();
-    }
-
-    /// A material prim named `name` under `scope` (a prim path), its
-    /// surface a `UsdPreviewSurface` with `look`'s colour and finish.
-    pub fn look(&mut self, scope: &str, name: &str, look: &PreviewSurfaceMaterial) {
-        let shader = usd_word("shader");
-        self.push_scope(name, "Material");
-        self.line(&format!("token outputs:surface.connect = <{scope}/{name}/{shader}.outputs:surface>"));
-        self.push_scope(shader, "Shader");
-        self.line("uniform token info:id = \"UsdPreviewSurface\"");
-        self.line(&format!("color3f inputs:diffuseColor = {}", three(look.diffuse_color)));
-        self.line(&format!("float inputs:roughness = {}", look.roughness));
-        self.line(&format!("float inputs:metallic = {}", look.metallic));
-        if look.opacity < 1.0 {
-            self.line(&format!("float inputs:opacity = {}", look.opacity));
-        }
-        if look.emissive_color.iter().any(|c| *c > 0.0) {
-            self.line(&format!("color3f inputs:emissiveColor = {}", three(look.emissive_color.map(|c| c * look.emissive_intensity))));
-        }
-        self.line("token outputs:surface");
-        self.pop_scope();
-        self.pop_scope();
-    }
-
-    /// A transform as `xformOp:transform` (USD's row-vector layout: the
-    /// fourth row is the translation) and its op order.
-    pub fn transform(&mut self, rows: &[[f32; 4]; 4]) {
-        let row = rows.map(|r| format!("({}, {}, {}, {})", r[0], r[1], r[2], r[3]));
-        self.line(&format!("matrix4d xformOp:transform = ( {}, {}, {}, {} )", row[0], row[1], row[2], row[3]));
-        self.line("uniform token[] xformOpOrder = [\"xformOp:transform\"]");
-    }
-}
-
-/// The smallest and largest corner of the points' box (zero when empty).
-pub fn extent(point: &[[f32; 3]]) -> [[f32; 3]; 2] {
-    match point.is_empty() {
-        true => [[0.0; 3]; 2],
-        false => point.iter().fold([[f32::MAX; 3], [f32::MIN; 3]], |[lo, hi], p| {
-            [[0, 1, 2].map(|i| lo[i].min(p[i])), [0, 1, 2].map(|i| hi[i].max(p[i]))]
-        }),
-    }
-}
-
-fn three(v: [f32; 3]) -> String {
-    format!("({}, {}, {})", v[0], v[1], v[2])
-}
-
-fn list<T: std::fmt::Display>(items: impl Iterator<Item = T>) -> String {
-    let mut out = String::new();
-    for (i, item) in items.enumerate() {
-        let sep = match i {
-            0 => "",
-            _ => ", ",
+        let node = NodeList::of(scene);
+        let sel = &scene.selection;
+        let mut stage = Self {
+            scene,
+            out: UsdOut::default(),
+            material: MaterialBook::of(scene, &mut names),
+            proto: ProtoList::of(scene, &mut names),
+            emitted: vec![false; node.node.len()],
+            hidden: sel.render_disabled.iter().chain(&sel.viewport_disabled).map(String::as_str).collect(),
+            names,
+            node,
         };
-        let _ = write!(out, "{sep}{item}");
+        stage.header();
+        stage.out.open("Xform", "World", &[]);
+        stage.body();
+        stage.out.close();
+        stage.out.finish()
     }
-    out
+
+    /// Layer metadata: the stage's frame and units, the clock, and where the
+    /// file came from.
+    fn header(&mut self) {
+        let s = self.scene;
+        let out = &mut self.out;
+        out.raw("#usda 1.0");
+        out.raw("(");
+        out.raw("    defaultPrim = \"World\"");
+        out.raw("    upAxis = \"Z\"");
+        out.raw("    metersPerUnit = 1");
+        out.raw(&format!("    framesPerSecond = {}", UsdText::float(s.timeline.fps)));
+        out.raw(&format!("    timeCodesPerSecond = {}", UsdText::float(s.timeline.fps)));
+        out.raw("    doc = \"Written by phiphx from a SceneModel; modifiers are evaluated.\"");
+        out.raw("    customLayerData = {");
+        out.raw(&format!("        string scene = {}", UsdText::quote(&s.report.scene)));
+        out.raw(&format!("        string renderCamera = {}", UsdText::quote(&s.render.camera)));
+        out.raw("    }");
+        out.raw(")");
+        out.raw("");
+    }
+
+    /// Everything under /World.
+    fn body(&mut self) {
+        let scene = self.scene;
+        for root in &scene.collections {
+            self.collection(root, "/World", true);
+        }
+        for i in 0..self.node.node.len() {
+            if !self.emitted[i] && self.node.node[i].parent.is_none() {
+                self.node(i, "/World");
+            }
+        }
+        self.material.write(&mut self.out);
+        self.proto.write(&mut self.out, scene, &self.material);
+        world::UsdWorld::write(&mut self.out, "Environment", &scene.world);
+    }
+}
+
+impl SceneModel {
+    /// This scene as a USD ASCII layer (see [`UsdStage`]).
+    pub fn to_usda(&self) -> String {
+        UsdStage::write(self)
+    }
 }

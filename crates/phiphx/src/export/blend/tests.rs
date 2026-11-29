@@ -155,7 +155,9 @@ fn test_export_scene_to_phx_roundtrip() {
 }
 
 #[test]
-fn to_usda_goes_through_the_scene_path() {
+/// The record's scene, written Y up for RealityKit (`SceneModel::to_usda_y_up`);
+/// `BlenderScene::to_usda` itself goes through `UsdStage` (main's tests).
+fn the_record_goes_through_the_y_up_scene_path_too() {
     let identity = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
     let scene = BlenderScene {
         name: "Two".to_string(),
@@ -190,7 +192,7 @@ fn to_usda_goes_through_the_scene_path() {
         }],
         collections: vec![],
     };
-    let usda = scene.to_usda().unwrap();
+    let usda = scene.scene_model().to_usda_y_up().text;
     assert!(usda.contains("defaultPrim = \"Two\""));
     assert!(usda.contains("def Xform \"My_Quad\""));
     assert!(usda.contains("int[] faceVertexCounts = [3, 3]"));

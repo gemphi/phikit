@@ -44,7 +44,7 @@ fn blend_scene_to_usda_names_every_object_and_reads_back() {
     for name in FIXTURE {
         let input = fixture(name);
         let scene = Phx::open(&input).expect("open fixture");
-        let usda = scene.to_usda();
+        let usda = scene.to_usda_y_up();
         let shown: Vec<usize> = (0..scene.objects.len()).filter(|&i| scene.shows(i)).collect();
         assert!(!shown.is_empty(), "{name}: has meshes to show");
         assert_eq!(usda.mesh_count, shown.len(), "{name}: a mesh prim per shown object");

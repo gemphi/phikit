@@ -6,7 +6,7 @@
 
 use super::UsdaWriter;
 use super::name::{UsdNameSet, usd_word};
-use super::stage::UsdMesh;
+use super::prim::UsdMesh;
 use crate::format::PreviewSurfaceMaterial;
 use crate::scene::{SceneMaterial, SceneModel, SceneNormals, SceneObject};
 use std::collections::HashMap;
@@ -35,7 +35,7 @@ impl SceneModel {
     }
 
     /// The scene as a USDA layer, Y up, in metres.
-    pub fn to_usda(&self) -> UsdaScene {
+    pub fn to_usda_y_up(&self) -> UsdaScene {
         let stem = self.source_path.as_deref().and_then(|p| std::path::Path::new(p).file_stem()).and_then(|s| s.to_str());
         let named = Some(self.report.scene.as_str()).filter(|s| !s.is_empty());
         let root = UsdNameSet::clean(stem.or(named).unwrap_or(usd_word("root")));

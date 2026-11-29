@@ -4,7 +4,7 @@
 
 use super::UsdaWriter;
 use super::name::{UsdNameSet, usd_word};
-use super::stage::UsdMesh;
+use super::prim::UsdMesh;
 use crate::format::PreviewSurfaceMaterial;
 use crate::geom::shape::Shape;
 

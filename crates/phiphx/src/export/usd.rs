@@ -7,15 +7,17 @@
 pub mod mesh;
 mod name;
 mod point_cloud;
+mod prim;
 mod scene;
 mod shape;
-mod stage;
+pub mod stage;
 mod thing;
 mod writer;
 
 pub use name::{UsdNameSet, usd_word};
+pub use prim::{UsdMesh, extent};
 pub use scene::{UsdaScene, Z_TO_Y};
-pub use stage::{UsdMesh, extent};
+pub use stage::UsdStage;
 pub use writer::UsdaWriter;
 
 /// Exporter for USDA and USDC formats.

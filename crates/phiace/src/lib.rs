@@ -33,11 +33,19 @@
 //! checked out without `droidlet/`: that folder holds file names with a
 //! colon, which Windows cannot create. Clone it elsewhere to read droidlet.
 //!
-//! The first robot is the botanist ([`bot::botanist`]): Apple's BOT-anist
+//! What is built: the botanist ([`bot::botanist`]), Apple's BOT-anist
 //! sample played out on phiecs, its scenes read from Apple's own USD and
-//! everything it is and does read from `data/botanist`. The nearest
-//! other code is `simkit` (AirSim's AirLib in Rust), which is not a
-//! workspace member.
+//! everything it is and does read from `data/botanist`; and the first
+//! thing that moves (PLAN order 1): a bot as data ([`entity::bot`]),
+//! spawned as words in the [`Tree`](phiecs::tree::Tree), each link with a
+//! `Pose`; a joint as aspects on the link it turns ([`comp::joint`]); and
+//! [`system::actuate`], which moves an angle toward its target, turns it
+//! into the link's `Pose`, and leaves `propagate` to give every link its
+//! `WorldMatrix`. The rest of PLAN is not built. The nearest existing code
+//! is `simkit` (AirSim's AirLib in Rust), which is not a workspace member.
 
 pub mod bot;
+pub mod comp;
+pub mod entity;
+pub mod system;
 pub mod table;

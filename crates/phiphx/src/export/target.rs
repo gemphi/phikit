@@ -44,7 +44,7 @@ impl SceneTarget {
     /// `scene` written in this format.
     pub fn write(self, scene: &SceneModel) -> Result<Vec<u8>> {
         match self {
-            Self::Usda => Ok(scene.to_usda().text.into_bytes()),
+            Self::Usda => Ok(scene.to_usda_y_up().text.into_bytes()),
             Self::Phx => PhxScene::from(scene).to_bytes(),
             Self::Gltf => crate::export::gltf::GltfExporter::export_mesh_gltf(&scene.world_mesh(crate::export::usd::Z_TO_Y)).map(String::into_bytes),
             Self::Ply => {
