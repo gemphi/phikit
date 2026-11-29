@@ -14,6 +14,8 @@ Steps, in order (each reads `data/character/*.tsv`):
              measure, shown beside the current way for each sketch (work folder's compare)
     snapshot   file the work folder's results as the next version (run/vNNN) and draw progress
     round      fit, make, overlay and the mannequin way once, then a snapshot; a note may follow
+    look       each drawing's make-up measured into paint.tsv (shadow strength, reach, liner, colour)
+    bases      the 16 base faces (shape only) mixed between four fitted faces, into base.tsv
     overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
 
 The person's own file is only read.
@@ -30,6 +32,8 @@ STEP = {
     'make': ('make', 'make'),
     'overlay': ('overlay', 'overlay'),
     'fit': ('fit', 'fit'),
+    'look': ('look', 'look'),
+    'bases': ('base', 'bases'),
     'mannequin': ('mannequin', 'mannequin'),
     'snapshot': ('version', 'snapshot'),
     'round': ('version', 'round_'),

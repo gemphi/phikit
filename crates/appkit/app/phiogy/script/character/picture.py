@@ -94,6 +94,31 @@ def take(person, source, thing, iris):
         material.diffuse_color = colour
 
 
+def grid_sheet(people, work, name, columns=4):
+    """The base faces on one sheet to approve: a 4 by 4 grid, each its front with its three
+    quarters small in the corner, its name under."""
+    from PIL import Image, ImageDraw, ImageFont
+    if not people:
+        return
+    gap, foot = 10, 44
+    rows = (len(people) + columns - 1) // columns
+    page = Image.new('RGB', (columns * (SIDE + gap) + gap, rows * (SIDE + foot + gap) + gap), (18, 18, 20))
+    draw = ImageDraw.Draw(page)
+    try:
+        face = ImageFont.truetype('segoeui.ttf', 26)
+    except OSError:
+        face = ImageFont.load_default()
+    for i, person in enumerate(people):
+        left, top = gap + (i % columns) * (SIDE + gap), gap + (i // columns) * (SIDE + foot + gap)
+        page.paste(Image.open(work / 'picture' / ('%s-front.png' % person['key'])).convert('RGB'), (left, top))
+        small = Image.open(work / 'picture' / ('%s-side.png' % person['key'])).convert('RGB').resize((SIDE // 3, SIDE // 3))
+        page.paste(small, (left + SIDE - SIDE // 3, top))
+        draw.text((left + 6, top + SIDE + 6), person['name'], font=face, fill=(235, 235, 235))
+    out = work / 'picture' / name
+    page.save(out)
+    print('pictures: %s' % out)
+
+
 def sheet(people, work):
     """One picture of every character: a column each, front over three quarters, its name under."""
     from PIL import Image, ImageDraw, ImageFont

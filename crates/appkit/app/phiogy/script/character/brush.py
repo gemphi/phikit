@@ -21,12 +21,25 @@ import usd
 SIZE = 2048
 
 
-def setting():
-    """The brushes (`brush.tsv`): per layer its numbers."""
+def setting(who=None):
+    """The brushes (`brush.tsv`): per layer its numbers, with a character's own as measured
+    off its drawing (`paint.tsv`, written by `look`) laid over them."""
     out = {}
     for layer, name, value in table.of(table.rows('brush'), 'brush'):
         out.setdefault(layer, {})[name] = float(value)
+    if who and (table.DATA / 'paint.tsv').exists():
+        for char, layer, name, value in table.of(table.rows('paint'), 'paint'):
+            if char == who:
+                out.setdefault(layer, {})[name] = float(value)
+    out['liner']['thick'] = max(out['liner']['thick'], 0.4)
     return out
+
+
+def measured_colour(who):
+    """A character's colours as measured off its drawing (`paint.tsv` colour rows)."""
+    if not (table.DATA / 'paint.tsv').exists():
+        return {}
+    return {look: c for char, look, c in table.of(table.rows('paint'), 'colour') if char == who}
 
 
 def ramp(a, b, v):
@@ -106,9 +119,9 @@ def lid_edge(point, ball):
     return np.where(front & (np.abs(d - radius) < 0.0016))[0]
 
 
-def layers(skin, rig, base_mark):
+def layers(skin, rig, base_mark, who=None):
     """Every brush's strength (0 to 1) at every point of the finished skin."""
-    b = setting()
+    b = setting(who)
     point, tri, uv, lip, edges = finished(skin)
     strength = {}
     eyes = {side: eye_frame(name) for side, name in (('l', 'eye_l'), ('r', 'eye_r'))}
@@ -153,10 +166,10 @@ def layers(skin, rig, base_mark):
 
 def paint(skin, person, rig, base_mark, path):
     """Paint one character's make-up into an image on the skin's UV map and save it."""
-    colour = person['colour']
-    look = setting()
+    colour = {**person['colour'], **measured_colour(person['key'])}
+    look = setting(person['key'])
     base = np.array(skin.material_slots[0].material.diffuse_color[:3])
-    point, tri, uv, lip, strength = layers(skin, rig, base_mark)
+    point, tri, uv, lip, strength = layers(skin, rig, base_mark, person['key'])
     per_point = np.tile(base, (len(point), 1))
     order = (('contour', 'contour'), ('blush', 'blush'), ('highlight', 'highlight'), ('shadow', 'shadow'),
              ('under', 'shadow'), ('liner', 'liner'))

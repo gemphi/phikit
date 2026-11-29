@@ -1,0 +1,20 @@
+# Written by script/character look from the sketches: each drawing's make-up measured
+# (mm by the fitted head's scale). Do not edit; trace the lids or brows again and run it.
+#
+# paint	character	layer	setting	value
+# colour	character	look	colour
+paint	ls-face-01-s	shadow	strength	0.84
+paint	ls-face-01-s	shadow	reach	10.4
+paint	ls-face-01-s	shadow	wing	0.0
+paint	ls-face-01-s	liner	thick	0.62
+colour	ls-face-01-s	shadow	#686460
+paint	ls-face-01-d	shadow	strength	0.95
+paint	ls-face-01-d	shadow	reach	9.7
+paint	ls-face-01-d	shadow	wing	0.0
+paint	ls-face-01-d	liner	thick	0.20
+colour	ls-face-01-d	shadow	#373431
+paint	ls-face-01-e	shadow	strength	0.77
+paint	ls-face-01-e	shadow	reach	10.2
+paint	ls-face-01-e	shadow	wing	0.0
+paint	ls-face-01-e	liner	thick	0.33
+colour	ls-face-01-e	shadow	#494341

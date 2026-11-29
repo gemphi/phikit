@@ -18,6 +18,8 @@ def read():
     """The characters, each one's figures and colours, what all wear, the words, and the
     pose they share (the hair put as the drawings have it)."""
     rows = table.rows('variant')
+    if (table.DATA / 'base.tsv').exists():
+        rows = rows + table.rows('base')  # the 16 base faces (script/character bases)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
@@ -140,4 +142,5 @@ def make():
         (table.ASSET / ('%s.tsv' % person['key'])).write_text(text, encoding='utf-8', newline='\n')
         print('%-14s head %2d meshes %.2f MB; whole %d meshes, %d triangles, %d joints' % (person['key'], len(made), bytes_ / 1e6, *count, len(joint)))
         picture.take(person, source, thing, iris)
-    picture.sheet(people, source['work'])
+    picture.sheet([p for p in people if not p['key'].startswith('ls-base-')], source['work'])
+    picture.grid_sheet([p for p in people if p['key'].startswith('ls-base-')], source['work'], 'bases.png')

@@ -54,7 +54,7 @@ def snapshot(note=''):
     for name in ('overlay', 'compare', 'picture'):
         if (work / name).exists():
             shutil.copytree(work / name, folder / name, ignore=shutil.ignore_patterns('*.blend', '*.blend1', '*-mask.png'))
-    for table_ in ('fit', 'variant', 'landmark', 'control', 'mannequin'):
+    for table_ in ('fit', 'variant', 'landmark', 'control', 'mannequin', 'paint', 'brush'):
         source = table.DATA / ('%s.tsv' % table_)
         if source.exists():
             shutil.copy2(source, folder / source.name)
@@ -107,6 +107,8 @@ def round_(note=''):
     import mannequin
     import overlay
     fit.fit()
+    import look
+    look.look()
     make.make()
     overlay.overlay()
     mannequin.mannequin()
