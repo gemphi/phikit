@@ -4,11 +4,12 @@ Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
 Iris	#2fb250
-Wearing	body, earring, dress, jacket, belt, necklace, shoe
+Wearing	body, earring, dress, jacket, belt, necklace, shoe, body, earring, dress, jacket, belt, necklace, shoe
 Rig	204 joints
-Parts	49, 146216 triangles
+Parts	79, 253176 triangles
 Hat	none
 brow.high	-6
+brow.peak	3.2
 brow.thin	0.55
 brow.tilt	3
 cheek.full	5
@@ -20,8 +21,11 @@ hair.l.long	0.78
 hair.l.swing	0
 hair.r.long	0.78
 hair.r.swing	0
+hair.side.long	0.55
 hair.wave	0
 hair.wave.freq	14
+lash.curl	0
+lash.long	0
 lip.bottom.full	1.05
 lip.bow	-0.5
 lip.bow.at	9

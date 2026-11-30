@@ -125,6 +125,36 @@ set	ls-face-01-f	lip.bow.dip	0.35
 set	ls-face-01-f	lip.bow.at	8.5
 set	ls-face-01-f	lip.top.full	1.0
 set	ls-face-01-f	lip.bottom.full	1.1
+#
+# The brow's own arch (`brow.peak`, moving just its middle, apart from brow.high's overall
+# lift) and the lashes' own stretch and curl (`lash.long`/`lash.curl`, morph.lashed - they
+# share the lid's own bones, so nothing moved them before): 30 November 2026, after "eye brows
+# and eye lashes shapes must be varied".
+#
+set	ls-face-01	brow.peak	0
+set	ls-face-01	lash.long	0
+set	ls-face-01	lash.curl	0
+set	ls-face-01-s	brow.peak	1.0
+set	ls-face-01-s	lash.long	1.0
+set	ls-face-01-s	lash.curl	8
+set	ls-face-01-a	brow.peak	-1.0
+set	ls-face-01-a	lash.long	2.5
+set	ls-face-01-a	lash.curl	15
+set	ls-face-01-b	brow.peak	1.5
+set	ls-face-01-b	lash.long	1.2
+set	ls-face-01-b	lash.curl	10
+set	ls-face-01-c	brow.peak	2.0
+set	ls-face-01-c	lash.long	2.0
+set	ls-face-01-c	lash.curl	12
+set	ls-face-01-d	brow.peak	2.8
+set	ls-face-01-d	lash.long	2.8
+set	ls-face-01-d	lash.curl	18
+set	ls-face-01-e	brow.peak	3.2
+set	ls-face-01-e	lash.long	3.0
+set	ls-face-01-e	lash.curl	20
+set	ls-face-01-f	brow.peak	0.5
+set	ls-face-01-f	lash.long	1.5
+set	ls-face-01-f	lash.curl	10
 set	ls-face-01-s	cheek.width	0.98
 set	ls-face-01-s	jaw.width	0.9
 set	ls-face-01-s	chin.width	0.97

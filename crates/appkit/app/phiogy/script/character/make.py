@@ -3,6 +3,8 @@ USD into `asset/character`: the files every character shares (body, hair, jewel,
 head for each, the character itself (its skeleton and what it is made of) and, beside it, the
 table of what defines it. The faces are also kept as shape keys in the work folder's
 `character-set.blend`, and pictured there to choose by."""
+import gc
+
 import bpy
 
 import face
@@ -22,6 +24,10 @@ def read():
         rows = rows + table.rows('base')  # the 16 base faces (script/character bases)
     if (table.DATA / 'phigal.tsv').exists():
         rows = rows + table.rows('phigal')  # the 32 phigal faces (script/character phigal)
+    if (table.DATA / 'kiro.tsv').exists():
+        rows = rows + table.rows('kiro')  # the 8 kiro faces (diverse variants)
+    if (table.DATA / 'kiro-v2.tsv').exists():
+        rows = rows + table.rows('kiro-v2')  # the 8 kiro-v2 faces (more variants)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
@@ -86,6 +92,7 @@ def make():
         part.level(thing[one['key']], one['level'])
     part.zones(thing['skin'])
     morph.lip_border(thing['skin'])
+    morph.lash_frame(thing['lash'])
     thing['hat'] = hat.build(bpy.context.scene)
     source['part'].append({'folder': 'clothing', 'file': 'hat', 'key': 'hat', 'level': '0', 'object': 'hat'})
     # Each character's embroidery, where its sketch draws one (`embroidery` rows).
@@ -141,9 +148,17 @@ def make():
         height = max(p[1] for m in made.values() for p in m['point']) - min(size[tuple(w)][2] for w in wear)
         person['iris'] = person['colour'].get('iris') or '#%02x%02x%02x' % tuple(round(255 * picture.seen(c)) for c in iris.diffuse_color[:3])
         text = facts(person, word, source, face.figures(person['mark']), count, len(joint), [file for _, file in wear], height)
-        (table.ASSET / ('%s.tsv' % person['key'])).write_text(text, encoding='utf-8', newline='\n')
+        table.written(table.ASSET / ('%s.tsv' % person['key']), text, encoding='utf-8', newline='\n')
         print('%-14s head %2d meshes %.2f MB; whole %d meshes, %d triangles, %d joints' % (person['key'], len(made), bytes_ / 1e6, *count, len(joint)))
         picture.take(person, source, thing, iris)
-    picture.sheet([p for p in people if not p['key'].startswith(('ls-base-', 'phigal-'))], source['work'])
+        found = bpy.data.images.get('makeup-%s' % person['key'])
+        if found:
+            bpy.data.images.remove(found)  # already saved to the makeup folder by brush.paint;
+                                            # 56 of these left loaded is several GB of pixels
+        gc.collect()  # fragments the heap otherwise, until even a small array has nowhere
+                       # contiguous left to go (seen on this machine)
+    picture.sheet([p for p in people if not p['key'].startswith(('ls-base-', 'phigal-', 'kiro-'))], source['work'])
     picture.grid_sheet([p for p in people if p['key'].startswith('ls-base-')], source['work'], 'bases.png')
     picture.grid_sheet([p for p in people if p['key'].startswith('phigal-')], source['work'], 'phigal.png', columns=8)
+    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-') and not p['key'].startswith('kiro-v')], source['work'], 'kiro.png', columns=4)
+    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v2-')], source['work'], 'kiro-v2.png', columns=4)

@@ -15,11 +15,14 @@ eye	eye.tilt
 eye	eye.in.high
 eye	eye.apart
 eye	eye.high
+eye	lash.long
+eye	lash.curl
 brow	brow.high
 brow	brow.in.high
 brow	brow.out.high
 brow	brow.tilt
 brow	brow.thin
+brow	brow.peak
 nose	nose.width
 nose	nose.long
 nose	nose.out

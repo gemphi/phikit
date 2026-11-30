@@ -30,10 +30,10 @@ def hairstyle_of(u_idx, v_idx):
 def hairstyles():
     """Every hairstyle of hairstyle.tsv, its figures and its colour."""
     out = {}
-    for key, name, sr, sl, lr, ll, wave, freq, colour in table.of(table.rows('hairstyle'), 'hairstyle'):
-        out[key] = {'name': name, 'colour': colour,
+    for key, name, base, sr, sl, lr, ll, side, wave, freq, colour in table.of(table.rows('hairstyle'), 'hairstyle'):
+        out[key] = {'name': name, 'base': base, 'colour': colour,
                     'set': {'hair.r.swing': sr, 'hair.l.swing': sl, 'hair.r.long': lr, 'hair.l.long': ll,
-                            'hair.wave': wave, 'hair.wave.freq': freq}}
+                            'hair.side.long': side, 'hair.wave': wave, 'hair.wave.freq': freq}}
     return out
 
 
@@ -68,7 +68,7 @@ def grid(n_u, n_v, prefix, title, out, note):
             layers = {f: facet.donor_of(f, u_idx, v_idx) for f in facet.SPREAD}
             layer_words = ', '.join('%s %s' % (f, layers[f]) for f in facet.SPREAD)
             hair = style[hairstyle_of(u_idx, v_idx)]
-            lines.append('character\t%s\t%s %02d\tstrand\tShape: %s; %s; hair %s' % (key, title, n, share, layer_words, hair['name']))
+            lines.append('character\t%s\t%s %02d\t%s\tShape: %s; %s; hair %s' % (key, title, n, hair['base'], share, layer_words, hair['name']))
             lines += ['set\t%s\t%s\t%.3f' % (key, s, x) for s, x in mix.items()]
             set_rows, colour_rows = {}, {}
             for f, d_ in layers.items():

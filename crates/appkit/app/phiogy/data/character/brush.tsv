@@ -7,11 +7,11 @@
 # brush	layer	setting	value
 # The shadow: how far it reaches up from the lash line, how much further at the outer corner,
 # the share of that held at full colour before the fade, how strong, and how much it leans out.
-brush	shadow	reach	7
-brush	shadow	wing	6
-brush	shadow	hold	0.25
+brush	shadow	reach	11
+brush	shadow	wing	3
+brush	shadow	hold	0.35
 brush	shadow	strength	0.8
-brush	shadow	lift	0.45
+brush	shadow	lift	0.25
 # The liner: its thickness at the inner corner (thicker toward the wing), its soft edge, where
 # the wing begins out from the eye's middle and how long it runs, how strong.
 brush	liner	thick	0.5

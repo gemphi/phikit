@@ -1,25 +1,29 @@
-# 16 ways to wear the hair every character already has (strand or tail, whichever it's given):
-# a part (the front framing strand's own swing, each side - `hair.r.swing`/`hair.l.swing`,
-# degrees), a length (`hair.r.long`/`hair.l.long`, a factor), a wave down the whole head of
-# hair - a real ripple in the mesh (morph.waved), not a texture painted on flat hair - its
-# width in mm (`hair.wave`) and how many ripples down its length (`hair.wave.freq`), and its
-# own colour. `script/character/base.py` gives each base one of these 16, by a different hash
-# than any other facet, so hairstyle never tracks shape, skin or any other layer.
+# 16 ways to wear the hair: which of the two the file has (`strand`, loose and framing the
+# face, or `tail`, the ponytail - a real silhouette difference, not only colour or wave: every
+# base used to be given `strand` regardless), a part (the front framing strand's own swing,
+# each side - `hair.r.swing`/`hair.l.swing`, degrees), that same strand's own length
+# (`hair.r.long`/`hair.l.long`, a factor) - and the length of the rest of the hair
+# (`hair.side.long`, morph.lengthened: the side strands and the tail have no bone of their own
+# to scale, so a style's length used to reach the front piece only), a wave down the whole head
+# of hair - a real ripple in the mesh (morph.waved), not a texture painted on flat hair - its
+# width in mm (`hair.wave`) and how many ripples down its length (`hair.wave.freq`), and its own
+# colour. `script/character/base.py` gives each base one of these 16, by a different hash than
+# any other facet, so hairstyle never tracks shape, skin or any other layer.
 #
-# hairstyle	key	name	swing.r	swing.l	long.r	long.l	wave	wave.freq	colour
-hairstyle	1	Centre, sleek	0	0	1.0	1.0	0	14	#1b1613
-hairstyle	2	Deep side part (swept right)	-4	16	1.0	1.0	0	14	#2a211c
-hairstyle	3	Deep side part (swept left)	16	-4	1.0	1.0	0	14	#3b2a1f
-hairstyle	4	Centre, soft waves	0	0	1.0	1.0	5	13	#4a3326
-hairstyle	5	Side part, waves	12	-3	1.0	1.0	6	14	#5c3d2a
-hairstyle	6	Centre, chin length	0	0	0.78	0.78	0	14	#6b4a30
-hairstyle	7	Side part, shoulder length	-3	10	0.85	0.85	0	14	#7a5636
-hairstyle	8	Deep side, big waves	14	-5	1.05	1.05	10	11	#8a6239
-hairstyle	9	Centre, tight crimp	0	0	1.0	1.0	3	22	#3a2420
-hairstyle	10	Swept hard to one side	18	2	1.0	0.9	0	14	#5a2e22
-hairstyle	11	Centre, extra long, loose wave	0	0	1.2	1.2	4	12	#7a3c28
-hairstyle	12	Side part, short, wavy	-2	9	0.75	0.75	6	15	#2e2420
-hairstyle	13	Centre, extra long, sleek	0	0	1.25	1.25	0	14	#1f1a1a
-hairstyle	14	Side part, extra long, wavy	11	-2	1.2	1.2	5	13	#46382c
-hairstyle	15	Centre, short, strong wave	0	0	0.8	0.8	9	16	#9a7a4a
-hairstyle	16	Side part, long, tight waves	-3	13	1.05	1.05	4	20	#b89968
+# hairstyle	key	name	base	swing.r	swing.l	long.r	long.l	long.side	wave	wave.freq	colour
+hairstyle	1	Centre, sleek	strand	0	0	1.0	1.0	1.0	0	14	#1b1613
+hairstyle	2	Deep side part (swept right)	tail	-4	16	1.0	1.0	1.0	0	14	#2a211c
+hairstyle	3	Deep side part (swept left)	strand	16	-4	1.0	1.0	1.0	0	14	#3b2a1f
+hairstyle	4	Centre, soft waves	strand	0	0	1.0	1.0	1.0	5	13	#4a3326
+hairstyle	5	Side part, waves	tail	12	-3	1.0	1.0	1.0	6	14	#5c3d2a
+hairstyle	6	Centre, chin length	strand	0	0	0.78	0.78	0.55	0	14	#6b4a30
+hairstyle	7	Side part, shoulder length	tail	-3	10	0.85	0.85	0.75	0	14	#7a5636
+hairstyle	8	Deep side, big waves	strand	14	-5	1.05	1.05	1.05	10	11	#8a6239
+hairstyle	9	Centre, tight crimp	tail	0	0	1.0	1.0	1.0	3	22	#3a2420
+hairstyle	10	Swept hard to one side	tail	18	2	1.0	0.9	0.95	0	14	#5a2e22
+hairstyle	11	Centre, extra long, loose wave	strand	0	0	1.2	1.2	1.2	4	12	#7a3c28
+hairstyle	12	Side part, short, wavy	tail	-2	9	0.75	0.75	0.6	6	15	#2e2420
+hairstyle	13	Centre, extra long, sleek	strand	0	0	1.25	1.25	1.25	0	14	#1f1a1a
+hairstyle	14	Side part, extra long, wavy	tail	11	-2	1.2	1.2	1.2	5	13	#46382c
+hairstyle	15	Centre, short, strong wave	strand	0	0	0.8	0.8	0.65	9	16	#9a7a4a
+hairstyle	16	Side part, long, tight waves	tail	-3	13	1.05	1.05	1.05	4	20	#b89968

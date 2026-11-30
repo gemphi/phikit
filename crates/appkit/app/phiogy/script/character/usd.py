@@ -76,7 +76,7 @@ def parts(path, root, meshes, joint):
         looks[one['look']] = one['colour']
     text.append('    def Scope "Materials"\n    {\n%s    }\n}\n' % ''.join(look(root, name, colour) for name, colour in looks.items()))
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(''.join(text), encoding='utf-8', newline='\n')
+    table.written(path, ''.join(text), encoding='utf-8', newline='\n')
     return path.stat().st_size
 
 
@@ -121,5 +121,5 @@ def character(path, root, joint, bind, rest, refer):
     for name, file in refer:
         text.append('    def Xform "%s" (\n        prepend apiSchemas = ["SkelBindingAPI"]\n        prepend references = @./%s@\n    )\n    {\n        rel skel:skeleton = </%s/rig>\n    }\n\n' % (name, file, root))
     text.append('}\n')
-    path.write_text(''.join(text), encoding='utf-8', newline='\n')
+    table.written(path, ''.join(text), encoding='utf-8', newline='\n')
     return path.stat().st_size

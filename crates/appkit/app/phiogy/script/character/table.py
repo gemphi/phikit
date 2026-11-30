@@ -1,6 +1,7 @@
 """The tables of `data/character` and the places they name."""
 import os
 import re
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent.parent
@@ -12,6 +13,21 @@ def rows(name):
     """A table's rows, each its cells; notes and empty lines left out."""
     text = (DATA / ('%s.tsv' % name)).read_text(encoding='utf-8')
     return [line.split('\t') for line in text.splitlines() if line.strip() and not line.startswith('#')]
+
+
+def written(path, text, **kw):
+    """path.write_text, tried patiently: writing hundreds of small files fast, on this machine,
+    now and then hits a transient `OSError: Invalid argument` that waiting always clears - the
+    same character's files more than once, so likely another process (the puikit/phigal app's
+    own sync, reading this same asset folder) holding a brief lock, not a fault in what is
+    written. Worth a couple of minutes' patience rather than losing a 56-character rebuild."""
+    for attempt in range(20):
+        try:
+            return path.write_text(text, **kw)
+        except OSError:
+            if attempt == 19:
+                raise
+            time.sleep(min(0.3 * (attempt + 1), 3.0))
 
 
 def of(table, word):

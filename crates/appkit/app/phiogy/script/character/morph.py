@@ -165,6 +165,19 @@ def bowed(rest, point, values):
     return out
 
 
+def lengthened(point, factor, scalp=1.70):
+    """A hanging hair point pulled nearer the scalp or let out further, by a factor of how far
+    it already hangs: the side strands and the tail have no bone of their own to scale (unlike
+    the front framing piece's hair.r.long/hair.l.long), so a hairstyle's own length never
+    reached them before - only how far down from the scalp a point sits changes, never its
+    side-to-side spread, so a long style stays as wide as a short one, just longer."""
+    if factor == 1.0:
+        return point
+    out = point.copy()
+    out.z = scalp - (scalp - point.z) * factor
+    return out
+
+
 def waved(point, amplitude, frequency):
     """A hair point (in the world) rippled side to side, a real wave along its strand - not a
     texture painted over flat hair: `amplitude` how far it swings (mm), `frequency` how many
@@ -175,6 +188,35 @@ def waved(point, amplitude, frequency):
     grow = max(0.0, min(1.0, (1.56 - point.z) / 0.12))
     out = point.copy()
     out.x += grow * amplitude * math.sin(point.z * frequency) / 1000
+    return out
+
+
+# The lashes share the lid's own bones (there is no bone of their own to scale without also
+# scaling the eye's opening), so `lash.long`/`lash.curl` are put on them directly, the lip's
+# bow and the hair's wave: `lash_frame` reads how far they already reach at rest, once.
+_lash = {}
+
+
+def lash_frame(lash):
+    """The lashes' own reach at rest (in the world): the lid's own edge (nearest, `root`) and
+    the lash tips' furthest point out (`front`), so a point's own place between them says how
+    much of a stretch or a curl to give it."""
+    if 'front' not in _lash:
+        world = lash.matrix_world
+        ys = [(world @ v.co).y for v in lash.data.vertices]
+        _lash.update(root=max(ys), front=min(ys))
+    return _lash
+
+
+def lashed(point, length, curl):
+    """A lash point pulled further from the lid (`length`, mm) and curled up (`curl`, degrees),
+    by how far it already reaches out past the lid - nothing moves at the root."""
+    if (not length and not curl) or 'front' not in _lash or _lash['root'] <= _lash['front']:
+        return point
+    stick = max(0.0, min(1.0, (_lash['root'] - point.y) / (_lash['root'] - _lash['front'])))
+    out = point.copy()
+    out.y -= stick * length / 1000
+    out.z += stick * math.sin(math.radians(curl)) * 0.006
     return out
 
 
@@ -240,8 +282,16 @@ def keyed(part, name, moved, values=None):
             at = widened(world @ at, held, values) if total else world @ at
             if part.name == 'skin':
                 at = bowed(world @ vertex.co, at, values)
+            if is_hair and part.name != 'strand_front':
+                # Every hair part is weighted to some bone - strand_front to its own
+                # hairstrand chain (hair.r.long/hair.l.long already scale it there), the rest
+                # rigidly to the head or brow bones, which no control ever moves, so only the
+                # front piece's own length ever reached before. Only the rest needs this.
+                at = lengthened(at, values.get('hair.side.long', 1.0))
             if is_hair:
                 at = waved(at, values.get('hair.wave', 0.0), values.get('hair.wave.freq', 16.0))
+            if part.name == 'lash':
+                at = lashed(at, values.get('lash.long', 0.0), values.get('lash.curl', 0.0))
             at = world.inverted() @ at
         if (at - vertex.co).length < 1e-9:
             continue

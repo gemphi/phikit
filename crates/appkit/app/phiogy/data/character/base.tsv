@@ -13,6 +13,8 @@ set	ls-base-01	width.4	1.000
 set	ls-base-01	width.5	1.000
 set	ls-base-01	width.6	1.000
 set	ls-base-01	width.7	1.000
+set	ls-base-01	lash.long	1.000
+set	ls-base-01	lash.curl	8.000
 set	ls-base-01	eye.size	0.920
 set	ls-base-01	lid.top	6.000
 set	ls-base-01	lid.low	-5.000
@@ -29,6 +31,7 @@ set	ls-base-01	lip.bottom.full	1.300
 set	ls-base-01	mouth.width	0.960
 set	ls-base-01	cheek.full	4.000
 set	ls-base-01	ear.close	-3.000
+set	ls-base-01	brow.peak	2.800
 set	ls-base-01	brow.high	-8.000
 set	ls-base-01	brow.thin	0.600
 set	ls-base-01	nose.width	0.930
@@ -38,6 +41,7 @@ set	ls-base-01	hair.r.swing	16.000
 set	ls-base-01	hair.l.swing	-4.000
 set	ls-base-01	hair.r.long	1.000
 set	ls-base-01	hair.l.long	1.000
+set	ls-base-01	hair.side.long	1.000
 set	ls-base-01	hair.wave	0.000
 set	ls-base-01	hair.wave.freq	14.000
 colour	ls-base-01	skin	#f3d9bb
@@ -50,7 +54,7 @@ colour	ls-base-01	blush	#d09088
 colour	ls-base-01	contour	#94706a
 colour	ls-base-01	highlight	#f3e2dc
 colour	ls-base-01	hair	#3b2a1f
-character	ls-base-02	Phigal base 02	strand	Shape: Original 67%, S 33%; skin s, eye c, mouth b, chin rest, cheek d, brow c, nose s, look c; hair Swept hard to one side
+character	ls-base-02	Phigal base 02	tail	Shape: Original 67%, S 33%; skin s, eye c, mouth b, chin rest, cheek d, brow c, nose s, look c; hair Swept hard to one side
 set	ls-base-02	face.long	0.987
 set	ls-base-02	chin.long	-1.242
 set	ls-base-02	width.1	1.067
@@ -60,6 +64,8 @@ set	ls-base-02	width.4	1.067
 set	ls-base-02	width.5	1.067
 set	ls-base-02	width.6	1.067
 set	ls-base-02	width.7	1.067
+set	ls-base-02	lash.long	2.000
+set	ls-base-02	lash.curl	12.000
 set	ls-base-02	eye.size	0.900
 set	ls-base-02	lid.top	10.000
 set	ls-base-02	lid.low	-8.000
@@ -77,6 +83,7 @@ set	ls-base-02	mouth.high	0.500
 set	ls-base-02	cheek.width	0.930
 set	ls-base-02	cheek.full	5.000
 set	ls-base-02	ear.close	-3.500
+set	ls-base-02	brow.peak	2.000
 set	ls-base-02	brow.high	-9.000
 set	ls-base-02	brow.thin	0.650
 set	ls-base-02	nose.width	0.920
@@ -86,6 +93,7 @@ set	ls-base-02	hair.r.swing	18.000
 set	ls-base-02	hair.l.swing	2.000
 set	ls-base-02	hair.r.long	1.000
 set	ls-base-02	hair.l.long	0.900
+set	ls-base-02	hair.side.long	0.950
 set	ls-base-02	hair.wave	0.000
 set	ls-base-02	hair.wave.freq	14.000
 colour	ls-base-02	nose	#e8c3a0
@@ -108,6 +116,8 @@ set	ls-base-03	width.4	1.133
 set	ls-base-03	width.5	1.133
 set	ls-base-03	width.6	1.133
 set	ls-base-03	width.7	1.133
+set	ls-base-03	lash.long	1.500
+set	ls-base-03	lash.curl	10.000
 set	ls-base-03	eye.size	0.880
 set	ls-base-03	lid.top	10.000
 set	ls-base-03	lid.low	-8.000
@@ -123,6 +133,7 @@ set	ls-base-03	lip.bottom.full	1.200
 set	ls-base-03	cheek.width	0.970
 set	ls-base-03	cheek.full	4.000
 set	ls-base-03	ear.close	-3.000
+set	ls-base-03	brow.peak	1.500
 set	ls-base-03	brow.high	-7.000
 set	ls-base-03	brow.thin	0.550
 set	ls-base-03	nose.width	0.840
@@ -133,6 +144,7 @@ set	ls-base-03	hair.r.swing	0.000
 set	ls-base-03	hair.l.swing	0.000
 set	ls-base-03	hair.r.long	1.000
 set	ls-base-03	hair.l.long	1.000
+set	ls-base-03	hair.side.long	1.000
 set	ls-base-03	hair.wave	0.000
 set	ls-base-03	hair.wave.freq	14.000
 colour	ls-base-03	nose	#d9a876
@@ -155,6 +167,8 @@ set	ls-base-04	width.4	1.200
 set	ls-base-04	width.5	1.200
 set	ls-base-04	width.6	1.200
 set	ls-base-04	width.7	1.200
+set	ls-base-04	lash.long	2.500
+set	ls-base-04	lash.curl	15.000
 set	ls-base-04	eye.size	0.900
 set	ls-base-04	lid.top	9.000
 set	ls-base-04	lid.low	-8.000
@@ -170,6 +184,7 @@ set	ls-base-04	lip.bottom.full	1.350
 set	ls-base-04	mouth.width	0.970
 set	ls-base-04	cheek.full	4.000
 set	ls-base-04	ear.close	-3.000
+set	ls-base-04	brow.peak	-1.000
 set	ls-base-04	brow.high	-9.000
 set	ls-base-04	brow.tilt	-3.000
 set	ls-base-04	brow.thin	0.650
@@ -180,6 +195,7 @@ set	ls-base-04	hair.r.swing	14.000
 set	ls-base-04	hair.l.swing	-5.000
 set	ls-base-04	hair.r.long	1.050
 set	ls-base-04	hair.l.long	1.050
+set	ls-base-04	hair.side.long	1.050
 set	ls-base-04	hair.wave	10.000
 set	ls-base-04	hair.wave.freq	11.000
 colour	ls-base-04	nose	#c48e5c
@@ -202,6 +218,8 @@ set	ls-base-05	width.4	1.067
 set	ls-base-05	width.5	1.064
 set	ls-base-05	width.6	1.067
 set	ls-base-05	width.7	1.067
+set	ls-base-05	lash.long	2.500
+set	ls-base-05	lash.curl	15.000
 set	ls-base-05	eye.size	0.900
 set	ls-base-05	lid.top	9.000
 set	ls-base-05	lid.low	-8.000
@@ -218,6 +236,7 @@ set	ls-base-05	mouth.width	0.970
 set	ls-base-05	chin.out	2.000
 set	ls-base-05	cheek.full	4.000
 set	ls-base-05	ear.close	-3.000
+set	ls-base-05	brow.peak	0.000
 set	ls-base-05	nose.width	0.820
 set	ls-base-05	nose.long	0.920
 set	ls-base-05	nose.tip	0.800
@@ -225,6 +244,7 @@ set	ls-base-05	hair.r.swing	14.000
 set	ls-base-05	hair.l.swing	-5.000
 set	ls-base-05	hair.r.long	1.050
 set	ls-base-05	hair.l.long	1.050
+set	ls-base-05	hair.side.long	1.050
 set	ls-base-05	hair.wave	10.000
 set	ls-base-05	hair.wave.freq	11.000
 colour	ls-base-05	nose	#c48e5c
@@ -247,6 +267,8 @@ set	ls-base-06	width.4	1.102
 set	ls-base-06	width.5	1.105
 set	ls-base-06	width.6	1.111
 set	ls-base-06	width.7	1.111
+set	ls-base-06	lash.long	2.800
+set	ls-base-06	lash.curl	18.000
 set	ls-base-06	eye.size	0.920
 set	ls-base-06	lid.top	6.000
 set	ls-base-06	lid.low	-3.000
@@ -260,6 +282,7 @@ set	ls-base-06	lip.top.full	1.000
 set	ls-base-06	lip.bottom.full	1.150
 set	ls-base-06	cheek.full	4.000
 set	ls-base-06	ear.close	-3.000
+set	ls-base-06	brow.peak	0.500
 set	ls-base-06	brow.high	-7.000
 set	ls-base-06	brow.thin	0.600
 set	ls-base-06	nose.width	0.930
@@ -269,6 +292,7 @@ set	ls-base-06	hair.r.swing	0.000
 set	ls-base-06	hair.l.swing	0.000
 set	ls-base-06	hair.r.long	0.800
 set	ls-base-06	hair.l.long	0.800
+set	ls-base-06	hair.side.long	0.650
 set	ls-base-06	hair.wave	9.000
 set	ls-base-06	hair.wave.freq	16.000
 colour	ls-base-06	nose	#a9794f
@@ -291,6 +315,8 @@ set	ls-base-07	width.4	1.136
 set	ls-base-07	width.5	1.147
 set	ls-base-07	width.6	1.156
 set	ls-base-07	width.7	1.156
+set	ls-base-07	lash.long	0.000
+set	ls-base-07	lash.curl	0.000
 set	ls-base-07	lip.bow	-0.500
 set	ls-base-07	mouth.corner	0.300
 set	ls-base-07	lip.full	1.050
@@ -303,6 +329,7 @@ set	ls-base-07	mouth.width	0.980
 set	ls-base-07	cheek.width	0.930
 set	ls-base-07	cheek.full	5.000
 set	ls-base-07	ear.close	-3.500
+set	ls-base-07	brow.peak	3.200
 set	ls-base-07	brow.high	-6.000
 set	ls-base-07	brow.tilt	3.000
 set	ls-base-07	brow.thin	0.550
@@ -313,6 +340,7 @@ set	ls-base-07	hair.r.swing	0.000
 set	ls-base-07	hair.l.swing	0.000
 set	ls-base-07	hair.r.long	0.780
 set	ls-base-07	hair.l.long	0.780
+set	ls-base-07	hair.side.long	0.550
 set	ls-base-07	hair.wave	0.000
 set	ls-base-07	hair.wave.freq	14.000
 colour	ls-base-07	nose	#8a5a36
@@ -334,6 +362,8 @@ set	ls-base-08	width.4	1.171
 set	ls-base-08	width.5	1.189
 set	ls-base-08	width.6	1.200
 set	ls-base-08	width.7	1.200
+set	ls-base-08	lash.long	1.200
+set	ls-base-08	lash.curl	10.000
 set	ls-base-08	eye.size	0.880
 set	ls-base-08	lid.top	7.000
 set	ls-base-08	lid.low	-6.000
@@ -350,6 +380,7 @@ set	ls-base-08	mouth.width	0.960
 set	ls-base-08	cheek.width	0.970
 set	ls-base-08	cheek.full	4.000
 set	ls-base-08	ear.close	-3.000
+set	ls-base-08	brow.peak	2.800
 set	ls-base-08	brow.high	-8.000
 set	ls-base-08	brow.thin	0.600
 set	ls-base-08	nose.width	0.840
@@ -360,6 +391,7 @@ set	ls-base-08	hair.r.swing	0.000
 set	ls-base-08	hair.l.swing	0.000
 set	ls-base-08	hair.r.long	1.250
 set	ls-base-08	hair.l.long	1.250
+set	ls-base-08	hair.side.long	1.250
 set	ls-base-08	hair.wave	0.000
 set	ls-base-08	hair.wave.freq	14.000
 colour	ls-base-08	nose	#6b4226
@@ -382,6 +414,8 @@ set	ls-base-09	width.4	1.133
 set	ls-base-09	width.5	1.127
 set	ls-base-09	width.6	1.133
 set	ls-base-09	width.7	1.133
+set	ls-base-09	lash.long	1.200
+set	ls-base-09	lash.curl	10.000
 set	ls-base-09	eye.size	0.880
 set	ls-base-09	lid.top	7.000
 set	ls-base-09	lid.low	-6.000
@@ -396,12 +430,14 @@ set	ls-base-09	lip.top.full	1.000
 set	ls-base-09	lip.bottom.full	1.200
 set	ls-base-09	cheek.full	4.000
 set	ls-base-09	ear.close	-3.000
+set	ls-base-09	brow.peak	1.500
 set	ls-base-09	brow.high	-7.000
 set	ls-base-09	brow.thin	0.550
 set	ls-base-09	hair.r.swing	0.000
 set	ls-base-09	hair.l.swing	0.000
 set	ls-base-09	hair.r.long	1.250
 set	ls-base-09	hair.l.long	1.250
+set	ls-base-09	hair.side.long	1.250
 set	ls-base-09	hair.wave	0.000
 set	ls-base-09	hair.wave.freq	14.000
 colour	ls-base-09	nose	#6b4226
@@ -424,6 +460,8 @@ set	ls-base-10	width.4	1.136
 set	ls-base-10	width.5	1.144
 set	ls-base-10	width.6	1.156
 set	ls-base-10	width.7	1.156
+set	ls-base-10	lash.long	3.000
+set	ls-base-10	lash.curl	20.000
 set	ls-base-10	eye.size	0.920
 set	ls-base-10	lid.top	11.000
 set	ls-base-10	lid.low	-7.000
@@ -438,6 +476,7 @@ set	ls-base-10	lip.bottom.full	1.350
 set	ls-base-10	mouth.width	0.970
 set	ls-base-10	cheek.full	4.000
 set	ls-base-10	ear.close	-3.000
+set	ls-base-10	brow.peak	-1.000
 set	ls-base-10	brow.high	-9.000
 set	ls-base-10	brow.tilt	-3.000
 set	ls-base-10	brow.thin	0.650
@@ -448,6 +487,7 @@ set	ls-base-10	hair.r.swing	0.000
 set	ls-base-10	hair.l.swing	0.000
 set	ls-base-10	hair.r.long	1.000
 set	ls-base-10	hair.l.long	1.000
+set	ls-base-10	hair.side.long	1.000
 set	ls-base-10	hair.wave	5.000
 set	ls-base-10	hair.wave.freq	13.000
 colour	ls-base-10	nose	#4a2c18
@@ -470,6 +510,8 @@ set	ls-base-11	width.4	1.140
 set	ls-base-11	width.5	1.161
 set	ls-base-11	width.6	1.178
 set	ls-base-11	width.7	1.178
+set	ls-base-11	lash.long	1.000
+set	ls-base-11	lash.curl	8.000
 set	ls-base-11	eye.size	0.920
 set	ls-base-11	lid.top	6.000
 set	ls-base-11	lid.low	-5.000
@@ -486,6 +528,7 @@ set	ls-base-11	lip.bottom.full	1.450
 set	ls-base-11	mouth.width	0.960
 set	ls-base-11	cheek.full	4.000
 set	ls-base-11	ear.close	-3.000
+set	ls-base-11	brow.peak	1.000
 set	ls-base-11	brow.high	-8.000
 set	ls-base-11	brow.thin	0.600
 set	ls-base-11	nose.width	0.930
@@ -495,6 +538,7 @@ set	ls-base-11	hair.r.swing	0.000
 set	ls-base-11	hair.l.swing	0.000
 set	ls-base-11	hair.r.long	1.200
 set	ls-base-11	hair.l.long	1.200
+set	ls-base-11	hair.side.long	1.200
 set	ls-base-11	hair.wave	4.000
 set	ls-base-11	hair.wave.freq	12.000
 colour	ls-base-11	skin	#f3d9bb
@@ -507,7 +551,7 @@ colour	ls-base-11	blush	#d09088
 colour	ls-base-11	contour	#94706a
 colour	ls-base-11	highlight	#f3e2dc
 colour	ls-base-11	hair	#7a3c28
-character	ls-base-12	Phigal base 12	strand	Shape: S 33%, E 67%; skin s, eye c, mouth f, chin c, cheek d, brow rest, nose s, look c; hair Deep side part (swept right)
+character	ls-base-12	Phigal base 12	tail	Shape: S 33%, E 67%; skin s, eye c, mouth f, chin c, cheek d, brow rest, nose s, look c; hair Deep side part (swept right)
 set	ls-base-12	face.long	1.044
 set	ls-base-12	chin.long	-3.938
 set	ls-base-12	width.1	1.200
@@ -517,6 +561,8 @@ set	ls-base-12	width.4	1.143
 set	ls-base-12	width.5	1.178
 set	ls-base-12	width.6	1.200
 set	ls-base-12	width.7	1.200
+set	ls-base-12	lash.long	2.000
+set	ls-base-12	lash.curl	12.000
 set	ls-base-12	eye.size	0.900
 set	ls-base-12	lid.top	10.000
 set	ls-base-12	lid.low	-8.000
@@ -534,6 +580,7 @@ set	ls-base-12	chin.out	2.000
 set	ls-base-12	cheek.width	0.930
 set	ls-base-12	cheek.full	5.000
 set	ls-base-12	ear.close	-3.500
+set	ls-base-12	brow.peak	0.000
 set	ls-base-12	nose.width	0.920
 set	ls-base-12	nose.long	0.940
 set	ls-base-12	nose.tip	0.820
@@ -541,6 +588,7 @@ set	ls-base-12	hair.r.swing	-4.000
 set	ls-base-12	hair.l.swing	16.000
 set	ls-base-12	hair.r.long	1.000
 set	ls-base-12	hair.l.long	1.000
+set	ls-base-12	hair.side.long	1.000
 set	ls-base-12	hair.wave	0.000
 set	ls-base-12	hair.wave.freq	14.000
 colour	ls-base-12	nose	#e8c3a0
@@ -553,7 +601,7 @@ colour	ls-base-12	blush	#d09088
 colour	ls-base-12	contour	#94706a
 colour	ls-base-12	highlight	#f3e2dc
 colour	ls-base-12	hair	#2a211c
-character	ls-base-13	Phigal base 13	strand	Shape: D 100%; skin s, eye c, mouth s, chin e, cheek s, brow e, nose d, look c; hair Deep side part (swept right)
+character	ls-base-13	Phigal base 13	tail	Shape: D 100%; skin s, eye c, mouth s, chin e, cheek s, brow e, nose d, look c; hair Deep side part (swept right)
 set	ls-base-13	face.long	1.094
 set	ls-base-13	chin.long	-4.399
 set	ls-base-13	width.1	1.200
@@ -563,6 +611,8 @@ set	ls-base-13	width.4	1.200
 set	ls-base-13	width.5	1.191
 set	ls-base-13	width.6	1.200
 set	ls-base-13	width.7	1.200
+set	ls-base-13	lash.long	2.000
+set	ls-base-13	lash.curl	12.000
 set	ls-base-13	eye.size	0.900
 set	ls-base-13	lid.top	10.000
 set	ls-base-13	lid.low	-8.000
@@ -579,6 +629,7 @@ set	ls-base-13	mouth.width	0.980
 set	ls-base-13	cheek.width	0.980
 set	ls-base-13	cheek.full	4.000
 set	ls-base-13	ear.close	-3.000
+set	ls-base-13	brow.peak	3.200
 set	ls-base-13	brow.high	-6.000
 set	ls-base-13	brow.tilt	3.000
 set	ls-base-13	brow.thin	0.550
@@ -589,6 +640,7 @@ set	ls-base-13	hair.r.swing	-4.000
 set	ls-base-13	hair.l.swing	16.000
 set	ls-base-13	hair.r.long	1.000
 set	ls-base-13	hair.l.long	1.000
+set	ls-base-13	hair.side.long	1.000
 set	ls-base-13	hair.wave	0.000
 set	ls-base-13	hair.wave.freq	14.000
 colour	ls-base-13	nose	#e8c3a0
@@ -601,7 +653,7 @@ colour	ls-base-13	blush	#d09088
 colour	ls-base-13	contour	#94706a
 colour	ls-base-13	highlight	#f3e2dc
 colour	ls-base-13	hair	#2a211c
-character	ls-base-14	Phigal base 14	strand	Shape: D 67%, E 33%; skin a, eye f, mouth a, chin b, cheek a, brow d, nose rest, look s; hair Centre, tight crimp
+character	ls-base-14	Phigal base 14	tail	Shape: D 67%, E 33%; skin a, eye f, mouth a, chin b, cheek a, brow d, nose rest, look s; hair Centre, tight crimp
 set	ls-base-14	face.long	1.091
 set	ls-base-14	chin.long	-4.281
 set	ls-base-14	width.1	1.200
@@ -611,6 +663,8 @@ set	ls-base-14	width.4	1.171
 set	ls-base-14	width.5	1.183
 set	ls-base-14	width.6	1.200
 set	ls-base-14	width.7	1.200
+set	ls-base-14	lash.long	1.500
+set	ls-base-14	lash.curl	10.000
 set	ls-base-14	eye.size	0.880
 set	ls-base-14	lid.top	10.000
 set	ls-base-14	lid.low	-8.000
@@ -626,12 +680,14 @@ set	ls-base-14	lip.bottom.full	1.300
 set	ls-base-14	mouth.width	0.960
 set	ls-base-14	cheek.full	4.000
 set	ls-base-14	ear.close	-3.000
+set	ls-base-14	brow.peak	2.800
 set	ls-base-14	brow.high	-8.000
 set	ls-base-14	brow.thin	0.600
 set	ls-base-14	hair.r.swing	0.000
 set	ls-base-14	hair.l.swing	0.000
 set	ls-base-14	hair.r.long	1.000
 set	ls-base-14	hair.l.long	1.000
+set	ls-base-14	hair.side.long	1.000
 set	ls-base-14	hair.wave	3.000
 set	ls-base-14	hair.wave.freq	22.000
 colour	ls-base-14	nose	#d9a876
@@ -644,7 +700,7 @@ colour	ls-base-14	blush	#c98682
 colour	ls-base-14	contour	#8e6a62
 colour	ls-base-14	highlight	#f3e2dc
 colour	ls-base-14	hair	#3a2420
-character	ls-base-15	Phigal base 15	strand	Shape: D 33%, E 67%; skin b, eye a, mouth b, chin rest, cheek b, brow c, nose b, look e; hair Side part, long, tight waves
+character	ls-base-15	Phigal base 15	tail	Shape: D 33%, E 67%; skin b, eye a, mouth b, chin rest, cheek b, brow c, nose b, look e; hair Side part, long, tight waves
 set	ls-base-15	face.long	1.089
 set	ls-base-15	chin.long	-4.162
 set	ls-base-15	width.1	1.200
@@ -654,6 +710,8 @@ set	ls-base-15	width.4	1.143
 set	ls-base-15	width.5	1.175
 set	ls-base-15	width.6	1.200
 set	ls-base-15	width.7	1.200
+set	ls-base-15	lash.long	2.500
+set	ls-base-15	lash.curl	15.000
 set	ls-base-15	eye.size	0.900
 set	ls-base-15	lid.top	9.000
 set	ls-base-15	lid.low	-8.000
@@ -670,6 +728,7 @@ set	ls-base-15	mouth.width	0.900
 set	ls-base-15	mouth.high	0.500
 set	ls-base-15	cheek.full	4.000
 set	ls-base-15	ear.close	-3.000
+set	ls-base-15	brow.peak	2.000
 set	ls-base-15	brow.high	-9.000
 set	ls-base-15	brow.thin	0.650
 set	ls-base-15	nose.width	0.820
@@ -679,6 +738,7 @@ set	ls-base-15	hair.r.swing	-3.000
 set	ls-base-15	hair.l.swing	13.000
 set	ls-base-15	hair.r.long	1.050
 set	ls-base-15	hair.l.long	1.050
+set	ls-base-15	hair.side.long	1.050
 set	ls-base-15	hair.wave	4.000
 set	ls-base-15	hair.wave.freq	20.000
 colour	ls-base-15	nose	#c48e5c
@@ -691,7 +751,7 @@ colour	ls-base-15	blush	#d0837d
 colour	ls-base-15	contour	#8a5a52
 colour	ls-base-15	highlight	#f6e6e0
 colour	ls-base-15	hair	#b89968
-character	ls-base-16	Phigal base 16	strand	Shape: E 100%; skin c, eye d, mouth c, chin d, cheek c, brow b, nose e, look b; hair Side part, shoulder length
+character	ls-base-16	Phigal base 16	tail	Shape: E 100%; skin c, eye d, mouth c, chin d, cheek c, brow b, nose e, look b; hair Side part, shoulder length
 set	ls-base-16	face.long	1.086
 set	ls-base-16	chin.long	-4.044
 set	ls-base-16	width.1	1.200
@@ -701,6 +761,8 @@ set	ls-base-16	width.4	1.114
 set	ls-base-16	width.5	1.167
 set	ls-base-16	width.6	1.200
 set	ls-base-16	width.7	1.200
+set	ls-base-16	lash.long	2.800
+set	ls-base-16	lash.curl	18.000
 set	ls-base-16	eye.size	0.920
 set	ls-base-16	lid.top	6.000
 set	ls-base-16	lid.low	-3.000
@@ -716,6 +778,7 @@ set	ls-base-16	lip.top.full	1.000
 set	ls-base-16	lip.bottom.full	1.200
 set	ls-base-16	cheek.full	4.000
 set	ls-base-16	ear.close	-3.000
+set	ls-base-16	brow.peak	1.500
 set	ls-base-16	brow.high	-7.000
 set	ls-base-16	brow.thin	0.550
 set	ls-base-16	nose.width	0.930
@@ -725,6 +788,7 @@ set	ls-base-16	hair.r.swing	-3.000
 set	ls-base-16	hair.l.swing	10.000
 set	ls-base-16	hair.r.long	0.850
 set	ls-base-16	hair.l.long	0.850
+set	ls-base-16	hair.side.long	0.750
 set	ls-base-16	hair.wave	0.000
 set	ls-base-16	hair.wave.freq	14.000
 colour	ls-base-16	nose	#a9794f

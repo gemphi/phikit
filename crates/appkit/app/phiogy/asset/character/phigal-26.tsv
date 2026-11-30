@@ -2,13 +2,14 @@ Name	Phigal face 26
 After	Shape: D 86%, E 14%; skin a, eye f, mouth a, chin b, cheek a, brow d, nose rest, look s; hair Centre, tight crimp
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
-Hair	strand
+Hair	tail
 Iris	#2e2a26
-Wearing	body, earring, dress, jacket, belt, necklace, shoe
+Wearing	body, earring, dress, jacket, belt, necklace, shoe, body, earring, dress, jacket, belt, necklace, shoe
 Rig	204 joints
-Parts	49, 146216 triangles
+Parts	76, 259344 triangles
 Hat	none
 brow.high	-8
+brow.peak	2.8
 brow.thin	0.6
 cheek.full	4
 chin.long	-4.348
@@ -20,8 +21,11 @@ hair.l.long	1
 hair.l.swing	0
 hair.r.long	1
 hair.r.swing	0
+hair.side.long	1
 hair.wave	3
 hair.wave.freq	22
+lash.curl	10
+lash.long	1.5
 lid.low	-8
 lid.top	10
 lip.bottom.full	1.3

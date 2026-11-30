@@ -42,6 +42,7 @@ control	brow.in.high	move	up	-	brow.T.?.003 brow.B.?.003 brow.B.?.004
 control	brow.out.high	move	up	-	brow.T.?.001 brow.T.? brow.B.? brow.B.?.001
 control	brow.tilt	turn	-	brow.T.L.002:head	brow.T.?.00?
 control	brow.thin	scale	high	brow.T.L.002:head	brow.T.?.00?
+control	brow.peak	move	up	-	brow.T.?.002 brow.B.?.002
 control	nose.width	scale	wide	middle	nose.?.001 nose.?
 control	nose.long	scale	high	nose:head	nose.00? nose.?.001
 control	nose.out	move	out	-	nose.001 nose.002 nose.003
