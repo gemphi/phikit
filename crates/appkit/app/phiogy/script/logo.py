@@ -159,7 +159,7 @@ def main():
     flat = lambda mark: ([shape.flat(one, size['p.fine']) for one in mark[0]], mark[1])
     seen = {base: flat(draw(size[base]))}
     for name, part in way.items():
-        cut = draw(size[base], shape.inside(size, part, unit))
+        cut = draw(size[base], shape.inside({**size, 'p.corner.low': size[base]}, part, unit))
         write(picture(['<path fill-rule="evenodd" d="%s"/>' % shape.path(cut[0], number)], cut[1], size['room'], NAME), 'asset', 'icon', file(base, name) + '.svg')
         seen[name] = flat(cut)
     # The ways side by side, as the corner options are (doc/logo-inside.png).

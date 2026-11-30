@@ -14,8 +14,13 @@
 # with an ink square in its top right and a bar under it, an e of a
 # kind.
 unit	stem
-# One tall rounded box, as the font's o is open inside.
-counter	0.504	0	0.88	2.798	0.4	rrrr
+# The drawing's two, their widths traded (the user, 29 November 2026:
+# like chin-mid, but the right one a square and the left one thinner).
+# The long bar as wide as the pill was, its corners as round for its
+# width as the bar's were and cut the same way; the pill a square as
+# wide as the bar was, at the pill's top, as round as the pill was.
+counter	0	0	0.5867	2.798	0.267	rsrs
+counter	1.008	0.288	0.88	0.88	0.29	rrrr
 # Three pills standing on one line, each taller: a voice rising.
 level	0	1.798	0.43	1	pill	rrrr
 level	0.729	0.898	0.43	1.9	pill	rrrr
@@ -34,10 +39,19 @@ lens	0.504	0.959	0.88	0.88	pill	rrrr
 line	0	0.374	1.888	0.45	pill	rrrr
 line	0	0.974	1.888	0.45	pill	rrrr
 line	0	1.574	1.1	0.45	pill	rrrr
-# The long bar, and beside it a short dash at half its height, as the
-# font's f and e are cut.
+# The long bar, and beside it the mark's own outline, upside down and
+# as wide as the bar, at half its height (the user, 29 November 2026:
+# "like the outer of the main shape but upside down inside"); and the
+# same mirrored top to foot, its tail up but still at the left.
 dash	0	0	0.88	2.798	0.4	rsrs
-dash	1.301	1.151	0.88	0.4957	pill	rrrr
+dash	1.301	0.842	0.88	1.113	mark	turn
+dash-flip	0	0	0.88	2.798	0.4	rsrs
+dash-flip	1.301	0.842	0.88	1.113	mark	flip
+# The mark's outline alone, upside down, as large as the bowl holds it
+# from wall to wall (the user, 29 November 2026: "the shape as a single
+# shape inside upside down"); turned, and mirrored top to foot.
+inner	0	0	2.286	2.798	mark	turn
+inner-flip	0	0	2.286	2.798	mark	flip
 # The user's: a square, an ink square in its top right, a bar under.
 bowl	0	0	1.888	1.888	0.4	rrrr
 bowl	1.051	0.25	0.5867	0.5867	0.15	rrrr
