@@ -2,7 +2,9 @@
 //! synced. The server names what it wants on a beat (`peek` in its answer): the picture Explorer
 //! draws of a file (`thumb`), or the file itself (`file`), to play or read. Two threads of their
 //! own send them, pictures and files apart, so a picture is not kept waiting behind a video going
-//! up, and the beats go on meanwhile. What is not in a folder synced now is never sent.
+//! up, and the beats go on meanwhile. What is not in a folder synced now is never sent. A file the
+//! administrators pulled (`pull` in the answer) goes up whole on the files' thread, at once, to be
+//! kept as a version: it does not wait for a scan to pass it.
 
 use std::collections::HashSet;
 use std::path::PathBuf;
@@ -66,6 +68,12 @@ impl Peeks {
             }
         }
     }
+
+    /// The files the administrators pulled, named on a beat: each goes up whole on the files' thread.
+    pub fn pull(&self, list: &Value) {
+        let asks = list.as_array().into_iter().flatten().filter_map(Value::as_str).map(|path| serde_json::json!({ "path": path, "kind": "pull" }));
+        self.ask(&Value::Array(asks.collect()));
+    }
 }
 
 /// Send one: the picture, or the file itself where it is no larger than a file may be; an empty one
@@ -86,6 +94,9 @@ fn send(ask: &Ask, home: &std::path::Path, folders: &[String], with: &Mutex<(Str
             None => server.call("PUT", &path, Body::Bytes(&[])),
         },
         (Some((meta, abs)), "file") if meta.len() <= largest => server.call("PUT", &path, Body::File(&abs, meta.len())),
+        // A pull is the file kept on the server; one this machine cannot give stays asked for, and is tried again.
+        (Some((meta, abs)), "pull") if meta.len() <= largest => server.call("PUT", &format!("/machine/file?path={}&mtime={mtime}", crate::make::enc(&ask.path)), Body::File(&abs, meta.len())),
+        (_, "pull") => Ok(Default::default()),
         _ => server.call("PUT", &path, Body::Bytes(&[])),
     };
 }
