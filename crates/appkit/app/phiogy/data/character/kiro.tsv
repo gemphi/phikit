@@ -1,0 +1,476 @@
+# Kiro's character variants: new faces designed to match the reference images
+# (K-pop models, African model with natural hair, runway sketches).
+# Created by Kiro - these are original designs, not copies of existing characters.
+#
+# character	key	name	hair	after
+character	kiro-01	Mina	tail	East Asian editorial: softly lifted almond eyes, delicate brows, petite features, sleek center-parted hair
+character	kiro-02	Yuna	strand	Korean model: monolid-inspired calm eyes, full lips, high cheekbones, side-swept hair with gentle wave
+character	kiro-03	Adaeze	strand	African runway: strong jaw, full nose and lips, wide-set eyes, proud features, textured waves
+character	kiro-04	Amara	tail	Ethiopian elegance: long oval face, refined nose bridge, deep-set almond eyes, swept-back hair
+character	kiro-05	Isla	strand	Nordic fashion: pale coloring, wide eyes, soft features, blonde waves
+character	kiro-06	Zara	tail	Middle Eastern: strong brows, large expressive eyes, defined nose, dark sleek hair
+character	kiro-07	Freya	strand	Editorial pixie: short textured look, elfin features, strong cheekbones
+character	kiro-08	Nia	strand	Caribbean glow: warm undertones, wide smile, soft waves
+#
+# Who wears the hat (semi-transparent PVC rain hat style)
+#
+# hat	character
+hat	kiro-01
+hat	kiro-03
+hat	kiro-05
+hat	kiro-07
+#
+# Face parameters - each character has a unique combination
+#
+# set	character	control	value
+#
+# --- KIRO-01: Mina - East Asian editorial ---
+# Softer, more lifted eye area; petite nose; fuller cupid's bow
+set	kiro-01	face.long	0.98
+set	kiro-01	jaw.width	0.88
+set	kiro-01	chin.width	0.92
+set	kiro-01	chin.long	1.5
+set	kiro-01	cheek.width	0.96
+set	kiro-01	cheek.full	5
+set	kiro-01	ear.close	-4
+set	kiro-01	eye.size	0.86
+set	kiro-01	eye.width	0.94
+set	kiro-01	lid.top	12
+set	kiro-01	lid.low	-10
+set	kiro-01	eye.tilt	-3
+set	kiro-01	eye.high	1.0
+set	kiro-01	brow.high	-6
+set	kiro-01	brow.thin	0.52
+set	kiro-01	brow.tilt	-4
+set	kiro-01	nose.width	0.78
+set	kiro-01	nose.long	0.88
+set	kiro-01	nose.tip	0.75
+set	kiro-01	mouth.width	0.88
+set	kiro-01	lip.full	1.08
+set	kiro-01	lip.bow	-0.4
+set	kiro-01	mouth.corner	0.5
+set	kiro-01	lip.bow.peak	1.2
+set	kiro-01	lip.bow.dip	0.6
+set	kiro-01	lip.bow.at	8.0
+set	kiro-01	lip.top.full	0.95
+set	kiro-01	lip.bottom.full	1.15
+# Sleek center-parted hair
+set	kiro-01	hair.r.swing	0
+set	kiro-01	hair.l.swing	0
+set	kiro-01	hair.r.long	1.1
+set	kiro-01	hair.l.long	1.1
+set	kiro-01	hair.side.long	1.15
+set	kiro-01	hair.wave	0
+set	kiro-01	hair.wave.freq	14
+#
+# --- KIRO-02: Yuna - Korean model ---
+# Calm flat brows; smaller eye opening; full gradient lips
+set	kiro-02	face.long	0.96
+set	kiro-02	jaw.width	0.90
+set	kiro-02	chin.width	0.94
+set	kiro-02	chin.long	2.0
+set	kiro-02	cheek.width	0.94
+set	kiro-02	cheek.full	4
+set	kiro-02	ear.close	-3.5
+set	kiro-02	eye.size	0.84
+set	kiro-02	eye.width	0.96
+set	kiro-02	lid.top	14
+set	kiro-02	lid.low	-12
+set	kiro-02	eye.tilt	-1
+set	kiro-02	eye.high	0.5
+set	kiro-02	eye.apart	0.3
+set	kiro-02	brow.high	-4
+set	kiro-02	brow.thin	0.48
+set	kiro-02	brow.tilt	-6
+set	kiro-02	nose.width	0.80
+set	kiro-02	nose.long	0.86
+set	kiro-02	nose.tip	0.72
+set	kiro-02	mouth.width	0.90
+set	kiro-02	lip.full	1.25
+set	kiro-02	lip.bow	-0.3
+set	kiro-02	mouth.corner	0.6
+set	kiro-02	lip.bow.peak	1.0
+set	kiro-02	lip.bow.dip	0.5
+set	kiro-02	lip.bow.at	9.0
+set	kiro-02	lip.top.full	0.90
+set	kiro-02	lip.bottom.full	1.35
+# Side-swept hair with gentle wave
+set	kiro-02	hair.r.swing	-5
+set	kiro-02	hair.l.swing	14
+set	kiro-02	hair.r.long	0.95
+set	kiro-02	hair.l.long	1.05
+set	kiro-02	hair.side.long	1.0
+set	kiro-02	hair.wave	4
+set	kiro-02	hair.wave.freq	13
+#
+# --- KIRO-03: Adaeze - African runway ---
+# Strong defined features; wider nose; fuller lips; wide-set eyes
+set	kiro-03	face.long	1.02
+set	kiro-03	jaw.width	1.02
+set	kiro-03	chin.width	1.04
+set	kiro-03	chin.long	-1.0
+set	kiro-03	chin.out	1.5
+set	kiro-03	cheek.width	1.04
+set	kiro-03	cheek.full	6
+set	kiro-03	ear.close	-2
+set	kiro-03	eye.size	0.94
+set	kiro-03	lid.top	5
+set	kiro-03	lid.low	-4
+set	kiro-03	eye.tilt	-5
+set	kiro-03	eye.apart	1.5
+set	kiro-03	brow.high	-6
+set	kiro-03	brow.thin	0.70
+set	kiro-03	brow.tilt	0
+set	kiro-03	nose.width	1.08
+set	kiro-03	nose.long	0.98
+set	kiro-03	nose.tip	1.05
+set	kiro-03	nose.out	0.5
+set	kiro-03	mouth.width	1.04
+set	kiro-03	lip.full	1.45
+set	kiro-03	lip.bow	-0.2
+set	kiro-03	mouth.corner	0.3
+set	kiro-03	lip.bow.peak	0.8
+set	kiro-03	lip.bow.dip	0.3
+set	kiro-03	lip.bow.at	10.0
+set	kiro-03	lip.top.full	1.1
+set	kiro-03	lip.bottom.full	1.5
+# Textured waves (mimicking natural texture)
+set	kiro-03	hair.r.swing	2
+set	kiro-03	hair.l.swing	2
+set	kiro-03	hair.r.long	0.75
+set	kiro-03	hair.l.long	0.75
+set	kiro-03	hair.side.long	0.65
+set	kiro-03	hair.wave	9
+set	kiro-03	hair.wave.freq	22
+#
+# --- KIRO-04: Amara - Ethiopian elegance ---
+# Long oval face; refined features; almond eyes
+set	kiro-04	face.long	1.06
+set	kiro-04	jaw.width	0.94
+set	kiro-04	chin.width	0.96
+set	kiro-04	chin.long	-2.5
+set	kiro-04	cheek.width	0.98
+set	kiro-04	cheek.full	4
+set	kiro-04	ear.close	-3
+set	kiro-04	eye.size	0.90
+set	kiro-04	lid.top	8
+set	kiro-04	lid.low	-6
+set	kiro-04	eye.tilt	-6
+set	kiro-04	eye.apart	0.8
+set	kiro-04	brow.high	-9
+set	kiro-04	brow.thin	0.58
+set	kiro-04	brow.tilt	-2
+set	kiro-04	nose.width	0.92
+set	kiro-04	nose.long	1.04
+set	kiro-04	nose.tip	0.88
+set	kiro-04	nose.out	1.0
+set	kiro-04	mouth.width	0.96
+set	kiro-04	lip.full	1.20
+set	kiro-04	lip.bow	-0.5
+set	kiro-04	mouth.corner	0.2
+set	kiro-04	lip.bow.peak	1.4
+set	kiro-04	lip.bow.dip	0.9
+set	kiro-04	lip.bow.at	7.5
+set	kiro-04	lip.top.full	1.0
+set	kiro-04	lip.bottom.full	1.25
+# Swept-back sleek
+set	kiro-04	hair.r.swing	-10
+set	kiro-04	hair.l.swing	-10
+set	kiro-04	hair.r.long	1.2
+set	kiro-04	hair.l.long	1.2
+set	kiro-04	hair.side.long	1.25
+set	kiro-04	hair.wave	0
+set	kiro-04	hair.wave.freq	14
+#
+# --- KIRO-05: Isla - Nordic fashion ---
+# Wide eyes; soft delicate features; pale coloring
+set	kiro-05	face.long	1.00
+set	kiro-05	jaw.width	0.92
+set	kiro-05	chin.width	0.94
+set	kiro-05	chin.long	0.5
+set	kiro-05	cheek.width	0.98
+set	kiro-05	cheek.full	3
+set	kiro-05	ear.close	-3
+set	kiro-05	eye.size	0.98
+set	kiro-05	eye.open	1.1
+set	kiro-05	lid.top	4
+set	kiro-05	lid.low	-3
+set	kiro-05	eye.tilt	-2
+set	kiro-05	eye.apart	0.5
+set	kiro-05	brow.high	-5
+set	kiro-05	brow.thin	0.55
+set	kiro-05	brow.tilt	-3
+set	kiro-05	nose.width	0.86
+set	kiro-05	nose.long	0.95
+set	kiro-05	nose.tip	0.82
+set	kiro-05	mouth.width	0.94
+set	kiro-05	lip.full	1.00
+set	kiro-05	lip.bow	-0.6
+set	kiro-05	mouth.corner	0.4
+set	kiro-05	lip.bow.peak	0.6
+set	kiro-05	lip.bow.dip	0.3
+set	kiro-05	lip.bow.at	8.5
+set	kiro-05	lip.top.full	0.95
+set	kiro-05	lip.bottom.full	1.1
+# Blonde waves
+set	kiro-05	hair.r.swing	-2
+set	kiro-05	hair.l.swing	8
+set	kiro-05	hair.r.long	1.0
+set	kiro-05	hair.l.long	1.05
+set	kiro-05	hair.side.long	1.0
+set	kiro-05	hair.wave	6
+set	kiro-05	hair.wave.freq	14
+#
+# --- KIRO-06: Zara - Middle Eastern ---
+# Strong brows; large expressive eyes; defined nose
+set	kiro-06	face.long	1.02
+set	kiro-06	jaw.width	0.95
+set	kiro-06	chin.width	0.97
+set	kiro-06	chin.long	-1.5
+set	kiro-06	chin.out	1.0
+set	kiro-06	cheek.width	1.00
+set	kiro-06	cheek.full	5
+set	kiro-06	ear.close	-3
+set	kiro-06	eye.size	1.02
+set	kiro-06	lid.top	3
+set	kiro-06	lid.low	-2
+set	kiro-06	eye.tilt	-4
+set	kiro-06	brow.high	-7
+set	kiro-06	brow.thin	0.75
+set	kiro-06	brow.tilt	1
+set	kiro-06	nose.width	0.88
+set	kiro-06	nose.long	1.02
+set	kiro-06	nose.out	2.0
+set	kiro-06	nose.tip	0.90
+set	kiro-06	mouth.width	0.95
+set	kiro-06	lip.full	1.15
+set	kiro-06	lip.bow	-0.4
+set	kiro-06	mouth.corner	0.3
+set	kiro-06	lip.bow.peak	1.0
+set	kiro-06	lip.bow.dip	0.6
+set	kiro-06	lip.bow.at	8.0
+set	kiro-06	lip.top.full	1.0
+set	kiro-06	lip.bottom.full	1.2
+# Dark sleek hair swept back
+set	kiro-06	hair.r.swing	-8
+set	kiro-06	hair.l.swing	-8
+set	kiro-06	hair.r.long	1.15
+set	kiro-06	hair.l.long	1.15
+set	kiro-06	hair.side.long	1.2
+set	kiro-06	hair.wave	0
+set	kiro-06	hair.wave.freq	14
+#
+# --- KIRO-07: Freya - Editorial pixie ---
+# Elfin features; strong cheekbones; short hair
+set	kiro-07	face.long	0.95
+set	kiro-07	jaw.width	0.86
+set	kiro-07	chin.width	0.90
+set	kiro-07	chin.long	2.5
+set	kiro-07	cheek.width	0.92
+set	kiro-07	cheek.full	6
+set	kiro-07	ear.close	-2
+set	kiro-07	eye.size	0.92
+set	kiro-07	lid.top	6
+set	kiro-07	lid.low	-4
+set	kiro-07	eye.tilt	-4
+set	kiro-07	eye.apart	0.3
+set	kiro-07	brow.high	-6
+set	kiro-07	brow.thin	0.50
+set	kiro-07	brow.tilt	-5
+set	kiro-07	nose.width	0.80
+set	kiro-07	nose.long	0.90
+set	kiro-07	nose.tip	0.78
+set	kiro-07	mouth.width	0.90
+set	kiro-07	lip.full	1.05
+set	kiro-07	lip.bow	-0.7
+set	kiro-07	mouth.corner	0.4
+set	kiro-07	lip.bow.peak	1.5
+set	kiro-07	lip.bow.dip	1.0
+set	kiro-07	lip.bow.at	6.5
+set	kiro-07	lip.top.full	0.95
+set	kiro-07	lip.bottom.full	1.15
+# Short textured pixie
+set	kiro-07	hair.r.swing	6
+set	kiro-07	hair.l.swing	-6
+set	kiro-07	hair.r.long	0.55
+set	kiro-07	hair.l.long	0.55
+set	kiro-07	hair.side.long	0.4
+set	kiro-07	hair.wave	4
+set	kiro-07	hair.wave.freq	18
+#
+# --- KIRO-08: Nia - Caribbean glow ---
+# Warm undertones; wide smile; soft features
+set	kiro-08	face.long	0.99
+set	kiro-08	jaw.width	0.98
+set	kiro-08	chin.width	1.00
+set	kiro-08	chin.long	0
+set	kiro-08	cheek.width	1.02
+set	kiro-08	cheek.full	5
+set	kiro-08	ear.close	-2.5
+set	kiro-08	eye.size	0.95
+set	kiro-08	lid.top	5
+set	kiro-08	lid.low	-4
+set	kiro-08	eye.tilt	-4
+set	kiro-08	eye.apart	1.0
+set	kiro-08	brow.high	-6
+set	kiro-08	brow.thin	0.62
+set	kiro-08	brow.tilt	-1
+set	kiro-08	nose.width	0.98
+set	kiro-08	nose.long	0.96
+set	kiro-08	nose.tip	0.95
+set	kiro-08	mouth.width	1.02
+set	kiro-08	lip.full	1.30
+set	kiro-08	lip.bow	-0.3
+set	kiro-08	mouth.corner	0.5
+set	kiro-08	lip.bow.peak	0.9
+set	kiro-08	lip.bow.dip	0.4
+set	kiro-08	lip.bow.at	9.5
+set	kiro-08	lip.top.full	1.05
+set	kiro-08	lip.bottom.full	1.35
+# Soft beach waves
+set	kiro-08	hair.r.swing	3
+set	kiro-08	hair.l.swing	-3
+set	kiro-08	hair.r.long	1.0
+set	kiro-08	hair.l.long	1.0
+set	kiro-08	hair.side.long	1.05
+set	kiro-08	hair.wave	7
+set	kiro-08	hair.wave.freq	15
+#
+# Skin tones and colors - each character has a unique palette
+#
+# colour	character	look	colour
+#
+# KIRO-01: Mina - Fair East Asian skin, brown eyes, mauve-pink lips
+colour	kiro-01	skin	#f4dcc8
+colour	kiro-01	nose	#f4dcc8
+colour	kiro-01	iris	#3a2820
+colour	kiro-01	lip	#c27878
+colour	kiro-01	shadow	#b8a8a0
+colour	kiro-01	liner	#2a1a18
+colour	kiro-01	blush	#d8a098
+colour	kiro-01	contour	#a08070
+colour	kiro-01	highlight	#f8ece4
+colour	kiro-01	hair	#1a1412
+colour	kiro-01	pearl	#e8b0c8
+#
+# KIRO-02: Yuna - Medium warm Asian skin, dark brown eyes, coral lips
+colour	kiro-02	skin	#e8c8a8
+colour	kiro-02	nose	#e8c8a8
+colour	kiro-02	iris	#2a1a14
+colour	kiro-02	lip	#c8706a
+colour	kiro-02	shadow	#a09890
+colour	kiro-02	liner	#201412
+colour	kiro-02	blush	#d09888
+colour	kiro-02	contour	#907060
+colour	kiro-02	highlight	#f4e4d8
+colour	kiro-02	hair	#2a1e1a
+colour	kiro-02	pearl	#d8a0b8
+#
+# KIRO-03: Adaeze - Deep mahogany skin, dark eyes, berry lips
+colour	kiro-03	skin	#8a5a40
+colour	kiro-03	nose	#8a5a40
+colour	kiro-03	iris	#1a1210
+colour	kiro-03	lip	#6a3030
+colour	kiro-03	shadow	#4a3830
+colour	kiro-03	liner	#0a0808
+colour	kiro-03	blush	#784040
+colour	kiro-03	contour	#5a3828
+colour	kiro-03	highlight	#b08060
+colour	kiro-03	hair	#0e0a08
+colour	kiro-03	pearl	#c88898
+#
+# KIRO-04: Amara - Rich brown skin, dark almond eyes, rose lips
+colour	kiro-04	skin	#a87050
+colour	kiro-04	nose	#a87050
+colour	kiro-04	iris	#1e1410
+colour	kiro-04	lip	#885050
+colour	kiro-04	shadow	#605048
+colour	kiro-04	liner	#0e0a08
+colour	kiro-04	blush	#8a5050
+colour	kiro-04	contour	#704838
+colour	kiro-04	highlight	#c89878
+colour	kiro-04	hair	#121010
+colour	kiro-04	pearl	#d090a0
+#
+# KIRO-05: Isla - Very fair Nordic skin, pale blue eyes, nude pink lips
+colour	kiro-05	skin	#f8e8dc
+colour	kiro-05	nose	#f8e4d8
+colour	kiro-05	iris	#6888a8
+colour	kiro-05	lip	#c89088
+colour	kiro-05	shadow	#c0b8b0
+colour	kiro-05	liner	#3a2a28
+colour	kiro-05	blush	#daa8a0
+colour	kiro-05	contour	#b09080
+colour	kiro-05	highlight	#fcf4ec
+colour	kiro-05	hair	#c8a870
+colour	kiro-05	pearl	#f0c0d0
+#
+# KIRO-06: Zara - Olive Mediterranean skin, dark brown eyes, mauve lips
+colour	kiro-06	skin	#d4b090
+colour	kiro-06	nose	#d4b090
+colour	kiro-06	iris	#2a1a12
+colour	kiro-06	lip	#9a5858
+colour	kiro-06	shadow	#8a7a70
+colour	kiro-06	liner	#181210
+colour	kiro-06	blush	#c08878
+colour	kiro-06	contour	#8a6858
+colour	kiro-06	highlight	#ecdcd0
+colour	kiro-06	hair	#181412
+colour	kiro-06	pearl	#d8a0b0
+#
+# KIRO-07: Freya - Fair cool skin, grey-green eyes, rosy lips
+colour	kiro-07	skin	#f0dcd0
+colour	kiro-07	nose	#f0dcd0
+colour	kiro-07	iris	#5a6858
+colour	kiro-07	lip	#b87070
+colour	kiro-07	shadow	#a8a0a8
+colour	kiro-07	liner	#2a2228
+colour	kiro-07	blush	#d0a098
+colour	kiro-07	contour	#988078
+colour	kiro-07	highlight	#f8f0e8
+colour	kiro-07	hair	#5a4840
+colour	kiro-07	pearl	#e0b0c0
+#
+# KIRO-08: Nia - Medium brown warm skin, brown eyes, peach lips
+colour	kiro-08	skin	#c09068
+colour	kiro-08	nose	#c09068
+colour	kiro-08	iris	#3a2818
+colour	kiro-08	lip	#a06058
+colour	kiro-08	shadow	#706058
+colour	kiro-08	liner	#141010
+colour	kiro-08	blush	#a07060
+colour	kiro-08	contour	#805848
+colour	kiro-08	highlight	#d8b898
+colour	kiro-08	hair	#201810
+colour	kiro-08	pearl	#d898a8
+#
+# Words - same as variant.tsv
+#
+# word	key	words
+word	name	Name
+word	after	After
+word	from	Made from
+word	hair	Hair
+word	iris	Iris
+word	height	Height
+word	wear	Wearing
+word	rig	Rig
+word	part	Parts
+word	joint	joints
+word	triangle	triangles
+word	unit.height	cm
+word	hat	Hat
+word	hat.yes	worn
+word	hat.no	none
+#
+# Common pose and what every character wears
+pose	tail.down	-60
+#
+# wear	folder	file
+wear	body	body
+wear	jewel	earring
+wear	clothing	dress
+wear	clothing	jacket
+wear	clothing	belt
+wear	clothing	necklace
+wear	clothing	shoe

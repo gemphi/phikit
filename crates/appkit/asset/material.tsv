@@ -34,3 +34,10 @@ lacquer	plain	#1f1d22	#1f1d22	0.16	0	1	0
 brass	brushed	#c49a4a	#c49a4a	0.32	1	6	0.15
 gilt	plain	#d8b35c	#d8b35c	0.24	1	1	0
 oak	wood	#c9a476	#b08d62	0.6	0	11	0.08
+# Colorful braided texture for couches (from the user's reference image,
+# 2026): alternating diagonal strands in vivid colours, as friendship
+# bracelets are woven.
+braid-rainbow	braid	#e84393	#00b894	0.75	0	18	1.3
+braid-sunset	braid	#fd79a8	#fdcb6e	0.75	0	18	1.3
+braid-ocean	braid	#0984e3	#00cec9	0.75	0	18	1.3
+braid-berry	braid	#6c5ce7	#e84393	0.75	0	18	1.3

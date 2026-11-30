@@ -28,6 +28,10 @@ def read():
         rows = rows + table.rows('kiro')  # the 8 kiro faces (diverse variants)
     if (table.DATA / 'kiro-v2.tsv').exists():
         rows = rows + table.rows('kiro-v2')  # the 8 kiro-v2 faces (more variants)
+    if (table.DATA / 'kiro-v3.tsv').exists():
+        rows = rows + table.rows('kiro-v3')  # the 8 kiro-v3 faces (edgy/short styles)
+    if (table.DATA / 'kiro-v4.tsv').exists():
+        rows = rows + table.rows('kiro-v4')  # the 8 kiro-v4 faces (global/editorial)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
@@ -162,3 +166,5 @@ def make():
     picture.grid_sheet([p for p in people if p['key'].startswith('phigal-')], source['work'], 'phigal.png', columns=8)
     picture.grid_sheet([p for p in people if p['key'].startswith('kiro-') and not p['key'].startswith('kiro-v')], source['work'], 'kiro.png', columns=4)
     picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v2-')], source['work'], 'kiro-v2.png', columns=4)
+    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v3-')], source['work'], 'kiro-v3.png', columns=4)
+    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v4-')], source['work'], 'kiro-v4.png', columns=4)

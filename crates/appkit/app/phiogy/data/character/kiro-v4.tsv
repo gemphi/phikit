@@ -1,0 +1,449 @@
+# Kiro Variants V4 - Final diverse faces completing the 32 total
+# Focus: Unique combinations, varied textures, editorial looks, global beauty
+#
+# character	key	name	hair	after
+character	kiro-v4-01	Daria	strand	Russian: angular slavic features, platinum blonde straight bob
+character	kiro-v4-02	Ama	tail	Ghanaian: radiant dark skin, sculptural bone structure, twisted updo
+character	kiro-v4-03	Hana	strand	Vietnamese: delicate features, soft layered cut with curtain bangs
+character	kiro-v4-04	Paloma	tail	Spanish flamenco: dramatic features, sleek center-parted chignon
+character	kiro-v4-05	Leilani	strand	Hawaiian: sun-kissed features, beachy long textured waves
+character	kiro-v4-06	Chandra	tail	Bangladeshi: refined features, dramatic side-swept long hair
+character	kiro-v4-07	Ezra	strand	Ethiopian-Israeli: striking mixed features, natural tight coils
+character	kiro-v4-08	Astrid	strand	Danish: porcelain features, ash blonde loose romantic waves
+#
+# hat	character
+hat	kiro-v4-01
+hat	kiro-v4-04
+hat	kiro-v4-06
+#
+# --- KIRO-V4-01: Daria - Russian ---
+set	kiro-v4-01	face.long	1.03
+set	kiro-v4-01	jaw.width	0.90
+set	kiro-v4-01	chin.width	0.92
+set	kiro-v4-01	chin.long	-1
+set	kiro-v4-01	cheek.width	0.96
+set	kiro-v4-01	cheek.full	4
+set	kiro-v4-01	ear.close	-3
+set	kiro-v4-01	eye.size	0.95
+set	kiro-v4-01	lid.top	5
+set	kiro-v4-01	lid.low	-4
+set	kiro-v4-01	eye.tilt	-3
+set	kiro-v4-01	eye.apart	0.5
+set	kiro-v4-01	brow.high	-5
+set	kiro-v4-01	brow.thin	0.52
+set	kiro-v4-01	brow.tilt	-4
+set	kiro-v4-01	nose.width	0.84
+set	kiro-v4-01	nose.long	1.0
+set	kiro-v4-01	nose.tip	0.84
+set	kiro-v4-01	mouth.width	0.92
+set	kiro-v4-01	lip.full	0.98
+set	kiro-v4-01	lip.bow	-0.6
+set	kiro-v4-01	mouth.corner	0.3
+set	kiro-v4-01	lip.bow.peak	0.5
+set	kiro-v4-01	lip.bow.dip	0.25
+set	kiro-v4-01	lip.bow.at	9.0
+set	kiro-v4-01	lip.top.full	0.92
+set	kiro-v4-01	lip.bottom.full	1.05
+# Platinum straight bob
+set	kiro-v4-01	hair.r.swing	0
+set	kiro-v4-01	hair.l.swing	0
+set	kiro-v4-01	hair.r.long	0.75
+set	kiro-v4-01	hair.l.long	0.75
+set	kiro-v4-01	hair.side.long	0.60
+set	kiro-v4-01	hair.wave	0
+set	kiro-v4-01	hair.wave.freq	14
+#
+# --- KIRO-V4-02: Ama - Ghanaian ---
+set	kiro-v4-02	face.long	1.04
+set	kiro-v4-02	jaw.width	1.0
+set	kiro-v4-02	chin.width	1.02
+set	kiro-v4-02	chin.long	-1.5
+set	kiro-v4-02	cheek.width	1.04
+set	kiro-v4-02	cheek.full	7
+set	kiro-v4-02	ear.close	-2
+set	kiro-v4-02	eye.size	0.92
+set	kiro-v4-02	lid.top	5
+set	kiro-v4-02	lid.low	-4
+set	kiro-v4-02	eye.tilt	-5
+set	kiro-v4-02	eye.apart	1.3
+set	kiro-v4-02	brow.high	-7
+set	kiro-v4-02	brow.thin	0.70
+set	kiro-v4-02	brow.tilt	0
+set	kiro-v4-02	nose.width	1.08
+set	kiro-v4-02	nose.long	0.96
+set	kiro-v4-02	nose.tip	1.06
+set	kiro-v4-02	mouth.width	1.04
+set	kiro-v4-02	lip.full	1.45
+set	kiro-v4-02	lip.bow	-0.15
+set	kiro-v4-02	mouth.corner	0.4
+set	kiro-v4-02	lip.bow.peak	0.65
+set	kiro-v4-02	lip.bow.dip	0.25
+set	kiro-v4-02	lip.bow.at	10.5
+set	kiro-v4-02	lip.top.full	1.1
+set	kiro-v4-02	lip.bottom.full	1.52
+# Twisted updo effect
+set	kiro-v4-02	hair.r.swing	-12
+set	kiro-v4-02	hair.l.swing	-12
+set	kiro-v4-02	hair.r.long	0.9
+set	kiro-v4-02	hair.l.long	0.9
+set	kiro-v4-02	hair.side.long	0.95
+set	kiro-v4-02	hair.wave	6
+set	kiro-v4-02	hair.wave.freq	22
+#
+# --- KIRO-V4-03: Hana - Vietnamese ---
+set	kiro-v4-03	face.long	0.97
+set	kiro-v4-03	jaw.width	0.86
+set	kiro-v4-03	chin.width	0.90
+set	kiro-v4-03	chin.long	2.0
+set	kiro-v4-03	cheek.width	0.94
+set	kiro-v4-03	cheek.full	4
+set	kiro-v4-03	ear.close	-4
+set	kiro-v4-03	eye.size	0.88
+set	kiro-v4-03	lid.top	12
+set	kiro-v4-03	lid.low	-10
+set	kiro-v4-03	eye.tilt	-2
+set	kiro-v4-03	eye.high	0.9
+set	kiro-v4-03	brow.high	-5
+set	kiro-v4-03	brow.thin	0.48
+set	kiro-v4-03	brow.tilt	-5
+set	kiro-v4-03	nose.width	0.78
+set	kiro-v4-03	nose.long	0.86
+set	kiro-v4-03	nose.tip	0.72
+set	kiro-v4-03	mouth.width	0.88
+set	kiro-v4-03	lip.full	1.10
+set	kiro-v4-03	lip.bow	-0.4
+set	kiro-v4-03	mouth.corner	0.6
+set	kiro-v4-03	lip.bow.peak	1.0
+set	kiro-v4-03	lip.bow.dip	0.5
+set	kiro-v4-03	lip.bow.at	8.5
+set	kiro-v4-03	lip.top.full	0.94
+set	kiro-v4-03	lip.bottom.full	1.18
+# Soft layered curtain bangs
+set	kiro-v4-03	hair.r.swing	10
+set	kiro-v4-03	hair.l.swing	10
+set	kiro-v4-03	hair.r.long	0.95
+set	kiro-v4-03	hair.l.long	0.95
+set	kiro-v4-03	hair.side.long	1.05
+set	kiro-v4-03	hair.wave	3
+set	kiro-v4-03	hair.wave.freq	15
+#
+# --- KIRO-V4-04: Paloma - Spanish ---
+set	kiro-v4-04	face.long	1.02
+set	kiro-v4-04	jaw.width	0.95
+set	kiro-v4-04	chin.width	0.97
+set	kiro-v4-04	chin.long	-1.5
+set	kiro-v4-04	chin.out	1.5
+set	kiro-v4-04	cheek.width	1.0
+set	kiro-v4-04	cheek.full	5
+set	kiro-v4-04	ear.close	-3
+set	kiro-v4-04	eye.size	1.0
+set	kiro-v4-04	lid.top	4
+set	kiro-v4-04	lid.low	-3
+set	kiro-v4-04	eye.tilt	-5
+set	kiro-v4-04	brow.high	-7
+set	kiro-v4-04	brow.thin	0.78
+set	kiro-v4-04	brow.tilt	2
+set	kiro-v4-04	nose.width	0.90
+set	kiro-v4-04	nose.long	1.02
+set	kiro-v4-04	nose.out	2.5
+set	kiro-v4-04	nose.tip	0.92
+set	kiro-v4-04	mouth.width	0.97
+set	kiro-v4-04	lip.full	1.22
+set	kiro-v4-04	lip.bow	-0.4
+set	kiro-v4-04	mouth.corner	0.3
+set	kiro-v4-04	lip.bow.peak	1.0
+set	kiro-v4-04	lip.bow.dip	0.5
+set	kiro-v4-04	lip.bow.at	8.5
+set	kiro-v4-04	lip.top.full	1.0
+set	kiro-v4-04	lip.bottom.full	1.28
+# Sleek center-parted chignon
+set	kiro-v4-04	hair.r.swing	0
+set	kiro-v4-04	hair.l.swing	0
+set	kiro-v4-04	hair.r.long	1.1
+set	kiro-v4-04	hair.l.long	1.1
+set	kiro-v4-04	hair.side.long	1.15
+set	kiro-v4-04	hair.wave	0
+set	kiro-v4-04	hair.wave.freq	14
+#
+# --- KIRO-V4-05: Leilani - Hawaiian ---
+set	kiro-v4-05	face.long	1.0
+set	kiro-v4-05	jaw.width	0.98
+set	kiro-v4-05	chin.width	1.0
+set	kiro-v4-05	chin.long	0
+set	kiro-v4-05	cheek.width	1.02
+set	kiro-v4-05	cheek.full	5
+set	kiro-v4-05	ear.close	-2.5
+set	kiro-v4-05	eye.size	0.96
+set	kiro-v4-05	lid.top	6
+set	kiro-v4-05	lid.low	-5
+set	kiro-v4-05	eye.tilt	-3
+set	kiro-v4-05	eye.apart	0.7
+set	kiro-v4-05	brow.high	-6
+set	kiro-v4-05	brow.thin	0.62
+set	kiro-v4-05	brow.tilt	-2
+set	kiro-v4-05	nose.width	0.95
+set	kiro-v4-05	nose.long	0.95
+set	kiro-v4-05	nose.tip	0.92
+set	kiro-v4-05	mouth.width	1.0
+set	kiro-v4-05	lip.full	1.28
+set	kiro-v4-05	lip.bow	-0.3
+set	kiro-v4-05	mouth.corner	0.5
+set	kiro-v4-05	lip.bow.peak	0.9
+set	kiro-v4-05	lip.bow.dip	0.4
+set	kiro-v4-05	lip.bow.at	9.5
+set	kiro-v4-05	lip.top.full	1.02
+set	kiro-v4-05	lip.bottom.full	1.32
+# Beachy long textured waves
+set	kiro-v4-05	hair.r.swing	4
+set	kiro-v4-05	hair.l.swing	-4
+set	kiro-v4-05	hair.r.long	1.2
+set	kiro-v4-05	hair.l.long	1.2
+set	kiro-v4-05	hair.side.long	1.25
+set	kiro-v4-05	hair.wave	8
+set	kiro-v4-05	hair.wave.freq	13
+#
+# --- KIRO-V4-06: Chandra - Bangladeshi ---
+set	kiro-v4-06	face.long	1.03
+set	kiro-v4-06	jaw.width	0.92
+set	kiro-v4-06	chin.width	0.94
+set	kiro-v4-06	chin.long	-1
+set	kiro-v4-06	cheek.width	0.98
+set	kiro-v4-06	cheek.full	4
+set	kiro-v4-06	ear.close	-3
+set	kiro-v4-06	eye.size	0.96
+set	kiro-v4-06	lid.top	7
+set	kiro-v4-06	lid.low	-5
+set	kiro-v4-06	eye.tilt	-5
+set	kiro-v4-06	eye.apart	0.5
+set	kiro-v4-06	brow.high	-8
+set	kiro-v4-06	brow.thin	0.74
+set	kiro-v4-06	brow.tilt	1
+set	kiro-v4-06	nose.width	0.88
+set	kiro-v4-06	nose.long	0.98
+set	kiro-v4-06	nose.tip	0.86
+set	kiro-v4-06	nose.out	1.5
+set	kiro-v4-06	mouth.width	0.94
+set	kiro-v4-06	lip.full	1.16
+set	kiro-v4-06	lip.bow	-0.5
+set	kiro-v4-06	mouth.corner	0.3
+set	kiro-v4-06	lip.bow.peak	1.2
+set	kiro-v4-06	lip.bow.dip	0.7
+set	kiro-v4-06	lip.bow.at	7.5
+set	kiro-v4-06	lip.top.full	1.0
+set	kiro-v4-06	lip.bottom.full	1.2
+# Dramatic side-swept long
+set	kiro-v4-06	hair.r.swing	-6
+set	kiro-v4-06	hair.l.swing	18
+set	kiro-v4-06	hair.r.long	1.0
+set	kiro-v4-06	hair.l.long	1.2
+set	kiro-v4-06	hair.side.long	1.15
+set	kiro-v4-06	hair.wave	2
+set	kiro-v4-06	hair.wave.freq	14
+#
+# --- KIRO-V4-07: Ezra - Ethiopian-Israeli ---
+set	kiro-v4-07	face.long	1.05
+set	kiro-v4-07	jaw.width	0.96
+set	kiro-v4-07	chin.width	0.98
+set	kiro-v4-07	chin.long	-2
+set	kiro-v4-07	cheek.width	1.0
+set	kiro-v4-07	cheek.full	5
+set	kiro-v4-07	ear.close	-2.5
+set	kiro-v4-07	eye.size	0.94
+set	kiro-v4-07	lid.top	6
+set	kiro-v4-07	lid.low	-5
+set	kiro-v4-07	eye.tilt	-5
+set	kiro-v4-07	eye.apart	1.0
+set	kiro-v4-07	brow.high	-7
+set	kiro-v4-07	brow.thin	0.66
+set	kiro-v4-07	brow.tilt	-1
+set	kiro-v4-07	nose.width	0.98
+set	kiro-v4-07	nose.long	1.0
+set	kiro-v4-07	nose.tip	0.95
+set	kiro-v4-07	nose.out	1.2
+set	kiro-v4-07	mouth.width	1.0
+set	kiro-v4-07	lip.full	1.32
+set	kiro-v4-07	lip.bow	-0.25
+set	kiro-v4-07	mouth.corner	0.4
+set	kiro-v4-07	lip.bow.peak	0.85
+set	kiro-v4-07	lip.bow.dip	0.35
+set	kiro-v4-07	lip.bow.at	9.5
+set	kiro-v4-07	lip.top.full	1.05
+set	kiro-v4-07	lip.bottom.full	1.38
+# Natural tight coils
+set	kiro-v4-07	hair.r.swing	2
+set	kiro-v4-07	hair.l.swing	2
+set	kiro-v4-07	hair.r.long	0.75
+set	kiro-v4-07	hair.l.long	0.75
+set	kiro-v4-07	hair.side.long	0.65
+set	kiro-v4-07	hair.wave	11
+set	kiro-v4-07	hair.wave.freq	26
+#
+# --- KIRO-V4-08: Astrid - Danish ---
+set	kiro-v4-08	face.long	1.01
+set	kiro-v4-08	jaw.width	0.93
+set	kiro-v4-08	chin.width	0.95
+set	kiro-v4-08	chin.long	0
+set	kiro-v4-08	cheek.width	0.98
+set	kiro-v4-08	cheek.full	3
+set	kiro-v4-08	ear.close	-3
+set	kiro-v4-08	eye.size	0.98
+set	kiro-v4-08	eye.open	1.1
+set	kiro-v4-08	lid.top	4
+set	kiro-v4-08	lid.low	-3
+set	kiro-v4-08	eye.tilt	-2
+set	kiro-v4-08	eye.apart	0.4
+set	kiro-v4-08	brow.high	-5
+set	kiro-v4-08	brow.thin	0.54
+set	kiro-v4-08	brow.tilt	-3
+set	kiro-v4-08	nose.width	0.86
+set	kiro-v4-08	nose.long	0.96
+set	kiro-v4-08	nose.tip	0.84
+set	kiro-v4-08	mouth.width	0.95
+set	kiro-v4-08	lip.full	1.0
+set	kiro-v4-08	lip.bow	-0.55
+set	kiro-v4-08	mouth.corner	0.4
+set	kiro-v4-08	lip.bow.peak	0.65
+set	kiro-v4-08	lip.bow.dip	0.35
+set	kiro-v4-08	lip.bow.at	8.5
+set	kiro-v4-08	lip.top.full	0.95
+set	kiro-v4-08	lip.bottom.full	1.08
+# Ash blonde loose romantic waves
+set	kiro-v4-08	hair.r.swing	-3
+set	kiro-v4-08	hair.l.swing	6
+set	kiro-v4-08	hair.r.long	1.1
+set	kiro-v4-08	hair.l.long	1.15
+set	kiro-v4-08	hair.side.long	1.1
+set	kiro-v4-08	hair.wave	7
+set	kiro-v4-08	hair.wave.freq	12
+#
+# Colors - V4 palette
+#
+# KIRO-V4-01: Daria - Very fair cool Russian
+colour	kiro-v4-01	skin	#f8ece0
+colour	kiro-v4-01	nose	#f8e8dc
+colour	kiro-v4-01	iris	#6080a0
+colour	kiro-v4-01	lip	#c88888
+colour	kiro-v4-01	shadow	#c0b8b0
+colour	kiro-v4-01	liner	#3a2a28
+colour	kiro-v4-01	blush	#daa8a0
+colour	kiro-v4-01	contour	#b09080
+colour	kiro-v4-01	highlight	#fcf4ec
+colour	kiro-v4-01	hair	#e0d8c8
+colour	kiro-v4-01	pearl	#f0c0d0
+#
+# KIRO-V4-02: Ama - Rich dark Ghanaian
+colour	kiro-v4-02	skin	#5a3828
+colour	kiro-v4-02	nose	#5a3828
+colour	kiro-v4-02	iris	#141010
+colour	kiro-v4-02	lip	#422020
+colour	kiro-v4-02	shadow	#322420
+colour	kiro-v4-02	liner	#060404
+colour	kiro-v4-02	blush	#4a2c28
+colour	kiro-v4-02	contour	#3a2018
+colour	kiro-v4-02	highlight	#785040
+colour	kiro-v4-02	hair	#0a0808
+colour	kiro-v4-02	pearl	#a87080
+#
+# KIRO-V4-03: Hana - Fair warm Vietnamese
+colour	kiro-v4-03	skin	#f0d8c4
+colour	kiro-v4-03	nose	#f0d8c4
+colour	kiro-v4-03	iris	#2e2018
+colour	kiro-v4-03	lip	#c07878
+colour	kiro-v4-03	shadow	#b0a090
+colour	kiro-v4-03	liner	#241a16
+colour	kiro-v4-03	blush	#d4a098
+colour	kiro-v4-03	contour	#9a8070
+colour	kiro-v4-03	highlight	#f8ece0
+colour	kiro-v4-03	hair	#1a1412
+colour	kiro-v4-03	pearl	#e4b0c0
+#
+# KIRO-V4-04: Paloma - Warm olive Spanish
+colour	kiro-v4-04	skin	#d4b090
+colour	kiro-v4-04	nose	#d4b090
+colour	kiro-v4-04	iris	#2a1a12
+colour	kiro-v4-04	lip	#9a5858
+colour	kiro-v4-04	shadow	#8a7a70
+colour	kiro-v4-04	liner	#181210
+colour	kiro-v4-04	blush	#c08878
+colour	kiro-v4-04	contour	#8a6858
+colour	kiro-v4-04	highlight	#ecdcd0
+colour	kiro-v4-04	hair	#141010
+colour	kiro-v4-04	pearl	#d8a0b0
+#
+# KIRO-V4-05: Leilani - Golden tan Hawaiian
+colour	kiro-v4-05	skin	#d0a078
+colour	kiro-v4-05	nose	#d0a078
+colour	kiro-v4-05	iris	#4a3828
+colour	kiro-v4-05	lip	#a86060
+colour	kiro-v4-05	shadow	#8a7060
+colour	kiro-v4-05	liner	#1a1412
+colour	kiro-v4-05	blush	#b87868
+colour	kiro-v4-05	contour	#9a6858
+colour	kiro-v4-05	highlight	#e8c8a8
+colour	kiro-v4-05	hair	#2a1e18
+colour	kiro-v4-05	pearl	#e0a0b0
+#
+# KIRO-V4-06: Chandra - Golden brown Bangladeshi
+colour	kiro-v4-06	skin	#c49068
+colour	kiro-v4-06	nose	#c49068
+colour	kiro-v4-06	iris	#2a1810
+colour	kiro-v4-06	lip	#9a5050
+colour	kiro-v4-06	shadow	#786050
+colour	kiro-v4-06	liner	#121010
+colour	kiro-v4-06	blush	#a06858
+colour	kiro-v4-06	contour	#8a5848
+colour	kiro-v4-06	highlight	#dab898
+colour	kiro-v4-06	hair	#121010
+colour	kiro-v4-06	pearl	#d898a8
+#
+# KIRO-V4-07: Ezra - Medium brown Ethiopian-Israeli
+colour	kiro-v4-07	skin	#9a6848
+colour	kiro-v4-07	nose	#9a6848
+colour	kiro-v4-07	iris	#241810
+colour	kiro-v4-07	lip	#703838
+colour	kiro-v4-07	shadow	#584840
+colour	kiro-v4-07	liner	#0c0a08
+colour	kiro-v4-07	blush	#785048
+colour	kiro-v4-07	contour	#684038
+colour	kiro-v4-07	highlight	#b88868
+colour	kiro-v4-07	hair	#0e0a08
+colour	kiro-v4-07	pearl	#c88898
+#
+# KIRO-V4-08: Astrid - Fair cool Danish
+colour	kiro-v4-08	skin	#f6ece0
+colour	kiro-v4-08	nose	#f4e8dc
+colour	kiro-v4-08	iris	#5a7898
+colour	kiro-v4-08	lip	#c89090
+colour	kiro-v4-08	shadow	#c0b8b0
+colour	kiro-v4-08	liner	#3a2a28
+colour	kiro-v4-08	blush	#d8a8a0
+colour	kiro-v4-08	contour	#b09080
+colour	kiro-v4-08	highlight	#fcf4ec
+colour	kiro-v4-08	hair	#c0a880
+colour	kiro-v4-08	pearl	#f0c8d8
+#
+# Common
+pose	tail.down	-60
+wear	body	body
+wear	jewel	earring
+wear	clothing	dress
+wear	clothing	jacket
+wear	clothing	belt
+wear	clothing	necklace
+wear	clothing	shoe
+#
+word	name	Name
+word	after	After
+word	from	Made from
+word	hair	Hair
+word	iris	Iris
+word	height	Height
+word	wear	Wearing
+word	rig	Rig
+word	part	Parts
+word	joint	joints
+word	triangle	triangles
+word	unit.height	cm
+word	hat	Hat
+word	hat.yes	worn
+word	hat.no	none

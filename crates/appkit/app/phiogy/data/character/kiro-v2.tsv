@@ -1,0 +1,440 @@
+# Kiro Variants V2 - More diverse faces with different styling
+# Focus: Different hair waves, skin undertones, eye shapes
+#
+# character	key	name	hair	after
+character	kiro-v2-01	Suki	strand	Japanese idol: round soft face, large bright eyes, short bob with bangs effect
+character	kiro-v2-02	Thandie	tail	South African: strong cheekbones, defined features, sleek pulled-back hair
+character	kiro-v2-03	Priya	strand	Indian beauty: almond eyes, defined brows, long flowing waves
+character	kiro-v2-04	Lucia	tail	Brazilian: mixed features, warm golden skin, beachy texture
+character	kiro-v2-05	Mei	strand	Chinese elegance: refined oval face, calm expression, center-parted sleek
+character	kiro-v2-06	Fatima	tail	Moroccan: strong nose, expressive eyes, dark dramatic hair
+character	kiro-v2-07	Ingrid	strand	Swedish: angular features, pale coloring, platinum waves
+character	kiro-v2-08	Keisha	strand	African American: warm undertones, full features, defined curls
+#
+# hat	character
+hat	kiro-v2-01
+hat	kiro-v2-04
+hat	kiro-v2-07
+#
+# --- KIRO-V2-01: Suki - Japanese idol ---
+set	kiro-v2-01	face.long	0.94
+set	kiro-v2-01	jaw.width	0.86
+set	kiro-v2-01	chin.width	0.90
+set	kiro-v2-01	chin.long	2.5
+set	kiro-v2-01	cheek.width	0.94
+set	kiro-v2-01	cheek.full	6
+set	kiro-v2-01	ear.close	-4
+set	kiro-v2-01	eye.size	1.02
+set	kiro-v2-01	eye.open	1.15
+set	kiro-v2-01	lid.top	8
+set	kiro-v2-01	lid.low	-6
+set	kiro-v2-01	eye.tilt	-2
+set	kiro-v2-01	eye.high	1.5
+set	kiro-v2-01	brow.high	-5
+set	kiro-v2-01	brow.thin	0.48
+set	kiro-v2-01	brow.tilt	-5
+set	kiro-v2-01	nose.width	0.76
+set	kiro-v2-01	nose.long	0.84
+set	kiro-v2-01	nose.tip	0.70
+set	kiro-v2-01	mouth.width	0.86
+set	kiro-v2-01	lip.full	1.05
+set	kiro-v2-01	lip.bow	-0.3
+set	kiro-v2-01	mouth.corner	0.6
+set	kiro-v2-01	lip.bow.peak	0.8
+set	kiro-v2-01	lip.bow.dip	0.4
+set	kiro-v2-01	lip.bow.at	9.0
+set	kiro-v2-01	lip.top.full	0.92
+set	kiro-v2-01	lip.bottom.full	1.1
+set	kiro-v2-01	hair.r.swing	4
+set	kiro-v2-01	hair.l.swing	4
+set	kiro-v2-01	hair.r.long	0.70
+set	kiro-v2-01	hair.l.long	0.70
+set	kiro-v2-01	hair.side.long	0.55
+set	kiro-v2-01	hair.wave	2
+set	kiro-v2-01	hair.wave.freq	16
+#
+# --- KIRO-V2-02: Thandie - South African ---
+set	kiro-v2-02	face.long	1.04
+set	kiro-v2-02	jaw.width	0.96
+set	kiro-v2-02	chin.width	0.94
+set	kiro-v2-02	chin.long	-2
+set	kiro-v2-02	cheek.width	1.02
+set	kiro-v2-02	cheek.full	7
+set	kiro-v2-02	ear.close	-2
+set	kiro-v2-02	eye.size	0.92
+set	kiro-v2-02	lid.top	6
+set	kiro-v2-02	lid.low	-5
+set	kiro-v2-02	eye.tilt	-5
+set	kiro-v2-02	eye.apart	1.2
+set	kiro-v2-02	brow.high	-7
+set	kiro-v2-02	brow.thin	0.65
+set	kiro-v2-02	brow.tilt	-1
+set	kiro-v2-02	nose.width	1.02
+set	kiro-v2-02	nose.long	0.96
+set	kiro-v2-02	nose.tip	1.0
+set	kiro-v2-02	mouth.width	1.02
+set	kiro-v2-02	lip.full	1.38
+set	kiro-v2-02	lip.bow	-0.2
+set	kiro-v2-02	mouth.corner	0.4
+set	kiro-v2-02	lip.bow.peak	0.7
+set	kiro-v2-02	lip.bow.dip	0.3
+set	kiro-v2-02	lip.bow.at	10.5
+set	kiro-v2-02	lip.top.full	1.08
+set	kiro-v2-02	lip.bottom.full	1.42
+set	kiro-v2-02	hair.r.swing	-12
+set	kiro-v2-02	hair.l.swing	-12
+set	kiro-v2-02	hair.r.long	1.1
+set	kiro-v2-02	hair.l.long	1.1
+set	kiro-v2-02	hair.side.long	1.15
+set	kiro-v2-02	hair.wave	0
+set	kiro-v2-02	hair.wave.freq	14
+#
+# --- KIRO-V2-03: Priya - Indian beauty ---
+set	kiro-v2-03	face.long	1.03
+set	kiro-v2-03	jaw.width	0.93
+set	kiro-v2-03	chin.width	0.95
+set	kiro-v2-03	chin.long	-1
+set	kiro-v2-03	cheek.width	0.98
+set	kiro-v2-03	cheek.full	4
+set	kiro-v2-03	ear.close	-3
+set	kiro-v2-03	eye.size	0.96
+set	kiro-v2-03	lid.top	7
+set	kiro-v2-03	lid.low	-5
+set	kiro-v2-03	eye.tilt	-6
+set	kiro-v2-03	eye.apart	0.5
+set	kiro-v2-03	brow.high	-8
+set	kiro-v2-03	brow.thin	0.72
+set	kiro-v2-03	brow.tilt	1
+set	kiro-v2-03	nose.width	0.90
+set	kiro-v2-03	nose.long	1.0
+set	kiro-v2-03	nose.tip	0.88
+set	kiro-v2-03	nose.out	1.2
+set	kiro-v2-03	mouth.width	0.94
+set	kiro-v2-03	lip.full	1.18
+set	kiro-v2-03	lip.bow	-0.5
+set	kiro-v2-03	mouth.corner	0.3
+set	kiro-v2-03	lip.bow.peak	1.2
+set	kiro-v2-03	lip.bow.dip	0.7
+set	kiro-v2-03	lip.bow.at	7.5
+set	kiro-v2-03	lip.top.full	1.0
+set	kiro-v2-03	lip.bottom.full	1.22
+set	kiro-v2-03	hair.r.swing	0
+set	kiro-v2-03	hair.l.swing	0
+set	kiro-v2-03	hair.r.long	1.25
+set	kiro-v2-03	hair.l.long	1.25
+set	kiro-v2-03	hair.side.long	1.3
+set	kiro-v2-03	hair.wave	5
+set	kiro-v2-03	hair.wave.freq	12
+#
+# --- KIRO-V2-04: Lucia - Brazilian ---
+set	kiro-v2-04	face.long	0.99
+set	kiro-v2-04	jaw.width	0.97
+set	kiro-v2-04	chin.width	0.98
+set	kiro-v2-04	chin.long	0.5
+set	kiro-v2-04	cheek.width	1.0
+set	kiro-v2-04	cheek.full	5
+set	kiro-v2-04	ear.close	-2.5
+set	kiro-v2-04	eye.size	0.96
+set	kiro-v2-04	lid.top	5
+set	kiro-v2-04	lid.low	-4
+set	kiro-v2-04	eye.tilt	-4
+set	kiro-v2-04	eye.apart	0.8
+set	kiro-v2-04	brow.high	-6
+set	kiro-v2-04	brow.thin	0.60
+set	kiro-v2-04	brow.tilt	-2
+set	kiro-v2-04	nose.width	0.94
+set	kiro-v2-04	nose.long	0.95
+set	kiro-v2-04	nose.tip	0.92
+set	kiro-v2-04	mouth.width	1.0
+set	kiro-v2-04	lip.full	1.28
+set	kiro-v2-04	lip.bow	-0.3
+set	kiro-v2-04	mouth.corner	0.5
+set	kiro-v2-04	lip.bow.peak	0.9
+set	kiro-v2-04	lip.bow.dip	0.4
+set	kiro-v2-04	lip.bow.at	9.0
+set	kiro-v2-04	lip.top.full	1.02
+set	kiro-v2-04	lip.bottom.full	1.32
+set	kiro-v2-04	hair.r.swing	6
+set	kiro-v2-04	hair.l.swing	-6
+set	kiro-v2-04	hair.r.long	1.1
+set	kiro-v2-04	hair.l.long	1.1
+set	kiro-v2-04	hair.side.long	1.1
+set	kiro-v2-04	hair.wave	7
+set	kiro-v2-04	hair.wave.freq	14
+#
+# --- KIRO-V2-05: Mei - Chinese elegance ---
+set	kiro-v2-05	face.long	1.01
+set	kiro-v2-05	jaw.width	0.88
+set	kiro-v2-05	chin.width	0.91
+set	kiro-v2-05	chin.long	1.0
+set	kiro-v2-05	cheek.width	0.95
+set	kiro-v2-05	cheek.full	4
+set	kiro-v2-05	ear.close	-4
+set	kiro-v2-05	eye.size	0.88
+set	kiro-v2-05	lid.top	13
+set	kiro-v2-05	lid.low	-11
+set	kiro-v2-05	eye.tilt	-2
+set	kiro-v2-05	eye.high	0.8
+set	kiro-v2-05	brow.high	-5
+set	kiro-v2-05	brow.thin	0.50
+set	kiro-v2-05	brow.tilt	-4
+set	kiro-v2-05	nose.width	0.78
+set	kiro-v2-05	nose.long	0.88
+set	kiro-v2-05	nose.tip	0.74
+set	kiro-v2-05	mouth.width	0.88
+set	kiro-v2-05	lip.full	1.08
+set	kiro-v2-05	lip.bow	-0.4
+set	kiro-v2-05	mouth.corner	0.4
+set	kiro-v2-05	lip.bow.peak	1.0
+set	kiro-v2-05	lip.bow.dip	0.5
+set	kiro-v2-05	lip.bow.at	8.5
+set	kiro-v2-05	lip.top.full	0.95
+set	kiro-v2-05	lip.bottom.full	1.15
+set	kiro-v2-05	hair.r.swing	0
+set	kiro-v2-05	hair.l.swing	0
+set	kiro-v2-05	hair.r.long	1.15
+set	kiro-v2-05	hair.l.long	1.15
+set	kiro-v2-05	hair.side.long	1.2
+set	kiro-v2-05	hair.wave	0
+set	kiro-v2-05	hair.wave.freq	14
+#
+# --- KIRO-V2-06: Fatima - Moroccan ---
+set	kiro-v2-06	face.long	1.02
+set	kiro-v2-06	jaw.width	0.94
+set	kiro-v2-06	chin.width	0.96
+set	kiro-v2-06	chin.long	-1.5
+set	kiro-v2-06	chin.out	1.2
+set	kiro-v2-06	cheek.width	0.99
+set	kiro-v2-06	cheek.full	5
+set	kiro-v2-06	ear.close	-3
+set	kiro-v2-06	eye.size	1.0
+set	kiro-v2-06	lid.top	4
+set	kiro-v2-06	lid.low	-3
+set	kiro-v2-06	eye.tilt	-5
+set	kiro-v2-06	brow.high	-6
+set	kiro-v2-06	brow.thin	0.78
+set	kiro-v2-06	brow.tilt	2
+set	kiro-v2-06	nose.width	0.92
+set	kiro-v2-06	nose.long	1.04
+set	kiro-v2-06	nose.out	2.5
+set	kiro-v2-06	nose.tip	0.94
+set	kiro-v2-06	mouth.width	0.96
+set	kiro-v2-06	lip.full	1.20
+set	kiro-v2-06	lip.bow	-0.4
+set	kiro-v2-06	mouth.corner	0.2
+set	kiro-v2-06	lip.bow.peak	1.1
+set	kiro-v2-06	lip.bow.dip	0.6
+set	kiro-v2-06	lip.bow.at	8.0
+set	kiro-v2-06	lip.top.full	1.0
+set	kiro-v2-06	lip.bottom.full	1.25
+set	kiro-v2-06	hair.r.swing	-10
+set	kiro-v2-06	hair.l.swing	-10
+set	kiro-v2-06	hair.r.long	1.2
+set	kiro-v2-06	hair.l.long	1.2
+set	kiro-v2-06	hair.side.long	1.25
+set	kiro-v2-06	hair.wave	0
+set	kiro-v2-06	hair.wave.freq	14
+#
+# --- KIRO-V2-07: Ingrid - Swedish ---
+set	kiro-v2-07	face.long	1.02
+set	kiro-v2-07	jaw.width	0.94
+set	kiro-v2-07	chin.width	0.96
+set	kiro-v2-07	chin.long	-1
+set	kiro-v2-07	cheek.width	0.98
+set	kiro-v2-07	cheek.full	3
+set	kiro-v2-07	ear.close	-3
+set	kiro-v2-07	eye.size	0.96
+set	kiro-v2-07	lid.top	5
+set	kiro-v2-07	lid.low	-4
+set	kiro-v2-07	eye.tilt	-3
+set	kiro-v2-07	eye.apart	0.4
+set	kiro-v2-07	brow.high	-5
+set	kiro-v2-07	brow.thin	0.52
+set	kiro-v2-07	brow.tilt	-4
+set	kiro-v2-07	nose.width	0.84
+set	kiro-v2-07	nose.long	0.98
+set	kiro-v2-07	nose.tip	0.84
+set	kiro-v2-07	mouth.width	0.94
+set	kiro-v2-07	lip.full	0.98
+set	kiro-v2-07	lip.bow	-0.6
+set	kiro-v2-07	mouth.corner	0.3
+set	kiro-v2-07	lip.bow.peak	0.5
+set	kiro-v2-07	lip.bow.dip	0.25
+set	kiro-v2-07	lip.bow.at	9.0
+set	kiro-v2-07	lip.top.full	0.94
+set	kiro-v2-07	lip.bottom.full	1.05
+set	kiro-v2-07	hair.r.swing	-3
+set	kiro-v2-07	hair.l.swing	10
+set	kiro-v2-07	hair.r.long	1.0
+set	kiro-v2-07	hair.l.long	1.05
+set	kiro-v2-07	hair.side.long	1.05
+set	kiro-v2-07	hair.wave	6
+set	kiro-v2-07	hair.wave.freq	13
+#
+# --- KIRO-V2-08: Keisha - African American ---
+set	kiro-v2-08	face.long	1.0
+set	kiro-v2-08	jaw.width	1.0
+set	kiro-v2-08	chin.width	1.02
+set	kiro-v2-08	chin.long	0
+set	kiro-v2-08	cheek.width	1.02
+set	kiro-v2-08	cheek.full	5
+set	kiro-v2-08	ear.close	-2
+set	kiro-v2-08	eye.size	0.95
+set	kiro-v2-08	lid.top	5
+set	kiro-v2-08	lid.low	-4
+set	kiro-v2-08	eye.tilt	-4
+set	kiro-v2-08	eye.apart	1.0
+set	kiro-v2-08	brow.high	-6
+set	kiro-v2-08	brow.thin	0.65
+set	kiro-v2-08	brow.tilt	-1
+set	kiro-v2-08	nose.width	1.04
+set	kiro-v2-08	nose.long	0.96
+set	kiro-v2-08	nose.tip	1.02
+set	kiro-v2-08	mouth.width	1.02
+set	kiro-v2-08	lip.full	1.40
+set	kiro-v2-08	lip.bow	-0.2
+set	kiro-v2-08	mouth.corner	0.5
+set	kiro-v2-08	lip.bow.peak	0.8
+set	kiro-v2-08	lip.bow.dip	0.3
+set	kiro-v2-08	lip.bow.at	10.0
+set	kiro-v2-08	lip.top.full	1.08
+set	kiro-v2-08	lip.bottom.full	1.45
+set	kiro-v2-08	hair.r.swing	2
+set	kiro-v2-08	hair.l.swing	2
+set	kiro-v2-08	hair.r.long	0.85
+set	kiro-v2-08	hair.l.long	0.85
+set	kiro-v2-08	hair.side.long	0.75
+set	kiro-v2-08	hair.wave	10
+set	kiro-v2-08	hair.wave.freq	20
+#
+# Colors - V2 palette
+#
+# KIRO-V2-01: Suki - Fair warm Japanese skin
+colour	kiro-v2-01	skin	#f6e0cc
+colour	kiro-v2-01	nose	#f6e0cc
+colour	kiro-v2-01	iris	#3a2a1e
+colour	kiro-v2-01	lip	#d08080
+colour	kiro-v2-01	shadow	#c0b0a8
+colour	kiro-v2-01	liner	#2a1a16
+colour	kiro-v2-01	blush	#e0a8a0
+colour	kiro-v2-01	contour	#b09080
+colour	kiro-v2-01	highlight	#faf0e8
+colour	kiro-v2-01	hair	#1e1614
+colour	kiro-v2-01	pearl	#f0b8d0
+#
+# KIRO-V2-02: Thandie - Deep espresso skin
+colour	kiro-v2-02	skin	#6a4030
+colour	kiro-v2-02	nose	#6a4030
+colour	kiro-v2-02	iris	#181210
+colour	kiro-v2-02	lip	#582828
+colour	kiro-v2-02	shadow	#3a2820
+colour	kiro-v2-02	liner	#080606
+colour	kiro-v2-02	blush	#604038
+colour	kiro-v2-02	contour	#4a3028
+colour	kiro-v2-02	highlight	#987058
+colour	kiro-v2-02	hair	#0c0808
+colour	kiro-v2-02	pearl	#b87888
+#
+# KIRO-V2-03: Priya - Golden brown Indian skin
+colour	kiro-v2-03	skin	#c89870
+colour	kiro-v2-03	nose	#c89870
+colour	kiro-v2-03	iris	#2a1810
+colour	kiro-v2-03	lip	#984848
+colour	kiro-v2-03	shadow	#786050
+colour	kiro-v2-03	liner	#121010
+colour	kiro-v2-03	blush	#a06858
+colour	kiro-v2-03	contour	#8a5848
+colour	kiro-v2-03	highlight	#dab898
+colour	kiro-v2-03	hair	#141010
+colour	kiro-v2-03	pearl	#d898a8
+#
+# KIRO-V2-04: Lucia - Golden caramel Brazilian
+colour	kiro-v2-04	skin	#d4a878
+colour	kiro-v2-04	nose	#d4a878
+colour	kiro-v2-04	iris	#4a3020
+colour	kiro-v2-04	lip	#a86058
+colour	kiro-v2-04	shadow	#8a7060
+colour	kiro-v2-04	liner	#1a1412
+colour	kiro-v2-04	blush	#b87868
+colour	kiro-v2-04	contour	#9a6858
+colour	kiro-v2-04	highlight	#e8c8a8
+colour	kiro-v2-04	hair	#3a2820
+colour	kiro-v2-04	pearl	#e0a0b0
+#
+# KIRO-V2-05: Mei - Light warm Chinese
+colour	kiro-v2-05	skin	#f2d8c0
+colour	kiro-v2-05	nose	#f2d8c0
+colour	kiro-v2-05	iris	#2e2018
+colour	kiro-v2-05	lip	#c07878
+colour	kiro-v2-05	shadow	#b8a898
+colour	kiro-v2-05	liner	#241a16
+colour	kiro-v2-05	blush	#d8a098
+colour	kiro-v2-05	contour	#a08070
+colour	kiro-v2-05	highlight	#f8ece0
+colour	kiro-v2-05	hair	#161210
+colour	kiro-v2-05	pearl	#e8b0c0
+#
+# KIRO-V2-06: Fatima - Warm olive Moroccan
+colour	kiro-v2-06	skin	#c8a080
+colour	kiro-v2-06	nose	#c8a080
+colour	kiro-v2-06	iris	#2a1a10
+colour	kiro-v2-06	lip	#8a4848
+colour	kiro-v2-06	shadow	#786858
+colour	kiro-v2-06	liner	#141010
+colour	kiro-v2-06	blush	#a07060
+colour	kiro-v2-06	contour	#8a5a4a
+colour	kiro-v2-06	highlight	#dcc0a0
+colour	kiro-v2-06	hair	#141010
+colour	kiro-v2-06	pearl	#d090a0
+#
+# KIRO-V2-07: Ingrid - Very fair cool Swedish
+colour	kiro-v2-07	skin	#faeee4
+colour	kiro-v2-07	nose	#f8eae0
+colour	kiro-v2-07	iris	#5878a0
+colour	kiro-v2-07	lip	#c08888
+colour	kiro-v2-07	shadow	#c8c0b8
+colour	kiro-v2-07	liner	#3a2a28
+colour	kiro-v2-07	blush	#dca8a0
+colour	kiro-v2-07	contour	#b89888
+colour	kiro-v2-07	highlight	#fcf6f0
+colour	kiro-v2-07	hair	#d8c8a0
+colour	kiro-v2-07	pearl	#f0c8d8
+#
+# KIRO-V2-08: Keisha - Warm brown African American
+colour	kiro-v2-08	skin	#9a6848
+colour	kiro-v2-08	nose	#9a6848
+colour	kiro-v2-08	iris	#241810
+colour	kiro-v2-08	lip	#703838
+colour	kiro-v2-08	shadow	#584840
+colour	kiro-v2-08	liner	#0c0a08
+colour	kiro-v2-08	blush	#785048
+colour	kiro-v2-08	contour	#684038
+colour	kiro-v2-08	highlight	#b88868
+colour	kiro-v2-08	hair	#0e0a08
+colour	kiro-v2-08	pearl	#c88898
+#
+# Common
+pose	tail.down	-60
+wear	body	body
+wear	jewel	earring
+wear	clothing	dress
+wear	clothing	jacket
+wear	clothing	belt
+wear	clothing	necklace
+wear	clothing	shoe
+#
+word	name	Name
+word	after	After
+word	from	Made from
+word	hair	Hair
+word	iris	Iris
+word	height	Height
+word	wear	Wearing
+word	rig	Rig
+word	part	Parts
+word	joint	joints
+word	triangle	triangles
+word	unit.height	cm
+word	hat	Hat
+word	hat.yes	worn
+word	hat.no	none
