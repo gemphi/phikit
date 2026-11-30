@@ -1,5 +1,5 @@
 Name	Phigal face 16
-After	Shape: S 67%, E 33%; skin a, eye f, mouth e, chin f, cheek a, brow s, nose rest, look s
+After	Shape: S 67%, E 33%; skin a, eye f, mouth e, chin f, cheek a, brow s, nose rest, look s; hair Centre, tight crimp
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
@@ -16,6 +16,12 @@ ear.close	-3
 eye.size	0.88
 eye.tilt	-8
 face.long	1.003
+hair.l.long	1
+hair.l.swing	0
+hair.r.long	1
+hair.r.swing	0
+hair.wave	3
+hair.wave.freq	22
 lid.low	-8
 lid.top	10
 lip.bottom.full	1.45

@@ -1,5 +1,5 @@
 Name	Phigal face 06
-After	Shape: Original 29%, S 71%; skin d, eye rest, mouth f, chin c, cheek s, brow rest, nose d, look rest
+After	Shape: Original 29%, S 71%; skin d, eye rest, mouth f, chin c, cheek s, brow rest, nose d, look rest; hair Centre, chin length
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
@@ -14,6 +14,12 @@ chin.long	-2.661
 chin.out	2
 ear.close	-3
 face.long	0.972
+hair.l.long	0.78
+hair.l.swing	0
+hair.r.long	0.78
+hair.r.swing	0
+hair.wave	0
+hair.wave.freq	14
 lip.bottom.full	1.1
 lip.bow	-0.5
 lip.bow.at	8.5

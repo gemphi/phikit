@@ -1,5 +1,5 @@
 Name	Phigal face 28
-After	Shape: D 57%, E 43%; skin c, eye d, mouth c, chin d, cheek c, brow b, nose e, look b
+After	Shape: D 57%, E 43%; skin c, eye d, mouth c, chin d, cheek c, brow b, nose e, look b; hair Side part, shoulder length
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
@@ -17,6 +17,12 @@ eye.apart	0.5
 eye.size	0.92
 eye.tilt	-3.7
 face.long	1.091
+hair.l.long	0.85
+hair.l.swing	10
+hair.r.long	0.85
+hair.r.swing	-3
+hair.wave	0
+hair.wave.freq	14
 lid.low	-3
 lid.top	6
 lip.bottom.full	1.2

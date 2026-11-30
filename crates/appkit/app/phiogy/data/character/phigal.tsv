@@ -3,7 +3,7 @@
 # character	key	name	hair	after
 # set	character	control	value
 # colour	character	look	colour
-character	phigal-01	Phigal face 01	strand	Shape: Original 100%; skin rest, eye s, mouth a, chin b, cheek c, brow d, nose e, look f
+character	phigal-01	Phigal face 01	strand	Shape: Original 100%; skin rest, eye s, mouth a, chin b, cheek c, brow d, nose e, look f; hair Deep side part (swept left)
 set	phigal-01	face.long	1.000
 set	phigal-01	chin.long	0.000
 set	phigal-01	width.1	1.000
@@ -34,6 +34,12 @@ set	phigal-01	brow.thin	0.600
 set	phigal-01	nose.width	0.930
 set	phigal-01	nose.long	0.960
 set	phigal-01	nose.tip	0.820
+set	phigal-01	hair.r.swing	16.000
+set	phigal-01	hair.l.swing	-4.000
+set	phigal-01	hair.r.long	1.000
+set	phigal-01	hair.l.long	1.000
+set	phigal-01	hair.wave	0.000
+set	phigal-01	hair.wave.freq	14.000
 colour	phigal-01	skin	#f3d9bb
 colour	phigal-01	nose	#f3d9bb
 colour	phigal-01	iris	#6e7f6a
@@ -43,7 +49,8 @@ colour	phigal-01	liner	#1b1416
 colour	phigal-01	blush	#d09088
 colour	phigal-01	contour	#94706a
 colour	phigal-01	highlight	#f3e2dc
-character	phigal-02	Phigal face 02	strand	Shape: Original 86%, S 14%; skin s, eye c, mouth b, chin rest, cheek d, brow c, nose s, look c
+colour	phigal-01	hair	#3b2a1f
+character	phigal-02	Phigal face 02	strand	Shape: Original 86%, S 14%; skin s, eye c, mouth b, chin rest, cheek d, brow c, nose s, look c; hair Swept hard to one side
 set	phigal-02	face.long	0.994
 set	phigal-02	chin.long	-0.532
 set	phigal-02	width.1	1.029
@@ -75,6 +82,12 @@ set	phigal-02	brow.thin	0.650
 set	phigal-02	nose.width	0.920
 set	phigal-02	nose.long	0.940
 set	phigal-02	nose.tip	0.820
+set	phigal-02	hair.r.swing	18.000
+set	phigal-02	hair.l.swing	2.000
+set	phigal-02	hair.r.long	1.000
+set	phigal-02	hair.l.long	0.900
+set	phigal-02	hair.wave	0.000
+set	phigal-02	hair.wave.freq	14.000
 colour	phigal-02	nose	#e8c3a0
 colour	phigal-02	skin	#e8c3a0
 colour	phigal-02	iris	#7a6a3a
@@ -84,7 +97,8 @@ colour	phigal-02	liner	#1b1416
 colour	phigal-02	blush	#d09088
 colour	phigal-02	contour	#94706a
 colour	phigal-02	highlight	#f3e2dc
-character	phigal-03	Phigal face 03	strand	Shape: Original 71%, S 29%; skin a, eye f, mouth c, chin d, cheek e, brow b, nose c, look s
+colour	phigal-02	hair	#5a2e22
+character	phigal-03	Phigal face 03	strand	Shape: Original 71%, S 29%; skin a, eye f, mouth c, chin d, cheek e, brow b, nose c, look s; hair Centre, sleek
 set	phigal-03	face.long	0.989
 set	phigal-03	chin.long	-1.064
 set	phigal-03	width.1	1.057
@@ -115,6 +129,12 @@ set	phigal-03	nose.width	0.840
 set	phigal-03	nose.long	1.020
 set	phigal-03	nose.out	1.500
 set	phigal-03	nose.tip	0.850
+set	phigal-03	hair.r.swing	0.000
+set	phigal-03	hair.l.swing	0.000
+set	phigal-03	hair.r.long	1.000
+set	phigal-03	hair.l.long	1.000
+set	phigal-03	hair.wave	0.000
+set	phigal-03	hair.wave.freq	14.000
 colour	phigal-03	nose	#d9a876
 colour	phigal-03	skin	#d9a876
 colour	phigal-03	iris	#2e2a26
@@ -124,7 +144,8 @@ colour	phigal-03	liner	#1b1416
 colour	phigal-03	blush	#c98682
 colour	phigal-03	contour	#8e6a62
 colour	phigal-03	highlight	#f3e2dc
-character	phigal-04	Phigal face 04	strand	Shape: Original 57%, S 43%; skin b, eye a, mouth d, chin a, cheek f, brow a, nose f, look e
+colour	phigal-03	hair	#1b1613
+character	phigal-04	Phigal face 04	strand	Shape: Original 57%, S 43%; skin b, eye a, mouth d, chin a, cheek f, brow a, nose f, look e; hair Deep side, big waves
 set	phigal-04	face.long	0.983
 set	phigal-04	chin.long	-1.596
 set	phigal-04	width.1	1.086
@@ -155,6 +176,12 @@ set	phigal-04	brow.thin	0.650
 set	phigal-04	nose.width	0.800
 set	phigal-04	nose.long	1.030
 set	phigal-04	nose.tip	0.850
+set	phigal-04	hair.r.swing	14.000
+set	phigal-04	hair.l.swing	-5.000
+set	phigal-04	hair.r.long	1.050
+set	phigal-04	hair.l.long	1.050
+set	phigal-04	hair.wave	10.000
+set	phigal-04	hair.wave.freq	11.000
 colour	phigal-04	nose	#c48e5c
 colour	phigal-04	skin	#c48e5c
 colour	phigal-04	iris	#5a3a22
@@ -164,7 +191,8 @@ colour	phigal-04	liner	#0e0c10
 colour	phigal-04	blush	#d0837d
 colour	phigal-04	contour	#8a5a52
 colour	phigal-04	highlight	#f6e6e0
-character	phigal-05	Phigal face 05	strand	Shape: Original 43%, S 57%; skin c, eye d, mouth e, chin f, cheek rest, brow s, nose a, look b
+colour	phigal-04	hair	#8a6239
+character	phigal-05	Phigal face 05	strand	Shape: Original 43%, S 57%; skin c, eye d, mouth e, chin f, cheek rest, brow s, nose a, look b; hair Centre, short, strong wave
 set	phigal-05	face.long	0.978
 set	phigal-05	chin.long	-2.129
 set	phigal-05	width.1	1.114
@@ -192,6 +220,12 @@ set	phigal-05	brow.high	-8.000
 set	phigal-05	brow.thin	0.600
 set	phigal-05	nose.width	0.840
 set	phigal-05	nose.tip	0.820
+set	phigal-05	hair.r.swing	0.000
+set	phigal-05	hair.l.swing	0.000
+set	phigal-05	hair.r.long	0.800
+set	phigal-05	hair.l.long	0.800
+set	phigal-05	hair.wave	9.000
+set	phigal-05	hair.wave.freq	16.000
 colour	phigal-05	nose	#a9794f
 colour	phigal-05	skin	#a9794f
 colour	phigal-05	iris	#b07a2e
@@ -201,7 +235,8 @@ colour	phigal-05	liner	#1b1416
 colour	phigal-05	blush	#d09088
 colour	phigal-05	contour	#94706a
 colour	phigal-05	highlight	#f3e2dc
-character	phigal-06	Phigal face 06	strand	Shape: Original 29%, S 71%; skin d, eye rest, mouth f, chin c, cheek s, brow rest, nose d, look rest
+colour	phigal-05	hair	#9a7a4a
+character	phigal-06	Phigal face 06	strand	Shape: Original 29%, S 71%; skin d, eye rest, mouth f, chin c, cheek s, brow rest, nose d, look rest; hair Centre, chin length
 set	phigal-06	face.long	0.972
 set	phigal-06	chin.long	-2.661
 set	phigal-06	width.1	1.143
@@ -227,6 +262,12 @@ set	phigal-06	ear.close	-3.000
 set	phigal-06	nose.width	0.800
 set	phigal-06	nose.long	0.880
 set	phigal-06	nose.tip	0.800
+set	phigal-06	hair.r.swing	0.000
+set	phigal-06	hair.l.swing	0.000
+set	phigal-06	hair.r.long	0.780
+set	phigal-06	hair.l.long	0.780
+set	phigal-06	hair.wave	0.000
+set	phigal-06	hair.wave.freq	14.000
 colour	phigal-06	nose	#8a5a36
 colour	phigal-06	skin	#8a5a36
 colour	phigal-06	lip	#a05a60
@@ -235,7 +276,8 @@ colour	phigal-06	liner	#1b1416
 colour	phigal-06	blush	#d09088
 colour	phigal-06	contour	#94706a
 colour	phigal-06	highlight	#f3e2dc
-character	phigal-07	Phigal face 07	strand	Shape: Original 14%, S 86%; skin e, eye b, mouth rest, chin s, cheek a, brow f, nose rest, look d
+colour	phigal-06	hair	#6b4a30
+character	phigal-07	Phigal face 07	strand	Shape: Original 14%, S 86%; skin e, eye b, mouth rest, chin s, cheek a, brow f, nose rest, look d; hair Centre, extra long, sleek
 set	phigal-07	face.long	0.967
 set	phigal-07	chin.long	-3.193
 set	phigal-07	width.1	1.171
@@ -259,6 +301,12 @@ set	phigal-07	cheek.full	4.000
 set	phigal-07	ear.close	-3.000
 set	phigal-07	brow.high	-7.000
 set	phigal-07	brow.thin	0.600
+set	phigal-07	hair.r.swing	0.000
+set	phigal-07	hair.l.swing	0.000
+set	phigal-07	hair.r.long	1.250
+set	phigal-07	hair.l.long	1.250
+set	phigal-07	hair.wave	0.000
+set	phigal-07	hair.wave.freq	14.000
 colour	phigal-07	nose	#6b4226
 colour	phigal-07	skin	#6b4226
 colour	phigal-07	iris	#6f8fa8
@@ -268,7 +316,8 @@ colour	phigal-07	liner	#121012
 colour	phigal-07	blush	#c2807c
 colour	phigal-07	contour	#7d5c56
 colour	phigal-07	highlight	#f0dcd6
-character	phigal-08	Phigal face 08	strand	Shape: S 100%; skin f, eye e, mouth s, chin e, cheek b, brow e, nose b, look a
+colour	phigal-07	hair	#1f1a1a
+character	phigal-08	Phigal face 08	strand	Shape: S 100%; skin f, eye e, mouth s, chin e, cheek b, brow e, nose b, look a; hair Centre, soft waves
 set	phigal-08	face.long	0.961
 set	phigal-08	chin.long	-3.725
 set	phigal-08	width.1	1.200
@@ -298,6 +347,12 @@ set	phigal-08	brow.thin	0.550
 set	phigal-08	nose.width	0.820
 set	phigal-08	nose.long	0.920
 set	phigal-08	nose.tip	0.800
+set	phigal-08	hair.r.swing	0.000
+set	phigal-08	hair.l.swing	0.000
+set	phigal-08	hair.r.long	1.000
+set	phigal-08	hair.l.long	1.000
+set	phigal-08	hair.wave	5.000
+set	phigal-08	hair.wave.freq	13.000
 colour	phigal-08	nose	#4a2c18
 colour	phigal-08	skin	#4a2c18
 colour	phigal-08	iris	#3b2618
@@ -307,7 +362,8 @@ colour	phigal-08	liner	#1b1416
 colour	phigal-08	blush	#d09088
 colour	phigal-08	contour	#94706a
 colour	phigal-08	highlight	#f3e2dc
-character	phigal-09	Phigal face 09	strand	Shape: Original 67%, D 33%; skin b, eye a, mouth f, chin c, cheek b, brow rest, nose b, look e
+colour	phigal-08	hair	#4a3326
+character	phigal-09	Phigal face 09	strand	Shape: Original 67%, D 33%; skin b, eye a, mouth f, chin c, cheek b, brow rest, nose b, look e; hair Deep side, big waves
 set	phigal-09	face.long	1.031
 set	phigal-09	chin.long	-1.466
 set	phigal-09	width.1	1.067
@@ -336,6 +392,12 @@ set	phigal-09	ear.close	-3.000
 set	phigal-09	nose.width	0.820
 set	phigal-09	nose.long	0.920
 set	phigal-09	nose.tip	0.800
+set	phigal-09	hair.r.swing	14.000
+set	phigal-09	hair.l.swing	-5.000
+set	phigal-09	hair.r.long	1.050
+set	phigal-09	hair.l.long	1.050
+set	phigal-09	hair.wave	10.000
+set	phigal-09	hair.wave.freq	11.000
 colour	phigal-09	nose	#c48e5c
 colour	phigal-09	skin	#c48e5c
 colour	phigal-09	iris	#5a3a22
@@ -345,7 +407,8 @@ colour	phigal-09	liner	#0e0c10
 colour	phigal-09	blush	#d0837d
 colour	phigal-09	contour	#8a5a52
 colour	phigal-09	highlight	#f6e6e0
-character	phigal-10	Phigal face 10	strand	Shape: Original 57%, S 10%, D 29%, E 5%; skin c, eye d, mouth rest, chin s, cheek c, brow f, nose e, look b
+colour	phigal-09	hair	#8a6239
+character	phigal-10	Phigal face 10	strand	Shape: Original 57%, S 10%, D 29%, E 5%; skin c, eye d, mouth rest, chin s, cheek c, brow f, nose e, look b; hair Centre, short, strong wave
 set	phigal-10	face.long	1.027
 set	phigal-10	chin.long	-1.804
 set	phigal-10	width.1	1.086
@@ -373,6 +436,12 @@ set	phigal-10	brow.thin	0.600
 set	phigal-10	nose.width	0.930
 set	phigal-10	nose.long	0.960
 set	phigal-10	nose.tip	0.820
+set	phigal-10	hair.r.swing	0.000
+set	phigal-10	hair.l.swing	0.000
+set	phigal-10	hair.r.long	0.800
+set	phigal-10	hair.l.long	0.800
+set	phigal-10	hair.wave	9.000
+set	phigal-10	hair.wave.freq	16.000
 colour	phigal-10	nose	#a9794f
 colour	phigal-10	skin	#a9794f
 colour	phigal-10	iris	#b07a2e
@@ -382,7 +451,8 @@ colour	phigal-10	liner	#1b1416
 colour	phigal-10	blush	#d09088
 colour	phigal-10	contour	#94706a
 colour	phigal-10	highlight	#f3e2dc
-character	phigal-11	Phigal face 11	strand	Shape: Original 48%, S 19%, D 24%, E 10%; skin d, eye rest, mouth s, chin e, cheek d, brow e, nose s, look rest
+colour	phigal-10	hair	#9a7a4a
+character	phigal-11	Phigal face 11	strand	Shape: Original 48%, S 19%, D 24%, E 10%; skin d, eye rest, mouth s, chin e, cheek d, brow e, nose s, look rest; hair Centre, chin length
 set	phigal-11	face.long	1.023
 set	phigal-11	chin.long	-2.142
 set	phigal-11	width.1	1.105
@@ -410,6 +480,12 @@ set	phigal-11	brow.thin	0.550
 set	phigal-11	nose.width	0.920
 set	phigal-11	nose.long	0.940
 set	phigal-11	nose.tip	0.820
+set	phigal-11	hair.r.swing	0.000
+set	phigal-11	hair.l.swing	0.000
+set	phigal-11	hair.r.long	0.780
+set	phigal-11	hair.l.long	0.780
+set	phigal-11	hair.wave	0.000
+set	phigal-11	hair.wave.freq	14.000
 colour	phigal-11	nose	#8a5a36
 colour	phigal-11	skin	#8a5a36
 colour	phigal-11	lip	#ad615e
@@ -418,7 +494,8 @@ colour	phigal-11	liner	#1b1416
 colour	phigal-11	blush	#d09088
 colour	phigal-11	contour	#94706a
 colour	phigal-11	highlight	#f3e2dc
-character	phigal-12	Phigal face 12	strand	Shape: Original 38%, S 29%, D 19%, E 14%; skin e, eye b, mouth a, chin b, cheek e, brow d, nose c, look d
+colour	phigal-11	hair	#6b4a30
+character	phigal-12	Phigal face 12	strand	Shape: Original 38%, S 29%, D 19%, E 14%; skin e, eye b, mouth a, chin b, cheek e, brow d, nose c, look d; hair Centre, extra long, sleek
 set	phigal-12	face.long	1.019
 set	phigal-12	chin.long	-2.480
 set	phigal-12	width.1	1.124
@@ -450,6 +527,12 @@ set	phigal-12	nose.width	0.840
 set	phigal-12	nose.long	1.020
 set	phigal-12	nose.out	1.500
 set	phigal-12	nose.tip	0.850
+set	phigal-12	hair.r.swing	0.000
+set	phigal-12	hair.l.swing	0.000
+set	phigal-12	hair.r.long	1.250
+set	phigal-12	hair.l.long	1.250
+set	phigal-12	hair.wave	0.000
+set	phigal-12	hair.wave.freq	14.000
 colour	phigal-12	nose	#6b4226
 colour	phigal-12	skin	#6b4226
 colour	phigal-12	iris	#6f8fa8
@@ -459,7 +542,8 @@ colour	phigal-12	liner	#121012
 colour	phigal-12	blush	#c2807c
 colour	phigal-12	contour	#7d5c56
 colour	phigal-12	highlight	#f0dcd6
-character	phigal-13	Phigal face 13	strand	Shape: Original 29%, S 38%, D 14%, E 19%; skin f, eye e, mouth b, chin rest, cheek f, brow c, nose f, look a
+colour	phigal-12	hair	#1f1a1a
+character	phigal-13	Phigal face 13	strand	Shape: Original 29%, S 38%, D 14%, E 19%; skin f, eye e, mouth b, chin rest, cheek f, brow c, nose f, look a; hair Centre, soft waves
 set	phigal-13	face.long	1.015
 set	phigal-13	chin.long	-2.818
 set	phigal-13	width.1	1.143
@@ -489,6 +573,12 @@ set	phigal-13	brow.thin	0.650
 set	phigal-13	nose.width	0.800
 set	phigal-13	nose.long	1.030
 set	phigal-13	nose.tip	0.850
+set	phigal-13	hair.r.swing	0.000
+set	phigal-13	hair.l.swing	0.000
+set	phigal-13	hair.r.long	1.000
+set	phigal-13	hair.l.long	1.000
+set	phigal-13	hair.wave	5.000
+set	phigal-13	hair.wave.freq	13.000
 colour	phigal-13	nose	#4a2c18
 colour	phigal-13	skin	#4a2c18
 colour	phigal-13	iris	#3b2618
@@ -498,7 +588,8 @@ colour	phigal-13	liner	#1b1416
 colour	phigal-13	blush	#d09088
 colour	phigal-13	contour	#94706a
 colour	phigal-13	highlight	#f3e2dc
-character	phigal-14	Phigal face 14	strand	Shape: Original 19%, S 48%, D 10%, E 24%; skin rest, eye s, mouth c, chin d, cheek rest, brow b, nose a, look f
+colour	phigal-13	hair	#4a3326
+character	phigal-14	Phigal face 14	strand	Shape: Original 19%, S 48%, D 10%, E 24%; skin rest, eye s, mouth c, chin d, cheek rest, brow b, nose a, look f; hair Centre, extra long, loose wave
 set	phigal-14	face.long	1.011
 set	phigal-14	chin.long	-3.156
 set	phigal-14	width.1	1.162
@@ -525,6 +616,12 @@ set	phigal-14	brow.high	-7.000
 set	phigal-14	brow.thin	0.550
 set	phigal-14	nose.width	0.840
 set	phigal-14	nose.tip	0.820
+set	phigal-14	hair.r.swing	0.000
+set	phigal-14	hair.l.swing	0.000
+set	phigal-14	hair.r.long	1.200
+set	phigal-14	hair.l.long	1.200
+set	phigal-14	hair.wave	4.000
+set	phigal-14	hair.wave.freq	12.000
 colour	phigal-14	skin	#f3d9bb
 colour	phigal-14	nose	#f3d9bb
 colour	phigal-14	iris	#6e7f6a
@@ -534,7 +631,8 @@ colour	phigal-14	liner	#1b1416
 colour	phigal-14	blush	#d09088
 colour	phigal-14	contour	#94706a
 colour	phigal-14	highlight	#f3e2dc
-character	phigal-15	Phigal face 15	strand	Shape: Original 10%, S 57%, D 5%, E 29%; skin s, eye c, mouth d, chin a, cheek s, brow a, nose d, look c
+colour	phigal-14	hair	#7a3c28
+character	phigal-15	Phigal face 15	strand	Shape: Original 10%, S 57%, D 5%, E 29%; skin s, eye c, mouth d, chin a, cheek s, brow a, nose d, look c; hair Deep side part (swept right)
 set	phigal-15	face.long	1.007
 set	phigal-15	chin.long	-3.493
 set	phigal-15	width.1	1.181
@@ -566,6 +664,12 @@ set	phigal-15	brow.thin	0.650
 set	phigal-15	nose.width	0.800
 set	phigal-15	nose.long	0.880
 set	phigal-15	nose.tip	0.800
+set	phigal-15	hair.r.swing	-4.000
+set	phigal-15	hair.l.swing	16.000
+set	phigal-15	hair.r.long	1.000
+set	phigal-15	hair.l.long	1.000
+set	phigal-15	hair.wave	0.000
+set	phigal-15	hair.wave.freq	14.000
 colour	phigal-15	nose	#e8c3a0
 colour	phigal-15	skin	#e8c3a0
 colour	phigal-15	iris	#7a6a3a
@@ -575,7 +679,8 @@ colour	phigal-15	liner	#1b1416
 colour	phigal-15	blush	#d09088
 colour	phigal-15	contour	#94706a
 colour	phigal-15	highlight	#f3e2dc
-character	phigal-16	Phigal face 16	strand	Shape: S 67%, E 33%; skin a, eye f, mouth e, chin f, cheek a, brow s, nose rest, look s
+colour	phigal-15	hair	#2a211c
+character	phigal-16	Phigal face 16	strand	Shape: S 67%, E 33%; skin a, eye f, mouth e, chin f, cheek a, brow s, nose rest, look s; hair Centre, tight crimp
 set	phigal-16	face.long	1.003
 set	phigal-16	chin.long	-3.831
 set	phigal-16	width.1	1.200
@@ -602,6 +707,12 @@ set	phigal-16	cheek.full	4.000
 set	phigal-16	ear.close	-3.000
 set	phigal-16	brow.high	-8.000
 set	phigal-16	brow.thin	0.600
+set	phigal-16	hair.r.swing	0.000
+set	phigal-16	hair.l.swing	0.000
+set	phigal-16	hair.r.long	1.000
+set	phigal-16	hair.l.long	1.000
+set	phigal-16	hair.wave	3.000
+set	phigal-16	hair.wave.freq	22.000
 colour	phigal-16	nose	#d9a876
 colour	phigal-16	skin	#d9a876
 colour	phigal-16	iris	#2e2a26
@@ -611,7 +722,8 @@ colour	phigal-16	liner	#1b1416
 colour	phigal-16	blush	#c98682
 colour	phigal-16	contour	#8e6a62
 colour	phigal-16	highlight	#f3e2dc
-character	phigal-17	Phigal face 17	strand	Shape: Original 33%, D 67%; skin e, eye b, mouth c, chin d, cheek a, brow b, nose rest, look d
+colour	phigal-16	hair	#3a2420
+character	phigal-17	Phigal face 17	strand	Shape: Original 33%, D 67%; skin e, eye b, mouth c, chin d, cheek a, brow b, nose rest, look d; hair Centre, extra long, sleek
 set	phigal-17	face.long	1.063
 set	phigal-17	chin.long	-2.933
 set	phigal-17	width.1	1.133
@@ -637,6 +749,12 @@ set	phigal-17	cheek.full	4.000
 set	phigal-17	ear.close	-3.000
 set	phigal-17	brow.high	-7.000
 set	phigal-17	brow.thin	0.550
+set	phigal-17	hair.r.swing	0.000
+set	phigal-17	hair.l.swing	0.000
+set	phigal-17	hair.r.long	1.250
+set	phigal-17	hair.l.long	1.250
+set	phigal-17	hair.wave	0.000
+set	phigal-17	hair.wave.freq	14.000
 colour	phigal-17	nose	#6b4226
 colour	phigal-17	skin	#6b4226
 colour	phigal-17	iris	#6f8fa8
@@ -646,7 +764,8 @@ colour	phigal-17	liner	#121012
 colour	phigal-17	blush	#c2807c
 colour	phigal-17	contour	#7d5c56
 colour	phigal-17	highlight	#f0dcd6
-character	phigal-18	Phigal face 18	strand	Shape: Original 29%, S 5%, D 57%, E 10%; skin f, eye e, mouth d, chin a, cheek b, brow a, nose b, look a
+colour	phigal-17	hair	#1f1a1a
+character	phigal-18	Phigal face 18	strand	Shape: Original 29%, S 5%, D 57%, E 10%; skin f, eye e, mouth d, chin a, cheek b, brow a, nose b, look a; hair Centre, soft waves
 set	phigal-18	face.long	1.060
 set	phigal-18	chin.long	-3.076
 set	phigal-18	width.1	1.143
@@ -676,6 +795,12 @@ set	phigal-18	brow.thin	0.650
 set	phigal-18	nose.width	0.820
 set	phigal-18	nose.long	0.920
 set	phigal-18	nose.tip	0.800
+set	phigal-18	hair.r.swing	0.000
+set	phigal-18	hair.l.swing	0.000
+set	phigal-18	hair.r.long	1.000
+set	phigal-18	hair.l.long	1.000
+set	phigal-18	hair.wave	5.000
+set	phigal-18	hair.wave.freq	13.000
 colour	phigal-18	nose	#4a2c18
 colour	phigal-18	skin	#4a2c18
 colour	phigal-18	iris	#3b2618
@@ -685,7 +810,8 @@ colour	phigal-18	liner	#1b1416
 colour	phigal-18	blush	#d09088
 colour	phigal-18	contour	#94706a
 colour	phigal-18	highlight	#f3e2dc
-character	phigal-19	Phigal face 19	strand	Shape: Original 24%, S 10%, D 48%, E 19%; skin rest, eye s, mouth e, chin f, cheek c, brow s, nose e, look f
+colour	phigal-18	hair	#4a3326
+character	phigal-19	Phigal face 19	strand	Shape: Original 24%, S 10%, D 48%, E 19%; skin rest, eye s, mouth e, chin f, cheek c, brow s, nose e, look f; hair Centre, extra long, loose wave
 set	phigal-19	face.long	1.057
 set	phigal-19	chin.long	-3.220
 set	phigal-19	width.1	1.152
@@ -716,6 +842,12 @@ set	phigal-19	brow.thin	0.600
 set	phigal-19	nose.width	0.930
 set	phigal-19	nose.long	0.960
 set	phigal-19	nose.tip	0.820
+set	phigal-19	hair.r.swing	0.000
+set	phigal-19	hair.l.swing	0.000
+set	phigal-19	hair.r.long	1.200
+set	phigal-19	hair.l.long	1.200
+set	phigal-19	hair.wave	4.000
+set	phigal-19	hair.wave.freq	12.000
 colour	phigal-19	skin	#f3d9bb
 colour	phigal-19	nose	#f3d9bb
 colour	phigal-19	iris	#6e7f6a
@@ -725,7 +857,8 @@ colour	phigal-19	liner	#1b1416
 colour	phigal-19	blush	#d09088
 colour	phigal-19	contour	#94706a
 colour	phigal-19	highlight	#f3e2dc
-character	phigal-20	Phigal face 20	strand	Shape: Original 19%, S 14%, D 38%, E 29%; skin s, eye c, mouth f, chin c, cheek d, brow rest, nose s, look c
+colour	phigal-19	hair	#7a3c28
+character	phigal-20	Phigal face 20	strand	Shape: Original 19%, S 14%, D 38%, E 29%; skin s, eye c, mouth f, chin c, cheek d, brow rest, nose s, look c; hair Deep side part (swept right)
 set	phigal-20	face.long	1.055
 set	phigal-20	chin.long	-3.363
 set	phigal-20	width.1	1.162
@@ -755,6 +888,12 @@ set	phigal-20	ear.close	-3.500
 set	phigal-20	nose.width	0.920
 set	phigal-20	nose.long	0.940
 set	phigal-20	nose.tip	0.820
+set	phigal-20	hair.r.swing	-4.000
+set	phigal-20	hair.l.swing	16.000
+set	phigal-20	hair.r.long	1.000
+set	phigal-20	hair.l.long	1.000
+set	phigal-20	hair.wave	0.000
+set	phigal-20	hair.wave.freq	14.000
 colour	phigal-20	nose	#e8c3a0
 colour	phigal-20	skin	#e8c3a0
 colour	phigal-20	iris	#7a6a3a
@@ -764,7 +903,8 @@ colour	phigal-20	liner	#1b1416
 colour	phigal-20	blush	#d09088
 colour	phigal-20	contour	#94706a
 colour	phigal-20	highlight	#f3e2dc
-character	phigal-21	Phigal face 21	strand	Shape: Original 14%, S 19%, D 29%, E 38%; skin a, eye f, mouth rest, chin s, cheek e, brow f, nose c, look s
+colour	phigal-20	hair	#2a211c
+character	phigal-21	Phigal face 21	strand	Shape: Original 14%, S 19%, D 29%, E 38%; skin a, eye f, mouth rest, chin s, cheek e, brow f, nose c, look s; hair Centre, tight crimp
 set	phigal-21	face.long	1.052
 set	phigal-21	chin.long	-3.507
 set	phigal-21	width.1	1.171
@@ -793,6 +933,12 @@ set	phigal-21	nose.width	0.840
 set	phigal-21	nose.long	1.020
 set	phigal-21	nose.out	1.500
 set	phigal-21	nose.tip	0.850
+set	phigal-21	hair.r.swing	0.000
+set	phigal-21	hair.l.swing	0.000
+set	phigal-21	hair.r.long	1.000
+set	phigal-21	hair.l.long	1.000
+set	phigal-21	hair.wave	3.000
+set	phigal-21	hair.wave.freq	22.000
 colour	phigal-21	nose	#d9a876
 colour	phigal-21	skin	#d9a876
 colour	phigal-21	iris	#2e2a26
@@ -802,7 +948,8 @@ colour	phigal-21	liner	#1b1416
 colour	phigal-21	blush	#c98682
 colour	phigal-21	contour	#8e6a62
 colour	phigal-21	highlight	#f3e2dc
-character	phigal-22	Phigal face 22	strand	Shape: Original 10%, S 24%, D 19%, E 48%; skin b, eye a, mouth s, chin e, cheek f, brow e, nose f, look e
+colour	phigal-21	hair	#3a2420
+character	phigal-22	Phigal face 22	strand	Shape: Original 10%, S 24%, D 19%, E 48%; skin b, eye a, mouth s, chin e, cheek f, brow e, nose f, look e; hair Side part, long, tight waves
 set	phigal-22	face.long	1.050
 set	phigal-22	chin.long	-3.651
 set	phigal-22	width.1	1.181
@@ -833,6 +980,12 @@ set	phigal-22	brow.thin	0.550
 set	phigal-22	nose.width	0.800
 set	phigal-22	nose.long	1.030
 set	phigal-22	nose.tip	0.850
+set	phigal-22	hair.r.swing	-3.000
+set	phigal-22	hair.l.swing	13.000
+set	phigal-22	hair.r.long	1.050
+set	phigal-22	hair.l.long	1.050
+set	phigal-22	hair.wave	4.000
+set	phigal-22	hair.wave.freq	20.000
 colour	phigal-22	nose	#c48e5c
 colour	phigal-22	skin	#c48e5c
 colour	phigal-22	iris	#5a3a22
@@ -842,7 +995,8 @@ colour	phigal-22	liner	#0e0c10
 colour	phigal-22	blush	#d0837d
 colour	phigal-22	contour	#8a5a52
 colour	phigal-22	highlight	#f6e6e0
-character	phigal-23	Phigal face 23	strand	Shape: Original 5%, S 29%, D 10%, E 57%; skin c, eye d, mouth a, chin b, cheek rest, brow d, nose a, look b
+colour	phigal-22	hair	#b89968
+character	phigal-23	Phigal face 23	strand	Shape: Original 5%, S 29%, D 10%, E 57%; skin c, eye d, mouth a, chin b, cheek rest, brow d, nose a, look b; hair Side part, shoulder length
 set	phigal-23	face.long	1.047
 set	phigal-23	chin.long	-3.794
 set	phigal-23	width.1	1.190
@@ -870,6 +1024,12 @@ set	phigal-23	brow.high	-8.000
 set	phigal-23	brow.thin	0.600
 set	phigal-23	nose.width	0.840
 set	phigal-23	nose.tip	0.820
+set	phigal-23	hair.r.swing	-3.000
+set	phigal-23	hair.l.swing	10.000
+set	phigal-23	hair.r.long	0.850
+set	phigal-23	hair.l.long	0.850
+set	phigal-23	hair.wave	0.000
+set	phigal-23	hair.wave.freq	14.000
 colour	phigal-23	nose	#a9794f
 colour	phigal-23	skin	#a9794f
 colour	phigal-23	iris	#b07a2e
@@ -879,7 +1039,8 @@ colour	phigal-23	liner	#1b1416
 colour	phigal-23	blush	#d09088
 colour	phigal-23	contour	#94706a
 colour	phigal-23	highlight	#f3e2dc
-character	phigal-24	Phigal face 24	strand	Shape: S 33%, E 67%; skin d, eye rest, mouth b, chin rest, cheek s, brow c, nose d, look rest
+colour	phigal-23	hair	#7a5636
+character	phigal-24	Phigal face 24	strand	Shape: S 33%, E 67%; skin d, eye rest, mouth b, chin rest, cheek s, brow c, nose d, look rest; hair Side part, extra long, wavy
 set	phigal-24	face.long	1.044
 set	phigal-24	chin.long	-3.938
 set	phigal-24	width.1	1.200
@@ -907,6 +1068,12 @@ set	phigal-24	brow.thin	0.650
 set	phigal-24	nose.width	0.800
 set	phigal-24	nose.long	0.880
 set	phigal-24	nose.tip	0.800
+set	phigal-24	hair.r.swing	11.000
+set	phigal-24	hair.l.swing	-2.000
+set	phigal-24	hair.r.long	1.200
+set	phigal-24	hair.l.long	1.200
+set	phigal-24	hair.wave	5.000
+set	phigal-24	hair.wave.freq	13.000
 colour	phigal-24	nose	#8a5a36
 colour	phigal-24	skin	#8a5a36
 colour	phigal-24	lip	#c08479
@@ -915,7 +1082,8 @@ colour	phigal-24	liner	#1b1416
 colour	phigal-24	blush	#d09088
 colour	phigal-24	contour	#94706a
 colour	phigal-24	highlight	#f3e2dc
-character	phigal-25	Phigal face 25	strand	Shape: D 100%; skin s, eye c, mouth s, chin e, cheek s, brow e, nose d, look c
+colour	phigal-24	hair	#46382c
+character	phigal-25	Phigal face 25	strand	Shape: D 100%; skin s, eye c, mouth s, chin e, cheek s, brow e, nose d, look c; hair Deep side part (swept right)
 set	phigal-25	face.long	1.094
 set	phigal-25	chin.long	-4.399
 set	phigal-25	width.1	1.200
@@ -947,6 +1115,12 @@ set	phigal-25	brow.thin	0.550
 set	phigal-25	nose.width	0.800
 set	phigal-25	nose.long	0.880
 set	phigal-25	nose.tip	0.800
+set	phigal-25	hair.r.swing	-4.000
+set	phigal-25	hair.l.swing	16.000
+set	phigal-25	hair.r.long	1.000
+set	phigal-25	hair.l.long	1.000
+set	phigal-25	hair.wave	0.000
+set	phigal-25	hair.wave.freq	14.000
 colour	phigal-25	nose	#e8c3a0
 colour	phigal-25	skin	#e8c3a0
 colour	phigal-25	iris	#7a6a3a
@@ -956,7 +1130,8 @@ colour	phigal-25	liner	#1b1416
 colour	phigal-25	blush	#d09088
 colour	phigal-25	contour	#94706a
 colour	phigal-25	highlight	#f3e2dc
-character	phigal-26	Phigal face 26	strand	Shape: D 86%, E 14%; skin a, eye f, mouth a, chin b, cheek a, brow d, nose rest, look s
+colour	phigal-25	hair	#2a211c
+character	phigal-26	Phigal face 26	strand	Shape: D 86%, E 14%; skin a, eye f, mouth a, chin b, cheek a, brow d, nose rest, look s; hair Centre, tight crimp
 set	phigal-26	face.long	1.093
 set	phigal-26	chin.long	-4.348
 set	phigal-26	width.1	1.200
@@ -983,6 +1158,12 @@ set	phigal-26	cheek.full	4.000
 set	phigal-26	ear.close	-3.000
 set	phigal-26	brow.high	-8.000
 set	phigal-26	brow.thin	0.600
+set	phigal-26	hair.r.swing	0.000
+set	phigal-26	hair.l.swing	0.000
+set	phigal-26	hair.r.long	1.000
+set	phigal-26	hair.l.long	1.000
+set	phigal-26	hair.wave	3.000
+set	phigal-26	hair.wave.freq	22.000
 colour	phigal-26	nose	#d9a876
 colour	phigal-26	skin	#d9a876
 colour	phigal-26	iris	#2e2a26
@@ -992,7 +1173,8 @@ colour	phigal-26	liner	#1b1416
 colour	phigal-26	blush	#c98682
 colour	phigal-26	contour	#8e6a62
 colour	phigal-26	highlight	#f3e2dc
-character	phigal-27	Phigal face 27	strand	Shape: D 71%, E 29%; skin b, eye a, mouth b, chin rest, cheek b, brow c, nose b, look e
+colour	phigal-26	hair	#3a2420
+character	phigal-27	Phigal face 27	strand	Shape: D 71%, E 29%; skin b, eye a, mouth b, chin rest, cheek b, brow c, nose b, look e; hair Side part, long, tight waves
 set	phigal-27	face.long	1.092
 set	phigal-27	chin.long	-4.298
 set	phigal-27	width.1	1.200
@@ -1023,6 +1205,12 @@ set	phigal-27	brow.thin	0.650
 set	phigal-27	nose.width	0.820
 set	phigal-27	nose.long	0.920
 set	phigal-27	nose.tip	0.800
+set	phigal-27	hair.r.swing	-3.000
+set	phigal-27	hair.l.swing	13.000
+set	phigal-27	hair.r.long	1.050
+set	phigal-27	hair.l.long	1.050
+set	phigal-27	hair.wave	4.000
+set	phigal-27	hair.wave.freq	20.000
 colour	phigal-27	nose	#c48e5c
 colour	phigal-27	skin	#c48e5c
 colour	phigal-27	iris	#5a3a22
@@ -1032,7 +1220,8 @@ colour	phigal-27	liner	#0e0c10
 colour	phigal-27	blush	#d0837d
 colour	phigal-27	contour	#8a5a52
 colour	phigal-27	highlight	#f6e6e0
-character	phigal-28	Phigal face 28	strand	Shape: D 57%, E 43%; skin c, eye d, mouth c, chin d, cheek c, brow b, nose e, look b
+colour	phigal-27	hair	#b89968
+character	phigal-28	Phigal face 28	strand	Shape: D 57%, E 43%; skin c, eye d, mouth c, chin d, cheek c, brow b, nose e, look b; hair Side part, shoulder length
 set	phigal-28	face.long	1.091
 set	phigal-28	chin.long	-4.247
 set	phigal-28	width.1	1.200
@@ -1062,6 +1251,12 @@ set	phigal-28	brow.thin	0.550
 set	phigal-28	nose.width	0.930
 set	phigal-28	nose.long	0.960
 set	phigal-28	nose.tip	0.820
+set	phigal-28	hair.r.swing	-3.000
+set	phigal-28	hair.l.swing	10.000
+set	phigal-28	hair.r.long	0.850
+set	phigal-28	hair.l.long	0.850
+set	phigal-28	hair.wave	0.000
+set	phigal-28	hair.wave.freq	14.000
 colour	phigal-28	nose	#a9794f
 colour	phigal-28	skin	#a9794f
 colour	phigal-28	iris	#b07a2e
@@ -1071,7 +1266,8 @@ colour	phigal-28	liner	#1b1416
 colour	phigal-28	blush	#d09088
 colour	phigal-28	contour	#94706a
 colour	phigal-28	highlight	#f3e2dc
-character	phigal-29	Phigal face 29	strand	Shape: D 43%, E 57%; skin d, eye rest, mouth d, chin a, cheek d, brow a, nose s, look rest
+colour	phigal-28	hair	#7a5636
+character	phigal-29	Phigal face 29	strand	Shape: D 43%, E 57%; skin d, eye rest, mouth d, chin a, cheek d, brow a, nose s, look rest; hair Side part, extra long, wavy
 set	phigal-29	face.long	1.089
 set	phigal-29	chin.long	-4.196
 set	phigal-29	width.1	1.200
@@ -1099,6 +1295,12 @@ set	phigal-29	brow.thin	0.650
 set	phigal-29	nose.width	0.920
 set	phigal-29	nose.long	0.940
 set	phigal-29	nose.tip	0.820
+set	phigal-29	hair.r.swing	11.000
+set	phigal-29	hair.l.swing	-2.000
+set	phigal-29	hair.r.long	1.200
+set	phigal-29	hair.l.long	1.200
+set	phigal-29	hair.wave	5.000
+set	phigal-29	hair.wave.freq	13.000
 colour	phigal-29	nose	#8a5a36
 colour	phigal-29	skin	#8a5a36
 colour	phigal-29	lip	#9e4f46
@@ -1107,7 +1309,8 @@ colour	phigal-29	liner	#1b1416
 colour	phigal-29	blush	#d09088
 colour	phigal-29	contour	#94706a
 colour	phigal-29	highlight	#f3e2dc
-character	phigal-30	Phigal face 30	strand	Shape: D 29%, E 71%; skin e, eye b, mouth e, chin f, cheek e, brow s, nose c, look d
+colour	phigal-29	hair	#46382c
+character	phigal-30	Phigal face 30	strand	Shape: D 29%, E 71%; skin e, eye b, mouth e, chin f, cheek e, brow s, nose c, look d; hair Side part, waves
 set	phigal-30	face.long	1.088
 set	phigal-30	chin.long	-4.145
 set	phigal-30	width.1	1.200
@@ -1139,6 +1342,12 @@ set	phigal-30	nose.width	0.840
 set	phigal-30	nose.long	1.020
 set	phigal-30	nose.out	1.500
 set	phigal-30	nose.tip	0.850
+set	phigal-30	hair.r.swing	12.000
+set	phigal-30	hair.l.swing	-3.000
+set	phigal-30	hair.r.long	1.000
+set	phigal-30	hair.l.long	1.000
+set	phigal-30	hair.wave	6.000
+set	phigal-30	hair.wave.freq	14.000
 colour	phigal-30	nose	#6b4226
 colour	phigal-30	skin	#6b4226
 colour	phigal-30	iris	#6f8fa8
@@ -1148,7 +1357,8 @@ colour	phigal-30	liner	#121012
 colour	phigal-30	blush	#c2807c
 colour	phigal-30	contour	#7d5c56
 colour	phigal-30	highlight	#f0dcd6
-character	phigal-31	Phigal face 31	strand	Shape: D 14%, E 86%; skin f, eye e, mouth f, chin c, cheek f, brow rest, nose f, look a
+colour	phigal-30	hair	#5c3d2a
+character	phigal-31	Phigal face 31	strand	Shape: D 14%, E 86%; skin f, eye e, mouth f, chin c, cheek f, brow rest, nose f, look a; hair Side part, short, wavy
 set	phigal-31	face.long	1.087
 set	phigal-31	chin.long	-4.095
 set	phigal-31	width.1	1.200
@@ -1176,6 +1386,12 @@ set	phigal-31	ear.close	-3.000
 set	phigal-31	nose.width	0.800
 set	phigal-31	nose.long	1.030
 set	phigal-31	nose.tip	0.850
+set	phigal-31	hair.r.swing	-2.000
+set	phigal-31	hair.l.swing	9.000
+set	phigal-31	hair.r.long	0.750
+set	phigal-31	hair.l.long	0.750
+set	phigal-31	hair.wave	6.000
+set	phigal-31	hair.wave.freq	15.000
 colour	phigal-31	nose	#4a2c18
 colour	phigal-31	skin	#4a2c18
 colour	phigal-31	iris	#3b2618
@@ -1185,7 +1401,8 @@ colour	phigal-31	liner	#1b1416
 colour	phigal-31	blush	#d09088
 colour	phigal-31	contour	#94706a
 colour	phigal-31	highlight	#f3e2dc
-character	phigal-32	Phigal face 32	strand	Shape: E 100%; skin rest, eye s, mouth rest, chin s, cheek rest, brow f, nose a, look f
+colour	phigal-31	hair	#2e2420
+character	phigal-32	Phigal face 32	strand	Shape: E 100%; skin rest, eye s, mouth rest, chin s, cheek rest, brow f, nose a, look f; hair Deep side part (swept left)
 set	phigal-32	face.long	1.086
 set	phigal-32	chin.long	-4.044
 set	phigal-32	width.1	1.200
@@ -1210,6 +1427,12 @@ set	phigal-32	brow.high	-7.000
 set	phigal-32	brow.thin	0.600
 set	phigal-32	nose.width	0.840
 set	phigal-32	nose.tip	0.820
+set	phigal-32	hair.r.swing	16.000
+set	phigal-32	hair.l.swing	-4.000
+set	phigal-32	hair.r.long	1.000
+set	phigal-32	hair.l.long	1.000
+set	phigal-32	hair.wave	0.000
+set	phigal-32	hair.wave.freq	14.000
 colour	phigal-32	skin	#f3d9bb
 colour	phigal-32	nose	#f3d9bb
 colour	phigal-32	iris	#6e7f6a
@@ -1219,3 +1442,4 @@ colour	phigal-32	liner	#1b1416
 colour	phigal-32	blush	#d09088
 colour	phigal-32	contour	#94706a
 colour	phigal-32	highlight	#f3e2dc
+colour	phigal-32	hair	#3b2a1f

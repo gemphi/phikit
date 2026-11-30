@@ -165,6 +165,19 @@ def bowed(rest, point, values):
     return out
 
 
+def waved(point, amplitude, frequency):
+    """A hair point (in the world) rippled side to side, a real wave along its strand - not a
+    texture painted over flat hair: `amplitude` how far it swings (mm), `frequency` how many
+    ripples down its length (per metre); eased out near the scalp so the wave grows out of the
+    hair rather than kinking it at the root."""
+    if not amplitude:
+        return point
+    grow = max(0.0, min(1.0, (1.56 - point.z) / 0.12))
+    out = point.copy()
+    out.x += grow * amplitude * math.sin(point.z * frequency) / 1000
+    return out
+
+
 def clear_of_eyes(skin, eyes, name, margin=0.0008):
     """Lids slide over the eyeball; they never pass into it. After a character's face is
     keyed, every point of its skin shape that has gone inside an eyeball (the iris bulges in
@@ -200,11 +213,15 @@ def clear_of_eyes(skin, eyes, name, margin=0.0008):
 
 
 def keyed(part, name, moved, values=None):
-    """Keep a part's shape under those bones as a shape key of that name; say how far its furthest point went."""
+    """Keep a part's shape under those bones as a shape key of that name; say how far its furthest point went.
+    A hair part also takes its own hairstyle's wave (`waved`): the bulk of the hair (every
+    piece but the front framing strand) hangs on no bone at all, so it would otherwise never
+    move - it keeps its own vertex as the start instead of being skipped."""
     if part.data.shape_keys is None:
         part.shape_key_add(name='Basis', from_mix=False)
     key = part.shape_key_add(name=name, from_mix=False)
     group = {g.index: g.name.removeprefix('DEF-') for g in part.vertex_groups if g.name.startswith('DEF-')}
+    is_hair = part.get('folder') == 'hair'
     # The bones moved in the world; a part's points are in its own space.
     world = part.matrix_world
     moved = {bone: world.inverted() @ m @ world for bone, m in moved.items()}
@@ -212,15 +229,19 @@ def keyed(part, name, moved, values=None):
     for vertex in part.data.vertices:
         held = [(group[g.group], g.weight) for g in vertex.groups if g.group in group and g.weight > 0]
         total = sum(w for _, w in held)
-        if not total:
+        if not total and not is_hair:
             continue
-        at = Vector((0.0, 0.0, 0.0))
-        for b, w in held:
-            at += (moved[b] @ vertex.co if b in moved else vertex.co) * (w / total)
+        at = vertex.co.copy()
+        if total:
+            at = Vector((0.0, 0.0, 0.0))
+            for b, w in held:
+                at += (moved[b] @ vertex.co if b in moved else vertex.co) * (w / total)
         if values:
-            at = widened(world @ at, held, values)
+            at = widened(world @ at, held, values) if total else world @ at
             if part.name == 'skin':
                 at = bowed(world @ vertex.co, at, values)
+            if is_hair:
+                at = waved(at, values.get('hair.wave', 0.0), values.get('hair.wave.freq', 16.0))
             at = world.inverted() @ at
         if (at - vertex.co).length < 1e-9:
             continue

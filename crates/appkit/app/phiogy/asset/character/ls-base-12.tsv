@@ -1,5 +1,5 @@
 Name	Phigal base 12
-After	Shape: S 33%, E 67%; skin s, eye c, mouth f, chin c, cheek d, brow rest, nose s, look c
+After	Shape: S 33%, E 67%; skin s, eye c, mouth f, chin c, cheek d, brow rest, nose s, look c; hair Deep side part (swept right)
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
@@ -16,6 +16,12 @@ ear.close	-3.5
 eye.size	0.9
 eye.tilt	-6
 face.long	1.044
+hair.l.long	1
+hair.l.swing	16
+hair.r.long	1
+hair.r.swing	-4
+hair.wave	0
+hair.wave.freq	14
 lid.low	-8
 lid.top	10
 lip.bottom.full	1.1

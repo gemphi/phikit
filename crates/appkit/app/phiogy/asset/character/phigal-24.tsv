@@ -1,5 +1,5 @@
 Name	Phigal face 24
-After	Shape: S 33%, E 67%; skin d, eye rest, mouth b, chin rest, cheek s, brow c, nose d, look rest
+After	Shape: S 33%, E 67%; skin d, eye rest, mouth b, chin rest, cheek s, brow c, nose d, look rest; hair Side part, extra long, wavy
 Made from	LS-FEMALE-MODEL-FACE-01.blend
 Height	175 cm
 Hair	strand
@@ -15,6 +15,12 @@ cheek.width	0.98
 chin.long	-3.938
 ear.close	-3
 face.long	1.044
+hair.l.long	1.2
+hair.l.swing	-2
+hair.r.long	1.2
+hair.r.swing	11
+hair.wave	5
+hair.wave.freq	13
 lip.bottom.full	1.2
 lip.bow	-0.4
 lip.bow.at	9.5
