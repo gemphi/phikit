@@ -16,6 +16,9 @@ Steps, in order (each reads `data/character/*.tsv`):
     round      fit, make, overlay and the mannequin way once, then a snapshot; a note may follow
     look       each drawing's make-up measured into paint.tsv (shadow strength, reach, liner, colour)
     bases      the 16 base faces (shape only) mixed between four fitted faces, into base.tsv
+    phigal     32 more base faces (8 by 4), the same four corners, into phigal.tsv
+    package    each phigal face as a stand-alone character: its own .blend, USD, facts and a
+               full-body picture, one folder each, under asset/character/package
     overlay  each sketch of `sketch.tsv` laid over its character's render, to see where they differ
     versus   every generated character beside its original drawing (after overlay and make)
 
@@ -35,6 +38,8 @@ STEP = {
     'fit': ('fit', 'fit'),
     'look': ('look', 'look'),
     'bases': ('base', 'bases'),
+    'phigal': ('base', 'phigal'),
+    'package': ('package', 'package'),
     'mannequin': ('mannequin', 'mannequin'),
     'versus': ('versus', 'versus'),
     'snapshot': ('version', 'snapshot'),
