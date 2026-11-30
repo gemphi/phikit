@@ -100,6 +100,8 @@ impl PPanel {
         let margin = theme.size(MARGIN).unwrap_or_default();
         let (room, high) = ((size.width - margin * 2.0).max(0.0), (size.height - margin * 2.0).max(0.0));
         let across = |token: &str| theme.size(token).unwrap_or(room).min(room);
+        // A square never reaches the window's edges: on a phone it keeps the margin, as a drawer and a sheet do.
+        let side = side.min(room).min(high);
         let rect = match (wide, shape) {
             (true, _) | (false, PShape::Whole) => whole,
             (false, PShape::Square) => PRect::new((size.width - side) / 2.0, (size.height - side) / 2.0, side, side),

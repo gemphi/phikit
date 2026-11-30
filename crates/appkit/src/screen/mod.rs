@@ -58,12 +58,17 @@ pub struct PScreen {
     resting: bool,
     /// How wide each line of text was set, kept from frame to frame.
     gauge: gauge::Gauge,
+    /// Whether the phone's keyboard was asked for, and where the last press
+    /// was that the next frame has not looked at yet.
+    typing: bool,
+    pressed: Option<PPoint>,
 }
 
 impl PScreen {
     fn press(&mut self, event: &MouseDownEvent, _: &mut Window, cx: &mut Context<Self>) {
         let at = PPoint::new(event.position.x.as_f32(), event.position.y.as_f32());
         self.stage.send(&PEvent::PointerDown(at));
+        self.pressed = Some(at);
         cx.notify();
     }
 
@@ -168,6 +173,19 @@ impl Render for PScreen {
         let tone = |name: &str, fit| album.tone(name, fit);
         let mut sheet = PSheet::gauged(look.as_ref(), &gauge).sized(&known).toned(&tone);
         self.stage.draw(&mut sheet);
+        // A phone's keyboard comes up when a press lands on the row of the
+        // field that takes the keys (where its caret is), never by itself;
+        // it goes when no field takes them.
+        let pressed = self.pressed.take();
+        let show = match (sheet.typing, pressed, self.typing) {
+            (Some(caret), Some(at), _) if (at.y - caret.center().y).abs() <= caret.size.height => Some(true),
+            (None, _, true) => Some(false),
+            _ => None,
+        };
+        show.into_iter().for_each(|show| {
+            self.typing = show;
+            phone::keyboard(show);
+        });
         let mark = sheet.mark;
         let paint = move |window: &mut Window, cx: &mut App| {
             // A frame of a moving picture that is no longer shown is let
@@ -244,7 +262,7 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
                 // Shown, and brought to the front, once the first frame is
                 // drawn (the platform runs this after the window is built).
                 window.activate_window();
-                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, gauge: gauge::Gauge::default() }
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, gauge: gauge::Gauge::default(), typing: false, pressed: None }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

@@ -86,6 +86,16 @@ pub fn inset() -> (f32, f32) {
     (0.0, 0.0)
 }
 
+/// Show the phone's own keyboard while a field takes the keys, and put it
+/// away when none does (`PSheet::typing`); a desk has its keys already.
+/// The activity's own view takes it (`gpui_mobile/src/keys.rs`).
+pub fn keyboard(shown: bool) {
+    #[cfg(target_os = "android")]
+    gpui_platform::gpui_mobile::android::app().into_iter().for_each(|app| gpui_platform::gpui_mobile::keys::keyboard(&app, shown));
+    #[cfg(not(target_os = "android"))]
+    let _ = shown;
+}
+
 /// Do slow work an app has before its window (reading what it shows over
 /// the network): on Android on a thread of its own while the app answers
 /// the system, which otherwise calls it "not responding"

@@ -69,8 +69,20 @@ $res = "$out\android-res-$Abi.zip"
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 & "$tools\aapt2.exe" link -o $bare -I $jar --manifest "$crate\android\AndroidManifest.xml" $res
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
+# The activity's few lines of Java (android\java: the view the on-screen keyboard writes into), compiled against
+# the platform and made into the package's classes.dex.
+$classes = "$out\android-java-$Abi"
+if (Test-Path $classes) { Move-Item $classes "$classes.old.$(Get-Date -Format yyyyMMddHHmmss)" }
+New-Item -ItemType Directory -Force "$classes\class", "$classes\dex" | Out-Null
+$java = @(Get-ChildItem "$crate\android\java" -Recurse -Filter *.java | ForEach-Object { $_.FullName })
+& javac -source 8 -target 8 -classpath $jar -d "$classes\class" $java 2>&1 | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'javac failed' }
+$built = @(Get-ChildItem "$classes\class" -Recurse -Filter *.class | ForEach-Object { $_.FullName })
+& "$tools\d8.bat" --lib $jar --min-api $api --output "$classes\dex" $built 2>&1 | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'd8 failed' }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::Open($bare, 'Update')
+[void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$classes\dex\classes.dex", 'classes.dex')
 [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$stage\lib\$Abi\libphiogy.so", "lib/$Abi/libphiogy.so")
 # The files by their paths with forward slashes, which aapt2 on Windows
 # writes with backslashes, where the phone finds nothing.

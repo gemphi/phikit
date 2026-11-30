@@ -113,7 +113,7 @@ impl PDraw for PField {
             let high = paint.theme().size(ROW).unwrap_or(size.height - at.y * 2.0);
             let wide = paint.theme().size(CARET).unwrap_or(line);
             let caret = PRect::new(origin.x + at.x + paint.measure(&before) - wide, origin.y + at.y, wide, high);
-            paint.fill(caret, accent);
+            paint.caret(caret, accent);
         }
     }
 }

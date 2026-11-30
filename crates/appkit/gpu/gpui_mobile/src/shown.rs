@@ -111,14 +111,23 @@ impl Shown {
     /// The surface has a new size, or the screen a new density.
     pub fn resized(&self, size: Size<DevicePixels>, scale: f32) {
         let points = points(size, scale);
-        {
+        let same = {
             let mut state = self.state.borrow_mut();
             match (state.size == points, state.scale == scale) {
-                (true, true) => return,
-                _ => (state.size, state.scale, state.pending) = (points, scale, Some(size)),
+                (true, true) => true,
+                _ => {
+                    (state.size, state.scale, state.pending) = (points, scale, Some(size));
+                    false
+                }
             }
+        };
+        match same {
+            // The same size, but what covers it may have changed (the
+            // on-screen keyboard came or went): it is drawn again, so the
+            // app lays itself out over what is still seen.
+            true => _ = self.with_callback(|callbacks| &mut callbacks.request_frame, |callback| callback(RequestFrameOptions { require_presentation: true, force_render: true })),
+            false => _ = self.with_callback(|callbacks| &mut callbacks.resize, |callback| callback(points, scale)),
         }
-        self.with_callback(|callbacks| &mut callbacks.resize, |callback| callback(points, scale));
     }
 
     /// The system took the surface away: the app went behind another.

@@ -27,6 +27,8 @@ pub mod inset;
 #[cfg(target_os = "android")]
 pub mod intent;
 #[cfg(target_os = "android")]
+pub mod keys;
+#[cfg(target_os = "android")]
 pub mod link;
 #[cfg(target_os = "android")]
 pub mod media;

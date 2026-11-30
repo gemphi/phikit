@@ -174,3 +174,16 @@ fn a_secret_field_draws_a_mark_for_each_character_and_keeps_what_was_typed() {
     field.draw(&mut sheet, PPoint::default());
     assert_eq!(sheet.text_list(), ["open"]);
 }
+
+#[test]
+fn a_field_that_takes_the_keys_tells_the_sheet_so_a_phone_shows_its_keyboard() {
+    let look = PLook::read("size\tcontrol.inset\t4\nsize\tcontrol.line\t2\nsize\ttext.advance\t8\nsize\ttext.line\t20\n");
+    // Not pressed: no caret, and no keyboard.
+    let mut sheet = PSheet::new(&look);
+    field().draw(&mut sheet, PPoint::default());
+    assert!(sheet.typing.is_none());
+    // Pressed: its caret is drawn through the painter, which notes it.
+    let mut sheet = PSheet::new(&look);
+    typed("a").draw(&mut sheet, PPoint::default());
+    assert!(sheet.typing.is_some());
+}

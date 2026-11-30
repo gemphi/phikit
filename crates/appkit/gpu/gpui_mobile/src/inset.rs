@@ -20,7 +20,7 @@ static FOOT: AtomicI32 = AtomicI32::new(-1);
 /// nothing on a phone with no cutout or older than Android 9.
 pub fn kept(app: &AndroidApp) -> (f32, f32) {
     let known = (TOP.load(Ordering::Relaxed), FOOT.load(Ordering::Relaxed));
-    match known.0 >= 0 && known.1 >= 0 {
+    let (top, foot) = match known.0 >= 0 && known.1 >= 0 {
         true => (known.0 as f32, known.1 as f32),
         false => {
             let read = ask(app).filter(|(top, foot)| *top >= 0 && *foot >= 0);
@@ -30,6 +30,20 @@ pub fn kept(app: &AndroidApp) -> (f32, f32) {
             });
             read.map_or((0.0, 0.0), |(top, foot)| (top as f32, foot as f32))
         }
+    };
+    (top, foot.max(keyboard(app)))
+}
+
+/// How much of the window's foot the on-screen keyboard covers, while it
+/// is shown: a NativeActivity's window is not made smaller for it, but
+/// its content rectangle ends over it.
+fn keyboard(app: &AndroidApp) -> f32 {
+    let tall = app.native_window().map_or(0, |window| window.height());
+    let seen = app.content_rect();
+    // A rectangle not told yet is empty: nothing is known to cover the window then.
+    match seen.bottom > seen.top {
+        true => (tall - seen.bottom).max(0) as f32,
+        false => 0.0,
     }
 }
 

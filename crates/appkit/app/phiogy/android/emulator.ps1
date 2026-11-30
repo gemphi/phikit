@@ -14,7 +14,7 @@ $sdk = "$env:USERPROFILE\Android\sdk"
 $adb = "$sdk\platform-tools\adb.exe"
 $apk = "$root\target\mobile\phiogy-x86_64.apk"
 # The package's name and its one activity (AndroidManifest.xml).
-$activity = 'com.phiegg.phiogy/android.app.NativeActivity'
+$activity = 'com.phiegg.phiogy/.PhiogyActivity'
 
 if ($Build) { & "$PSScriptRoot\build.ps1" -Abi x86_64 }
 

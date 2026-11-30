@@ -209,10 +209,7 @@ impl Host for AndroidHost {
     }
 
     fn keyboard(&self, shown: bool) {
-        match shown {
-            true => self.app.show_soft_input(true),
-            false => self.app.hide_soft_input(true),
-        }
+        crate::keys::keyboard(&self.app, shown);
     }
 
     fn folder(&self) -> Option<PathBuf> {

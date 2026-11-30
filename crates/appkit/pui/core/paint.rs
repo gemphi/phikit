@@ -153,6 +153,14 @@ pub trait PPaint {
     /// Fill a rectangle with a colour.
     fn fill(&mut self, rect: PRect, color: PColor);
 
+    /// Draw a field's caret, where the next character goes: every field
+    /// draws it through here, so the painter knows a field takes the keys
+    /// (the sheet notes it, and a phone shows its keyboard). A painter
+    /// that keeps no note fills it.
+    fn caret(&mut self, rect: PRect, color: PColor) {
+        self.fill(rect, color);
+    }
+
     /// Fill a rectangle with its corners rounded by `radius`. A painter
     /// that cannot round fills it square.
     fn round(&mut self, rect: PRect, _radius: f32, color: PColor) {
