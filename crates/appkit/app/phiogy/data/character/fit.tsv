@@ -5,74 +5,72 @@
 # pose	character	yaw	pitch	roll	scale	x	y
 # set	character	control	value
 # error	character	before	after (thousandths of the crop, the mean miss)
-pose	ls-face-01-d	-9.37	7.13	-4.10	2081.02	759.27	3679.39
-set	ls-face-01-d	face.long	1.099
+pose	ls-face-01-d	-9.62	2.91	-3.18	2046.99	707.79	3665.83
+set	ls-face-01-d	face.long	1.094
 set	ls-face-01-d	width.1	1.200
 set	ls-face-01-d	width.2	1.200
 set	ls-face-01-d	width.3	1.200
 set	ls-face-01-d	width.4	1.200
-set	ls-face-01-d	width.5	1.188
+set	ls-face-01-d	width.5	1.191
 set	ls-face-01-d	width.6	1.200
 set	ls-face-01-d	width.7	1.200
 set	ls-face-01-d	eye.size	0.700
 set	ls-face-01-d	eye.width	1.100
-set	ls-face-01-d	eye.in.high	2.870
+set	ls-face-01-d	eye.in.high	2.203
 set	ls-face-01-d	eye.tilt	-5.000
-set	ls-face-01-d	lid.top	15.614
+set	ls-face-01-d	lid.top	16.035
 set	ls-face-01-d	lid.low	8.000
-set	ls-face-01-d	eye.apart	4.133
-set	ls-face-01-d	eye.high	-0.519
-set	ls-face-01-d	brow.high	-16.852
+set	ls-face-01-d	eye.apart	4.676
+set	ls-face-01-d	eye.high	0.500
+set	ls-face-01-d	brow.high	-16.227
 set	ls-face-01-d	brow.in.high	14.000
-set	ls-face-01-d	brow.out.high	-13.999
-set	ls-face-01-d	brow.tilt	14.741
-set	ls-face-01-d	nose.width	1.120
-set	ls-face-01-d	nose.long	0.938
-set	ls-face-01-d	mouth.width	1.067
-set	ls-face-01-d	mouth.high	-0.930
-set	ls-face-01-d	lip.full	0.700
-set	ls-face-01-d	mouth.corner	0.933
-set	ls-face-01-d	chin.long	0.033
-set	ls-face-01-d	hair.r.swing	0.225
-set	ls-face-01-d	hair.l.swing	0.053
-set	ls-face-01-d	hair.r.long	0.953
-set	ls-face-01-d	hair.l.long	0.952
-error	ls-face-01-d	4.9	4.6	16.6	2.9	1.0	1.0	13.0	7.2	2.9	2.7
-pose	ls-face-01-e	-4.41	6.30	-1.48	3730.86	671.57	6378.80
-set	ls-face-01-e	face.long	1.063
+set	ls-face-01-d	brow.out.high	-14.000
+set	ls-face-01-d	brow.tilt	18.608
+set	ls-face-01-d	nose.width	1.102
+set	ls-face-01-d	nose.long	0.993
+set	ls-face-01-d	mouth.width	1.154
+set	ls-face-01-d	mouth.high	0.531
+set	ls-face-01-d	mouth.corner	-1.034
+set	ls-face-01-d	chin.long	-4.399
+set	ls-face-01-d	hair.r.swing	0.600
+set	ls-face-01-d	hair.l.swing	-0.102
+set	ls-face-01-d	hair.r.long	0.922
+set	ls-face-01-d	hair.l.long	0.921
+error	ls-face-01-d	4.6	5.1	10.7	3.1	3.1	1.4	7.0	7.1	2.6	2.9
+pose	ls-face-01-e	-4.53	1.67	-1.15	3661.20	638.04	6329.97
+set	ls-face-01-e	face.long	1.086
 set	ls-face-01-e	width.1	1.200
 set	ls-face-01-e	width.2	1.200
 set	ls-face-01-e	width.3	1.200
-set	ls-face-01-e	width.4	1.144
-set	ls-face-01-e	width.5	1.163
+set	ls-face-01-e	width.4	1.114
+set	ls-face-01-e	width.5	1.167
 set	ls-face-01-e	width.6	1.200
 set	ls-face-01-e	width.7	1.200
-set	ls-face-01-e	eye.size	0.766
+set	ls-face-01-e	eye.size	0.782
 set	ls-face-01-e	eye.width	1.100
-set	ls-face-01-e	eye.in.high	0.543
-set	ls-face-01-e	eye.tilt	-5.000
-set	ls-face-01-e	lid.top	23.672
+set	ls-face-01-e	eye.in.high	1.994
+set	ls-face-01-e	eye.tilt	-4.942
+set	ls-face-01-e	lid.top	24.158
 set	ls-face-01-e	lid.low	8.000
-set	ls-face-01-e	eye.apart	0.935
+set	ls-face-01-e	eye.apart	1.745
 set	ls-face-01-e	eye.high	0.500
-set	ls-face-01-e	brow.high	-6.284
+set	ls-face-01-e	brow.high	-5.815
 set	ls-face-01-e	brow.in.high	14.000
 set	ls-face-01-e	brow.out.high	-14.000
 set	ls-face-01-e	brow.tilt	28.000
 set	ls-face-01-e	nose.width	1.200
-set	ls-face-01-e	nose.long	1.047
-set	ls-face-01-e	mouth.width	0.914
-set	ls-face-01-e	mouth.high	-1.561
-set	ls-face-01-e	lip.full	0.700
-set	ls-face-01-e	mouth.corner	1.085
-set	ls-face-01-e	chin.long	-1.443
-set	ls-face-01-e	hair.r.swing	-5.641
-set	ls-face-01-e	hair.l.swing	5.686
-set	ls-face-01-e	hair.r.long	0.733
-set	ls-face-01-e	hair.l.long	0.720
-error	ls-face-01-e	7.5	7.8	30.1	1.9	2.1	1.4	33.3	25.7	4.0	4.1
-pose	ls-face-01-s	12.31	14.37	5.82	2401.68	85.44	4092.14
-set	ls-face-01-s	face.long	0.977
+set	ls-face-01-e	nose.long	1.090
+set	ls-face-01-e	mouth.width	1.073
+set	ls-face-01-e	mouth.high	-0.701
+set	ls-face-01-e	mouth.corner	-1.415
+set	ls-face-01-e	chin.long	-4.044
+set	ls-face-01-e	hair.r.swing	-3.920
+set	ls-face-01-e	hair.l.swing	3.824
+set	ls-face-01-e	hair.r.long	0.771
+set	ls-face-01-e	hair.l.long	0.757
+error	ls-face-01-e	7.9	8.5	18.4	4.3	4.3	2.4	28.5	26.5	3.9	4.0
+pose	ls-face-01-s	11.68	11.36	5.41	2398.04	108.04	4148.06
+set	ls-face-01-s	face.long	0.961
 set	ls-face-01-s	width.1	1.200
 set	ls-face-01-s	width.2	1.200
 set	ls-face-01-s	width.3	1.200
@@ -82,25 +80,24 @@ set	ls-face-01-s	width.6	1.200
 set	ls-face-01-s	width.7	1.200
 set	ls-face-01-s	eye.size	0.700
 set	ls-face-01-s	eye.width	1.100
-set	ls-face-01-s	eye.in.high	0.003
+set	ls-face-01-s	eye.in.high	0.759
 set	ls-face-01-s	eye.tilt	-5.000
-set	ls-face-01-s	lid.top	11.450
-set	ls-face-01-s	lid.low	-3.275
-set	ls-face-01-s	eye.apart	-0.146
+set	ls-face-01-s	lid.top	8.901
+set	ls-face-01-s	lid.low	-2.476
+set	ls-face-01-s	eye.apart	0.216
 set	ls-face-01-s	eye.high	0.500
-set	ls-face-01-s	brow.high	-10.121
+set	ls-face-01-s	brow.high	-9.798
 set	ls-face-01-s	brow.in.high	-14.000
 set	ls-face-01-s	brow.out.high	-14.000
-set	ls-face-01-s	brow.tilt	4.062
-set	ls-face-01-s	nose.width	1.113
-set	ls-face-01-s	nose.long	1.027
-set	ls-face-01-s	mouth.width	0.751
-set	ls-face-01-s	mouth.high	-0.113
-set	ls-face-01-s	lip.full	0.758
-set	ls-face-01-s	mouth.corner	-0.177
-set	ls-face-01-s	chin.long	-1.690
+set	ls-face-01-s	brow.tilt	8.999
+set	ls-face-01-s	nose.width	1.048
+set	ls-face-01-s	nose.long	1.007
+set	ls-face-01-s	mouth.width	0.896
+set	ls-face-01-s	mouth.high	-0.377
+set	ls-face-01-s	mouth.corner	-0.937
+set	ls-face-01-s	chin.long	-3.725
 set	ls-face-01-s	hair.r.swing	0.000
 set	ls-face-01-s	hair.l.swing	0.000
 set	ls-face-01-s	hair.r.long	1.000
 set	ls-face-01-s	hair.l.long	1.000
-error	ls-face-01-s	5.6	5.9	17.6	1.9	0.9	0.8	0.0	0.0	2.8	3.0
+error	ls-face-01-s	6.2	5.8	23.0	2.8	2.5	1.8	0.0	0.0	2.7	3.0

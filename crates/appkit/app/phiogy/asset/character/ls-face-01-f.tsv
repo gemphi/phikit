@@ -20,13 +20,13 @@ face.long	1.04
 jaw.width	0.92
 lid.low	-8
 lid.top	10
-lip.bottom.full	1.15
+lip.bottom.full	1.1
 lip.bow	-0.5
 lip.bow.at	8.5
-lip.bow.dip	0.45
-lip.bow.peak	0.7
+lip.bow.dip	0.35
+lip.bow.peak	0.6
 lip.full	1.05
-lip.top.full	0.97
+lip.top.full	1
 mouth.corner	0.3
 mouth.width	0.97
 nose.long	1.03

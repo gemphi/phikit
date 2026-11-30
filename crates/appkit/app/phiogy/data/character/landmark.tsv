@@ -150,12 +150,14 @@ at	ls-face-01-e	eye.low	620.3	395.1
 #
 # The controls the fit may move to bring the model's landmarks onto the
 # sketch's, each with its bounds (control.tsv's values). The mouth's own shape - the bow's
-# peak and dip, the top lip against the bottom, how far the lips are apart - is not fit: the
-# user, 30 November 2026, after the fit opened D and S's mouths (lip.top.high moving the top
-# lip up while lip.low.high moved the bottom down, nothing held them together) and left the
-# bow flat (lip.bow.peak/dip sat at their resting 0 the whole time): these are hand-set from
-# the drawings instead (variant.tsv, facet.tsv), the same way mouth.corner and lip.bow always
-# were for the characters with no sketch.
+# peak and dip, the top lip against the bottom, how full the lips are overall, how far the
+# lips are apart - is not fit: the user, 30 November 2026, after the fit opened D and S's
+# mouths (lip.top.high moving the top lip up while lip.low.high moved the bottom down, nothing
+# held them together), left the bow flat (lip.bow.peak/dip sat at their resting 0 the whole
+# time), and left `lip.full` pinned to its own lower bound (0.7, as thin as it is ever let go)
+# for D and E both - clamped, not measured, and shrinking the top/bottom difference set by
+# hand right back down: these are hand-set from the drawings instead (variant.tsv, facet.tsv),
+# the same way mouth.corner and lip.bow always were for the characters with no sketch.
 #
 # free	control	low	high
 free	face.long	0.85	1.15
@@ -182,7 +184,6 @@ free	nose.width	0.7	1.2
 free	nose.long	0.8	1.2
 free	mouth.width	0.75	1.2
 free	mouth.high	-5	5
-free	lip.full	0.7	1.8
 free	mouth.corner	-4	4
 free	chin.long	-12	12
 free	hair.r.swing	-25	25
