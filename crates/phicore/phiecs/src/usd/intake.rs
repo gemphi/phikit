@@ -90,7 +90,7 @@ fn place(world: &mut World, prim: &Prim, above: &str, parent: Option<Word>, made
     if !component.is_empty() {
         world.bind(word, ComponentSet(component));
     }
-    parent.into_iter().for_each(|parent| adopt(world, word, parent));
+    parent.into_iter().for_each(|parent| _ = adopt(world, word, parent));
     for child in &prim.child {
         place(world, child, &path, Some(word), made);
     }

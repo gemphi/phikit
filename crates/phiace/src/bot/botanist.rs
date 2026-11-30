@@ -21,7 +21,7 @@ pub mod machine;
 
 use std::path::PathBuf;
 
-use phiecs::comp::{Parent, Pose, adopt, place};
+use phiecs::comp::{Pose, adopt, place};
 use phiecs::prelude::*;
 
 use crate::table::Table;
@@ -177,7 +177,7 @@ impl Botanist {
 
     /// "Exit Game": back to making the robot, out of the greenhouse.
     pub fn exit(&mut self) {
-        self.world.unbind::<Parent>(self.robot);
+        self.world.clear_parent(self.robot, false);
         self.world.unbind::<drive::Drive>(self.robot);
         self.world.bind(self.robot, Pose::default());
         self.world.bind(self.robot, Machine::default());

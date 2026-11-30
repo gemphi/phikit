@@ -4,7 +4,7 @@
 //! The names and numbers are the tables `part`, `material`, `light`,
 //! `face` and `default`.
 
-use phiecs::comp::{Parent, Pose, adopt};
+use phiecs::comp::{Pose, adopt};
 use phiecs::prelude::*;
 use phiecs::usd::{Stage, intake};
 
@@ -73,8 +73,8 @@ pub fn build(world: &mut World, model: Word, look: &Look, data: &Data) -> Vec<Wo
     look.part.iter().map(|(part, choice)| {
         let word = world.coin_bare(&format!("{MODEL}/{part}"));
         // A part chosen again is built anew: what it held goes.
-        let held: Vec<Word> = world.each::<Parent>().filter(|(_, p)| p.0 == word).map(|(w, _)| w).collect();
-        held.into_iter().for_each(|w| _ = world.unbind::<Parent>(w));
+        let held: Vec<Word> = world.tree.children(word).to_vec();
+        held.into_iter().for_each(|w| _ = world.clear_parent(w, false));
         world.bind(word, Pose::default());
         adopt(world, word, model);
         let scene = data.game.get("scene.part").replace("{part}{n}", &choice.shape);

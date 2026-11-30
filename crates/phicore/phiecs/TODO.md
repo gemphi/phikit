@@ -25,7 +25,8 @@ Every file stays under 250 lines and the crate keeps no dependencies.
 - [x] `comp/space/pose.rs`: `Pose { t, r, s }`, `WorldMatrix`
 - [x] `comp/pose.rs`: `Pose { translate, orient, scale }` as USD's xformOps, `Matrix` (2026-11-23, the botanist's and the USD intake's)
 - [x] `comp/tree.rs`: `Parent`, `Placed`, `adopt`, `children`, `matrix`, `place` (2026-11-23, the same)
-- [ ] one pose and one tree: `comp/pose.rs` + `comp/tree.rs` and `comp/space/pose.rs` + `entity/tree.rs` were built on two branches (merged 2026-11-29); move the USD intake, phiace's botanist and phibot onto `comp/space` and `entity/tree` (quaternion order and matrix layout differ: `[w,x,y,z]` by rows there, `[x,y,z,w]` by columns here), then drop the first two
+- [x] one tree: `comp/tree.rs` kept its own `Parent` aspect beside `entity/tree.rs`'s `World::tree`; `adopt`, `children` and `matrix` now read and write `World::tree`, the `Parent` aspect is gone, and `forget` takes a USD thing out of the tree (2026-11-30). phiace's botanist detaches with `clear_parent`
+- [ ] one pose: `comp/pose.rs` (`Pose`, `Matrix`, `Placed`) and `comp/space/pose.rs` (`Pose`, `WorldMatrix`) still both exist; move the USD intake, phiusd, phiace's botanist and phibot onto `comp/space` (quaternion order and matrix layout differ: `[w,x,y,z]` by rows there, `[x,y,z,w]` by columns here), then drop `comp/pose.rs`
 - [x] `comp/time/clock.rs`: `Clock { tick, time, dt, fps }`
 - [x] `comp/time/track.rs`, `journal.rs`: `Track<A>`, the `Journal` trait, the in-memory journal
 - [ ] `comp/anim/bind.rs`: `Bind { word, aspect, field }`, `Animated<T> { base, live }`
