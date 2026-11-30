@@ -12,15 +12,20 @@ brow.high	-7
 brow.thin	0.55
 cheek.full	4
 cheek.width	0.97
-chin.long	-1.26
+chin.long	-1.127
 ear.close	-3
 eye.size	0.88
 eye.tilt	-8
-face.long	0.973
+face.long	0.985
 lid.low	-8
 lid.top	10
+lip.bottom.full	1.15
 lip.bow	-0.6
+lip.bow.at	8
+lip.bow.dip	0.5
+lip.bow.peak	0.8
 lip.full	1.15
+lip.top.full	0.95
 mouth.corner	0.2
 nose.long	1.02
 nose.out	1.5
@@ -33,13 +38,13 @@ width.4	1.133
 width.5	1.133
 width.6	1.133
 width.7	1.133
-Face height	176.3 mm
+Face height	177.6 mm
 Face width	139.4 mm
 Cheekbone width	131.7 mm
 Jaw width	126.4 mm
 Jaw width at the mouth	91.4 mm
 Chin width	70.3 mm
-Chin height	34.7 mm
+Chin height	35.0 mm
 Forehead height	38.9 mm
 Eye width	40.3 mm
 Eye opening	15.4 mm
@@ -48,12 +53,12 @@ Between the pupils	71.4 mm
 Between the eyes	33.9 mm
 Brow over the eye	18.3 mm
 Brow tilt	2.9 deg
-Nose length	49.4 mm
+Nose length	50.0 mm
 Nose width	30.4 mm
 Nose tip forward	11.4 mm
 Mouth width	54.9 mm
-Lips height	16.5 mm
-Lip to nose	10.5 mm
+Lips height	16.8 mm
+Lip to nose	10.6 mm
 Face width to height	0.79
 Jaw to cheekbone	0.96
 Eye gap to eye width	0.84

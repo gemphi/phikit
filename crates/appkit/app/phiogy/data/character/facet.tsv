@@ -30,10 +30,13 @@ cheek	cheek.full
 cheek	ear.close
 mouth	mouth.width
 mouth	lip.full
-mouth	lip.top.high
-mouth	lip.low.high
+mouth	lip.top.full
+mouth	lip.bottom.full
 mouth	mouth.corner
 mouth	lip.bow
+mouth	lip.bow.peak
+mouth	lip.bow.dip
+mouth	lip.bow.at
 mouth	mouth.high
 #
 # facet	colour

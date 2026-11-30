@@ -9,16 +9,21 @@ Rig	204 joints
 Parts	49, 146216 triangles
 Hat	none
 cheek.full	4
-chin.long	-0.236
+chin.long	0.011
 chin.out	2
 ear.close	-3
 eye.size	0.9
 eye.tilt	-5
-face.long	1.028
+face.long	1.033
 lid.low	-8
 lid.top	9
+lip.bottom.full	1.15
 lip.bow	-0.5
+lip.bow.at	8.5
+lip.bow.dip	0.45
+lip.bow.peak	0.7
 lip.full	1.05
+lip.top.full	0.97
 mouth.corner	0.3
 mouth.width	0.97
 nose.long	0.92
@@ -28,16 +33,16 @@ width.1	1.067
 width.2	1.067
 width.3	1.067
 width.4	1.067
-width.5	1.06
-width.6	1.06
+width.5	1.063
+width.6	1.067
 width.7	1.067
-Face height	181.8 mm
+Face height	182.1 mm
 Face width	143.7 mm
 Cheekbone width	135.8 mm
 Jaw width	126.4 mm
 Jaw width at the mouth	91.4 mm
 Chin width	70.3 mm
-Chin height	36.4 mm
+Chin height	36.3 mm
 Forehead height	34.6 mm
 Eye width	41.2 mm
 Eye opening	16.0 mm
@@ -46,12 +51,12 @@ Between the pupils	71.4 mm
 Between the eyes	34.0 mm
 Brow over the eye	24.8 mm
 Brow tilt	5.4 deg
-Nose length	47.0 mm
+Nose length	47.3 mm
 Nose width	27.9 mm
 Nose tip forward	9.5 mm
 Mouth width	53.3 mm
 Lips height	16.0 mm
-Lip to nose	17.2 mm
+Lip to nose	17.3 mm
 Face width to height	0.79
 Jaw to cheekbone	0.93
 Eye gap to eye width	0.83

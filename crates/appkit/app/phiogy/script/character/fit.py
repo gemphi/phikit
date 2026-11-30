@@ -462,6 +462,10 @@ def fit():
         highc = [b for _, _, b in free]
         spread = np.array([b - a for _, a, b in free])
         rest = np.array([resting[c] for c, _, _ in free])
+        # A control carried over from an older fit.tsv (make.read() seeds `own` from it) can sit
+        # outside a bound since tightened; solve() only clips points it moves to, never its own
+        # starting point, so it would otherwise never come back in. Hold it to its bound here.
+        cstart = [min(max(v, a), b) for v, (_, a, b) in zip(cstart, free)]
 
         def whole_miss(q):
             values = {**own, **dict(zip(name, q[6:]))}

@@ -19,8 +19,13 @@ eye.tilt	-4.7
 face.long	1
 lid.low	-5
 lid.top	6
+lip.bottom.full	1.25
 lip.bow	-0.6
+lip.bow.at	7.5
+lip.bow.dip	0.8
+lip.bow.peak	1.1
 lip.full	1.15
+lip.top.full	1
 mouth.corner	0.4
 mouth.width	0.96
 nose.long	0.96

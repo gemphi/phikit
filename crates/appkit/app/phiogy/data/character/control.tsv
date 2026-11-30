@@ -48,6 +48,8 @@ control	nose.out	move	out	-	nose.001 nose.002 nose.003
 control	nose.tip	scale	wide high deep	nose.002:head	nose.002 nose.003 nose.004 nose.?.001
 control	mouth.width	scale	wide	middle	lip.*
 control	lip.full	scale	high	lip.T.L:head+lip.B.L:head	lip.*
+control	lip.top.full	scale	high	lip.T.L:head	lip.T.*
+control	lip.bottom.full	scale	high	lip.B.L:head	lip.B.*
 control	lip.top.high	move	up	-	lip.T.? lip.T.?.001
 control	lip.low.high	move	up	-	lip.B.? lip.B.?.001
 control	mouth.high	move	up	-	lip.* teeth.* tongue*

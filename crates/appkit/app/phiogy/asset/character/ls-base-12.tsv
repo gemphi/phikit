@@ -10,16 +10,21 @@ Parts	49, 146216 triangles
 Hat	none
 cheek.full	5
 cheek.width	0.93
-chin.long	-2.391
+chin.long	-1.525
 chin.out	2
 ear.close	-3.5
 eye.size	0.9
 eye.tilt	-6
-face.long	1.015
+face.long	1.034
 lid.low	-8
 lid.top	10
+lip.bottom.full	1.15
 lip.bow	-0.5
+lip.bow.at	8.5
+lip.bow.dip	0.45
+lip.bow.peak	0.7
 lip.full	1.05
+lip.top.full	0.97
 mouth.corner	0.3
 mouth.width	0.97
 nose.long	0.94
@@ -28,17 +33,17 @@ nose.width	0.92
 width.1	1.2
 width.2	1.2
 width.3	1.2
-width.4	1.159
-width.5	1.162
+width.4	1.163
+width.5	1.175
 width.6	1.2
 width.7	1.2
-Face height	182.4 mm
+Face height	183.8 mm
 Face width	133.7 mm
 Cheekbone width	126.3 mm
 Jaw width	126.4 mm
 Jaw width at the mouth	91.4 mm
 Chin width	70.3 mm
-Chin height	38.1 mm
+Chin height	37.9 mm
 Forehead height	34.6 mm
 Eye width	41.2 mm
 Eye opening	15.7 mm
@@ -47,12 +52,12 @@ Between the pupils	71.4 mm
 Between the eyes	33.7 mm
 Brow over the eye	25.1 mm
 Brow tilt	5.4 deg
-Nose length	47.5 mm
+Nose length	48.5 mm
 Nose width	32.1 mm
 Nose tip forward	9.8 mm
 Mouth width	53.3 mm
-Lips height	15.8 mm
-Lip to nose	15.9 mm
+Lips height	16.1 mm
+Lip to nose	16.2 mm
 Face width to height	0.73
 Jaw to cheekbone	1.00
 Eye gap to eye width	0.82

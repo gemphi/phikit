@@ -27,7 +27,10 @@ def options():
     {control: value}}, 'colour': {facet: {look: colour}}}}`."""
     rows = table.rows('variant')
     mapped = table.rows('facet')
-    controls = {key for key, *_ in table.of(table.rows('control'), 'control')}
+    # The lip's bow (morph.bowed) is read straight off a character's values, never through a
+    # bone in control.tsv, so it is not among the rows below; named here so it still counts as
+    # a control, not a colour.
+    controls = {key for key, *_ in table.of(table.rows('control'), 'control')} | {'lip.bow.peak', 'lip.bow.dip', 'lip.bow.at'}
     control_facet, colour_facet = {}, {}
     for row in mapped:
         if row[0] in SPREAD and len(row) == 2:
