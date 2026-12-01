@@ -30,6 +30,26 @@ impl PTable {
         &self.row
     }
 
+    /// Every value given under a name, in order: for a name a table
+    /// lists more than once (the ports a setting allows).
+    pub fn every(&self, name: &str) -> Vec<&str> {
+        self.row.iter().filter(|(known, _)| known == name).map(|(_, value)| value.as_str()).collect()
+    }
+
+    /// The rows whose names start with `head`, the head taken off, each
+    /// name once with its first row (a server's own row before the one
+    /// shipped).
+    pub fn under(&self, head: &str) -> Vec<(&str, &str)> {
+        let mut seen: Vec<(&str, &str)> = Vec::new();
+        for (name, value) in &self.row {
+            match name.strip_prefix(head) {
+                Some(rest) if !seen.iter().any(|(had, _)| *had == rest) => seen.push((rest, value.as_str())),
+                _ => {}
+            }
+        }
+        seen
+    }
+
     /// What a name stands for, with `{word}` in it replaced by `with`.
     pub fn fill(&self, name: &str, word: &str, with: &str) -> String {
         self.get(name).replace(&format!("{{{word}}}"), with)

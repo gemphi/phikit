@@ -1,11 +1,12 @@
 //! Phione on a server: `phione` (or `phione --serve`) listens for the
 //! apps' letters; `phione --mail <address>` sends one letter there to try
 //! the mail server, and says what it said; `phione --check` only says
-//! hello, signs in (when a mailbox is set) and goodbye.
+//! hello, signs in (when a mailbox is set) and goodbye; `phione --crash
+//! [YYYY-MM-DD]` says the crash reports of that day, or of today.
 
 use std::process::ExitCode;
 
-use phione::{Door, Letter, Set, smtp};
+use phione::{Door, Letter, Set, crash, smtp};
 
 fn main() -> ExitCode {
     let set = Set::own();
@@ -14,6 +15,7 @@ fn main() -> ExitCode {
         (None | Some("--serve"), _) => serve(set),
         (Some("--mail"), Some(to)) => try_mail(&set, &to),
         (Some("--check"), _) => check(&set),
+        (Some("--crash"), day) => crashes(&set, day),
         _ => {
             eprintln!("{}", set.say("use", &[]));
             ExitCode::FAILURE
@@ -69,6 +71,21 @@ fn try_mail(set: &Set, to: &str) -> ExitCode {
         }
         Err(fault) => {
             eprintln!("{}", set.say("log.failed", &[("place", letter.place()), ("why", &fault.to_string())]));
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// The crash reports of that day, or of today, as Phione keeps them.
+fn crashes(set: &Set, day: Option<String>) -> ExitCode {
+    let query = day.map(|day| format!("day={day}")).unwrap_or_default();
+    match crash::see(set, &query, chrono::Utc::now()) {
+        Ok(seen) => {
+            println!("{}", serde_json::to_string_pretty(&seen).unwrap_or_default());
+            ExitCode::SUCCESS
+        }
+        Err(refused) => {
+            eprintln!("{}", set.say(&format!("say.{}", refused.name), &[("why", &refused.why)]));
             ExitCode::FAILURE
         }
     }

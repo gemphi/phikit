@@ -22,6 +22,8 @@ pub mod android;
 #[cfg(target_os = "android")]
 pub mod asset;
 #[cfg(target_os = "android")]
+pub mod clip;
+#[cfg(target_os = "android")]
 pub mod inset;
 #[cfg(target_os = "android")]
 pub mod intent;

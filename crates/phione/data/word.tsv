@@ -25,7 +25,7 @@ say.row	That change is not allowed: {why}
 say.keep	The change could not be kept, as the server has no folder of its own rows (serve.tsv's over) or it could not be written. {why}
 say.try	The new mail server did not take Phione: {why}
 log.change	The mail server is now {host}:{port}.
-use	phione [--serve] | phione --check | phione --mail <address>
+use	phione [--serve] | phione --check | phione --mail <address> | phione --crash [YYYY-MM-DD]
 log.check	The mail server {host}:{port} takes Phione.
 log.open	Phione listens on {at}
 log.nokey	No key is set ({name}), so every request is refused.
@@ -33,3 +33,18 @@ log.sent	A letter went to someone at {place}.
 log.failed	A letter to someone at {place} failed: {why}
 try.subject	Phione can send mail
 try.text	Hi,\n\nThis letter came from Phione through {host}, from {from}.\nIf you can read it, codes and resets will reach people too.\n\nPhione
+code.report	report
+say.report	A crash report is a JSON object of words (data/crash.tsv).
+code.full	full
+say.full	Today's crash reports are as many as Phione keeps in a day.
+code.day	day
+say.day	A day is written YYYY-MM-DD.
+log.crash	A crash in {app} {version} on {system} is kept.
+code.code	code
+say.code	That code is wrong or has run out.
+code.wait	wait
+say.wait	A code was sent a moment ago - wait {why} seconds for another.
+code.many	too_many
+say.many	That address has been sent as many codes as it may be in an hour.
+429	Too Many Requests
+log.code	A code went to someone at {place}.

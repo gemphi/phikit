@@ -6,7 +6,17 @@
 #   see.mail the mail server's settings, the password only as set or not
 #   set.mail new mail server settings, within data/change.tsv, tried
 #            before they are kept (the administrators' word)
+#   crash    keep an app's crash report (Phiora hands it on, with who sent
+#            it), in the day's file (data/crash.tsv)
+#   code     make a code for {"to", "app"} and mail it (data/code.tsv)
+#   code.take whether {"to", "code"} is the code mailed; it works once
+#   see.crash the reports of a day (?day=YYYY-MM-DD, else today), the
+#            newest first, and the days there are
 POST /mail	mail
 GET /health	health
 GET /set/mail	see.mail
 PUT /set/mail	set.mail
+POST /crash	crash
+POST /code	code
+POST /code/take	code.take
+GET /crash	see.crash

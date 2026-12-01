@@ -23,6 +23,8 @@ answer	3000
 app	/app/{key}
 me	/me
 state	/state/{name}
+# Where a crash report waiting since the last time is sent (crash.rs).
+crash	/crash
 # The status of an answer that is one, and of a document that was
 # kept; the head that says how long what follows is; the head that says
 # it comes in pieces, and its word for that; and the head that gives

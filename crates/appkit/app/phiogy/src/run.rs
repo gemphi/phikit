@@ -175,6 +175,8 @@ pub fn run(word: &[String]) {
         phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
         phiora
     });
+    // What broke the last time is sent, and what breaks from now on is kept (crash.rs).
+    crate::crash::begin(own.get("key"), store.as_ref(), phiora.as_ref());
     let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
     // Phiora keeps what the person keeps where it gave the site, and where it refused it (a members' app, to somebody it
     // does not know yet), so they can sign in through it; not where it does not answer at all.

@@ -45,10 +45,10 @@ Read on 2026-12-01 from the D drive (`phiadk/old-phiadk-js/app/phione`, `phiadk/
 | `src/letter.rs`, `smtp.rs`, `tls.rs`, `fault.rs` | Letters out through the house mailbox | built |
 | `src/account.rs` + `data/account.tsv` | The person: handle, name, email, roles, profiles | suggested |
 | `src/sign.rs` + `data/app.tsv` | The one sign-in; every app and domain and its way back | suggested |
-| `src/code.rs` | Codes mailed: sign up, sign in, reset | suggested |
+| `src/code.rs` + `data/code.tsv` | Codes mailed to sign in and sign up (Phiora's `code.mjs` decides who they sign in) | built |
 | `src/session.rs` | Sessions and devices, revoking them | suggested |
 | `src/access.rs` | Invitations and approvals (Phiora's `access.mjs` today) | suggested |
-| `src/crash.rs` | What broke in an app, with the steps before it, kept by day | suggested |
+| `src/crash.rs` + `data/crash.tsv` | What broke in an app, with the steps before it, kept by day (the app's side is appkit's `PCrash`) | built |
 | `src/wallet.rs`, `plan.rs`, `bill.rs`, `storage.rs`, `family.rs` | The person's money, plan, bills, storage, family | suggested |
 | `src/theme.rs`, `experience.rs` | Looks and journeys that follow the person to every app | suggested |
 | `src/stream.rs`, `together.rs` | Live streams, shared work | suggested |

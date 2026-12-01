@@ -98,3 +98,12 @@ fetch.together	4
 # Making an account on Phiora: where, and what it is told besides the handle and the password.
 ask.register	/auth/register
 register.name	name
+# Signing in, or making an account, by a code mailed (Phione makes and
+# checks it): where a code is asked for and where it is handed back, the
+# names the email or handle and the code are sent under, and the name
+# the code comes back under from a Phione on this machine that shows it.
+ask.code	/auth/code
+ask.code.take	/auth/code/take
+code.login	login
+code.code	code
+said.code	devCode

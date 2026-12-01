@@ -11,20 +11,9 @@ use phitable::PTable;
 use serde_json::{Map, Value, json};
 
 use crate::letter::{address, plain};
+use crate::refused::{Refused, refused};
 use crate::set::{Mail, Set};
 use crate::smtp;
-
-/// Why a change was not taken: the status, the name of its words, and
-/// what fills them.
-pub struct Refused {
-    pub status: u16,
-    pub name: &'static str,
-    pub why: String,
-}
-
-fn refused(status: u16, name: &'static str, why: &str) -> Refused {
-    Refused { status, name, why: why.to_string() }
-}
 
 /// The rows that are not secret, in the order a file has them.
 const PLAIN: [&str; 6] = ["host", "port", "security", "from", "hello", "wait"];
@@ -44,7 +33,7 @@ pub fn see(mail: &Mail) -> Value {
 pub fn take(set: &Set, now: &Mail, body: &[u8]) -> Result<Mail, Refused> {
     let folder = set.over.as_deref().ok_or_else(|| refused(409, "keep", ""))?;
     let asked: Map<String, Value> = serde_json::from_slice::<Value>(body).ok().and_then(|asked| asked.as_object().cloned()).ok_or_else(|| refused(400, "row", "{}"))?;
-    let allowed = every(&set.change, "row");
+    let allowed = set.change.every("row");
     let mut row = rows(now);
     for (name, value) in &asked {
         let value = match value {
@@ -67,11 +56,6 @@ pub fn take(set: &Set, now: &Mail, body: &[u8]) -> Result<Mail, Refused> {
     Ok(mail)
 }
 
-/// Every value a table gives a name.
-fn every<'a>(table: &'a PTable, name: &str) -> Vec<&'a str> {
-    table.list().iter().filter(|(known, _)| known == name).map(|(_, value)| value.as_str()).collect()
-}
-
 /// The rows of a mail server, secrets too.
 fn rows(mail: &Mail) -> Vec<(String, String)> {
     let value = [mail.host.clone(), mail.port.to_string(), mail.security.name().to_string(), mail.from.clone(), mail.hello.clone(), mail.wait.as_secs().to_string(), mail.user.clone(), mail.pass.clone()];
@@ -90,8 +74,8 @@ fn within(set: &Set, mail: &Mail) -> Result<(), Refused> {
     let checks = [
         ("host", named(&mail.host, near)),
         ("hello", named(&mail.hello, near)),
-        ("port", every(&set.change, "port").contains(&mail.port.to_string().as_str())),
-        ("security", every(&set.change, "security").contains(&mail.security.name())),
+        ("port", set.change.every("port").contains(&mail.port.to_string().as_str())),
+        ("security", set.change.every("security").contains(&mail.security.name())),
         ("wait", (1..=most).contains(&mail.wait.as_secs())),
         ("from", plain(address(&mail.from))),
     ];
