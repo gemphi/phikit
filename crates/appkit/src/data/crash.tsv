@@ -1,0 +1,22 @@
+# What an app keeps for a crash report (src/service/crash.rs): the last
+# steps the person took, and what a report holds. A step is only the
+# name of a page, a host or a modal, never what was typed or copied.
+#
+# name	value
+# How many steps are kept, the newest last.
+step.count	64
+# The most letters of the trace kept with a report.
+trace.most	8000
+# Where in the app's own folder reports wait, and where a sent one goes.
+folder	crash
+sent	sent
+# Each deed as a step: {name} is the space, host, modal or row.
+deed.show	show {name}
+deed.front	front {name}
+deed.open	open {name}
+deed.close	close
+deed.expand	expand
+deed.side	side
+deed.fold	fold
+deed.pick	pick {name}
+deed.hold	hold {name}

@@ -23,5 +23,8 @@ log.workspace = true
 image.workspace = true
 # What reads a server's answers and writes what is sent to it (service/room.rs).
 serde_json.workspace = true
+# The table every setting and word is read from (service::PTable), kept in
+# a crate of its own so a service reads it without the window kit.
+phitable = { path = "../phicore/table" }
 # A clock that also runs in a browser: how long a modal's slide has gone.
 web-time.workspace = true
