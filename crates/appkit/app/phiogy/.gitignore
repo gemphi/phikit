@@ -1,0 +1,13 @@
+# Content, not code. Everything under `asset/` is written by the scripts in `script/` from the
+# person's Blender file and the tables in `data/`: the character USD (`make.py`), the icons
+# (`logo.py`) and the shapes (`shape.py`). The built library lives on the server and is managed
+# there, so it does not belong in this repository (the user, 1 December 2026); by then 505 MB of
+# it had been committed. Ignoring it deletes nothing: the files stay in the working folder, and
+# a fresh clone writes them again by running the scripts.
+/asset/**
+!/asset/README.md
+
+# What a run leaves behind: the work folder (the set-up Blender file, the painted make-up, the
+# pictures) and the scratch sheets.
+/work/
+/_temp/
