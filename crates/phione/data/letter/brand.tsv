@@ -1,0 +1,30 @@
+# How a letter from each app looks (Phione's letter.html fills these in): a box of four layers of the app's own light,
+# deep to bright, as a lamp's lens is. Each layer has the colour it starts from, the one it ends at by 64%, and a fill
+# for a mail reader that draws no gradients. Phiogy is blue: its theme swatch (phi-kit theme.json: #0f1e46, #2f6bff,
+# #1fb5e8) stepped lighter layer by layer, the core near white. The mark is the app's icon drawn white on a clear ground.
+# app	name	value
+phiogy	app.name	phiogy
+phiogy	site	https://phiogy.com
+phiogy	site.name	phiogy.com
+phiogy	mark	https://phiegg.com/cdn/mail/phiogy-mark.png
+phiogy	font	https://phiegg.com/cdn/mail/Phifing-Light.woff2
+phiogy	one.from	#0f1e46
+phiogy	one.to	#1d3f9c
+phiogy	one.fill	#2f6bff
+phiogy	one.ink	#ffffff
+phiogy	two.from	#5f93ff
+phiogy	two.to	#2f6bff
+phiogy	two.fill	#3f7cff
+phiogy	three.from	#8fd8f7
+phiogy	three.to	#3fb2ea
+phiogy	three.fill	#6cc6f2
+phiogy	four.from	#ffffff
+phiogy	four.to	#eef7fe
+phiogy	four.fill	#f7fbff
+phiogy	ink	#0f1e46
+phiogy	soft	#4a5a78
+phiogy	code.label	#2f4a86
+phiogy	page	#eef2f9
+phiogy	page.dark	#060b17
+phiogy	under	#55607a
+phiogy	under.dark	#8e97ad

@@ -223,6 +223,16 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 | ![18](doc/flow/18-one-out.svg) |  |
 | **18 Sign out.** *Built.* |  |
 
+## The letters
+
+Every letter Phione sends will be a box of four layers of the app's own light, one inside the other as a lamp's lens
+is: the deep frame with the app's mark, two rims each lighter than the one round it, and the core, near white, where
+the words are. It reads like a sign-in letter people know: a title, "Hello,", why it came, the code in the middle with
+its name above it and how long it lasts below, and what to do if it was not you. The frame is
+`data/letter/letter.html`, the middle a part of `data/letter/part.tsv`, the words `data/letter/word.tsv` and each app's
+light `data/letter/brand.tsv`; `python doc/letter/draw.py` writes them out to look at. *Planned: today the letters go
+out as words alone (`data/code.tsv`), opening with Hello.*
+
 ## What is left, in order
 
 1. **On the server** (the operator): the image and `.env`, so letters really go out (section 8).

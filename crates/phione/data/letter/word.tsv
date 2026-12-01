@@ -1,0 +1,32 @@
+# Each letter's words. {app} {name} {email} {code} {link} {minutes} {hours} are the letter's own. A letter opens with
+# Hello, never Hi.
+# letter	field	words
+code	subject	Your {app} code: {code}
+code	preheader	{code} is your code to sign in to {app}. It runs out in {minutes} minutes.
+code	title	Sign in to {app}
+code	hello	Hello,
+code	lead	Someone asked to sign in to {app} with {email}. If it was you, enter this code to finish signing in.
+code	part	code
+code	code.name	Sign-in code
+code	code.life	(It works once and runs out {minutes} minutes after it was sent.)
+code	after	If it wasn't you, nothing happens: nobody gets in without the code, and you can leave this letter.
+code	foot	Sent by {app} to {email}.
+verify	subject	Your {app} code: {code}
+verify	preheader	Confirm {email} for {app}.
+verify	title	Confirm your address
+verify	hello	Hello {name},
+verify	lead	Enter this code in {app} to confirm {email} is yours. Or <a href="{link}" style="color:inherit">confirm it with one click</a>.
+verify	part	code
+verify	code.name	Confirmation code
+verify	code.life	(The code and the link work once and run out in {hours} hours.)
+verify	after	If you didn't sign up for {app}, you can leave this letter.
+verify	foot	Sent by {app} to {email}.
+reset	subject	Reset your {app} password
+reset	preheader	Choose a new password for your {app} account.
+reset	title	A new password
+reset	hello	Hello {name},
+reset	lead	Someone asked to reset the password for your {app} account. If it was you, choose a new one here.
+reset	part	button
+reset	action	Choose a new password
+reset	after	The link works once and runs out in {minutes} minutes. If it wasn't you, leave this letter: your password stays the same.
+reset	foot	Sent by {app} to {email}.

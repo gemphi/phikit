@@ -76,7 +76,7 @@
 07-mail-reset	line
 07-mail-reset	band
 07-mail-reset	head	A new password
-07-mail-reset	text	Hi Noor, someone asked to reset the password for your Phiogy account.
+07-mail-reset	text	Hello Noor, someone asked to reset the password for your Phiogy account.
 07-mail-reset	button	Choose a new password
 07-mail-reset	note	The link works once and runs out in 30 minutes.
 07-mail-reset	note	If it wasn't you, leave this letter - your password stays the same.
@@ -115,7 +115,7 @@
 11-mail-in	line
 11-mail-in	band
 11-mail-in	head	You are in
-11-mail-in	text	Hi Noor, an administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows.
+11-mail-in	text	Hello Noor, an administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows.
 11-mail-in	button	Download Phiogy
 11-mail-in	note	The download opens only while you are signed in.
 

@@ -28,3 +28,4 @@
 - [ ] crash: the notice the app shows (screen 15) and the crashes page on Access (16)
 - [ ] crash: what breaks outside Rust (the GPU driver, the system ending the app): a minidump, or a mark left on opening and gone on closing
 - [ ] account, session, device, access, wallet, theme, experience, plan, family, storage, bill, stream, together
+- [ ] Send every letter in two parts, the words and the box of light: fill `data/letter/letter.html` from `brand.tsv`, `part.tsv` and `word.tsv` (as `doc/letter/draw.py` does), with the mark and the face on the CDN (`phiegg.com/cdn/mail/`); Phiora's letters (confirm, new password, you are in) through the same frame.
