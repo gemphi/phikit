@@ -39,7 +39,7 @@ def read():
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     pairs, brows, lashes = earring.worn(), brow.worn('brow'), brow.worn('lash')
     pieces, kinds = jewel.worn(), {name: kind for name, kind, _, _ in jewel.generations()}
-    heels = heel.worn()
+    heels, hats = heel.worn(), hat.worn()
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
@@ -47,7 +47,10 @@ def read():
         for k in range(1, hairdo.BRAIDS + 1):
             if 'hair' in person['colour']:
                 person['colour'].setdefault('braid%d' % k, person['colour']['hair'])
-        person['hat'] = any(row[0] == person['key'] for row in table.of(rows, 'hat'))
+        # Its own hat: one of the second generation built in code (hat-v2.tsv) where it
+        # wears one, the file's clear hat where the character table names it, never both.
+        person['hat2'] = hats.get(person['key'])
+        person['hat'] = not person['hat2'] and any(row[0] == person['key'] for row in table.of(rows, 'hat'))
         person['earring'] = pairs.get(person['key'])
         # Its brows and lashes, built in code, where brow.tsv and lash.tsv name them; the
         # brows wear the hair's colour unless the character names a `brow` colour.
@@ -78,7 +81,8 @@ def dressed(person, wear):
     out = [mine if person['earring'] and (folder, file) == ('jewel', 'earring') else (folder, file) for folder, file in wear]
     if person.get('necklace'):
         out = [one for one in out if one != ('clothing', 'necklace')]
-    return out + [('jewel', 'jewel-%s' % name) for name in person.get('jewels', [])]
+    out += [('jewel', 'jewel-%s' % name) for name in person.get('jewels', [])]
+    return out + ([('clothing', 'hat-v2-%s' % person['hat2'])] if person.get('hat2') else [])
 
 
 def faced(person, own, built):
@@ -149,6 +153,10 @@ def make(*only):
     morph.lash_frame(thing['lash'])
     thing['hat'] = hat.build(bpy.context.scene)
     source['part'].append({'folder': 'clothing', 'file': 'hat', 'key': 'hat', 'level': '0', 'object': 'hat'})
+    # The hats built in code beside the clear one (data/character/hat-v2.tsv), shared files.
+    for one in hat.build_v2(bpy.context.scene):
+        source['part'].append(one)
+        thing[one['key']] = bpy.data.objects[one['key']]
     # The hair styles built in code (data/character/hairdo.tsv), each its cap and what is on it.
     for one in hairdo.build(bpy.context.scene):
         source['part'].append(one)

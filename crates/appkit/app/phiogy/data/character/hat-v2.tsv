@@ -1,0 +1,111 @@
+# The second generation of the hats built in code (script/character/hat.py). The first is the
+# one clear hat of the opening study, built by `build`, and it stays exactly as it was: these
+# stand beside it, not in place of it. Their parts are named `hat-v2-<name>`.
+#
+# A hat is a kind and a cloth. The kind says its shape, from hat.py's KINDS:
+#   `brim`   a medium brim, the everyday one;
+#   `wide`   the wide brim of the sketch sheets, its edge falling;
+#   `boater` a flat top and a flat brim, straight-sided;
+#   `bucket` a deep rounded crown, a short brim turning down;
+#   `cloche` a tall dome drawn close to the head, barely a brim;
+#   `cap`    a skull cap, no brim at all.
+# Any of a kind's measures can be said again on a hat of its own, so the table carries a shape
+# as well as a colour where one is wanted.
+#
+# Measures:
+#   `look` the cloth, `band_look` the band's (hat.py's LOOKS: clear, smoke, straw, straw-dark,
+#   cream, white, black, charcoal, grey, navy, red, scarlet, purple, lilac, pink, blush, camel,
+#   olive, emerald, gold, silver, jet-bead);
+#   `crown` how tall the crown stands, a share of the headroom the fit leaves over the hair;
+#   `hug` how closely the sides follow the head on the way up (0 straight-sided at the widest
+#   the head and hair ever get, 1 following the head at every height, as a skull cap does);
+#   `taper` how far the sides draw in by the top (1 straight, under 1 narrowing);
+#   `round` how much of the crown's height is rounded over (0 a flat top, 1 all dome);
+#   `brim` how far the brim reaches out past the crown, `droop` how far its edge falls (a
+#   negative droop turns the edge up);
+#   `band_low` and `band_high` where the band sits up the crown;
+#   `sit` how much higher or lower the hat sits on the head, `lean` how far it tips back.
+# Lengths in metres. A hat with no measures of its own is written `-`.
+#
+# hat	name	kind	measures
+#
+# --- The wide brim of the sketch sheets ---
+hat	wide-black	wide	look=black band_look=black
+hat	wide-cream	wide	look=cream band_look=camel
+hat	wide-straw	wide	look=straw band_look=straw-dark
+hat	wide-navy	wide	look=navy band_look=navy
+hat	wide-scarlet	wide	look=scarlet band_look=black
+hat	wide-clear	wide	look=clear band_look=black
+hat	wide-white-flat	wide	look=white band_look=black round=0.22 droop=0.004 brim=0.104
+hat	wide-charcoal-deep	wide	look=charcoal band_look=charcoal crown=0.70 droop=0.030
+#
+# --- The medium brim ---
+hat	brim-charcoal	brim	look=charcoal band_look=black
+hat	brim-camel	brim	look=camel band_look=straw-dark
+hat	brim-blush	brim	look=blush band_look=cream
+hat	brim-olive	brim	look=olive band_look=olive
+hat	brim-gold	brim	look=gold band_look=black
+#
+# --- The boater: a flat top, a flat brim ---
+hat	boater-straw	boater	look=straw band_look=navy
+hat	boater-straw-dark	boater	look=straw-dark band_look=black
+hat	boater-white	boater	look=white band_look=red
+hat	boater-black	boater	look=black band_look=silver
+#
+# --- The bucket: a deep crown, the brim turning down ---
+hat	bucket-smoke	bucket	look=smoke band_look=smoke
+hat	bucket-grey	bucket	look=grey band_look=charcoal
+hat	bucket-emerald	bucket	look=emerald band_look=black
+hat	bucket-pink	bucket	look=pink band_look=blush
+hat	bucket-navy-turned	bucket	look=navy band_look=white droop=-0.014
+#
+# --- The cloche: a tall dome, drawn close ---
+hat	cloche-black	cloche	look=black band_look=black
+hat	cloche-lilac	cloche	look=lilac band_look=purple
+hat	cloche-gold	cloche	look=gold band_look=jet-bead
+hat	cloche-purple	cloche	look=purple band_look=gold
+#
+# --- The skull cap, beaded ---
+hat	cap-jet-bead	cap	look=jet-bead band_look=jet-bead
+hat	cap-silver	cap	look=silver band_look=silver
+hat	cap-cream	cap	look=cream band_look=gold
+hat	cap-red-low	cap	look=red band_look=red crown=0.48
+#
+#
+# Who wears which. Only characters that wear no hat of the first generation, so nobody wears
+# two at once, and a wearer's hair shows under the brim rather than through a second crown.
+#
+# worn	character	hat
+worn	phigal-01	wide-black
+worn	phigal-02	wide-cream
+worn	phigal-03	wide-straw
+worn	phigal-04	wide-navy
+worn	phigal-05	wide-scarlet
+worn	phigal-06	wide-clear
+worn	phigal-07	wide-white-flat
+worn	phigal-08	wide-charcoal-deep
+worn	phigal-09	brim-charcoal
+worn	phigal-10	brim-camel
+worn	phigal-11	brim-blush
+worn	phigal-12	brim-olive
+worn	phigal-13	brim-gold
+worn	phigal-14	boater-straw
+worn	phigal-15	boater-straw-dark
+worn	phigal-16	boater-white
+worn	phigal-17	boater-black
+worn	phigal-18	bucket-smoke
+worn	phigal-19	bucket-grey
+worn	phigal-20	bucket-emerald
+worn	phigal-21	bucket-pink
+worn	phigal-22	bucket-navy-turned
+worn	phigal-23	cloche-black
+worn	phigal-24	cloche-lilac
+worn	phigal-25	cloche-gold
+worn	phigal-26	cloche-purple
+worn	phigal-27	cap-jet-bead
+worn	phigal-28	cap-silver
+worn	phigal-29	cap-cream
+worn	phigal-30	cap-red-low
+worn	phigal-31	bucket-navy-turned
+worn	phigal-32	wide-clear
+worn	kiro-02	boater-straw

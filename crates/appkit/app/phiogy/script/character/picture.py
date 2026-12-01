@@ -58,6 +58,10 @@ def shown(person, source):
         out -= {one['key'] for one in source['part'] if one['file'].startswith(kind + '-') and one['file'] != mine}
         if mine:
             out.discard(kind)
+    # Its own hat of the second generation, built in code; nobody else's.
+    mine = 'hat-v2-%s' % person['hat2'] if person.get('hat2') else None
+    out -= {one['key'] for one in source['part']
+            if one['file'].startswith('hat-v2-') and one['file'] != mine}
     match person.get('hat'):
         case True:
             out.add('hat')
