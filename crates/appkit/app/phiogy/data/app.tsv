@@ -40,6 +40,11 @@ server.web	/phiogy/
 # the folder in the app's folder they go in.
 phone.list	asset.list
 phone.asset	asset
+# What the package leaves out, by the pattern of a path in asset/: the
+# scenes and the pictures, read from the server as the phone needs
+# them (the user, 1 December 2026: the package was 133 MB, nearly all
+# of it the characters' and Once City's scenes).
+phone.leave	*.usda *.usdc *.usdz *.usd *.blend *.png *.jpg *.jpeg *.webp *.exr *.hdr *.ktx2
 # The look a phone opens in while the person has kept none: Muse, the
 # web's (the user, 28 November 2026: "default theme is this: muse").
 phone.look	muse
