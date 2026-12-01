@@ -1,0 +1,42 @@
+[package]
+name = "phione"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license = "GPL-3.0-or-later"
+description = "Phi One: the one account every app signs in with. Today the service that sends every app's letters (codes, resets, invitations)"
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "phione"
+path = "src/main.rs"
+
+[dependencies]
+# The tables Phione is set up with (data/*.tsv): the one reader every app
+# here reads its settings through (appkit hands on the same), without the
+# window kit, so the server's image needs no window libraries.
+phitable = { path = "../phicore/table" }
+# What an app asks for, and what Phione answers.
+serde_json.workspace = true
+# A letter's words travel as base64, and so does signing in to the mail
+# server.
+base64.workspace = true
+# The date a letter is written on.
+chrono.workspace = true
+# TLS to the mail server, trusting the system's own roots: the versions
+# the lockfile already holds (Phiogy's), so nothing is fetched.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# The system's randomness, for the codes people sign in with (the same
+# ring rustls is built on).
+ring = "0.17"
+rustls-native-certs = "0.8"
+# Mozilla's roots beside the system's: Windows keeps only the roots it
+# has needed so far, and GoDaddy's mail server leads to one it may not
+# have (Starfield Root G2), so the house's mail never hangs on which
+# machine sends it. The version cargo's cache already holds.
+webpki-roots = "1"

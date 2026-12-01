@@ -20,6 +20,8 @@ decision already taken. Everything is planned from what exists first.
 | `phiplay` | phikit | the game: sports, teams, kits, the play | none read | phiecs | - |
 | `phiber` | phiber | the app, on the desktop and on the web (`web/`) | none read | phiecs, phiphx, phiray, phiplay, philog, gpui | [the web target](docs/web.md) |
 | `appkit` | phikit | the common app layer: GPU, pui, glass | AppKit | - | - |
+| `appkit/src/glass` | phikit | glass: the material, the stages on the CPU, the plan and the shaders for every GPU renderer | `NSGlassEffectView`, `NSVisualEffectView` | nothing | [architecture](crates/appkit/src/glass/ARCHITECTURE.md) · [plan](crates/appkit/src/glass/PLAN.md) · [specs](crates/appkit/src/glass/SPECS.md) |
+| `cycles` | phikit | Cycles in Rust. Not implemented: an architecture for another session | Cycles' own Metal backend, as a guide | phiray, phiphx | [architecture](crates/cycles/ARCHITECTURE.md) · [plan](crates/cycles/PLAN.md) · [specs](crates/cycles/SPECS.md) |
 | `phipro` | phikit | a project bundle from any asset phiphx reads | none read | phiphx | - |
 | `philog` | phikit | the session journal: one readable file a run | none read | nothing | [connect](crates/phicore/phiecs/docs/connect.md) |
 | `simkit` | phikit | vehicles, sensors, controllers after AirSim. Not a workspace member | none | phiecs, philog | - |

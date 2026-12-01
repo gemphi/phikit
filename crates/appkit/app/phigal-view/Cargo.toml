@@ -1,0 +1,23 @@
+[package]
+name = "phigal-view"
+version = "0.1.0"
+edition = "2024"
+description = "The <pmodel> element's own renderer: a packed character's .usdz, read with no filesystem (phiusd::mem/usdz) and drawn on the processor (appkit::pui::core::PRaster) into the pixels a page's own <canvas> shows - where Safari's native <model> is not there to do it."
+publish = false
+
+# `cdylib` is what wasm-bindgen makes a browser's module from; `rlib` keeps
+# this checked (and usable from a native test) on a desk too, with no wasm
+# target needed.
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+appkit = { path = "../.." }
+phiusd = { path = "../../../phicore/phiusd" }
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+wasm-bindgen = { workspace = true }
+
+[dev-dependencies]
+image.workspace = true

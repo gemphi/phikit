@@ -1,0 +1,161 @@
+# Every screen of the Phione flow, drawn by draw.py into <screen>.svg.
+# The words are the ones the screen is meant to say (README.md says which are
+# built and which are planned). Noor Hale and example.com stand for any person.
+#
+# screen	kind	text	more
+# kinds: frame (window, phone, page or mail; more is its bar), head, text,
+# field (label, value; a value of ~ is a hint), paste (a field with Paste),
+# secret (a password, drawn as marks), area (a box of words), code (digits),
+# button, plain, link, row (words, an action), note, good, bad, line, tabs
+# (names by |, the first is open), from, to, subject (a letter's lines).
+
+01-app-gate	frame	window	Phiogy
+01-app-gate	head	Sign in to Phiogy
+01-app-gate	text	Phiogy is for the team. One account signs you in to Phiegg, Phiogy, Phipad, Phiber and Phisum.
+01-app-gate	button	Continue with Phione
+01-app-gate	note	Your browser opens on one.phiogy.com. When you are in, it brings you back here.
+
+02-one-start	frame	page	one.phiogy.com/sign?app=phiogy
+02-one-start	head	Sign in
+02-one-start	text	One account for every Phi app.
+02-one-start	paste	Email or handle	noor.hale@example.com
+02-one-start	button	Send me a code
+02-one-start	link	Use my password instead
+02-one-start	line
+02-one-start	note	New here? The same code makes your account.
+
+03-one-code	frame	phone	one.phiogy.com
+03-one-code	head	Check your mail
+03-one-code	text	We sent a 6-digit code to noor.hale@example.com.
+03-one-code	code	482913
+03-one-code	button	Sign in
+03-one-code	link	Paste the code
+03-one-code	note	Send another in 0:45 - Not your address?
+
+04-mail-code	frame	mail	Inbox
+04-mail-code	from	From	Phiogy <hello@phiogy.com>
+04-mail-code	to	To	noor.hale@example.com
+04-mail-code	subject	Subject	Your Phiogy code: 482913
+04-mail-code	line
+04-mail-code	text	Hi Noor,
+04-mail-code	text	Your code to sign in to Phiogy is:
+04-mail-code	code	482913
+04-mail-code	text	It works once and runs out in 10 minutes. If it was not you, nothing happens: nobody gets in without the code.
+04-mail-code	note	Sent by Phione through the house mailbox.
+
+05-one-new	frame	page	one.phiogy.com/sign/new
+05-one-new	head	Welcome
+05-one-new	text	Your address is confirmed. Tell us what to call you.
+05-one-new	field	Name	Noor Hale
+05-one-new	field	Handle	noor.hale
+05-one-new	good	noor.hale is free
+05-one-new	button	Make my account
+05-one-new	note	A password is optional. You can add one later on your account.
+
+06-one-password	frame	page	one.phiogy.com/sign/password
+06-one-password	head	Sign in with your password
+06-one-password	paste	Email or handle	noor.hale
+06-one-password	secret	Password	••••••••••
+06-one-password	button	Sign in
+06-one-password	link	Forgot password?
+06-one-password	link	Email me a code instead
+
+07-one-forgot	frame	page	one.phiogy.com/sign/forgot
+07-one-forgot	head	Forgot your password?
+07-one-forgot	paste	Email or handle	noor.hale@example.com
+07-one-forgot	button	Email me a link
+07-one-forgot	good	If that account has an address, a link is on its way.
+07-one-forgot	note	We say the same whether or not the account exists, so nobody can test addresses here.
+
+08-one-reset	frame	page	one.phiogy.com/sign/reset
+08-one-reset	head	Choose a new password
+08-one-reset	secret	New password	••••••••••
+08-one-reset	note	At least 8 characters.
+08-one-reset	button	Save and sign in
+08-one-reset	note	Every other place signed in as you is signed out.
+
+09-one-ask	frame	page	one.phiogy.com/access
+09-one-ask	head	Ask to join
+09-one-ask	text	Phiogy is for approved members of Phiegg. Tell the administrators who you are.
+09-one-ask	area	A note (optional)	I work on the Bold Cities sets with Ines.
+09-one-ask	button	Ask to join
+09-one-ask	line
+09-one-ask	note	Have an invitation? It is taken as soon as you sign in with the address or handle it was sent to.
+09-one-ask	good	Asked on 1 December - you get a letter when you are in.
+
+10-admin-access	frame	page	one.phiogy.com/access/people
+10-admin-access	head	Access
+10-admin-access	tabs	Asked|In|Refused|Invited
+10-admin-access	row	Noor Hale - noor.hale	Let in
+10-admin-access	note	I work on the Bold Cities sets with Ines.
+10-admin-access	row	Sam Okoro - sam.o	Let in
+10-admin-access	line
+10-admin-access	field	Invite by email or handle	~someone@example.com
+10-admin-access	button	Invite
+10-admin-access	note	Each decision is kept with who made it, in the access log.
+
+11-mail-in	frame	mail	Inbox
+11-mail-in	from	From	Phiogy <hello@phiogy.com>
+11-mail-in	to	To	noor.hale@example.com
+11-mail-in	subject	Subject	You are in: Phiogy for Windows
+11-mail-in	line
+11-mail-in	text	Hello Noor,
+11-mail-in	text	An administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows:
+11-mail-in	link	phiogy.com/download
+11-mail-in	note	The download opens only while you are signed in.
+
+12-one-back	frame	page	one.phiogy.com/sign/back
+12-one-back	head	You are signed in
+12-one-back	text	Noor Hale - noor.hale
+12-one-back	good	Taking you back to Phiogy...
+12-one-back	note	Phiogy gets a pass that works once, for two minutes, and trades it for its own sign-in.
+12-one-back	plain	Open Phiogy
+
+13-app-in	frame	window	Phiogy
+13-app-in	head	Welcome, Noor
+13-app-in	text	You are signed in on this computer.
+13-app-in	row	Rooms	Open
+13-app-in	row	Hosts	Open
+13-app-in	row	Work sync - first time only	Start
+13-app-in	note	The window keeps the sign-in until you sign out, or it is signed out from your account.
+
+14-one-account	frame	page	one.phiogy.com/account
+14-one-account	head	Your account
+14-one-account	tabs	Signed in|Profile|Security|Apps
+14-one-account	row	This Phiogy window - now	This one
+14-one-account	row	Chrome on Windows - 2 hours ago	Sign out
+14-one-account	row	Phiogy on Redmi - yesterday	Sign out
+14-one-account	plain	Sign out everywhere else
+14-one-account	note	A place signed out here is asked to sign in again the next time it opens.
+
+15-app-crash	frame	window	Phiogy
+15-app-crash	head	Phiogy closed by itself last time
+15-app-crash	text	A report went to Phiegg so it can be fixed: what broke and the last steps before it.
+15-app-crash	good	Never what you typed, never a password.
+15-app-crash	button	Carry on
+15-app-crash	link	See what was sent
+
+16-admin-crash	frame	page	one.phiogy.com/access/crash
+16-admin-crash	head	Crashes
+16-admin-crash	tabs	Today|This week|By app
+16-admin-crash	row	Phiogy 0.8.0 - Windows - 3 people	Read
+16-admin-crash	note	room.rs: a picture with no size - last steps: open Hosts, open Bold Cities, scroll
+16-admin-crash	row	Phiogy 0.8.0 - Android 15 - 1 person	Read
+16-admin-crash	note	Kept by day on the server, next to the access log.
+
+17-admin-mail	frame	page	one.phiogy.com/access/mail
+17-admin-mail	head	Mail
+17-admin-mail	text	The mail server every letter goes out through. Change it here when the provider changes.
+17-admin-mail	field	Server	smtpout.secureserver.net
+17-admin-mail	field	Port and security	465 - TLS
+17-admin-mail	field	Mailbox	hello@phiogy.com
+17-admin-mail	secret	Password	••••••••••
+17-admin-mail	button	Try and keep
+17-admin-mail	good	Signed in to the new server - kept. The one before is kept beside it.
+17-admin-mail	note	Only the ports, security and servers the limits allow; never this machine.
+
+18-one-out	frame	phone	Phiogy
+18-one-out	head	Sign out?
+18-one-out	text	This phone stops being signed in as Noor Hale. Your rooms and messages stay on your account.
+18-one-out	button	Sign out
+18-one-out	plain	Stay signed in

@@ -1,0 +1,23 @@
+# How the flow's screens are drawn (draw.py). Phiogy is blue; one family of
+# type, Light, no capitals added, no tracking.
+# name	value
+font	'Phi-Pill Open Light', 'Phi-Pill Open', 'Segoe UI', system-ui, sans-serif
+wide	360
+tall	440
+pad	24
+ground	#eef3fb
+face	#ffffff
+edge	#c9d6ea
+ink	#14203a
+soft	#5b6b86
+blue	#2f6fe4
+on.blue	#ffffff
+field	#f5f8fd
+good	#1f8a5b
+bad	#c2413a
+bar	#dfe8f6
+# Sizes of type, in pixels.
+size.head	22
+size.text	14
+size.small	12
+size.code	26

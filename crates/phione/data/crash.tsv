@@ -1,0 +1,36 @@
+# What a crash report may hold, and how much of it Phione keeps
+# (src/crash.rs). An app writes a report when it breaks and sends it the
+# next time it opens; Phiora adds who was signed in and from where, and
+# hands it here. Anything not named below is not kept; each word is cut
+# to its most letters; control letters become spaces, but `what` and
+# `trace` keep their lines.
+#
+# name	value
+# field.<name>  a word kept, and the most letters it keeps
+field.app	64
+field.version	32
+field.system	64
+field.what	2000
+field.where	256
+field.trace	8000
+field.at	32
+field.address	64
+field.agent	256
+# who was signed in (Phiora adds it; an app's own is not believed)
+who.id	64
+who.handle	64
+who.name	128
+# the steps before it broke: how many, each of how many letters
+step.count	64
+step.most	160
+# lines keep their breaks
+line	what
+line	trace
+# The folder under PHIONE_DATA the reports are kept in, one file a day
+# (UTC), and the most bytes a day's file may grow to.
+folder	crash
+day.most	52428800
+# The most reports one read gives back (the newest first), and how many
+# days are listed.
+read.most	500
+read.days	31
