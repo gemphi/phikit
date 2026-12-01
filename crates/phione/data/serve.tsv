@@ -6,9 +6,9 @@
 # answered. `most` is the most bytes a request may carry.
 host	127.0.0.1
 port	4320
-key	PHIONE_KEY
+key	PHI_MAIL_KEY
 most	65536
 # Where a server's own rows stand: a folder whose files of the same names
 # go before these (one row given twice keeps the first), so a server is
 # set up without building Phione again.
-over	PHIONE_DATA
+over	PHI_ONE_DATA

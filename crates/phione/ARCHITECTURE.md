@@ -18,7 +18,7 @@ flowchart LR
   admin["an administrator"] -->|"GET/PUT /set/mail + admin word"| door
   door --> change["change.rs<br/>limits, tried, kept"]
   change -->|"hello, sign in, goodbye"| smtp
-  change -->|"mail.tsv, the one before kept"| volume["PHIONE_DATA"]
+  change -->|"mail.tsv, the one before kept"| volume["PHI_ONE_DATA"]
   app -->|"POST /crash, the next time it opens"| phiora
   phiora -->|"POST /crash + word, who sent it"| door
   door --> crash["crash.rs<br/>only the words named, by day"]
@@ -34,13 +34,13 @@ flowchart LR
 
 | Module | Does one thing | Reads |
 | --- | --- | --- |
-| `set.rs` | Everything Phione is set up with: shipped tables, the server's own rows before them, secrets from the system; tables read through `phitable` (crates/phicore/table), not appkit | `data/*.tsv`, `PHIONE_DATA` |
+| `set.rs` | Everything Phione is set up with: shipped tables, the server's own rows before them, secrets from the system; tables read through `phitable` (crates/phicore/table), not appkit | `data/*.tsv`, `PHI_ONE_DATA` |
 | `serve.rs` | Listens, checks the word, answers the routes of `route.tsv` | `Set` |
 | `letter.rs` | A letter written out as a mail server takes it; refuses anything that could add a header or an address | - |
 | `smtp.rs` | Hands one letter to the mail server; a password only over a private wire | `Mail` |
 | `tls.rs` | TLS to the mail server, trusting the system's roots and Mozilla's | - |
-| `change.rs` | The mail server changed while it runs: only the rows `change.tsv` allows, within its ports, security and wait; never this machine or a bare address; tried, then kept with the file before | `data/change.tsv`, `PHIONE_DATA` |
-| `crash.rs` | An app's crash report kept: only the words `crash.tsv` names, each cut to its most, one file a day; a day's reports read back | `data/crash.tsv`, `PHIONE_DATA` |
+| `change.rs` | The mail server changed while it runs: only the rows `change.tsv` allows, within its ports, security and wait; never this machine or a bare address; tried, then kept with the file before | `data/change.tsv`, `PHI_ONE_DATA` |
+| `crash.rs` | An app's crash report kept: only the words `crash.tsv` names, each cut to its most, one file a day; a day's reports read back | `data/crash.tsv`, `PHI_ONE_DATA` |
 | `code.rs` | Codes to sign in with: made from the system's randomness, held in memory for `life` seconds, mailed, taken once; a wait between codes, so many an hour, a few wrong tries | `data/code.tsv` |
 | `secret.rs` | Whether a word or a code is the one, taking as long whatever differs | - |
 | `refused.rs` | Why a request was not done: a status and the name of its words | `data/word.tsv` |

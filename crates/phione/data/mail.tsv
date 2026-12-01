@@ -16,5 +16,5 @@ hello	phiogy.com
 wait	20
 # The names of the system's settings that hold the mailbox and its
 # password. They are never written here.
-user	PHIONE_MAIL_USER
-pass	PHIONE_MAIL_PASS
+user	PHI_MAIL_USER
+pass	PHI_MAIL_PASS

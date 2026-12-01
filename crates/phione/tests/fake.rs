@@ -83,10 +83,10 @@ pub fn folder(name: &str) -> PathBuf {
 /// with `change` rows before the shipped change table.
 pub fn set_with(port: u16, change: &str, over: Option<PathBuf>) -> Set {
     let given = |name: &str| match name {
-        "PHIONE_MAIL_USER" => Some(USER.to_string()),
-        "PHIONE_MAIL_PASS" => Some(PASS.to_string()),
-        "PHIONE_KEY" => Some(WORD.to_string()),
-        "PHIONE_ADMIN_KEY" => Some(ADMIN.to_string()),
+        "PHI_MAIL_USER" => Some(USER.to_string()),
+        "PHI_MAIL_PASS" => Some(PASS.to_string()),
+        "PHI_MAIL_KEY" => Some(WORD.to_string()),
+        "PHI_MAIL_ADMIN_KEY" => Some(ADMIN.to_string()),
         _ => None,
     };
     let mail = format!("host\t127.0.0.1\nport\t{port}\nsecurity\tnone\nwait\t5");
