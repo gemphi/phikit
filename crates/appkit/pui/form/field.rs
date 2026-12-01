@@ -45,7 +45,7 @@ pub fn draw(choice: &[PChoice], draft: &str, typing: bool, paint: &mut dyn PPain
     paint.text(place, said, colour);
     if typing {
         let x = place.x + paint.measure(draft) + 1.0;
-        paint.fill(PRect::new(x, place.y, 1.0, line), ink);
+        paint.caret(PRect::new(x, place.y, 1.0, line), ink);
     }
     (r.origin.y + r.size.height, vec![r])
 }

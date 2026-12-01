@@ -3,6 +3,8 @@
 //! it, keeps it, and the screen does it here after the event that asked.
 //!
 //! * `Copy` puts a text where the system keeps what was copied.
+//! * `Paste` types what the system keeps as copied into the field that
+//!   has the keys, on one line, as the paste chord does.
 //! * `Launch` opens a file in the system's own program for it.
 //! * `Save` asks the person where a copy of a file is to be kept, in
 //!   the system's own dialog, which opens in their own folder with the
@@ -39,6 +41,16 @@ pub fn place(from: &Path, to: PathBuf) -> PathBuf {
 pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
     match deed {
         PDeed::Copy(text) => cx.write_to_clipboard(ClipboardItem::new_string(text)),
+        PDeed::Paste => {
+            let typed = super::key::line(&cx.read_from_clipboard().and_then(|item| item.text()).unwrap_or_default());
+            let pasted = cx.spawn(async move |screen, cx| {
+                _ = screen.update(cx, |screen, cx| {
+                    typed.into_iter().for_each(|key| _ = screen.stage.send(&crate::pui::core::PEvent::KeyDown(key)));
+                    cx.notify();
+                });
+            });
+            pasted.detach();
+        }
         PDeed::Launch(path) => cx.open_with_system(Path::new(&path)),
         PDeed::Save(path) => {
             let from = PathBuf::from(path);

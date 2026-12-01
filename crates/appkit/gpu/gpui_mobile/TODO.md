@@ -21,8 +21,9 @@
 
 ## keyboard
 - [x] Letters, backspace and enter reach gpui as keys (Android key events, iOS `UIKeyInput`).
-- [ ] appkit says when a field is pressed, so the host shows the keyboard (`Host::keyboard`), and puts it away after. The way: every caret is drawn through one `PPaint::caret`, the sheet keeps that one was, and the screen calls the keyboard when that changes. Waits for the uncommitted tone work in `pui/core/paint.rs`, `sheet.rs` and `src/screen/mod.rs` (another session's) to land.
-- [ ] Android: text the keyboard sends as a whole (`InputEvent::TextEvent` is GameActivity's; NativeActivity gets keys).
+- [x] The keyboard shown where the person types (Android): every field draws its caret through `PPaint::caret`, the sheet notes it (`PSheet::typing`), and a press on that field's row asks for the keyboard (`screen/phone.rs keyboard`, `keys.rs`); it goes when no field takes the keys, and never opens by itself (`stateHidden`). What it covers is laid out above it (`inset.rs`, the content rectangle). Seen on the emulator, 2026-11-30.
+- [ ] iOS: the same through `IosHost::keyboard`.
+- [x] Android: every letter the keyboard sends reaches the app: the activity's own view (phiogy `android/java`, `PhiogyActivity`) takes the keyboard and hands each letter on as a key, a word still composed replaced as it changes. Typed on the emulator's own keys.
 
 ## window
 - [x] Android: the cutout at the top and the bar of the gestures at the foot (`inset.rs`, appkit `PStage::inset(top, foot)`): the room's status and a modal end over the bar (seen on the emulator).

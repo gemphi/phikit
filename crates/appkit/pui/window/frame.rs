@@ -73,10 +73,13 @@ impl PFrame {
                     true => PRect::new(edge + thick, head, (wide - thick - edge * 2.0).max(0.0), drawer.size.height),
                     false => PRect::default(),
                 };
-                PFrame { caption, tab: PRect::new(0.0, top, wide, high), body: PRect::new(0.0, head, wide, high_body), menu: over, activity: drawer, hand: true }
+                // The page keeps the margin from the screen's sides and foot, as the drawer does: every app's
+                // content stands clear of the edges on a phone.
+                let body = PRect::new(edge, head, (wide - edge * 2.0).max(0.0), (high_body - edge).max(0.0));
+                PFrame { caption, tab: PRect::new(0.0, top, wide, high), body, menu: over, activity: drawer, hand: true }
             }
             PMode::Mobile => {
-                let body = PRect::new(0.0, top + high, wide, tall - top - high - thick - edge * 2.0);
+                let body = PRect::new(edge, top + high, (wide - edge * 2.0).max(0.0), tall - top - high - thick - edge * 2.0);
                 let over = match menu > 0.0 {
                     true => PRect::new(edge, top + high + lead, wide - edge * 2.0, body.size.height - lead),
                     false => PRect::default(),

@@ -38,9 +38,11 @@ fn the_bar_and_its_menu_stay_a_margin_clear_of_the_window_s_edges() {
     // the menu ends, and has the window's whole height.
     assert_eq!((frame.activity, frame.menu, frame.body), (PRect::new(10.0, 10.0, 50.0, 580.0), PRect::new(60.0, 10.0, 200.0, 580.0), PRect::new(260.0, 0.0, 540.0, 600.0)));
     // Lying, it is clear of the foot and the sides, the body ends a
-    // margin over it, and a menu drawn out is clear of the top as well.
+    // margin over it and keeps the margin from the sides too (a phone's
+    // content never touches the screen's edges), and a menu drawn out is
+    // clear of the top as well.
     let frame = PFrame::of(SIZE, PMode::Mobile, &look, 50.0, 200.0, false);
-    assert_eq!((frame.activity, frame.body, frame.menu), (PRect::new(10.0, 540.0, 780.0, 50.0), PRect::new(0.0, 0.0, 800.0, 530.0), PRect::new(10.0, 10.0, 780.0, 520.0)));
+    assert_eq!((frame.activity, frame.body, frame.menu), (PRect::new(10.0, 540.0, 780.0, 50.0), PRect::new(10.0, 0.0, 780.0, 530.0), PRect::new(10.0, 10.0, 780.0, 520.0)));
     // An app with no bar has no margin round one.
     assert_eq!(PFrame::of(SIZE, PMode::Desktop, &look, 0.0, 0.0, false).body, PRect::new(0.0, 0.0, 800.0, 600.0));
 }
@@ -61,7 +63,8 @@ fn in_a_hand_under_a_caption_the_body_runs_to_the_foot_and_the_bar_is_a_drawer()
     // menu beside it filling the rest, while the caption draws it out.
     let look = PLook::read(&format!("{LOOK}size\tactivity.margin\t10\nsize\tcaption.height\t30\nsize\tactivity.drawer\t1\n"));
     let frame = PFrame::of(SIZE, PMode::Mobile, &look, 50.0, 200.0, true);
-    assert_eq!((frame.caption, frame.tab, frame.body), (PRect::new(0.0, 0.0, 800.0, 30.0), PRect::new(0.0, 30.0, 800.0, 40.0), PRect::new(0.0, 70.0, 800.0, 530.0)));
+    // The body keeps the margin from the screen's sides and foot.
+    assert_eq!((frame.caption, frame.tab, frame.body), (PRect::new(0.0, 0.0, 800.0, 30.0), PRect::new(0.0, 30.0, 800.0, 40.0), PRect::new(10.0, 70.0, 780.0, 520.0)));
     assert_eq!((frame.activity, frame.menu, frame.hand), (PRect::new(10.0, 70.0, 50.0, 520.0), PRect::new(60.0, 70.0, 730.0, 520.0), true));
     // With no menu shown, none is laid; with no caption, the bar lies at the foot.
     assert_eq!(PFrame::of(SIZE, PMode::Mobile, &look, 50.0, 0.0, true).menu, PRect::default());

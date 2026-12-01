@@ -208,11 +208,16 @@ impl Host for AndroidHost {
         self.app.config().ui_mode_night() == UiModeNight::Yes
     }
 
+    fn pasted(&self) -> Option<String> {
+        crate::clip::pasted(&self.app)
+    }
+
+    fn copy(&self, text: &str) {
+        crate::clip::copy(&self.app, text);
+    }
+
     fn keyboard(&self, shown: bool) {
-        match shown {
-            true => self.app.show_soft_input(true),
-            false => self.app.hide_soft_input(true),
-        }
+        crate::keys::keyboard(&self.app, shown);
     }
 
     fn folder(&self) -> Option<PathBuf> {

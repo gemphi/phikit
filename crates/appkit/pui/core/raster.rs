@@ -42,36 +42,59 @@ type Tri = [[f32; 3]; 3];
 
 /// How many threads share some work: as many as there are, but no
 /// more than there are `least` of it, so a small job is not slowed by
-/// starting threads it does not need.
+/// starting threads it does not need. A browser's wasm has no real
+/// thread to spawn one on (`std::thread::spawn` there panics), so it
+/// always keeps the work to the one it is already running on.
+#[cfg(not(target_family = "wasm"))]
 fn share(work: usize, least: usize) -> usize {
     std::thread::available_parallelism().map_or(4, |n| n.get()).min(work / least.max(1) + 1).max(1)
 }
 
-/// The triangles put on a picture of a size, a share a thread: cut at
-/// the near plane, and those wholly off the picture left out.
+#[cfg(target_family = "wasm")]
+fn share(_work: usize, _least: usize) -> usize {
+    1
+}
+
+type Solid<'a> = (&'a Tri, Option<&'a Tri>, [f32; 3], Option<&'a PMaterial>);
+
+/// One chunk's share of `flats`' own work: cut at the near plane, and
+/// those wholly off the picture left out.
+fn flat_chunk<'a>(lens: &Lens, near: f32, w: f32, h: f32, whole: [f32; 2], at: [f32; 2], part: &[Solid<'a>]) -> Vec<Flat<'a>> {
+    let mut out = Vec::new();
+    for (t, normal, colour, material) in part {
+        let face = || [unit(cross(sub(t[1], t[0]), sub(t[2], t[0]))); 3];
+        let normal = normal.copied().unwrap_or_else(face);
+        for (t, normal) in near_side(lens, **t, normal, near) {
+            let corner = t.map(|p| lens.project(p, whole[0], whole[1])).map(|c| [c[0] - at[0], c[1] - at[1], c[2]]);
+            let off = |i: usize, most: f32| corner.iter().all(|c| c[i] < 0.0) || corner.iter().all(|c| c[i] > most);
+            match off(0, w) || off(1, h) {
+                true => {}
+                false => out.push(Flat { corner, normal, world: t, colour: *colour, material: *material }),
+            }
+        }
+    }
+    out
+}
+
+/// The triangles put on a picture of a size, a share a thread (a
+/// browser's wasm has none to share, so it is all done on the one it
+/// is already running on): cut at the near plane, and those wholly off
+/// the picture left out.
 fn flats<'a>(lens: Lens, raster: &PRaster, near: f32, shape: &[PSolid<'a>]) -> Vec<Flat<'a>> {
     let (w, h) = (raster.width as f32, raster.height as f32);
     let (whole, at) = (raster.whole.map(|v| v as f32), raster.at.map(|v| v as f32));
-    let all: Vec<(&Tri, Option<&Tri>, [f32; 3], Option<&'a PMaterial>)> = shape.iter().flat_map(|s| s.triangle.iter().enumerate().map(move |(i, t)| (t, s.normal.get(i), s.colour, s.material))).collect();
-    std::thread::scope(|scope| {
-        let made: Vec<_> = all.chunks(all.len().div_ceil(share(all.len(), 8192)).max(1)).map(|part| scope.spawn(move || {
-            let mut out = Vec::new();
-            for (t, normal, colour, material) in part {
-                let face = || [unit(cross(sub(t[1], t[0]), sub(t[2], t[0]))); 3];
-                let normal = normal.copied().unwrap_or_else(face);
-                for (t, normal) in near_side(&lens, **t, normal, near) {
-                    let corner = t.map(|p| lens.project(p, whole[0], whole[1])).map(|c| [c[0] - at[0], c[1] - at[1], c[2]]);
-                    let off = |i: usize, most: f32| corner.iter().all(|c| c[i] < 0.0) || corner.iter().all(|c| c[i] > most);
-                    match off(0, w) || off(1, h) {
-                        true => {}
-                        false => out.push(Flat { corner, normal, world: t, colour: *colour, material: *material }),
-                    }
-                }
-            }
-            out
-        })).collect();
-        made.into_iter().flat_map(|m| m.join().unwrap_or_default()).collect()
-    })
+    let all: Vec<Solid<'a>> = shape.iter().flat_map(|s| s.triangle.iter().enumerate().map(move |(i, t)| (t, s.normal.get(i), s.colour, s.material))).collect();
+    #[cfg(not(target_family = "wasm"))]
+    {
+        std::thread::scope(|scope| {
+            let made: Vec<_> = all.chunks(all.len().div_ceil(share(all.len(), 8192)).max(1)).map(|part| scope.spawn(move || flat_chunk(&lens, near, w, h, whole, at, part))).collect();
+            made.into_iter().flat_map(|m| m.join().unwrap_or_default()).collect()
+        })
+    }
+    #[cfg(target_family = "wasm")]
+    {
+        flat_chunk(&lens, near, w, h, whole, at, &all)
+    }
 }
 
 /// The part of a triangle at or past the near plane, as no, one or two
@@ -127,11 +150,16 @@ impl PRaster {
     fn bands(&mut self, flat: &[Flat], sun: &PSun, view: [f32; 3], ink: Ink) {
         let width = self.width as usize;
         let rows = (self.height as usize).div_ceil(share(self.width as usize * self.height as usize, 65536)).max(1);
+        #[cfg(not(target_family = "wasm"))]
         std::thread::scope(|scope| {
             for (i, (pixel, depth)) in self.pixel.chunks_mut(rows * width * 4).zip(self.depth.chunks_mut(rows * width)).enumerate() {
                 scope.spawn(move || fill(flat, Band { pixel, depth, width, top: i * rows }, sun, view, ink));
             }
         });
+        #[cfg(target_family = "wasm")]
+        for (i, (pixel, depth)) in self.pixel.chunks_mut(rows * width * 4).zip(self.depth.chunks_mut(rows * width)).enumerate() {
+            fill(flat, Band { pixel, depth, width, top: i * rows }, sun, view, ink);
+        }
     }
 
     /// Draw shapes into it, the nearer over what is there.
