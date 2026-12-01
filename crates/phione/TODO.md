@@ -22,7 +22,8 @@
 ## the rest of Phi One (PLAN.md)
 
 - [ ] sign: the one sign-in and the way back to each app (Phiora's `sign.mjs` pass and take, moved here)
-- [ ] code: sign in by a code mailed, no password needed
+- [x] code: sign in by a code mailed, no password needed; the first code makes the account (`code.rs`, Phiora `code.mjs`)
+- [ ] code: the welcome page that changes the name and handle a code made; Phione's own sign-in page
 - [x] crash: the apps keep their last steps and send what broke the next time they open; Phiora adds who; Phione keeps it by day (`crash.rs`)
 - [ ] crash: the notice the app shows (screen 15) and the crashes page on Access (16)
 - [ ] crash: what breaks outside Rust (the GPU driver, the system ending the app): a minidump, or a mark left on opening and gone on closing

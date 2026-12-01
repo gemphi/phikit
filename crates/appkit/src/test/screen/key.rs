@@ -1,5 +1,5 @@
 use crate::pui::core::PEvent;
-use crate::screen::key::typed;
+use crate::screen::key::{line, typed};
 
 fn none() -> Option<String> {
     None
@@ -28,4 +28,10 @@ fn the_paste_chord_types_the_clipboard_s_text_on_one_line() {
     // An empty clipboard pastes nothing; without the chord `v` is a letter.
     assert!(typed("v", None, true, none).is_empty());
     assert_eq!(typed("v", Some("v"), false, clip), ['v']);
+}
+
+#[test]
+fn a_paste_pressed_types_the_same_line_the_chord_does() {
+    assert_eq!(line("48 29\n13").into_iter().collect::<String>(), "48 29 13");
+    assert!(line("").is_empty());
 }

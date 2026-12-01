@@ -1,7 +1,8 @@
 //! Who the person is to Phiora, and what they can do about it, as the
 //! web's account does (`puikit/app/phi-kit/src/auth.ts`, `account.ts`):
 //! be one of the members Phiora lets anyone be to try things; sign in
-//! with a handle and a password; be nobody again; see the sessions
+//! by a code mailed (the first one makes the account), or with a handle
+//! and a password; be nobody again; see the sessions
 //! that are signed in as them and sign the others out; and take out
 //! everything Phiora keeps about them. Each is asked at once, on the
 //! person's own session, and the answer is what is shown. What each is
@@ -71,8 +72,42 @@ impl Kept {
         self.fetch(done, None);
         match done {
             true => Ok(()),
-            false => Err(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()),
+            false => Err(self.refusal(&said)),
         }
+    }
+
+    /// Have a code mailed to the address of that email or handle (Phione
+    /// makes it, Phiora never sees it). The code itself only where Phiora
+    /// hands it back, from a Phione on this machine that shows its codes.
+    /// Why not, as Phiora says it.
+    pub fn ask_code(&self, login: &str) -> Result<Option<String>, String> {
+        let Some(phiora) = self.phiora.borrow().clone() else { return Err(String::new()) };
+        let body = json!({ self.word.get("code.login"): login.trim() });
+        let (done, said) = phiora.said(self.word.get("ask.code"), &body.to_string()).unwrap_or_default();
+        match done {
+            true => Ok(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[self.word.get("said.code")].as_str().map(str::to_string))),
+            false => Err(self.refusal(&said)),
+        }
+    }
+
+    /// Sign in with the code mailed: as the account of that address, or,
+    /// the first time, as one made for it (the guest's own session becomes
+    /// it, so what it had carries over). Why not, as Phiora says it.
+    pub fn enter_code(&self, login: &str, code: &str) -> Result<(), String> {
+        let Some(phiora) = self.phiora.borrow().clone() else { return Err(String::new()) };
+        self.settle();
+        let body = json!({ self.word.get("code.login"): login.trim(), self.word.get("code.code"): code.trim() });
+        let (done, said) = phiora.said(self.word.get("ask.code.take"), &body.to_string()).unwrap_or_default();
+        self.fetch(done, None);
+        match done {
+            true => Ok(()),
+            false => Err(self.refusal(&said)),
+        }
+    }
+
+    /// What Phiora said when it refused, in its own words.
+    fn refusal(&self, said: &str) -> String {
+        serde_json::from_str::<Value>(said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()
     }
 
     /// Make an account on Phiora with a handle, a name and a password: it is the guest's own session
@@ -85,7 +120,7 @@ impl Kept {
         self.fetch(done, None);
         match done {
             true => Ok(()),
-            false => Err(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()),
+            false => Err(self.refusal(&said)),
         }
     }
 

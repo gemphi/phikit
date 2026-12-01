@@ -74,7 +74,7 @@ impl PCrash {
             PDeed::Fold => ("fold", ""),
             PDeed::Pick(name) => ("pick", name.as_str()),
             PDeed::Hold(_, name) => ("hold", name.as_str()),
-            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => return,
+            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => return,
         };
         PCrash::step(word().fill(&format!("deed.{kind}"), "name", name));
     }

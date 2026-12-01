@@ -4,7 +4,7 @@ Phione (Phi One) is the one account every app signs in with, as Google One and a
 service on the server; later the same crate carries the account's pages on the desktop and the phone (PLAN.md).
 Solid boxes are built; dashed ones are planned.
 
-## Today: the letters and the crashes
+## Today: the letters, the codes and the crashes
 
 ```mermaid
 flowchart LR
@@ -22,6 +22,9 @@ flowchart LR
   app -->|"POST /crash, the next time it opens"| phiora
   phiora -->|"POST /crash + word, who sent it"| door
   door --> crash["crash.rs<br/>only the words named, by day"]
+  phiora -->|"POST /code, /code/take + word"| door
+  door --> code["code.rs<br/>made, mailed, taken once"]
+  code --> smtp
   crash -->|"crash/YYYY-MM-DD.jsonl"| volume
   set["set.rs<br/>data/*.tsv + server rows + secrets"] -.-> door
   set -.-> smtp
@@ -38,6 +41,8 @@ flowchart LR
 | `tls.rs` | TLS to the mail server, trusting the system's roots and Mozilla's | - |
 | `change.rs` | The mail server changed while it runs: only the rows `change.tsv` allows, within its ports, security and wait; never this machine or a bare address; tried, then kept with the file before | `data/change.tsv`, `PHIONE_DATA` |
 | `crash.rs` | An app's crash report kept: only the words `crash.tsv` names, each cut to its most, one file a day; a day's reports read back | `data/crash.tsv`, `PHIONE_DATA` |
+| `code.rs` | Codes to sign in with: made from the system's randomness, held in memory for `life` seconds, mailed, taken once; a wait between codes, so many an hour, a few wrong tries | `data/code.tsv` |
+| `secret.rs` | Whether a word or a code is the one, taking as long whatever differs | - |
 | `refused.rs` | Why a request was not done: a status and the name of its words | `data/word.tsv` |
 | `fault.rs` | Why a letter was not taken, never with the password | - |
 | `main.rs` | `phione --serve`, `phione --check`, `phione --mail <address>`, `phione --crash [day]` | `Set` |
@@ -49,12 +54,12 @@ flowchart TB
   subgraph today["built"]
     mail["mail"]
     crashed["crash"]
+    coded["code"]
   end
   subgraph next["planned (PLAN.md)"]
     account["account"]
     sign["sign: the one sign-in, the way back to each app"]
     session["session and device"]
-    code["code: sign in by a code mailed"]
     access["access: invitations, approvals"]
     wallet["wallet: crypto accounts"]
     theme["theme and experience"]
@@ -63,7 +68,6 @@ flowchart TB
     together["working together"]
   end
   sign --> account
-  code --> mail
   access --> mail
   session --> account
   wallet --> account

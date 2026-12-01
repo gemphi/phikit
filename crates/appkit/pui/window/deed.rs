@@ -44,6 +44,10 @@ pub enum PDeed {
     /// the two after it are errands: the window cannot do them, the
     /// stage keeps them, and the screen that shows it does them.
     Copy(String),
+    /// Type what the system keeps as copied into the field that has the
+    /// keys, on one line, as the paste chord does: on a phone, whose
+    /// keyboard has no chord, a part offers it as a press. An errand.
+    Paste,
     /// Open the file at that path in the system's own program for it.
     Launch(String),
     /// Ask the person, in the system's own dialog, where a copy of the
@@ -99,7 +103,7 @@ impl PWindow {
                 (self.pick, self.fold, self.drawer) = (row.clone(), false, true);
                 true
             }
-            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
             PDeed::Hold(from, to) => {
                 let area = self.space.get_mut(self.active).into_iter().flat_map(|space| &mut space.zone).flat_map(|zone| &mut zone.area);
                 let mut held = 0;
@@ -147,7 +151,7 @@ impl PWindow {
             PDeed::Open(modal) => self.modal() == Some(modal.as_str()),
             PDeed::Side => self.drawer,
             PDeed::Pick(row) => self.pick == *row,
-            PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
         }
     }
 }

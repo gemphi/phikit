@@ -31,6 +31,9 @@ chrono.workspace = true
 # TLS to the mail server, trusting the system's own roots: the versions
 # the lockfile already holds (Phiogy's), so nothing is fetched.
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# The system's randomness, for the codes people sign in with (the same
+# ring rustls is built on).
+ring = "0.17"
 rustls-native-certs = "0.8"
 # Mozilla's roots beside the system's: Windows keeps only the roots it
 # has needed so far, and GoDaddy's mail server leads to one it may not

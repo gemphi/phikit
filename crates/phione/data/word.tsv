@@ -40,3 +40,11 @@ say.full	Today's crash reports are as many as Phione keeps in a day.
 code.day	day
 say.day	A day is written YYYY-MM-DD.
 log.crash	A crash in {app} {version} on {system} is kept.
+code.code	code
+say.code	That code is wrong or has run out.
+code.wait	wait
+say.wait	A code was sent a moment ago - wait {why} seconds for another.
+code.many	too_many
+say.many	That address has been sent as many codes as it may be in an hour.
+429	Too Many Requests
+log.code	A code went to someone at {place}.

@@ -1,0 +1,25 @@
+# Signing in by a code mailed (src/code.rs). Phiora asks for a code for an
+# address; Phione makes one, keeps it only in memory, and mails it from
+# the house mailbox; Phiora hands back what the person typed, and Phione
+# says whether it is the one. A code works once.
+#
+# name	value
+# How many digits a code has.
+digits	6
+# How long a code works, in seconds.
+life	600
+# How many wrong tries an address has before its code is gone.
+tries	5
+# How long an address waits before another code, in seconds; and how
+# many codes it may be sent in an hour.
+wait	45
+hour	6
+# Whether the code is in Phione's answer as well as the letter: only for a
+# Phione on one's own machine, with no mailbox (a server's own row: yes).
+show	no
+# The letter. {app} is the app it is for, {code} the code, {minutes} how
+# long it works.
+subject	Your {app} code: {code}
+text	Hi,\n\nYour code to sign in to {app} is:\n\n    {code}\n\nIt works once and runs out in {minutes} minutes. If it was not you, nothing happens: nobody gets in without the code.\n\nThe {app} team
+# The app a code is for when Phiora names none.
+app	Phiogy

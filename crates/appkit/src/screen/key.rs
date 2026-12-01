@@ -20,16 +20,21 @@ const NAMED: [(&str, char); 10] = [
     ("end", PEvent::END),
 ];
 
+/// What was copied as the characters a paste types: on one line, every
+/// letter that would end a line or do something else a space.
+pub fn line(pasted: &str) -> Vec<char> {
+    pasted.chars().map(|letter| if letter.is_control() { ' ' } else { letter }).collect()
+}
+
 /// The characters one key press sends. `name` is the key's name (`a`,
 /// `enter`), `text` what it would write, and `chord` whether the key that
 /// makes a shortcut was held (Control, or Command on a Mac). With the
 /// chord, `v` types what `clip` gives, the clipboard's text, on one line.
 pub fn typed(name: &str, text: Option<&str>, chord: bool, clip: impl FnOnce() -> Option<String>) -> Vec<char> {
-    let flat = |pasted: String| -> Vec<char> { pasted.chars().map(|letter| if letter.is_control() { ' ' } else { letter }).collect() };
     let named = NAMED.iter().find(|(known, _)| *known == name).map(|(_, key)| *key);
     match (named, name, chord, text) {
         (Some(key), _, _, _) => vec![key],
-        (None, "v", true, _) => clip().map(flat).unwrap_or_default(),
+        (None, "v", true, _) => clip().map(|pasted| line(&pasted)).unwrap_or_default(),
         (None, _, false, Some(text)) => text.chars().collect(),
         _ => Vec::new(),
     }

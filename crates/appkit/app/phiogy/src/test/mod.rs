@@ -7,6 +7,7 @@ mod app;
 mod beside;
 mod board;
 mod call;
+mod code;
 mod comp;
 mod couch;
 #[cfg(not(target_family = "wasm"))]

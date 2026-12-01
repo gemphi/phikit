@@ -11,14 +11,16 @@ use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::sync::{Arc, RwLock};
 use std::thread::JoinHandle;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use chrono::Utc;
 use serde_json::{Value, json};
 
 use crate::change;
+use crate::code::{self, CodeBook};
 use crate::crash;
 use crate::refused::Refused;
+use crate::secret::same;
 use crate::letter::{self, Letter, address};
 use crate::set::{Mail, Set};
 use crate::smtp;
@@ -37,6 +39,8 @@ pub struct Door {
 struct Live {
     set: Set,
     mail: RwLock<Mail>,
+    /// The codes mailed and not yet used.
+    code: CodeBook,
 }
 
 impl Door {
@@ -44,7 +48,7 @@ impl Door {
     pub fn open(set: Set) -> std::io::Result<Door> {
         let listener = TcpListener::bind((set.serve.host.as_str(), set.serve.port))?;
         let at = listener.local_addr()?;
-        let live = Arc::new(Live { mail: RwLock::new(set.mail.clone()), set });
+        let live = Arc::new(Live { mail: RwLock::new(set.mail.clone()), code: CodeBook::default(), set });
         let taking = std::thread::spawn(move || {
             for caller in listener.incoming().flatten() {
                 let live = Arc::clone(&live);
@@ -122,6 +126,11 @@ fn route(live: &Live, ask: &Ask) -> Result<Value, No> {
             Ok(json!({ "ok": true }))
         }
         "see.crash" => Ok(crash::see(set, &ask.query, Utc::now())?),
+        "code" => {
+            let now = live.mail.read().map_err(|_| No(502, "mail", String::new()))?.clone();
+            Ok(code::ask(set, &now, &live.code, &ask.body, Instant::now())?)
+        }
+        "code.take" => Ok(code::take(&live.code, &ask.body, Instant::now())?),
         _ => Err(No(404, "route", String::new())),
     }
 }
@@ -189,9 +198,4 @@ fn read(caller: &mut TcpStream, most: usize) -> Result<Ask, No> {
     }
     body.truncate(length);
     Ok(Ask { route, query: query.to_string(), key, body })
-}
-
-/// Whether two words are the same, taking as long whatever differs.
-fn same(a: &[u8], b: &[u8]) -> bool {
-    a.len() == b.len() && a.iter().zip(b).fold(0u8, |differ, (x, y)| differ | (x ^ y)) == 0
 }
