@@ -17,4 +17,4 @@ One row a requirement. "Source" is the standard or the house file it answers to;
 | tls | GoDaddy's chain (Starfield Root G2) is trusted on every machine | rustls, Mozilla's roots | `webpki-roots` | built, `phione --check` from Windows |
 | sign | One sign-in for every app and every domain, with the way back to the app it came from | puikit `app/phiora-server/src/sign.mjs` | old JS Phione (PLAN.md) | planned |
 | code | Sign in by a code mailed, the password optional | puikit `app/phiora-server/data/mail.json` `verify` | - | planned |
-| crash | An app's crash reaches the server with the steps before it, never what was typed | - | - | planned |
+| crash | An app's crash reaches the server with the steps before it, never what was typed; who sent it is the server's to say | the user, 2026-12-01: follow what the person did, log wherever they crash | appkit `src/service/crash.rs` (`PCrash`), Phiora `src/crash.mjs` | built, `tests/crash.rs` (four), appkit `test/service/crash.rs`, Phiora `test/crash.test.mjs` |

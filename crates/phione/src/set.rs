@@ -1,7 +1,7 @@
 //! What Phione is set up with, all of it read from `data/`: where it
 //! listens and the word callers send, the mail server and how its wire
 //! is kept private, who letters come from, who may change that and
-//! within what, its routes and its words. A server puts its own rows
+//! within what, what a crash report keeps, its routes and its words. A server puts its own rows
 //! before these in a folder of files of the same names (the folder
 //! `serve.tsv`'s `over` names a setting for); the words callers and
 //! administrators send come only from the system's settings.
@@ -12,12 +12,13 @@ use std::time::Duration;
 use phitable::PTable;
 
 /// The tables Phione ships with, by the name a server's own file has.
-pub const SHIPPED: [(&str, &str); 5] = [
+pub const SHIPPED: [(&str, &str); 6] = [
     ("serve.tsv", include_str!("../data/serve.tsv")),
     ("mail.tsv", include_str!("../data/mail.tsv")),
     ("route.tsv", include_str!("../data/route.tsv")),
     ("word.tsv", include_str!("../data/word.tsv")),
     ("change.tsv", include_str!("../data/change.tsv")),
+    ("crash.tsv", include_str!("../data/crash.tsv")),
 ];
 
 /// Everything Phione is set up with.
@@ -31,6 +32,8 @@ pub struct Set {
     pub word: PTable,
     /// Who may change the mail server, and within what.
     pub change: PTable,
+    /// What a crash report may hold, and where and how much is kept.
+    pub crash: PTable,
     /// The administrators' word; no change is taken while it is empty.
     pub admin: String,
     /// The folder of the server's own rows, where a change is kept.
@@ -145,7 +148,7 @@ impl Set {
             most: serve.get("most").parse().unwrap_or(65536),
         };
         let admin = given(change.get("key")).unwrap_or_default();
-        Set { serve, mail: Mail::read(&table("mail.tsv"), given), route: table("route.tsv"), word: table("word.tsv"), change, admin, over }
+        Set { serve, mail: Mail::read(&table("mail.tsv"), given), route: table("route.tsv"), word: table("word.tsv"), change, crash: table("crash.tsv"), admin, over }
     }
 
     /// What Phione says under `name`, with `{word}` filled by `with`.

@@ -4,14 +4,17 @@
 //! themes, experiences, streams, working together). Today it is the
 //! service every app's letters go out through: Phiora's codes, resets
 //! and invitations reach Phione (its mail webhook), and Phione hands
-//! them to the mail server that holds the house's mailboxes.
+//! them to the mail server that holds the house's mailboxes. It also
+//! keeps what broke in an app, by day (`crash`).
 //!
 //! Everything it is set up with is a table in `data/`, and a server may
 //! put its own rows before them without building it again.
 
 pub mod change;
+pub mod crash;
 pub mod fault;
 pub mod letter;
+pub mod refused;
 pub mod serve;
 pub mod set;
 pub mod smtp;

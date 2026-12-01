@@ -3,7 +3,8 @@
 //! needs the word Phiora sends; seeing or changing the mail server needs
 //! the administrators' word (`data/change.tsv`); with a word not set,
 //! nobody is answered on its routes. The mail server is live: a change
-//! taken is the one the next letter goes through. Plain HTTP on the
+//! taken is the one the next letter goes through. An app's crash report
+//! comes with Phiora's word too, and is kept by day (`crash.rs`). Plain HTTP on the
 //! standard library's sockets: only this machine reaches it.
 
 use std::io::{Read, Write};
@@ -12,9 +13,12 @@ use std::sync::{Arc, RwLock};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
+use chrono::Utc;
 use serde_json::{Value, json};
 
 use crate::change;
+use crate::crash;
+use crate::refused::Refused;
 use crate::letter::{self, Letter, address};
 use crate::set::{Mail, Set};
 use crate::smtp;
@@ -59,6 +63,8 @@ impl Door {
 /// What a caller asked.
 struct Ask {
     route: String,
+    /// What follows `?` in the path.
+    query: String,
     key: String,
     body: Vec<u8>,
 }
@@ -67,8 +73,8 @@ struct Ask {
 /// fills them.
 struct No(u16, &'static str, String);
 
-impl From<change::Refused> for No {
-    fn from(refused: change::Refused) -> No {
+impl From<Refused> for No {
+    fn from(refused: Refused) -> No {
         No(refused.status, refused.name, refused.why)
     }
 }
@@ -109,6 +115,13 @@ fn route(live: &Live, ask: &Ask) -> Result<Value, No> {
             *live.mail.write().map_err(|_| No(409, "keep", String::new()))? = new;
             Ok(seen)
         }
+        "crash" => {
+            let report = crash::take(set, &ask.body, Utc::now())?;
+            let word = |name: &str| report.get(name).and_then(Value::as_str).unwrap_or_default().to_string();
+            eprintln!("{}", set.say("log.crash", &[("app", &word("app")), ("version", &word("version")), ("system", &word("system"))]));
+            Ok(json!({ "ok": true }))
+        }
+        "see.crash" => Ok(crash::see(set, &ask.query, Utc::now())?),
         _ => Err(No(404, "route", String::new())),
     }
 }
@@ -159,7 +172,8 @@ fn read(caller: &mut TcpStream, most: usize) -> Result<Ask, No> {
     let head = String::from_utf8_lossy(&held[..end]).into_owned();
     let mut line = head.split("\r\n");
     let first: Vec<&str> = line.next().unwrap_or_default().split(' ').collect();
-    let route = format!("{} {}", first.first().unwrap_or(&""), first.get(1).unwrap_or(&"").split('?').next().unwrap_or_default());
+    let (path, query) = first.get(1).unwrap_or(&"").split_once('?').unwrap_or((first.get(1).unwrap_or(&""), ""));
+    let route = format!("{} {path}", first.first().unwrap_or(&""));
     let header = |name: &str| line.clone().find_map(|row| row.split_once(':').filter(|(known, _)| known.trim().eq_ignore_ascii_case(name)).map(|(_, value)| value.trim().to_string()));
     let length: usize = header("content-length").and_then(|length| length.parse().ok()).unwrap_or(0);
     let key = header("authorization").and_then(|value| value.strip_prefix("Bearer ").map(str::to_string)).unwrap_or_default();
@@ -174,7 +188,7 @@ fn read(caller: &mut TcpStream, most: usize) -> Result<Ask, No> {
         }
     }
     body.truncate(length);
-    Ok(Ask { route, key, body })
+    Ok(Ask { route, query: query.to_string(), key, body })
 }
 
 /// Whether two words are the same, taking as long whatever differs.

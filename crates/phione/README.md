@@ -20,7 +20,7 @@ order), [SPECS](SPECS.md) (each requirement and where it stands), [TODO](TODO.md
 | **The app** | Phiogy's window, the phone app, a web app (phiegg.com, phisum.com and the others) | Sends a person who is not signed in to the Phione sign-in, takes them back with a pass, keeps its own sign-in, reports a crash the next time it opens |
 | **The Phione pages** | The one sign-in and the account's own pages (`one.phiogy.com`; today the kit's account window on phiogy.com) | Asks for the email or handle, the code or the password; makes the account; shows the places signed in |
 | **Phiora** | The house server for accounts and records (puikit `app/phiora-server`) | Today it keeps accounts, passwords, sessions, codes, passes and who is in, and writes every letter. These move into Phione step by step ([PLAN](PLAN.md)) |
-| **The Phione service** | This crate, running beside Phiora on the server | Sends every letter through the house mailbox today; later it will also handle codes, the way back to each app, and crash reports |
+| **The Phione service** | This crate, running beside Phiora on the server | Sends every letter through the house mailbox, and keeps the apps' crash reports by day; later it will also handle codes and the way back to each app |
 | **The mail server** | GoDaddy today (`smtpout.secureserver.net`, `hello@phiogy.com`); it can be changed | Takes the letter from Phione and delivers it |
 | **The administrator** | An account in `PHI_ADMINS` (`hello.phiogy`) | Lets people in or refuses them, invites people, reads crashes, changes the mail server |
 | **The operator** | Whoever runs the server (GitHub Actions once deploys run there) | Builds the image, puts the secrets in `.env`, starts `phione` |
@@ -170,18 +170,19 @@ sequenceDiagram
 
 | # | Who | Does | Screen | Today |
 | --- | --- | --- | --- | --- |
-| 1 | The app | Keeps its last steps as it runs (which page, which button, never what was typed), in a small ring kept on the disk | - | **planned** |
-| 2 | The app | When it breaks, it writes what broke and the steps beside it, and closes | - | **planned** (no panic hook in Phiogy yet) |
-| 3 | The app | The next time it opens, it sends the report to Phione and says so | 15 | **planned** |
-| 4 | Phione | Keeps the report by day, with the app, its version, the system and the account, never a password | 16 | **planned** |
-| 5 | The administrator | Reads the crashes on Access by day or by app, and gives the cause to whoever fixes it | 16 | **planned** |
+| 1 | The app | Keeps its last 64 steps as it runs: each page, host or modal it goes to, never what was typed or copied | - | **built** for every appkit app (`PCrash::deed`, from `PWindow::apply`) |
+| 2 | The app | When it breaks (a Rust panic), it writes a report in its own folder: the app, its version, the system, what broke and where, the steps and the trace | - | **built** (`PCrash::begin`); a crash outside Rust (the GPU driver, the system killing it) writes nothing yet |
+| 3 | The app | The next time it opens, it sends each waiting report to Phiora on a thread of its own, and keeps each one sent in `crash/sent` | 15 | **built** in Phiogy (`src/crash.rs`); saying so on screen 15 is **planned** |
+| 4 | Phiora | Adds who was signed in (a guest too) and from where (the app's own `who` is not believed), at most 20 an hour from one place, and hands it to Phione with its word | - | **built** (`src/crash.mjs`, `POST /crash`); without Phione set it keeps them itself in `<data>/crash` |
+| 5 | Phione | Keeps only the words `data/crash.tsv` names, each cut to its most, one file a day, never more than a day's limit | 16 | **built** (`src/crash.rs`, `tests/crash.rs`) |
+| 6 | The administrator | Reads a day's crashes, the newest first: `GET /api/crash?day=` (administrators only) or `phione --crash [day]` on the server | 16 | **half**: read through Phiora and on the server; the page is **planned** |
 
 ## 7. The administrator
 
 | # | Who | Does | Screen | Today |
 | --- | --- | --- | --- | --- |
 | 1 | The administrator | Lets people in, refuses them, invites them by email or handle | 10 | **built** (`/access/people`, `/access/decide`, `/access/invite`) |
-| 2 | The administrator | Reads crashes | 16 | **planned** |
+| 2 | The administrator | Reads crashes by day | 16 | **half**: `GET /api/crash?day=` and `phione --crash`; the page is planned |
 | 3 | The administrator | Changes the mail server when the provider changes: server, port, security, mailbox, password | 17 | **half**: Phione's `PUT /set/mail` is built (within `data/change.tsv`, tried before it is kept, the old one kept beside it); its page is planned |
 
 ## 8. Setting up the server (the operator)
@@ -215,7 +216,7 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 | ![13](doc/flow/13-app-in.svg) | ![14](doc/flow/14-one-account.svg) |
 | **13 The app, signed in.** Work sync the first time. *Built.* | **14 Your account.** Every place signed in; sign out one or all the others. *Built on the web.* |
 | ![15](doc/flow/15-app-crash.svg) | ![16](doc/flow/16-admin-crash.svg) |
-| **15 Closed by itself.** The next time it opens, the app says a report was sent. *Planned.* | **16 Crashes (administrator).** By day and by app, with the last steps. *Planned.* |
+| **15 Closed by itself.** The next time it opens, the app says a report was sent. *Half: the report is sent; the notice is planned.* | **16 Crashes (administrator).** By day and by app, with the last steps. *Half: kept and read by day; the page is planned.* |
 | ![17](doc/flow/17-admin-mail.svg) | ![18](doc/flow/18-one-out.svg) |
 | **17 Mail (administrator).** The mail server, changed within limits, tried before it is kept. *Half: the route is built, the page is planned.* | **18 Sign out.** *Built.* |
 
@@ -224,6 +225,6 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 1. **On the server** (the operator): the image and `.env`, so letters really go out (section 8).
 2. **code**: signing in and making an account by a code (screens 02, 03, 05; the code half of 04).
 3. **paste**: Paste on Android (`gpui_mobile`'s `pasted` and `copy`) and the email keyboard on the field.
-4. **crash**: the last steps, the report, and the crashes page (15, 16).
+4. **crash**: the notice on screen 15 and the crashes page (16); the steps, the report and keeping it are built.
 5. **sign**: the way back checked against each app's own addresses, and the way back into the window and the phone (12).
 6. **pages**: the account, access and mail pages in Phione itself, on appkit, for the desktop and the phone (14, 10, 17).

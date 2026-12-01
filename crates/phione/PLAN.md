@@ -48,7 +48,7 @@ Read on 2026-12-01 from the D drive (`phiadk/old-phiadk-js/app/phione`, `phiadk/
 | `src/code.rs` | Codes mailed: sign up, sign in, reset | suggested |
 | `src/session.rs` | Sessions and devices, revoking them | suggested |
 | `src/access.rs` | Invitations and approvals (Phiora's `access.mjs` today) | suggested |
-| `src/crash.rs` | What broke in an app, with the steps before it, kept by day | suggested |
+| `src/crash.rs` + `data/crash.tsv` | What broke in an app, with the steps before it, kept by day (the app's side is appkit's `PCrash`) | built |
 | `src/wallet.rs`, `plan.rs`, `bill.rs`, `storage.rs`, `family.rs` | The person's money, plan, bills, storage, family | suggested |
 | `src/theme.rs`, `experience.rs` | Looks and journeys that follow the person to every app | suggested |
 | `src/stream.rs`, `together.rs` | Live streams, shared work | suggested |

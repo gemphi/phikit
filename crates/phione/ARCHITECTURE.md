@@ -4,7 +4,7 @@ Phione (Phi One) is the one account every app signs in with, as Google One and a
 service on the server; later the same crate carries the account's pages on the desktop and the phone (PLAN.md).
 Solid boxes are built; dashed ones are planned.
 
-## Today: the letters
+## Today: the letters and the crashes
 
 ```mermaid
 flowchart LR
@@ -19,6 +19,10 @@ flowchart LR
   door --> change["change.rs<br/>limits, tried, kept"]
   change -->|"hello, sign in, goodbye"| smtp
   change -->|"mail.tsv, the one before kept"| volume["PHIONE_DATA"]
+  app -->|"POST /crash, the next time it opens"| phiora
+  phiora -->|"POST /crash + word, who sent it"| door
+  door --> crash["crash.rs<br/>only the words named, by day"]
+  crash -->|"crash/YYYY-MM-DD.jsonl"| volume
   set["set.rs<br/>data/*.tsv + server rows + secrets"] -.-> door
   set -.-> smtp
 ```
@@ -33,8 +37,10 @@ flowchart LR
 | `smtp.rs` | Hands one letter to the mail server; a password only over a private wire | `Mail` |
 | `tls.rs` | TLS to the mail server, trusting the system's roots and Mozilla's | - |
 | `change.rs` | The mail server changed while it runs: only the rows `change.tsv` allows, within its ports, security and wait; never this machine or a bare address; tried, then kept with the file before | `data/change.tsv`, `PHIONE_DATA` |
+| `crash.rs` | An app's crash report kept: only the words `crash.tsv` names, each cut to its most, one file a day; a day's reports read back | `data/crash.tsv`, `PHIONE_DATA` |
+| `refused.rs` | Why a request was not done: a status and the name of its words | `data/word.tsv` |
 | `fault.rs` | Why a letter was not taken, never with the password | - |
-| `main.rs` | `phione --serve`, `phione --check`, `phione --mail <address>` | `Set` |
+| `main.rs` | `phione --serve`, `phione --check`, `phione --mail <address>`, `phione --crash [day]` | `Set` |
 
 ## Where it is going
 
@@ -42,6 +48,7 @@ flowchart LR
 flowchart TB
   subgraph today["built"]
     mail["mail"]
+    crashed["crash"]
   end
   subgraph next["planned (PLAN.md)"]
     account["account"]
@@ -54,7 +61,6 @@ flowchart TB
     plan["plan, family, storage, bill"]
     stream["stream"]
     together["working together"]
-    crash["crash: what broke in an app, kept"]
   end
   sign --> account
   code --> mail

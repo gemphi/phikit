@@ -76,6 +76,8 @@ impl PWindow {
     /// space or host of that name, for a word, which is the app's to do,
     /// and for an errand, which is the system's. Going to a space or a host puts the menu away, in a hand.
     pub fn apply(&mut self, deed: &PDeed) -> bool {
+        // Each deed is a step a crash report tells of.
+        crate::service::PCrash::deed(deed);
         match deed {
             PDeed::Show(space) => {
                 self.drawer = false;

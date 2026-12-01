@@ -2,6 +2,7 @@
 
 mod bundle;
 mod call;
+mod crash;
 mod folder;
 mod room;
 mod store;

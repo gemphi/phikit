@@ -23,5 +23,7 @@
 
 - [ ] sign: the one sign-in and the way back to each app (Phiora's `sign.mjs` pass and take, moved here)
 - [ ] code: sign in by a code mailed, no password needed
-- [ ] crash: the apps send what broke; kept by day, read on the Access page
+- [x] crash: the apps keep their last steps and send what broke the next time they open; Phiora adds who; Phione keeps it by day (`crash.rs`)
+- [ ] crash: the notice the app shows (screen 15) and the crashes page on Access (16)
+- [ ] crash: what breaks outside Rust (the GPU driver, the system ending the app): a minidump, or a mark left on opening and gone on closing
 - [ ] account, session, device, access, wallet, theme, experience, plan, family, storage, bill, stream, together
