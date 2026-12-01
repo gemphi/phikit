@@ -32,3 +32,9 @@ sketch	ls-face-01-c	side	0	reference	drawing/LS-POSE-01-REF-INSPO.jpg	0.47	0.13	
 # below is kept for a future, careful measuring (landmark.tsv's commented-out `at` rows for
 # b did not fit well on landmarks alone; it needs jaw, lip and lid curves measured too).
 sketch	ls-face-01-b	front	5	reference	drawing/LS-RUNWAY-COMPOSITIONS-BOOT-STUDY.webp	0.155	0.08	0.275	0.28	267	299	505	309
+#
+# Added 30 November 2026: the hat/necklace runway study, a new candidate character (G) read off
+# its own sketch alone, not a composition sheet - the crop is the whole picture (0 0 1 1), read
+# on a fine labeled pixel grid (script/character's grid-overlay helper, not eyeballed) at the
+# picture's own 373x431 size.
+sketch	ls-face-01-g	front	0	reference	drawing/RUNWAY-STUDY-HAT-NECKLACE-SKETCH.png	0.0	0.0	1.0	1.0	437.0	581.8	589.8	589.8

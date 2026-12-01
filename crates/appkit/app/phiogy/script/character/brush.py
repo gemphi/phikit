@@ -269,7 +269,13 @@ def plain_elsewhere(skin):
 
 
 def wear(skin, image):
-    """Show the painted make-up: the skin's materials take the image on their colour."""
+    """Show the painted make-up: the skin's materials take the image on their colour. The same
+    material (shared, not copied) also skins the body - its own UV lies entirely past u=1 (a
+    tile of its own, never the face's), so whatever sampling found there regardless, `EXTEND`
+    (not the node's own default, `REPEAT`) clamps it to this image's own rightmost edge: a clean
+    stretch of plain skin tone the whole way down, not the face's own u=1..4 islands - among
+    them a few, by some modelling mistake, read as `Make-up lip` and painted solid with it -
+    wrapped back in by `REPEAT` onto skin nowhere near a lip."""
     plain_elsewhere(skin)
     for slot in skin.material_slots:
         m = slot.material
@@ -280,6 +286,7 @@ def wear(skin, image):
         tex = nodes.get('MAKEUP') or nodes.new('ShaderNodeTexImage')
         tex.name = 'MAKEUP'
         tex.image = image
+        tex.extension = 'EXTEND'
         for n in nodes:
             n.select = False
         tex.select = True

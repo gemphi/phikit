@@ -1,0 +1,49 @@
+# The heels built from the runway's own boot-and-heel study (script/character/heel.py reads
+# CW-BOOT-RENDER-ETHAN.blend, in the Downloads folder): its five heeled styles (the six boot
+# styles in the same file are left out), each a style's own many detail meshes joined into one
+# whole, worn on both feet in place of the file's own flat shoe. Every wearer's own colour is
+# its own dress's, set fresh each colourway (there is no photographed leather in the source
+# file to carry over, only one flat black material).
+#
+# heel	name	collection (as the source file names it)
+heel	ankle-heel-09	Ankle Heel 09 (Frame 02)
+heel	heel-09	Heel 09 (Frame 03)
+heel	heel-11	Heel 11 (Frame 09)
+heel	heel-13	Heel 13 (Frame 13)
+heel	heel-14	Heel 14 (Frame 16)
+#
+# Who wears which: the 32 phigal characters, a plain round of the five styles.
+#
+# worn	character	heel
+worn	phigal-01	ankle-heel-09
+worn	phigal-02	heel-09
+worn	phigal-03	heel-11
+worn	phigal-04	heel-13
+worn	phigal-05	heel-14
+worn	phigal-06	ankle-heel-09
+worn	phigal-07	heel-09
+worn	phigal-08	heel-11
+worn	phigal-09	heel-13
+worn	phigal-10	heel-14
+worn	phigal-11	ankle-heel-09
+worn	phigal-12	heel-09
+worn	phigal-13	heel-11
+worn	phigal-14	heel-13
+worn	phigal-15	heel-14
+worn	phigal-16	ankle-heel-09
+worn	phigal-17	heel-09
+worn	phigal-18	heel-11
+worn	phigal-19	heel-13
+worn	phigal-20	heel-14
+worn	phigal-21	ankle-heel-09
+worn	phigal-22	heel-09
+worn	phigal-23	heel-11
+worn	phigal-24	heel-13
+worn	phigal-25	heel-14
+worn	phigal-26	ankle-heel-09
+worn	phigal-27	heel-09
+worn	phigal-28	heel-11
+worn	phigal-29	heel-13
+worn	phigal-30	heel-14
+worn	phigal-31	ankle-heel-09
+worn	phigal-32	heel-09

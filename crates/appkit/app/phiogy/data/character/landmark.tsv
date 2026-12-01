@@ -147,6 +147,43 @@ at	ls-face-01-e	eye.top.r	346.0	362.6
 at	ls-face-01-e	eye.low.r	346.0	395.1
 at	ls-face-01-e	eye.top	620.3	364.3
 at	ls-face-01-e	eye.low	620.3	395.1
+# ls-face-01-g: the hat/necklace runway study (sketch.tsv, 30 November 2026) - read off its own
+# picture at full size, on a fine labeled pixel grid (10px lines, every 20px labeled, picture
+# itself upscaled 3x-7x per crop for legibility), never eyeballed. Its hair is tucked under the
+# hat brim, so no front-strand edge is visible to measure (landmark.tsv's `hair` rows); left
+# unmeasured rather than guessed, and given a hand-set hairstyle instead (variant.tsv).
+#
+# The automatic fit against these landmarks alone went to a bad place (rendered and confirmed
+# wrong: pinned width bounds, oversized round eyes, flat brows), the same failure as b's own
+# `at` rows below. Commented out rather than fed to `fit` again, so the character is
+# hand-authored from these measured points instead (variant.tsv); kept here as the record of
+# what was actually measured on the sketch.
+# at	ls-face-01-g	pupil.r	437.0	581.8
+# at	ls-face-01-g	pupil	589.8	589.8
+# at	ls-face-01-g	eye.out.r	388.7	581.8
+# at	ls-face-01-g	eye.in.r	490.6	571.0
+# at	ls-face-01-g	eye.in	544.2	581.8
+# at	ls-face-01-g	eye.out	632.7	595.2
+# at	ls-face-01-g	eye.top.r	437.0	555.0
+# at	ls-face-01-g	eye.low.r	437.0	597.9
+# at	ls-face-01-g	eye.top	589.8	565.7
+# at	ls-face-01-g	eye.low	589.8	608.6
+# at	ls-face-01-g	brow.out.r	375.3	538.9
+# at	ls-face-01-g	brow.mid.r	437.0	528.2
+# at	ls-face-01-g	brow.in.r	482.6	544.2
+# at	ls-face-01-g	brow.in	544.2	544.2
+# at	ls-face-01-g	brow.mid	589.8	525.5
+# at	ls-face-01-g	brow.out	638.1	541.6
+# at	ls-face-01-g	nose.wing.r	487.9	678.3
+# at	ls-face-01-g	nose.wing	544.2	683.6
+# at	ls-face-01-g	nose.tip	517.4	689.0
+# at	ls-face-01-g	mouth.corner.r	455.8	731.9
+# at	ls-face-01-g	mouth.corner	557.6	731.9
+# at	ls-face-01-g	lip.peak.r	504.0	713.1
+# at	ls-face-01-g	lip.peak	525.5	713.1
+# at	ls-face-01-g	lip.top	514.7	715.8
+# at	ls-face-01-g	lip.bottom	514.7	764.1
+# at	ls-face-01-g	chin	525.5	839.1
 #
 # The controls the fit may move to bring the model's landmarks onto the
 # sketch's, each with its bounds (control.tsv's values). The mouth's own shape - the bow's
@@ -254,6 +291,16 @@ line	ls-face-01-e	l	750	681
 line	ls-face-01-e	l	775	651
 line	ls-face-01-e	l	800	616
 line	ls-face-01-e	l	820	566
+line	ls-face-01-g	r	563.0	396.8
+line	ls-face-01-g	r	616.6	410.2
+line	ls-face-01-g	r	670.2	437.0
+line	ls-face-01-g	r	723.9	477.2
+line	ls-face-01-g	r	777.5	509.4
+line	ls-face-01-g	l	563.0	691.7
+line	ls-face-01-g	l	616.6	675.6
+line	ls-face-01-g	l	670.2	651.5
+line	ls-face-01-g	l	723.9	611.3
+line	ls-face-01-g	l	777.5	576.4
 #
 # The lips' three curves as drawn: the upper border (the bow), the mouth line where the
 # lips meet, and the lower border - traced on each sketch's doubled grid, x then y. The fit
@@ -354,6 +401,29 @@ curve	ls-face-01-e	lower	543.2	718
 curve	ls-face-01-e	lower	562.5	708.4
 curve	ls-face-01-e	lower	581.8	691
 curve	ls-face-01-e	lower	595.3	671.7
+curve	ls-face-01-g	upper	455.8	731.9
+curve	ls-face-01-g	upper	477.2	726.5
+curve	ls-face-01-g	upper	493.3	718.5
+curve	ls-face-01-g	upper	504.0	713.1
+curve	ls-face-01-g	upper	514.7	715.8
+curve	ls-face-01-g	upper	525.5	713.1
+curve	ls-face-01-g	upper	536.2	718.5
+curve	ls-face-01-g	upper	549.6	726.5
+curve	ls-face-01-g	upper	557.6	731.9
+curve	ls-face-01-g	line	455.8	731.9
+curve	ls-face-01-g	line	482.6	737.3
+curve	ls-face-01-g	line	509.4	739.9
+curve	ls-face-01-g	line	536.2	739.9
+curve	ls-face-01-g	line	557.6	734.6
+curve	ls-face-01-g	lower	455.8	731.9
+curve	ls-face-01-g	lower	471.8	745.3
+curve	ls-face-01-g	lower	487.9	756.0
+curve	ls-face-01-g	lower	504.0	761.4
+curve	ls-face-01-g	lower	514.7	764.1
+curve	ls-face-01-g	lower	525.5	764.1
+curve	ls-face-01-g	lower	536.2	761.4
+curve	ls-face-01-g	lower	549.6	753.4
+curve	ls-face-01-g	lower	557.6	734.6
 #
 # The hair as drawn beside the face: the inner edge of the strands (the edge nearest the
 # face) from the cheek down to where they end, a point every 50 to 100 units: the character,
@@ -474,3 +544,31 @@ eyelid	ls-face-01-e	l	lower	642.1	390.6
 eyelid	ls-face-01-e	l	lower	669.3	385.2
 eyelid	ls-face-01-e	l	lower	688.2	378.4
 eyelid	ls-face-01-e	l	lower	693.7	370.3
+eyelid	ls-face-01-g	r	upper	388.7	581.8
+eyelid	ls-face-01-g	r	upper	402.1	568.4
+eyelid	ls-face-01-g	r	upper	423.6	560.3
+eyelid	ls-face-01-g	r	upper	437.0	555.0
+eyelid	ls-face-01-g	r	upper	455.8	557.6
+eyelid	ls-face-01-g	r	upper	477.2	563.0
+eyelid	ls-face-01-g	r	upper	490.6	571.0
+eyelid	ls-face-01-g	r	lower	388.7	581.8
+eyelid	ls-face-01-g	r	lower	402.1	589.8
+eyelid	ls-face-01-g	r	lower	423.6	597.9
+eyelid	ls-face-01-g	r	lower	437.0	600.5
+eyelid	ls-face-01-g	r	lower	455.8	597.9
+eyelid	ls-face-01-g	r	lower	477.2	589.8
+eyelid	ls-face-01-g	r	lower	490.6	571.0
+eyelid	ls-face-01-g	l	upper	544.2	581.8
+eyelid	ls-face-01-g	l	upper	563.0	568.4
+eyelid	ls-face-01-g	l	upper	581.8	563.0
+eyelid	ls-face-01-g	l	upper	589.8	565.7
+eyelid	ls-face-01-g	l	upper	608.6	571.0
+eyelid	ls-face-01-g	l	upper	624.7	579.1
+eyelid	ls-face-01-g	l	upper	632.7	595.2
+eyelid	ls-face-01-g	l	lower	544.2	581.8
+eyelid	ls-face-01-g	l	lower	563.0	592.5
+eyelid	ls-face-01-g	l	lower	581.8	600.5
+eyelid	ls-face-01-g	l	lower	589.8	603.2
+eyelid	ls-face-01-g	l	lower	608.6	603.2
+eyelid	ls-face-01-g	l	lower	624.7	600.5
+eyelid	ls-face-01-g	l	lower	632.7	595.2

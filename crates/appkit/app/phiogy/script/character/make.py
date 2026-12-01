@@ -12,6 +12,7 @@ import earring
 import face
 import hairdo
 import hat
+import heel
 import jewel
 import lash
 import morph
@@ -38,6 +39,7 @@ def read():
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     pairs, brows, lashes = earring.worn(), brow.worn('brow'), brow.worn('lash')
     pieces, kinds = jewel.worn(), {name: kind for name, kind, _, _ in jewel.designs()}
+    heels = heel.worn()
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
@@ -54,6 +56,8 @@ def read():
         # those does not wear the file's own.
         person['jewels'] = pieces.get(person['key'], [])
         person['necklace'] = any(kinds[name] == 'necklace' for name in person['jewels'])
+        # Its own heel, built in code (heel.tsv), where it wears one in place of the file's shoe.
+        person['heel'] = heels.get(person['key'])
         if 'hair' in person['colour']:
             person['colour'].setdefault('brow', person['colour']['hair'])
         person['embroidery'] = [row[1:] for row in table.of(rows, 'embroidery') if row[0] == person['key']]

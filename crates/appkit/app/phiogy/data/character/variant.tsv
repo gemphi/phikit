@@ -20,6 +20,7 @@ character	ls-face-01-c	Phigal 01 C	tail	The model walking in profile: a straight
 character	ls-face-01-d	Phigal 01 D	strand	The model in the tweed dress and hat: wide cheekbones, open eyes, a narrow chin
 character	ls-face-01-e	Phigal 01 E	strand	The proposed look, in the hat: narrow lifted eyes, a small full mouth, a fine jaw
 character	ls-face-01-f	Phigal 01 F	tail	The turnaround sheet's model: a long face, high cheekbones, calm level eyes
+character	ls-face-01-g	Phigal 01 G	strand	The hat/necklace runway study: a candidate read off its own sketch, to compare against the rest, not yet one of the eight donors
 #
 # Who wears the hat (the sketches': a domed crown, a dark band, a wide
 # brim), built by script/character/hat.py, carried by the head bone.
@@ -30,6 +31,7 @@ hat	ls-face-01-s
 hat	ls-face-01-b
 hat	ls-face-01-d
 hat	ls-face-01-e
+hat	ls-face-01-g
 #
 # The embroidery a sketch draws (script/character/hat.py): the character, where it is,
 # how many times the motif repeats round it, its colour. Measured on D's sketch: a pink
@@ -70,6 +72,10 @@ set	ls-face-01-e	lip.bow	-0.8
 set	ls-face-01-e	mouth.corner	-0.4
 set	ls-face-01-f	lip.bow	-0.5
 set	ls-face-01-f	mouth.corner	0.3
+# ls-face-01-g (30 November 2026, the hat/necklace runway study, read off its own sketch):
+# calm, closed, neutral corners.
+set	ls-face-01-g	lip.bow	-0.5
+set	ls-face-01-g	mouth.corner	0.3
 #
 # The mouth's own shape (30 November 2026, after "the mouth shapes must change... the top lip
 # can dip in the middle like on the drawings"): the bow - a peak either side, a dip between,
@@ -125,6 +131,15 @@ set	ls-face-01-f	lip.bow.dip	0.35
 set	ls-face-01-f	lip.bow.at	8.5
 set	ls-face-01-f	lip.top.full	1.0
 set	ls-face-01-f	lip.bottom.full	1.1
+# ls-face-01-g: its own upper and lower lip curves (landmark.tsv's `curve` rows), read off the
+# sketch, come out nearly equal in thickness - a flat, soft bow (its `at` dip only 1 drawn pixel
+# under the peaks, like S's), not the dramatic pout of D or E.
+set	ls-face-01-g	lip.full	1.0
+set	ls-face-01-g	lip.bow.peak	0.5
+set	ls-face-01-g	lip.bow.dip	0.3
+set	ls-face-01-g	lip.bow.at	8.5
+set	ls-face-01-g	lip.top.full	1.0
+set	ls-face-01-g	lip.bottom.full	1.08
 #
 # The brow's own arch (`brow.peak`, moving just its middle, apart from brow.high's overall
 # lift) and the lashes' own stretch and curl (`lash.long`/`lash.curl`, morph.lashed - they
@@ -155,6 +170,11 @@ set	ls-face-01-e	lash.curl	20
 set	ls-face-01-f	brow.peak	0.5
 set	ls-face-01-f	lash.long	1.5
 set	ls-face-01-f	lash.curl	10
+# ls-face-01-g: brows read soft and nearly flat under the hat's own shadow in the sketch; lashes
+# drawn lightly, no heavy liner or curl.
+set	ls-face-01-g	brow.peak	0.4
+set	ls-face-01-g	lash.long	1.1
+set	ls-face-01-g	lash.curl	7
 set	ls-face-01-s	cheek.width	0.98
 set	ls-face-01-s	jaw.width	0.9
 set	ls-face-01-s	chin.width	0.97
@@ -276,6 +296,35 @@ set	ls-face-01-f	nose.long	1.03
 set	ls-face-01-f	nose.tip	0.85
 set	ls-face-01-f	mouth.width	0.97
 set	ls-face-01-f	lip.full	1.05
+#
+# ls-face-01-g (30 November 2026): the automatic fit against its own sketch landmarks went
+# to a bad place, same failure as b before it (pinned width bounds, oversized round eyes,
+# flat brows - rendered and confirmed wrong). Its `at` rows are now commented out in
+# landmark.tsv and its bad fit.tsv block removed, so it is hand-authored like b/c/f, from
+# the measured proportions: a wide cheekbone (line rows near y 563-617 run ~265-295 wide)
+# tapering hard to a narrow chin (~67 wide by y 777, the chin point further still at y 839),
+# a moderate, slightly down-tilted eye (eyelid rows), soft brows already set above.
+set	ls-face-01-g	face.long	0.98
+set	ls-face-01-g	cheek.width	1.0
+set	ls-face-01-g	jaw.width	0.9
+set	ls-face-01-g	chin.width	0.95
+set	ls-face-01-g	chin.long	0.6
+set	ls-face-01-g	cheek.full	4.5
+set	ls-face-01-g	ear.close	-3
+set	ls-face-01-g	eye.size	0.9
+set	ls-face-01-g	lid.top	6
+set	ls-face-01-g	lid.low	-5
+set	ls-face-01-g	eye.tilt	-3
+set	ls-face-01-g	eye.apart	0
+set	ls-face-01-g	eye.high	0
+set	ls-face-01-g	brow.high	-6
+set	ls-face-01-g	brow.tilt	2
+set	ls-face-01-g	brow.thin	0.6
+set	ls-face-01-g	nose.width	0.9
+set	ls-face-01-g	nose.long	0.92
+set	ls-face-01-g	nose.tip	0.82
+set	ls-face-01-g	mouth.width	0.95
+set	ls-face-01-g	mouth.high	0.3
 #
 # A look a character wears in its own colour (as seen, sRGB): the
 # character, the look, the colour. The eyes are a little different too.

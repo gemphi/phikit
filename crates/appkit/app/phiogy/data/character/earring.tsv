@@ -153,3 +153,39 @@ worn	kiro-v8-05	beads-pearl-5
 worn	kiro-v8-06	tear-medium-gold
 worn	kiro-v8-07	chandelier-turquoise
 worn	kiro-v8-08	drop-jet
+#
+# The 32 phigal characters, each a different pair from the same list, its own sweep through it
+# (offset 2, step 19, coprime with the 64) so its cast never repeats the kiro cast's own pairing.
+#
+worn	phigal-01	hoop-medium-gold
+worn	phigal-02	tear-medium-silver
+worn	phigal-03	beads-turquoise-3
+worn	phigal-04	ringpearl-rose
+worn	phigal-05	hoop-oversized-gold
+worn	phigal-06	pearl-blush
+worn	phigal-07	chandelier-pink
+worn	phigal-08	hoop-large-silver
+worn	phigal-09	drop-pearl
+worn	phigal-10	beads-jet-5
+worn	phigal-11	hoop-huggie-gold
+worn	phigal-12	tear-small-silver
+worn	phigal-13	beads-pink-3
+worn	phigal-14	ringpearl-silver
+worn	phigal-15	hoop-bold-gold
+worn	phigal-16	pearl-medium
+worn	phigal-17	stud-turquoise
+worn	phigal-18	hoop-small-silver
+worn	phigal-19	drop-crystal-small
+worn	phigal-20	beads-red-8
+worn	phigal-21	letter-i-rose
+worn	phigal-22	tear-medium-gold
+worn	phigal-23	pearl-triple
+worn	phigal-24	chandelier-red
+worn	phigal-25	hoop-medium-rose
+worn	phigal-26	drop-pink
+worn	phigal-27	stud-crystal
+worn	phigal-28	hoop-large-gold
+worn	phigal-29	tear-medium-rose
+worn	phigal-30	beads-turquoise-5
+worn	phigal-31	letter-p-gold
+worn	phigal-32	hoop-oversized-silver
