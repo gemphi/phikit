@@ -24,8 +24,8 @@ pub(crate) fn ball(material: &PMaterial, side: u32) -> Vec<u8> {
 #[test]
 fn every_material_is_a_ball_its_pattern_showing() {
     let all = table();
-    // The watch bands' sixteen and the furniture's eight.
-    assert_eq!(all.len(), 24, "{:?}", all.iter().map(|m| &m.name).collect::<Vec<_>>());
+    // The watch bands' sixteen, the furniture's eight and the braided bands' five.
+    assert_eq!(all.len(), 29, "{:?}", all.iter().map(|m| &m.name).collect::<Vec<_>>());
     let side = 192u32;
     let (across, down) = (5u32, (all.len() as u32).div_ceil(5));
     let mut sheet = vec![255u8; (side * across * side * down * 4) as usize];

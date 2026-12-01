@@ -34,10 +34,12 @@ lacquer	plain	#1f1d22	#1f1d22	0.16	0	1	0
 brass	brushed	#c49a4a	#c49a4a	0.32	1	6	0.15
 gilt	plain	#d8b35c	#d8b35c	0.24	1	1	0
 oak	wood	#c9a476	#b08d62	0.6	0	11	0.08
-# Colorful braided texture for couches (from the user's reference image,
-# 2026): alternating diagonal strands in vivid colours, as friendship
-# bracelets are woven.
+# The braided bands the user sent on 30 November 2026, for couches and
+# cushions as the watch bands are for straps: two colours plaited, in
+# the bright pairs of the rainbow band, and a tan rope braid of thick
+# strands, each a twill of fine yarns (its plait wider, its relief deeper).
 braid-rainbow	braid	#e84393	#00b894	0.75	0	18	1.3
 braid-sunset	braid	#fd79a8	#fdcb6e	0.75	0	18	1.3
 braid-ocean	braid	#0984e3	#00cec9	0.75	0	18	1.3
 braid-berry	braid	#6c5ce7	#e84393	0.75	0	18	1.3
+braided-rope	braid	#b8aa88	#a09272	0.85	0	9	1.6
