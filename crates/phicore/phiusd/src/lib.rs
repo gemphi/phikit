@@ -5,12 +5,15 @@
 //! meshes and their rigs, is read here, to be drawn live.
 
 pub mod draw;
+pub mod mem;
 mod read;
+pub mod usdz;
 mod xform;
 
 use std::path::Path;
 
 use openusd::Stage;
+use openusd::ar::{DefaultResolver, Resolver};
 use openusd::sdf::Value;
 use phiecs::comp::Matrix;
 
@@ -73,17 +76,25 @@ impl Scene {
 /// opened; a prim that is not active, invisible, or only a guide or a
 /// proxy is left out.
 pub fn read(file: &Path) -> Scene {
-    let Ok(stage) = Stage::builder().on_error(|_| Ok(())).open(&file.to_string_lossy()) else { return Scene::default() };
+    read_with(&DefaultResolver::new(), &file.to_string_lossy())
+}
+
+/// The same read, over whatever a layer's paths resolve through -
+/// `DefaultResolver`'s real files (`read`, above) in the native app, or
+/// `mem::MemoryResolver`'s already-fetched bytes where there is no
+/// filesystem to open (the wasm build, mainly).
+pub fn read_with(resolver: &impl Resolver, root: &str) -> Scene {
+    let Ok(stage) = Stage::builder().resolver(CloneResolver(resolver)).on_error(|_| Ok(())).open(root) else { return Scene::default() };
     let mut path = Vec::new();
     let _ = stage.traverse(|p| path.push(p.to_string()));
     // The stage's root holds the roots of every layer it read, those it
     // only refers to too (openusd 0.3 merges them all there): only what
     // stands under the file's own roots is the file's scene.
-    if let Some(own) = own_roots(file) {
+    if let Some(own) = own_roots(resolver, root) {
         path.retain(|p| own.iter().any(|root| p.trim_start_matches('/').split('/').next() == Some(root.as_str())));
     }
-    let root = stage.default_prim().map(|name| xform::local(&stage, &format!("/{}", name.trim_start_matches('/')))).unwrap_or_default();
-    let mut scene = Scene { root, ..Scene::default() };
+    let root_xform = stage.default_prim().map(|name| xform::local(&stage, &format!("/{}", name.trim_start_matches('/')))).unwrap_or_default();
+    let mut scene = Scene { root: root_xform, ..Scene::default() };
     for prim in path {
         let hidden = text(&stage, &prim, "visibility") == "invisible" || matches!(text(&stage, &prim, "purpose").as_str(), "guide" | "proxy");
         let gone = path_hidden(&stage, &prim);
@@ -111,12 +122,36 @@ pub fn read(file: &Path) -> Scene {
 
 /// The prims at the root of the file itself, as it alone writes them;
 /// none where it cannot be read on its own.
-fn own_roots(file: &Path) -> Option<Vec<String>> {
-    let resolved = openusd::ar::ResolvedPath::new(file);
-    let data = openusd::layer::open_layer(&openusd::ar::DefaultResolver::new(), &resolved).ok()?;
+fn own_roots(resolver: &impl Resolver, root: &str) -> Option<Vec<String>> {
+    let resolved = resolver.resolve(root)?;
+    let data = openusd::layer::open_layer(resolver, &resolved).ok()?;
     match data.get(&openusd::sdf::Path::abs_root(), "primChildren").ok()?.as_ref() {
         Value::TokenVec(own) => Some(own.clone()),
         _ => None,
+    }
+}
+
+/// `Stage::builder().resolver(...)` takes its resolver by value, but
+/// `read_with` only borrows one (so the same resolver can open its root
+/// layer's own file directly too, in `own_roots`) - this wraps a
+/// borrowed one back into something `Resolver` itself, by forwarding.
+struct CloneResolver<'a, R: Resolver>(&'a R);
+
+impl<R: Resolver> Resolver for CloneResolver<'_, R> {
+    fn create_identifier(&self, asset_path: &str, anchor: Option<&openusd::ar::ResolvedPath>) -> String {
+        self.0.create_identifier(asset_path, anchor)
+    }
+
+    fn resolve(&self, asset_path: &str) -> Option<openusd::ar::ResolvedPath> {
+        self.0.resolve(asset_path)
+    }
+
+    fn resolve_for_new_asset(&self, asset_path: &str) -> Option<openusd::ar::ResolvedPath> {
+        self.0.resolve_for_new_asset(asset_path)
+    }
+
+    fn open_asset(&self, resolved_path: &openusd::ar::ResolvedPath) -> std::io::Result<Box<dyn openusd::ar::Asset>> {
+        self.0.open_asset(resolved_path)
     }
 }
 

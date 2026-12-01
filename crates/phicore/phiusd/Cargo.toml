@@ -8,3 +8,4 @@ description = "OpenUSD's binary layers for phiecs: meshes read from .usdc and .u
 [dependencies]
 openusd = "0.3"
 phiecs = { path = "../phiecs" }
+zip = { version = "8.2.0", features = ["deflate"], default-features = false }
