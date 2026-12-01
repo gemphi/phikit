@@ -1,0 +1,104 @@
+# The third generation of the jewellery built in code (script/character/jewel.py): pieces cut
+# from the kit's own Phi-Pill font, asked for by the user on 1 December 2026. A generation is
+# added, never replaced: jewel.tsv's 64 and jewel-v2.tsv's 30 stand exactly as they were, and
+# these stand beside them. Their parts are named `jewel-v3-<name>`.
+#
+# The letters are the kit's own (appkit/asset/font/PhiPillOpen-Light.otf, the alphabet the user
+# sent), cut as flat shapes and given depth by glyph.py, so the jewellery carries the same
+# letterforms as the app does. Two styles use them:
+#   `word`   the letters laid along the string, standing upright and facing out, the word
+#            centred on the string's front - a nameplate;
+#   `charms` the letters hung from the string on small rings, the word repeated round it.
+# Either can also ride a string of beads or stones: a `word=` or `charms=` measure on any
+# other style puts the letters on that piece as well.
+#
+# Measures are as jewel.tsv's, with these added:
+#   `word` the letters laid along the string, `charms` the letters hung from it;
+#   `height` the font's size (a capital comes out about 0.7 of it), `depth` how far the letter
+#   stands out of the string, `track` the gap between letters, `every` how far apart charms
+#   hang; `word_look` and `charms_look` the letters' own look, the piece's `look` where unsaid.
+#   `span` how far round the string a row of charms runs (all the way where unsaid), so the
+#   charms sit where they can be read instead of all round the back of the neck as well;
+#   `stand` how far out of the string a letter's middle sits, the string's own thickness and
+#   half the letter's depth where unsaid - a word riding a choker of pearls has to clear them;
+#   `turn` where round the string a word sits, a fraction of the way round from the front. A
+#   word runs along the string, so where it sits is what decides which way it reads: across
+#   the front of a neck the string runs across the body, but across the front of a wrist it
+#   runs straight down. A nameplate bracelet is worn a quarter turn further round, on top of
+#   the wrist, so `turn` 0.75 lays the word along the arm, to be read looking down at it.
+# Lengths in metres; the head is about 22 cm, crown to chin.
+#
+# jewel	name	kind	style	measures
+#
+# --- Nameplates: the word laid along the collarbone ---
+jewel	phi-plate-gold	necklace	word	front=1.452 back=1.498 word=PHI height=0.019 depth=0.0016 track=0.0016 look=gold metal=gold gap=0.0014 wire=0.0005
+jewel	phi-plate-silver	necklace	word	front=1.452 back=1.498 word=PHI height=0.019 depth=0.0016 track=0.0016 look=silver metal=silver gap=0.0014 wire=0.0005
+jewel	phient-plate-gold	necklace	word	front=1.448 back=1.498 word=PHIENT height=0.015 depth=0.0014 track=0.0013 look=gold metal=gold gap=0.0014 wire=0.0005
+jewel	phient-plate-jet	necklace	word	front=1.448 back=1.498 word=PHIENT height=0.015 depth=0.0014 track=0.0013 look=jet metal=silver gap=0.0014 wire=0.0005
+jewel	phigal-plate-rose	necklace	word	front=1.448 back=1.498 word=PHIGAL height=0.015 depth=0.0014 track=0.0013 look=rose metal=rose gap=0.0014 wire=0.0005
+jewel	phigal-plate-steel	necklace	word	front=1.448 back=1.498 word=PHIGAL height=0.015 depth=0.0014 track=0.0013 look=steel metal=silver gap=0.0014 wire=0.0005
+jewel	phiton-plate-emerald	necklace	word	front=1.448 back=1.498 word=PHITON height=0.015 depth=0.0014 track=0.0013 look=emerald metal=gold gap=0.0014 wire=0.0005
+jewel	phiano-plate-ruby	necklace	word	front=1.448 back=1.498 word=PHIANO height=0.015 depth=0.0014 track=0.0013 look=ruby metal=gold gap=0.0014 wire=0.0005
+#
+# --- A single letter, worn large ---
+jewel	p-monogram-gold	necklace	word	front=1.444 back=1.498 word=P height=0.030 depth=0.0022 look=gold metal=gold gap=0.0014 wire=0.0006
+jewel	p-monogram-silver	necklace	word	front=1.444 back=1.498 word=P height=0.030 depth=0.0022 look=silver metal=silver gap=0.0014 wire=0.0006
+jewel	phi-monogram-pave	necklace	word	front=1.444 back=1.498 word=P height=0.030 depth=0.0022 look=pave metal=silver gap=0.0014 wire=0.0006
+#
+# --- Charms hung round a collar ---
+jewel	phi-charm-collar-gold	necklace	charms	front=1.462 back=1.500 charms=PHI height=0.011 every=0.019 span=0.45 look=gold metal=gold gap=0.0014 wire=0.0005
+jewel	phi-charm-collar-silver	necklace	charms	front=1.462 back=1.500 charms=PHI height=0.011 every=0.019 span=0.45 look=silver metal=silver gap=0.0014 wire=0.0005
+jewel	phient-charm-collar	necklace	charms	front=1.462 back=1.500 charms=PHIENT height=0.010 every=0.016 span=0.45 look=gold metal=gold gap=0.0014 wire=0.0005
+jewel	numeral-charm-collar	necklace	charms	front=1.462 back=1.500 charms=0123456789 height=0.010 every=0.016 span=0.45 look=silver metal=silver gap=0.0014 wire=0.0005
+#
+# --- The letters down a long sautoir ---
+jewel	phi-charm-sautoir	necklace	charms	front=1.346 back=1.498 reach=0.16 charms=PHI height=0.012 every=0.024 span=0.52 look=gold metal=gold gap=0.0020 wire=0.0005
+jewel	phient-charm-sautoir	necklace	charms	front=1.352 back=1.498 reach=0.16 charms=PHIENT height=0.011 every=0.020 span=0.52 look=silver metal=silver gap=0.0020 wire=0.0005
+#
+# --- The letters among pearls and stones: a word riding another string ---
+jewel	phi-pearl-choker	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=gold gap=0.0014 space=0.0004 wire=0.0004 word=PHI word_look=gold height=0.015 depth=0.0016 track=0.0014
+jewel	phi-pave-choker	necklace	beads	front=1.464 back=1.500 r=0.0038 look=pave level=2 metal=silver gap=0.0014 space=0.0004 word=PHI word_look=silver height=0.015 depth=0.0016 track=0.0014
+jewel	phi-sapphire-collar	necklace	stones	front=1.462 back=1.500 r=0.0038 shape=antique-cushion look=sapphire metal=silver gap=0.0015 space=0.0008 word=PHI word_look=crystal height=0.014 depth=0.0015 track=0.0014
+#
+# --- The letters round a wrist ---
+jewel	phi-charm-bracelet-gold	bracelet	charms	at=0.86 gap=0.0025 charms=PHI height=0.010 every=0.017 span=0.50 look=gold metal=gold wire=0.0005
+jewel	phi-charm-bracelet-silver	bracelet	charms	at=0.86 gap=0.0025 charms=PHI height=0.010 every=0.017 span=0.50 look=silver metal=silver wire=0.0005
+jewel	numeral-charm-bracelet	bracelet	charms	at=0.86 gap=0.0025 charms=0123456789 height=0.009 every=0.015 span=0.50 look=silver metal=silver wire=0.0005
+jewel	phi-plate-bracelet	bracelet	word	at=0.86 gap=0.0025 turn=0.75 word=PHI height=0.013 depth=0.0015 track=0.0014 look=gold metal=gold wire=0.0005
+jewel	phi-pearl-bracelet	bracelet	beads	at=0.86 gap=0.0025 turn=0.75 r=0.0034 look=pearl metal=gold space=0.0004 wire=0.0004 word=PHI word_look=gold height=0.012 depth=0.0014 track=0.0013
+#
+# --- The letters round an ankle ---
+jewel	phi-charm-anklet	anklet	charms	at=0.58 gap=0.0020 charms=PHI height=0.008 every=0.014 span=0.50 look=gold metal=gold wire=0.0004
+jewel	phi-plate-anklet	anklet	word	at=0.58 gap=0.0020 turn=0.75 word=PHI height=0.010 depth=0.0012 track=0.0012 look=silver metal=silver wire=0.0004
+#
+# Who wears which: characters who wear no piece of the first two generations, so a font piece
+# is never hidden behind another, and the three generations can be told apart at a glance.
+#
+# worn	character	jewel
+worn	kiro-01	phi-plate-gold
+worn	kiro-06	phient-plate-gold
+worn	kiro-v2-01	phi-charm-collar-gold
+worn	kiro-v2-03	phigal-plate-rose
+worn	kiro-v3-02	p-monogram-gold
+worn	kiro-v3-05	phi-pearl-choker
+worn	kiro-v4-01	phi-monogram-pave
+worn	kiro-v4-06	phi-charm-collar-silver
+worn	kiro-v4-08	phient-plate-jet
+worn	kiro-v5-02	phi-charm-sautoir
+worn	kiro-v5-04	phigal-plate-steel
+worn	kiro-v5-06	phiton-plate-emerald
+worn	kiro-v5-08	phi-plate-silver
+worn	kiro-v6-02	phiano-plate-ruby
+worn	kiro-v6-04	p-monogram-silver
+worn	kiro-v6-07	phient-charm-collar
+worn	kiro-v6-08	phi-pave-choker
+worn	kiro-v7-01	phi-sapphire-collar
+worn	kiro-v7-02	phient-charm-sautoir
+worn	kiro-v7-03	numeral-charm-collar
+worn	kiro-v7-05	phi-charm-bracelet-gold
+worn	kiro-v7-08	phi-charm-bracelet-silver
+worn	kiro-v8-01	numeral-charm-bracelet
+worn	kiro-v8-02	phi-plate-bracelet
+worn	kiro-v8-04	phi-pearl-bracelet
+worn	kiro-v8-05	phi-charm-anklet
+worn	kiro-v8-07	phi-plate-anklet

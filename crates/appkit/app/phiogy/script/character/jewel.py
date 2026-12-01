@@ -23,6 +23,7 @@ from mathutils import Vector
 import brow
 import earring
 import gem
+import glyph
 import hairdo
 import table
 NECK = 128
@@ -32,7 +33,7 @@ WRIST = 96
 # stand in two generations at once and be pictured side by side, so whether the newer one is
 # better is a thing you can see rather than a thing you are told. The first generation takes no
 # prefix, so everything already built keeps the name it had.
-GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'))
+GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'))
 # The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
 # long sautoir against the chest's, so a piece's height decides which one it hangs from.
 SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')
@@ -75,11 +76,18 @@ def outermost(surfaces, start, way, reach):
     return best
 def evened(radii, times=4):
     """A loop's radii, each the mean of itself and its neighbours, `times` over; a missing one
-    takes its neighbours'."""
+    takes its neighbours'. Where a dozen rays in a row find nothing - the V of a low neckline
+    leaves exactly that - the search widens until it does, rather than dividing by nothing."""
     n = len(radii)
     for i in range(n):
         if radii[i] is None:
             near = [radii[(i + d) % n] for d in range(-4, 5) if radii[(i + d) % n] is not None]
+            for span in range(5, n // 2 + 1):
+                if near:
+                    break
+                near = [radii[(i + d) % n] for d in range(-span, span + 1) if radii[(i + d) % n] is not None]
+            if not near:
+                raise ValueError('a loop that met nothing at all: nothing to hang a piece on')
             radii[i] = sum(near) / len(near)
     for _ in range(times):
         radii = [(radii[i - 1] + 2 * radii[i] + radii[(i + 1) % n]) / 4 for i in range(n)]
@@ -268,6 +276,129 @@ def banded(piece, loop, ways, along, m):
     faces = [(i * sides + s, i * sides + (s + 1) % sides, ((i + 1) % n) * sides + (s + 1) % sides, ((i + 1) % n) * sides + s)
              for i in range(n) for s in range(sides)]
     piece.add(verts, faces, m['look'], True, anchors)
+def upright(centre, out, along):
+    """A frame at a point on a loop for something that stands upright and faces out: `a` along
+    the string, `b` up, `c` out. `frame` above turns a stone to the string instead, which is
+    right for a stone and wrong for a letter, which has a top.
+
+    Up is taken from the string, not from the world: round a neck the two agree, but round a
+    wrist the string's own run is vertical, so world up says nothing and a letter laid by it
+    comes out lying on its side. `out` crossed into the run is up along the string's own
+    surface - the way a nameplate bracelet's letters stand - and, being a right-handed frame
+    wherever the loop runs, it also keeps the word from reading back to front."""
+    x = along.normalized()
+    z = (out - x * out.dot(x)).normalized()
+    y = z.cross(x)
+    return lambda a, b, c: centre + x * a + y * b + z * c
+def reading(loop, ways, i):
+    """Which way round the loop a word should run, +1 or -1. `upright` above is right-handed
+    wherever the loop runs, which is what keeps a word from reading back to front, and that
+    leaves only the run's direction free - so the run is what decides which way the letters'
+    tops point. The loop round an ankle winds the opposite way to the one round a neck, so a
+    word laid the same way round both comes out upright on one and upside down on the other."""
+    x = tangent(loop, i).normalized()
+    z = (ways[i] - x * ways[i].dot(x)).normalized()
+    up = z.cross(x)
+    if abs(up.z) > 0.3:
+        return 1 if up.z > 0 else -1
+    # Level: round a wrist, where up along the string lies along the arm and world up says
+    # nothing. Let the tops point away from the body's middle, so both wrists read alike.
+    side = 1.0 if loop[i].x >= 0 else -1.0
+    return 1 if up.x * side > 0 else -1
+def along_loop(loop):
+    """A closed loop's length, and where a distance along it from its start falls."""
+    n = len(loop)
+    lengths = [0.0]
+    for i in range(n):
+        lengths.append(lengths[-1] + (loop[(i + 1) % n] - loop[i]).length)
+    total = lengths[-1]
+    def at(s):
+        s = s % total
+        i = max(0, min(n - 1, next((k for k in range(n) if lengths[k + 1] >= s), n - 1)))
+        f = (s - lengths[i]) / max(1e-9, lengths[i + 1] - lengths[i])
+        return loop[i].lerp(loop[(i + 1) % n], f), i
+    return total, at
+def wired(piece, loop, ways, m):
+    """The string itself, where a piece asks for one: letters and charms hang on a chain, and
+    nothing else in those styles would draw it."""
+    if m.get('wire', 0.0) > 0:
+        piece.here = loop[0].copy()
+        gem.world_tube([p - w * 0.0005 for p, w in zip(loop, ways)], m['wire'],
+                       m.get('metal', 'silver'), piece.add, closed=True, sides=6)
+def string_out(m):
+    """How far the string itself stands out of the line its points lie on: a bead or a stone
+    its radius, the largest bead of a graduated string, a plain wire its own. A letter laid
+    along such a string has to clear it, or the string swallows the letter."""
+    return m.get('r', m.get('large', m.get('wire', 0.0)))
+def lettered(piece, loop, ways, m, which='word'):
+    """A word of the kit's own Phi-Pill font laid along the string, standing upright and facing
+    out: `word` the letters, `height` the font's size, `track` the gap between them. Each
+    letter is weighted where it stands, so it rides the neck.
+
+    The letters sit on the outside of the string, not on its line: a word riding a choker of
+    3.6 mm pearls has to stand clear of the pearls. `stand` says how far out the letters'
+    middle goes, the string's own thickness and half the letter's depth where unsaid.
+
+    `turn` is where round the string the word sits, a fraction of the way round from the
+    string's own start, which is the front. The word runs along the string, so where it sits
+    decides which way it reads: at the front of a neck the string runs across the body and the
+    word reads across it, but at the front of a wrist the string runs straight down, and a word
+    there reads downwards with every letter on its side. A nameplate bracelet is worn a quarter
+    turn further round, on top of the wrist, where the string runs front to back - so `turn`
+    0.75 lays the word along the arm, to be read looking down at it."""
+    word = str(m[which])
+    height, track = m.get('height', 0.014), m.get('track', 0.0014)
+    depth, look = m.get('depth', 0.0014), m.get(which + '_look', m['look'])
+    stand = m.get('stand', string_out(m) + depth / 2)
+    widths = [glyph.width(c, height) for c in word]
+    total, at = along_loop(loop)
+    turn = total * m.get('turn', 0.0)
+    way = reading(loop, ways, at(turn)[1])
+    run = sum(widths) + track * (len(word) - 1)
+    s = -run / 2
+    for c, w in zip(word, widths):
+        points, faces, _, _ = glyph.shaped(c, height, depth)
+        centre, i = at(turn + way * (s + w / 2))
+        if points:
+            put = upright(centre, ways[i], tangent(loop, i) * way)
+            piece.here = centre.copy()
+            piece.add([put(p[0], p[1], p[2] + stand) for p in points], faces, look, False)
+        s += w + track
+def charmed(piece, loop, ways, m, surfaces=None):
+    """Letters of the Phi-Pill font hung from the string as charms, each on its own link, the
+    word repeated round it: `charms` the letters, `height` the font's size, `every` how far
+    apart they hang, `span` how far round the string they run (all the way where unsaid) and
+    `turn` where that run is centred, as `lettered` above.
+
+    A charm hangs off the outside of the string and comes to rest against whatever is under it,
+    the link stretching to reach: a charm on the top of a wrist cannot hang straight down,
+    because the arm is in the way, and one on a long sautoir would hang into the jacket."""
+    word = str(m['charms'])
+    height, depth = m.get('height', 0.011), m.get('depth', 0.0012)
+    look, metal = m.get('charms_look', m['look']), m.get('metal', 'silver')
+    gap, every = m.get('gap', 0.0015), m.get('every', 0.016)
+    total, at = along_loop(loop)
+    turn = total * m.get('turn', 0.0)
+    span = total * min(1.0, m.get('span', 1.0))
+    count = max(1, int(span / every))
+    down, thick, ring_r = Vector((0.0, 0.0, -1.0)), string_out(m), height * 0.16
+    for k in range(count):
+        c = word[k % len(word)]
+        points, faces, _, tall = glyph.shaped(c, height, depth)
+        if not points:
+            continue
+        hang, i = at(turn + (k - count / 2 + 0.5) * every)
+        out, along = ways[i], tangent(loop, i) * reading(loop, ways, i)
+        top = hang + out * thick
+        centre = top + down * (ring_r * 2.0 + tall / 2)
+        if surfaces is not None:
+            centre = laid(surfaces, centre, out, gap + depth / 2)
+        piece.here = hang.copy()
+        gem.world_tube([top + down * (ring_r * 0.2), centre - down * (tall / 2 + ring_r * 0.2)],
+                       height * 0.035, metal, piece.add, sides=6)
+        put = upright(centre, out, along)
+        piece.here = centre.copy()
+        piece.add([put(*p) for p in points], faces, look, False)
 def clasp(piece, loop, ways, m):
     """The toggle clasp the sketch draws at a necklace's front: a ring lying against the string
     with a bar through it, both of wire, `clasp` across."""
@@ -443,10 +574,21 @@ def made(style, kind, m, surfaces, rig, seed):
                     chained(piece, these, ways, m, s)
                 case 'band':
                     banded(piece, these, ways, along, m)
+                case 'word':
+                    wired(piece, these, ways, m)
+                    lettered(piece, these, ways, m)
+                case 'charms':
+                    wired(piece, these, ways, m)
+                    charmed(piece, these, ways, m, surfaces)
                 case _:
                     raise ValueError(style)
             if m.get('clasp'):
                 clasp(piece, these, ways, m)
+            # A word or a row of charms can ride any string, not only its own.
+            if m.get('word') and style != 'word':
+                lettered(piece, these, ways, m)
+            if m.get('charms') and style != 'charms':
+                charmed(piece, these, ways, m, surfaces)
         if kind == 'necklace' and m.get('pendant') and n == len(loops) - 1:
             pendant(piece, loop, ways, m)
     return piece

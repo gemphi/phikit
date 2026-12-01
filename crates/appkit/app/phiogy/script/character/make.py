@@ -160,7 +160,8 @@ def make(*only):
     pair = [one for one in source['part'] if thing[one['key']].get('earring')]
     # The brows and lashes built in code (data/character/brow.tsv, lash.tsv), 16 of each.
     built = brow.build(bpy.context.scene) + lash.build(bpy.context.scene, rig)
-    # The necklaces, bracelets and anklets built in code (data/character/jewel.tsv), 64, shared files.
+    # The necklaces, bracelets and anklets built in code, every generation of them
+    # (data/character/jewel.tsv and jewel-v2, jewel-v3), shared files.
     for one in jewel.build(bpy.context.scene, rig):
         source['part'].append(one)
         thing[one['key']] = bpy.data.objects[one['key']]
