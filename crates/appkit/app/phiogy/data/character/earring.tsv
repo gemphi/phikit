@@ -1,0 +1,146 @@
+# The earrings built in code (script/character/earring.py), beside the file's own pair: the
+# earrings of the runway studies (30 November 2026: large hoops, drop earrings, beaded
+# dangles) in eight kinds, each pair hanging from the pierce where the file's pair hangs.
+#
+# kind: `hoop` a ring (`r` its radius, `wire`); `tear` an open teardrop on a small ring
+# (`length`, `width`); `drop` a solid teardrop (`look`); `pearl` pearls on a short wire
+# (`r`, `count`); `beads` a strand (`r`, `count`, every other bead a smaller `spacer`); `stud` a
+# bead on the lobe (`facets` few: a cut stone); `chandelier` a ring with strands of beads
+# hanging from it (`strands`, `count`); `ringpearl` an open teardrop round a pearl (as the
+# file's own pair); `letter` a charm cut from the Phi-Pill font (`char`, `height`). `metal`
+# and `look` are earring.py's LOOK. Lengths in metres.
+#
+# earring	name	kind	measures
+earring	hoop-huggie-gold	hoop	r=0.0065 metal=gold
+earring	hoop-small-gold	hoop	r=0.011 metal=gold
+earring	hoop-medium-gold	hoop	r=0.017 metal=gold
+earring	hoop-large-gold	hoop	r=0.026 metal=gold
+earring	hoop-huggie-silver	hoop	r=0.0065 metal=silver
+earring	hoop-small-silver	hoop	r=0.011 metal=silver
+earring	hoop-medium-silver	hoop	r=0.017 metal=silver
+earring	hoop-large-silver	hoop	r=0.026 metal=silver
+earring	hoop-huggie-rose	hoop	r=0.0065 metal=rose
+earring	hoop-small-rose	hoop	r=0.011 metal=rose
+earring	hoop-medium-rose	hoop	r=0.017 metal=rose
+earring	hoop-large-rose	hoop	r=0.026 metal=rose
+earring	hoop-bold-gold	hoop	r=0.024 wire=0.0018 metal=gold
+earring	hoop-bold-silver	hoop	r=0.024 wire=0.0018 metal=silver
+earring	hoop-oversized-gold	hoop	r=0.029 wire=0.0012 metal=gold
+earring	hoop-oversized-silver	hoop	r=0.029 wire=0.0012 metal=silver
+earring	tear-small-gold	tear	length=0.022 width=0.01 metal=gold
+earring	tear-medium-gold	tear	length=0.032 width=0.014 metal=gold
+earring	tear-large-gold	tear	length=0.042 width=0.018 metal=gold
+earring	tear-small-silver	tear	length=0.022 width=0.01 metal=silver
+earring	tear-medium-silver	tear	length=0.032 width=0.014 metal=silver
+earring	tear-large-silver	tear	length=0.042 width=0.018 metal=silver
+earring	tear-medium-rose	tear	length=0.032 width=0.014 metal=rose
+earring	tear-large-black	tear	length=0.042 width=0.018 metal=black
+earring	drop-crystal-small	drop	length=0.020 width=0.007 look=crystal
+earring	drop-crystal-large	drop	length=0.030 width=0.010 look=crystal
+earring	drop-pearl	drop	length=0.024 width=0.009 look=pearl
+earring	drop-jet	drop	length=0.026 width=0.009 look=jet
+earring	drop-amber	drop	length=0.022 width=0.008 look=amber
+earring	drop-pink	drop	length=0.028 width=0.009 look=pink
+earring	pearl-small	pearl	r=0.0035 wire_long=0.004 look=pearl
+earring	pearl-medium	pearl	r=0.0050 wire_long=0.005 look=pearl
+earring	pearl-large	pearl	r=0.0065 wire_long=0.006 look=pearl
+earring	pearl-blush	pearl	r=0.0050 wire_long=0.005 look=blush
+earring	pearl-double	pearl	r=0.0040 wire_long=0.004 count=2 look=pearl
+earring	pearl-double-blush	pearl	r=0.0040 wire_long=0.004 count=2 look=blush
+earring	pearl-triple	pearl	r=0.0035 wire_long=0.004 count=3 look=pearl
+earring	pearl-black	pearl	r=0.0050 wire_long=0.005 look=jet
+earring	beads-pink-3	beads	r=0.0030 count=3 look=pink spacer=gold
+earring	beads-pink-8	beads	r=0.0026 count=8 look=pink spacer=gold
+earring	beads-turquoise-3	beads	r=0.0030 count=3 look=turquoise spacer=silver
+earring	beads-turquoise-5	beads	r=0.0028 count=5 look=turquoise spacer=gold
+earring	beads-red-5	beads	r=0.0028 count=5 look=red spacer=gold
+earring	beads-red-8	beads	r=0.0026 count=8 look=red
+earring	beads-pearl-5	beads	r=0.0028 count=5 look=pearl spacer=gold
+earring	beads-jet-5	beads	r=0.0028 count=5 look=jet spacer=silver
+earring	stud-pearl	stud	r=0.0030 look=pearl
+earring	stud-gold	stud	r=0.0028 look=gold
+earring	stud-crystal	stud	r=0.0032 facets=6 look=crystal
+earring	stud-jet	stud	r=0.0030 look=jet
+earring	stud-turquoise	stud	r=0.0030 look=turquoise
+earring	stud-silver	stud	r=0.0028 look=silver
+earring	chandelier-pink	chandelier	r=0.009 strands=3 count=4 look=pink metal=gold
+earring	chandelier-crystal	chandelier	r=0.011 strands=5 count=5 look=crystal metal=silver
+earring	chandelier-turquoise	chandelier	r=0.010 strands=3 count=6 look=turquoise metal=gold
+earring	chandelier-red	chandelier	r=0.011 strands=5 count=3 look=red metal=gold
+earring	ringpearl-gold	ringpearl	length=0.030 width=0.012 r=0.0035 look=blush metal=gold
+earring	ringpearl-silver	ringpearl	length=0.030 width=0.012 r=0.0035 look=pearl metal=silver
+earring	ringpearl-rose	ringpearl	length=0.030 width=0.012 r=0.0035 look=pearl metal=rose
+earring	ringpearl-grand	ringpearl	length=0.040 width=0.016 r=0.0050 look=pearl metal=gold
+earring	letter-p-gold	letter	char=P height=0.024 metal=gold
+earring	letter-h-silver	letter	char=h height=0.024 metal=silver
+earring	letter-i-rose	letter	char=i height=0.024 metal=rose
+earring	letter-o-gold	letter	char=o height=0.018 metal=gold
+#
+# Who wears which: every kiro character a different pair, the kinds mixed through the
+# cast (the 64 taken in steps of 37, which visits each once). The rest wear the file's own.
+#
+# worn	character	earring
+worn	kiro-01	hoop-huggie-gold
+worn	kiro-02	pearl-black
+worn	kiro-03	hoop-medium-rose
+worn	kiro-04	stud-gold
+worn	kiro-05	tear-medium-silver
+worn	kiro-06	ringpearl-silver
+worn	kiro-07	pearl-small
+worn	kiro-08	hoop-large-gold
+worn	kiro-v2-01	beads-turquoise-3
+worn	kiro-v2-02	hoop-bold-silver
+worn	kiro-v2-03	stud-turquoise
+worn	kiro-v2-04	tear-large-black
+worn	kiro-v2-05	letter-p-gold
+worn	kiro-v2-06	pearl-blush
+worn	kiro-v2-07	hoop-medium-silver
+worn	kiro-v2-08	beads-red-8
+worn	kiro-v3-01	tear-small-gold
+worn	kiro-v3-02	chandelier-crystal
+worn	kiro-v3-03	drop-pearl
+worn	kiro-v3-04	letter-o-gold
+worn	kiro-v3-05	pearl-triple
+worn	kiro-v3-06	hoop-small-rose
+worn	kiro-v3-07	stud-pearl
+worn	kiro-v3-08	tear-small-silver
+worn	kiro-v4-01	ringpearl-gold
+worn	kiro-v4-02	drop-pink
+worn	kiro-v4-03	hoop-medium-gold
+worn	kiro-v4-04	beads-pink-8
+worn	kiro-v4-05	hoop-bold-gold
+worn	kiro-v4-06	stud-jet
+worn	kiro-v4-07	tear-medium-rose
+worn	kiro-v4-08	ringpearl-grand
+worn	kiro-v5-01	pearl-large
+worn	kiro-v5-02	hoop-small-silver
+worn	kiro-v5-03	beads-red-5
+worn	kiro-v5-04	hoop-oversized-silver
+worn	kiro-v5-05	chandelier-pink
+worn	kiro-v5-06	drop-crystal-large
+worn	kiro-v5-07	letter-i-rose
+worn	kiro-v5-08	pearl-double-blush
+worn	kiro-v6-01	hoop-huggie-rose
+worn	kiro-v6-02	beads-jet-5
+worn	kiro-v6-03	tear-large-gold
+worn	kiro-v6-04	chandelier-red
+worn	kiro-v6-05	drop-amber
+worn	kiro-v6-06	hoop-small-gold
+worn	kiro-v6-07	beads-pink-3
+worn	kiro-v6-08	hoop-large-rose
+worn	kiro-v7-01	stud-crystal
+worn	kiro-v7-02	tear-large-silver
+worn	kiro-v7-03	ringpearl-rose
+worn	kiro-v7-04	pearl-medium
+worn	kiro-v7-05	hoop-huggie-silver
+worn	kiro-v7-06	beads-turquoise-5
+worn	kiro-v7-07	hoop-oversized-gold
+worn	kiro-v7-08	stud-silver
+worn	kiro-v8-01	drop-crystal-small
+worn	kiro-v8-02	letter-h-silver
+worn	kiro-v8-03	pearl-double
+worn	kiro-v8-04	hoop-large-silver
+worn	kiro-v8-05	beads-pearl-5
+worn	kiro-v8-06	tear-medium-gold
+worn	kiro-v8-07	chandelier-turquoise
+worn	kiro-v8-08	drop-jet

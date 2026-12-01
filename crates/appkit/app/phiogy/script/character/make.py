@@ -7,6 +7,7 @@ import gc
 
 import bpy
 
+import earring
 import face
 import hairdo
 import hat
@@ -32,6 +33,7 @@ def read():
         if (table.DATA / ('%s.tsv' % name)).exists():
             rows = rows + table.rows(name)  # the 64 kiro faces, 8 a file (doc/kiro-characters.md)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
+    pairs = earring.worn()
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
@@ -40,6 +42,7 @@ def read():
             if 'hair' in person['colour']:
                 person['colour'].setdefault('braid%d' % k, person['colour']['hair'])
         person['hat'] = any(row[0] == person['key'] for row in table.of(rows, 'hat'))
+        person['earring'] = pairs.get(person['key'])
         person['embroidery'] = [row[1:] for row in table.of(rows, 'embroidery') if row[0] == person['key']]
     pose = {control: float(value) for control, value in table.of(rows, 'pose')}
     found = (table.DATA / 'fit.tsv')
@@ -50,6 +53,12 @@ def read():
     # Every table repeats what all wear; it is worn once.
     wear = list(dict.fromkeys(tuple(row) for row in table.of(rows, 'wear')))
     return people, wear, dict(table.of(rows, 'word')), pose
+
+
+def dressed(person, wear):
+    """What a character wears: what all wear, its own earrings for the file's where it has them."""
+    mine = ('jewel', 'earring-%s' % person['earring'])
+    return [mine if person['earring'] and (folder, file) == ('jewel', 'earring') else (folder, file) for folder, file in wear]
 
 
 def meshes(parts, thing, known, deform, head, tint=None):
@@ -96,6 +105,8 @@ def make(*only):
     source, rig = face.opened()
     shutil.rmtree(source['work'] / 'makeup', ignore_errors=True)  # painted again on the new faces
     people, wear, word, pose = read()
+    # The sheets show everyone (the others' pictures are those of the last run).
+    everyone = people
     if only:
         people = [p for p in people if p['key'].startswith(only)]
     rig.data.pose_position = 'REST'
@@ -112,6 +123,11 @@ def make(*only):
     for one in hairdo.build(bpy.context.scene):
         source['part'].append(one)
         thing[one['key']] = bpy.data.objects[one['key']]
+    # The earrings built in code (data/character/earring.tsv), one a character.
+    for one in earring.build(bpy.context.scene):
+        source['part'].append(one)
+        thing[one['key']] = bpy.data.objects[one['key']]
+    pair = [one for one in source['part'] if thing[one['key']].get('earring')]
     # Each character's embroidery, where its sketch draws one (`embroidery` rows).
     for person in people:
         for where, count, colour in person['embroidery']:
@@ -131,6 +147,8 @@ def make(*only):
         person['moved'], person['mark'] = morph.shaped(base, person['set'])
         # A style built in code is keyed only on those who wear it (it is many points).
         worn_hair = [one for one in hair if not thing[one['key']].get('hairdo') or one['file'] == person['hair']]
+        # Its earring is keyed on it too, so it hangs from the ear wherever the face puts it.
+        worn_hair += [one for one in pair if one['file'] == 'earring-%s' % person['earring']]
         far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own + worn_hair)
         cleared = morph.clear_of_eyes(thing['skin'], [thing['eye_l'], thing['eye_r']], person['key'])
         print('%-14s %2d controls, its furthest point moved %.1f mm; %d lid points kept clear of the eyes' % (person['key'], len(person['set']), far * 1000, cleared))
@@ -149,7 +167,8 @@ def make(*only):
 
     iris = next((m for m in bpy.data.materials if table.look_name(m.name, source['look']) == 'iris'), None)
     for person in people:
-        worn(person, {one['key']: thing[one['key']] for one in own + hair})
+        worn(person, {one['key']: thing[one['key']] for one in own + hair + pair})
+        wearing = dressed(person, wear)
         made = meshes(own, thing, source['look'], deform, source['head'], person['colour'])
         bytes_ = usd.parts(table.ASSET / 'head' / ('%s.usda' % person['key']), 'head', made, joint)
         styled = meshes([one for one in hair if one['file'] == person['hair']], thing, source['look'], deform, source['head'], person['colour'])
@@ -160,13 +179,13 @@ def make(*only):
             stitched = meshes([{'key': 'embroidery-%s' % person['key']}], thing, source['look'], deform, source['head'])
             usd.parts(table.ASSET / 'clothing' / ('embroidery-%s.usda' % person['key']), 'embroidery', stitched, joint)
         refer = [('head', 'head/%s.usda' % person['key']), ('hair', 'hair/%s.usda' % person['key'])]
-        refer += [('embroidery', 'clothing/embroidery-%s.usda' % person['key'])] if person['embroidery'] else [] + ([('hat', 'clothing/hat.usda')] if person['hat'] else []) + [(file, '%s/%s.usda' % (folder, file)) for folder, file in wear]
+        refer += [('embroidery', 'clothing/embroidery-%s.usda' % person['key'])] if person['embroidery'] else [] + ([('hat', 'clothing/hat.usda')] if person['hat'] else []) + [(file, '%s/%s.usda' % (folder, file)) for folder, file in wearing]
         usd.character(table.ASSET / ('%s.usda' % person['key']), table.prim(person['key']), joint, bind, rest, refer)
-        took = [(len(made), part.triangles(made))] + [size[key][:2] for key in [('hair', person['hair'])] + [tuple(w) for w in wear]]
+        took = [(len(made), part.triangles(made))] + [size[key][:2] for key in [('hair', person['hair'])] + [tuple(w) for w in wearing]]
         count = (sum(n for n, _ in took), sum(t for _, t in took))
-        height = max(p[1] for m in made.values() for p in m['point']) - min(size[tuple(w)][2] for w in wear)
+        height = max(p[1] for m in made.values() for p in m['point']) - min(size[tuple(w)][2] for w in wearing)
         person['iris'] = person['colour'].get('iris') or '#%02x%02x%02x' % tuple(round(255 * picture.seen(c)) for c in iris.diffuse_color[:3])
-        text = facts(person, word, source, face.figures(person['mark']), count, len(joint), [file for _, file in wear], height)
+        text = facts(person, word, source, face.figures(person['mark']), count, len(joint), [file for _, file in wearing], height)
         table.written(table.ASSET / ('%s.tsv' % person['key']), text, encoding='utf-8', newline='\n')
         print('%-14s head %2d meshes %.2f MB; whole %d meshes, %d triangles, %d joints' % (person['key'], len(made), bytes_ / 1e6, *count, len(joint)))
         picture.take(person, source, thing, iris)
@@ -176,10 +195,10 @@ def make(*only):
                                             # 56 of these left loaded is several GB of pixels
         gc.collect()  # fragments the heap otherwise, until even a small array has nowhere
                        # contiguous left to go (seen on this machine)
-    picture.sheet([p for p in people if not p['key'].startswith(('ls-base-', 'phigal-', 'kiro-'))], source['work'])
-    picture.grid_sheet([p for p in people if p['key'].startswith('ls-base-')], source['work'], 'bases.png')
-    picture.grid_sheet([p for p in people if p['key'].startswith('phigal-')], source['work'], 'phigal.png', columns=8)
-    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-') and not p['key'].startswith('kiro-v')], source['work'], 'kiro.png', columns=4)
+    picture.sheet([p for p in everyone if not p['key'].startswith(('ls-base-', 'phigal-', 'kiro-'))], source['work'])
+    picture.grid_sheet([p for p in everyone if p['key'].startswith('ls-base-')], source['work'], 'bases.png')
+    picture.grid_sheet([p for p in everyone if p['key'].startswith('phigal-')], source['work'], 'phigal.png', columns=8)
+    picture.grid_sheet([p for p in everyone if p['key'].startswith('kiro-') and not p['key'].startswith('kiro-v')], source['work'], 'kiro.png', columns=4)
     for name in KIRO[1:]:
-        picture.grid_sheet([p for p in people if p['key'].startswith(name + '-')], source['work'], '%s.png' % name, columns=4)
-    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-')], source['work'], 'kiro-all.png', columns=8)
+        picture.grid_sheet([p for p in everyone if p['key'].startswith(name + '-')], source['work'], '%s.png' % name, columns=4)
+    picture.grid_sheet([p for p in everyone if p['key'].startswith('kiro-')], source['work'], 'kiro-all.png', columns=8)

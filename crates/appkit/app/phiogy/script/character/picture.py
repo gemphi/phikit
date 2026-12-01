@@ -40,6 +40,9 @@ def shown(person, source):
     hat-wearer."""
     hair = {one['key']: one['file'] for one in source['part'] if one['folder'] == 'hair'}
     out = {one['key'] for one in source['part'] if hair.get(one['key'], person['hair']) == person['hair']}
+    # Its own earrings, built in code, for the file's pair where it has them; nobody else's.
+    ears = 'earring-%s' % person['earring'] if person.get('earring') else 'earring'
+    out -= {one['key'] for one in source['part'] if one['folder'] == 'jewel' and one['file'] != ears}
     match person.get('hat'):
         case True:
             out.add('hat')
@@ -82,7 +85,7 @@ def framed(show):
     top = CENTRE[2] + WIDE / 2
     for name in show:
         found = bpy.data.objects.get(name)
-        if found is not None and found.get('hairdo'):
+        if found is not None and (found.get('hairdo') or name == 'hat'):
             top = max([top] + [(found.matrix_world @ Vector(c)).z + 0.012 for c in found.evaluated_get(graph).bound_box])
     foot = CENTRE[2] - WIDE / 2
     return Vector((CENTRE[0], CENTRE[1], (top + foot) / 2)), top - foot
