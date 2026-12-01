@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440" font-family="&#x27;Phi-Pill Open Light&#x27;, &#x27;Phi-Pill Open&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif" font-weight="300">
+<rect width="360" height="440" fill="#eef3fb"/>
+<rect x="0.5" y="0.5" width="359" height="439" rx="18" fill="#ffffff" stroke="#c9d6ea"/>
+<path d="M0.5 18.5a18 18 0 0 1 18-18h323a18 18 0 0 1 18 18v26h-359z" fill="#dfe8f6"/>
+<rect x="24" y="10" width="312" height="24" rx="12" fill="#ffffff"/>
+<text x="36" y="26" font-size="11" fill="#5b6b86">one.phiogy.com/account</text>
+<text x="24" y="84" font-size="22" fill="#14203a">Your account</text>
+<rect x="24" y="94" width="83.4" height="28" rx="14" fill="#2f6fe4" stroke="#2f6fe4"/>
+<text x="65.7" y="113" font-size="12" fill="#ffffff" text-anchor="middle">Signed in</text>
+<rect x="113.4" y="94" width="70.2" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="148.5" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">Profile</text>
+<rect x="189.60000000000002" y="94" width="76.80000000000001" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="228.00000000000003" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">Security</text>
+<rect x="272.40000000000003" y="94" width="50.400000000000006" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="297.6" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">Apps</text>
+<rect x="24" y="136" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="158" font-size="13" fill="#14203a">This Phiogy window - now</text>
+<rect x="250" y="146" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="165" font-size="12" fill="#2f6fe4" text-anchor="middle">This one</text>
+<rect x="24" y="194" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="216" font-size="13" fill="#14203a">Chrome on Windows - 2 hours</text>
+<text x="38" y="232" font-size="13" fill="#14203a">ago</text>
+<rect x="250" y="204" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="223" font-size="12" fill="#2f6fe4" text-anchor="middle">Sign out</text>
+<rect x="24" y="252" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="274" font-size="13" fill="#14203a">Phiogy on Redmi - yesterday</text>
+<rect x="250" y="262" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="281" font-size="12" fill="#2f6fe4" text-anchor="middle">Sign out</text>
+<rect x="24" y="310" width="312" height="46" rx="23" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="180.0" y="339" font-size="15" fill="#2f6fe4" text-anchor="middle">Sign out everywhere else</text>
+<text x="24" y="384" font-size="12" fill="#5b6b86">A place signed out here is asked to sign in again</text>
+<text x="24" y="400" font-size="12" fill="#5b6b86">the next time it opens.</text>
+</svg>

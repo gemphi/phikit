@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="496" viewBox="0 0 360 496" font-family="&#x27;Phi-Pill Open Light&#x27;, &#x27;Phi-Pill Open&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif" font-weight="300">
+<rect width="360" height="496" fill="#eef3fb"/>
+<rect x="0.5" y="0.5" width="359" height="495" rx="18" fill="#ffffff" stroke="#c9d6ea"/>
+<path d="M0.5 18.5a18 18 0 0 1 18-18h323a18 18 0 0 1 18 18v26h-359z" fill="#dfe8f6"/>
+<rect x="24" y="10" width="312" height="24" rx="12" fill="#ffffff"/>
+<text x="36" y="26" font-size="11" fill="#5b6b86">one.phiogy.com/access/people</text>
+<text x="24" y="84" font-size="22" fill="#14203a">Access</text>
+<rect x="24" y="94" width="57.0" height="28" rx="14" fill="#2f6fe4" stroke="#2f6fe4"/>
+<text x="52.5" y="113" font-size="12" fill="#ffffff" text-anchor="middle">Asked</text>
+<rect x="87.0" y="94" width="37.2" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="105.6" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">In</text>
+<rect x="130.2" y="94" width="70.2" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="165.29999999999998" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">Refused</text>
+<rect x="206.39999999999998" y="94" width="70.2" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="241.49999999999997" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">Invited</text>
+<rect x="24" y="136" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="158" font-size="13" fill="#14203a">Noor Hale - noor.hale</text>
+<rect x="250" y="146" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="165" font-size="12" fill="#2f6fe4" text-anchor="middle">Let in</text>
+<text x="24" y="210" font-size="12" fill="#5b6b86">I work on the Bold Cities sets with Ines.</text>
+<rect x="24" y="220" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="242" font-size="13" fill="#14203a">Sam Okoro - sam.o</text>
+<rect x="250" y="230" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="249" font-size="12" fill="#2f6fe4" text-anchor="middle">Let in</text>
+<line x1="24" y1="282" x2="336" y2="282" stroke="#c9d6ea"/>
+<text x="24" y="312" font-size="12" fill="#5b6b86">Invite by email or handle</text>
+<rect x="24" y="314" width="312" height="44" rx="10" fill="#f5f8fd" stroke="#c9d6ea"/>
+<text x="38" y="341" font-size="14" fill="#5b6b86">someone@example.com</text>
+<rect x="24" y="372" width="312" height="46" rx="23" fill="#2f6fe4" stroke="#2f6fe4"/>
+<text x="180.0" y="401" font-size="15" fill="#ffffff" text-anchor="middle">Invite</text>
+<text x="24" y="446" font-size="12" fill="#5b6b86">Each decision is kept with who made it, in the</text>
+<text x="24" y="462" font-size="12" fill="#5b6b86">access log.</text>
+</svg>
