@@ -85,7 +85,9 @@ fn linear(colour: [f32; 3]) -> [f32; 3] {
 /// what it is made from (a letter: `font:character`; an outline: a
 /// drawing; a bloom: its lobes, how deep, its hole; a turned form:
 /// lobes and how deep, to scallop it; a thing: its name) and how often it repeats, each copy
-/// moved and then turned a step on about the thing's middle.
+/// moved and then turned a step on about the thing's middle; and what it
+/// sits on (`on`): a part of the same thing, then, where one is named,
+/// the part its back is set by (empty for none; `build.rs`, `settled`).
 #[derive(Clone, Debug, PartialEq)]
 pub struct ThingRow {
     pub name: String,
@@ -99,6 +101,7 @@ pub struct ThingRow {
     pub repeat: usize,
     pub step_at: [f32; 3],
     pub step_turn: [f32; 3],
+    pub on: Vec<String>,
 }
 
 /// A thing: its name and parts, in table order.
@@ -185,6 +188,7 @@ fn part(row: TsvRow<'_>) -> Option<ThingRow> {
         repeat: repeat.first().map_or(1, |n| (*n as usize).max(1)),
         step_at: three(&repeat, 1),
         step_turn: three(&repeat, 4),
+        on: row.word_list("on").into_iter().filter(|w| *w != "-").map(str::to_string).collect(),
     })
 }
 

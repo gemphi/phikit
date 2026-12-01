@@ -147,6 +147,139 @@ fn a_look_of_two_colours_turns_from_the_back_to_the_front() {
     assert!(set.build("jet-long").expect("built").to_usda().contains("interpolation = \"vertex\""));
 }
 
+/// A part's box, by its name, in its thing; and the back of its foot:
+/// the least z of its points no higher above its lowest than `band`.
+fn part_of(tree: &super::ThingTree, name: &str) -> ([[f32; 3]; 2], Vec<[f32; 3]>) {
+    let (part, _) = tree.mesh().into_iter().find(|(p, _)| p.name == name).unwrap_or_else(|| panic!("{}: no {name}", tree.name));
+    (part.extent(), part.point.clone())
+}
+
+#[test]
+fn a_couch_s_back_sits_on_its_seat_and_its_seat_on_what_holds_it() {
+    let set = once();
+    let near = |a: f32, b: f32| (a - b).abs() < 2e-4;
+    // The lounge chairs: the seat lies on the bars that join the bands,
+    // the back stands on the seat's rear edge, the back of its foot at
+    // the seat's back; neither goes into the other.
+    for name in ["lounge-1", "lounge-2"] {
+        let tree = set.build(name).expect("built");
+        let ([seat_lo, seat_hi], _) = part_of(&tree, "seat");
+        let ([back_lo, _], back) = part_of(&tree, "back");
+        let ([_, bar_hi], _) = part_of(&tree, "bar");
+        assert!(near(seat_lo[1], bar_hi[1]), "{name}: seat {} on bars {}", seat_lo[1], bar_hi[1]);
+        assert!(near(back_lo[1], seat_hi[1]), "{name}: back {} on seat {}", back_lo[1], seat_hi[1]);
+        let foot = back.iter().filter(|p| p[1] <= back_lo[1] + 0.03).map(|p| p[2]).fold(f32::MAX, f32::min);
+        assert!(near(foot, seat_lo[2]), "{name}: the back's foot {foot}, the seat's back {}", seat_lo[2]);
+        // Leaning back, its top is behind its foot.
+        assert!(back_lo[2] < foot - 0.05, "{name}: {back_lo:?}");
+    }
+    // The letter couches' bodies: the back sits on the seat and leans on
+    // the board, touching it and never in it.
+    for name in ["seat-1", "seat-2", "seat-3"] {
+        let tree = set.build(name).expect("built");
+        let ([_, seat_hi], _) = part_of(&tree, "seat");
+        let ([back_lo, _], _) = part_of(&tree, "back");
+        let ([_, board_hi], _) = part_of(&tree, "board");
+        assert!(near(back_lo[1], seat_hi[1]), "{name}: back {} on seat {}", back_lo[1], seat_hi[1]);
+        assert!(near(back_lo[2], board_hi[2]), "{name}: back {} against the board {}", back_lo[2], board_hi[2]);
+    }
+    // The scroll couches' benches: the plinth the back stands on lies on
+    // the base, which reaches under it; the cushions are against it.
+    for name in ["bench-1", "bench-2", "bench-3", "bench-4"] {
+        let tree = set.build(name).expect("built");
+        let ([base_lo, base_hi], _) = part_of(&tree, "base");
+        let ([plinth_lo, plinth_hi], _) = part_of(&tree, "plinth");
+        let ([seat_lo, seat_hi], _) = part_of(&tree, "seat");
+        assert!(near(plinth_lo[1], base_hi[1]) && near(seat_lo[1], base_hi[1]), "{name}: on the base");
+        assert!((base_lo[2] - plinth_lo[2]).abs() < 1e-3, "{name}: the base under the plinth: {base_lo:?} {plinth_lo:?}");
+        assert!((seat_lo[2] - plinth_hi[2]).abs() < 1e-3, "{name}: the cushions against the plinth: {seat_lo:?} {plinth_hi:?}");
+        assert!(near(plinth_hi[1], seat_hi[1]), "{name}: the plinth as high as the cushions");
+    }
+}
+
+/// Every part of that name where it stands in the thing, its box: the
+/// groups' transforms taken (a post is a thing inside the couch).
+fn boxes_of(tree: &super::ThingTree, name: &str) -> Vec<[[f32; 3]; 2]> {
+    let placed = |m: &[[f32; 4]; 4], p: &[f32; 3]| [0, 1, 2].map(|j| p[0] * m[0][j] + p[1] * m[1][j] + p[2] * m[2][j] + m[3][j]);
+    tree.mesh().into_iter().filter(|(p, _)| p.name == name).map(|(part, m)| {
+        part.point.iter().map(|p| placed(&m, p)).fold([[f32::MAX; 3], [f32::MIN; 3]], |[lo, hi], p| [[0, 1, 2].map(|i| lo[i].min(p[i])), [0, 1, 2].map(|i| hi[i].max(p[i]))])
+    }).collect()
+}
+
+/// The user, 28 November 2026: the scroll couches' bent sides stretch
+/// from the back to the front, stand on the base and meet the posts at
+/// the back and the base at the bottom; the posts are at the corners.
+#[test]
+fn a_scroll_couch_s_arms_stand_on_its_base_from_back_to_front_its_posts_at_its_corners() {
+    let set = once();
+    let near = |a: f32, b: f32, by: f32| (a - b).abs() < by;
+    for n in 1..=16 {
+        let name = format!("couch-scroll-{n}");
+        let tree = set.build(&name).expect("built");
+        let [base] = boxes_of(&tree, "base")[..] else { panic!("{name}: one base") };
+        let [back] = boxes_of(&tree, "back")[..] else { panic!("{name}: one back") };
+        let seat = boxes_of(&tree, "seat");
+        let cushion_end = seat.iter().map(|b| b[1][0]).fold(f32::MIN, f32::max);
+        let arm = boxes_of(&tree, "arm");
+        assert_eq!(arm.len(), 2, "{name}: two arms");
+        for [lo, hi] in &arm {
+            // On the base, the whole depth of it.
+            assert!(near(lo[1], base[1][1], 1e-3), "{name}: an arm's foot {} on the base {}", lo[1], base[1][1]);
+            assert!(near(lo[2], base[0][2], 2e-3) && near(hi[2], base[1][2], 2e-3), "{name}: an arm {lo:?} {hi:?}, the base {base:?}");
+            // Its inner face against the end of the last cushion; its outer
+            // face over the base's end.
+            let (inner, outer) = (lo[0].abs().min(hi[0].abs()), lo[0].abs().max(hi[0].abs()));
+            assert!(near(inner, cushion_end, 2e-3), "{name}: an arm's inner face {inner}, the cushions' end {cushion_end}");
+            assert!(outer > base[1][0], "{name}: the horn sweeps out past the base");
+        }
+        // The back, and the plinth it stands on, run from one arm's inner
+        // face to the other's: they meet the arms and sink into neither
+        // (the user, 29 November 2026).
+        let inner = arm.iter().map(|[lo, hi]| lo[0].abs().min(hi[0].abs())).fold(f32::MAX, f32::min);
+        let [plinth] = boxes_of(&tree, "plinth")[..] else { panic!("{name}: one plinth") };
+        for (part, [lo, hi]) in [("back", back), ("plinth", plinth)] {
+            assert!(near(hi[0], inner, 1e-3) && near(-lo[0], inner, 1e-3), "{name}: the {part} runs {} to {}, the arms' inner faces at {inner}", lo[0], hi[0]);
+        }
+        // A ball foot at each corner, on the floor, under the base, its
+        // round sides flush with the base's end and its back or front.
+        let feet = boxes_of(&tree, "foot");
+        assert_eq!(feet.len(), 4, "{name}: a foot at each corner");
+        for [lo, hi] in &feet {
+            assert!(near(lo[1], 0.0, 1e-3) && hi[1] > base[0][1] && hi[1] < base[1][1], "{name}: a foot {lo:?} {hi:?} on the floor, its top in the base");
+            let end = lo[0].abs().max(hi[0].abs());
+            assert!(near(end, base[1][0], 2e-3), "{name}: a foot's side {end}, the base's end {}", base[1][0]);
+            assert!(near(lo[2], base[0][2], 2e-3) || near(hi[2], base[1][2], 2e-3), "{name}: a foot {lo:?} {hi:?} at neither the back nor the front of {base:?}");
+        }
+        // The eye on each end of each tip lies on the arm's end, round, as
+        // large as the tip: its rim reaches the arm's outline at the tip's
+        // far side and its top, and goes past it nowhere.
+        let ring = boxes_of(&tree, "ring");
+        assert_eq!(ring.len(), 4, "{name}: an eye on each end of each tip");
+        for [lo, hi] in &ring {
+            let on = near(lo[2], base[1][2], 2e-3) || near(hi[2], base[0][2], 2e-3);
+            assert!(on && hi[2] - lo[2] < 0.02, "{name}: an eye {lo:?} {hi:?} not lying on an end");
+            assert!(near(hi[0] - lo[0], hi[1] - lo[1], 2e-3), "{name}: an eye {lo:?} {hi:?} is not round");
+            let [a, b] = arm.iter().find(|[a, b]| lo[0] > a[0] - 0.01 && hi[0] < b[0] + 0.01).copied().unwrap_or_else(|| panic!("{name}: an eye {lo:?} {hi:?} by no arm"));
+            let far = if lo[0] < 0.0 { near(lo[0], a[0], 4e-3) } else { near(hi[0], b[0], 4e-3) };
+            assert!(far, "{name}: an eye {lo:?} {hi:?} does not reach the tip's far side {a:?} {b:?}");
+            assert!(lo[0] > a[0] - 1e-3 && hi[0] < b[0] + 1e-3 && hi[1] < b[1] + 1e-3, "{name}: an eye {lo:?} {hi:?} goes past its arm {a:?} {b:?}");
+        }
+    }
+}
+
+#[test]
+fn a_part_set_on_another_moves_up_and_back_only() {
+    let set = once();
+    let row = |thing: &str, part: &str| set.named(thing).and_then(|t| t.row.iter().find(|r| r.name == part)).cloned().expect(part);
+    assert_eq!(row("lounge-1", "back").on, ["seat", "seat"]);
+    assert_eq!(row("seat-1", "back").on, ["seat", "board"]);
+    assert!(row("lounge-1", "bar").on.is_empty());
+    // Across, it stays where its row says.
+    let tree = set.build("lounge-2").expect("built");
+    let ([lo, hi], _) = part_of(&tree, "back");
+    assert!((lo[0] + 0.625).abs() < 1e-3 && (hi[0] - 0.625).abs() < 1e-3, "{lo:?} {hi:?}");
+}
+
 #[test]
 fn phiogy_once_files_match_their_tables() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../appkit/app/phiogy/asset/once");

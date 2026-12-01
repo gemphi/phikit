@@ -2,6 +2,8 @@
 //! thing (a part's own place and turn, and its repeats, put into its
 //! points), or, for a thing inside it, a group of its own with its
 //! place, turn and size as a transform, so the thing keeps its layers.
+//! A part that sits on another is set on it first (`settled`): a back on
+//! its seat, a seat on its bars, touching and never inside each other.
 //! Looks are swapped on the way down: a thing inside a thing wears what
 //! the rows above it swap its looks for.
 
@@ -19,6 +21,10 @@ const NORMAL: f32 = 1e3;
 /// How deep things may stand inside things (a thing that holds itself
 /// stops here).
 const DEEP: usize = 12;
+
+/// How many parts may sit one on another (a back on a seat on a bar);
+/// parts that sit on each other round and round stop here.
+const SITTING: usize = 8;
 
 /// A row-layout transform (USD's: the first three rows are the turned
 /// and sized axes, the fourth the place).
@@ -98,7 +104,48 @@ impl ThingSet {
     }
 
     fn layers(&self, row: &[ThingRow], swap: &[HashMap<String, String>], deep: usize) -> Vec<ThingNode> {
-        row.iter().flat_map(|r| self.layer(r, swap, deep)).collect()
+        row.iter().flat_map(|r| self.layer(&self.settled(r, row, deep, 0), swap, deep)).collect()
+    }
+
+    /// A part set on another of its thing, as its row's `on` says: moved
+    /// up or down until its lowest point lies on the highest point of the
+    /// part it sits on, so the two touch and neither goes into the other.
+    /// Where a second part is named, it is moved forward or back too: its
+    /// back against that part's front (a back cushion leaning on a
+    /// board), or, where that is the part it sits on, the back of its
+    /// foot at that part's back (a back cushion standing on the rear of
+    /// its seat). How it is turned and where it is across stay its own,
+    /// so a back leaning back sits as well as an upright one.
+    fn settled(&self, row: &ThingRow, rows: &[ThingRow], deep: usize, under: usize) -> ThingRow {
+        let mut out = row.clone();
+        let Some(seat) = row.on.first() else { return out };
+        // A part named that is the first of its name; one that sits on
+        // itself, round and round, stops here.
+        let part = |name: &str| rows.iter().find(|r| r.name == name && under < SITTING).map(|r| self.settled(r, rows, deep, under + 1));
+        let Some(seat) = part(seat) else { return out };
+        let (own, below) = (self.points(row, deep), self.points(&seat, deep));
+        let (Some(low), Some(top)) = (least(&own, 1), most(&below, 1)) else { return out };
+        out.at[1] += top - low;
+        let rear = match row.on.get(1) {
+            None => return out,
+            // The back of its foot: its points no higher above its lowest
+            // than its edges are round.
+            Some(by) if *by == seat.name => {
+                let foot: Vec<[f32; 3]> = own.iter().filter(|p| p[1] <= low + edge(row)).copied().collect();
+                least(&foot, 2).zip(least(&below, 2))
+            }
+            Some(by) => part(by).and_then(|wall| least(&own, 2).zip(most(&self.points(&wall, deep), 2))),
+        };
+        if let Some((back, to)) = rear {
+            out.at[2] += to - back;
+        }
+        out
+    }
+
+    /// Every point of a row's layers, where it stands in its thing.
+    fn points(&self, row: &ThingRow, deep: usize) -> Vec<[f32; 3]> {
+        let tree = ThingTree { name: String::new(), node: self.layer(row, &[], deep) };
+        tree.mesh().into_iter().flat_map(|(part, matrix)| part.point.iter().map(move |p| placed(&matrix, *p))).collect()
     }
 
     /// One row's layers: one mesh for a part and all its copies, or a
@@ -182,6 +229,34 @@ fn shaded(part: &ShapePart, look: &ThingLook) -> Vec<[f32; 3]> {
         let t = (p[0] - lo) / across;
         [0, 1, 2].map(|i| from[i] + (to[i] - from[i]) * t)
     }).collect()
+}
+
+/// The least and the most of the points along an axis (0 across, 1 up,
+/// 2 toward the front); none for no points.
+fn least(point: &[[f32; 3]], axis: usize) -> Option<f32> {
+    point.iter().map(|p| p[axis]).reduce(f32::min)
+}
+
+fn most(point: &[[f32; 3]], axis: usize) -> Option<f32> {
+    point.iter().map(|p| p[axis]).reduce(f32::max)
+}
+
+/// How round a part's edges are, in metres, as `form.rs` rounds them (a
+/// box by a share of its smallest side, a letter or an outline by a
+/// share of its height); a millimetre at least.
+fn edge(row: &ThingRow) -> f32 {
+    let [x, y, z] = row.size;
+    let round = match row.form {
+        ThingForm::Box => row.round * x.min(y).min(z),
+        ThingForm::Letter | ThingForm::Outline => row.round * y,
+        _ => 0.0,
+    };
+    round.max(0.001)
+}
+
+/// A point where a row-layout transform puts it.
+fn placed(m: &Matrix, p: [f32; 3]) -> [f32; 3] {
+    [0, 1, 2].map(|j| p[0] * m[0][j] + p[1] * m[1][j] + p[2] * m[2][j] + m[3][j])
 }
 
 /// A thing row's swaps: `from=to` words.
