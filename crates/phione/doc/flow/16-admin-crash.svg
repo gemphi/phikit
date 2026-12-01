@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440" font-family="&#x27;Phi-Pill Open Light&#x27;, &#x27;Phi-Pill Open&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif" font-weight="300">
+<rect width="360" height="440" fill="#eef3fb"/>
+<rect x="0.5" y="0.5" width="359" height="439" rx="18" fill="#ffffff" stroke="#c9d6ea"/>
+<path d="M0.5 18.5a18 18 0 0 1 18-18h323a18 18 0 0 1 18 18v26h-359z" fill="#dfe8f6"/>
+<rect x="24" y="10" width="312" height="24" rx="12" fill="#ffffff"/>
+<text x="36" y="26" font-size="11" fill="#5b6b86">one.phiogy.com/access/crash</text>
+<text x="24" y="84" font-size="22" fill="#14203a">Crashes</text>
+<rect x="24" y="94" width="57.0" height="28" rx="14" fill="#2f6fe4" stroke="#2f6fe4"/>
+<text x="52.5" y="113" font-size="12" fill="#ffffff" text-anchor="middle">Today</text>
+<rect x="87.0" y="94" width="83.4" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="128.7" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">This week</text>
+<rect x="176.4" y="94" width="63.6" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="208.20000000000002" y="113" font-size="12" fill="#5b6b86" text-anchor="middle">By app</text>
+<rect x="24" y="136" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="158" font-size="13" fill="#14203a">Phiogy 0.8.0 - Windows - 3</text>
+<text x="38" y="174" font-size="13" fill="#14203a">people</text>
+<rect x="250" y="146" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="165" font-size="12" fill="#2f6fe4" text-anchor="middle">Read</text>
+<text x="24" y="210" font-size="12" fill="#5b6b86">room.rs: a picture with no size - last steps: open</text>
+<text x="24" y="226" font-size="12" fill="#5b6b86">Hosts, open Bold Cities, scroll</text>
+<rect x="24" y="236" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="258" font-size="13" fill="#14203a">Phiogy 0.8.0 - Android 15 -</text>
+<text x="38" y="274" font-size="13" fill="#14203a">1 person</text>
+<rect x="250" y="246" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="265" font-size="12" fill="#2f6fe4" text-anchor="middle">Read</text>
+<text x="24" y="310" font-size="12" fill="#5b6b86">Kept by day on the server, next to the access log.</text>
+</svg>

@@ -1,0 +1,33 @@
+# Who may change Phione's mail server while it runs, and within what:
+# the mail server will not always be GoDaddy's. A change is tried first
+# (Phione signs in to the new server and says goodbye), kept only when
+# that works, and written to the server's own mail.tsv (the folder
+# serve.tsv's `over` names) with the one before it kept beside it.
+#
+# `key` names the system's setting that holds the administrators' word,
+# which is not the word Phiora sends letters with; with none set, no
+# change is taken. `route` is each route that needs that word.
+key	PHIONE_ADMIN_KEY
+route	set.mail
+route	see.mail
+# The rows a change may give. `mailbox` and `password` are the mailbox
+# itself, kept in the server's file; without them the system's settings
+# named by `user` and `pass` (mail.tsv) are used.
+row	host
+row	port
+row	security
+row	from
+row	hello
+row	wait
+row	mailbox
+row	password
+# What they may be: the ports mail is handed in on, the ways a wire is
+# kept private, the longest wait in seconds, and whether a server on
+# this machine (or a bare address of numbers) may be named.
+port	465
+port	587
+port	2525
+security	tls
+security	starttls
+wait	60
+near	no

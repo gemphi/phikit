@@ -52,6 +52,12 @@ members = [
     # timings beside the lines. phiber's journal is this crate; phiphx,
     # phiray and simkit's headless server can have the same record.
     "crates/philog",
+    # Phi One (`crates/phione`): the one account every app signs in with.
+    # Today the service every app's letters go out through.
+    "crates/phione",
+    # The table every setting and word is read from (`phitable`), on its
+    # own so a service needs no window kit; appkit hands it on.
+    "crates/phicore/table",
     # The game Phiber plays (`crates/phiplay`): its sports, teams, kits,
     # looks, themes and venues as declarative sets, and the play itself on
     # phiecs (`crates/phicore/phiecs`).

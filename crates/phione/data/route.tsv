@@ -1,0 +1,12 @@
+# What Phione answers: a method and a path, then what it does.
+#   mail     send the letter in the body: {"to", "subject", "text"}, and
+#            "from" when it is the mailbox's own address (Phiora's mail
+#            webhook sends exactly this: PHI_MAIL_WEBHOOK)
+#   health   say it is there
+#   see.mail the mail server's settings, the password only as set or not
+#   set.mail new mail server settings, within data/change.tsv, tried
+#            before they are kept (the administrators' word)
+POST /mail	mail
+GET /health	health
+GET /set/mail	see.mail
+PUT /set/mail	set.mail

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="630" viewBox="0 0 360 630" font-family="&#x27;Phi-Pill Open Light&#x27;, &#x27;Phi-Pill Open&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif" font-weight="300">
+<rect width="360" height="630" fill="#eef3fb"/>
+<rect x="0.5" y="0.5" width="359" height="629" rx="18" fill="#ffffff" stroke="#c9d6ea"/>
+<path d="M0.5 18.5a18 18 0 0 1 18-18h323a18 18 0 0 1 18 18v26h-359z" fill="#dfe8f6"/>
+<rect x="24" y="10" width="312" height="24" rx="12" fill="#ffffff"/>
+<text x="36" y="26" font-size="11" fill="#5b6b86">one.phiogy.com/access/mail</text>
+<text x="24" y="84" font-size="22" fill="#14203a">Mail</text>
+<text x="24" y="112" font-size="14" fill="#14203a">The mail server every letter goes out</text>
+<text x="24" y="130" font-size="14" fill="#14203a">through. Change it here when the provider</text>
+<text x="24" y="148" font-size="14" fill="#14203a">changes.</text>
+<text x="24" y="174" font-size="12" fill="#5b6b86">Server</text>
+<rect x="24" y="176" width="312" height="44" rx="10" fill="#f5f8fd" stroke="#c9d6ea"/>
+<text x="38" y="203" font-size="14" fill="#14203a">smtpout.secureserver.net</text>
+<text x="24" y="250" font-size="12" fill="#5b6b86">Port and security</text>
+<rect x="24" y="252" width="312" height="44" rx="10" fill="#f5f8fd" stroke="#c9d6ea"/>
+<text x="38" y="279" font-size="14" fill="#14203a">465 - TLS</text>
+<text x="24" y="326" font-size="12" fill="#5b6b86">Mailbox</text>
+<rect x="24" y="328" width="312" height="44" rx="10" fill="#f5f8fd" stroke="#c9d6ea"/>
+<text x="38" y="355" font-size="14" fill="#14203a">hello@phiogy.com</text>
+<text x="24" y="402" font-size="12" fill="#5b6b86">Password</text>
+<rect x="24" y="404" width="312" height="44" rx="10" fill="#f5f8fd" stroke="#c9d6ea"/>
+<text x="38" y="431" font-size="18" fill="#14203a">••••••••••</text>
+<rect x="24" y="462" width="312" height="46" rx="23" fill="#2f6fe4" stroke="#2f6fe4"/>
+<text x="180.0" y="491" font-size="15" fill="#ffffff" text-anchor="middle">Try and keep</text>
+<text x="24" y="537" font-size="13" fill="#1f8a5b">Signed in to the new server - kept. The one</text>
+<text x="24" y="554" font-size="13" fill="#1f8a5b">before is kept beside it.</text>
+<text x="24" y="580" font-size="12" fill="#5b6b86">Only the ports, security and servers the limits</text>
+<text x="24" y="596" font-size="12" fill="#5b6b86">allow; never this machine.</text>
+</svg>

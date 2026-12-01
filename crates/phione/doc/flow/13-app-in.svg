@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440" font-family="&#x27;Phi-Pill Open Light&#x27;, &#x27;Phi-Pill Open&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif" font-weight="300">
+<rect width="360" height="440" fill="#eef3fb"/>
+<rect x="0.5" y="0.5" width="359" height="439" rx="18" fill="#ffffff" stroke="#c9d6ea"/>
+<path d="M0.5 18.5a18 18 0 0 1 18-18h323a18 18 0 0 1 18 18v26h-359z" fill="#dfe8f6"/>
+<circle cx="22" cy="22" r="5" fill="#c9d6ea"/>
+<circle cx="38" cy="22" r="5" fill="#c9d6ea"/>
+<circle cx="54" cy="22" r="5" fill="#c9d6ea"/>
+<text x="180.0" y="27" font-size="12" fill="#5b6b86" text-anchor="middle">Phiogy</text>
+<text x="24" y="84" font-size="22" fill="#14203a">Welcome, Noor</text>
+<text x="24" y="112" font-size="14" fill="#14203a">You are signed in on this computer.</text>
+<rect x="24" y="122" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="144" font-size="13" fill="#14203a">Rooms</text>
+<rect x="250" y="132" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="151" font-size="12" fill="#2f6fe4" text-anchor="middle">Open</text>
+<rect x="24" y="180" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="202" font-size="13" fill="#14203a">Hosts</text>
+<rect x="250" y="190" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="209" font-size="12" fill="#2f6fe4" text-anchor="middle">Open</text>
+<rect x="24" y="238" width="312" height="48" rx="10" fill="#ffffff" stroke="#c9d6ea"/>
+<text x="38" y="260" font-size="13" fill="#14203a">Work sync - first time only</text>
+<rect x="250" y="248" width="76" height="28" rx="14" fill="#dfe8f6" stroke="#dfe8f6"/>
+<text x="288" y="267" font-size="12" fill="#2f6fe4" text-anchor="middle">Start</text>
+<text x="24" y="312" font-size="12" fill="#5b6b86">The window keeps the sign-in until you sign out,</text>
+<text x="24" y="328" font-size="12" fill="#5b6b86">or it is signed out from your account.</text>
+</svg>
