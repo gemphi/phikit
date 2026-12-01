@@ -22,12 +22,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 COPY --from=build /phione /usr/local/bin/phione
 USER phione
 # The server's own rows, and a mail server changed while it runs, are
-# kept here (PHIONE_DATA); compose gives it a volume so they outlive the
+# kept here (PHI_ONE_DATA); compose gives it a volume so they outlive the
 # container.
-ENV PHIONE_DATA=/data/phione
+ENV PHI_ONE_DATA=/data/phione
 VOLUME /data/phione
 # Where it listens and the mail server are data/serve.tsv and
-# data/mail.tsv. From the system: PHIONE_KEY (the word Phiora sends),
-# PHIONE_ADMIN_KEY (the word that sees and changes the mail server),
-# PHIONE_MAIL_USER and PHIONE_MAIL_PASS (the mailbox).
+# data/mail.tsv. From the system: PHI_MAIL_KEY (the word Phiora sends),
+# PHI_MAIL_ADMIN_KEY (the word that sees and changes the mail server),
+# PHI_MAIL_USER and PHI_MAIL_PASS (the mailbox).
 CMD ["phione", "--serve"]

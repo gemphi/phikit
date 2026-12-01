@@ -5,11 +5,11 @@
 - [x] Letters from Phiora's mail webhook, with the shared word (`serve.rs`)
 - [x] SMTP to GoDaddy over TLS (465) or STARTTLS (587), signing in by PLAIN or LOGIN (`smtp.rs`)
 - [x] Letters that cannot add a header or a second address; words in base64 (`letter.rs`)
-- [x] Every setting a table, a server's own rows before them (`set.rs`, `PHIONE_DATA`)
+- [x] Every setting a table, a server's own rows before them (`set.rs`, `PHI_ONE_DATA`)
 - [x] `phione --mail <address>` to try the mail server; `phione --check` to try it with no letter
 - [x] The mail server changed while it runs, within `data/change.tsv`, tried before kept (`change.rs`)
 - [x] TLS with GoDaddy checked from this machine (hello and goodbye; sign-in needs the password, on the server)
-- [ ] On the server: the image, `PHI_MAIL_KEY`, `PHIONE_ADMIN_KEY`, `PHIONE_MAIL_PASS` in `.env`, `docker compose up -d phione`
+- [ ] On the server: the image, `PHI_MAIL_KEY`, `PHI_MAIL_ADMIN_KEY`, `PHI_MAIL_PASS` in `.env`, `docker compose up -d phione`
       (the user, or GitHub Actions once deploys run there)
 - [ ] A letter that fails is kept and tried again, not lost
 - [ ] Letters in HTML beside the text, from the same templates

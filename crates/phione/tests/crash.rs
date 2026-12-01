@@ -14,8 +14,8 @@ use serde_json::Value;
 /// Phione keeping reports under `over`, with `crash` rows before the shipped crash table.
 fn door(crash: &str, over: Option<PathBuf>) -> Door {
     let given = |name: &str| match name {
-        "PHIONE_KEY" => Some(WORD.to_string()),
-        "PHIONE_ADMIN_KEY" => Some(ADMIN.to_string()),
+        "PHI_MAIL_KEY" => Some(WORD.to_string()),
+        "PHI_MAIL_ADMIN_KEY" => Some(ADMIN.to_string()),
         _ => None,
     };
     Door::open(Set::shipped(&[("serve.tsv", "port\t0"), ("crash.tsv", crash)], &given, over)).unwrap()

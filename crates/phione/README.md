@@ -194,7 +194,7 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 | # | Who | Does | Today |
 | --- | --- | --- | --- |
 | 1 | The operator | Builds the image from phikit's root: `docker build -f crates/phione/Dockerfile -t phione .` | **built** |
-| 2 | The operator | In `app/.env`: `PHI_MAIL_WEBHOOK=http://127.0.0.1:4320/mail`, a long `PHI_MAIL_KEY`, a long `PHIONE_ADMIN_KEY`, `PHIONE_MAIL_USER=hello@phiogy.com` and the mailbox's `PHIONE_MAIL_PASS` | **built** (`.env.example`) |
+| 2 | The operator | In `app/.env`: `PHI_MAIL_WEBHOOK=http://127.0.0.1:4320/mail`, a long `PHI_MAIL_KEY`, a long `PHI_MAIL_ADMIN_KEY`, `PHI_MAIL_USER=hello@phiogy.com` and the mailbox's `PHI_MAIL_PASS` | **built** (`.env.example`) |
 | 3 | The operator | `docker compose up -d phiora phione` | **built** |
 | 4 | The operator | `docker compose exec phione phione --check`, then `phione --mail <their own address>` to see a letter arrive | **built** |
 

@@ -7,7 +7,7 @@
 # `key` names the system's setting that holds the administrators' word,
 # which is not the word Phiora sends letters with; with none set, no
 # change is taken. `route` is each route that needs that word.
-key	PHIONE_ADMIN_KEY
+key	PHI_MAIL_ADMIN_KEY
 route	set.mail
 route	see.mail
 # The rows a change may give. `mailbox` and `password` are the mailbox
