@@ -1,0 +1,102 @@
+# The eyebrows built in code (script/character/brow.py), beside the file's own pair: sixteen
+# shapes, each of single hairs laid on the skin (the user, 1 December 2026: eyebrows and
+# eyelashes "varied into 16 variants"). A character wears one by a `worn` row; one with none
+# keeps the file's own brows. A brow wears the look `brow`: the character's hair colour,
+# unless its own `colour` rows name a `brow`.
+#
+# The measures (mm, degrees; a brow drawn from its head, by the nose, to its tail):
+# `length` head to tail; `peak` where along it the arch is highest (0 the head, 1 the tail);
+# `arch` how high the arch stands over the line from head to tail; `sharp` how the arch
+# turns (0 round, 1 to a point); `rise` how much higher the tail ends than the head; `head`,
+# `body`, `tail` how tall the brow is at its head, at the peak and at its tail; `count` how
+# many hairs make it; `hair` how long one is; `up` how steeply the hairs at the head grow
+# up; `spread` how unruly they are; `width` how broad a hair is; `feather` how far the
+# hairs stray past the outline (a soft edge); `brushed` 1 every hair brushed up (laminated);
+# `in` the head moved in (+) or out, `lift` the whole brow raised.
+#
+# brow	name	measures
+brow	natural	length=52 peak=0.65 arch=5 sharp=0.3 rise=2 head=7 body=7 tail=2.5 count=630 hair=5.5 up=70 spread=10 width=0.224 feather=0.15
+brow	straight	length=50 peak=0.7 arch=1.2 sharp=0 rise=0.5 head=7 body=7 tail=4 count=630 hair=5.5 up=60 spread=8 width=0.224 feather=0.12
+brow	soft-arch	length=52 peak=0.62 arch=6 sharp=0.1 rise=2 head=6.5 body=6.5 tail=2.5 count=570 hair=5.5 up=70 spread=10 width=0.224 feather=0.15
+brow	high-arch	length=52 peak=0.6 arch=9 sharp=0.2 rise=1 head=6 body=6 tail=2 count=540 hair=5.5 up=72 spread=9 width=0.224 feather=0.12 lift=1
+brow	angled	length=52 peak=0.66 arch=7 sharp=0.9 rise=1 head=7 body=6.5 tail=1.8 count=600 hair=5.5 up=70 spread=7 width=0.224 feather=0.08
+brow	thin	length=50 peak=0.62 arch=6 sharp=0.5 rise=1 head=3 body=2.8 tail=1.2 count=255 hair=4 up=60 spread=6 width=0.21 feather=0.05
+brow	bold	length=54 peak=0.65 arch=5 sharp=0.3 rise=2 head=9 body=9 tail=3.5 count=975 hair=6 up=72 spread=10 width=0.266 feather=0.15
+brow	brushed-up	length=53 peak=0.65 arch=4.5 sharp=0.2 rise=2 head=9 body=9 tail=3.5 count=900 hair=6.5 up=80 spread=14 width=0.238 feather=0.3 brushed=1
+brow	feathered	length=52 peak=0.64 arch=5 sharp=0.25 rise=2 head=7.5 body=7.5 tail=3 count=720 hair=6 up=75 spread=16 width=0.196 feather=0.35
+brow	tapered	length=53 peak=0.64 arch=5 sharp=0.5 rise=1.5 head=8 body=6.5 tail=1 count=630 hair=5.5 up=70 spread=8 width=0.224 feather=0.1
+brow	rounded	length=50 peak=0.5 arch=6 sharp=0 rise=-1 head=6.5 body=6.5 tail=2.5 count=570 hair=5.5 up=68 spread=9 width=0.224 feather=0.12
+brow	short	length=42 peak=0.7 arch=4 sharp=0.3 rise=1.5 head=7 body=7 tail=3 count=495 hair=5.5 up=70 spread=9 width=0.224 feather=0.12
+brow	flat-thick	length=52 peak=0.6 arch=2 sharp=0 rise=0 head=8.5 body=8.5 tail=5 count=930 hair=6 up=65 spread=9 width=0.252 feather=0.15
+brow	lifted	length=52 peak=0.75 arch=3 sharp=0.6 rise=7 head=6.5 body=6 tail=2 count=570 hair=5.5 up=70 spread=8 width=0.224 feather=0.1
+brow	straight-thin	length=50 peak=0.7 arch=1.5 sharp=0 rise=0.5 head=4 body=4 tail=2 count=345 hair=4.5 up=60 spread=7 width=0.21 feather=0.08
+brow	sparse	length=50 peak=0.64 arch=5 sharp=0.3 rise=1.5 head=6 body=6 tail=2 count=345 hair=5 up=70 spread=14 width=0.182 feather=0.25
+#
+# Who wears which: the 64 kiro characters, through the 16 in steps of 5 (the 8 of a sheet
+# all differ); those whose descriptions name their brows (delicate, strong, defined) those.
+#
+# worn	character	brow
+worn	kiro-01	thin
+worn	kiro-02	thin
+worn	kiro-03	rounded
+worn	kiro-04	sparse
+worn	kiro-05	angled
+worn	kiro-06	bold
+worn	kiro-07	straight-thin
+worn	kiro-08	high-arch
+worn	kiro-v2-01	feathered
+worn	kiro-v2-02	lifted
+worn	kiro-v2-03	angled
+worn	kiro-v2-04	brushed-up
+worn	kiro-v2-05	flat-thick
+worn	kiro-v2-06	straight
+worn	kiro-v2-07	bold
+worn	kiro-v2-08	short
+worn	kiro-v3-01	natural
+worn	kiro-v3-02	thin
+worn	kiro-v3-03	rounded
+worn	kiro-v3-04	sparse
+worn	kiro-v3-05	angled
+worn	kiro-v3-06	tapered
+worn	kiro-v3-07	straight-thin
+worn	kiro-v3-08	high-arch
+worn	kiro-v4-01	feathered
+worn	kiro-v4-02	lifted
+worn	kiro-v4-03	soft-arch
+worn	kiro-v4-04	brushed-up
+worn	kiro-v4-05	flat-thick
+worn	kiro-v4-06	straight
+worn	kiro-v4-07	bold
+worn	kiro-v4-08	short
+worn	kiro-v5-01	natural
+worn	kiro-v5-02	thin
+worn	kiro-v5-03	rounded
+worn	kiro-v5-04	sparse
+worn	kiro-v5-05	angled
+worn	kiro-v5-06	tapered
+worn	kiro-v5-07	straight-thin
+worn	kiro-v5-08	high-arch
+worn	kiro-v6-01	feathered
+worn	kiro-v6-02	lifted
+worn	kiro-v6-03	soft-arch
+worn	kiro-v6-04	brushed-up
+worn	kiro-v6-05	flat-thick
+worn	kiro-v6-06	straight
+worn	kiro-v6-07	bold
+worn	kiro-v6-08	short
+worn	kiro-v7-01	natural
+worn	kiro-v7-02	thin
+worn	kiro-v7-03	rounded
+worn	kiro-v7-04	sparse
+worn	kiro-v7-05	angled
+worn	kiro-v7-06	tapered
+worn	kiro-v7-07	straight-thin
+worn	kiro-v7-08	high-arch
+worn	kiro-v8-01	feathered
+worn	kiro-v8-02	lifted
+worn	kiro-v8-03	soft-arch
+worn	kiro-v8-04	brushed-up
+worn	kiro-v8-05	flat-thick
+worn	kiro-v8-06	straight
+worn	kiro-v8-07	bold
+worn	kiro-v8-08	short

@@ -1,0 +1,102 @@
+# The eyelashes built in code (script/character/lash.py), beside the file's own: sixteen sets,
+# each of single lashes (the user, 1 December 2026: eyebrows and eyelashes "varied into 16
+# variants"). A character wears one by a `worn` row; one with none keeps the file's own
+# lashes. Lashes wear the file's lash look (`lash`).
+#
+# The measures (mm, degrees; along the upper lid from its inner corner, 0, to its outer, 1):
+# `count` how many lashes on the upper lid; `length` how long the longest is; `inner`,
+# `outer` how long they are at the inner and outer corners, as a share of the longest;
+# `peak` where along the lid they are longest; `curl` how far a lash curls up by its tip;
+# `flare` how far they lean out toward the outer corner (in toward the inner) from `centre`
+# (0.4 unless given); `thick` a lash's radius at its root; `jitter` how much one's length
+# strays; `cross` how far one leans to either side at random; `clump` lashes that cling
+# together, so many to a clump, their tips drawn together by `pull` (0 to 1); `lower` how
+# many lashes under the eye and `low_length` how long; `line` how thick the lash line along
+# the lid is, where the roots crowd together.
+#
+# lash	name	measures
+lash	natural	count=90 length=8 inner=0.45 peak=0.6 outer=0.7 curl=35 flare=0.3 thick=0.105 jitter=0.15 line=0.5
+lash	wispy	count=110 length=9 inner=0.4 peak=0.65 outer=0.75 curl=35 flare=0.4 thick=0.083 jitter=0.35 cross=10 clump=3 pull=0.3 line=0.5
+lash	doll	count=120 length=11 inner=0.55 peak=0.5 outer=0.6 curl=55 flare=0.5 thick=0.105 jitter=0.1 lower=40 low_length=4 line=0.5
+lash	cat-eye	count=110 length=10 inner=0.35 peak=0.9 outer=1.0 curl=35 flare=0.9 thick=0.105 jitter=0.12 line=0.5
+lash	winged	count=100 length=10.5 inner=0.3 peak=1 outer=1.1 curl=25 flare=1.3 thick=0.105 jitter=0.12 line=0.5
+lash	volume	count=180 length=9.5 inner=0.45 peak=0.6 outer=0.75 curl=40 flare=0.4 thick=0.128 jitter=0.12 line=0.5
+lash	spiky	count=120 length=10 inner=0.45 peak=0.6 outer=0.75 curl=40 flare=0.4 thick=0.12 jitter=0.1 clump=5 pull=0.8 line=0.5
+lash	straight	count=90 length=7 inner=0.5 peak=0.6 outer=0.7 curl=8 flare=0.3 thick=0.105 jitter=0.15 line=0.5
+lash	short	count=80 length=5.5 inner=0.5 peak=0.6 outer=0.7 curl=25 flare=0.3 thick=0.098 jitter=0.15 line=0.5
+lash	lower-lash	count=90 length=8 inner=0.45 peak=0.6 outer=0.7 curl=35 flare=0.3 thick=0.105 jitter=0.15 lower=55 low_length=5 line=0.5
+lash	flutter	count=110 length=12 inner=0.45 peak=0.55 outer=0.7 curl=60 flare=0.4 thick=0.105 jitter=0.12 line=0.5
+lash	crossed	count=120 length=9 inner=0.45 peak=0.62 outer=0.75 curl=35 flare=0.4 thick=0.09 jitter=0.3 cross=18 line=0.5
+lash	fan	count=110 length=9.5 inner=0.5 peak=0.5 outer=0.7 curl=40 flare=1.0 centre=0.5 thick=0.105 jitter=0.12 line=0.5
+lash	lifted	count=100 length=7 inner=0.5 peak=0.6 outer=0.75 curl=75 flare=0.3 thick=0.105 jitter=0.12 line=0.5
+lash	editorial	count=100 length=14 inner=0.4 peak=0.7 outer=0.85 curl=45 flare=0.5 thick=0.112 jitter=0.1 line=0.5
+lash	minimal	count=55 length=6.5 inner=0.5 peak=0.6 outer=0.7 curl=30 flare=0.3 thick=0.09 jitter=0.15 line=0.3
+#
+# Who wears which: the 64 kiro characters, through the 16 in steps of 11 (the 8 of a sheet
+# all differ).
+#
+# worn	character	lash
+worn	kiro-01	natural
+worn	kiro-02	crossed
+worn	kiro-03	spiky
+worn	kiro-04	wispy
+worn	kiro-05	fan
+worn	kiro-06	straight
+worn	kiro-07	doll
+worn	kiro-08	lifted
+worn	kiro-v2-01	short
+worn	kiro-v2-02	cat-eye
+worn	kiro-v2-03	editorial
+worn	kiro-v2-04	lower-lash
+worn	kiro-v2-05	winged
+worn	kiro-v2-06	minimal
+worn	kiro-v2-07	flutter
+worn	kiro-v2-08	volume
+worn	kiro-v3-01	natural
+worn	kiro-v3-02	crossed
+worn	kiro-v3-03	spiky
+worn	kiro-v3-04	wispy
+worn	kiro-v3-05	fan
+worn	kiro-v3-06	straight
+worn	kiro-v3-07	doll
+worn	kiro-v3-08	lifted
+worn	kiro-v4-01	short
+worn	kiro-v4-02	cat-eye
+worn	kiro-v4-03	editorial
+worn	kiro-v4-04	lower-lash
+worn	kiro-v4-05	winged
+worn	kiro-v4-06	minimal
+worn	kiro-v4-07	flutter
+worn	kiro-v4-08	volume
+worn	kiro-v5-01	natural
+worn	kiro-v5-02	crossed
+worn	kiro-v5-03	spiky
+worn	kiro-v5-04	wispy
+worn	kiro-v5-05	fan
+worn	kiro-v5-06	straight
+worn	kiro-v5-07	doll
+worn	kiro-v5-08	lifted
+worn	kiro-v6-01	short
+worn	kiro-v6-02	cat-eye
+worn	kiro-v6-03	editorial
+worn	kiro-v6-04	lower-lash
+worn	kiro-v6-05	winged
+worn	kiro-v6-06	minimal
+worn	kiro-v6-07	flutter
+worn	kiro-v6-08	volume
+worn	kiro-v7-01	natural
+worn	kiro-v7-02	crossed
+worn	kiro-v7-03	spiky
+worn	kiro-v7-04	wispy
+worn	kiro-v7-05	fan
+worn	kiro-v7-06	straight
+worn	kiro-v7-07	doll
+worn	kiro-v7-08	lifted
+worn	kiro-v8-01	short
+worn	kiro-v8-02	cat-eye
+worn	kiro-v8-03	editorial
+worn	kiro-v8-04	lower-lash
+worn	kiro-v8-05	winged
+worn	kiro-v8-06	minimal
+worn	kiro-v8-07	flutter
+worn	kiro-v8-08	volume
