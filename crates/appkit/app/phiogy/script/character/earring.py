@@ -12,6 +12,7 @@ import bpy
 import bmesh
 from mathutils import Vector
 
+import gem
 import table
 
 # The pierce in the left lobe, where the file's pair hangs (its pin's top), and the bone the
@@ -27,7 +28,11 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
         'pearl': ((0.86, 0.82, 0.74), 0.0, 0.25, 1.0), 'blush': ((0.926, 0.644, 0.845), 0.0, 0.4, 1.0),
         'pink': ((1.0, 0.09, 0.40), 0.0, 0.3, 1.0), 'turquoise': ((0.05, 0.58, 0.53), 0.0, 0.3, 1.0),
         'red': ((0.58, 0.02, 0.04), 0.0, 0.3, 1.0), 'crystal': ((0.85, 0.92, 1.0), 0.0, 0.05, 0.55),
-        'jet': ((0.01, 0.01, 0.012), 0.0, 0.15, 1.0), 'amber': ((0.74, 0.30, 0.03), 0.0, 0.2, 0.8)}
+        'jet': ((0.01, 0.01, 0.012), 0.0, 0.15, 1.0), 'amber': ((0.74, 0.30, 0.03), 0.0, 0.2, 0.8),
+        # The runway study of 1 December 2026: deep blue glass, a ball set all over with small
+        # crystals (pave), each facet catching the light, and blue-grey glass.
+        'sapphire': ((0.012, 0.045, 0.42), 0.0, 0.06, 1.0),
+        'pave': ((0.92, 0.93, 0.96), 0.35, 0.14, 1.0), 'slate': ((0.18, 0.26, 0.36), 0.2, 0.08, 1.0)}
 
 
 def designs():
@@ -49,7 +54,7 @@ class Pair:
     from the head; each point a look."""
 
     def __init__(self):
-        self.verts, self.faces, self.look = [], [], []
+        self.verts, self.faces, self.look, self.smooth = [], [], [], []
 
     def place(self, side, a, d, o):
         across = Vector((side * math.sin(TURN), math.cos(TURN), 0.0))
@@ -57,11 +62,15 @@ class Pair:
         pierce = Vector((side * PIERCE.x, PIERCE.y, PIERCE.z))
         return pierce + across * a + Vector((0.0, 0.0, -d)) + out * o
 
-    def add(self, verts, faces, look):
+    def add(self, verts, faces, look, smooth=True):
         base = len(self.verts)
         self.verts.extend(verts)
         self.faces.extend(tuple(base + v for v in f) for f in faces)
         self.look.extend([look] * len(faces))
+        self.smooth.extend([smooth] * len(faces))
+    def framed(self, side, a0, d0, o0=0.0):
+        """A stone's frame (gem.py: x across, y down, z out) on one ear, its middle at (a0, d0, o0)."""
+        return lambda x, y, z: self.place(side, a0 + x, d0 + y, o0 + z)
 
     def tube(self, path, radius, look, closed=False):
         """A wire along a path of (a, d, o) points, on both ears."""
@@ -183,7 +192,42 @@ def made(kind, m):
         case 'letter':
             pair.tube(ring(0.0022), 0.0005, metal, closed=True)
             letter(pair, m['char'], m['height'], metal, 0.0040)
+        case 'cluster':
+            cluster(pair, m, metal)
+        case 'bigpear':
+            # A large cut pear, its point up, hung from a small round stone on the lobe.
+            top, w, h = m['top'], m['width'], m['length']
+            pair.tube([(0.0, top / 2, 0.0), (0.0, top / 2 + 0.003, 0.0)], 0.0005, metal)
+            for side in (1, -1):
+                gem.faceted(pair.framed(side, 0.0, 0.0, 0.0012), 'round', top, top, top * 0.6, m['look'], pair.add)
+                gem.bezel(pair.framed(side, 0.0, 0.0, 0.0006), 'round', top, top, 0.0004, metal, pair.add)
+                gem.faceted(pair.framed(side, 0.0, top / 2 + 0.003 + h / 2, 0.0), 'pear', w, h, w * 0.26, m['look'], pair.add, both=True)
+                gem.bezel(pair.framed(side, 0.0, top / 2 + 0.003 + h / 2, 0.0), 'pear', w, h, 0.0004, metal, pair.add, n=32)
     return pair
+def cluster(pair, m, metal):
+    """A cluster drop (the runway study of 1 December 2026, its first look): a cut rectangular
+    stone on the lobe, and under it, on a short link, a large pear (point up) ringed with small
+    stones round its outline, pears and ovals, the lowest pointing down; each in a metal rim."""
+    top_w, top_h = m['top'], m['top'] * 1.25
+    w, h = m['width'], m['length']
+    centre = top_h / 2 + 0.003 + h / 2 + m['ring']
+    pair.tube([(0.0, top_h / 2, 0.0), (0.0, top_h / 2 + 0.003 + m['ring'] * 0.4, 0.0)], 0.0005, metal)
+    for side in (1, -1):
+        put = lambda a, d, o=0.0: pair.framed(side, a, d, o)
+        gem.cabochon(put(0.0, 0.0, 0.0004), 'emerald', top_w, top_h, top_w * 0.32, m['look'], pair.add)
+        gem.bezel(put(0.0, 0.0), 'emerald', top_w, top_h, 0.00045, metal, pair.add, n=32)
+        gem.cabochon(put(0.0, centre, 0.0004), 'pear', w, h, w * 0.3, m['look'], pair.add)
+        gem.bezel(put(0.0, centre), 'pear', w, h, 0.00045, metal, pair.add, n=32)
+        # The ring of small stones, evenly round the big pear's outline, just outside it.
+        count = int(m['count'])
+        rim = gem.outline('pear', w + 2 * m['ring'], h + 2 * m['ring'], 240)
+        for k in range(count):
+            x, y = rim[int(240 * (k + 0.5) / count) % 240]
+            low = y > h * 0.25
+            shape = 'pear-down' if low else ('oval' if k % 2 else 'pear')
+            s = m['small'] * (1.15 if low else 1.0)
+            gem.cabochon(put(x, centre + y, 0.0003), shape, s * 0.78, s, s * 0.3, m['look'], pair.add)
+            gem.bezel(put(x, centre + y), shape, s * 0.78, s, 0.00035, metal, pair.add, n=16)
 
 
 def looks():
@@ -212,7 +256,7 @@ def build(scene):
             mesh.materials.append(material[look])
         mesh.polygons.foreach_set('material_index', [used.index(look) for look in pair.look])
         # A letter and a cut stone are flat-faced; the rest are round.
-        mesh.polygons.foreach_set('use_smooth', [kind != 'letter' and m.get('facets', 10) > 8] * len(pair.faces))
+        mesh.polygons.foreach_set('use_smooth', [s and kind != 'letter' and m.get('facets', 10) > 8 for s in pair.smooth])
         mesh.validate()
         # The right ear's half is the left's mirrored, its faces wound the other way: every
         # piece is closed, so each is turned to face out.

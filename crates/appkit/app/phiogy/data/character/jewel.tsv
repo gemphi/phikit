@@ -1,0 +1,203 @@
+# Necklaces, bracelets and anklets built in code (script/character/jewel.py), 64 pieces, from
+# the eight runway looks the user sent on 1 December 2026, for the client turning that runway
+# into a virtual one:
+#   1. a choker of large balls set all over with crystals, graduated, the largest in front;
+#   2. a crystal and pearl choker, and a chunky crystal cuff;
+#   3. a strand of blue stones at the neck, and strands of them at both wrists;
+#   4. a crystal collar hung with small pearl drops, and crystal cuffs set with blue-grey stones;
+#   5. a crystal collar with a pendant (a crystal cluster and a cut pear), and crystal cuffs;
+#   6. a choker of faceted crystal beads, a wide cuff of crystal balls, and a black band round
+#      the forearm at the top of a clear glove;
+#   7. a chunky chain set with crystals, cuffs of rows of blue and clear stones, a thin band;
+#   8. a crystal collar with a pendant of a cluster and a blue drop, and a wide crystal cuff.
+# The rest are of the same family: pearls (choker, princess length, two and three strands,
+# graduated), faceted and smooth beads, rows of cut stones (rivieras), chains plain and set
+# with crystals or pearls, bangles, and anklets. Their earrings are earring.tsv's. Sizes are
+# read off the photographs against the head (about 22 cm, crown to chin); lengths in metres.
+#
+# kind: `necklace` (round the neck; `front` and `back` the heights it lies at, z, as it hangs
+# lower in front; `layers` strands, each `layer_drop` lower in front than the last),
+# `bracelet` (round both wrists; `at` how far along the forearm's lower bone, 1 the wrist,
+# below 0 on up the forearm) or `anklet` (round both ankles; `at` along the shin's lower bone,
+# 1 the ankle's foot). A bracelet or an anklet has `rows` side by side, `row_gap` apart.
+# style: `graduated` balls, `small` at the back to `large` in front; `beads` round beads `r`
+# round, every other one `other`; `stones` cut or smooth stones in metal rims, `r` round
+# (`tall` times as tall), every other one `other` (`other_shape`), with, on a necklace,
+# `fringe` small drops (`fringe_r`, `fringe_look`) or a `pendant` (its width; `pendant_look`,
+# `pendant_shape`; a `drop` that long under it, `drop_look`, `drop_shape`); `chain` oval links
+# `link` long, `wide` across, of `wire`, every `every`-th one set with a bead or stone of
+# look `other`, `r` round; `band` a solid band `width` along the limb and `thick` out.
+# A bead of the look `pave` is a ball set all over with crystals, faceted at `level` (3 unless
+# given; 2 has a quarter of the faces); any other bead is smooth unless `facet` (how finely it
+# is cut, 1 coarse). `gap` how far the string stands off what it lies on; `space` between
+# beads; `wire` the string's own wire where it shows. `look` and `metal` are earring.py's LOOK.
+#
+# jewel	name	kind	style	measures
+jewel	pave-ball-choker	necklace	graduated	front=1.468 back=1.500 small=0.0062 large=0.0095 look=pave metal=silver gap=0.0012 space=0.0004
+jewel	crystal-pearl-choker	necklace	beads	front=1.472 back=1.502 r=0.0042 look=pave other=pearl gap=0.0012 space=0.0005 wire=0.0004
+jewel	sapphire-strand	necklace	stones	front=1.470 back=1.502 r=0.0042 tall=1.2 shape=oval look=sapphire other=crystal other_shape=round metal=silver gap=0.0015 space=0.0012 wire=0.0004
+jewel	cluster-collar	necklace	stones	front=1.462 back=1.500 r=0.0045 shape=round look=crystal metal=silver gap=0.0015 space=0.0008 fringe=0.011 fringe_r=0.0028 fringe_look=pearl
+jewel	pendant-collar	necklace	stones	front=1.460 back=1.500 r=0.0038 shape=round look=crystal metal=silver gap=0.0015 space=0.0008 pendant=0.020 drop=0.022
+jewel	crystal-bead-choker	necklace	beads	front=1.472 back=1.502 r=0.0034 look=crystal facet=1 metal=silver gap=0.0012 space=0.0004 wire=0.0003
+jewel	crystal-chain-collar	necklace	chain	front=1.462 back=1.500 link=0.012 wide=0.008 wire=0.0011 metal=silver other=pave r=0.0042 every=3 level=2 gap=0.0012
+jewel	sapphire-pendant	necklace	stones	front=1.462 back=1.500 r=0.0036 shape=round look=crystal metal=silver gap=0.0015 space=0.0008 pendant=0.022 drop=0.024 drop_look=sapphire
+jewel	crystal-bead-double	necklace	beads	front=1.472 back=1.502 r=0.0032 look=crystal facet=1 metal=silver gap=0.0012 space=0.0004 wire=0.0003 layers=2 layer_drop=0.008
+jewel	crystal-chain-layers	necklace	chain	front=1.466 back=1.500 link=0.009 wide=0.006 wire=0.0008 metal=silver other=pave r=0.0035 every=4 level=2 layers=2 layer_drop=0.012 gap=0.0012
+jewel	crystal-riviera	necklace	stones	front=1.472 back=1.502 r=0.0030 shape=round look=crystal metal=silver gap=0.0015 space=0.0006
+jewel	emerald-cut-riviera	necklace	stones	front=1.462 back=1.500 r=0.0030 tall=1.4 shape=emerald look=crystal metal=silver gap=0.0015 space=0.0007
+jewel	pave-ball-strand	necklace	graduated	front=1.472 back=1.502 small=0.0055 large=0.0055 look=pave level=2 metal=silver gap=0.0012 space=0.0004
+jewel	slate-pendant	necklace	stones	front=1.462 back=1.500 r=0.0034 shape=round look=crystal metal=silver gap=0.0015 space=0.0008 pendant=0.018 pendant_shape=round drop=0.022 drop_look=slate drop_shape=oval
+jewel	slate-collar	necklace	stones	front=1.462 back=1.500 r=0.0040 shape=cushion look=slate other=crystal metal=silver gap=0.0015 space=0.0008
+jewel	sapphire-riviera	necklace	stones	front=1.472 back=1.502 r=0.0032 shape=round look=sapphire other=crystal metal=silver gap=0.0015 space=0.0007
+jewel	sapphire-fringe-collar	necklace	stones	front=1.462 back=1.500 r=0.0040 shape=round look=sapphire metal=silver gap=0.0015 space=0.0008 fringe=0.010 fringe_r=0.0026 fringe_look=pearl
+jewel	pearl-choker	necklace	beads	front=1.472 back=1.502 r=0.0036 look=pearl metal=silver gap=0.0012 space=0.0004 wire=0.0003
+jewel	pearl-princess	necklace	beads	front=1.452 back=1.498 r=0.0040 look=pearl metal=gold gap=0.0012 space=0.0004 wire=0.0003
+jewel	pearl-double	necklace	beads	front=1.472 back=1.502 r=0.0034 look=pearl metal=silver gap=0.0012 space=0.0004 wire=0.0003 layers=2 layer_drop=0.009
+jewel	pearl-triple	necklace	beads	front=1.472 back=1.502 r=0.0030 look=pearl metal=gold gap=0.0012 space=0.0004 wire=0.0003 layers=3 layer_drop=0.007
+jewel	pearl-graduated	necklace	graduated	front=1.462 back=1.500 small=0.0026 large=0.0055 look=pearl metal=gold gap=0.0012 space=0.0004
+jewel	blush-pearl-choker	necklace	beads	front=1.472 back=1.502 r=0.0036 look=blush metal=rose gap=0.0012 space=0.0004 wire=0.0003
+jewel	pearl-chain-collar	necklace	chain	front=1.462 back=1.500 link=0.011 wide=0.0075 wire=0.0010 metal=gold other=pearl r=0.0040 every=2 gap=0.0012
+jewel	jet-bead-strand	necklace	beads	front=1.472 back=1.502 r=0.0038 look=jet facet=1 metal=silver gap=0.0012 space=0.0004 wire=0.0003
+jewel	jet-ball-choker	necklace	graduated	front=1.472 back=1.502 small=0.0045 large=0.0080 look=jet metal=silver gap=0.0012 space=0.0004
+jewel	jet-pendant	necklace	stones	front=1.462 back=1.500 r=0.0034 shape=round look=jet metal=silver gap=0.0015 space=0.0008 pendant=0.018 drop=0.020 drop_look=jet
+jewel	turquoise-beads	necklace	beads	front=1.472 back=1.502 r=0.0040 look=turquoise other=gold metal=gold gap=0.0012 space=0.0004 wire=0.0003
+jewel	red-coral-beads	necklace	beads	front=1.472 back=1.502 r=0.0036 look=red other=gold metal=gold gap=0.0012 space=0.0004 wire=0.0003
+jewel	pink-crystal-beads	necklace	beads	front=1.472 back=1.502 r=0.0036 look=pink facet=1 other=crystal metal=silver gap=0.0012 space=0.0004 wire=0.0003
+jewel	gold-chain	necklace	chain	front=1.462 back=1.500 link=0.009 wide=0.006 wire=0.0009 metal=gold gap=0.0012
+jewel	silver-chain-fine	necklace	chain	front=1.472 back=1.502 link=0.006 wide=0.004 wire=0.0006 metal=silver gap=0.0010
+jewel	pave-cuff	bracelet	beads	at=0.86 r=0.0045 look=pave level=2 rows=2 row_gap=0.0088 gap=0.0025 space=0.0004
+jewel	sapphire-bracelet	bracelet	stones	at=0.86 r=0.0040 tall=1.2 shape=oval look=sapphire other=crystal other_shape=round metal=silver rows=2 row_gap=0.0095 gap=0.0025 space=0.0010 wire=0.0004
+jewel	crystal-cuff	bracelet	stones	at=0.86 r=0.0050 shape=cushion look=crystal other=slate metal=silver rows=2 row_gap=0.0105 gap=0.0025 space=0.0008
+jewel	pave-cuff-wide	bracelet	beads	at=0.86 gap=0.0025 r=0.0042 look=pave level=2 rows=3 row_gap=0.0082 space=0.0004
+jewel	sapphire-cuff	bracelet	stones	at=0.86 gap=0.0025 r=0.0036 shape=round look=sapphire other=crystal metal=silver rows=3 row_gap=0.0080 space=0.0008
+jewel	crystal-bead-cuff	bracelet	beads	at=0.86 gap=0.0025 r=0.0032 look=crystal facet=1 rows=3 row_gap=0.0066 space=0.0004
+jewel	black-band	bracelet	band	at=0.05 gap=0.0010 width=0.006 thick=0.0012 look=black
+jewel	silver-band-armlet	bracelet	band	at=0.05 gap=0.0010 width=0.004 thick=0.0012 look=silver
+jewel	crystal-bead-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0040 look=crystal facet=1 metal=silver space=0.0004 wire=0.0003
+jewel	pave-ball-bracelet	bracelet	graduated	at=0.86 gap=0.0025 small=0.0040 large=0.0070 look=pave level=2 space=0.0004
+jewel	crystal-tennis	bracelet	stones	at=0.86 gap=0.0025 r=0.0022 shape=round look=crystal metal=silver space=0.0005
+jewel	emerald-cut-cuff	bracelet	stones	at=0.86 gap=0.0025 r=0.0034 tall=1.4 shape=emerald look=crystal metal=silver rows=2 row_gap=0.0105 space=0.0007
+jewel	slate-cuff	bracelet	stones	at=0.86 gap=0.0025 r=0.0042 shape=cushion look=slate other=crystal metal=silver rows=2 row_gap=0.0095 space=0.0008
+jewel	pearl-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0035 look=pearl metal=gold space=0.0004 wire=0.0003
+jewel	pearl-cuff	bracelet	beads	at=0.86 gap=0.0025 r=0.0030 look=pearl rows=3 row_gap=0.0062 space=0.0004
+jewel	crystal-chain-bracelet	bracelet	chain	at=0.86 gap=0.0025 link=0.010 wide=0.007 wire=0.0010 metal=silver other=pave r=0.0036 every=3 level=2
+jewel	pearl-chain-bracelet	bracelet	chain	at=0.86 gap=0.0025 link=0.009 wide=0.006 wire=0.0009 metal=gold other=pearl r=0.0034 every=2
+jewel	gold-chain-bracelet	bracelet	chain	at=0.86 gap=0.0025 link=0.008 wide=0.0055 wire=0.0009 metal=gold
+jewel	silver-chain-bracelet	bracelet	chain	at=0.86 gap=0.0025 link=0.008 wide=0.0055 wire=0.0009 metal=silver
+jewel	silver-bangle	bracelet	band	at=0.88 gap=0.0040 width=0.005 thick=0.0020 look=silver
+jewel	gold-bangle	bracelet	band	at=0.88 gap=0.0040 width=0.005 thick=0.0020 look=gold
+jewel	crystal-bangle	bracelet	band	at=0.84 gap=0.0030 width=0.014 thick=0.0035 look=crystal
+jewel	jet-bead-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0038 look=jet facet=1 metal=silver space=0.0004 wire=0.0003
+jewel	turquoise-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0038 look=turquoise other=gold metal=gold space=0.0004 wire=0.0003
+jewel	pearl-anklet	anklet	beads	at=0.58 gap=0.0020 r=0.0026 look=pearl metal=gold space=0.0004 wire=0.0003
+jewel	crystal-tennis-anklet	anklet	stones	at=0.58 gap=0.0020 r=0.0020 shape=round look=crystal metal=silver space=0.0005
+jewel	gold-chain-anklet	anklet	chain	at=0.58 gap=0.0020 link=0.006 wide=0.004 wire=0.0007 metal=gold
+jewel	silver-chain-anklet	anklet	chain	at=0.58 gap=0.0020 link=0.006 wide=0.004 wire=0.0007 metal=silver
+jewel	crystal-chain-anklet	anklet	chain	at=0.58 gap=0.0020 link=0.007 wide=0.0048 wire=0.0007 metal=silver other=pave r=0.0030 every=4 level=2
+jewel	pave-ball-anklet	anklet	beads	at=0.58 gap=0.0020 r=0.0032 look=pave level=2 space=0.0004
+jewel	sapphire-anklet	anklet	stones	at=0.58 gap=0.0020 r=0.0026 shape=round look=sapphire other=crystal metal=silver space=0.0006
+jewel	turquoise-anklet	anklet	beads	at=0.58 gap=0.0020 r=0.0028 look=turquoise other=gold metal=gold space=0.0004 wire=0.0003
+#
+# Who wears which: the eight runway looks on kiro characters who wear the clear hat (the hat of
+# the same runway, clothing/hat); every other kiro character a necklace in its earrings'
+# colours (earring.tsv), and the bracelets and anklets each on one of them.
+#
+# worn	character	jewel
+worn	kiro-01	pearl-graduated
+worn	kiro-01	gold-chain-bracelet
+worn	kiro-02	sapphire-fringe-collar
+worn	kiro-02	pearl-cuff
+worn	kiro-03	pave-ball-choker
+worn	kiro-03	crystal-bangle
+worn	kiro-04	pearl-chain-collar
+worn	kiro-04	gold-bangle
+worn	kiro-05	crystal-pearl-choker
+worn	kiro-05	pave-cuff
+worn	kiro-06	crystal-bead-double
+worn	kiro-06	crystal-bead-bracelet
+worn	kiro-07	pearl-choker
+worn	kiro-07	pearl-anklet
+worn	kiro-08	gold-chain
+worn	kiro-08	gold-chain-anklet
+worn	kiro-v2-01	turquoise-beads
+worn	kiro-v2-01	turquoise-bracelet
+worn	kiro-v2-02	crystal-chain-layers
+worn	kiro-v2-02	pave-ball-bracelet
+worn	kiro-v2-03	turquoise-beads
+worn	kiro-v2-03	turquoise-anklet
+worn	kiro-v2-04	sapphire-strand
+worn	kiro-v2-04	sapphire-bracelet
+worn	kiro-v2-05	pearl-princess
+worn	kiro-v2-06	pearl-double
+worn	kiro-v2-07	crystal-bead-choker
+worn	kiro-v2-07	pave-cuff-wide
+worn	kiro-v2-07	black-band
+worn	kiro-v2-08	red-coral-beads
+worn	kiro-v3-01	pearl-triple
+worn	kiro-v3-02	crystal-riviera
+worn	kiro-v3-02	crystal-tennis
+worn	kiro-v3-03	crystal-pearl-choker
+worn	kiro-v3-04	pearl-graduated
+worn	kiro-v3-05	cluster-collar
+worn	kiro-v3-06	blush-pearl-choker
+worn	kiro-v3-07	sapphire-fringe-collar
+worn	kiro-v3-08	cluster-collar
+worn	kiro-v3-08	crystal-cuff
+worn	kiro-v4-01	sapphire-pendant
+worn	kiro-v4-01	crystal-bead-cuff
+worn	kiro-v4-01	black-band
+worn	kiro-v4-02	blush-pearl-choker
+worn	kiro-v4-03	pearl-chain-collar
+worn	kiro-v4-04	pink-crystal-beads
+worn	kiro-v4-05	red-coral-beads
+worn	kiro-v4-06	crystal-chain-collar
+worn	kiro-v4-06	sapphire-cuff
+worn	kiro-v4-06	silver-band-armlet
+worn	kiro-v4-07	blush-pearl-choker
+worn	kiro-v4-08	pearl-princess
+worn	kiro-v4-08	pearl-bracelet
+worn	kiro-v5-01	pearl-choker
+worn	kiro-v5-02	emerald-cut-riviera
+worn	kiro-v5-02	emerald-cut-cuff
+worn	kiro-v5-03	red-coral-beads
+worn	kiro-v5-04	pave-ball-strand
+worn	kiro-v5-04	slate-cuff
+worn	kiro-v5-05	pink-crystal-beads
+worn	kiro-v5-06	slate-pendant
+worn	kiro-v5-06	crystal-chain-bracelet
+worn	kiro-v5-07	gold-chain
+worn	kiro-v5-08	pearl-double
+worn	kiro-v6-01	pearl-princess
+worn	kiro-v6-02	jet-bead-strand
+worn	kiro-v6-02	jet-bead-bracelet
+worn	kiro-v6-03	pearl-triple
+worn	kiro-v6-04	pearl-graduated
+worn	kiro-v6-05	pearl-chain-collar
+worn	kiro-v6-06	turquoise-beads
+worn	kiro-v6-07	pave-ball-choker
+worn	kiro-v6-08	gold-chain
+worn	kiro-v7-01	slate-collar
+worn	kiro-v7-01	silver-chain-bracelet
+worn	kiro-v7-02	sapphire-riviera
+worn	kiro-v7-02	silver-bangle
+worn	kiro-v7-03	pearl-triple
+worn	kiro-v7-03	pearl-chain-bracelet
+worn	kiro-v7-04	crystal-pearl-choker
+worn	kiro-v7-05	jet-ball-choker
+worn	kiro-v7-05	crystal-tennis-anklet
+worn	kiro-v7-06	sapphire-strand
+worn	kiro-v7-07	pendant-collar
+worn	kiro-v7-08	jet-pendant
+worn	kiro-v7-08	silver-chain-anklet
+worn	kiro-v8-01	pink-crystal-beads
+worn	kiro-v8-01	crystal-chain-anklet
+worn	kiro-v8-02	silver-chain-fine
+worn	kiro-v8-02	pave-ball-anklet
+worn	kiro-v8-03	cluster-collar
+worn	kiro-v8-04	crystal-bead-choker
+worn	kiro-v8-04	sapphire-anklet
+worn	kiro-v8-05	sapphire-fringe-collar
+worn	kiro-v8-06	pendant-collar
+worn	kiro-v8-06	pave-cuff
+worn	kiro-v8-07	crystal-chain-collar
+worn	kiro-v8-08	jet-bead-strand

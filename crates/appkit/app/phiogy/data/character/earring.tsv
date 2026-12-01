@@ -76,15 +76,24 @@ earring	letter-h-silver	letter	char=h height=0.024 metal=silver
 earring	letter-i-rose	letter	char=i height=0.024 metal=rose
 earring	letter-o-gold	letter	char=o height=0.018 metal=gold
 #
+# The runway looks the user sent on 1 December 2026 (jewel.tsv has their necklaces and
+# bracelets). `cluster` a cut rectangular stone on the lobe and, under it, a large pear
+# (`width`, `length`) ringed `ring` out with `count` small stones (`small`), pears and ovals,
+# each in a metal rim; `bigpear` a large cut pear (`width`, `length`) hung from a small round
+# stone (`top`).
+earring	cluster-sapphire	cluster	top=0.009 width=0.014 length=0.020 ring=0.0055 small=0.0075 count=10 look=sapphire metal=silver
+earring	cluster-crystal	cluster	top=0.007 width=0.011 length=0.016 ring=0.0045 small=0.006 count=9 look=crystal metal=silver
+earring	bigpear-crystal	bigpear	top=0.007 width=0.022 length=0.034 look=crystal metal=silver
+#
 # Who wears which: every kiro character a different pair, the kinds mixed through the
 # cast (the 64 taken in steps of 37, which visits each once). The rest wear the file's own.
 #
 # worn	character	earring
 worn	kiro-01	hoop-huggie-gold
 worn	kiro-02	pearl-black
-worn	kiro-03	hoop-medium-rose
+worn	kiro-03	cluster-sapphire
 worn	kiro-04	stud-gold
-worn	kiro-05	tear-medium-silver
+worn	kiro-05	cluster-crystal
 worn	kiro-06	ringpearl-silver
 worn	kiro-07	pearl-small
 worn	kiro-08	hoop-large-gold
@@ -103,7 +112,7 @@ worn	kiro-v3-04	letter-o-gold
 worn	kiro-v3-05	pearl-triple
 worn	kiro-v3-06	hoop-small-rose
 worn	kiro-v3-07	stud-pearl
-worn	kiro-v3-08	tear-small-silver
+worn	kiro-v3-08	bigpear-crystal
 worn	kiro-v4-01	ringpearl-gold
 worn	kiro-v4-02	drop-pink
 worn	kiro-v4-03	hoop-medium-gold

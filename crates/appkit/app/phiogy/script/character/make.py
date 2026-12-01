@@ -7,10 +7,13 @@ import gc
 
 import bpy
 
+import brow
 import earring
 import face
 import hairdo
 import hat
+import jewel
+import lash
 import morph
 import part
 import picture
@@ -33,7 +36,8 @@ def read():
         if (table.DATA / ('%s.tsv' % name)).exists():
             rows = rows + table.rows(name)  # the 64 kiro faces, 8 a file (doc/kiro-characters.md)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
-    pairs = earring.worn()
+    pairs, brows, lashes = earring.worn(), brow.worn('brow'), brow.worn('lash')
+    pieces, kinds = jewel.worn(), {name: kind for name, kind, _, _ in jewel.designs()}
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
@@ -43,6 +47,15 @@ def read():
                 person['colour'].setdefault('braid%d' % k, person['colour']['hair'])
         person['hat'] = any(row[0] == person['key'] for row in table.of(rows, 'hat'))
         person['earring'] = pairs.get(person['key'])
+        # Its brows and lashes, built in code, where brow.tsv and lash.tsv name them; the
+        # brows wear the hair's colour unless the character names a `brow` colour.
+        person['brow'], person['lash'] = brows.get(person['key']), lashes.get(person['key'])
+        # Its necklaces, bracelets and anklets, built in code (jewel.tsv); one who wears a necklace of
+        # those does not wear the file's own.
+        person['jewels'] = pieces.get(person['key'], [])
+        person['necklace'] = any(kinds[name] == 'necklace' for name in person['jewels'])
+        if 'hair' in person['colour']:
+            person['colour'].setdefault('brow', person['colour']['hair'])
         person['embroidery'] = [row[1:] for row in table.of(rows, 'embroidery') if row[0] == person['key']]
     pose = {control: float(value) for control, value in table.of(rows, 'pose')}
     found = (table.DATA / 'fit.tsv')
@@ -58,7 +71,20 @@ def read():
 def dressed(person, wear):
     """What a character wears: what all wear, its own earrings for the file's where it has them."""
     mine = ('jewel', 'earring-%s' % person['earring'])
-    return [mine if person['earring'] and (folder, file) == ('jewel', 'earring') else (folder, file) for folder, file in wear]
+    out = [mine if person['earring'] and (folder, file) == ('jewel', 'earring') else (folder, file) for folder, file in wear]
+    if person.get('necklace'):
+        out = [one for one in out if one != ('clothing', 'necklace')]
+    return out + [('jewel', 'jewel-%s' % name) for name in person.get('jewels', [])]
+
+
+def faced(person, own, built):
+    """A character's own face parts: the file's, its brows and lashes swapped for the ones built
+    in code it wears (brow.py, lash.py), where it wears them."""
+    mine = list(own)
+    for kind in ('brow', 'lash'):
+        if person.get(kind):
+            mine = [one for one in mine if one['key'] != kind] + [one for one in built if one['file'] == '%s-%s' % (kind, person[kind])]
+    return mine
 
 
 def meshes(parts, thing, known, deform, head, tint=None):
@@ -128,6 +154,15 @@ def make(*only):
         source['part'].append(one)
         thing[one['key']] = bpy.data.objects[one['key']]
     pair = [one for one in source['part'] if thing[one['key']].get('earring')]
+    # The brows and lashes built in code (data/character/brow.tsv, lash.tsv), 16 of each.
+    built = brow.build(bpy.context.scene) + lash.build(bpy.context.scene, rig)
+    # The necklaces, bracelets and anklets built in code (data/character/jewel.tsv), 64, shared files.
+    for one in jewel.build(bpy.context.scene, rig):
+        source['part'].append(one)
+        thing[one['key']] = bpy.data.objects[one['key']]
+    for one in built:
+        source['part'].append(one)
+        thing[one['key']] = bpy.data.objects[one['key']]
     # Each character's embroidery, where its sketch draws one (`embroidery` rows).
     for person in people:
         for where, count, colour in person['embroidery']:
@@ -149,7 +184,7 @@ def make(*only):
         worn_hair = [one for one in hair if not thing[one['key']].get('hairdo') or one['file'] == person['hair']]
         # Its earring is keyed on it too, so it hangs from the ear wherever the face puts it.
         worn_hair += [one for one in pair if one['file'] == 'earring-%s' % person['earring']]
-        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own + worn_hair)
+        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in faced(person, own, built) + worn_hair)
         cleared = morph.clear_of_eyes(thing['skin'], [thing['eye_l'], thing['eye_r']], person['key'])
         print('%-14s %2d controls, its furthest point moved %.1f mm; %d lid points kept clear of the eyes' % (person['key'], len(person['set']), far * 1000, cleared))
     bpy.ops.wm.save_as_mainfile(filepath=str(source['work'] / 'character-set.blend'), compress=True, copy=True)
@@ -157,7 +192,7 @@ def make(*only):
     joint, _, _ = usd.skeleton(rig, deform, {})
     shared, size = {}, {}
     for one in source['part']:
-        if one['file'] != 'face' and one['folder'] != 'hair':
+        if one['file'] != 'face' and one['folder'] != 'hair' and one not in built:
             shared.setdefault((one['folder'], one['file']), []).append(one)
     for (folder, file), parts in shared.items():
         made = meshes(parts, thing, source['look'], deform, source['head'])
@@ -167,9 +202,9 @@ def make(*only):
 
     iris = next((m for m in bpy.data.materials if table.look_name(m.name, source['look']) == 'iris'), None)
     for person in people:
-        worn(person, {one['key']: thing[one['key']] for one in own + hair + pair})
+        worn(person, {one['key']: thing[one['key']] for one in own + built + hair + pair})
         wearing = dressed(person, wear)
-        made = meshes(own, thing, source['look'], deform, source['head'], person['colour'])
+        made = meshes(faced(person, own, built), thing, source['look'], deform, source['head'], person['colour'])
         bytes_ = usd.parts(table.ASSET / 'head' / ('%s.usda' % person['key']), 'head', made, joint)
         styled = meshes([one for one in hair if one['file'] == person['hair']], thing, source['look'], deform, source['head'], person['colour'])
         usd.parts(table.ASSET / 'hair' / ('%s.usda' % person['key']), 'hair', styled, joint)

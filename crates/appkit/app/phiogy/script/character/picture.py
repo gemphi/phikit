@@ -42,7 +42,17 @@ def shown(person, source):
     out = {one['key'] for one in source['part'] if hair.get(one['key'], person['hair']) == person['hair']}
     # Its own earrings, built in code, for the file's pair where it has them; nobody else's.
     ears = 'earring-%s' % person['earring'] if person.get('earring') else 'earring'
-    out -= {one['key'] for one in source['part'] if one['folder'] == 'jewel' and one['file'] != ears}
+    out -= {one['key'] for one in source['part'] if one['folder'] == 'jewel' and not one['file'].startswith('jewel-') and one['file'] != ears}
+    # Its own necklaces, bracelets and anklets, built in code; the file's necklace not under one of those.
+    out -= {one['key'] for one in source['part'] if one['file'].startswith('jewel-') and one['file'][6:] not in person.get('jewels', [])}
+    if person.get('necklace'):
+        out.discard('necklace')
+    # Its own brows and lashes, built in code, for the file's where it has them; nobody else's.
+    for kind in ('brow', 'lash'):
+        mine = '%s-%s' % (kind, person[kind]) if person.get(kind) else None
+        out -= {one['key'] for one in source['part'] if one['file'].startswith(kind + '-') and one['file'] != mine}
+        if mine:
+            out.discard(kind)
     match person.get('hat'):
         case True:
             out.add('hat')
