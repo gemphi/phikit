@@ -397,13 +397,86 @@ def looks():
     return out
 
 
+def ease(a, b, v):
+    """0 at `a`, 1 at `b`, smoothly between (either way round)."""
+    t = min(1.0, max(0.0, (v - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def under_strand(scene, base):
+    """The scalp under the file's `strand` style: its two framing locks part in the middle and
+    swing apart by a character's `hair.r.swing`/`hair.l.swing`, and with nothing under them the
+    forehead showed through the parting as a bare triangle (the user, 1 December 2026). A copy
+    of the cap goes under them, drawn in 1.5 mm so the locks lie over it and it shows only where
+    they part. At the front hairline its edge is drawn further in (1.6 cm), under the forehead's
+    skin, everywhere but the middle 1.2 cm, where it closes the parting down to the forehead;
+    so its own edge never shows below the locks' to either side."""
+    copy = base.copy()
+    copy.data = base.data.copy()
+    copy.name = 'strand_cap'
+    scene.collection.objects.link(copy)
+    world = copy.matrix_world
+    back = world.to_3x3().inverted()
+    # The cap's rest points are as the file shows it (face.settled: its own key made rest).
+    for vertex in copy.data.vertices:
+        p = world @ vertex.co
+        front = ease(-0.04, -0.08, p.y) * ease(1.740, 1.718, p.z) * ease(0.006, 0.016, abs(p.x))
+        vertex.co += back @ (-(p - CENTRE).normalized() * (0.0015 + 0.0135 * front))
+    copy.data.update()
+    copy['folder'], copy['hairdo'] = 'hair', 'strand'
+    return {'folder': 'hair', 'file': 'strand', 'key': copy.name, 'level': '0', 'object': copy.name}
+
+
+def parting(scene, hair):
+    """Where the `strand` style's two framing locks part at the front, the forehead showed up
+    between them as a triangle of skin (the user, 1 December 2026): the cap stops 6 mm above
+    the locks' lower edges. A thin sheet of hair laid 0.6 mm over the forehead closes it. A
+    sheet cut straight across (z 1.688, 4.4 cm wide) showed as a flat band below the locks'
+    rounded tips, so its lower edge is a widow's peak: lowest in the middle, where the locks
+    part, and climbing 12 mm over 1 cm each side, under the locks."""
+    skin = trees(['skin'])[0]
+    cols, rows, low, high, half, rise = 24, 14, 1.689, 1.714, 0.010, 0.012
+    verts, faces = [], []
+    for i in range(rows + 1):
+        for j in range(cols + 1):
+            x = -half + 2 * half * j / cols
+            edge = low + rise * (abs(x) / half) ** 1.5
+            z = edge + (high - edge) * i / rows
+            hit, normal, _, _ = skin.ray_cast(Vector((x, -0.3, z)), Vector((0.0, 1.0, 0.0)), 0.4)
+            normal = normal if normal.y < 0 else -normal
+            # The lower edge lies on the skin, so it is a line on the forehead, not a step.
+            verts.append(hit + normal * (0.0006 * ease(0.0, 0.25, i / rows)))
+    for i in range(rows):
+        for j in range(cols):
+            a = i * (cols + 1) + j
+            faces.append((a, a + 1, a + cols + 2, a + cols + 1))
+    mesh = bpy.data.meshes.new('strand_fill')
+    mesh.from_pydata([tuple(v) for v in verts], [], faces)
+    mesh.materials.append(hair)
+    mesh.polygons.foreach_set('use_smooth', [True] * len(faces))
+    mesh.validate()
+    held = bmesh.new()
+    held.from_mesh(mesh)
+    held.faces.ensure_lookup_table()
+    if held.faces[0].normal.y > 0:
+        bmesh.ops.reverse_faces(held, faces=list(held.faces))
+    held.to_mesh(mesh)
+    held.free()
+    mesh.update()
+    thing = bpy.data.objects.new('strand_fill', mesh)
+    scene.collection.objects.link(thing)
+    thing['folder'], thing['hairdo'] = 'hair', 'strand'
+    return {'folder': 'hair', 'file': 'strand', 'key': thing.name, 'level': '0', 'object': thing.name}
+
+
 def build(scene):
     """Every style of the table, in the scene: the parts make.py takes them as, one a cap and,
-    for all but `cap`, one of what is built over it."""
+    for all but `cap`, one of what is built over it; and, under the file's `strand`, a cap and
+    the sheet that closes its parting."""
     base = bpy.data.objects[CAP]
     surfaces, cap = trees(CLEAR), trees([CAP])[0]
     wear = looks()
-    parts = []
+    parts = [under_strand(scene, base), parting(scene, wear[0])]
     for name, kind, m in styles():
         key = name.replace('-', '_')
         made = {'cap': lambda: [], 'puff': lambda: [(shell(cap, m['thick'], m['curl'], m['freq']), 0)], 'balls': lambda: puffs(cap, m),

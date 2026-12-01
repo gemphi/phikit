@@ -16,7 +16,22 @@ def opened():
     """The cut file, open: its rig and what the source table says."""
     source = table.source()
     bpy.ops.wm.open_mainfile(filepath=str(source['work'] / 'character.blend'), load_ui=False)
+    for thing in bpy.data.objects:
+        if thing.type == 'MESH' and thing.data.shape_keys:
+            settled(thing)
     return source, bpy.data.objects[source['rig']]
+def settled(thing):
+    """A mesh as the file shows it, its own shape keys' mix made its rest points and the keys
+    dropped. The file's scalp cap (`tail_base`) and framing locks (`strand_front`) are shown
+    through a sculpted key (`Key 1`, full on); a character wears only its own keys
+    (make.worn), so it wore the unsculpted rest shape, whose hairline has a bite out of the
+    middle of the forehead (the user, 1 December 2026)."""
+    shown = thing.shape_key_add(name='shown', from_mix=True)
+    points = [0.0] * (3 * len(thing.data.vertices))
+    shown.data.foreach_get('co', points)
+    thing.shape_key_clear()
+    thing.data.vertices.foreach_set('co', points)
+    thing.data.update()
 
 
 def under(bone, name):

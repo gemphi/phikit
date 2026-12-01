@@ -170,8 +170,10 @@ def lengthened(point, factor, scalp=1.70):
     it already hangs: the side strands and the tail have no bone of their own to scale (unlike
     the front framing piece's hair.r.long/hair.l.long), so a hairstyle's own length never
     reached them before - only how far down from the scalp a point sits changes, never its
-    side-to-side spread, so a long style stays as wide as a short one, just longer."""
-    if factor == 1.0:
+    side-to-side spread, so a long style stays as wide as a short one, just longer. Only what
+    hangs below the scalp line moves: the crown stands above it, and a short style once pulled
+    the crown down into the head, so the scalp showed bare through the top (1 December 2026)."""
+    if factor == 1.0 or point.z >= scalp:
         return point
     out = point.copy()
     out.z = scalp - (scalp - point.z) * factor
