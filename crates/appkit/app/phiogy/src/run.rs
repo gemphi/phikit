@@ -175,6 +175,8 @@ pub fn run(word: &[String]) {
         phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
         phiora
     });
+    // What broke the last time is sent, and what breaks from now on is kept (crash.rs).
+    crate::crash::begin(own.get("key"), store.as_ref(), phiora.as_ref());
     let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
     // Phiora keeps what the person keeps where it gave the site, and where it refused it (a members' app, to somebody it
     // does not know yet), so they can sign in through it; not where it does not answer at all.
@@ -268,13 +270,18 @@ pub fn run(word: &[String]) {
     // A machine not yet set up for work sync is taken through it as the window opens, every time, until it is.
     // Nobody browses as a guest: one who is not signed in meets the sign-in first, which then takes them there.
     let (kept, guest) = (!has("--forget"), app.desk().kept.guest());
+    #[cfg_attr(target_family = "wasm", allow(unused))]
     let asked = kept && app.desk().kept.at.is_some();
     // One signed in by any way (the sign-in page, `--demo`, `--signin`) joins it, no code: an administrator connects it.
     #[cfg(not(target_family = "wasm"))]
     if asked {
         _ = app.desk().work.join(&app.desk().kept, text.get("work.notice"));
     }
-    let welcome = (kept && guest).then(|| PDeed::Open(crate::part::signin::SIGNIN.to_string())).or_else(|| (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())));
+    #[cfg(not(target_family = "wasm"))]
+    let work_prompt = (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string()));
+    #[cfg(target_family = "wasm")]
+    let work_prompt: Option<PDeed> = None;
+    let welcome = (kept && guest).then(|| PDeed::Open(crate::part::signin::SIGNIN.to_string())).or(work_prompt);
     let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(welcome);
     deed.for_each(|deed| _ = stage.window.apply(&deed));
     // A tool is told to the viewer as a word: the stage does what was

@@ -695,8 +695,15 @@ work.error.code	Enter the invitation code first.
 work.error.reach	The server could not be reached.
 # The sign-in page.
 signin.title	Sign in to Phiogy
-signin.why	Phiogy is for the team. Sign in with your handle and password, or make an account.
+signin.why	Phiogy is for the team. Give your email and we mail you a code - the first one makes your account.
 signin.name	Your name (to make an account)
 signin.make	Make an account
 signin.test	Test members
 signin.refused	That did not work.
+signin.send	Send me a code
+signin.sent	A code is on its way to {to}. Type it here - it works once.
+signin.sent.handle	If that account has an address, a code is on its way. Type it here - it works once.
+signin.code	Code from the letter
+signin.again	Send another
+signin.paste	Paste
+signin.password	Or with a password

@@ -21,6 +21,7 @@ pub mod app;
 pub mod board;
 pub mod choice;
 pub mod comp;
+pub mod crash;
 pub mod data;
 pub mod entity;
 #[cfg(not(target_family = "wasm"))]

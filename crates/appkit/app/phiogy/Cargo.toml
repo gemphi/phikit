@@ -35,6 +35,13 @@ serde_json.workspace = true
 # Phiegg id (`person:u_noor`), so a person is found by either. The
 # crate the lockfile already holds, so nothing is fetched.
 md-5 = "0.10"
+# USD read for its models: both `phiusd` itself and the `openusd` crate it
+# wraps build clean for wasm32-unknown-unknown (checked directly), so this
+# is no longer native-only - the browser build just has no filesystem to
+# hand `phiusd::read` a path into, and loads a model through
+# `phiusd::mem`/`phiusd::usdz` instead, from bytes a page's own `fetch()`
+# already has.
+phiusd = { path = "../../../phicore/phiusd" }
 
 # A page's session: its name on the line's cookie. The line is not there
 # in a browser, where there is no socket to listen on.
@@ -44,9 +51,8 @@ md-5 = "0.10"
 chrono.workspace = true
 rand.workspace = true
 # The asset library: the folders the system keeps for the person
-# (Downloads, Videos...), and USD read for its models.
+# (Downloads, Videos...).
 dirs.workspace = true
-phiusd = { path = "../../../phicore/phiusd" }
 # HTTPS, for the app's server (phiegg.com: Phiora, the call line, its
 # files and pictures): rustls on ring, trusting the system's own roots.
 # The versions the lockfile already holds, so nothing is fetched.

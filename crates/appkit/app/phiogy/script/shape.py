@@ -78,16 +78,41 @@ def drawn(size, corner):
     return [bar(long, size['p.bar.corner'], corner[0]), bar(short, size['p.dot.corner'], corner[1])]
 
 
+def placed(ring, frame, box, way):
+    """An outline drawn in `frame` (its own box) brought into `box`,
+    as large as fits and in its middle: kept (`keep`), turned upside
+    down (`turn`, half a turn) or mirrored top to foot (`flip`)."""
+    left, top, right, bottom = box
+    scale = min((right - left) / (frame[2] - frame[0]), (bottom - top) / (frame[3] - frame[1]))
+    x = (left + right - (frame[2] - frame[0]) * scale) / 2 - frame[0] * scale
+    y = (top + bottom - (frame[3] - frame[1]) * scale) / 2 - frame[1] * scale
+    wide, high = (frame[2] + frame[0]) * scale, (frame[3] + frame[1]) * scale
+    move = {
+        'keep': (lambda p: (x + p[0] * scale, y + p[1] * scale), lambda a: a),
+        'turn': (lambda p: (x + wide - p[0] * scale, y + high - p[1] * scale), lambda a: a + 180),
+        'flip': (lambda p: (x + p[0] * scale, y + high - p[1] * scale), lambda a: -a),
+    }
+    point, angle = move[way]
+    return [('point', point(piece[1])) if piece[0] == 'point' else ('turn', point(piece[1]), piece[2] * scale, angle(piece[3]), angle(piece[4])) for piece in ring]
+
+
 def inside(size, part, unit):
     """Parts of another way (`data/logo-inside.tsv`), each a box in
     `unit`s from the long bar's top left: across, down, wide, high, how
-    round (`pill`: half its shorter side), which corners."""
+    round (`pill`: half its shorter side), which corners. A part whose
+    roundness is `mark` is the p's own outline in that box, its last
+    cell saying which way up (`placed`)."""
     left, top = size['p.wall'], size['p.top']
+    frame = (0, 0, size['p.wide'], size['p.high'] + size['p.tail.drop'])
     out = []
     for x, y, wide, high, round, corner in part:
         x, y, wide, high = (float(one) * unit for one in (x, y, wide, high))
+        box = (left + x, top + y, left + x + wide, top + y + high)
+        if round == 'mark':
+            out.append(placed(body(size), frame, box, corner))
+            continue
         radius = min(wide, high) / 2 if round == 'pill' else float(round) * unit
-        out.append(bar((left + x, top + y, left + x + wide, top + y + high), radius, corner))
+        out.append(bar(box, radius, corner))
     return out
 
 

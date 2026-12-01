@@ -39,6 +39,7 @@ pub mod tabbed;
 pub mod publish;
 pub mod signin;
 pub mod venue;
+#[cfg(not(target_family = "wasm"))]
 pub mod work;
 mod viewer;
 pub mod voice;
@@ -66,6 +67,7 @@ pub use tool::Tool;
 pub use publish::Publishing;
 pub use signin::Gate;
 pub use venue::Venue;
+#[cfg(not(target_family = "wasm"))]
 pub use work::Working;
 pub use viewer::Viewer;
 pub use voice::Voice;
