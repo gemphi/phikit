@@ -52,6 +52,10 @@ New-Item -ItemType Directory -Force "$stage\assets", "$stage\lib\$Abi" | Out-Nul
 $list = (Select-String -Path "$crate\data\app.tsv" -Pattern '^phone\.list\t(.+)$').Matches[0].Groups[1].Value
 Copy-Item "$crate\asset\*" "$stage\assets" -Recurse
 $names = Get-ChildItem "$stage\assets" -Recurse -File | ForEach-Object { $_.FullName.Substring("$stage\assets\".Length).Replace('\', '/') }
+# What stays out of the package (data/app.tsv, phone.leave): scenes and pictures, which the phone reads
+# from the server as it needs them; the package carries the tables and the icons.
+$leave = (Select-String -Path "$crate\data\app.tsv" -Pattern '^phone\.leave\t(.+)$').Matches[0].Groups[1].Value -split ' '
+$names = @($names | Where-Object { $name = $_; -not ($leave | Where-Object { $name -like $_ }) })
 [IO.File]::WriteAllText("$stage\assets\$list", ($names -join "`n") + "`n")
 
 # The library, without its symbols.
