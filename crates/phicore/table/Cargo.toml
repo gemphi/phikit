@@ -1,0 +1,13 @@
+[package]
+name = "phitable"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license = "GPL-3.0-or-later"
+description = "A table of names and what they stand for, read from a file: the settings and words every app and service here reads"
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/table.rs"

@@ -1,0 +1,35 @@
+# What Phione says: each status's name, the reason a request is refused
+# (its code, then its words), and the letter `phione --mail <to>` sends
+# to try the mail server.
+200	OK
+400	Bad Request
+401	Unauthorized
+404	Not Found
+409	Conflict
+413	Content Too Large
+502	Bad Gateway
+code.key	key
+code.route	route
+code.letter	letter
+code.big	too_big
+code.mail	mail
+say.key	The key is missing or wrong.
+say.route	Phione has no such route.
+say.letter	A letter needs one address to send to, a subject and words.
+say.big	That is more than Phione takes.
+say.mail	The mail server did not take the letter: {why}
+code.row	row
+code.keep	keep
+code.try	try
+say.row	That change is not allowed: {why}
+say.keep	The change could not be kept, as the server has no folder of its own rows (serve.tsv's over) or it could not be written. {why}
+say.try	The new mail server did not take Phione: {why}
+log.change	The mail server is now {host}:{port}.
+use	phione [--serve] | phione --check | phione --mail <address>
+log.check	The mail server {host}:{port} takes Phione.
+log.open	Phione listens on {at}
+log.nokey	No key is set ({name}), so every request is refused.
+log.sent	A letter went to someone at {place}.
+log.failed	A letter to someone at {place} failed: {why}
+try.subject	Phione can send mail
+try.text	Hi,\n\nThis letter came from Phione through {host}, from {from}.\nIf you can read it, codes and resets will reach people too.\n\nPhione

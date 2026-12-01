@@ -1,0 +1,14 @@
+# Where Phione listens. It stands beside Phiora on the server (puikit:
+# app/docker-compose.yml, the service `phione`), sharing its network, so
+# only this machine reaches it: nothing here is opened to the outside.
+# `key` names the system's setting that holds the word every caller must
+# send (Authorization: Bearer <word>); with no word set, nobody is
+# answered. `most` is the most bytes a request may carry.
+host	127.0.0.1
+port	4320
+key	PHIONE_KEY
+most	65536
+# Where a server's own rows stand: a folder whose files of the same names
+# go before these (one row given twice keeps the first), so a server is
+# set up without building Phione again.
+over	PHIONE_DATA

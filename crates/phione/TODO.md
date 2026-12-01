@@ -1,0 +1,27 @@
+# Phione - to do
+
+## mail (built)
+
+- [x] Letters from Phiora's mail webhook, with the shared word (`serve.rs`)
+- [x] SMTP to GoDaddy over TLS (465) or STARTTLS (587), signing in by PLAIN or LOGIN (`smtp.rs`)
+- [x] Letters that cannot add a header or a second address; words in base64 (`letter.rs`)
+- [x] Every setting a table, a server's own rows before them (`set.rs`, `PHIONE_DATA`)
+- [x] `phione --mail <address>` to try the mail server; `phione --check` to try it with no letter
+- [x] The mail server changed while it runs, within `data/change.tsv`, tried before kept (`change.rs`)
+- [x] TLS with GoDaddy checked from this machine (hello and goodbye; sign-in needs the password, on the server)
+- [ ] On the server: the image, `PHI_MAIL_KEY`, `PHIONE_ADMIN_KEY`, `PHIONE_MAIL_PASS` in `.env`, `docker compose up -d phione`
+      (the user, or GitHub Actions once deploys run there)
+- [ ] A letter that fails is kept and tried again, not lost
+- [ ] Letters in HTML beside the text, from the same templates
+
+## shared parts
+
+- [ ] One TLS for Phione and Phiogy (`phiogy/src/net/tls.rs`): one module both use
+- [x] `PTable` in a crate of its own (`phitable`), so a service reads its tables without gpui; appkit hands it on
+
+## the rest of Phi One (PLAN.md)
+
+- [ ] sign: the one sign-in and the way back to each app (Phiora's `sign.mjs` pass and take, moved here)
+- [ ] code: sign in by a code mailed, no password needed
+- [ ] crash: the apps send what broke; kept by day, read on the Access page
+- [ ] account, session, device, access, wallet, theme, experience, plan, family, storage, bill, stream, together
