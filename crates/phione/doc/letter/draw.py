@@ -48,12 +48,24 @@ def lightness(hex_):
 
 
 def shades(colour):
-    """A theme's colour as the letter's layers and inks (shade.tsv)."""
-    toward = {name: hex_ for kind, name, hex_ in rows("shade.tsv") if kind == "toward"}
-    table = [row for row in rows("shade.tsv") if row[0] != "toward"]
-    out = {name: mix(colour, toward[to], int(share)) for name, to, share in table if name != "light.at"}
-    light_at = float(next(share for name, _, share in table if name == "light.at"))
-    out["one.ink"] = out["ink"] if lightness(out["one.fill"]) > light_at else "#ffffff"
+    """A theme's colour as the letter's layers and inks (shade.tsv): softened to the base, the frame from it, and each
+    layer inside the one round it with an overlay of white light, worked out as plain colours."""
+    table = list(rows("shade.tsv"))
+    pick = lambda kind: {row[1]: row[2:] for row in table if row[0] == kind}
+    toward, frame, light, ink = pick("toward"), pick("frame"), pick("light"), pick("ink")
+    (soft_to, (soft_share,)), = pick("base").items()
+    base = mix(colour, toward[soft_to][0], int(soft_share))
+    out = {f"one.{end}": mix(base, toward["black"][0], int(share[0])) for end, share in frame.items()}
+    fade = int(light["fade"][0]) / 100
+    under = out["one.fill"]
+    for layer in ("two", "three", "four"):
+        glow = int(light[layer][0])
+        out[f"{layer}.from"] = mix(under, toward["white"][0], 100 - glow)
+        out[f"{layer}.to"] = mix(under, toward["white"][0], round(100 - glow * fade))
+        out[f"{layer}.fill"] = mix(under, toward["white"][0], round(100 - glow * (1 + fade) / 2))
+        under = out[f"{layer}.fill"]
+    out.update({name: mix(base, toward[to][0], int(share)) for name, (to, share) in ink.items()})
+    out["one.ink"] = out["ink"] if lightness(out["one.fill"]) > float(pick("turn")["light.at"][0]) else "#ffffff"
     return out
 
 
