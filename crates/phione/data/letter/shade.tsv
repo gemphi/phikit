@@ -1,0 +1,35 @@
+# How a theme's one colour becomes a letter's four layers of light (and its words' inks): every value is the theme's
+# colour mixed toward black, white, grey or mist, keeping `share` percent of the colour, as CSS color-mix does. Never
+# another colour: only shades of the one the theme chose (the user, 2026-12-01).
+# name	toward	share
+# What the colour is mixed toward (name, toward, the colour itself).
+toward	black	#000000
+toward	white	#ffffff
+toward	grey	#5a5f6b
+toward	mist	#9aa0ad
+# 1. the frame, deep to the colour itself, where the mark sits
+one.from	black	34
+one.to	black	68
+one.fill	black	86
+# 2. the first rim, the colour lightened a little to the colour
+two.from	white	72
+two.to	white	100
+two.fill	white	86
+# 3. the second rim, lighter again
+three.from	white	40
+three.to	white	64
+three.fill	white	52
+# 4. the core, near white, where the words are
+four.from	white	0
+four.to	white	7
+four.fill	white	3
+# the words in the core, the code's name, the page round the box and the line under it
+ink	black	32
+soft	grey	30
+code.label	black	62
+page	white	8
+page.dark	black	10
+under	grey	26
+under.dark	mist	24
+# Where words on the frame and on a button turn from white to the deep ink: the frame's lightness (0 to 1) above this.
+light.at	frame	0.62

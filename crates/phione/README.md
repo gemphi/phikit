@@ -225,13 +225,21 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 
 ## The letters
 
-Every letter Phione sends will be a box of four layers of the app's own light, one inside the other as a lamp's lens
-is: the deep frame with the app's mark, two rims each lighter than the one round it, and the core, near white, where
-the words are. It reads like a sign-in letter people know: a title, "Hello,", why it came, the code in the middle with
-its name above it and how long it lasts below, and what to do if it was not you. The frame is
-`data/letter/letter.html`, the middle a part of `data/letter/part.tsv`, the words `data/letter/word.tsv` and each app's
-light `data/letter/brand.tsv`; `python doc/letter/draw.py` writes them out to look at. *Planned: today the letters go
-out as words alone (`data/code.tsv`), opening with Hello.*
+The house sends eight letters, every one in the same box: the sign-in code, confirm your address, a new password,
+password changed, an invitation to join, you are in, a work machine's code, and Phione's own letter to see mail arrive
+(password changed and the invitation are planned; the others are sent today, as words alone).
+
+Every letter is a box of four layers of light, one inside the other as a lamp's lens is: the deep frame with the app's
+mark, two rims each lighter than the one round it, and the core, near white, where the words are. It reads like a
+sign-in letter people know: a title, "Hello,", why it came, the code in the middle with its name above it and how long
+it lasts below (or one button), and what to do if it was not you.
+
+A letter wears a theme from the drawer, the app's own unless it names another, and its four layers are shades of that
+theme's one colour only, never another colour. The frame is `data/letter/letter.html`, the middle a part of
+`part.tsv`, the words `word.tsv`, who it is from `brand.tsv`, the themes `theme.tsv` (written from phi-kit's
+`theme.json` by `doc/letter/theme.py`) and how a colour becomes the layers `shade.tsv`. `python doc/letter/draw.py
+phiogy all <folder>` writes every letter in every theme to look at. *Planned: Phione sends them; today the letters go
+out as words alone, opening with Hello.*
 
 ## What is left, in order
 
