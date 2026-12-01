@@ -6,6 +6,7 @@ The words and the look are data; this only lays them out, top to bottom, in a
 window, a phone, a page with its address, or a letter.
 """
 
+import re
 from html import escape
 from pathlib import Path
 
@@ -22,6 +23,10 @@ def rows(name):
 LOOK = {row[0]: row[1] for row in rows("look.tsv")}
 W, H, PAD = int(LOOK["wide"]), int(LOOK["tall"]), int(LOOK["pad"])
 SIZE = {key[5:]: int(value) for key, value in LOOK.items() if key.startswith("size.")}
+MARK_SVG = (HERE / LOOK["mark"]).read_text(encoding="utf-8")
+MARK = (re.search(r'viewBox="([^"]+)"', MARK_SVG).group(1), re.search(r' d="([^"]+)"', MARK_SVG).group(1))
+BAND = (f'<defs><linearGradient id="band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{LOOK["band.from"]}"/>'
+        f'<stop offset="0.32" stop-color="{LOOK["band.mid"]}"/><stop offset="0.64" stop-color="{LOOK["band.to"]}"/></linearGradient></defs>')
 
 
 def wrap(words, size, room):
@@ -95,6 +100,21 @@ class Sheet:
             self.put(f'<text x="{x + cell / 2}" y="{self.y + 36}" font-size="{SIZE["code"]}" fill="{LOOK["ink"]}" text-anchor="middle">{digit}</text>')
         self.y += 68
 
+    def band(self, name):
+        """A letter's head: the app's blues side to side, its mark and its name."""
+        tall = 56
+        self.put(f'<rect x="{PAD}" y="{self.y}" width="{W - 2 * PAD}" height="{tall}" rx="12" fill="url(#band)"/>')
+        self.put(f'<svg x="{PAD + 14}" y="{self.y + 12}" width="32" height="32" viewBox="{MARK[0]}"><path fill-rule="evenodd" d="{MARK[1]}" fill="{LOOK["band.ink"]}"/></svg>')
+        self.put(f'<text x="{PAD + 54}" y="{self.y + 35}" font-size="{SIZE["head"]}" fill="{LOOK["band.ink"]}">{escape(name or LOOK["mark.name"])}</text>')
+        self.y += tall + 16
+
+    def well(self, digits):
+        """A letter's code: large, in threes, in its well."""
+        shown = " ".join(digits[at:at + 3] for at in range(0, len(digits), 3))
+        self.box(PAD, self.y, W - 2 * PAD, 64, "well", "well", 12)
+        self.put(f'<text x="{W / 2}" y="{self.y + 43}" font-size="{SIZE["code"] + 6}" fill="{LOOK["ink"]}" text-anchor="middle">{escape(shown)}</text>')
+        self.y += 78
+
     def row(self, text, action):
         self.box(PAD, self.y, W - 2 * PAD, 48, "face")
         for at, line in enumerate(wrap(text, SIZE["text"], W - 2 * PAD - 110)[:2]):
@@ -149,6 +169,10 @@ class Sheet:
                 self.field(text, more, tall=88)
             case "code":
                 self.code(text)
+            case "band":
+                self.band(text)
+            case "well":
+                self.well(text)
             case "button" | "plain":
                 self.button(text, kind == "button")
             case "row":
@@ -207,7 +231,7 @@ def draw():
         body = "\n".join([s.replace("{tall}", str(tall - 1)) for s in shapes] + sheet.shapes)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{tall}" viewBox="0 0 {W} {tall}" '
                f'font-family="{escape(LOOK["font"])}" font-weight="300">\n'
-               f'<rect width="{W}" height="{tall}" fill="{LOOK["ground"]}"/>\n{body}\n</svg>\n')
+               f'{BAND}\n<rect width="{W}" height="{tall}" fill="{LOOK["ground"]}"/>\n{body}\n</svg>\n')
         (HERE / f"{name}.svg").write_text(svg, encoding="utf-8")
     print(f"{len(order)} screens drawn in {HERE}")
 

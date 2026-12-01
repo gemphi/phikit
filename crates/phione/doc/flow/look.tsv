@@ -16,6 +16,15 @@ field	#f5f8fd
 good	#1f8a5b
 bad	#c2413a
 bar	#dfe8f6
+# A letter: its band runs side to side in Phiogy's own blues (appkit asset/look.tsv), the light gone by 64%;
+# the mark is Phiogy's icon, read from its svg; the code sits in a well.
+band.from	#284ea8
+band.mid	#104587
+band.to	#186085
+band.ink	#f1f2f4
+well	#eaf0fa
+mark	../../../appkit/app/phiogy/asset/icon/phiogy.svg
+mark.name	phiogy
 # Sizes of type, in pixels.
 size.head	22
 size.text	14

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="458" viewBox="0 0 360 458" font-family="&#x27;Phi-Pill Open Light&#x27;, &#x27;Phi-Pill Open&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif" font-weight="300">
+<defs><linearGradient id="band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#284ea8"/><stop offset="0.32" stop-color="#104587"/><stop offset="0.64" stop-color="#186085"/></linearGradient></defs>
+<rect width="360" height="458" fill="#eef3fb"/>
+<rect x="0.5" y="0.5" width="359" height="457" rx="18" fill="#ffffff" stroke="#c9d6ea"/>
+<path d="M0.5 18.5a18 18 0 0 1 18-18h323a18 18 0 0 1 18 18v26h-359z" fill="#dfe8f6"/>
+<text x="24" y="27" font-size="12" fill="#5b6b86">Inbox</text>
+<text x="24" y="68" font-size="12" fill="#5b6b86">From</text>
+<text x="88" y="70" font-size="13" fill="#14203a">Phiogy &lt;hello@phiogy.com&gt;</text>
+<text x="24" y="94" font-size="12" fill="#5b6b86">To</text>
+<text x="88" y="96" font-size="13" fill="#14203a">noor.hale@example.com</text>
+<text x="24" y="120" font-size="12" fill="#5b6b86">Subject</text>
+<text x="88" y="122" font-size="13" fill="#14203a">Reset your Phiogy password</text>
+<line x1="24" y1="134" x2="336" y2="134" stroke="#c9d6ea"/>
+<rect x="24" y="148" width="312" height="56" rx="12" fill="url(#band)"/>
+<svg x="38" y="160" width="32" height="32" viewBox="-112.95 -53.82 672.8 672.8"><path fill-rule="evenodd" d="M0 89.04A89.04 89.04 0 0 1 89.04 0L226.42 0A220.48 220.48 0 0 1 446.9 220.48L446.9 355.08A139.92 139.92 0 0 1 306.98 495L244.95 495A63.25 63.25 0 0 0 181.7 558.25L181.7 565.15L98.9 565.15A98.9 98.9 0 0 1 0 466.25ZM92 152.95A46 46 0 0 1 138 106.95L193.2 106.95L193.2 382.7A46 46 0 0 1 147.2 428.7L92 428.7ZM241.65 173.43A33.35 33.35 0 0 1 275 140.08L275.77 140.08A33.35 33.35 0 0 1 309.12 173.43L309.12 267.61A33.35 33.35 0 0 1 275.77 300.96L275 300.96A33.35 33.35 0 0 1 241.65 267.61Z" fill="#f1f2f4"/></svg>
+<text x="78" y="183" font-size="22" fill="#f1f2f4">phiogy</text>
+<text x="24" y="252" font-size="22" fill="#14203a">A new password</text>
+<text x="24" y="280" font-size="14" fill="#14203a">Hi Noor, someone asked to reset the</text>
+<text x="24" y="298" font-size="14" fill="#14203a">password for your Phiogy account.</text>
+<rect x="24" y="308" width="312" height="46" rx="23" fill="#2f6fe4" stroke="#2f6fe4"/>
+<text x="180.0" y="337" font-size="15" fill="#ffffff" text-anchor="middle">Choose a new password</text>
+<text x="24" y="382" font-size="12" fill="#5b6b86">The link works once and runs out in 30 minutes.</text>
+<text x="24" y="408" font-size="12" fill="#5b6b86">If it wasn&#x27;t you, leave this letter - your</text>
+<text x="24" y="424" font-size="12" fill="#5b6b86">password stays the same.</text>
+</svg>

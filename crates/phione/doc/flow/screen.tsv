@@ -7,7 +7,8 @@
 # field (label, value; a value of ~ is a hint), paste (a field with Paste),
 # secret (a password, drawn as marks), area (a box of words), code (digits),
 # button, plain, link, row (words, an action), note, good, bad, line, tabs
-# (names by |, the first is open), from, to, subject (a letter's lines).
+# (names by |, the first is open), from, to, subject (a letter's lines), band (a
+# letter's head: the app's blues, its mark and name), well (a letter's code).
 
 01-app-gate	frame	window	Phiogy
 01-app-gate	head	Sign in to Phiogy
@@ -37,11 +38,12 @@
 04-mail-code	to	To	noor.hale@example.com
 04-mail-code	subject	Subject	Your Phiogy code: 482913
 04-mail-code	line
-04-mail-code	text	Hi Noor,
-04-mail-code	text	Your code to sign in to Phiogy is:
-04-mail-code	code	482913
-04-mail-code	text	It works once and runs out in 10 minutes. If it was not you, nothing happens: nobody gets in without the code.
-04-mail-code	note	Sent by Phione through the house mailbox.
+04-mail-code	band
+04-mail-code	head	Your code
+04-mail-code	text	Enter this code in Phiogy to sign in.
+04-mail-code	well	482913
+04-mail-code	note	It works once and runs out in 10 minutes.
+04-mail-code	note	If it wasn't you, nothing happens - nobody gets in without the code.
 
 05-one-new	frame	page	one.phiogy.com/sign/new
 05-one-new	head	Welcome
@@ -66,6 +68,18 @@
 07-one-forgot	button	Email me a link
 07-one-forgot	good	If that account has an address, a link is on its way.
 07-one-forgot	note	We say the same whether or not the account exists, so nobody can test addresses here.
+
+07-mail-reset	frame	mail	Inbox
+07-mail-reset	from	From	Phiogy <hello@phiogy.com>
+07-mail-reset	to	To	noor.hale@example.com
+07-mail-reset	subject	Subject	Reset your Phiogy password
+07-mail-reset	line
+07-mail-reset	band
+07-mail-reset	head	A new password
+07-mail-reset	text	Hi Noor, someone asked to reset the password for your Phiogy account.
+07-mail-reset	button	Choose a new password
+07-mail-reset	note	The link works once and runs out in 30 minutes.
+07-mail-reset	note	If it wasn't you, leave this letter - your password stays the same.
 
 08-one-reset	frame	page	one.phiogy.com/sign/reset
 08-one-reset	head	Choose a new password
@@ -99,9 +113,10 @@
 11-mail-in	to	To	noor.hale@example.com
 11-mail-in	subject	Subject	You are in: Phiogy for Windows
 11-mail-in	line
-11-mail-in	text	Hello Noor,
-11-mail-in	text	An administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows:
-11-mail-in	link	phiogy.com/download
+11-mail-in	band
+11-mail-in	head	You are in
+11-mail-in	text	Hi Noor, an administrator of Phiegg has let you in. Sign in on phiogy.com to download Phiogy for Windows.
+11-mail-in	button	Download Phiogy
 11-mail-in	note	The download opens only while you are signed in.
 
 12-one-back	frame	page	one.phiogy.com/sign/back

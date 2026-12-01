@@ -205,21 +205,23 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 | ![01](doc/flow/01-app-gate.svg) | ![02](doc/flow/02-one-start.svg) |
 | **01 The app asks for the sign-in.** The window is covered until someone signs in. *Half: Phiogy asks for the email and the code itself, not on a Phione page yet.* | **02 Phione: email or handle.** One field, with Paste beside it, and a code by default. *Half: built in Phiogy's window and the web's account window; the Paste button and the Phione page are to come.* |
 | ![03](doc/flow/03-one-code.svg) | ![04](doc/flow/04-mail-code.svg) |
-| **03 Check your mail.** Six boxes, pasting allowed, another code after 45 seconds. *Half: one field for the code, with Send another.* | **04 The letter with the code.** From hello@phiogy.com, sent by Phione. *Built.* |
+| **03 Check your mail.** Six boxes, pasting allowed, another code after 45 seconds. *Half: one field for the code, with Send another.* | **04 The letter with the code.** From hello@phiogy.com, sent by Phione: Phiogy's band and mark, the code in its well. *Built as plain words; the look is planned.* |
 | ![05](doc/flow/05-one-new.svg) | ![06](doc/flow/06-one-password.svg) |
 | **05 Welcome.** Only the first time: a name, and a handle suggested from the email. *Half: the account is made with both from the email; changing them here is to come.* | **06 With a password.** Email or handle and the password. *Built (the web's account window).* |
-| ![07](doc/flow/07-one-forgot.svg) | ![08](doc/flow/08-one-reset.svg) |
-| **07 Forgot your password.** The same answer whether or not the account exists. *Built.* | **08 A new password.** It signs out every other place. *Built.* |
-| ![09](doc/flow/09-one-ask.svg) | ![10](doc/flow/10-admin-access.svg) |
-| **09 Ask to join.** For a person not yet in; an invitation lets them in at once. *Built (phiogy.com/download).* | **10 Access (administrator).** Requests, decisions, invitations. *Built.* |
-| ![11](doc/flow/11-mail-in.svg) | ![12](doc/flow/12-one-back.svg) |
-| **11 The letter: you are in.** *Built; it reaches the inbox once Phione runs on the server.* | **12 Taking you back.** A pass that works once, for two minutes. *Built on the web, planned for the window and the phone.* |
-| ![13](doc/flow/13-app-in.svg) | ![14](doc/flow/14-one-account.svg) |
-| **13 The app, signed in.** Work sync the first time. *Built.* | **14 Your account.** Every place signed in; sign out one or all the others. *Built on the web.* |
-| ![15](doc/flow/15-app-crash.svg) | ![16](doc/flow/16-admin-crash.svg) |
-| **15 Closed by itself.** The next time it opens, the app says a report was sent. *Half: the report is sent; the notice is planned.* | **16 Crashes (administrator).** By day and by app, with the last steps. *Half: kept and read by day; the page is planned.* |
-| ![17](doc/flow/17-admin-mail.svg) | ![18](doc/flow/18-one-out.svg) |
-| **17 Mail (administrator).** The mail server, changed within limits, tried before it is kept. *Half: the route is built, the page is planned.* | **18 Sign out.** *Built.* |
+| ![07](doc/flow/07-one-forgot.svg) | ![07](doc/flow/07-mail-reset.svg) |
+| **07 Forgot your password.** The same answer whether or not the account exists. *Built.* | **07 The letter with the link.** From hello@phiogy.com, in Phiogy's look like every letter. *Built; the look is planned (the letters go out as plain words today).* |
+| ![08](doc/flow/08-one-reset.svg) | ![09](doc/flow/09-one-ask.svg) |
+| **08 A new password.** It signs out every other place. *Built.* | **09 Ask to join.** For a person not yet in; an invitation lets them in at once. *Built (phiogy.com/download).* |
+| ![10](doc/flow/10-admin-access.svg) | ![11](doc/flow/11-mail-in.svg) |
+| **10 Access (administrator).** Requests, decisions, invitations. *Built.* | **11 The letter: you are in.** In the same look, one button. *Built as plain words; the look is planned.* |
+| ![12](doc/flow/12-one-back.svg) | ![13](doc/flow/13-app-in.svg) |
+| **12 Taking you back.** A pass that works once, for two minutes. *Built on the web, planned for the window and the phone.* | **13 The app, signed in.** Work sync the first time. *Built.* |
+| ![14](doc/flow/14-one-account.svg) | ![15](doc/flow/15-app-crash.svg) |
+| **14 Your account.** Every place signed in; sign out one or all the others. *Built on the web.* | **15 Closed by itself.** The next time it opens, the app says a report was sent. *Half: the report is sent; the notice is planned.* |
+| ![16](doc/flow/16-admin-crash.svg) | ![17](doc/flow/17-admin-mail.svg) |
+| **16 Crashes (administrator).** By day and by app, with the last steps. *Half: kept and read by day; the page is planned.* | **17 Mail (administrator).** The mail server, changed within limits, tried before it is kept. *Half: the route is built, the page is planned.* |
+| ![18](doc/flow/18-one-out.svg) |  |
+| **18 Sign out.** *Built.* |  |
 
 ## What is left, in order
 
