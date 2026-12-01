@@ -1,0 +1,106 @@
+# The second generation of the jewellery built in code (script/character/jewel.py), from the
+# technical accessories sketch sheet and the runway photographs the user sent on 1 December
+# 2026. A generation is added, never replaced: jewel.tsv's 64 pieces stand exactly as they
+# were, and these stand beside them, so whether the newer ones are better is a thing you can
+# see. Their parts are named `jewel-v2-<name>`; the first generation's keep `jewel-<name>`.
+#
+# What the sheet draws, and what is built for it here:
+#   - the big graduated bead necklace with a toggle clasp at the front -> `clasp`;
+#   - the double-tiered beaded neckpiece -> `graduated` in two `layers`;
+#   - the long layered sautoirs of the blue runway photograph (pearls at several lengths, and
+#     a strand of cushion stones in metal rims among them) -> low `front`, `reach` set so the
+#     rays find the chest and not the arm;
+#   - the metallic-finish stacked bracelet -> `beads` in three `rows`;
+#   - the structured camellia brooch with its tiered chain cascade -> `camellia`;
+#   - the elongated drop chain cascade -> `cascade`.
+# The cuts are gem.py's, the ten new ones among them (marquise, trilliant, heart, briolette,
+# princess, baguette, tapered-baguette, octagon, antique-cushion).
+#
+# Measures are as jewel.tsv's, with these added:
+#   `reach` how far out a necklace's rays start, so a long one looks only as far as the torso
+#   (0.25 unless given; a piece that names it also has the arm's reading thrown out);
+#   `clasp` the width of the toggle clasp at the front, a ring with a bar through it;
+#   `facet` how finely a round bead is cut (1 coarse), where it is not a smooth bead;
+#   for a `brooch`: `at` the height it is pinned at (z), `side` how far from the middle,
+#   `flower` how wide a camellia is, with `rings` of `petals`, `flower_look` and `heart_look`;
+#   `cascade` the longest chain hanging under it, `fall` how many, `spread` how far across,
+#   `bead_r` and `bead_look` the beads strung down them.
+# Lengths in metres; the head is about 22 cm, crown to chin.
+#
+# jewel	name	kind	style	measures
+#
+# --- The sketch sheet's necklaces ---
+jewel	clasp-ball-necklace	necklace	graduated	front=1.462 back=1.500 small=0.0048 large=0.0105 look=pearl other=pave metal=silver gap=0.0014 space=0.0005 clasp=0.011
+jewel	tiered-bead-neckpiece	necklace	graduated	front=1.468 back=1.502 small=0.0040 large=0.0082 look=pearl metal=silver gap=0.0012 space=0.0004 layers=2 layer_drop=0.013
+jewel	tiered-pave-neckpiece	necklace	graduated	front=1.466 back=1.502 small=0.0038 large=0.0078 look=pave level=2 metal=silver gap=0.0012 space=0.0004 layers=2 layer_drop=0.013
+#
+# --- The blue runway photograph: long layered sautoirs ---
+jewel	sautoir-pearl-long	necklace	beads	front=1.330 back=1.498 reach=0.16 r=0.0042 look=pearl metal=silver gap=0.0020 space=0.0005 wire=0.0004
+jewel	sautoir-pearl-double	necklace	beads	front=1.362 back=1.500 reach=0.16 r=0.0038 look=pearl metal=silver gap=0.0020 space=0.0005 wire=0.0004 layers=2 layer_drop=0.030
+jewel	sautoir-sapphire-cushion	necklace	stones	front=1.352 back=1.498 reach=0.16 r=0.0048 shape=antique-cushion look=sapphire other=steel metal=silver gap=0.0022 space=0.0010 wire=0.0004
+jewel	sautoir-cushion-pearl	necklace	stones	front=1.368 back=1.500 reach=0.16 r=0.0044 shape=antique-cushion look=sapphire other=pearl other_shape=round metal=silver gap=0.0022 space=0.0010 wire=0.0004
+jewel	sautoir-steel-pearl	necklace	beads	front=1.344 back=1.498 reach=0.16 r=0.0040 look=steel other=pearl metal=silver gap=0.0020 space=0.0005 wire=0.0004
+jewel	sautoir-jet-long	necklace	beads	front=1.336 back=1.498 reach=0.16 r=0.0040 look=jet facet=1 metal=silver gap=0.0020 space=0.0005 wire=0.0004
+jewel	sautoir-gold-chain-long	necklace	chain	front=1.340 back=1.498 reach=0.16 link=0.010 wide=0.0068 wire=0.0010 metal=gold gap=0.0020
+jewel	sautoir-pave-chain-long	necklace	chain	front=1.348 back=1.498 reach=0.16 link=0.011 wide=0.0074 wire=0.0011 metal=silver other=pave r=0.0040 every=3 level=2 gap=0.0020
+#
+# --- New cuts worn as rivieras and collars ---
+jewel	marquise-riviera	necklace	stones	front=1.468 back=1.500 r=0.0030 tall=2.0 shape=marquise look=crystal metal=silver gap=0.0015 space=0.0007
+jewel	baguette-riviera	necklace	stones	front=1.468 back=1.500 r=0.0026 tall=2.4 shape=baguette look=crystal metal=silver gap=0.0015 space=0.0006
+jewel	princess-riviera	necklace	stones	front=1.468 back=1.500 r=0.0030 shape=princess look=crystal other=sapphire metal=silver gap=0.0015 space=0.0006
+jewel	octagon-collar	necklace	stones	front=1.462 back=1.500 r=0.0038 shape=octagon look=steel other=crystal metal=silver gap=0.0015 space=0.0008
+jewel	trilliant-collar	necklace	stones	front=1.462 back=1.500 r=0.0036 shape=trilliant look=crystal metal=silver gap=0.0015 space=0.0008
+jewel	heart-pendant-collar	necklace	stones	front=1.462 back=1.500 r=0.0032 shape=round look=crystal metal=silver gap=0.0015 space=0.0008 pendant=0.018 pendant_shape=round drop=0.020 drop_look=ruby drop_shape=heart
+jewel	briolette-pendant-collar	necklace	stones	front=1.460 back=1.500 r=0.0032 shape=round look=crystal metal=silver gap=0.0015 space=0.0008 pendant=0.017 drop=0.026 drop_look=emerald drop_shape=briolette
+#
+# --- The sketch sheet's stacked bracelets, and the glove's beaded trim ---
+jewel	stacked-ball-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0040 look=silver rows=3 row_gap=0.0084 space=0.0004
+jewel	stacked-gold-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0040 look=gold rows=3 row_gap=0.0084 space=0.0004
+jewel	stacked-pearl-bracelet	bracelet	beads	at=0.86 gap=0.0025 r=0.0038 look=pearl rows=4 row_gap=0.0078 space=0.0004
+jewel	glove-bead-trim	bracelet	beads	at=0.30 gap=0.0022 r=0.0032 look=pearl rows=3 row_gap=0.0066 space=0.0004
+jewel	glove-pave-cuff	bracelet	beads	at=0.30 gap=0.0022 r=0.0036 look=pave level=2 rows=3 row_gap=0.0074 space=0.0004
+jewel	marquise-tennis	bracelet	stones	at=0.86 gap=0.0025 r=0.0022 tall=2.0 shape=marquise look=crystal metal=silver space=0.0005
+jewel	baguette-cuff	bracelet	stones	at=0.86 gap=0.0025 r=0.0024 tall=2.4 shape=baguette look=crystal metal=silver rows=2 row_gap=0.0075 space=0.0006
+jewel	octagon-cuff	bracelet	stones	at=0.86 gap=0.0025 r=0.0038 shape=octagon look=steel other=crystal metal=silver rows=2 row_gap=0.0092 space=0.0008
+#
+# --- The camellia brooch, and the cascade on its own ---
+jewel	camellia-brooch	brooch	camellia	at=1.420 side=0.075 gap=0.002 flower=0.042 rings=4 petals=6 look=pearl flower_look=pearl heart_look=gold metal=silver cascade=0.052 fall=5 spread=0.016 bead_r=0.0013 bead_look=pearl wire=0.0004
+jewel	camellia-brooch-jet	brooch	camellia	at=1.420 side=0.075 gap=0.002 flower=0.040 rings=4 petals=6 look=jet flower_look=jet heart_look=silver metal=silver cascade=0.050 fall=5 spread=0.016 bead_r=0.0013 bead_look=jet wire=0.0004
+jewel	camellia-brooch-crystal	brooch	camellia	at=1.418 side=0.072 gap=0.002 flower=0.038 rings=3 petals=7 look=crystal flower_look=crystal heart_look=gold metal=silver cascade=0.044 fall=5 spread=0.015 bead_r=0.0012 bead_look=crystal wire=0.0004
+jewel	chain-cascade-brooch	brooch	cascade	at=1.432 side=0.080 gap=0.002 look=pearl metal=silver cascade=0.060 fall=7 spread=0.022 bead_r=0.0014 bead_look=pearl wire=0.0004
+#
+# Who wears which. These go to characters who wear no piece of the first generation, so the
+# two generations can be told apart at a glance, and to a few who do, where the piece is worn
+# on another part (a brooch over a choker, as the sheet pins it).
+#
+# worn	character	jewel
+worn	kiro-02	clasp-ball-necklace
+worn	kiro-04	tiered-bead-neckpiece
+worn	kiro-07	sautoir-pearl-long
+worn	kiro-08	sautoir-pearl-double
+worn	kiro-v2-02	sautoir-sapphire-cushion
+worn	kiro-v2-05	sautoir-cushion-pearl
+worn	kiro-v2-06	tiered-pave-neckpiece
+worn	kiro-v2-08	sautoir-jet-long
+worn	kiro-v3-01	marquise-riviera
+worn	kiro-v3-03	baguette-riviera
+worn	kiro-v3-04	princess-riviera
+worn	kiro-v3-06	octagon-collar
+worn	kiro-v3-07	trilliant-collar
+worn	kiro-v4-02	heart-pendant-collar
+worn	kiro-v4-03	briolette-pendant-collar
+worn	kiro-v4-04	sautoir-steel-pearl
+worn	kiro-v4-05	sautoir-gold-chain-long
+worn	kiro-v4-07	sautoir-pave-chain-long
+worn	kiro-v5-01	stacked-ball-bracelet
+worn	kiro-v5-03	stacked-gold-bracelet
+worn	kiro-v5-05	stacked-pearl-bracelet
+worn	kiro-v5-07	marquise-tennis
+worn	kiro-v6-01	baguette-cuff
+worn	kiro-v6-03	octagon-cuff
+worn	kiro-v6-05	glove-bead-trim
+worn	kiro-v6-06	glove-pave-cuff
+worn	kiro-v7-04	camellia-brooch
+worn	kiro-v7-06	camellia-brooch-jet
+worn	kiro-v7-07	camellia-brooch-crystal
+worn	kiro-v8-03	chain-cascade-brooch

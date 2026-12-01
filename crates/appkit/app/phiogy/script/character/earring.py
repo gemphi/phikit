@@ -32,7 +32,11 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
         # The runway study of 1 December 2026: deep blue glass, a ball set all over with small
         # crystals (pave), each facet catching the light, and blue-grey glass.
         'sapphire': ((0.012, 0.045, 0.42), 0.0, 0.06, 1.0),
-        'pave': ((0.92, 0.93, 0.96), 0.35, 0.14, 1.0), 'slate': ((0.18, 0.26, 0.36), 0.2, 0.08, 1.0)}
+        'pave': ((0.92, 0.93, 0.96), 0.35, 0.14, 1.0), 'slate': ((0.18, 0.26, 0.36), 0.2, 0.08, 1.0),
+        # The second generation (1 December 2026): the steel-grey pearls of the blue runway
+        # photograph, and the red and the green of the two gem charts.
+        'steel': ((0.30, 0.36, 0.44), 0.1, 0.18, 1.0),
+        'ruby': ((0.46, 0.012, 0.055), 0.0, 0.06, 1.0), 'emerald': ((0.015, 0.34, 0.20), 0.0, 0.06, 1.0)}
 
 
 def designs():

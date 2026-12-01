@@ -38,7 +38,7 @@ def read():
             rows = rows + table.rows(name)  # the 64 kiro faces, 8 a file (doc/kiro-characters.md)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     pairs, brows, lashes = earring.worn(), brow.worn('brow'), brow.worn('lash')
-    pieces, kinds = jewel.worn(), {name: kind for name, kind, _, _ in jewel.designs()}
+    pieces, kinds = jewel.worn(), {name: kind for name, kind, _, _ in jewel.generations()}
     heels = heel.worn()
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}

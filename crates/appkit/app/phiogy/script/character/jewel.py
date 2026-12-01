@@ -27,21 +27,43 @@ import hairdo
 import table
 NECK = 128
 WRIST = 96
+# Each generation of the jewellery: the table it is read from, and the prefix its parts take.
+# A generation is added, never replaced (the user, 1 December 2026): the same piece can then
+# stand in two generations at once and be pictured side by side, so whether the newer one is
+# better is a thing you can see rather than a thing you are told. The first generation takes no
+# prefix, so everything already built keeps the name it had.
+GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'))
+# The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
+# long sautoir against the chest's, so a piece's height decides which one it hangs from.
+SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')
 # The bone a piece worn on a limb lies round, its `at` along it (0 its head, 1 its tail; below
 # 0 runs on up the limb), and the mesh whose weights it takes.
 LIMB = {'bracelet': 'DEF-forearm.L.001', 'anklet': 'DEF-shin.L.001'}
-def designs():
-    """The table's pieces: name, kind (`necklace`, `bracelet` or `anklet`), style, measures."""
+def here(which):
+    """Whether a generation's table is there to be read."""
+    return (table.DATA / ('%s.tsv' % which)).exists()
+def designs(which='jewel'):
+    """One table's pieces: name, kind (`necklace`, `bracelet` or `anklet`), style, measures."""
     out = []
-    for name, kind, style, made in table.of(table.rows('jewel'), 'jewel'):
+    for name, kind, style, made in table.of(table.rows(which), 'jewel'):
         values = dict(one.split('=') for one in made.split())
         out.append((name, kind, style, {k: (float(v) if v[:1].isdigit() or v[:1] in '.-' else v) for k, v in values.items()}))
     return out
+def generations():
+    """Every generation's pieces, its prefix on each name, so the name is the part's own."""
+    out = []
+    for which, prefix in GENERATIONS:
+        if here(which):
+            out.extend((prefix + name, kind, style, m) for name, kind, style, m in designs(which))
+    return out
 def worn():
-    """Who wears which: a character's key to the pieces it wears, a list."""
+    """Who wears which, over every generation: a character's key to the pieces it wears."""
     out = {}
-    for key, name in table.of(table.rows('jewel'), 'worn'):
-        out.setdefault(key, []).append(name)
+    for which, prefix in GENERATIONS:
+        if not here(which):
+            continue
+        for key, name in table.of(table.rows(which), 'worn'):
+            out.setdefault(key, []).append(prefix + name)
     return out
 def outermost(surfaces, start, way, reach):
     """The first of the surfaces a ray meets, and how far along."""
@@ -62,29 +84,43 @@ def evened(radii, times=4):
     for _ in range(times):
         radii = [(radii[i - 1] + 2 * radii[i] + radii[(i + 1) % n]) / 4 for i in range(n)]
     return radii
+def without_arms(radii, times=1.6):
+    """A loop's radii with the far ones dropped (None). Down at the chest, where a sautoir
+    hangs, a ray out to the side meets the arm long before it leaves the body, and that one
+    reading would swing the whole string out around it; anything more than `times` the middle
+    reading is not the torso. Only a piece that names its own `reach` is read this way: round
+    the neck the front and the side differ by more than this already, with no arm in sight."""
+    seen = sorted(r for r in radii if r is not None)
+    if not seen:
+        return radii
+    middle = seen[len(seen) // 2]
+    return [None if r is not None and r > middle * times else r for r in radii]
 def neck_loop(surfaces, rig, m):
-    """A necklace's loop round the neck, front to front: points and, at each, the way out."""
-    spine = [rig.data.bones[name] for name in ('DEF-spine.004', 'DEF-spine.005')]
+    """A necklace's loop round the neck or, hanging lower, round the chest, front to front:
+    points and, at each, the way out. `reach` is how far out the rays start, so a long piece
+    looks only as far as the torso."""
+    spine = [rig.data.bones[name] for name in SPINE]
     world = rig.matrix_world
+    ends = [(world @ b.head_local, world @ b.tail_local) for b in spine]
     def axis(z):
-        for b in spine:
-            h, t = world @ b.head_local, world @ b.tail_local
+        for h, t in ends:
             if h.z <= z <= t.z:
                 return h + (t - h) * ((z - h.z) / (t.z - h.z))
-        return world @ spine[-1].tail_local
-    heights, centres, radii, ways = [], [], [], []
+        # Above the top or below the foot of the spine taken here: hold to the nearer end.
+        return ends[-1][1] if z > ends[-1][1].z else ends[0][0]
+    reach = m.get('reach', 0.25)
+    centres, radii, ways = [], [], []
     for k in range(NECK):
         a = 2 * math.pi * k / NECK
         z = m['back'] + (m['front'] - m['back']) * (1 + math.cos(a)) / 2
         c = axis(z)
         c = Vector((0.0, c.y, z))
         d = Vector((math.sin(a), -math.cos(a), 0.0))
-        found = outermost(surfaces, c + d * 0.25, -d, 0.25)
-        heights.append(z)
+        found = outermost(surfaces, c + d * reach, -d, reach)
         centres.append(c)
         ways.append(d)
-        radii.append(0.25 - found[1] if found else None)
-    radii = evened(radii)
+        radii.append(reach - found[1] if found else None)
+    radii = evened(without_arms(radii) if 'reach' in m else radii)
     return [c + d * (r + m.get('gap', 0.0015)) for c, d, r in zip(centres, ways, radii)], ways
 def limb_loop(surfaces, rig, m, kind):
     """A bracelet's or anklet's loop round the left limb: points, the way out at each, and the
@@ -232,6 +268,86 @@ def banded(piece, loop, ways, along, m):
     faces = [(i * sides + s, i * sides + (s + 1) % sides, ((i + 1) % n) * sides + (s + 1) % sides, ((i + 1) % n) * sides + s)
              for i in range(n) for s in range(sides)]
     piece.add(verts, faces, m['look'], True, anchors)
+def clasp(piece, loop, ways, m):
+    """The toggle clasp the sketch draws at a necklace's front: a ring lying against the string
+    with a bar through it, both of wire, `clasp` across."""
+    w = m['clasp']
+    metal = m.get('metal', 'silver')
+    at, out, along = loop[0], ways[0], tangent(loop, 0)
+    put = frame(at + out * (w * 0.35), out, along)
+    piece.here = at.copy()
+    ring = [(w / 2 * math.cos(2 * math.pi * k / 16), w / 2 * math.sin(2 * math.pi * k / 16), 0.0) for k in range(16)]
+    gem.tube(put, ring, w * 0.11, metal, piece.add, closed=True, sides=8)
+    # The bar, laid along the string through the ring, a little proud of it.
+    gem.tube(put, [(-w * 0.72, 0.0, w * 0.16), (w * 0.72, 0.0, w * 0.16)], w * 0.1, metal, piece.add, sides=8)
+def laid(surfaces, p, out, gap, reach=0.30):
+    """A point brought out onto whatever is outermost under it, standing `gap` proud of it. A
+    chain hanging down the chest follows a surface that curves away, so every point of it has
+    to be found, not guessed from where it started."""
+    start = p + out * reach
+    found = outermost(surfaces, start, -out, reach)
+    return start - out * (found[1] - gap) if found else p
+def cascade(piece, at, out, m, surfaces, seed=0):
+    """Chains of unequal length falling from a point, as the brooch's tiered cascade and the
+    long drop earrings do: `fall` chains, the longest `cascade`, each hung with small beads
+    (`bead_r`, `bead_look`) and spread `spread` across. Each lies on the garment under it."""
+    metal, down = m.get('metal', 'silver'), Vector((0.0, 0.0, -1.0))
+    count, longest, spread = int(m.get('fall', 5)), m['cascade'], m.get('spread', 0.012)
+    r, gap = m.get('bead_r', 0.0012), m.get('gap', 0.002)
+    across = out.cross(down).normalized()
+    # Where they all hang from: a small cap, so a cascade worn on its own is pinned to
+    # something rather than starting out of nothing.
+    piece.here = at.copy()
+    gem.ball(laid(surfaces, at, out, gap) + out * r, r * 1.6, metal, piece.add, rows=8, sides=12)
+    for k in range(count):
+        s = (k + 0.5) / count
+        # Longest in the middle, shorter to either side, as a cascade is cut.
+        length = longest * (0.45 + 0.55 * math.sin(math.pi * s))
+        head = at + across * ((s - 0.5) * spread)
+        steps = max(2, int(length / 0.004))
+        path = [laid(surfaces, head + down * (length * i / steps), out, gap) for i in range(steps + 1)]
+        piece.here = path[0].copy()
+        gem.world_tube(path, m.get('wire', 0.0004), metal, piece.add, sides=6)
+        # Beads strung down the chain, the last one at its tip, close-set as the sketch has them.
+        beads = max(1, int(length / (r * 2.8)))
+        for b in range(beads):
+            where = path[min(steps, round(steps * (b + 1) / beads))]
+            piece.here = where.copy()
+            bead(piece, where + out * r * 0.5, r, m.get('bead_look', m['look']), m, seed + k * 20 + b)
+def camellia(piece, at, out, m, surfaces):
+    """The structured camellia brooch of the sketch: rings of petals round a tight middle, the
+    outer ring widest and lying flattest, each ring turned half a petal from the last so they
+    overlap as the flower's do. A petal is a shallow pear-shaped dome lying with its point in
+    toward the middle, so the flower reads as a rosette and not as a heap."""
+    rings, petals = int(m.get('rings', 4)), int(m.get('petals', 6))
+    wide, metal = m['flower'], m.get('metal', 'silver')
+    look = m.get('flower_look', m['look'])
+    across = out.cross(Vector((0.0, 0.0, -1.0))).normalized()
+    up = across.cross(out).normalized()
+    for ring in range(rings):
+        s = ring / max(1, rings - 1)
+        # The outer ring (s = 0) is the widest and the flattest; the middle is tight and stands
+        # proud. More petals stand in the outer rings, where there is room for them.
+        count = max(3, round(petals * (1.0 - 0.35 * s)))
+        r = wide / 2 * (1.0 - 0.72 * s) * 0.72
+        pw = wide * (0.40 - 0.17 * s)
+        stand = wide * (0.03 + 0.17 * s)
+        for k in range(count):
+            a = 2 * math.pi * (k + 0.5 * ring) / count
+            radial = across * math.cos(a) + up * math.sin(a)
+            centre = at + radial * r + out * stand
+            # The petal cups a little toward the middle: its face tips out and inward.
+            face = (out * (1.6 + s) + radial * (0.9 - 0.7 * s)).normalized()
+            # `frame`'s across is the third argument, so the tangent here puts the pear's own
+            # long axis along the radius: the petal points out of the flower, not round it.
+            tangent_here = radial.cross(out).normalized()
+            piece.here = centre.copy()
+            gem.cabochon(frame(centre, face, tangent_here), 'pear-down', pw, pw * 1.3, pw * 0.16, look, piece.add)
+    piece.here = at.copy()
+    gem.ball(at + out * (wide * 0.21), wide * 0.075, m.get('heart_look', metal), piece.add)
+    if m.get('cascade'):
+        # Tucked under the petals, so the chains come out of the flower and not below it.
+        cascade(piece, at - Vector((0.0, 0.0, wide * 0.34)), out, m, surfaces, seed=11)
 def pendant(piece, loop, ways, m):
     """What hangs at a necklace's front: a cluster brooch set all over with crystals (its look
     `pendant_look`, its outline `pendant_shape`) and, under it, a cut stone (`drop_look`,
@@ -268,11 +384,31 @@ def mirrored(loop, ways, along):
     """A left limb's loop as the right's."""
     flip = lambda p: Vector((-p.x, p.y, p.z))
     return [flip(p) for p in loop], [flip(w) for w in ways], flip(along)
+def brooch_at(surfaces, rig, m):
+    """Where a brooch is pinned and the way it faces: at the height `at` and `side` from the
+    middle, lying on whatever is outermost there (the jacket, the dress or the skin), standing
+    `gap` proud of it. The front is -y, so the ray starts out in front and looks back."""
+    reach = m.get('reach', 0.30)
+    out = Vector((0.0, -1.0, 0.0))
+    start = Vector((m.get('side', 0.0), 0.0, m['at'])) + out * reach
+    found = outermost(surfaces, start, -out, reach)
+    at = start - out * (found[1] if found else reach - 0.06)
+    return at + out * m.get('gap', 0.002), out
 def made(style, kind, m, surfaces, rig, seed):
-    """One piece by its style: a necklace round the neck (in `layers` strands, each
+    """One piece by its style: a necklace round the neck or the chest (in `layers` strands, each
     `layer_drop` lower at the front than the last), a bracelet round both wrists, an anklet
-    round both ankles (in `rows` side by side, `row_gap` apart)."""
+    round both ankles (in `rows` side by side, `row_gap` apart), a brooch pinned at a point."""
     piece = Piece()
+    if kind == 'brooch':
+        at, out = brooch_at(surfaces, rig, m)
+        piece.here = at.copy()
+        if style == 'camellia':
+            camellia(piece, at, out, m, surfaces)
+        elif style == 'cascade':
+            cascade(piece, at, out, m, surfaces, seed)
+        else:
+            raise ValueError(style)
+        return piece
     if kind == 'necklace':
         loops = []
         for layer in range(int(m.get('layers', 1))):
@@ -309,6 +445,8 @@ def made(style, kind, m, surfaces, rig, seed):
                     banded(piece, these, ways, along, m)
                 case _:
                     raise ValueError(style)
+            if m.get('clasp'):
+                clasp(piece, these, ways, m)
         if kind == 'necklace' and m.get('pendant') and n == len(loops) - 1:
             pendant(piece, loop, ways, m)
     return piece
@@ -321,7 +459,7 @@ def build(scene, rig):
     material = looks()
     surfaces = hairdo.trees(hairdo.CLEAR)
     parts = []
-    for k, (name, kind, style, m) in enumerate(designs()):
+    for k, (name, kind, style, m) in enumerate(generations()):
         piece = made(style, kind, m, surfaces, rig, 3000 + 37 * k)
         used = sorted(set(piece.look))
         mesh = bpy.data.meshes.new('jewel_%s' % name.replace('-', '_'))
@@ -339,8 +477,10 @@ def build(scene, rig):
         mesh.update()
         thing = bpy.data.objects.new(mesh.name, mesh)
         scene.collection.objects.link(thing)
-        # The head's skin ends at the neck's foot; a wrist or an ankle is the body's.
-        brow.weighted(thing, piece.anchor, bpy.data.objects['skin' if kind == 'necklace' else 'body'])
+        # The head's skin ends at the neck's foot; a wrist, an ankle or a chest is the body's.
+        # A choker is the skin's; a sautoir hanging down the chest is the body's.
+        head_skin = kind == 'necklace' and min(m.get('front', 9.0), m.get('back', 9.0)) > 1.44
+        brow.weighted(thing, piece.anchor, bpy.data.objects['skin' if head_skin else 'body'])
         thing['folder'], thing['jewel'] = 'jewel', name
         parts.append({'folder': 'jewel', 'file': 'jewel-%s' % name, 'key': thing.name, 'level': '0', 'object': thing.name})
         print('jewel %-26s %-8s %7d points %7d faces' % (name, kind, len(piece.verts), len(piece.faces)))
