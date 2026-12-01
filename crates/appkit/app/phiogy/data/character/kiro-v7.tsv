@@ -1,0 +1,362 @@
+# Kiro characters 49-56 of 64, written by _temp/cast.py from named traits: each its face
+# shape, eyes, brows, nose and lips turned into the face controls, a small variation of its
+# own on top, its skin and make-up, and its hair (one of hairdo.tsv's, or the file's own).
+#
+# character	key	name	hair	after
+character	kiro-v7-01	Ji-woo	top-knot	Korean: heart, monolid, straight, button, petite; high braided top-knot
+character	kiro-v7-02	Amani	top-knot	Eritrean: long, almond, arched, straight-nose, full; top-knot braided with copper
+character	kiro-v7-03	Zola	afro	Congolese: round, wide-set, bold, broad, full; full round afro
+character	kiro-v7-04	Marisol	afro	Afro-Cuban: oval, round-eyed, arched, straight-nose, wide-mouth; dark brown afro
+character	kiro-v7-05	Ines	afro	Afro-French: heart, upturned, soft, button, bow; auburn afro
+character	kiro-v7-06	Folake	puffs	Igbo Nigerian: round, round-eyed, soft, broad, full; two afro puffs
+character	kiro-v7-07	Aaliyah	puffs	African American: heart, almond, arched, straight-nose, bow; two brown puffs
+character	kiro-v7-08	Lulu	puffs	Afro-Colombian: diamond, upturned, bold, broad, wide-mouth; two high puffs
+#
+# hat	character
+#
+# --- KIRO-V7-01: Ji-woo - Korean, heart monolid straight button petite ---
+set	kiro-v7-01	face.long	0.983
+set	kiro-v7-01	jaw.width	0.867
+set	kiro-v7-01	chin.width	0.879
+set	kiro-v7-01	chin.long	2.345
+set	kiro-v7-01	cheek.width	1.022
+set	kiro-v7-01	cheek.full	5.594
+set	kiro-v7-01	ear.close	-2.812
+set	kiro-v7-01	eye.size	0.87
+set	kiro-v7-01	lid.top	13.569
+set	kiro-v7-01	lid.low	-11.489
+set	kiro-v7-01	eye.tilt	-1.864
+set	kiro-v7-01	eye.apart	0.601
+set	kiro-v7-01	brow.high	-5.069
+set	kiro-v7-01	brow.thin	0.488
+set	kiro-v7-01	brow.tilt	-4.5
+set	kiro-v7-01	nose.width	0.786
+set	kiro-v7-01	nose.long	0.847
+set	kiro-v7-01	nose.tip	0.723
+set	kiro-v7-01	mouth.width	0.873
+set	kiro-v7-01	lip.full	1.065
+set	kiro-v7-01	lip.bow	-0.689
+set	kiro-v7-01	mouth.corner	0.38
+set	kiro-v7-01	lip.bow.peak	1.003
+set	kiro-v7-01	lip.bow.dip	0.504
+set	kiro-v7-01	lip.bow.at	8.287
+set	kiro-v7-01	lip.top.full	1.008
+set	kiro-v7-01	lip.bottom.full	1.2
+set	kiro-v7-01	eye.high	0.812
+#
+# --- KIRO-V7-02: Amani - Eritrean, long almond arched straight-nose full ---
+set	kiro-v7-02	face.long	1.071
+set	kiro-v7-02	jaw.width	0.922
+set	kiro-v7-02	chin.width	0.928
+set	kiro-v7-02	chin.long	-2.279
+set	kiro-v7-02	cheek.width	0.976
+set	kiro-v7-02	cheek.full	4.745
+set	kiro-v7-02	ear.close	-3.392
+set	kiro-v7-02	eye.size	0.928
+set	kiro-v7-02	lid.top	7.471
+set	kiro-v7-02	lid.low	-4.609
+set	kiro-v7-02	eye.tilt	-5.147
+set	kiro-v7-02	eye.apart	0.613
+set	kiro-v7-02	brow.high	-7.726
+set	kiro-v7-02	brow.thin	0.693
+set	kiro-v7-02	brow.tilt	2.246
+set	kiro-v7-02	nose.width	0.855
+set	kiro-v7-02	nose.long	0.972
+set	kiro-v7-02	nose.tip	0.833
+set	kiro-v7-02	mouth.width	0.964
+set	kiro-v7-02	lip.full	1.394
+set	kiro-v7-02	lip.bow	-0.68
+set	kiro-v7-02	mouth.corner	0.845
+set	kiro-v7-02	lip.bow.peak	1.002
+set	kiro-v7-02	lip.bow.dip	0.508
+set	kiro-v7-02	lip.bow.at	10.366
+set	kiro-v7-02	lip.top.full	1.07
+set	kiro-v7-02	lip.bottom.full	1.442
+#
+# --- KIRO-V7-03: Zola - Congolese, round wide-set bold broad full ---
+set	kiro-v7-03	face.long	0.944
+set	kiro-v7-03	jaw.width	0.965
+set	kiro-v7-03	chin.width	0.981
+set	kiro-v7-03	chin.long	1.499
+set	kiro-v7-03	cheek.width	0.984
+set	kiro-v7-03	cheek.full	6.683
+set	kiro-v7-03	ear.close	-3.286
+set	kiro-v7-03	eye.size	0.95
+set	kiro-v7-03	lid.top	6.531
+set	kiro-v7-03	lid.low	-4.009
+set	kiro-v7-03	eye.tilt	-4.357
+set	kiro-v7-03	eye.apart	1.409
+set	kiro-v7-03	brow.high	-7.178
+set	kiro-v7-03	brow.thin	0.795
+set	kiro-v7-03	brow.tilt	0.59
+set	kiro-v7-03	nose.width	1.071
+set	kiro-v7-03	nose.long	0.967
+set	kiro-v7-03	nose.tip	1.05
+set	kiro-v7-03	mouth.width	0.952
+set	kiro-v7-03	lip.full	1.387
+set	kiro-v7-03	lip.bow	0.283
+set	kiro-v7-03	mouth.corner	0.08
+set	kiro-v7-03	lip.bow.peak	1.01
+set	kiro-v7-03	lip.bow.dip	0.505
+set	kiro-v7-03	lip.bow.at	9.44
+set	kiro-v7-03	lip.top.full	1.084
+set	kiro-v7-03	lip.bottom.full	1.438
+#
+# --- KIRO-V7-04: Marisol - Afro-Cuban, oval round-eyed arched straight-nose wide-mouth ---
+set	kiro-v7-04	face.long	1.019
+set	kiro-v7-04	jaw.width	0.91
+set	kiro-v7-04	chin.width	0.951
+set	kiro-v7-04	chin.long	-1.352
+set	kiro-v7-04	cheek.width	0.979
+set	kiro-v7-04	cheek.full	5.255
+set	kiro-v7-04	ear.close	-2.802
+set	kiro-v7-04	eye.size	0.986
+set	kiro-v7-04	lid.top	4.499
+set	kiro-v7-04	lid.low	-3.394
+set	kiro-v7-04	eye.tilt	-1.615
+set	kiro-v7-04	eye.apart	0.611
+set	kiro-v7-04	brow.high	-8.132
+set	kiro-v7-04	brow.thin	0.682
+set	kiro-v7-04	brow.tilt	1.925
+set	kiro-v7-04	nose.width	0.861
+set	kiro-v7-04	nose.long	0.985
+set	kiro-v7-04	nose.tip	0.835
+set	kiro-v7-04	mouth.width	1.038
+set	kiro-v7-04	lip.full	1.165
+set	kiro-v7-04	lip.bow	-0.167
+set	kiro-v7-04	mouth.corner	1.059
+set	kiro-v7-04	lip.bow.peak	0.991
+set	kiro-v7-04	lip.bow.dip	0.512
+set	kiro-v7-04	lip.bow.at	8.27
+set	kiro-v7-04	lip.top.full	0.998
+set	kiro-v7-04	lip.bottom.full	1.206
+set	kiro-v7-04	eye.open	1.113
+#
+# --- KIRO-V7-05: Ines - Afro-French, heart upturned soft button bow ---
+set	kiro-v7-05	face.long	0.977
+set	kiro-v7-05	jaw.width	0.846
+set	kiro-v7-05	chin.width	0.881
+set	kiro-v7-05	chin.long	1.756
+set	kiro-v7-05	cheek.width	1.019
+set	kiro-v7-05	cheek.full	4.72
+set	kiro-v7-05	ear.close	-3.268
+set	kiro-v7-05	eye.size	0.947
+set	kiro-v7-05	lid.top	5.718
+set	kiro-v7-05	lid.low	-5.408
+set	kiro-v7-05	eye.tilt	-6.879
+set	kiro-v7-05	eye.apart	0.607
+set	kiro-v7-05	brow.high	-6.288
+set	kiro-v7-05	brow.thin	0.531
+set	kiro-v7-05	brow.tilt	-3.194
+set	kiro-v7-05	nose.width	0.767
+set	kiro-v7-05	nose.long	0.844
+set	kiro-v7-05	nose.tip	0.727
+set	kiro-v7-05	mouth.width	0.965
+set	kiro-v7-05	lip.full	1.138
+set	kiro-v7-05	lip.bow	-0.218
+set	kiro-v7-05	mouth.corner	0.21
+set	kiro-v7-05	lip.bow.peak	1.386
+set	kiro-v7-05	lip.bow.dip	0.913
+set	kiro-v7-05	lip.bow.at	7.346
+set	kiro-v7-05	lip.top.full	1.009
+set	kiro-v7-05	lip.bottom.full	1.186
+#
+# --- KIRO-V7-06: Folake - Igbo Nigerian, round round-eyed soft broad full ---
+set	kiro-v7-06	face.long	0.942
+set	kiro-v7-06	jaw.width	0.968
+set	kiro-v7-06	chin.width	0.976
+set	kiro-v7-06	chin.long	1.494
+set	kiro-v7-06	cheek.width	0.986
+set	kiro-v7-06	cheek.full	6.918
+set	kiro-v7-06	ear.close	-2.43
+set	kiro-v7-06	eye.size	0.994
+set	kiro-v7-06	lid.top	3.788
+set	kiro-v7-06	lid.low	-2.724
+set	kiro-v7-06	eye.tilt	-2.071
+set	kiro-v7-06	eye.apart	0.614
+set	kiro-v7-06	brow.high	-5.805
+set	kiro-v7-06	brow.thin	0.554
+set	kiro-v7-06	brow.tilt	-2.8
+set	kiro-v7-06	nose.width	1.064
+set	kiro-v7-06	nose.long	0.961
+set	kiro-v7-06	nose.tip	1.043
+set	kiro-v7-06	mouth.width	0.947
+set	kiro-v7-06	lip.full	1.404
+set	kiro-v7-06	lip.bow	-0.214
+set	kiro-v7-06	mouth.corner	0.103
+set	kiro-v7-06	lip.bow.peak	0.998
+set	kiro-v7-06	lip.bow.dip	0.506
+set	kiro-v7-06	lip.bow.at	10.04
+set	kiro-v7-06	lip.top.full	1.082
+set	kiro-v7-06	lip.bottom.full	1.446
+set	kiro-v7-06	eye.open	1.1
+#
+# --- KIRO-V7-07: Aaliyah - African American, heart almond arched straight-nose bow ---
+set	kiro-v7-07	face.long	0.983
+set	kiro-v7-07	jaw.width	0.869
+set	kiro-v7-07	chin.width	0.895
+set	kiro-v7-07	chin.long	1.986
+set	kiro-v7-07	cheek.width	1.016
+set	kiro-v7-07	cheek.full	4.942
+set	kiro-v7-07	ear.close	-2.447
+set	kiro-v7-07	eye.size	0.927
+set	kiro-v7-07	lid.top	7.045
+set	kiro-v7-07	lid.low	-5.592
+set	kiro-v7-07	eye.tilt	-5.534
+set	kiro-v7-07	eye.apart	0.612
+set	kiro-v7-07	brow.high	-8.595
+set	kiro-v7-07	brow.thin	0.69
+set	kiro-v7-07	brow.tilt	2.017
+set	kiro-v7-07	nose.width	0.864
+set	kiro-v7-07	nose.long	0.986
+set	kiro-v7-07	nose.tip	0.83
+set	kiro-v7-07	mouth.width	0.949
+set	kiro-v7-07	lip.full	1.145
+set	kiro-v7-07	lip.bow	-0.318
+set	kiro-v7-07	mouth.corner	-0.141
+set	kiro-v7-07	lip.bow.peak	1.396
+set	kiro-v7-07	lip.bow.dip	0.886
+set	kiro-v7-07	lip.bow.at	7.418
+set	kiro-v7-07	lip.top.full	0.996
+set	kiro-v7-07	lip.bottom.full	1.211
+#
+# --- KIRO-V7-08: Lulu - Afro-Colombian, diamond upturned bold broad wide-mouth ---
+set	kiro-v7-08	face.long	0.997
+set	kiro-v7-08	jaw.width	0.866
+set	kiro-v7-08	chin.width	0.896
+set	kiro-v7-08	chin.long	0.993
+set	kiro-v7-08	cheek.width	1.053
+set	kiro-v7-08	cheek.full	7.248
+set	kiro-v7-08	ear.close	-2.57
+set	kiro-v7-08	eye.size	0.955
+set	kiro-v7-08	lid.top	6.228
+set	kiro-v7-08	lid.low	-5.363
+set	kiro-v7-08	eye.tilt	-7.23
+set	kiro-v7-08	eye.apart	0.603
+set	kiro-v7-08	brow.high	-7.139
+set	kiro-v7-08	brow.thin	0.791
+set	kiro-v7-08	brow.tilt	-0.282
+set	kiro-v7-08	nose.width	1.058
+set	kiro-v7-08	nose.long	0.958
+set	kiro-v7-08	nose.tip	1.043
+set	kiro-v7-08	mouth.width	1.051
+set	kiro-v7-08	lip.full	1.156
+set	kiro-v7-08	lip.bow	-0.594
+set	kiro-v7-08	mouth.corner	0.031
+set	kiro-v7-08	lip.bow.peak	1.012
+set	kiro-v7-08	lip.bow.dip	0.487
+set	kiro-v7-08	lip.bow.at	8.931
+set	kiro-v7-08	lip.top.full	1.012
+set	kiro-v7-08	lip.bottom.full	1.196
+#
+# Colours: skin and make-up from the skin and the lips, the eyes, the hair, and the braids
+#
+# KIRO-V7-01: Ji-woo
+colour	kiro-v7-01	skin	#f0d8c4
+colour	kiro-v7-01	nose	#f0d8c4
+colour	kiro-v7-01	lip	#c87070
+colour	kiro-v7-01	shadow	#a59c94
+colour	kiro-v7-01	liner	#1d1a18
+colour	kiro-v7-01	blush	#dea99e
+colour	kiro-v7-01	contour	#c0a491
+colour	kiro-v7-01	highlight	#f4dfcc
+colour	kiro-v7-01	pearl	#de9ca5
+colour	kiro-v7-01	iris	#2a1e18
+colour	kiro-v7-01	hair	#141010
+#
+# KIRO-V7-02: Amani
+colour	kiro-v7-02	skin	#7a4c34
+colour	kiro-v7-02	nose	#7a4c34
+colour	kiro-v7-02	lip	#6a3434
+colour	kiro-v7-02	shadow	#4b3930
+colour	kiro-v7-02	liner	#110c09
+colour	kiro-v7-02	blush	#734134
+colour	kiro-v7-02	contour	#623a26
+colour	kiro-v7-02	highlight	#a27d68
+colour	kiro-v7-02	pearl	#b4818a
+colour	kiro-v7-02	iris	#1a1210
+colour	kiro-v7-02	hair	#0c0a08
+colour	kiro-v7-02	braid1	#141010
+colour	kiro-v7-02	braid2	#141010
+colour	kiro-v7-02	braid3	#8a4a28
+colour	kiro-v7-02	braid4	#141010
+colour	kiro-v7-02	braid5	#a85a30
+colour	kiro-v7-02	braid6	#141010
+#
+# KIRO-V7-03: Zola
+colour	kiro-v7-03	skin	#4a2a1c
+colour	kiro-v7-03	nose	#4a2a1c
+colour	kiro-v7-03	lip	#4a2020
+colour	kiro-v7-03	shadow	#2d201b
+colour	kiro-v7-03	liner	#0c0807
+colour	kiro-v7-03	blush	#4a261e
+colour	kiro-v7-03	contour	#3b2015
+colour	kiro-v7-03	highlight	#806557
+colour	kiro-v7-03	pearl	#a57881
+colour	kiro-v7-03	iris	#121010
+colour	kiro-v7-03	hair	#0a0808
+#
+# KIRO-V7-04: Marisol
+colour	kiro-v7-04	skin	#9a6444
+colour	kiro-v7-04	nose	#9a6444
+colour	kiro-v7-04	lip	#8a4444
+colour	kiro-v7-04	shadow	#604a3e
+colour	kiro-v7-04	liner	#140e0b
+colour	kiro-v7-04	blush	#935644
+colour	kiro-v7-04	contour	#7b4c32
+colour	kiro-v7-04	highlight	#b88e73
+colour	kiro-v7-04	pearl	#c28891
+colour	kiro-v7-04	iris	#2a1a10
+colour	kiro-v7-04	hair	#2a1a12
+#
+# KIRO-V7-05: Ines
+colour	kiro-v7-05	skin	#b07a52
+colour	kiro-v7-05	nose	#b07a52
+colour	kiro-v7-05	lip	#9a5250
+colour	kiro-v7-05	shadow	#6f594a
+colour	kiro-v7-05	liner	#17100c
+colour	kiro-v7-05	blush	#a66851
+colour	kiro-v7-05	contour	#8d5d3d
+colour	kiro-v7-05	highlight	#c89d7d
+colour	kiro-v7-05	pearl	#c98e96
+colour	kiro-v7-05	iris	#3a2a18
+colour	kiro-v7-05	hair	#6a2e1c
+#
+# KIRO-V7-06: Folake
+colour	kiro-v7-06	skin	#6a4030
+colour	kiro-v7-06	nose	#6a4030
+colour	kiro-v7-06	lip	#5a2a2a
+colour	kiro-v7-06	shadow	#42312b
+colour	kiro-v7-06	liner	#100a09
+colour	kiro-v7-06	blush	#63362d
+colour	kiro-v7-06	contour	#553124
+colour	kiro-v7-06	highlight	#977565
+colour	kiro-v7-06	pearl	#ac7c85
+colour	kiro-v7-06	iris	#1a1210
+colour	kiro-v7-06	hair	#0c0a08
+#
+# KIRO-V7-07: Aaliyah
+colour	kiro-v7-07	skin	#9a6848
+colour	kiro-v7-07	nose	#9a6848
+colour	kiro-v7-07	lip	#8a4a44
+colour	kiro-v7-07	shadow	#614d40
+colour	kiro-v7-07	liner	#140e0b
+colour	kiro-v7-07	blush	#935a46
+colour	kiro-v7-07	contour	#7b4f35
+colour	kiro-v7-07	highlight	#b89176
+colour	kiro-v7-07	pearl	#c28b91
+colour	kiro-v7-07	iris	#2a1a10
+colour	kiro-v7-07	hair	#2a1a12
+#
+# KIRO-V7-08: Lulu
+colour	kiro-v7-08	skin	#a06e4c
+colour	kiro-v7-08	nose	#a06e4c
+colour	kiro-v7-08	lip	#8a4848
+colour	kiro-v7-08	shadow	#655143
+colour	kiro-v7-08	liner	#150f0c
+colour	kiro-v7-08	blush	#965d4a
+colour	kiro-v7-08	contour	#805438
+colour	kiro-v7-08	highlight	#bc9578
+colour	kiro-v7-08	pearl	#c28a93
+colour	kiro-v7-08	iris	#2a1a10
+colour	kiro-v7-08	hair	#0e0a08

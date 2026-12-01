@@ -8,12 +8,16 @@ import gc
 import bpy
 
 import face
+import hairdo
 import hat
 import morph
 import part
 import picture
 import table
 import usd
+
+
+KIRO = ('kiro', 'kiro-v2', 'kiro-v3', 'kiro-v4', 'kiro-v5', 'kiro-v6', 'kiro-v7', 'kiro-v8')
 
 
 def read():
@@ -24,18 +28,17 @@ def read():
         rows = rows + table.rows('base')  # the 16 base faces (script/character bases)
     if (table.DATA / 'phigal.tsv').exists():
         rows = rows + table.rows('phigal')  # the 32 phigal faces (script/character phigal)
-    if (table.DATA / 'kiro.tsv').exists():
-        rows = rows + table.rows('kiro')  # the 8 kiro faces (diverse variants)
-    if (table.DATA / 'kiro-v2.tsv').exists():
-        rows = rows + table.rows('kiro-v2')  # the 8 kiro-v2 faces (more variants)
-    if (table.DATA / 'kiro-v3.tsv').exists():
-        rows = rows + table.rows('kiro-v3')  # the 8 kiro-v3 faces (edgy/short styles)
-    if (table.DATA / 'kiro-v4.tsv').exists():
-        rows = rows + table.rows('kiro-v4')  # the 8 kiro-v4 faces (global/editorial)
+    for name in KIRO:
+        if (table.DATA / ('%s.tsv' % name)).exists():
+            rows = rows + table.rows(name)  # the 64 kiro faces, 8 a file (doc/kiro-characters.md)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
+        # A braid's strands wear the hair's colour where the character names no braid colour.
+        for k in range(1, hairdo.BRAIDS + 1):
+            if 'hair' in person['colour']:
+                person['colour'].setdefault('braid%d' % k, person['colour']['hair'])
         person['hat'] = any(row[0] == person['key'] for row in table.of(rows, 'hat'))
         person['embroidery'] = [row[1:] for row in table.of(rows, 'embroidery') if row[0] == person['key']]
     pose = {control: float(value) for control, value in table.of(rows, 'pose')}
@@ -44,7 +47,9 @@ def read():
         fitted = table.rows('fit')
         for person in people:
             person['set'].update({c: float(v) for who, c, v in table.of(fitted, 'set') if who == person['key']})
-    return people, table.of(rows, 'wear'), dict(table.of(rows, 'word')), pose
+    # Every table repeats what all wear; it is worn once.
+    wear = list(dict.fromkeys(tuple(row) for row in table.of(rows, 'wear')))
+    return people, wear, dict(table.of(rows, 'word')), pose
 
 
 def meshes(parts, thing, known, deform, head, tint=None):
@@ -84,11 +89,15 @@ def facts(person, word, source, figure, count, joints, wear, height):
     return ''.join('%s\t%s\n' % line for line in lines)
 
 
-def make():
+def make(*only):
+    """Every character; or, `only` named, the characters whose keys begin with one of them
+    (`make kiro-v5-01 kiro-v6`), the files all share written as for all."""
     import shutil
     source, rig = face.opened()
     shutil.rmtree(source['work'] / 'makeup', ignore_errors=True)  # painted again on the new faces
     people, wear, word, pose = read()
+    if only:
+        people = [p for p in people if p['key'].startswith(only)]
     rig.data.pose_position = 'REST'
     deform = {b.name for b in rig.data.bones if b.use_deform}
     thing = {one['key']: bpy.data.objects[one['key']] for one in source['part']}
@@ -99,6 +108,10 @@ def make():
     morph.lash_frame(thing['lash'])
     thing['hat'] = hat.build(bpy.context.scene)
     source['part'].append({'folder': 'clothing', 'file': 'hat', 'key': 'hat', 'level': '0', 'object': 'hat'})
+    # The hair styles built in code (data/character/hairdo.tsv), each its cap and what is on it.
+    for one in hairdo.build(bpy.context.scene):
+        source['part'].append(one)
+        thing[one['key']] = bpy.data.objects[one['key']]
     # Each character's embroidery, where its sketch draws one (`embroidery` rows).
     for person in people:
         for where, count, colour in person['embroidery']:
@@ -116,7 +129,9 @@ def make():
     hair = [one for one in source['part'] if one['folder'] == 'hair']
     for person in people:
         person['moved'], person['mark'] = morph.shaped(base, person['set'])
-        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own + hair)
+        # A style built in code is keyed only on those who wear it (it is many points).
+        worn_hair = [one for one in hair if not thing[one['key']].get('hairdo') or one['file'] == person['hair']]
+        far = max(morph.keyed(thing[one['key']], person['key'], person['moved'], person['set']) for one in own + worn_hair)
         cleared = morph.clear_of_eyes(thing['skin'], [thing['eye_l'], thing['eye_r']], person['key'])
         print('%-14s %2d controls, its furthest point moved %.1f mm; %d lid points kept clear of the eyes' % (person['key'], len(person['set']), far * 1000, cleared))
     bpy.ops.wm.save_as_mainfile(filepath=str(source['work'] / 'character-set.blend'), compress=True, copy=True)
@@ -137,7 +152,7 @@ def make():
         worn(person, {one['key']: thing[one['key']] for one in own + hair})
         made = meshes(own, thing, source['look'], deform, source['head'], person['colour'])
         bytes_ = usd.parts(table.ASSET / 'head' / ('%s.usda' % person['key']), 'head', made, joint)
-        styled = meshes([one for one in hair if one['file'] == person['hair']], thing, source['look'], deform, source['head'])
+        styled = meshes([one for one in hair if one['file'] == person['hair']], thing, source['look'], deform, source['head'], person['colour'])
         usd.parts(table.ASSET / 'hair' / ('%s.usda' % person['key']), 'hair', styled, joint)
         size[('hair', person['hair'])] = (len(styled), part.triangles(styled), 0.0)
         joint, bind, rest = usd.skeleton(rig, deform, {**posed, **person['moved']})
@@ -165,6 +180,6 @@ def make():
     picture.grid_sheet([p for p in people if p['key'].startswith('ls-base-')], source['work'], 'bases.png')
     picture.grid_sheet([p for p in people if p['key'].startswith('phigal-')], source['work'], 'phigal.png', columns=8)
     picture.grid_sheet([p for p in people if p['key'].startswith('kiro-') and not p['key'].startswith('kiro-v')], source['work'], 'kiro.png', columns=4)
-    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v2-')], source['work'], 'kiro-v2.png', columns=4)
-    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v3-')], source['work'], 'kiro-v3.png', columns=4)
-    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-v4-')], source['work'], 'kiro-v4.png', columns=4)
+    for name in KIRO[1:]:
+        picture.grid_sheet([p for p in people if p['key'].startswith(name + '-')], source['work'], '%s.png' % name, columns=4)
+    picture.grid_sheet([p for p in people if p['key'].startswith('kiro-')], source['work'], 'kiro-all.png', columns=8)

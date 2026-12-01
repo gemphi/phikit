@@ -3,16 +3,15 @@
 #
 # character	key	name	hair	after
 character	kiro-v3-01	Yuki	strand	Japanese street: sharp features, asymmetric short bob, edgy undercut effect
-character	kiro-v3-02	Zuri	tail	Kenyan model: sculpted cheekbones, shaved sides with top volume
+character	kiro-v3-02	Zuri	curly-crop	Kenyan model: sculpted cheekbones, shaved sides with top volume
 character	kiro-v3-03	Maya	strand	Mexican-American: warm features, long dramatic side-swept bangs
-character	kiro-v3-04	Aisha	tail	Somali supermodel: elongated features, sleek pulled-tight bun effect
+character	kiro-v3-04	Aisha	braided-bun	Somali supermodel: elongated features, sleek pulled-tight bun effect
 character	kiro-v3-05	Saoirse	strand	Irish: pale freckled look, wild curly red waves
 character	kiro-v3-06	Lin	tail	Taiwanese: refined oval face, pin-straight long hair, minimalist
 character	kiro-v3-07	Nadia	strand	Egyptian: dramatic eyes, voluminous blowout waves
 character	kiro-v3-08	Valentina	strand	Italian: strong Roman nose, Mediterranean glamour, big loose curls
 #
 # hat	character
-hat	kiro-v3-02
 hat	kiro-v3-05
 hat	kiro-v3-08
 #

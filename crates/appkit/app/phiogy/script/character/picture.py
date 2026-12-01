@@ -74,6 +74,20 @@ def made_up(scene, person, source, skin):
     scene.display.shading.color_type = 'TEXTURE'
 
 
+def framed(show):
+    """Where the picture centres and how wide it is: the head as the file has it, made taller,
+    its foot where it was, where a style built in code (hairdo.py: a top-knot, an afro, puffs)
+    stands higher than the frame. The file's own hair is framed as it always was."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    top = CENTRE[2] + WIDE / 2
+    for name in show:
+        found = bpy.data.objects.get(name)
+        if found is not None and found.get('hairdo'):
+            top = max([top] + [(found.matrix_world @ Vector(c)).z + 0.012 for c in found.evaluated_get(graph).bound_box])
+    foot = CENTRE[2] - WIDE / 2
+    return Vector((CENTRE[0], CENTRE[1], (top + foot) / 2)), top - foot
+
+
 def take(person, source, thing, iris):
     """Picture one character's head, whole, in its own colours."""
     scene = bpy.context.scene
@@ -81,13 +95,14 @@ def take(person, source, thing, iris):
     show = shown(person, source)
     for item in scene.objects:
         item.hide_render = item.type != 'MESH' or item.name not in show
+    centre, eye.data.ortho_scale = framed(show)
     kept = worn_colour(person, source)
     made_up(scene, person, source, thing['skin'])
     folder = source['work'] / 'picture'
     folder.mkdir(parents=True, exist_ok=True)
     for name, way in VIEW:
-        eye.location = Vector(CENTRE) + Vector(way).normalized() * 10
-        eye.rotation_euler = (Vector(CENTRE) - eye.location).to_track_quat('-Z', 'Y').to_euler()
+        eye.location = centre + Vector(way).normalized() * 10
+        eye.rotation_euler = (centre - eye.location).to_track_quat('-Z', 'Y').to_euler()
         scene.render.filepath = str(folder / ('%s-%s.png' % (person['key'], name)))
         bpy.ops.render.render(write_still=True)
     for material, colour in kept:

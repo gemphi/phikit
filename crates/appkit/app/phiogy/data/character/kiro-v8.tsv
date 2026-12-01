@@ -1,0 +1,377 @@
+# Kiro characters 57-64 of 64, written by _temp/cast.py from named traits: each its face
+# shape, eyes, brows, nose and lips turned into the face controls, a small variation of its
+# own on top, its skin and make-up, and its hair (one of hairdo.tsv's, or the file's own).
+#
+# character	key	name	hair	after
+character	kiro-v8-01	Kemi	curly-crop	Jamaican: square, almond, straight, broad, full; close curly crop
+character	kiro-v8-02	Leila	curly-crop	Iranian: oval, hooded, bold, roman, bow; short dark curls
+character	kiro-v8-03	Rania	curly-crop	Lebanese: heart, round-eyed, arched, aquiline, full; chestnut curly crop
+character	kiro-v8-04	Ayaka	slick	Japanese: oval, monolid, soft, button, petite; slicked back, under the clear hat
+character	kiro-v8-05	Sofia	slick	Greek: long, almond, arched, roman, full; slicked back, dark
+character	kiro-v8-06	Malia	slick	Samoan: round, almond, bold, broad, wide-mouth; slicked back, under the clear hat
+character	kiro-v8-07	Catalina	strand	Chilean: heart, round-eyed, soft, straight-nose, bow; long loose waves
+character	kiro-v8-08	Meera	tail	Tamil: oval, almond, arched, straight-nose, full; long sleek ponytail
+#
+# hat	character
+hat	kiro-v8-04
+hat	kiro-v8-06
+hat	kiro-v8-07
+#
+# --- KIRO-V8-01: Kemi - Jamaican, square almond straight broad full ---
+set	kiro-v8-01	face.long	1.003
+set	kiro-v8-01	jaw.width	1.027
+set	kiro-v8-01	chin.width	1.017
+set	kiro-v8-01	chin.long	-1.341
+set	kiro-v8-01	cheek.width	0.984
+set	kiro-v8-01	cheek.full	4.63
+set	kiro-v8-01	ear.close	-2.644
+set	kiro-v8-01	eye.size	0.907
+set	kiro-v8-01	lid.top	7.227
+set	kiro-v8-01	lid.low	-4.458
+set	kiro-v8-01	eye.tilt	-4.944
+set	kiro-v8-01	eye.apart	0.601
+set	kiro-v8-01	brow.high	-4.577
+set	kiro-v8-01	brow.thin	0.505
+set	kiro-v8-01	brow.tilt	-4.749
+set	kiro-v8-01	nose.width	1.049
+set	kiro-v8-01	nose.long	0.95
+set	kiro-v8-01	nose.tip	1.052
+set	kiro-v8-01	mouth.width	0.955
+set	kiro-v8-01	lip.full	1.398
+set	kiro-v8-01	lip.bow	0.086
+set	kiro-v8-01	mouth.corner	0.397
+set	kiro-v8-01	lip.bow.peak	1.013
+set	kiro-v8-01	lip.bow.dip	0.497
+set	kiro-v8-01	lip.bow.at	9.522
+set	kiro-v8-01	lip.top.full	1.066
+set	kiro-v8-01	lip.bottom.full	1.449
+set	kiro-v8-01	chin.out	1.206
+#
+# --- KIRO-V8-02: Leila - Iranian, oval hooded bold roman bow ---
+set	kiro-v8-02	face.long	1.029
+set	kiro-v8-02	jaw.width	0.934
+set	kiro-v8-02	chin.width	0.938
+set	kiro-v8-02	chin.long	-0.784
+set	kiro-v8-02	cheek.width	0.989
+set	kiro-v8-02	cheek.full	4.405
+set	kiro-v8-02	ear.close	-2.586
+set	kiro-v8-02	eye.size	0.891
+set	kiro-v8-02	lid.top	9.512
+set	kiro-v8-02	lid.low	-6.28
+set	kiro-v8-02	eye.tilt	-2.434
+set	kiro-v8-02	eye.apart	0.599
+set	kiro-v8-02	brow.high	-7.579
+set	kiro-v8-02	brow.thin	0.796
+set	kiro-v8-02	brow.tilt	-0.318
+set	kiro-v8-02	nose.width	0.914
+set	kiro-v8-02	nose.long	1.048
+set	kiro-v8-02	nose.tip	0.938
+set	kiro-v8-02	mouth.width	0.964
+set	kiro-v8-02	lip.full	1.139
+set	kiro-v8-02	lip.bow	-0.34
+set	kiro-v8-02	mouth.corner	0.988
+set	kiro-v8-02	lip.bow.peak	1.404
+set	kiro-v8-02	lip.bow.dip	0.912
+set	kiro-v8-02	lip.bow.at	6.85
+set	kiro-v8-02	lip.top.full	1.015
+set	kiro-v8-02	lip.bottom.full	1.192
+set	kiro-v8-02	nose.out	2.563
+#
+# --- KIRO-V8-03: Rania - Lebanese, heart round-eyed arched aquiline full ---
+set	kiro-v8-03	face.long	0.994
+set	kiro-v8-03	jaw.width	0.85
+set	kiro-v8-03	chin.width	0.891
+set	kiro-v8-03	chin.long	1.433
+set	kiro-v8-03	cheek.width	0.997
+set	kiro-v8-03	cheek.full	5.025
+set	kiro-v8-03	ear.close	-3.121
+set	kiro-v8-03	eye.size	0.987
+set	kiro-v8-03	lid.top	4.108
+set	kiro-v8-03	lid.low	-2.961
+set	kiro-v8-03	eye.tilt	-2.237
+set	kiro-v8-03	eye.apart	0.595
+set	kiro-v8-03	brow.high	-8.215
+set	kiro-v8-03	brow.thin	0.685
+set	kiro-v8-03	brow.tilt	1.717
+set	kiro-v8-03	nose.width	0.898
+set	kiro-v8-03	nose.long	1.05
+set	kiro-v8-03	nose.tip	0.927
+set	kiro-v8-03	mouth.width	0.94
+set	kiro-v8-03	lip.full	1.392
+set	kiro-v8-03	lip.bow	0.16
+set	kiro-v8-03	mouth.corner	0.686
+set	kiro-v8-03	lip.bow.peak	0.996
+set	kiro-v8-03	lip.bow.dip	0.504
+set	kiro-v8-03	lip.bow.at	9.534
+set	kiro-v8-03	lip.top.full	1.088
+set	kiro-v8-03	lip.bottom.full	1.453
+set	kiro-v8-03	eye.open	1.105
+set	kiro-v8-03	nose.out	2.188
+#
+# --- KIRO-V8-04: Ayaka - Japanese, oval monolid soft button petite ---
+set	kiro-v8-04	face.long	1.045
+set	kiro-v8-04	jaw.width	0.92
+set	kiro-v8-04	chin.width	0.929
+set	kiro-v8-04	chin.long	-0.929
+set	kiro-v8-04	cheek.width	0.989
+set	kiro-v8-04	cheek.full	5.552
+set	kiro-v8-04	ear.close	-2.607
+set	kiro-v8-04	eye.size	0.857
+set	kiro-v8-04	lid.top	12.882
+set	kiro-v8-04	lid.low	-10.931
+set	kiro-v8-04	eye.tilt	-2.34
+set	kiro-v8-04	eye.apart	0.614
+set	kiro-v8-04	brow.high	-5.433
+set	kiro-v8-04	brow.thin	0.55
+set	kiro-v8-04	brow.tilt	-2.973
+set	kiro-v8-04	nose.width	0.77
+set	kiro-v8-04	nose.long	0.84
+set	kiro-v8-04	nose.tip	0.727
+set	kiro-v8-04	mouth.width	0.845
+set	kiro-v8-04	lip.full	1.038
+set	kiro-v8-04	lip.bow	-0.811
+set	kiro-v8-04	mouth.corner	0.448
+set	kiro-v8-04	lip.bow.peak	1.013
+set	kiro-v8-04	lip.bow.dip	0.501
+set	kiro-v8-04	lip.bow.at	8.51
+set	kiro-v8-04	lip.top.full	0.996
+set	kiro-v8-04	lip.bottom.full	1.213
+set	kiro-v8-04	eye.high	0.809
+#
+# --- KIRO-V8-05: Sofia - Greek, long almond arched roman full ---
+set	kiro-v8-05	face.long	1.062
+set	kiro-v8-05	jaw.width	0.913
+set	kiro-v8-05	chin.width	0.93
+set	kiro-v8-05	chin.long	-2.86
+set	kiro-v8-05	cheek.width	0.992
+set	kiro-v8-05	cheek.full	5.139
+set	kiro-v8-05	ear.close	-2.785
+set	kiro-v8-05	eye.size	0.933
+set	kiro-v8-05	lid.top	6.498
+set	kiro-v8-05	lid.low	-4.814
+set	kiro-v8-05	eye.tilt	-4.499
+set	kiro-v8-05	eye.apart	0.601
+set	kiro-v8-05	brow.high	-7.519
+set	kiro-v8-05	brow.thin	0.673
+set	kiro-v8-05	brow.tilt	1.792
+set	kiro-v8-05	nose.width	0.911
+set	kiro-v8-05	nose.long	1.037
+set	kiro-v8-05	nose.tip	0.953
+set	kiro-v8-05	mouth.width	0.945
+set	kiro-v8-05	lip.full	1.414
+set	kiro-v8-05	lip.bow	0.103
+set	kiro-v8-05	mouth.corner	0.296
+set	kiro-v8-05	lip.bow.peak	0.994
+set	kiro-v8-05	lip.bow.dip	0.498
+set	kiro-v8-05	lip.bow.at	9.934
+set	kiro-v8-05	lip.top.full	1.067
+set	kiro-v8-05	lip.bottom.full	1.438
+set	kiro-v8-05	nose.out	3.149
+#
+# --- KIRO-V8-06: Malia - Samoan, round almond bold broad wide-mouth ---
+set	kiro-v8-06	face.long	0.952
+set	kiro-v8-06	jaw.width	0.965
+set	kiro-v8-06	chin.width	0.971
+set	kiro-v8-06	chin.long	1.512
+set	kiro-v8-06	cheek.width	0.982
+set	kiro-v8-06	cheek.full	6.017
+set	kiro-v8-06	ear.close	-3.098
+set	kiro-v8-06	eye.size	0.927
+set	kiro-v8-06	lid.top	6.678
+set	kiro-v8-06	lid.low	-4.841
+set	kiro-v8-06	eye.tilt	-5.377
+set	kiro-v8-06	eye.apart	0.586
+set	kiro-v8-06	brow.high	-7.192
+set	kiro-v8-06	brow.thin	0.786
+set	kiro-v8-06	brow.tilt	-0.464
+set	kiro-v8-06	nose.width	1.073
+set	kiro-v8-06	nose.long	0.97
+set	kiro-v8-06	nose.tip	1.029
+set	kiro-v8-06	mouth.width	1.028
+set	kiro-v8-06	lip.full	1.145
+set	kiro-v8-06	lip.bow	0.122
+set	kiro-v8-06	mouth.corner	0.959
+set	kiro-v8-06	lip.bow.peak	1.015
+set	kiro-v8-06	lip.bow.dip	0.497
+set	kiro-v8-06	lip.bow.at	9.081
+set	kiro-v8-06	lip.top.full	1.014
+set	kiro-v8-06	lip.bottom.full	1.211
+#
+# --- KIRO-V8-07: Catalina - Chilean, heart round-eyed soft straight-nose bow ---
+set	kiro-v8-07	face.long	0.986
+set	kiro-v8-07	jaw.width	0.864
+set	kiro-v8-07	chin.width	0.895
+set	kiro-v8-07	chin.long	2.379
+set	kiro-v8-07	cheek.width	1.001
+set	kiro-v8-07	cheek.full	5.235
+set	kiro-v8-07	ear.close	-2.603
+set	kiro-v8-07	eye.size	1.012
+set	kiro-v8-07	lid.top	4.429
+set	kiro-v8-07	lid.low	-3.482
+set	kiro-v8-07	eye.tilt	-2.128
+set	kiro-v8-07	eye.apart	0.59
+set	kiro-v8-07	brow.high	-5.452
+set	kiro-v8-07	brow.thin	0.546
+set	kiro-v8-07	brow.tilt	-2.918
+set	kiro-v8-07	nose.width	0.848
+set	kiro-v8-07	nose.long	0.975
+set	kiro-v8-07	nose.tip	0.849
+set	kiro-v8-07	mouth.width	0.956
+set	kiro-v8-07	lip.full	1.149
+set	kiro-v8-07	lip.bow	-0.649
+set	kiro-v8-07	mouth.corner	-0.163
+set	kiro-v8-07	lip.bow.peak	1.386
+set	kiro-v8-07	lip.bow.dip	0.9
+set	kiro-v8-07	lip.bow.at	7.272
+set	kiro-v8-07	lip.top.full	0.993
+set	kiro-v8-07	lip.bottom.full	1.205
+set	kiro-v8-07	eye.open	1.099
+set	kiro-v8-07	hair.r.swing	3
+set	kiro-v8-07	hair.l.swing	-3
+set	kiro-v8-07	hair.r.long	1.15
+set	kiro-v8-07	hair.l.long	1.15
+set	kiro-v8-07	hair.side.long	1.2
+set	kiro-v8-07	hair.wave	6
+set	kiro-v8-07	hair.wave.freq	13
+#
+# --- KIRO-V8-08: Meera - Tamil, oval almond arched straight-nose full ---
+set	kiro-v8-08	face.long	1.022
+set	kiro-v8-08	jaw.width	0.911
+set	kiro-v8-08	chin.width	0.939
+set	kiro-v8-08	chin.long	-1.012
+set	kiro-v8-08	cheek.width	0.969
+set	kiro-v8-08	cheek.full	5.429
+set	kiro-v8-08	ear.close	-2.501
+set	kiro-v8-08	eye.size	0.909
+set	kiro-v8-08	lid.top	7.096
+set	kiro-v8-08	lid.low	-5.149
+set	kiro-v8-08	eye.tilt	-4.687
+set	kiro-v8-08	eye.apart	0.605
+set	kiro-v8-08	brow.high	-8.105
+set	kiro-v8-08	brow.thin	0.694
+set	kiro-v8-08	brow.tilt	2.004
+set	kiro-v8-08	nose.width	0.847
+set	kiro-v8-08	nose.long	0.982
+set	kiro-v8-08	nose.tip	0.852
+set	kiro-v8-08	mouth.width	0.957
+set	kiro-v8-08	lip.full	1.389
+set	kiro-v8-08	lip.bow	-0.646
+set	kiro-v8-08	mouth.corner	0.225
+set	kiro-v8-08	lip.bow.peak	1.012
+set	kiro-v8-08	lip.bow.dip	0.493
+set	kiro-v8-08	lip.bow.at	9.706
+set	kiro-v8-08	lip.top.full	1.077
+set	kiro-v8-08	lip.bottom.full	1.462
+set	kiro-v8-08	hair.r.swing	-10
+set	kiro-v8-08	hair.l.swing	-10
+set	kiro-v8-08	hair.r.long	1.2
+set	kiro-v8-08	hair.l.long	1.2
+set	kiro-v8-08	hair.side.long	1.25
+set	kiro-v8-08	hair.wave	0
+set	kiro-v8-08	hair.wave.freq	14
+#
+# Colours: skin and make-up from the skin and the lips, the eyes, the hair, and the braids
+#
+# KIRO-V8-01: Kemi
+colour	kiro-v8-01	skin	#7e4e34
+colour	kiro-v8-01	nose	#7e4e34
+colour	kiro-v8-01	lip	#6a3434
+colour	kiro-v8-01	shadow	#4e3b30
+colour	kiro-v8-01	liner	#120c09
+colour	kiro-v8-01	blush	#754234
+colour	kiro-v8-01	contour	#653b26
+colour	kiro-v8-01	highlight	#a57f68
+colour	kiro-v8-01	pearl	#b4818a
+colour	kiro-v8-01	iris	#1e1410
+colour	kiro-v8-01	hair	#0c0a08
+#
+# KIRO-V8-02: Leila
+colour	kiro-v8-02	skin	#dcb898
+colour	kiro-v8-02	nose	#dcb898
+colour	kiro-v8-02	lip	#a05858
+colour	kiro-v8-02	shadow	#938578
+colour	kiro-v8-02	liner	#1b1613
+colour	kiro-v8-02	blush	#c18d7b
+colour	kiro-v8-02	contour	#b08c70
+colour	kiro-v8-02	highlight	#e6c9ae
+colour	kiro-v8-02	pearl	#cc919a
+colour	kiro-v8-02	iris	#2a1a12
+colour	kiro-v8-02	hair	#2a1a14
+#
+# KIRO-V8-03: Rania
+colour	kiro-v8-03	skin	#e2c2a2
+colour	kiro-v8-03	nose	#e2c2a2
+colour	kiro-v8-03	lip	#a86060
+colour	kiro-v8-03	shadow	#988c7f
+colour	kiro-v8-03	liner	#1c1714
+colour	kiro-v8-03	blush	#c89684
+colour	kiro-v8-03	contour	#b59378
+colour	kiro-v8-03	highlight	#ebd0b5
+colour	kiro-v8-03	pearl	#d0959e
+colour	kiro-v8-03	iris	#4a3020
+colour	kiro-v8-03	hair	#5a3220
+#
+# KIRO-V8-04: Ayaka
+colour	kiro-v8-04	skin	#f4dcc8
+colour	kiro-v8-04	nose	#f4dcc8
+colour	kiro-v8-04	lip	#c07878
+colour	kiro-v8-04	shadow	#a89f97
+colour	kiro-v8-04	liner	#1d1a18
+colour	kiro-v8-04	blush	#ddafa4
+colour	kiro-v8-04	contour	#c3a794
+colour	kiro-v8-04	highlight	#f7e2cf
+colour	kiro-v8-04	pearl	#daa0a8
+colour	kiro-v8-04	iris	#2a1e18
+colour	kiro-v8-04	hair	#141010
+#
+# KIRO-V8-05: Sofia
+colour	kiro-v8-05	skin	#e4c4a4
+colour	kiro-v8-05	nose	#e4c4a4
+colour	kiro-v8-05	lip	#a86060
+colour	kiro-v8-05	shadow	#9a8d80
+colour	kiro-v8-05	liner	#1c1814
+colour	kiro-v8-05	blush	#c99785
+colour	kiro-v8-05	contour	#b69579
+colour	kiro-v8-05	highlight	#ecd1b6
+colour	kiro-v8-05	pearl	#d0959e
+colour	kiro-v8-05	iris	#3a2818
+colour	kiro-v8-05	hair	#2a1e18
+#
+# KIRO-V8-06: Malia
+colour	kiro-v8-06	skin	#b07c58
+colour	kiro-v8-06	nose	#b07c58
+colour	kiro-v8-06	lip	#8a4a48
+colour	kiro-v8-06	shadow	#705b4d
+colour	kiro-v8-06	liner	#17100d
+colour	kiro-v8-06	blush	#9f6651
+colour	kiro-v8-06	contour	#8d5e41
+colour	kiro-v8-06	highlight	#c89f81
+colour	kiro-v8-06	pearl	#c28b93
+colour	kiro-v8-06	iris	#2a1a12
+colour	kiro-v8-06	hair	#121010
+#
+# KIRO-V8-07: Catalina
+colour	kiro-v8-07	skin	#e6c6a6
+colour	kiro-v8-07	nose	#e6c6a6
+colour	kiro-v8-07	lip	#b06868
+colour	kiro-v8-07	shadow	#9b8f82
+colour	kiro-v8-07	liner	#1c1815
+colour	kiro-v8-07	blush	#ce9c8a
+colour	kiro-v8-07	contour	#b8967b
+colour	kiro-v8-07	highlight	#eed3b7
+colour	kiro-v8-07	pearl	#d398a1
+colour	kiro-v8-07	iris	#4a3020
+colour	kiro-v8-07	hair	#3a2418
+#
+# KIRO-V8-08: Meera
+colour	kiro-v8-08	skin	#a06c4a
+colour	kiro-v8-08	nose	#a06c4a
+colour	kiro-v8-08	lip	#8a4444
+colour	kiro-v8-08	shadow	#645042
+colour	kiro-v8-08	liner	#150f0b
+colour	kiro-v8-08	blush	#965a47
+colour	kiro-v8-08	contour	#805237
+colour	kiro-v8-08	highlight	#bc9477
+colour	kiro-v8-08	pearl	#c28891
+colour	kiro-v8-08	iris	#1e140e
+colour	kiro-v8-08	hair	#0e0a08

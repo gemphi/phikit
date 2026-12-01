@@ -264,6 +264,10 @@ def keyed(part, name, moved, values=None):
     key = part.shape_key_add(name=name, from_mix=False)
     group = {g.index: g.name.removeprefix('DEF-') for g in part.vertex_groups if g.name.startswith('DEF-')}
     is_hair = part.get('folder') == 'hair'
+    # A style built in code (hairdo.py) is made to its own length and curl, so the file's
+    # length and wave are not put on it again; its weightless points widen with the face as
+    # an outline does, so what lies on the cap stays on it.
+    built = bool(part.get('hairdo'))
     # The bones moved in the world; a part's points are in its own space.
     world = part.matrix_world
     moved = {bone: world.inverted() @ m @ world for bone, m in moved.items()}
@@ -279,16 +283,16 @@ def keyed(part, name, moved, values=None):
             for b, w in held:
                 at += (moved[b] @ vertex.co if b in moved else vertex.co) * (w / total)
         if values:
-            at = widened(world @ at, held, values) if total else world @ at
+            at = widened(world @ at, held, values) if total or built else world @ at
             if part.name == 'skin':
                 at = bowed(world @ vertex.co, at, values)
-            if is_hair and part.name != 'strand_front':
+            if is_hair and not built and part.name != 'strand_front':
                 # Every hair part is weighted to some bone - strand_front to its own
                 # hairstrand chain (hair.r.long/hair.l.long already scale it there), the rest
                 # rigidly to the head or brow bones, which no control ever moves, so only the
                 # front piece's own length ever reached before. Only the rest needs this.
                 at = lengthened(at, values.get('hair.side.long', 1.0))
-            if is_hair:
+            if is_hair and not built:
                 at = waved(at, values.get('hair.wave', 0.0), values.get('hair.wave.freq', 16.0))
             if part.name == 'lash':
                 at = lashed(at, values.get('lash.long', 0.0), values.get('lash.curl', 0.0))

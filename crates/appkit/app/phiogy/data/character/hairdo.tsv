@@ -1,0 +1,28 @@
+﻿# The hair styles built in code (script/character/hairdo.py), beside the file's own two
+# (`strand` and `tail`). Every one stands on a copy of the file's scalp cap (`tail_base`: the
+# hair pulled back, as the ponytail's base has it), so it fits the head and follows the brows;
+# what is built over it is placed by rays cast onto that cap and kept clear of the skin, the
+# body and the jacket. A braid is three strands plaited, over and under, as the braided bands
+# the user sent on 30 November 2026 are, not a picture of one. A braid's strands wear
+# `braid1`..`braid6` (a character's own `colour` rows; its hair colour where it has none).
+# A character wears one by naming it in its `character` row's `hair`.
+#
+# kind: `cap` the cap alone (slicked back); `puff` curls grown out of the cap (`thick` at the
+# fullest, `curl` their height, `freq` how close they are, a radian a metre); `balls` two puffs
+# (`radius`, `spread` how far to the side); `coil` a braid wound where it is gathered (`up` and
+# `back` the way to it from the head's middle, `radius` to `inner` as it winds, `rise` how far
+# it climbs, `turns`); `braids` box braids (`plait` a braid's radius, `spacing` between roots,
+# `length` the longest, `side` and `back` the lowest they fall to, z); `rows` cornrows (`count`,
+# `plait`, `tail` the lowest their ends fall to); `crown` one braid round the head (`front` and
+# `back` how high it lies, degrees over the head's middle). Lengths in metres.
+#
+# hairdo	name	kind	measures
+hairdo	slick	cap	-
+hairdo	afro	puff	thick=0.060 curl=0.0110 freq=150
+hairdo	curly-crop	puff	thick=0.010 curl=0.0050 freq=300
+hairdo	puffs	balls	radius=0.044 curl=0.0060 freq=210 spread=0.62
+hairdo	top-knot	coil	up=1.0 back=0.3 turns=2.5 radius=0.030 inner=0.024 rise=0.044 plait=0.0090
+hairdo	braided-bun	coil	up=0.45 back=1.0 turns=2 radius=0.046 inner=0.008 rise=0.004 plait=0.0095
+hairdo	box-braids	braids	plait=0.0050 spacing=0.030 length=0.32 side=1.47 back=1.30
+hairdo	cornrows	rows	count=9 plait=0.0046 tail=1.45
+hairdo	crown-braid	crown	plait=0.0120 front=48 back=0

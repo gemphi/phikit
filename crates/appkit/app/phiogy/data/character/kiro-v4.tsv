@@ -3,17 +3,16 @@
 #
 # character	key	name	hair	after
 character	kiro-v4-01	Daria	strand	Russian: angular slavic features, platinum blonde straight bob
-character	kiro-v4-02	Ama	tail	Ghanaian: radiant dark skin, sculptural bone structure, twisted updo
+character	kiro-v4-02	Ama	top-knot	Ghanaian: radiant dark skin, sculptural bone structure, twisted updo
 character	kiro-v4-03	Hana	strand	Vietnamese: delicate features, soft layered cut with curtain bangs
-character	kiro-v4-04	Paloma	tail	Spanish flamenco: dramatic features, sleek center-parted chignon
+character	kiro-v4-04	Paloma	braided-bun	Spanish flamenco: dramatic features, sleek center-parted chignon
 character	kiro-v4-05	Leilani	strand	Hawaiian: sun-kissed features, beachy long textured waves
 character	kiro-v4-06	Chandra	tail	Bangladeshi: refined features, dramatic side-swept long hair
-character	kiro-v4-07	Ezra	strand	Ethiopian-Israeli: striking mixed features, natural tight coils
+character	kiro-v4-07	Ezra	afro	Ethiopian-Israeli: striking mixed features, natural tight coils
 character	kiro-v4-08	Astrid	strand	Danish: porcelain features, ash blonde loose romantic waves
 #
 # hat	character
 hat	kiro-v4-01
-hat	kiro-v4-04
 hat	kiro-v4-06
 #
 # --- KIRO-V4-01: Daria - Russian ---
