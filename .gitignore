@@ -63,12 +63,6 @@ ENV/
 # Benchmarks
 /target/criterion/
 
-/crates/apple/
-
-# App render output (rendered videos / image sequences, keep the folder)
-crates/apple/apps/phiray/output/*
-!crates/apple/apps/phiray/output/.gitkeep
-
 # Coverage
 *.gcda
 *.gcno
