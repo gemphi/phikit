@@ -706,3 +706,13 @@ signin.code	Code from the letter
 signin.again	Send another
 signin.paste	Paste
 signin.password	Or with a password
+# Phiogy closed by itself last time (part/crash.rs).
+crash.title	Phiogy closed by itself last time
+crash.say.1	A report went to Phiegg so it can be fixed: what broke, where, and the last steps before it.
+crash.never	Never what you typed, never a password.
+crash.sent	What was sent
+crash.fact.what	What broke
+crash.fact.where	Where
+crash.fact.version	Version
+crash.fact.steps	Steps before it
+crash.carry	Carry on

@@ -146,3 +146,9 @@ work	text	say	-	work.say	-	-	-
 work	facts	know	work.know	work.fact	-	-	-
 work	text	said	-	work.said	-	-	-
 work	band	do	-	work.tool	work/do	-	bar end
+# Phiogy closed by itself last time (part/crash.rs): what happened, what the report
+# sent held, that it never holds what was typed, and Carry on.
+crash	head	-	crash.title	-	-	-	-
+crash	text	say	-	crash.say	-	-	-
+crash	facts	sent	crash.sent	crash.fact	-	-	-
+crash	band	do	-	crash.tool	crash/do	-	bar end

@@ -10,6 +10,7 @@ mod call;
 mod code;
 mod comp;
 mod couch;
+mod crash;
 #[cfg(not(target_family = "wasm"))]
 mod exchange;
 mod flow;

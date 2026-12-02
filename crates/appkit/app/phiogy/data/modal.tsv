@@ -28,3 +28,5 @@ newpft	Publish a PFT	plus	drawer
 
 # The sign-in: nobody browses as a guest. It covers the window and only signing in puts it away (part/signin.rs).
 signin	Sign in	user	whole	bare	must
+# Phiogy closed by itself last time: what the report sent said, and Carry on (part/crash.rs).
+crash	Closed by itself	check

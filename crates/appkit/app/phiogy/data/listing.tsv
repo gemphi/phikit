@@ -122,3 +122,6 @@ work.code	work.code	0	text:1	-
 work.fact	work.fact	0	1	-	-	-	-	-	-	-	2
 work.said	work.said	0	1	-
 work.tool	work.tool	0	text:1	2
+crash.say	crash.say	0	text:1	-
+crash.fact	crash.fact	0	1	-	-	-	-	-	-	-	2
+crash.tool	crash.tool	0	text:1	2

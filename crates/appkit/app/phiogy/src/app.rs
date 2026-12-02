@@ -238,6 +238,7 @@ impl PApp for Phiogy {
             #[cfg(not(target_family = "wasm"))]
             crate::part::work::WORK => Some(Box::new(crate::part::Working::new(desk))),
             crate::part::signin::SIGNIN => Some(Box::new(crate::part::Gate::new(desk))),
+            crate::part::crash::CRASH => Some(Box::new(crate::part::Crashed::new(desk))),
             crate::part::publish::CLUB | crate::part::publish::PFT => Some(Box::new(crate::part::Publishing::new(part, desk))),
             "guide" => Some(Box::new(Guide::new(desk))),
             "shop" => Some(Box::new(Shopping::new(desk))),

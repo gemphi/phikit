@@ -61,3 +61,6 @@ work.say.0	1	work.notice	-
 work.tool.0	start	work.start	check
 work.say.4	1	work.say.4.1	-
 work.tool.4	withdraw	work.withdraw	trash
+crash.say	1	crash.say.1	-
+crash.say	2	crash.never	-
+crash.tool	carry	crash.carry	check
