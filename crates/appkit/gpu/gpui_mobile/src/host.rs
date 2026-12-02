@@ -105,4 +105,9 @@ pub trait Host {
 
     /// Leave the app, where the system lets an app do that.
     fn quit(&self) {}
+
+    /// The system ended the app (`run` returned). A host whose system may
+    /// start the app again in the same process ends that process here, so it starts afresh: what was running never
+    /// meets the app gone from under it.
+    fn end(&self) {}
 }

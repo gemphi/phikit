@@ -70,7 +70,7 @@ fn trust() {
 /// own apps (Files) list it now; a desk and iOS list it as it is.
 pub fn kept(path: &std::path::Path) {
     #[cfg(target_os = "android")]
-    gpui_platform::gpui_mobile::android::app().into_iter().for_each(|app| gpui_platform::gpui_mobile::media::scan(app, path));
+    gpui_platform::gpui_mobile::android::app().into_iter().for_each(|app| gpui_platform::gpui_mobile::media::scan(&app, path));
     #[cfg(not(target_os = "android"))]
     let _ = path;
 }
@@ -80,9 +80,18 @@ pub fn kept(path: &std::path::Path) {
 /// (`gpui_mobile/src/inset.rs`); nothing anywhere else.
 pub fn inset() -> f32 {
     #[cfg(target_os = "android")]
-    return gpui_platform::gpui_mobile::android::app().map_or(0.0, gpui_platform::gpui_mobile::inset::top);
+    return gpui_platform::gpui_mobile::android::app().map_or(0.0, |app| gpui_platform::gpui_mobile::inset::top(&app));
     #[cfg(not(target_os = "android"))]
     0.0
+}
+
+/// Show the phone's on-screen keyboard while a line takes the keys, and put it away after: on Android through the
+/// activity (`gpui_mobile/src/android.rs`), whose keys come back as the window's; at a desk there is a keyboard.
+pub fn keyboard(shown: bool) {
+    #[cfg(target_os = "android")]
+    gpui_platform::gpui_mobile::android::app().into_iter().for_each(|app| gpui_platform::gpui_mobile::android::keyboard(&app, shown));
+    #[cfg(not(target_os = "android"))]
+    let _ = shown;
 }
 
 /// Do slow work an app has before its window (reading what it shows over

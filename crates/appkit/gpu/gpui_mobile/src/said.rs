@@ -59,7 +59,7 @@ pub fn meanwhile<T: Send>(work: impl FnOnce() -> T + Send) -> T {
     std::thread::scope(|scope| {
         let doing = scope.spawn(work);
         while !doing.is_finished() {
-            let said = poll(app, crate::android::FRAME);
+            let said = poll(&app, crate::android::FRAME);
             KEPT.lock().into_iter().for_each(|mut kept| kept.extend(said.iter().copied()));
         }
         doing.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic))
