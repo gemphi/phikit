@@ -96,6 +96,26 @@ fn the_door_takes_phioras_letters_only_with_the_word() {
 }
 
 #[test]
+fn a_letter_phiora_names_goes_in_its_look_its_values_escaped() {
+    let (port, told) = fake("PLAIN", 235);
+    let door = Door::open(set(port)).unwrap();
+    let letter = r#"{"to":"noor@example.com","subject":"Reset your Phiogy password","text":"Hello Noor,","look":"reset","values":{"app":"Phiogy","name":"Noor <b>","email":"noor@example.com","link":"https://phiogy.com/?phi_reset=1&x=2","minutes":30}}"#;
+    let (status, said) = ask(&door, "POST /mail", WORD, letter);
+    assert_eq!(status, 200, "{said}");
+    let heard = told.recv().unwrap();
+    let sent = &heard[5];
+    let look = sent.split("Content-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n").nth(1).expect("the letter's look beside its words");
+    let look: String = look.split("\r\n--").next().unwrap().split_whitespace().collect();
+    let look = String::from_utf8(STANDARD.decode(look).unwrap()).unwrap();
+    assert!(look.contains("Choose a new password") && look.contains("30 minutes"), "the reset letter, filled");
+    assert!(look.contains("Hello Noor &lt;b&gt;,") && !look.contains("<b>"), "a name is shown, never read as HTML");
+    assert!(look.contains("phi_reset=1&amp;x=2"), "a link keeps its parts");
+    let plain = r#"{"to":"noor@example.com","subject":"Hello","text":"Hello."}"#;
+    assert_eq!(ask(&door, "POST /mail", WORD, plain).0, 200);
+    assert!(!told.recv().unwrap()[5].contains("text/html"), "a letter that names no look goes as words alone");
+}
+
+#[test]
 fn with_no_word_set_nobody_is_answered() {
     let mut set = set(25);
     set.serve.key.clear();
