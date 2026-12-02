@@ -7,6 +7,9 @@
 #   `top` and `foot` the stations the plastic runs between, 0 the shoulder, 1 the wrist, over 1
 #   over the hand; `gap` how far it stands off the arm, `thick` the plastic's wall, `look` one
 #   of glove.py's LOOKS.
+#   A diamond quilting where it has `ribs`: how many ribs each way, `rib_r` how thick
+#   each one is, `twist` how many turns a rib makes over the glove (left out, worked
+#   out so the diamonds come out square); `rim` the rolled edge where it ends.
 #   A beaded trim where it has `rows`: `bead_r` each bead, `bead_look` and `space` as the
 #   jewellery's beads, `level` or `facet` where a bead is pave or cut.
 #   An ornate cuff where it has `plate`: `plate` how far it reaches along the arm, `across` the
@@ -18,14 +21,14 @@
 #   `metal` from earring.py's LOOK, `wire` the band round the glove at each end of the plate.
 #
 # glove	name	kind	measures
-glove	clear-elbow-bead-trim	glove	top=0.40 foot=1.02 gap=0.0016 thick=0.0010 look=clear rows=3 bead_r=0.0030 bead_look=pearl space=0.0005
-glove	clear-elbow-bead-trim-jet	glove	top=0.38 foot=1.02 gap=0.0016 thick=0.0010 look=smoke rows=3 bead_r=0.0032 bead_look=jet space=0.0005
-glove	clear-elbow-pave-trim	glove	top=0.42 foot=1.02 gap=0.0016 thick=0.0010 look=clear rows=2 bead_r=0.0034 bead_look=pave level=2 space=0.0006
-glove	clear-elbow-plain	glove	top=0.44 foot=1.04 gap=0.0016 thick=0.0012 look=clear
-glove	clear-wrist-ornate-cuff	glove	top=0.80 foot=1.06 gap=0.0016 thick=0.0010 look=clear plate=0.036 across=0.85 at=0.90 turn=0.75 pattern=oval stone=0.0115 small=0.0038 count=12 scallops=20 scallop_r=0.0013 stone_look=pave plate_look=steel metal=silver wire=0.0008
-glove	clear-wrist-ornate-rosette	glove	top=0.80 foot=1.06 gap=0.0016 thick=0.0010 look=clear plate=0.034 across=0.90 at=0.90 turn=0.75 pattern=rosette stone=0.0105 small=0.0042 count=8 scallops=18 scallop_r=0.0013 stone_look=crystal plate_look=steel metal=silver wire=0.0008
-glove	clear-wrist-bead-trim	glove	top=0.82 foot=1.06 gap=0.0016 thick=0.0010 look=clear rows=3 bead_r=0.0028 bead_look=pearl space=0.0005
-glove	clear-elbow-ornate-cuff	glove	top=0.40 foot=1.04 gap=0.0016 thick=0.0010 look=clear rows=2 bead_r=0.0030 bead_look=pearl space=0.0005 plate=0.036 across=0.85 at=0.90 turn=0.75 pattern=oval stone=0.0115 small=0.0038 count=12 scallops=20 scallop_r=0.0013 stone_look=pave plate_look=steel metal=silver wire=0.0008
+glove	clear-elbow-bead-trim	glove	top=0.40 foot=1.02 gap=0.0016 thick=0.0010 look=clear rows=3 bead_r=0.0030 bead_look=pearl space=0.0005 ribs=11 rib_r=0.0007 rim=0.0013
+glove	clear-elbow-bead-trim-jet	glove	top=0.38 foot=1.02 gap=0.0016 thick=0.0010 look=smoke rows=3 bead_r=0.0032 bead_look=jet space=0.0005 ribs=11 rib_r=0.0008 rim=0.0014
+glove	clear-elbow-pave-trim	glove	top=0.42 foot=1.02 gap=0.0016 thick=0.0010 look=clear rows=2 bead_r=0.0034 bead_look=pave level=2 space=0.0006 ribs=11 rib_r=0.0007 rim=0.0013
+glove	clear-elbow-plain	glove	top=0.44 foot=1.04 gap=0.0016 thick=0.0012 look=clear ribs=13 rib_r=0.0008 rim=0.0015
+glove	clear-wrist-ornate-cuff	glove	top=0.80 foot=1.06 gap=0.0016 thick=0.0010 look=clear plate=0.036 across=0.85 at=0.90 turn=0.75 pattern=oval stone=0.0115 small=0.0038 count=12 scallops=20 scallop_r=0.0013 stone_look=pave plate_look=steel metal=silver wire=0.0008 ribs=8 rib_r=0.0007 rim=0.0012
+glove	clear-wrist-ornate-rosette	glove	top=0.80 foot=1.06 gap=0.0016 thick=0.0010 look=clear plate=0.034 across=0.90 at=0.90 turn=0.75 pattern=rosette stone=0.0105 small=0.0042 count=8 scallops=18 scallop_r=0.0013 stone_look=crystal plate_look=steel metal=silver wire=0.0008 ribs=8 rib_r=0.0007 rim=0.0012
+glove	clear-wrist-bead-trim	glove	top=0.82 foot=1.06 gap=0.0016 thick=0.0010 look=clear rows=3 bead_r=0.0028 bead_look=pearl space=0.0005 ribs=8 rib_r=0.0006 rim=0.0011
+glove	clear-elbow-ornate-cuff	glove	top=0.40 foot=1.04 gap=0.0016 thick=0.0010 look=clear rows=2 bead_r=0.0030 bead_look=pearl space=0.0005 plate=0.036 across=0.85 at=0.90 turn=0.75 pattern=oval stone=0.0115 small=0.0038 count=12 scallops=20 scallop_r=0.0013 stone_look=pave plate_look=steel metal=silver wire=0.0008 ribs=11 rib_r=0.0007 rim=0.0013
 #
 # Who wears which: the two who already wear the sheet's glove bands (kiro-v6-05, kiro-v6-06),
 # so the band is read as the glove's own trim; the four base figures left with nothing in

@@ -155,6 +155,49 @@ def sleeve(piece, laid, m):
     piece.add(verts, faces, 'pvc:%s' % m.get('look', 'clear'), True, verts)
 
 
+def laid_on(piece):
+    """A way of adding to a piece that anchors every point where it stands, for gem.py to use:
+    a rib runs the length of the arm, and a piece weighted wholly to its middle tears off the
+    sleeve as soon as the arm bends."""
+    return lambda verts, faces, look, smooth=True: piece.add(verts, faces, look, smooth, verts)
+
+
+def lattice(piece, laid, m):
+    """The diamond quilting the sheet draws on the plastic: thin ribs running round the arm in
+    two families, each the other's mirror, crossing in diamonds. They are also what tells a
+    clear glove from a white tube, in a picture or on a body: a rib catches the light along its
+    whole length, and the plastic between them reads as a surface rather than a silhouette.
+
+    `twist` is how many turns a rib makes over the glove. Left out, it is worked out from the
+    glove itself, so that a rib lies at 45 degrees and the diamonds come out square: the arm's
+    length over its girth, which is a different number for a gauntlet and for a wrist glove."""
+    ribs = max(3, int(m.get('ribs', 10)))
+    rib = m.get('rib_r', 0.0007)
+    look = 'pvc:%s' % m.get('look', 'clear')
+    length = sum((laid[j + 1][0] - laid[j][0]).length for j in range(len(laid) - 1))
+    girth = 2 * math.pi * sum(sum(one[4]) / len(one[4]) for one in laid) / len(laid)
+    turns = m.get('twist') or length / max(1e-4, girth)
+    add = laid_on(piece)
+    for way in (1, -1):
+        for k in range(ribs):
+            points = []
+            for j, ring in enumerate(laid):
+                a = 2 * math.pi * (k / ribs + way * turns * j / max(1, len(laid) - 1))
+                points.append(ring[0] + facing(ring, a) * (radius(ring, a) + rib * 0.55))
+            piece.here = points[len(points) // 2]
+            gem.world_tube(points, rib, look, add, sides=6)
+
+
+def rolled(piece, ring, m):
+    """A rolled edge where the plastic ends, as a glove's own edge rolls: without it the shell
+    ends in a square cut, which is the one place a built glove gives itself away."""
+    r = m.get('rim', 0.0012)
+    look = 'pvc:%s' % m.get('look', 'clear')
+    piece.here = ring[0]
+    gem.world_tube([ring[0] + facing(ring, 2 * math.pi * k / ROUND) * (radius(ring, 2 * math.pi * k / ROUND) - r * 0.25)
+                    for k in range(ROUND)], r, look, laid_on(piece), closed=True, sides=8)
+
+
 def trim(piece, laid, m, seed):
     """Rows of beads round the glove's top edge, each bead sitting on the plastic's outside."""
     rows = int(m.get('rows', 3))
@@ -264,6 +307,11 @@ def made(kind, m, surfaces, rig, seed):
     piece = jewel.Piece()
     laid = rings(surfaces, rig, m)
     sleeve(piece, laid, m)
+    if m.get('ribs'):
+        lattice(piece, laid, m)
+    if m.get('rim'):
+        rolled(piece, laid[0], m)
+        rolled(piece, laid[-1], m)
     if m.get('rows'):
         trim(piece, laid, m, seed)
     if m.get('plate'):
