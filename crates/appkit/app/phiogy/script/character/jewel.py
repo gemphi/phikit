@@ -34,7 +34,7 @@ WRIST = 96
 # better is a thing you can see rather than a thing you are told. The first generation takes no
 # prefix, so everything already built keeps the name it had.
 GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'), ('jewel-v4', 'v4-'),
-               ('jewel-v5', 'v5-'))
+               ('jewel-v5', 'v5-'), ('jewel-v6', 'v6-'))
 # The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
 # long sautoir against the chest's, so a piece's height decides which one it hangs from.
 SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')
@@ -48,8 +48,9 @@ def here(which):
 # glyphs to cut; read as a number it came out 123456789.0, the leading nought lost and a full
 # stop hung on the chain. (Found 1 December 2026, making a jewel for every character of the
 # kit's own font; it had been so since the lettered pieces were first built, and it moves two
-# pieces of the third generation: numeral-charm-collar and numeral-charm-bracelet.)
-SAID = ('word', 'charms')
+# pieces of the third generation: numeral-charm-collar and numeral-charm-bracelet.) `links` and
+# `char`, the sixth generation's, are the same thing again: a chain of noughts is `links=0`.
+SAID = ('word', 'charms', 'links', 'char')
 
 
 def designs(which='jewel'):
@@ -463,6 +464,125 @@ def eight(piece, loop, ways, m):
     ribbon(put, path, wide, thick, m['look'], piece.add)
 
 
+def rolled(put, roll, stand):
+    """A frame for a character laid as a link of a chain: its own points - `x` across, `y` up,
+    `z` out of its face - in the frame of a point on the string (`upright` above: `a` along the
+    run, `b` up, `c` out), rolled `roll` about the run.
+
+    `stand` leaves the character standing, its own up along the string's up, so a chain of them
+    reads as a word; without it the character is turned a quarter in its own plane, so its
+    height runs along the chain, which is how a link lies and how an S-link chain is made.
+    Either way the turn is a turn and not a reflection, so no character comes out back to
+    front - which `lettered` above had to be careful of for the same reason."""
+    c, s = math.cos(roll), math.sin(roll)
+    if stand:
+        return lambda x, y, z: put(x, y * c - z * s, y * s + z * c)
+    return lambda x, y, z: put(-y, x * c - z * s, x * s + z * c)
+def linked(piece, loop, ways, m):
+    """A chain whose links are the characters of the kit's own font, each threaded through the
+    one before it: `links` the characters, read letter for letter and repeated round the
+    string, `tall` how tall a link stands and `bite` how far into its neighbour it reaches.
+
+    The font draws the chain, which is the whole of this generation (the user, 2 December 2026):
+    an 0 makes a round link, an S the hook of an S-link chain, an 8 a double one, an & a link no
+    chain has ever had - and a character with no eye to thread cannot be a link at all, which is
+    a rule read off the font rather than one laid on it. The fourth generation hung a letter off
+    a chain the font had no part in; here there is no chain but the letters.
+
+    A link is either wire swept along the character's outline (`wire` its radius), so the chain
+    is the character drawn in metal and the next link goes through the whole of it, or the
+    character cut from sheet (`plate` its thickness), so the link is the letter itself and the
+    next one goes through its eye. `rails` sweeps the eyes as well, for open work.
+
+    Every other link is rolled a quarter turn (`turn`, degrees), as the links of a chain hang;
+    with `spin` the roll goes on the same way and the chain winds as it runs. A link stands
+    `lift` off the string's own line, because a link rolled square to the body would otherwise
+    have half of itself inside the neck.
+
+    How many links there are is what the string's length allows: the pattern is laid round a
+    whole number of times and the characters are sized to fill it, so the chain always closes
+    and `tall` comes out within a few per cent of what was asked."""
+    chars = str(m.get('links', '0'))
+    tall, bite = m.get('tall', 0.015), m.get('bite', 0.26)
+    stand, spin = m.get('stand', 0.0) >= 1, m.get('spin', 0.0) >= 1
+    turn = math.radians(m.get('turn', 90.0))
+    steps, sides = int(m.get('steps', 48)), int(m.get('sides', 6))
+    depth, wire = m.get('plate', 0.0), m.get('wire', 0.0009)
+    total, at = along_loop(loop)
+    run = lambda char, high: glyph.sized(char, high, 8)[1 if stand else 2]
+    cycle = sum(run(char, tall) for char in chars)
+    if cycle < 1e-9:
+        return
+    times = max(1, round(total / (cycle * (1 - bite))))
+    tall = tall * total / (cycle * (1 - bite) * times)
+    place = 0.0
+    for k in range(times * len(chars)):
+        char = chars[k % len(chars)]
+        loops, wide, high = glyph.sized(char, tall, steps)
+        mine = wide if stand else high
+        if loops:
+            centre, i = at(place)
+            out = ways[i]
+            along = tangent(loop, i) * reading(loop, ways, i)
+            across = high if stand else wide
+            lift = m.get('lift', across * 0.38)
+            put = rolled(upright(centre + out * lift, out, along),
+                         roll_at(k, turn, spin), stand)
+            look = m['look'] if k % 2 == 0 or 'other' not in m else m['other']
+            piece.here = centre.copy()
+            if depth > 0:
+                points, faces, _, _ = glyph.solid(char, tall, depth)
+                piece.add([put(*p) for p in points], faces, look, False)
+            else:
+                for pts, hole in loops:
+                    if hole and not m.get('rails'):
+                        continue
+                    gem.tube(put, [(x, y, 0.0) for x, y in pts], wire * (0.8 if hole else 1.0),
+                             look, piece.add, closed=True, sides=sides)
+        ahead = chars[(k + 1) % len(chars)]
+        place += (mine + run(ahead, tall)) / 2 * (1 - bite)
+def roll_at(k, turn, spin):
+    """How far round the run a link is rolled: every other one a quarter turn, as links hang,
+    or - with `spin` - one more turn than the last, so the chain winds as it goes."""
+    return k * turn if spin else (k % 2) * turn
+def railed(piece, loop, ways, m, surfaces=None):
+    """One character of the kit's own font drawn in wire and hung at the front of the string:
+    every loop of its outline swept, the eye as well as the edge, so what hangs is the letter in
+    open work rather than the letter as a plate. `char` the character, `tall` how tall it
+    stands, `rail` its wire, `drop` how far below the string its top hangs, `wire` the string's
+    own. The eye is swept in a finer wire than the edge, as an open-work piece is made.
+
+    What hangs comes to rest on whatever is under it (`laid` above), as a charm does. The
+    string lies on the neck, and the chest below it stands further forward than the neck does:
+    a pendant hung straight down off the string's own line goes into the body, which is what
+    the first picture of this showed - a 42 mm letter with only its top arc above the skin."""
+    char = str(m.get('char', '0'))
+    tall, rail = m.get('tall', 0.034), m.get('rail', 0.0011)
+    steps, sides = int(m.get('steps', 64)), int(m.get('sides', 6))
+    loops, wide, high = glyph.sized(char, tall, steps)
+    if not loops:
+        return
+    ring_r = m.get('ring', 0.0022)
+    top, out, along = loop[0], ways[0], tangent(loop, 0)
+    hang = top + Vector((0.0, 0.0, -(ring_r * 2 + high / 2 + m.get('drop', 0.0))))
+    if surfaces is not None:
+        # A pendant does not lie against a chest that swells under it: it stands off the
+        # furthest of what is behind it, taken at its top, its middle and its foot, the way one
+        # hangs on a cord. Laying its middle alone leaves its foot inside the body, which is
+        # what the second picture of this showed - an arch, with the bottom of the nought gone.
+        stand = 0.0
+        for dz in (high / 2, 0.0, -high / 2):
+            at = hang + Vector((0.0, 0.0, dz))
+            far = laid(surfaces, at, out, m.get('gap', 0.0015) + rail)
+            stand = max(stand, (far - at).dot(out))
+        hang = hang + out * stand
+    put = upright(hang, out, along)
+    piece.here = hang.copy()
+    gem.world_tube([top + out * string_out(m), put(0.0, high / 2 + ring_r * 0.3, 0.0)],
+                   m.get('hang', 0.0006), m.get('metal', 'silver'), piece.add, sides=6)
+    for pts, hole in loops:
+        gem.tube(put, [(x, y, 0.0) for x, y in pts], rail * (0.72 if hole else 1.0),
+                 m.get('rail_look', m['look']), piece.add, closed=True, sides=sides)
 def clasp(piece, loop, ways, m):
     """The toggle clasp the sketch draws at a necklace's front: a ring lying against the string
     with a bar through it, both of wire, `clasp` across."""
@@ -647,6 +767,11 @@ def made(style, kind, m, surfaces, rig, seed):
                 case 'eight':
                     wired(piece, these, ways, m)
                     eight(piece, these, ways, m)
+                case 'glyphchain':
+                    linked(piece, these, ways, m)
+                case 'glyphrail':
+                    wired(piece, these, ways, m)
+                    railed(piece, these, ways, m, surfaces)
                 case _:
                     raise ValueError(style)
             if m.get('clasp'):

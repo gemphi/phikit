@@ -13,6 +13,7 @@ import bmesh
 from mathutils import Vector
 
 import gem
+import glyph
 import table
 
 # The pierce in the left lobe, where the file's pair hangs (its pin's top), and the bone the
@@ -44,9 +45,16 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
 
 
 # The generations, each its own table and its own prefix on a name, so a pair made later is a
-# pair of its own and no pair already drawn moves: the first (`earring.tsv`) and the second
-# (`earring-v2.tsv`, the sketch sheet's beaded chandelier clusters and elongated drop chains).
-GENERATIONS = (('earring', ''), ('earring-v2', 'v2-'))
+# pair of its own and no pair already drawn moves: the first (`earring.tsv`), the second
+# (`earring-v2.tsv`, the sketch sheet's beaded chandelier clusters and elongated drop chains)
+# and the third (`earring-v3.tsv`, the pairs the kit's own font is the shape of).
+GENERATIONS = (('earring', ''), ('earring-v2', 'v2-'), ('earring-v3', 'v3-'))
+
+# What a pair says is read letter for letter, never as a number: `char=0` is the nought of the
+# font, and read as a number it would come out 0.0 and the hoop would be cut from a full stop.
+# No pair of the first two generations names a digit (their letters are h, i, o and P), so
+# nothing already built moves. jewel.py says the same of its own, and why, at more length.
+SAID = ('char', 'links')
 
 
 def here(which):
@@ -59,7 +67,8 @@ def designs(which='earring'):
     out = []
     for name, kind, made in table.of(table.rows(which), 'earring'):
         values = dict(one.split('=') for one in made.split())
-        out.append((name, kind, {k: (float(v) if v[:1].isdigit() or v[:1] == '.' else v) for k, v in values.items()}))
+        out.append((name, kind, {k: (v if k in SAID else (float(v) if v[:1].isdigit() or v[:1] == '.' else v))
+                                 for k, v in values.items()}))
     return out
 
 
@@ -232,6 +241,12 @@ def made(kind, m):
             dropchain(pair, m, metal)
         case 'fringehoop':
             fringehoop(pair, m, metal)
+        case 'glyphhoop':
+            glyphhoop(pair, m, metal)
+        case 'glyphdrop':
+            glyphdrop(pair, m, metal)
+        case 'glyphchain':
+            glyphchain(pair, m, metal)
         case 'bigpear':
             # A large cut pear, its point up, hung from a small round stone on the lobe.
             top, w, h = m['top'], m['width'], m['length']
@@ -363,6 +378,106 @@ def fringehoop(pair, m, metal):
             put = pair.framed(side, end[0], end[1] + drop / 2, 0.0)
             gem.faceted(put, 'pear', drop * 0.66, drop, drop * 0.3, look, pair.add, both=True)
             gem.bezel(put, 'pear', drop * 0.66, drop, 0.0004, metal, pair.add, n=16)
+
+
+def glyphlaid(pts, char_tall, top, roll):
+    """A character's own points - `x` across, `y` up, `z` out of its face - as the pair's (`a`
+    across, `d` down, `o` out), standing with its top `top` down from the pierce and rolled
+    `roll` about the fall. A roll of nothing leaves the character facing out of the ear, a
+    quarter turn leaves it edge on; the turn is a turn and not a reflection, so no character
+    comes out back to front."""
+    c, s = math.cos(roll), math.sin(roll)
+    return [(p[0] * c - (p[2] if len(p) > 2 else 0.0) * s,
+             top + char_tall / 2 - p[1],
+             p[0] * s + (p[2] if len(p) > 2 else 0.0) * c) for p in pts]
+
+
+def glyphhoop(pair, m, metal):
+    """A hoop that is a character of the kit's own font rather than a circle: its outline swept
+    as wire, the top of the character itself through the lobe. The 0 of the Phi-Pill font is a
+    pill - thick at the sides, fine at the top and foot - so the hoop comes out a tall oval,
+    which is the shape of the hoop in the photograph and not the shape of a ring.
+
+    `char` the character, `tall` how tall it hangs, `rail` the wire; `rails` sweeps the eye as
+    well, so the letter reads as open work, and `stones` sets that many stones round its edge
+    (`stone` each). `turn` rolls the whole of it, for a hoop seen a little edge on."""
+    char, tall = str(m.get('char', '0')), m.get('tall', 0.034)
+    rail, steps = m.get('rail', 0.0011), int(m.get('steps', 64))
+    loops, wide, high = glyph.sized(char, tall, steps)
+    if not loops:
+        return
+    roll = math.radians(m.get('turn', 0.0))
+    for pts, hole in loops:
+        if hole and not m.get('rails'):
+            continue
+        pair.tube(glyphlaid(pts, high, 0.0, roll), rail * (0.72 if hole else 1.0),
+                  m['look'], closed=True)
+    count = int(m.get('stones', 0))
+    if count:
+        stone, edge = m.get('stone', 0.0014), loops[0][0]
+        for k in range(count):
+            p = edge[int(len(edge) * (k + 0.5) / count) % len(edge)]
+            a, d, o = glyphlaid([p], high, 0.0, roll)[0]
+            pair.ball((a, d, o), stone, m.get('stone_look', 'crystal'), rows=6, sides=10)
+
+
+def glyphdrop(pair, m, metal):
+    """A character of the kit's own font drawn in wire and hung from the lobe on a small ring:
+    the shapes the font has that no hoop can be - an S, an &, an 8 - as the whole of the drop.
+    `char`, `tall` and `rail` as `glyphhoop` above, `top` the ring at the lobe, `drop` the gap
+    under it."""
+    char, tall = str(m.get('char', 'S')), m.get('tall', 0.030)
+    rail, steps = m.get('rail', 0.0011), int(m.get('steps', 64))
+    loops, wide, high = glyph.sized(char, tall, steps)
+    if not loops:
+        return
+    top = m.get('top', 0.0024)
+    pair.tube(ring(top), rail * 0.55, metal, closed=True)
+    d0 = top * 2 - rail * 1.2 + m.get('drop', 0.0)
+    roll = math.radians(m.get('turn', 0.0))
+    for pts, hole in loops:
+        if hole and not m.get('rails'):
+            continue
+        pair.tube(glyphlaid(pts, high, d0, roll), rail * (0.72 if hole else 1.0),
+                  m['look'], closed=True)
+
+
+def glyphchain(pair, m, metal):
+    """A chain of characters falling from the lobe, each threaded through the one above it:
+    `links` the characters, read letter for letter and repeated down the fall, `count` how many,
+    `tall` how tall each stands and `bite` how far into the one above it each reaches. The
+    topmost link hangs on the ring through the lobe.
+
+    A link is wire swept along the character's outline (`rail`) or the character cut from sheet
+    (`plate` its thickness), as the necklaces of the same generation. Every other link is rolled
+    a quarter turn (`turn`), which is what lets one pass through the next."""
+    chars = str(m.get('links', '0'))
+    count, tall = int(m.get('count', 4)), m.get('tall', 0.012)
+    bite, rail = m.get('bite', 0.26), m.get('rail', 0.0009)
+    depth, steps = m.get('plate', 0.0), int(m.get('steps', 48))
+    turn = math.radians(m.get('turn', 90.0))
+    top = m.get('top', 0.0024)
+    pair.tube(ring(top), rail * 0.6, metal, closed=True)
+    d = top * 1.1
+    for k in range(count):
+        char = chars[k % len(chars)]
+        loops, wide, high = glyph.sized(char, tall, steps)
+        if not loops:
+            continue
+        roll = (k % 2) * turn
+        look = m['look'] if k % 2 == 0 or 'other' not in m else m['other']
+        if depth > 0:
+            points, faces, _, _ = glyph.solid(char, tall, depth)
+            laid = glyphlaid(points, high, d, roll)
+            for side in (1, -1):
+                pair.add([pair.place(side, *p) for p in laid], faces, look, False)
+        else:
+            for pts, hole in loops:
+                if hole and not m.get('rails'):
+                    continue
+                pair.tube(glyphlaid(pts, high, d, roll), rail * (0.8 if hole else 1.0),
+                          look, closed=True)
+        d += high * (1 - bite)
 
 
 def looks():

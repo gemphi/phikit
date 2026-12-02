@@ -1,0 +1,83 @@
+# The sixth generation of jewellery built in code, beside the first five, which are left
+# exactly as they are. The user, 2 December 2026: the font is not to be hung on the jewellery,
+# the font is to be the jewellery - "use the font to determine our shapes of the actual chains,
+# necklaces, earrings", the hoop of a pair made of the O or the nought, letters combined and
+# woven. The fourth generation hung a letter off a chain the font had no part in, which is a
+# charm on a chain and nothing more; here there is no chain but the letters.
+#
+# Two styles, both new:
+#
+#   `glyphchain`  a chain whose every link is a character of the kit's own font, each threaded
+#                 through the one before it. `links` the characters, read letter for letter and
+#                 repeated round the string; `tall` how tall a link stands, `bite` how far into
+#                 its neighbour it reaches, `turn` the quarter turn every other link takes (and
+#                 `spin` to go on turning the same way, so the chain winds as it runs), `stand`
+#                 to leave the characters upright so the chain reads as a word rather than
+#                 lying as links lie. A link is wire swept along the character's outline
+#                 (`wire` its radius, `rails` to sweep the eye as well) or the character cut
+#                 from sheet (`plate` its thickness). How many links there are is what the
+#                 string's own length allows: the pattern is laid round a whole number of times
+#                 and the characters sized to fill it, so the chain always closes.
+#
+#   `glyphrail`   one character drawn in wire and hung at the front of the string, every loop of
+#                 its outline swept, the eye as well as the edge, so what hangs is the letter in
+#                 open work. `char`, `tall`, `rail` its wire, `drop` the gap under the string.
+#
+# What the font decides, and this is the point of the generation: the nought of the Phi-Pill
+# font is a pill - thick at the sides, fine at the top and the foot - so a chain of noughts is
+# a chain of tall ovals and nothing like a curb chain; the S is the hook of an S-link chain
+# already, the 8 a double link, the & a link no chain has ever had. A character with no eye to
+# thread cannot be a link at all, which is why the two long chains of mixed characters are
+# `abdegopq` and `04689` and not the whole alphabet: those are the characters of this font that
+# have an eye, and the rule is read off the font rather than laid on it.
+#
+# Every piece here hangs between 1.405 and 1.436, below the chokers of the first five
+# generations and above their sautoirs, so a figure can wear one of these and what it already
+# wears without the two being in the same place.
+#
+# Why no broad face here is `silver`: silver in this kit is metal all the way (metallic 1.0) and
+# nearly polished (roughness 0.22), and a broad flat face of it has next to no diffuse left -
+# it renders as a black silhouette with a white edge, which is what every silver letter of the
+# third and fourth generations does. A wire gets away with it, being mostly highlight. So the
+# plates here are `steel` or `pave`, which read as pale metal, and `silver` is left to the wire.
+#
+# jewel	name	kind	style	measures
+jewel	nought-link-chain	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 links=0 tall=0.0180 bite=0.24 wire=0.0011 steps=36 sides=6 look=gold
+jewel	nought-plate-chain	necklace	glyphchain	front=1.416 back=1.492 reach=0.20 gap=0.0016 links=0 tall=0.0190 bite=0.27 plate=0.0018 steps=36 look=steel
+jewel	nought-rail-chain	necklace	glyphchain	front=1.410 back=1.490 reach=0.20 gap=0.0016 links=0 tall=0.0210 bite=0.22 wire=0.0009 rails=1 steps=36 sides=6 look=steel
+jewel	eight-link-chain	necklace	glyphchain	front=1.414 back=1.490 reach=0.20 gap=0.0016 links=8 tall=0.0200 bite=0.24 plate=0.0018 steps=36 look=steel
+jewel	ampersand-link-chain	necklace	glyphchain	front=1.412 back=1.490 reach=0.20 gap=0.0016 links=& tall=0.0195 bite=0.22 wire=0.0011 steps=36 sides=6 look=copper
+jewel	ess-hook-chain	necklace	glyphchain	front=1.418 back=1.492 reach=0.20 gap=0.0016 links=S tall=0.0205 bite=0.30 wire=0.0013 steps=36 sides=6 look=gold
+jewel	eyed-letters-chain	necklace	glyphchain	front=1.408 back=1.490 reach=0.20 gap=0.0016 links=abdegopq tall=0.0210 bite=0.28 plate=0.0015 steps=36 look=gold
+jewel	eyed-digits-chain	necklace	glyphchain	front=1.422 back=1.492 reach=0.20 gap=0.0016 links=04689 tall=0.0195 bite=0.27 plate=0.0016 steps=36 look=pave other=steel
+jewel	nought-spiral-chain	necklace	glyphchain	front=1.424 back=1.492 reach=0.20 gap=0.0016 links=0 tall=0.0170 bite=0.20 wire=0.0010 spin=1 turn=60 steps=36 sides=6 look=rose
+jewel	standing-letters-chain	necklace	glyphchain	front=1.426 back=1.492 reach=0.20 gap=0.0016 links=abdo tall=0.0150 bite=0.34 stand=1 lift=0.0075 plate=0.0016 steps=36 look=gold other=steel
+jewel	nought-rail-pendant	necklace	glyphrail	front=1.432 back=1.494 gap=0.0014 char=0 tall=0.0340 rail=0.0014 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=72 sides=6 look=gold metal=gold
+jewel	ampersand-rail-pendant	necklace	glyphrail	front=1.436 back=1.494 gap=0.0014 char=& tall=0.0320 rail=0.0013 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=72 sides=6 look=silver metal=silver
+jewel	nought-link-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 links=0 tall=0.0130 bite=0.22 wire=0.0010 steps=32 sides=6 look=silver
+jewel	cue-plate-bracelet	bracelet	glyphchain	at=0.70 gap=0.0022 links=Q tall=0.0145 bite=0.27 plate=0.0016 steps=32 look=gold
+jewel	eyed-letters-bracelet	bracelet	glyphchain	at=0.74 gap=0.0022 links=abdo tall=0.0125 bite=0.28 plate=0.0014 steps=32 look=steel
+jewel	nought-link-anklet	anklet	glyphchain	at=0.30 gap=0.0022 links=0 tall=0.0105 bite=0.22 wire=0.0008 steps=28 sides=6 look=gold
+#
+# Who wears which: the thirty-two runway looks, whose necks carry the fourth generation's
+# letters high up and have nothing between the collarbones, and whose wrists and ankles have
+# nothing at all. That is the comparison the user asked to be able to see - the letters hung on
+# a chain, and the letters as the chain, on the same figure.
+#
+# worn	character	jewel
+worn	phigal-01	nought-link-chain
+worn	phigal-02	nought-plate-chain
+worn	phigal-03	nought-rail-chain
+worn	phigal-04	eight-link-chain
+worn	phigal-05	ampersand-link-chain
+worn	phigal-06	ess-hook-chain
+worn	phigal-07	eyed-letters-chain
+worn	phigal-08	eyed-digits-chain
+worn	phigal-09	nought-spiral-chain
+worn	phigal-10	standing-letters-chain
+worn	phigal-11	nought-rail-pendant
+worn	phigal-12	ampersand-rail-pendant
+worn	phigal-13	nought-link-bracelet
+worn	phigal-14	cue-plate-bracelet
+worn	phigal-15	eyed-letters-bracelet
+worn	phigal-16	nought-link-anklet

@@ -1,0 +1,48 @@
+# The third generation of earrings built in code, beside the first two, which are left exactly
+# as they are: the pairs whose shape is the kit's own font, made the same way and on the same
+# day as the sixth generation of the necklaces (2 December 2026) and for the same reason - the
+# hoop in the photograph read as the nought of the Phi-Pill font rather than as a circle.
+#
+# Three kinds, all new:
+#
+#   `glyphhoop`   a hoop that is a character: its outline swept as wire, the top of the
+#                 character itself through the lobe. `char` the character, `tall` how tall it
+#                 hangs, `rail` the wire, `rails` to sweep the eye as well (open work),
+#                 `stones` how many stones round its edge and `stone` each, `turn` to roll the
+#                 whole of it so it is seen a little edge on.
+#   `glyphdrop`   a character drawn in wire and hung from a small ring at the lobe: the shapes
+#                 the font has that no hoop can be - the S, the &, the 8.
+#   `glyphchain`  a fall of characters from the lobe, each threaded through the one above it,
+#                 as the necklaces of the sixth generation: `links`, `count`, `tall`, `bite`,
+#                 and `rail` or `plate`.
+#
+# The nought of this font is a pill, so the hoop comes out a tall oval; the lower-case o is
+# rounder and makes the hoop a ring. Neither is a circle, which is the whole point.
+#
+# earring	name	kind	measures
+earring	nought-hoop-gold	glyphhoop	char=0 tall=0.0360 rail=0.0013 steps=72 look=gold metal=gold
+earring	nought-hoop-open	glyphhoop	char=0 tall=0.0440 rail=0.0011 rails=1 steps=72 look=steel metal=silver
+earring	nought-hoop-stones	glyphhoop	char=0 tall=0.0340 rail=0.0012 stones=18 stone=0.0015 stone_look=crystal steps=72 look=gold metal=gold
+earring	oh-hoop-rose	glyphhoop	char=o tall=0.0320 rail=0.0014 steps=72 look=rose metal=rose
+earring	ess-drop-gold	glyphdrop	char=S tall=0.0340 rail=0.0013 top=0.0024 steps=72 look=gold metal=gold
+earring	eight-drop-steel	glyphdrop	char=8 tall=0.0330 rail=0.0011 rails=1 top=0.0024 steps=72 look=steel metal=silver
+earring	ampersand-drop-copper	glyphdrop	char=& tall=0.0300 rail=0.0012 top=0.0024 steps=72 look=copper metal=copper
+earring	cue-drop-jet	glyphdrop	char=Q tall=0.0320 rail=0.0012 rails=1 top=0.0024 steps=72 look=jet metal=silver
+earring	nought-chain-drop	glyphchain	links=0 count=4 tall=0.0125 bite=0.24 rail=0.0009 top=0.0024 steps=40 look=gold metal=gold
+earring	nought-plate-chain-drop	glyphchain	links=0 count=5 tall=0.0115 bite=0.27 plate=0.0014 top=0.0024 steps=40 look=steel metal=silver
+#
+# Who wears which: the first ten runway looks. A character wears one pair, the latest
+# generation's, so these stand where the first generation's hoops stood on those ten; the hoops
+# themselves are still worn, on the kiro figures, and still built.
+#
+# worn	character	earring
+worn	phigal-01	nought-hoop-gold
+worn	phigal-02	nought-hoop-open
+worn	phigal-03	nought-hoop-stones
+worn	phigal-04	oh-hoop-rose
+worn	phigal-05	ess-drop-gold
+worn	phigal-06	eight-drop-steel
+worn	phigal-07	ampersand-drop-copper
+worn	phigal-08	cue-drop-jet
+worn	phigal-09	nought-chain-drop
+worn	phigal-10	nought-plate-chain-drop
