@@ -6,6 +6,7 @@ use std::rc::Rc;
 
 use appkit::pui::PApp;
 use appkit::pui::core::{PEvent, PMark, PMode, PPoint};
+use appkit::pui::state::PState;
 use appkit::pui::window::{PDeed, PStage};
 use appkit::theme::PLook;
 
@@ -53,5 +54,6 @@ fn look_again_with_no_phiora_to_ask_keeps_nobody_out() {
     });
     stage.send(&PEvent::PointerDown(at.expect("Look again is drawn")));
     stage.lay(DESK, PMode::of_width(DESK.width));
-    assert!(stage.panel().is_none(), "the window is put away");
+    // Put away; a machine not yet joined to the work sync is taken there next, as after signing in.
+    assert_ne!(stage.window.modal(), Some(STANDING), "the window is put away");
 }

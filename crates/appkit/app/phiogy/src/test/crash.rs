@@ -2,6 +2,7 @@
 
 use appkit::pui::PApp;
 use appkit::pui::core::{PEvent, PMark, PMode, PPoint};
+use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
 use super::{DESK, drawn, shown, staged};
