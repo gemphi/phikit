@@ -1,4 +1,4 @@
-# Each letter's words, the eight letters the house sends. {app} {name} {email} {code} {link} {minutes} {hours} {by}
+# Each letter's words, the letters the house sends. {app} {name} {email} {code} {link} {minutes} {hours} {by}
 # {host} {from} are the letter's own. A letter opens with Hello, never Hi. part is code, button or none.
 # letter	field	words
 code	subject	Your {app} code: {code}
@@ -75,3 +75,30 @@ try	lead	This letter came from Phione through {host}, from {from}. If you can re
 try	part	none
 try	after	Nothing to do: it was sent to see one arrive.
 try	foot	Sent by Phione to {email}.
+asked	subject	Your request to join {app}
+asked	preheader	You are on the list for an invitation to {app}.
+asked	title	You are on the list
+asked	hello	Hello {name},
+asked	lead	Due to an unprecedented number of interested people, we are more than flattered by your interest in receiving an invite to our virtual world.
+asked	part	none
+asked	after	Your request is on the list. We send invitations every day, by hand and by a draw; when yours comes, it holds a code that lets you in.
+asked	foot	Sent by {app} to {email}.
+review	subject	{name} asks to join {app}
+review	preheader	A request to join {app}, to approve or reject.
+review	title	A request to join
+review	hello	Hello,
+review	lead	{name} ({email}, @{handle}) asks to join {app}.
+review	part	button
+review	action	Approve or reject
+review	after	Approving mails them an invitation code; rejecting tells them nothing.
+review	foot	Sent by {app} to the house.
+invited	subject	Your invitation to {app}
+invited	preheader	You are invited to {app}: your code is inside.
+invited	title	You are invited
+invited	hello	Hello {name},
+invited	lead	You are invited to {app}. Sign in, and enter this code when you are asked.
+invited	part	code
+invited	code.name	Invitation code
+invited	code.life	(It works for {days} days; after that you are back on the list.)
+invited	after	Welcome to the virtual world.
+invited	foot	Sent by {app} to {email}.
