@@ -25,6 +25,19 @@ earring	drop-chain-steel	dropchain	fall=5 long=0.075 spread=0.014 bead_r=0.0014 
 earring	drop-chain-sapphire	dropchain	fall=5 long=0.066 spread=0.013 bead_r=0.0013 taper=0.28 fan=1.20 top=0.0034 look=sapphire metal=silver
 earring	drop-chain-pink	dropchain	fall=7 long=0.060 spread=0.015 bead_r=0.0012 taper=0.35 fan=1.15 top=0.0032 look=pink metal=gold
 #
+# The same drop chain, shorter: eight of them, from 26 to 50 mm, where the seven above fall
+# 60 to 90. No two share a count of chains, a fall, a bead, a graduation or a colour, so
+# the eight are eight shapes and not one shape eight times.
+#
+earring	drop-chain-short-gold	dropchain	fall=3 long=0.030 spread=0.0065 bead_r=0.0014 taper=0.20 fan=1.22 top=0.0034 look=gold metal=gold
+earring	drop-chain-short-silver	dropchain	fall=4 long=0.034 spread=0.0090 bead_r=0.0013 taper=0.26 fan=1.18 top=0.0032 look=silver metal=silver
+earring	drop-chain-short-pearl	dropchain	fall=5 long=0.038 spread=0.0110 bead_r=0.0013 taper=0.30 fan=1.14 top=0.0034 look=pearl metal=silver
+earring	drop-chain-short-jet	dropchain	fall=5 long=0.028 spread=0.0100 bead_r=0.0012 taper=0.38 fan=1.26 top=0.0030 look=jet metal=silver
+earring	drop-chain-short-crystal	dropchain	fall=6 long=0.042 spread=0.0130 bead_r=0.0011 taper=0.33 fan=1.10 top=0.0030 look=crystal metal=silver
+earring	drop-chain-short-rose	dropchain	fall=4 long=0.046 spread=0.0075 bead_r=0.0015 taper=0.16 fan=1.28 top=0.0036 look=rose metal=rose
+earring	drop-chain-short-turquoise	dropchain	fall=7 long=0.026 spread=0.0145 bead_r=0.0010 taper=0.42 fan=1.08 top=0.0028 look=turquoise metal=gold
+earring	drop-chain-short-steel	dropchain	fall=3 long=0.050 spread=0.0055 bead_r=0.0016 taper=0.14 fan=1.32 top=0.0038 look=steel metal=silver
+#
 # Who wears which: the sixteen base figures, the only ones with nothing in their ears, so a
 # pair of this generation is seen on a character without taking a pair off anybody.
 #
@@ -41,3 +54,7 @@ worn	ls-base-09	drop-chain-gold
 worn	ls-base-10	drop-chain-steel
 worn	ls-base-11	drop-chain-sapphire
 worn	ls-base-12	drop-chain-pink
+worn	ls-base-13	drop-chain-short-gold
+worn	ls-base-14	drop-chain-short-silver
+worn	ls-base-15	drop-chain-short-pearl
+worn	ls-base-16	drop-chain-short-jet
