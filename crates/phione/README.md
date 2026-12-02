@@ -205,15 +205,15 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 | ![01](doc/flow/01-app-gate.svg) | ![02](doc/flow/02-one-start.svg) |
 | **01 The app asks for the sign-in.** The window is covered until someone signs in. *Half: Phiogy asks for the email and the code itself, not on a Phione page yet.* | **02 Phione: email or handle.** One field, with Paste beside it, and a code by default. *Half: built in Phiogy's window and the web's account window; the Paste button and the Phione page are to come.* |
 | ![03](doc/flow/03-one-code.svg) | ![04](doc/flow/04-mail-code.svg) |
-| **03 Check your mail.** Six boxes, pasting allowed, another code after 45 seconds. *Half: one field for the code, with Send another.* | **04 The letter with the code.** From hello@phiogy.com, sent by Phione: Phiogy's band and mark, the code in its well. *Built as plain words; the look is planned.* |
+| **03 Check your mail.** Six boxes, pasting allowed, another code after 45 seconds. *Half: one field for the code, with Send another.* | **04 The letter with the code.** From hello@phiogy.com, sent by Phione: the box of light with Phiogy's mark, the code in the middle. *Built.* |
 | ![05](doc/flow/05-one-new.svg) | ![06](doc/flow/06-one-password.svg) |
 | **05 Welcome.** Only the first time: a name, and a handle suggested from the email. *Half: the account is made with both from the email; changing them here is to come.* | **06 With a password.** Email or handle and the password. *Built (the web's account window).* |
 | ![07](doc/flow/07-one-forgot.svg) | ![07](doc/flow/07-mail-reset.svg) |
-| **07 Forgot your password.** The same answer whether or not the account exists. *Built.* | **07 The letter with the link.** From hello@phiogy.com, in Phiogy's look like every letter. *Built; the look is planned (the letters go out as plain words today).* |
+| **07 Forgot your password.** The same answer whether or not the account exists. *Built.* | **07 The letter with the link.** From hello@phiogy.com, in the same box of light as every letter. *Built.* |
 | ![08](doc/flow/08-one-reset.svg) | ![09](doc/flow/09-one-ask.svg) |
 | **08 A new password.** It signs out every other place. *Built.* | **09 Ask to join.** For a person not yet in; an invitation lets them in at once. *Built (phiogy.com/download).* |
 | ![10](doc/flow/10-admin-access.svg) | ![11](doc/flow/11-mail-in.svg) |
-| **10 Access (administrator).** Requests, decisions, invitations. *Built.* | **11 The letter: you are in.** In the same look, one button. *Built as plain words; the look is planned.* |
+| **10 Access (administrator).** Requests, decisions, invitations. *Built.* | **11 The letter: you are in.** In the same look, one button. *Built.* |
 | ![12](doc/flow/12-one-back.svg) | ![13](doc/flow/13-app-in.svg) |
 | **12 Taking you back.** A pass that works once, for two minutes. *Built on the web, planned for the window and the phone.* | **13 The app, signed in.** Work sync the first time. *Built.* |
 | ![14](doc/flow/14-one-account.svg) | ![15](doc/flow/15-app-crash.svg) |
@@ -227,7 +227,7 @@ This happens once, then again only when a secret changes. Nobody types a secret 
 
 The house sends eight letters, every one in the same box: the sign-in code, confirm your address, a new password,
 password changed, an invitation to join, you are in, a work machine's code, and Phione's own letter to see mail arrive
-(password changed and the invitation are planned; the others are sent today, as words alone).
+(Phione's own letter goes only to the house; the other seven go to people).
 
 Every letter is a box of four layers of light, one inside the other as a lamp's lens is: the deep frame with the app's
 mark, two rims each lighter than the one round it, and the core, near white, where the words are. It reads like a
@@ -238,8 +238,10 @@ A letter wears a theme from the drawer, the app's own unless it names another, a
 theme's one colour only, never another colour. The frame is `data/letter/letter.html`, the middle a part of
 `part.tsv`, the words `word.tsv`, who it is from `brand.tsv`, the themes `theme.tsv` (written from phi-kit's
 `theme.json` by `doc/letter/theme.py`) and how a colour becomes the layers `shade.tsv`. `python doc/letter/draw.py
-phiogy all <folder>` writes every letter in every theme to look at. *Planned: Phione sends them; today the letters go
-out as words alone, opening with Hello.*
+phiogy all <folder>` writes every letter in every theme to look at. *Built: Phione sends every letter in two parts, the
+words alone and the look, both from the same rows of `word.tsv` (`src/look.rs`); Phiora names each letter it hands
+Phione (`look` and `values`) and sends password changed and the invitation where they happen. The mark, its dark twin
+for light themes and the face are served from `phiegg.com/cdn/mail/`.*
 
 ## What is left, in order
 
