@@ -16,6 +16,7 @@ use std::time::{Duration, Instant};
 use chrono::Utc;
 use serde_json::{Value, json};
 
+use crate::look;
 use crate::change;
 use crate::code::{self, CodeBook};
 use crate::crash;
@@ -147,7 +148,7 @@ fn mail(live: &Live, body: &[u8]) -> Result<Value, No> {
         true => word("from"),
         false => now.from.as_str(),
     };
-    let letter = Letter::new(from, word("to"), word("subject"), word("text")).ok_or(No(400, "letter", String::new()))?;
+    let letter = Letter::new(from, word("to"), word("subject"), word("text")).ok_or(No(400, "letter", String::new()))?.with_html(dressed(&asked));
     let id = letter::id();
     match smtp::send(&now, &letter, &id) {
         Ok(()) => {
@@ -160,6 +161,28 @@ fn mail(live: &Live, body: &[u8]) -> Result<Value, No> {
             Err(No(502, "mail", why))
         }
     }
+}
+
+/// The letter Phiora names (`look`, a letter of data/letter/word.tsv) in its look, filled from its `values` (words and
+/// numbers only) and sent from the app it names (Phiogy when it names none); nothing when it names no letter.
+fn dressed(asked: &Value) -> Option<String> {
+    let kind = asked.get("look").and_then(Value::as_str)?;
+    let values: Vec<(String, String)> = asked
+        .get("values")
+        .and_then(Value::as_object)
+        .map(|all| {
+            all.iter()
+                .filter_map(|(name, value)| match value {
+                    Value::String(text) => Some((name.clone(), text.clone())),
+                    Value::Number(number) => Some((name.clone(), number.to_string())),
+                    _ => None,
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let app = values.iter().find(|(name, _)| name == "app").map_or("Phiogy", |(_, app)| app.as_str());
+    let own: Vec<(&str, &str)> = values.iter().map(|(name, value)| (name.as_str(), value.as_str())).collect();
+    look::letter(kind, app, &own)
 }
 
 /// Read a request: its first line, the word it carries and its body.

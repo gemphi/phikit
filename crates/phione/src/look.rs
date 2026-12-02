@@ -94,14 +94,28 @@ fn shades(colour: &str) -> HashMap<String, String> {
     out
 }
 
+/// Words as HTML shows them: what could open a tag or end a value is written out.
+fn escape(text: &str) -> String {
+    text.chars()
+        .map(|c| match c {
+            '&' => "&amp;".to_string(),
+            '<' => "&lt;".to_string(),
+            '>' => "&gt;".to_string(),
+            '"' => "&quot;".to_string(),
+            '\'' => "&#39;".to_string(),
+            other => other.to_string(),
+        })
+        .collect()
+}
+
 /// The letter `kind` (a letter of word.tsv) from `app` (a row set of brand.tsv) as HTML, its own words filled from
-/// `own` ({app}, {code}, {email}, {minutes} ...); nothing when the letter, the app or its theme is not in the tables.
+/// `own` ({app}, {code}, {email}, {minutes} ...), each escaped; nothing when the letter, the app or its theme is not in the tables.
 pub fn letter(kind: &str, app: &str, own: &[(&str, &str)]) -> Option<String> {
     let key = app.to_lowercase();
     let mut values: HashMap<String, String> = rows(BRAND).filter(|row| row.len() > 2 && row[0] == key).map(|row| (row[1].to_string(), row[2].to_string())).collect();
     let colour = rows(THEME).find(|row| row.len() > 2 && Some(row[0]) == values.get("theme").map(String::as_str)).map(|row| row[2].to_string())?;
     values.extend(shades(&colour));
-    values.extend(own.iter().map(|(name, value)| (name.to_string(), value.to_string())));
+    values.extend(own.iter().map(|(name, value)| (name.to_string(), escape(value))));
     let words: Vec<(String, String)> = rows(WORD).filter(|row| row.len() > 2 && row[0] == kind).map(|row| (row[1].to_string(), row[2].to_string())).collect();
     let part_name = words.iter().find(|(field, _)| field == "part")?.1.clone();
     for (field, text) in &words {
