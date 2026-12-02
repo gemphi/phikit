@@ -78,6 +78,20 @@ fn gate(at: &str) -> (Phiogy, PStage, Rc<PLook>) {
     (app, stage, look)
 }
 
+/// The page asks for a code on a thread of its own: it is ticked until the code's answer is shown (or a while passed).
+fn answer_of(stage: &mut PStage, look: &PLook, said: &str) -> String {
+    for _ in 0..300 {
+        stage.tick();
+        stage.lay(DESK, PMode::of_width(DESK.width));
+        let text = shown(stage, look).join(" ");
+        if text.contains(said) {
+            return text;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    shown(stage, look).join(" ")
+}
+
 /// A press on the first line of words that reads so.
 fn press(stage: &mut PStage, look: &PLook, wanted: &str) -> bool {
     let at = drawn(stage, look).iter().find_map(|mark| match mark {
@@ -96,8 +110,7 @@ fn an_email_and_the_code_mailed_sign_me_in_and_the_first_time_make_my_account() 
     // The email is typed first: the field that has the keys as the page opens.
     typed(&mut stage, "noor@example.com");
     assert!(press(&mut stage, &look, &word("signin.send")));
-    stage.lay(DESK, PMode::of_width(DESK.width));
-    let text = shown(&stage, &look).join(" ");
+    let text = answer_of(&mut stage, &look, &desk.text.fill("signin.sent", "to", "noor@example.com"));
     assert!(text.contains(&desk.text.fill("signin.sent", "to", "noor@example.com")), "{text:?}");
     // The code, handed back on this machine, is in its field, which has the keys: Enter signs in.
     assert!(text.contains("482913"), "{text:?}");
@@ -114,8 +127,7 @@ fn a_wrong_code_is_said_in_phioras_words_and_nobody_is_signed_in() {
     let desk = app.desk();
     typed(&mut stage, "noor.hale");
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)), "Enter in the email field asks for a code");
-    stage.lay(DESK, PMode::of_width(DESK.width));
-    let text = shown(&stage, &look).join(" ");
+    let text = answer_of(&mut stage, &look, desk.text.get("signin.sent.handle"));
     assert!(text.contains(&desk.text.get("signin.sent.handle").to_string()), "a handle's address is never said: {text:?}");
     typed(&mut stage, "111111");
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));

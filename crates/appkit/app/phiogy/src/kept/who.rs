@@ -9,6 +9,9 @@
 //! asked by, and the names in what is sent and answered, are
 //! `data/keep.tsv`.
 
+use std::sync::mpsc::{self, Receiver};
+
+use appkit::service::PTable;
 use serde_json::{Value, json};
 
 use super::Kept;
@@ -80,14 +83,31 @@ impl Kept {
     /// makes it, Phiora never sees it). The code itself only where Phiora
     /// hands it back, from a Phione on this machine that shows its codes.
     /// Why not, as Phiora says it.
-    pub fn ask_code(&self, login: &str) -> Result<Option<String>, String> {
-        let Some(phiora) = self.phiora.borrow().clone() else { return Err(String::new()) };
-        let body = json!({ self.word.get("code.login"): login.trim() });
-        let (done, said) = phiora.said(self.word.get("ask.code"), &body.to_string()).unwrap_or_default();
-        match done {
-            true => Ok(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[self.word.get("said.code")].as_str().map(str::to_string))),
-            false => Err(self.refusal(&said)),
-        }
+    ///
+    /// Asked on a thread of its own: Phiora mails the code before it answers, and the window goes on meanwhile. The
+    /// answer comes on what is handed back, once: the code where a Phione on this machine shows it, or why not.
+    pub fn ask_code(&self, login: &str) -> Receiver<Result<Option<String>, String>> {
+        let (tell, told) = mpsc::channel();
+        let Some(phiora) = self.phiora.borrow().clone() else {
+            _ = tell.send(Err(String::new()));
+            return told;
+        };
+        let word = self.word.clone();
+        let body = json!({ word.get("code.login"): login.trim() }).to_string();
+        let ask = move || {
+            let (done, said) = phiora.said(word.get("ask.code"), &body).unwrap_or_default();
+            let answer = match done {
+                true => Ok(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[word.get("said.code")].as_str().map(str::to_string))),
+                false => Err(refused(&word, &said)),
+            };
+            _ = tell.send(answer);
+        };
+        // A page has one thread: there it is asked at once.
+        #[cfg(not(target_family = "wasm"))]
+        let _ = std::thread::Builder::new().name(self.word.get("ask.code").to_string()).spawn(ask);
+        #[cfg(target_family = "wasm")]
+        ask();
+        told
     }
 
     /// Sign in with the code mailed: as the account of that address, or,
@@ -107,7 +127,7 @@ impl Kept {
 
     /// What Phiora said when it refused, in its own words.
     pub(super) fn refusal(&self, said: &str) -> String {
-        serde_json::from_str::<Value>(said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()
+        refused(&self.word, said)
     }
 
     /// Make an account on Phiora with a handle, a name and a password: it is the guest's own session
@@ -143,4 +163,9 @@ impl Kept {
     pub fn export(&self) -> Option<String> {
         self.phiora.borrow().as_ref().and_then(|phiora| phiora.get(self.word.get("ask.export")))
     }
+}
+
+/// What Phiora said when it refused, in its words (`said.message`); nothing where it said none.
+fn refused(word: &PTable, said: &str) -> String {
+    serde_json::from_str::<Value>(said).ok().and_then(|said| said[word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()
 }
