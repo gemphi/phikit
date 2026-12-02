@@ -108,22 +108,70 @@ fn escape(text: &str) -> String {
         .collect()
 }
 
-/// The letter `kind` (a letter of word.tsv) from `app` (a row set of brand.tsv) as HTML, its own words filled from
-/// `own` ({app}, {code}, {email}, {minutes} ...), each escaped; nothing when the letter, the app or its theme is not in the tables.
-pub fn letter(kind: &str, app: &str, own: &[(&str, &str)]) -> Option<String> {
-    let key = app.to_lowercase();
-    let mut values: HashMap<String, String> = rows(BRAND).filter(|row| row.len() > 2 && row[0] == key).map(|row| (row[1].to_string(), row[2].to_string())).collect();
-    let colour = rows(THEME).find(|row| row.len() > 2 && Some(row[0]) == values.get("theme").map(String::as_str)).map(|row| row[2].to_string())?;
-    values.extend(shades(&colour));
-    values.extend(own.iter().map(|(name, value)| (name.to_string(), escape(value))));
-    let words: Vec<(String, String)> = rows(WORD).filter(|row| row.len() > 2 && row[0] == kind).map(|row| (row[1].to_string(), row[2].to_string())).collect();
-    let part_name = words.iter().find(|(field, _)| field == "part")?.1.clone();
-    for (field, text) in &words {
-        let filled = fill(text, &values);
-        values.insert(field.clone(), filled);
+/// A letter as it goes: its subject, its words alone, and its look, all from the same rows of word.tsv.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Dressed {
+    pub subject: String,
+    pub words: String,
+    pub html: String,
+}
+
+/// A line of word.tsv as words alone: a link keeps its address after its words, any other markup goes.
+fn plain(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(open) = rest.find('<') {
+        out.push_str(&rest[..open]);
+        let tag = &rest[open..];
+        let close = tag.find('>').map_or(tag.len(), |at| at + 1);
+        let href = tag[..close].split("href=\"").nth(1).and_then(|after| after.split('"').next());
+        match (href, tag[close..].find("</a>")) {
+            (Some(link), Some(end)) => {
+                out.push_str(&format!("{} ({link})", &tag[close..close + end]));
+                rest = &tag[close + end + 4..];
+            }
+            _ => rest = &tag[close..],
+        }
     }
+    out.push_str(rest);
+    out
+}
+
+/// The letter `kind` (a letter of word.tsv) from `app` (a row set of brand.tsv), filled from `own` ({app}, {code},
+/// {email}, {minutes} ...): the look with every value escaped, the subject and the words with them as they are. On a
+/// light frame the mark is the dark one. Nothing when the letter, the app or its theme is not in the tables.
+pub fn letter(kind: &str, app: &str, own: &[(&str, &str)]) -> Option<Dressed> {
+    let key = app.to_lowercase();
+    let mut base: HashMap<String, String> = rows(BRAND).filter(|row| row.len() > 2 && row[0] == key).map(|row| (row[1].to_string(), row[2].to_string())).collect();
+    let colour = rows(THEME).find(|row| row.len() > 2 && Some(row[0]) == base.get("theme").map(String::as_str)).map(|row| row[2].to_string())?;
+    base.extend(shades(&colour));
+    let light_frame = base.get("one.ink").is_some_and(|ink| ink != "#ffffff");
+    if let (true, Some(dark)) = (light_frame, base.get("mark.dark").cloned()) {
+        base.insert("mark".into(), dark);
+    }
+    let words: Vec<(String, String)> = rows(WORD).filter(|row| row.len() > 2 && row[0] == kind).map(|row| (row[1].to_string(), row[2].to_string())).collect();
+    let field = |name: &str| words.iter().find(|(field, _)| field == name).map(|(_, text)| text.clone());
+    let part_name = field("part")?;
+    let filled = |escaped: bool| -> HashMap<String, String> {
+        let mut values = base.clone();
+        values.extend(own.iter().map(|(name, value)| (name.to_string(), if escaped { escape(value) } else { value.to_string() })));
+        for (name, text) in &words {
+            let line = fill(text, &values);
+            values.insert(name.clone(), line);
+        }
+        values
+    };
+    let (mut look, said) = (filled(true), filled(false));
     let part = rows(PART).find(|row| row[0] == part_name).map(|row| row.get(1).copied().unwrap_or("").to_string())?;
-    let block = fill(&part, &values);
-    values.insert("block".into(), block);
-    Some(fill(FRAME, &values))
+    let block = fill(&part, &look);
+    look.insert("block".into(), block);
+    let get = |name: &str| said.get(name).cloned().unwrap_or_default();
+    let middle = match part_name.as_str() {
+        "code" => format!("{}: {}\n{}", get("code.name"), get("code"), get("code.life")),
+        "button" => format!("{}: {}", get("action"), get("link")),
+        _ => String::new(),
+    };
+    let lines = [get("title"), get("hello"), plain(&get("lead")), middle, plain(&get("after")), get("foot")];
+    let words = lines.iter().filter(|line| !line.is_empty()).cloned().collect::<Vec<_>>().join("\n\n") + "\n";
+    Some(Dressed { subject: get("subject"), words, html: fill(FRAME, &look) })
 }

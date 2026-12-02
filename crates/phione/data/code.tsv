@@ -17,9 +17,6 @@ hour	6
 # Whether the code is in Phione's answer as well as the letter: only for a
 # Phione on one's own machine, with no mailbox (a server's own row: yes).
 show	no
-# The letter. {app} is the app it is for, {code} the code, {minutes} how
-# long it works.
-subject	Your {app} code: {code}
-text	Hello,\n\nYour code to sign in to {app} is:\n\n    {code}\n\nIt works once and runs out in {minutes} minutes. If it was not you, nothing happens: nobody gets in without the code.\n\nThe {app} team
+# The letter: its subject, its words and its look are data/letter/word.tsv's "code" rows.
 # The app a code is for when Phiora names none.
 app	Phiogy

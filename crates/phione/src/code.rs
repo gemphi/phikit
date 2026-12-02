@@ -57,8 +57,8 @@ pub fn ask(set: &Set, mail: &Mail, book: &CodeBook, body: &[u8], now: Instant) -
     let life = Duration::from_secs(number(set, "life"));
     let minutes = (life.as_secs() / 60).to_string();
     let fill = [("app", app), ("code", code.as_str()), ("minutes", minutes.as_str())];
-    let look = look::letter("code", app, &[fill[0], fill[1], fill[2], ("email", to.as_str())]);
-    let letter = Letter::new(&mail.from, &to, &Set::fill(&set.code, "subject", &fill), &Set::fill(&set.code, "text", &fill)).ok_or_else(|| refused(400, "letter", ""))?.with_html(look);
+    let dressed = look::letter("code", app, &[fill[0], fill[1], fill[2], ("email", to.as_str())]).ok_or_else(|| refused(502, "letter", "no look"))?;
+    let letter = Letter::new(&mail.from, &to, &dressed.subject, &dressed.words).ok_or_else(|| refused(400, "letter", ""))?.with_html(Some(dressed.html));
     let key = to.to_lowercase();
     {
         let mut book = book.open();
