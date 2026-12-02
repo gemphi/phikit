@@ -27,7 +27,8 @@ fn door(port: u16, code: &str) -> Door {
 fn mailed(told: &std::sync::mpsc::Receiver<Vec<String>>) -> (String, String) {
     let heard = told.recv().unwrap();
     let letter = heard.iter().find(|said| said.contains("Subject:")).unwrap().clone();
-    let body: String = letter.split("\r\n\r\n").nth(1).unwrap().split_whitespace().collect();
+    let words = letter.split("Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n").nth(1).unwrap();
+    let body: String = words.split("\r\n--").next().unwrap().split_whitespace().collect();
     let words = String::from_utf8(STANDARD.decode(body).unwrap()).unwrap();
     let code = words.split_whitespace().find(|word| word.len() == 6 && word.chars().all(|c| c.is_ascii_digit())).unwrap().to_string();
     (letter, code)
@@ -49,6 +50,12 @@ fn a_code_is_mailed_and_works_once() {
     let (letter, code) = mailed(&told);
     assert!(letter.contains(&format!("Subject: Your Phiogy code: {code}\r\n")), "{letter}");
     assert!(letter.contains("To: Noor@Example.com\r\n"), "{letter}");
+    let look = letter.split("Content-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n").nth(1).expect("the letter's look beside its words");
+    let look: String = look.split("\r\n--").next().unwrap().split_whitespace().collect();
+    let look = String::from_utf8(STANDARD.decode(look).unwrap()).unwrap();
+    assert!(look.contains(&code) && look.contains("Sign-in code") && look.contains("Noor@Example.com"), "the look holds the code, its name and the address");
+    let unfilled = look.split('{').skip(1).any(|after| after.split_once('}').is_some_and(|(name, _)| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '.')));
+    assert!(!unfilled, "nothing left unfilled in the look");
     assert_eq!(take(&door, "noor@example.com", &format!("{} {}", &code[..3], &code[3..])), 200, "any case, spaces allowed");
     assert_eq!(take(&door, "noor@example.com", &code), 400, "once only");
 }
