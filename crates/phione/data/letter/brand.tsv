@@ -1,0 +1,10 @@
+# Who a letter is from: each app's name, site, mark and face, and the theme its letters wear unless the letter names
+# another (a person's own theme from the drawer). The theme's colour is theme.tsv's; its layers are shade.tsv's. The
+# mark is the app's icon drawn white on a clear ground; the mark and the face are served from phiegg.com/cdn/mail/.
+# app	name	value
+phiogy	app.name	phiogy
+phiogy	site	https://phiogy.com
+phiogy	site.name	phiogy.com
+phiogy	theme	phiogy
+phiogy	mark	https://phiegg.com/cdn/mail/phiogy-mark.png
+phiogy	font	https://phiegg.com/cdn/mail/Phifing-Light.woff2

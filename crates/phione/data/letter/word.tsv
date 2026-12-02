@@ -1,0 +1,77 @@
+# Each letter's words, the eight letters the house sends. {app} {name} {email} {code} {link} {minutes} {hours} {by}
+# {host} {from} are the letter's own. A letter opens with Hello, never Hi. part is code, button or none.
+# letter	field	words
+code	subject	Your {app} code: {code}
+code	preheader	{code} is your code to sign in to {app}. It runs out in {minutes} minutes.
+code	title	Sign in to {app}
+code	hello	Hello,
+code	lead	Someone asked to sign in to {app} with {email}. If it was you, enter this code to finish signing in.
+code	part	code
+code	code.name	Sign-in code
+code	code.life	(It works once and runs out {minutes} minutes after it was sent.)
+code	after	If it wasn't you, nothing happens: nobody gets in without the code, and you can leave this letter.
+code	foot	Sent by {app} to {email}.
+verify	subject	Your {app} code: {code}
+verify	preheader	Confirm {email} for {app}.
+verify	title	Confirm your address
+verify	hello	Hello {name},
+verify	lead	Enter this code in {app} to confirm {email} is yours. Or <a href="{link}" style="color:inherit">confirm it with one click</a>.
+verify	part	code
+verify	code.name	Confirmation code
+verify	code.life	(The code and the link work once and run out in {hours} hours.)
+verify	after	If you didn't sign up for {app}, you can leave this letter.
+verify	foot	Sent by {app} to {email}.
+reset	subject	Reset your {app} password
+reset	preheader	Choose a new password for your {app} account.
+reset	title	A new password
+reset	hello	Hello {name},
+reset	lead	Someone asked to reset the password for your {app} account. If it was you, choose a new one here.
+reset	part	button
+reset	action	Choose a new password
+reset	after	The link works once and runs out in {minutes} minutes. If it wasn't you, leave this letter: your password stays the same.
+reset	foot	Sent by {app} to {email}.
+changed	subject	Your {app} password was changed
+changed	preheader	The password for your {app} account was just changed.
+changed	title	Password changed
+changed	hello	Hello {name},
+changed	lead	The password for your {app} account was just changed, and every other place you were signed in was signed out.
+changed	part	button
+changed	action	It wasn't me
+changed	after	If it was you, there is nothing to do. If it wasn't, choose a new password now: the link works once and runs out in {minutes} minutes.
+changed	foot	Sent by {app} to {email}.
+join	subject	{by} invited you to {app}
+join	preheader	You're invited to join {app}.
+join	title	You're invited
+join	hello	Hello,
+join	lead	{by} invited you to join {app}. Sign in with {email} and you are in at once: no request, no wait.
+join	part	button
+join	action	Join {app}
+join	after	The invitation waits for {email} until you use it. If you don't know {by}, you can leave this letter.
+join	foot	Sent by {app} to {email}.
+in	subject	You are in: {app} for Windows
+in	preheader	You can download {app} for Windows now.
+in	title	You are in
+in	hello	Hello {name},
+in	lead	An administrator of Phiegg has let you in. Sign in on {site.name} to download {app} for Windows.
+in	part	button
+in	action	Download {app}
+in	after	The download opens only while you are signed in, so the link is no use to anyone else.
+in	foot	Sent by {app} to {email}.
+machine	subject	Your {app} work machine invitation
+machine	preheader	An invitation code for this machine's work sync.
+machine	title	A work machine
+machine	hello	Hello {name},
+machine	lead	Your administrator invited this machine to {app} work sync. Open {app}, sign in, and enter this code in the Work sync steps.
+machine	part	code
+machine	code.name	Invitation code
+machine	code.life	(It works once.)
+machine	after	If you weren't expecting it, ask your administrator before you use it.
+machine	foot	Sent by {app} to {email}.
+try	subject	Phione can send mail
+try	preheader	A letter to see mail arrive.
+try	title	Mail works
+try	hello	Hello,
+try	lead	This letter came from Phione through {host}, from {from}. If you can read it, every letter the house sends can reach you.
+try	part	none
+try	after	Nothing to do: it was sent to see one arrive.
+try	foot	Sent by Phione to {email}.

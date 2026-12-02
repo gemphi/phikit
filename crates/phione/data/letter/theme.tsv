@@ -1,0 +1,19 @@
+# The drawer's themes (puikit app/phi-kit/src/theme.json, written by doc/letter/theme.py): a letter wears one,
+# its four layers shades of the theme's colour (shade.tsv).
+# theme	label	colour
+phiogy	Phiogy	#2f6bff
+phiegg	Phiegg	#c67139
+boldland	Boldland	#c25ee8
+discord	Discord	#5865f2
+whatsapp	WhatsApp	#00a884
+apple	Apple	#0a84ff
+telegram	Telegram	#2aabee
+slack	Slack	#36c5f0
+spotify	Spotify	#1db954
+notion	Notion	#2383e2
+github	GitHub	#2f81f7
+twitch	Twitch	#9146ff
+snapchat	Snapchat	#ffdd00
+instagram	Instagram	#d62976
+linear	Linear	#5e6ad2
+netflix	Netflix	#e50914

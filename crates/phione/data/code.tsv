@@ -20,6 +20,6 @@ show	no
 # The letter. {app} is the app it is for, {code} the code, {minutes} how
 # long it works.
 subject	Your {app} code: {code}
-text	Hi,\n\nYour code to sign in to {app} is:\n\n    {code}\n\nIt works once and runs out in {minutes} minutes. If it was not you, nothing happens: nobody gets in without the code.\n\nThe {app} team
+text	Hello,\n\nYour code to sign in to {app} is:\n\n    {code}\n\nIt works once and runs out in {minutes} minutes. If it was not you, nothing happens: nobody gets in without the code.\n\nThe {app} team
 # The app a code is for when Phiora names none.
 app	Phiogy

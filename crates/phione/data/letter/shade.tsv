@@ -1,0 +1,32 @@
+# How a theme's one colour becomes a letter's four layers of light (and its words' inks). Never another colour: only
+# the one the theme chose (the user, 2026-12-01), softened, then lit. The colour is first softened toward mist (the
+# base), so it is never loud; the frame is the base, deeper at its left; and each layer inside is the one round it with
+# a thin overlay of white light, the same small step each time, so the edges are soft ("as if using an overlay of
+# opacity light"). Every value is worked out as a plain colour, so a mail reader shows it as drawn.
+# kind	name	value
+# What a colour is mixed toward.
+toward	black	#000000
+toward	white	#ffffff
+toward	grey	#5a5f6b
+toward	mist	#9aa0ad
+# The base: the theme's colour, keeping this share, the rest mist.
+base	mist	70
+# The frame (layer 1), from the base: its deep left (share of the base, the rest black) to the base itself.
+frame	from	70
+frame	to	88
+frame	fill	100
+# The light laid over each layer inside, in percent of white; a layer's far side keeps `fade` percent of it.
+light	two	20
+light	three	20
+light	four	24
+light	fade	60
+# Inks, from the base: (name, toward, share of the base).
+ink	ink	black	30
+ink	soft	black	46
+ink	code.label	black	56
+ink	page	white	8
+ink	page.dark	black	10
+ink	under	grey	26
+ink	under.dark	mist	24
+# Where words on the frame and on a button turn from white to the deep ink: the frame's lightness (0 to 1) above this.
+turn	light.at	0.62
