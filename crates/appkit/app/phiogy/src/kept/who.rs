@@ -106,7 +106,7 @@ impl Kept {
     }
 
     /// What Phiora said when it refused, in its own words.
-    fn refusal(&self, said: &str) -> String {
+    pub(super) fn refusal(&self, said: &str) -> String {
         serde_json::from_str::<Value>(said).ok().and_then(|said| said[self.word.get("said.message")].as_str().map(str::to_string)).unwrap_or_default()
     }
 

@@ -30,3 +30,6 @@ newpft	Publish a PFT	plus	drawer
 signin	Sign in	user	whole	bare	must
 # Phiogy closed by itself last time: what the report sent said, and Carry on (part/crash.rs).
 crash	Closed by itself	check
+# Signed in is not in: one the house has not let in meets where they stand, and types the invitation code mailed to them
+# (part/standing.rs). It covers the window and only coming in or signing out puts it away.
+standing	By invitation	user	whole	bare	must

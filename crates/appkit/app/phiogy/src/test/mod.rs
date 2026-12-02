@@ -43,6 +43,7 @@ mod phiora;
 mod picture;
 #[cfg(not(target_family = "wasm"))]
 mod signin;
+mod standing;
 mod site;
 mod system;
 mod tab;

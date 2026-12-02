@@ -125,3 +125,7 @@ work.tool	work.tool	0	text:1	2
 crash.say	crash.say	0	text:1	-
 crash.fact	crash.fact	0	1	-	-	-	-	-	-	-	2
 crash.tool	crash.tool	0	text:1	2
+standing.say	standing.say	0	text:1	-
+standing.code	standing.code	0	text:1	-
+standing.said	standing.said	0	1	-
+standing.tool	standing.tool	0	text:1	2

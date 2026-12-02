@@ -716,3 +716,14 @@ crash.fact.where	Where
 crash.fact.version	Version
 crash.fact.steps	Steps before it
 crash.carry	Carry on
+standing.title	You're on the list
+standing.asked.1	Due to an unprecedented number of interested people, Phiogy is by invitation. We're more than flattered by your interest - your request is in.
+standing.asked.2	We approve requests by hand, and a draw invites more every day. Your invitation comes by email, with a code.
+standing.invited.1	You're invited. Type the code from your invitation email - it works for four days.
+standing.refused.1	Your request is on the list. We'll write when a place opens.
+standing.code	Invitation code
+standing.code.hint	8-digit code from the email
+standing.enter	Come in
+standing.again	Look again
+standing.out	Sign out
+standing.wrong	That code is not right, or has run out.

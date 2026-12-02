@@ -107,3 +107,9 @@ ask.code.take	/auth/code/take
 code.login	login
 code.code	code
 said.code	devCode
+# How the person stands with the house (kept/standing.rs): what it is asked by, the name of their state in what it
+# answers and the state that is in; using the invitation code mailed to them (sent as `code.code`).
+ask.access	/access
+access.state	state
+access.in	in
+ask.redeem	/access/redeem

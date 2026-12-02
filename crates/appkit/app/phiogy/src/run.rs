@@ -280,7 +280,13 @@ pub fn run(word: &[String]) {
     // when nothing else must come first (the sign-in, the work sync); the report is sent whether or not it is read.
     crashed.iter().for_each(|(path, value)| app.desk().shelf.set(path, value));
     let told = (!crashed.is_empty()).then(|| PDeed::Open(crate::part::crash::CRASH.to_string()));
-    let welcome = (kept && guest).then(|| PDeed::Open(crate::part::signin::SIGNIN.to_string())).or_else(|| (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string()))).or(told);
+    // One signed in whom the house has not let in meets where they stand, and nothing behind it.
+    let out = asked && !guest && crate::part::standing::read(app.desk());
+    let welcome = match (kept && guest, out) {
+        (true, _) => Some(PDeed::Open(crate::part::signin::SIGNIN.to_string())),
+        (false, true) => Some(PDeed::Open(crate::part::standing::STANDING.to_string())),
+        (false, false) => (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())).or(told),
+    };
     let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(welcome);
     deed.for_each(|deed| _ = stage.window.apply(&deed));
     // A tool is told to the viewer as a word: the stage does what was

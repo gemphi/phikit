@@ -4,8 +4,8 @@
 //! handle) and are mailed a code, which signs them in and, the first time, makes their account; or
 //! they sign in with a handle and a password, or make an account (their name too), or, where Phiora
 //! lets anyone be one of its members to try things, choose one of those. A password is drawn as
-//! marks and sent to Phiora alone. Signed in, a person not yet taken through the work sync is taken
-//! through it next.
+//! marks and sent to Phiora alone. Signed in, one the house has not let in meets where they stand
+//! (part/standing.rs); one let in and not yet taken through the work sync is taken through it next.
 
 use std::cell::{Cell, RefCell};
 
@@ -20,6 +20,18 @@ use super::Desk;
 pub const SIGNIN: &str = "signin";
 /// The token the window is filled with: the page covers what is behind it, which is not for a guest.
 const GROUND: &str = "window.fill";
+
+/// In: the page in front is put away, and a machine not yet joined to the work sync joins it, no code and no steps (an
+/// administrator connects it); the Work sync drawer says so. Signing in and an invitation code used both end here.
+pub fn enter(desk: &Desk) {
+    let mut wish = desk.wish.borrow_mut();
+    wish.push(PDeed::Close);
+    #[cfg(not(target_family = "wasm"))]
+    if !desk.work.joined(&desk.kept) {
+        _ = desk.work.join(&desk.kept, desk.text.get("work.notice"));
+        wish.push(PDeed::Open(super::work::WORK.to_string()));
+    }
+}
 
 /// What a press on the page means.
 #[derive(Debug, Clone, PartialEq)]
@@ -80,8 +92,7 @@ impl Gate {
         }
     }
 
-    /// Signed in: the page is put away, and a machine not yet joined to the work sync joins it, no code
-    /// and no steps (an administrator connects it); the Work sync drawer says so.
+    /// Signed in: the way in (`enter`) for one the house let in, else where they stand.
     fn welcome(&self) {
         // A members' site that was refused to nobody (Phiora asked, nothing given, no rooms read) is read again as the
         // person now signed in: at a desk the program opens again, with the words it was given.
@@ -92,12 +103,10 @@ impl Gate {
         }
         #[cfg(any(target_family = "wasm", target_os = "android", target_os = "ios"))]
         let _ = refused;
-        let mut wish = self.desk.wish.borrow_mut();
-        wish.push(PDeed::Close);
-        #[cfg(not(target_family = "wasm"))]
-        if !self.desk.work.joined(&self.desk.kept) {
-            _ = self.desk.work.join(&self.desk.kept, self.desk.text.get("work.notice"));
-            wish.push(PDeed::Open(super::work::WORK.to_string()));
+        // Signed in is not in: one the house has not let in yet meets where they stand (part/standing.rs).
+        match super::standing::read(&self.desk) {
+            true => self.desk.wish.borrow_mut().extend([PDeed::Close, PDeed::Open(super::standing::STANDING.to_string())]),
+            false => enter(&self.desk),
         }
     }
 

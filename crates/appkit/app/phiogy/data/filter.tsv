@@ -64,3 +64,13 @@ work.tool.4	withdraw	work.withdraw	trash
 crash.say	1	crash.say.1	-
 crash.say	2	crash.never	-
 crash.tool	carry	crash.carry	check
+# Where a person not let in stands (part/standing.rs): what is said for each state (`standing.say.<state>`), the
+# code's line while invited, and the tools (Come in only while invited).
+standing.say.asked	1	standing.asked.1	-
+standing.say.asked	2	standing.asked.2	-
+standing.say.invited	1	standing.invited.1	-
+standing.say.refused	1	standing.refused.1	-
+standing.code.invited	code	standing.code.hint	-
+standing.tool.invited	enter	standing.enter	log-in
+standing.tool	again	standing.again	search
+standing.tool	out	standing.out	log-out
