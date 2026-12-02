@@ -1,6 +1,5 @@
 //! Phiogy closed by itself last time: the window that says so, what the report that went held, and Carry on.
 
-use appkit::pui::PApp;
 use appkit::pui::core::{PEvent, PMark, PMode, PPoint};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;

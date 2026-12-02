@@ -4,7 +4,6 @@
 
 use std::rc::Rc;
 
-use appkit::pui::PApp;
 use appkit::pui::core::{PEvent, PMark, PMode, PPoint};
 use appkit::pui::state::PState;
 use appkit::pui::window::{PDeed, PStage};

@@ -700,6 +700,7 @@ signin.make	Make an account
 signin.test	Test members
 signin.refused	That did not work.
 signin.send	Send me a code
+signin.sending	Sending a code - the letter takes a moment.
 signin.sent	A code is on its way to {to}. Type it here - it works once.
 signin.sent.handle	If that account has an address, a code is on its way. Type it here - it works once.
 signin.code	Code from the letter

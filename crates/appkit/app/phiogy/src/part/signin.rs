@@ -8,6 +8,7 @@
 //! (part/standing.rs); one let in and not yet taken through the work sync is taken through it next.
 
 use std::cell::{Cell, RefCell};
+use std::sync::mpsc::{Receiver, TryRecvError};
 
 use appkit::pui::control::{PControl, PField};
 use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
@@ -64,7 +65,12 @@ pub struct Gate {
     aim: Cell<usize>,
     sent: RefCell<String>,
     fault: RefCell<String>,
+    /// A code being asked for, for that email or handle: the answer comes while the page goes on.
+    asking: RefCell<Option<(String, Receiver<Answer>)>>,
 }
+
+/// What a code asked for came to: the code where Phiora shows it, or why not.
+type Answer = Result<Option<String>, String>;
 
 /// The fields by the number an item gives each: the email or handle, the password, the name, the code.
 const CODE: usize = 3;
@@ -74,7 +80,7 @@ impl Gate {
         let mut secret = PField::new(PRect::default());
         secret.secret = true;
         let field = || PField::new(PRect::default());
-        Gate { frame: PRect::default(), desk, list: Lister::default(), handle: field(), secret, name: field(), code: field(), aim: Cell::default(), sent: RefCell::default(), fault: RefCell::default() }
+        Gate { frame: PRect::default(), desk, list: Lister::default(), handle: field(), secret, name: field(), code: field(), aim: Cell::default(), sent: RefCell::default(), fault: RefCell::default(), asking: RefCell::default() }
     }
 
     /// The column the page stands in, in the middle of the window.
@@ -121,10 +127,35 @@ impl Gate {
     }
 
     /// Have a code mailed to the email, or to the address of the handle; the code field has the keys.
+    /// Asked on a thread of its own, the page saying so meanwhile; a press while it is out asks nothing more.
     fn send(&mut self) {
+        if self.asking.borrow().is_some() {
+            return;
+        }
         let login = self.handle.value();
+        self.fault.borrow_mut().clear();
+        *self.asking.borrow_mut() = Some((login.clone(), self.desk.kept.ask_code(&login)));
+    }
+
+    /// The answer to a code asked for, once it came: whether it came now. One whose thread went away without
+    /// answering is a refusal with nothing said.
+    fn hear(&mut self) -> bool {
+        let heard = self.asking.borrow().as_ref().and_then(|(login, asking)| match asking.try_recv() {
+            Ok(answer) => Some((login.clone(), answer)),
+            Err(TryRecvError::Empty) => None,
+            Err(TryRecvError::Disconnected) => Some((login.clone(), Err(String::new()))),
+        });
+        heard.map(|(login, answer)| {
+            self.asking.take();
+            self.answered(&login, answer);
+        })
+        .is_some()
+    }
+
+    /// A code is on its way, said to whom, and the code field has the keys; or why not.
+    fn answered(&mut self, login: &str, answer: Answer) {
         let text = &self.desk.text;
-        match self.desk.kept.ask_code(&login) {
+        match answer {
             Ok(shown) => {
                 let said = match login.contains('@') {
                     true => text.fill("signin.sent", "to", login.trim()),
@@ -161,6 +192,7 @@ impl Gate {
             true => item.push(line(vec![Deed::word(text.get("signin.send"), false, Act::Send), Deed::word(text.get("signin.paste"), false, Act::Paste(0))])),
             false => item.extend([Item::Note(sent), Item::Field(CODE, word("signin.code"), Act::Field(CODE)), line(vec![Deed::word(text.get("account.signIn"), false, Act::Take), Deed::word(text.get("signin.paste"), false, Act::Paste(CODE)), Deed::word(text.get("signin.again"), false, Act::Send)])]),
         }
+        item.extend(self.asking.borrow().as_ref().map(|_| Item::Note(word("signin.sending"))));
         item.extend(Some(Item::Note(self.fault.borrow().clone())).filter(|_| !self.fault.borrow().is_empty()));
         // Or a password, as before.
         let (enter, make) = (Deed::word(text.get("account.signIn"), false, Act::Enter), Deed::word(text.get("signin.make"), false, Act::Make));
@@ -200,7 +232,9 @@ impl PView for Gate {
 
     fn tick(&mut self) -> bool {
         (self.handle.focused, self.secret.focused, self.name.focused, self.code.focused) = (self.aim.get() == 0, self.aim.get() == 1, self.aim.get() == 2, self.aim.get() == CODE);
-        false
+        // While a code is being asked for, frames go on, so its answer is shown as it comes.
+        let heard = self.hear();
+        heard || self.asking.borrow().is_some()
     }
 
     fn respond(&mut self, event: &PEvent) -> bool {
