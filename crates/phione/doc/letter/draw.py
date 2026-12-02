@@ -15,7 +15,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "letter"
 OWN = {"name": "Noor", "email": "noor.hale@example.com", "code": "482913", "link": "https://phiogy.com/#/verify?t=example",
-       "minutes": "10", "hours": "24", "by": "Kai M", "host": "smtpout.secureserver.net", "from": "hello@phiogy.com"}
+       "minutes": "10", "hours": "24", "by": "Kai M", "handle": "noor.hale", "days": "4", "host": "smtpout.secureserver.net", "from": "hello@phiogy.com"}
 
 
 def rows(name):
