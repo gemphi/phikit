@@ -148,7 +148,12 @@ fn mail(live: &Live, body: &[u8]) -> Result<Value, No> {
         true => word("from"),
         false => now.from.as_str(),
     };
-    let letter = Letter::new(from, word("to"), word("subject"), word("text")).ok_or(No(400, "letter", String::new()))?.with_html(dressed(&asked));
+    // A letter Phiora names goes in its look, its subject and words from the same rows; any other as it was handed.
+    let letter = match dressed(&asked) {
+        Some(look) => Letter::new(from, word("to"), &look.subject, &look.words).map(|letter| letter.with_html(Some(look.html))),
+        None => Letter::new(from, word("to"), word("subject"), word("text")),
+    }
+    .ok_or(No(400, "letter", String::new()))?;
     let id = letter::id();
     match smtp::send(&now, &letter, &id) {
         Ok(()) => {
@@ -163,9 +168,9 @@ fn mail(live: &Live, body: &[u8]) -> Result<Value, No> {
     }
 }
 
-/// The letter Phiora names (`look`, a letter of data/letter/word.tsv) in its look, filled from its `values` (words and
+/// The letter Phiora names (`look`, a letter of data/letter/word.tsv): its subject, words and look, filled from its `values` (words and
 /// numbers only) and sent from the app it names (Phiogy when it names none); nothing when it names no letter.
-fn dressed(asked: &Value) -> Option<String> {
+fn dressed(asked: &Value) -> Option<look::Dressed> {
     let kind = asked.get("look").and_then(Value::as_str)?;
     let values: Vec<(String, String)> = asked
         .get("values")

@@ -232,7 +232,7 @@ def draw():
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{tall}" viewBox="0 0 {W} {tall}" '
                f'font-family="{escape(LOOK["font"])}" font-weight="300">\n'
                f'{BAND}\n<rect width="{W}" height="{tall}" fill="{LOOK["ground"]}"/>\n{body}\n</svg>\n')
-        (HERE / f"{name}.svg").write_text(svg, encoding="utf-8")
+        (HERE / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
     print(f"{len(order)} screens drawn in {HERE}")
 
 

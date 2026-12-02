@@ -84,6 +84,8 @@ def draw(app="phiogy", theme=None, out=None, given=()):
         place = out / tid if len(chosen) > 1 else out
         place.mkdir(parents=True, exist_ok=True)
         base = {**brand, **shades(themes[tid]), **OWN, "app": app.capitalize()}
+        if base["one.ink"] != "#ffffff" and "mark.dark" in base:
+            base["mark"] = base["mark.dark"]
         for letter, words in word.items():
             values = {**base, **{key: fill(value, base) for key, value in words.items()}}
             values["block"] = fill(part[words["part"]], values)

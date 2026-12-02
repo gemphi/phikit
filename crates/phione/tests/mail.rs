@@ -110,6 +110,12 @@ fn a_letter_phiora_names_goes_in_its_look_its_values_escaped() {
     assert!(look.contains("Choose a new password") && look.contains("30 minutes"), "the reset letter, filled");
     assert!(look.contains("Hello Noor &lt;b&gt;,") && !look.contains("<b>"), "a name is shown, never read as HTML");
     assert!(look.contains("phi_reset=1&amp;x=2"), "a link keeps its parts");
+    assert!(sent.contains("Subject: Reset your Phiogy password\r\n"), "the subject from the same rows: {sent}");
+    let said = sent.split("Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n").nth(1).unwrap();
+    let said: String = said.split("\r\n--").next().unwrap().split_whitespace().collect();
+    let said = String::from_utf8(STANDARD.decode(said).unwrap()).unwrap();
+    assert!(said.contains("Hello Noor <b>,") && said.contains("Choose a new password: https://phiogy.com/?phi_reset=1&x=2"), "the words from the same rows, as written: {said}");
+    assert!(said.contains("30 minutes") && !said.contains("{"), "{said}");
     let plain = r#"{"to":"noor@example.com","subject":"Hello","text":"Hello."}"#;
     assert_eq!(ask(&door, "POST /mail", WORD, plain).0, 200);
     assert!(!told.recv().unwrap()[5].contains("text/html"), "a letter that names no look goes as words alone");
