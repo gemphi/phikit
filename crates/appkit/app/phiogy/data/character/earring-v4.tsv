@@ -1,0 +1,72 @@
+# The fourth generation of earrings built in code, beside the first three, which are left
+# exactly as they are: the chandeliers read off the spring 2018 ready-to-wear detail sheets the
+# user sent on 2 December 2026. The third generation made a pair out of one swept outline, and
+# one wire is thin beside these - the pairs in these photographs are twenty stones, a frame and
+# a cascade, so this generation is built for density.
+#
+# Which sheet each came off, and what is in it:
+#
+#   00072  the great crystal chandelier: a pavé cushion on the lobe, an open frame set all
+#          round with stones - a round and a marquise about, each in its rim, each turned to
+#          the rim it sits on - three graduated stones down the frame's middle, and from its
+#          lower rim nine strands of graduated beads, the middle ones longest, fanning out,
+#          every one ending in a cut pear in its rim.
+#   00005  the pear cluster: a large cut pear point up, ringed close with smaller stones set
+#          round the pear's own outline - pears at the sides pointing out, ovals between, the
+#          lowest pointing down.
+#   00057  the same cluster with a stone-set hoop hanging under it.
+#   00022  the pearl button and the clear glass drop: a flat pearl in a metal rim, a small
+#          pavé cap, and a big smooth drop of water-clear glass hung from the cap.
+#   00101  the same, drawn long and narrow.
+#   00165  the bead tassel: a stone on the lobe, a cap, and a brush of short bead strands.
+#
+# Four kinds, all new:
+#
+#   cascade     the frame and its cascade. `r` the frame, `inner` the ring within it, `rim`
+#               how many stones round it and `stone` each, `core` how many down its middle;
+#               `fall` strands, `long` the longest, `spread` how far round the lower rim they
+#               hang from, `taper`, `fan`, `bead_r`, `grade` how much the beads grow as they
+#               fall, `drop` the pear at each end.
+#   bigcluster  `width` and `length` the great pear, `small` the ring's stones, `count` how
+#               many, `ring` how far outside the pear they sit, `hoop` the ring under it.
+#   cleardrop   `top` the pearl button, `button` how deep it stands, `cap` the stone-set cap,
+#               `width` and `length` the glass drop.
+#   tassel      `cap` the cap the strands gather in, `fall` how many, `long`, `vary` how much
+#               they differ, `fan`, `bead_r`, and `drop` to end each one in a briolette.
+#
+# `glass` is new as a look: clear glass, which is not crystal. Crystal here is cut and a little
+# milky, as a crystal bead is; these are big smooth drops of water-clear glass.
+#
+# earring	name	kind	measures
+earring	crystal-cascade-grand	cascade	r=0.0115 inner=0.0064 rim=14 stone=0.0030 core=3 fall=7 long=0.0485 spread=0.70 taper=0.40 fan=1.22 bead_r=0.0018 grade=1.55 bead_gap=2.75 drop=0.0060 top=0.0058 wire=0.0008 look=pave metal=silver
+earring	crystal-cascade-small	cascade	r=0.0090 inner=0.0050 rim=12 stone=0.0025 core=3 fall=5 long=0.0330 spread=0.60 taper=0.34 fan=1.18 bead_r=0.0015 grade=1.5 bead_gap=2.75 drop=0.0050 top=0.0048 wire=0.0007 look=pave metal=silver
+earring	jet-cascade-grand	cascade	r=0.0110 inner=0.0060 rim=13 stone=0.0029 core=3 fall=7 long=0.0450 spread=0.68 taper=0.38 fan=1.22 bead_r=0.0017 grade=1.5 bead_gap=2.8 drop=0.0058 top=0.0056 wire=0.0008 look=jet metal=silver top_look=jet cap_look=jet
+earring	sapphire-cascade	cascade	r=0.0105 inner=0.0058 rim=13 stone=0.0028 core=3 fall=7 long=0.0430 spread=0.68 taper=0.40 fan=1.20 bead_r=0.0017 grade=1.6 bead_gap=2.8 drop=0.0056 top=0.0054 wire=0.0008 look=sapphire metal=silver
+earring	pear-cluster-crystal	bigcluster	top=0.0058 width=0.0140 length=0.0195 small=0.0031 count=14 ring=0.0022 gap=0.0026 look=pave metal=silver
+earring	pear-cluster-hoop	bigcluster	top=0.0058 width=0.0135 length=0.0188 small=0.0030 count=14 ring=0.0022 gap=0.0026 hoop=0.0075 hoop_stones=18 hoop_stone=0.0013 hoop_wire=0.0007 hoop_gap=0.0012 look=pave metal=silver hoop_look=pave
+earring	pear-cluster-sapphire	bigcluster	top=0.0056 width=0.0132 length=0.0184 small=0.0029 count=14 ring=0.0021 gap=0.0026 hoop=0.0070 hoop_stones=16 hoop_stone=0.0012 look=sapphire metal=silver hoop_look=steel
+earring	clear-drop-pearl	cleardrop	top=0.0108 button=0.0032 cap=0.0042 width=0.0148 length=0.0345 look=glass top_look=pearl metal=silver
+earring	clear-drop-long	cleardrop	top=0.0098 button=0.0029 cap=0.0038 width=0.0106 length=0.0470 look=glass top_look=pearl metal=silver
+earring	clear-drop-blush	cleardrop	top=0.0102 button=0.0030 cap=0.0040 width=0.0140 length=0.0320 look=glass-blush top_look=blush metal=rose cap_look=pave
+earring	jet-tassel	tassel	top=0.0050 cap=0.0044 fall=11 long=0.0295 vary=0.22 fan=2.4 round=0.80 bead_r=0.0015 grade=1.15 bead_gap=2.7 look=jet metal=silver top_look=jet cap_look=jet
+earring	crystal-tassel-long	tassel	top=0.0052 cap=0.0046 fall=12 long=0.0375 vary=0.18 fan=2.6 round=0.84 bead_r=0.0015 grade=1.2 bead_gap=2.7 drop=0.0036 drop_shape=briolette look=pave metal=silver
+earring	pearl-tassel	tassel	top=0.0050 cap=0.0042 fall=10 long=0.0270 vary=0.22 fan=2.3 round=0.78 bead_r=0.0017 grade=1.1 bead_gap=2.65 look=pearl metal=gold top_look=pearl cap_look=pearl
+#
+# Who wears which: the runway looks 11 to 23. A character wears one pair, the latest
+# generation's, and the first ten took the third generation's, so these stand on the next
+# thirteen and nothing already shown is taken off anybody.
+#
+# worn	character	earring
+worn	phigal-11	crystal-cascade-grand
+worn	phigal-12	crystal-cascade-small
+worn	phigal-13	jet-cascade-grand
+worn	phigal-14	sapphire-cascade
+worn	phigal-15	pear-cluster-crystal
+worn	phigal-16	pear-cluster-hoop
+worn	phigal-17	pear-cluster-sapphire
+worn	phigal-18	clear-drop-pearl
+worn	phigal-19	clear-drop-long
+worn	phigal-20	clear-drop-blush
+worn	phigal-21	jet-tassel
+worn	phigal-22	crystal-tassel-long
+worn	phigal-23	pearl-tassel

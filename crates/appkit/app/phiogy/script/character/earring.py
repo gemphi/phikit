@@ -41,14 +41,24 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
         # The studies of 2 December 2026: the lilac and the pink of the resin bangles stacked over
         # a clear glove, and copper gone green, as the maker's own figure of eight has gone.
         'lilac': ((0.62, 0.55, 0.80), 0.0, 0.32, 0.86), 'copper': ((0.58, 0.24, 0.10), 1.0, 0.34, 1.0),
-        'verdigris': ((0.22, 0.42, 0.36), 0.35, 0.52, 1.0)}
+        'verdigris': ((0.22, 0.42, 0.36), 0.35, 0.52, 1.0),
+        # The spring 2018 detail sheets (2 December 2026): clear glass, which is not crystal.
+        # Crystal here is cut and a little milky, as a crystal bead is; these are big smooth
+        # drops of water-clear glass, so they let more light through and hold less of their own.
+        # Drawn pale on purpose. A solid view cannot see through anything, so a clear look can
+        # only be told by how light it is: at crystal's own colour the big drops came out the
+        # grey of lead, which is the one thing clear glass does not look like.
+        'glass': ((0.97, 0.99, 1.0), 0.0, 0.05, 0.38),
+        'glass-blush': ((1.0, 0.90, 0.94), 0.0, 0.06, 0.42)}
 
 
 # The generations, each its own table and its own prefix on a name, so a pair made later is a
 # pair of its own and no pair already drawn moves: the first (`earring.tsv`), the second
 # (`earring-v2.tsv`, the sketch sheet's beaded chandelier clusters and elongated drop chains)
 # and the third (`earring-v3.tsv`, the pairs the kit's own font is the shape of).
-GENERATIONS = (('earring', ''), ('earring-v2', 'v2-'), ('earring-v3', 'v3-'))
+# and the fourth (`earring-v4.tsv`, the chandeliers read off the spring 2018 detail sheets).
+GENERATIONS = (('earring', ''), ('earring-v2', 'v2-'), ('earring-v3', 'v3-'),
+               ('earring-v4', 'v4-'))
 
 # What a pair says is read letter for letter, never as a number: `char=0` is the nought of the
 # font, and read as a number it would come out 0.0 and the hoop would be cut from a full stop.
@@ -241,6 +251,14 @@ def made(kind, m):
             dropchain(pair, m, metal)
         case 'fringehoop':
             fringehoop(pair, m, metal)
+        case 'cascade':
+            cascade(pair, m, metal)
+        case 'bigcluster':
+            bigcluster(pair, m, metal)
+        case 'cleardrop':
+            cleardrop(pair, m, metal)
+        case 'tassel':
+            tassel(pair, m, metal)
         case 'glyphhoop':
             glyphhoop(pair, m, metal)
         case 'glyphdrop':
@@ -378,6 +396,244 @@ def fringehoop(pair, m, metal):
             put = pair.framed(side, end[0], end[1] + drop / 2, 0.0)
             gem.faceted(put, 'pear', drop * 0.66, drop, drop * 0.3, look, pair.add, both=True)
             gem.bezel(put, 'pear', drop * 0.66, drop, 0.0004, metal, pair.add, n=16)
+
+
+def turned(pair, side, a0, d0, o0, angle):
+    """A stone's frame (gem.py: x across, y down, z out) turned `angle` in the pair's own plane,
+    its middle at (a0, d0, o0). A marquise set round the rim of a frame, or a pear in a cluster,
+    has a direction: laid by an upright frame they all point down, and a ring of stones all
+    pointing down is a ring of stones nobody set. The turn is what makes it a setting."""
+    c, s = math.cos(angle), math.sin(angle)
+    return lambda x, y, z: pair.place(side, a0 + x * c - y * s, d0 + x * s + y * c, o0 + z)
+
+
+def outward(a, d):
+    """The angle that turns a stone's own down axis onto the way out from (0, 0) to (a, d), so
+    a pear set in a cluster points away from the middle, as every one in the sheets does."""
+    return math.atan2(-a, d) if (a or d) else 0.0
+
+
+def motif(pair, m, metal, size, d, seed=0, shape='cushion'):
+    """The small stone-set motif on the lobe that every chandelier in these sheets hangs from.
+    It is not an ornament: a 50 mm cascade of crystal has to be carried by something, and what
+    carries it in the photographs is a pavé cushion the size of a fingernail, rimmed in metal."""
+    for side in (1, -1):
+        put = pair.framed(side, 0.0, d, 0.0)
+        gem.pave_dome(put, shape, size, size * 1.05, size * 0.30, m.get('top_look', 'pave'),
+                      pair.add, seed=seed)
+        gem.bezel(put, shape, size, size * 1.05, size * 0.055, metal, pair.add, n=28)
+
+
+def strand(pair, metal, start, end, bead_r, look, grade=1.0, wire=0.00028, gap=2.55):
+    """One falling strand of beads on its wire, from `start` to `end` (both (a, d, o)), each
+    bead up to `grade` times the one at the top by the time it reaches the foot: a strand of
+    one size reads as a cord, and a graduated one reads as it falls.
+
+    `gap` is how far apart the beads sit, in bead widths, and it is why the first cascade read
+    as a grey curtain. Measured, its stones were lit exactly as bright as the rest of the kit's
+    (mean 108 against pearl's 138); what was wrong was that a thousand beads of a millimetre
+    each shade their own edges, and massed close they average to the grey of a stone wall. The
+    sheets' cascade is airy - bigger beads, fewer strands, daylight between them."""
+    pair.tube([start, end], wire, metal)
+    run = math.dist(start, end)
+    mean = bead_r * (1 + grade) / 2
+    count = max(1, int(run / (gap * mean)))
+    for k in range(count):
+        s = (k + 0.5) / count
+        r = bead_r * (1 + (grade - 1) * s)
+        pair.ball(tuple(start[i] + (end[i] - start[i]) * s for i in range(3)), r, look,
+                  rows=6, sides=10)
+    return count
+
+
+def tip(pair, m, metal, at, drop, look, shape='pear'):
+    """The cut stone at the end of a strand, in its rim, hung point up from the strand's last
+    bead. Every strand of every cascade in these sheets ends in one; a strand that stops at a
+    bead reads as unfinished."""
+    for side in (1, -1):
+        put = pair.framed(side, at[0], at[1] + drop / 2, at[2])
+        gem.faceted(put, shape, drop * m.get('drop_wide', 0.62), drop, drop * 0.30, look,
+                    pair.add, both=True)
+        gem.bezel(put, shape, drop * m.get('drop_wide', 0.62), drop, 0.00042, metal,
+                  pair.add, n=20)
+
+
+def cascade(pair, m, metal):
+    """The great crystal chandelier of the spring 2018 details (sheet 00072, and smaller on
+    00005 and 00057): a pavé motif on the lobe, under it an open frame set all round with
+    stones in rims - a round and a marquise about - three graduated stones down its middle, and
+    from the frame's lower rim a long cascade of graduated bead strands, the middle ones
+    longest, fanning outward, every one ending in a cut pear.
+
+    `top` the motif, `r` the frame and `inner` the ring within it, `rim` how many stones round
+    it and `stone` each, `core` how many down its middle; `fall` how many strands, `long` the
+    longest, `spread` how far round the lower rim they hang from, `taper` how much the outer
+    ones shorten, `fan` how far they swing out, `bead_r` their beads, `grade` how much those
+    grow as they fall, and `drop` the pear at each end."""
+    look, wire = m['look'], m.get('wire', 0.0008)
+    top, r = m.get('top', 0.0055), m['r']
+    motif(pair, m, metal, top, 0.0, seed=3, shape=m.get('top_shape', 'cushion'))
+    hang = top * 0.56 + m.get('gap', 0.0022)
+    pair.tube([(0.0, top * 0.52, 0.0), (0.0, hang + wire, 0.0)], wire * 0.7, metal)
+    middle = hang + r
+    inner = m.get('inner', r * 0.56)
+    pair.tube(ring(r, hang), wire, metal, closed=True)
+    pair.tube(ring(inner, hang + r - inner), wire * 0.72, metal, closed=True)
+    # The frame, set all round: a round stone and a marquise about, each in its rim, each
+    # turned to the rim it sits on.
+    count, stone = int(m.get('rim', 20)), m.get('stone', 0.0022)
+    for k in range(count):
+        t = 2 * math.pi * k / count
+        a, d = r * math.sin(t), middle - r * math.cos(t)
+        shape = 'round' if k % 2 == 0 else 'marquise'
+        w = stone if k % 2 == 0 else stone * 0.66
+        h = stone if k % 2 == 0 else stone * 1.55
+        for side in (1, -1):
+            put = turned(pair, side, a, d, stone * 0.22, outward(a, d - middle))
+            gem.faceted(put, shape, w, h, w * 0.5, look, pair.add)
+            gem.bezel(turned(pair, side, a, d, stone * 0.05, outward(a, d - middle)),
+                      shape, w, h, 0.0004, metal, pair.add, n=18)
+    # Down the middle of the frame, three graduated stones, the largest lowest.
+    core = int(m.get('core', 3))
+    for k in range(core):
+        s = (k + 0.5) / core
+        d = middle + (s - 0.5) * 2 * inner * 0.82
+        size = stone * (0.9 + 0.7 * s)
+        for side in (1, -1):
+            put = pair.framed(side, 0.0, d, stone * 0.28)
+            gem.faceted(put, 'round', size, size, size * 0.5, look, pair.add)
+            gem.bezel(pair.framed(side, 0.0, d, stone * 0.1), 'round', size, size, 0.00042,
+                      metal, pair.add, n=18)
+    # The cascade. A strand starts where it hangs from the rim, so where it starts is where it
+    # ends up across the ear: the spread is read round the frame, not across a bar.
+    fall, long = int(m.get('fall', 9)), m['long']
+    bead_r, drop = m.get('bead_r', 0.0013), m.get('drop', 0.0050)
+    spread = math.pi * m.get('spread', 0.74)
+    for i in range(fall):
+        t = (i / (fall - 1) - 0.5) * spread if fall > 1 else 0.0
+        start = (r * math.sin(t), middle + r * math.cos(t), 0.0)
+        away = abs(2 * i / (fall - 1) - 1) if fall > 1 else 0.0
+        length = long * (1 - m.get('taper', 0.42) * away)
+        end = (start[0] * m.get('fan', 1.16), start[1] + length, 0.0)
+        strand(pair, metal, start, end, bead_r, look, grade=m.get('grade', 1.7),
+               gap=m.get('bead_gap', 2.55))
+        tip(pair, m, metal, end, drop, look)
+
+
+def bigcluster(pair, m, metal):
+    """The pear cluster of the spring 2018 details (sheet 00005, and with its hoop on 00057): a
+    pavé motif on the lobe, under it a large cut pear point up in its rim, and set all round
+    that pear's own outline a close ring of smaller stones - pears at the sides pointing out,
+    ovals between them, the lowest ones pointing down - each in its rim. Where the sheet shows
+    one, a stone-set hoop hangs under the cluster.
+
+    `top` the motif, `width` and `length` the great pear, `small` the ring's stones, `count`
+    how many, `ring` how far outside the pear they sit; `hoop` the ring under it, `hoop_stones`
+    how many round that and `hoop_stone` each."""
+    look = m['look']
+    top, w, h = m.get('top', 0.0055), m['width'], m['length']
+    small, gap = m.get('small', 0.0030), m.get('gap', 0.0026)
+    motif(pair, m, metal, top, 0.0, seed=5, shape=m.get('top_shape', 'cushion'))
+    pair.tube([(0.0, top * 0.52, 0.0), (0.0, top * 0.52 + gap, 0.0)], 0.0005, metal)
+    middle = top * 0.52 + gap + h / 2
+    out = m.get('ring', 0.0022)
+    rim = gem.outline('pear', w + 2 * out, h + 2 * out, 240)
+    count = int(m.get('count', 14))
+    for side in (1, -1):
+        put = pair.framed(side, 0.0, middle, 0.0009)
+        gem.faceted(put, 'pear', w, h, w * 0.42, look, pair.add, both=True)
+        gem.bezel(pair.framed(side, 0.0, middle, 0.0), 'pear', w, h, 0.00055, metal,
+                  pair.add, n=40)
+        for k in range(count):
+            x, y = rim[int(240 * (k + 0.5) / count) % 240]
+            low = y > h * 0.18
+            shape = 'pear-down' if low else ('oval' if k % 2 else 'pear')
+            size = small * (1.22 if low else 1.0)
+            sw, sh = size * 0.78, size
+            angle = outward(x, y)
+            gem.cabochon(turned(pair, side, x, middle + y, 0.0004, angle), shape, sw, sh,
+                         sw * 0.34, look, pair.add)
+            gem.bezel(turned(pair, side, x, middle + y, 0.0, angle), shape, sw, sh, 0.00038,
+                      metal, pair.add, n=16)
+    if m.get('hoop'):
+        hr = m['hoop']
+        over = middle + h / 2 + out + m.get('hoop_gap', 0.0012)
+        pair.tube(ring(hr, over), m.get('hoop_wire', 0.0007), metal, closed=True)
+        many = int(m.get('hoop_stones', 16))
+        for k in range(many):
+            t = 2 * math.pi * (k + 0.5) / many
+            pair.ball((hr * math.sin(t), over + hr - hr * math.cos(t), 0.0),
+                      m.get('hoop_stone', 0.0013), m.get('hoop_look', look), rows=6, sides=10)
+
+
+def cleardrop(pair, m, metal):
+    """The clear glass drop of the spring 2018 details (sheets 00022, 00101 and 00165): a pearl
+    button on the lobe inside a metal rim, a small stone-set cap under it, and hung from the cap
+    a large smooth drop of clear glass, shaped as a drop of water is - a narrow neck, a full
+    foot. Nothing is cut and nothing is faceted; what reads as the jewel is the button, the cap
+    and the way the light goes through the glass.
+
+    `top` the button across, `button` how deep it stands, `cap` the stone-set cap, `width` and
+    `length` the drop. The kit's first-generation `drop` is this shape on a plain hook - what
+    makes this pair is what the shape hangs from."""
+    look = m['look']
+    size = m.get('top', 0.0105)
+    deep = m.get('button', size * 0.30)
+    cap = m.get('cap', 0.0040)
+    # The button faces out of the ear, as a disc set on the lobe does. A lathe turns about the
+    # way down, so a button made that way is a ball squashed from above and from the front you
+    # see its edge, which is what the first sheet of these showed - a small ball inside a ring.
+    # A domed stone is already a disc facing the viewer, so the button is one.
+    for side in (1, -1):
+        put = pair.framed(side, 0.0, 0.0, 0.0)
+        gem.cabochon(put, 'round', size, size, deep, m.get('top_look', 'pearl'), pair.add)
+        gem.bezel(put, 'round', size, size, size * 0.045, metal, pair.add, n=32)
+        gem.pave_dome(pair.framed(side, 0.0, deep + cap / 2, 0.0), 'round', cap, cap * 0.92,
+                      cap * 0.34, m.get('cap_look', 'pave'), pair.add, seed=9)
+        gem.bezel(pair.framed(side, 0.0, deep + cap / 2, 0.0), 'round', cap, cap * 0.92,
+                  0.00038, metal, pair.add, n=20)
+    neck = deep + cap * 0.92
+    w, long, n = m['width'], m['length'], 22
+    drop = [(neck + long * (1 - math.cos(t)) / 2, max(1e-4, w * math.sin(t) * math.sin(t / 2)))
+            for t in (math.pi * i / n for i in range(1, n))]
+    pair.lathe((0.0, 0.0, 0.0), drop, look, 26)
+
+
+def tassel(pair, m, metal):
+    """The bead tassel of the spring 2018 details (sheet 00165): a stone on the lobe, a small
+    stone-set cap under it, and from the cap a brush of short bead strands. The strands hang
+    round a circle and not along a row, because a tassel is round: a row of them reads as a comb
+    seen face on and as nothing at all seen from the side, which is half the pictures.
+
+    `top` the motif, `cap` the cap the strands gather in, `fall` how many strands, `long` the
+    longest, `vary` how much they differ, `fan` how far they swing out, `bead_r` their beads."""
+    look = m['look']
+    top, cap = m.get('top', 0.0050), m.get('cap', 0.0042)
+    motif(pair, m, metal, top, 0.0, seed=7, shape=m.get('top_shape', 'round'))
+    hang = top * 0.52 + m.get('gap', 0.0016)
+    pair.tube([(0.0, top * 0.48, 0.0), (0.0, hang + cap * 0.3, 0.0)], 0.0004, metal)
+    for side in (1, -1):
+        put = pair.framed(side, 0.0, hang + cap / 2, 0.0)
+        gem.pave_dome(put, 'round', cap, cap * 0.86, cap * 0.40, m.get('cap_look', 'pave'),
+                      pair.add, seed=13)
+        gem.bezel(put, 'round', cap, cap * 0.86, 0.0004, metal, pair.add, n=20)
+    foot = hang + cap * 0.86
+    fall, long = int(m.get('fall', 16)), m['long']
+    bead_r, vary = m.get('bead_r', 0.0011), m.get('vary', 0.18)
+    # How far round the cap the strands start and how far they swing out by the foot. A tassel
+    # gathered too tight is one thick rope and not a tassel at all: the first one came out
+    # 7 mm across with eighteen strands inside it, which read as a single bead chain.
+    fan, hold = m.get('fan', 2.2), cap * m.get('round', 0.72)
+    for i in range(fall):
+        t = 2 * math.pi * i / fall
+        a0, o0 = hold * math.sin(t), hold * math.cos(t)
+        length = long * (1 - vary * (0.5 + 0.5 * math.cos(3 * t)))
+        start = (a0, foot, o0)
+        end = (a0 * fan, foot + length, o0 * fan)
+        strand(pair, metal, start, end, bead_r, look, grade=m.get('grade', 1.15),
+               gap=m.get('bead_gap', 2.55))
+        if m.get('drop'):
+            tip(pair, m, metal, end, m['drop'], look, m.get('drop_shape', 'briolette'))
 
 
 def glyphlaid(pts, char_tall, top, roll):
