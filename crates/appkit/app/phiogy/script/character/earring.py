@@ -39,18 +39,42 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
         'ruby': ((0.46, 0.012, 0.055), 0.0, 0.06, 1.0), 'emerald': ((0.015, 0.34, 0.20), 0.0, 0.06, 1.0)}
 
 
-def designs():
-    """The table's earrings: name, kind, and its measures and looks."""
+# The generations, each its own table and its own prefix on a name, so a pair made later is a
+# pair of its own and no pair already drawn moves: the first (`earring.tsv`) and the second
+# (`earring-v2.tsv`, the sketch sheet's beaded chandelier clusters and elongated drop chains).
+GENERATIONS = (('earring', ''), ('earring-v2', 'v2-'))
+
+
+def here(which):
+    """Whether a generation's table is there to be read."""
+    return (table.DATA / ('%s.tsv' % which)).exists()
+
+
+def designs(which='earring'):
+    """One table's earrings: name, kind, and its measures and looks."""
     out = []
-    for name, kind, made in table.of(table.rows('earring'), 'earring'):
+    for name, kind, made in table.of(table.rows(which), 'earring'):
         values = dict(one.split('=') for one in made.split())
         out.append((name, kind, {k: (float(v) if v[:1].isdigit() or v[:1] == '.' else v) for k, v in values.items()}))
     return out
 
 
+def generations():
+    """Every generation's earrings, its prefix on each name, so the name is the part's own."""
+    out = []
+    for which, prefix in GENERATIONS:
+        if here(which):
+            out.extend((prefix + name, kind, m) for name, kind, m in designs(which))
+    return out
+
+
 def worn():
-    """Who wears which: a character's key to the earring it wears."""
-    return dict(table.of(table.rows('earring'), 'worn'))
+    """Who wears which, over every generation: a character's key to the earring it wears."""
+    out = {}
+    for which, prefix in GENERATIONS:
+        if here(which):
+            out.update({key: prefix + name for key, name in table.of(table.rows(which), 'worn')})
+    return out
 
 
 class Pair:
@@ -198,6 +222,10 @@ def made(kind, m):
             letter(pair, m['char'], m['height'], metal, 0.0040)
         case 'cluster':
             cluster(pair, m, metal)
+        case 'clusters':
+            clusters(pair, m, metal)
+        case 'dropchain':
+            dropchain(pair, m, metal)
         case 'bigpear':
             # A large cut pear, its point up, hung from a small round stone on the lobe.
             top, w, h = m['top'], m['width'], m['length']
@@ -234,6 +262,57 @@ def cluster(pair, m, metal):
             gem.bezel(put(x, centre + y), shape, s * 0.78, s, 0.00035, metal, pair.add, n=16)
 
 
+def clusters(pair, m, metal):
+    """The sketch sheet's beaded chandelier (its first look, left of the sheet): rows of small
+    beaded clusters hung from the lobe in a kite, one cluster at the top, widening to `wide`
+    across the middle and back to one at the point. A cluster is a bead ringed with smaller
+    beads, which is what reads as beadwork at the size an earring is seen."""
+    wide = int(m.get('wide', 3))
+    widths = list(range(1, wide + 1)) + list(range(wide - 1, 0, -1))
+    r = m['cluster']
+    small = r * m.get('petal', 0.52)
+    petals = int(m.get('petals', 7))
+    step_d = m.get('row_gap', 2.1 * (r + small))
+    step_a = m.get('gap', 2.1 * (r + small))
+    first = m.get('top', 0.005) + r + small
+    pair.tube(ring(0.0022), 0.0005, metal, closed=True)
+    pair.tube([(0.0, 0.0040, 0.0), (0.0, first, 0.0)], 0.0004, metal)
+    for row, count in enumerate(widths):
+        d = first + row * step_d
+        for i in range(count):
+            a = (i - (count - 1) / 2) * step_a
+            pair.ball((a, d, small * 0.3), r, m['look'], rows=8, sides=14)
+            for k in range(petals):
+                t = 2 * math.pi * k / petals
+                out = r + small * 0.75
+                pair.ball((a + out * math.cos(t), d + out * math.sin(t), 0.0), small, m['look'], rows=6, sides=10)
+
+
+def dropchain(pair, m, metal):
+    """The sketch sheet's elongated drop chain earring (its second look): a stone on the lobe,
+    a short bar under it, and from the bar a fall of bead chains, the middle one longest, each
+    fanning a little outward and ending in a larger bead."""
+    fall = int(m.get('fall', 5))
+    r = m.get('bead_r', 0.0013)
+    long, spread = m['long'], m['spread']
+    taper, fan = m.get('taper', 0.35), m.get('fan', 1.15)
+    top = m.get('top', 0.0035)
+    pair.ball((0.0, 0.0, top * 0.5), top, m['look'], rows=8, sides=14)
+    bar = top + 0.0025
+    pair.tube([(-spread / 2, bar, 0.0), (spread / 2, bar, 0.0)], 0.0004, metal)
+    for i in range(fall):
+        a = (i - (fall - 1) / 2) * (spread / max(1, fall - 1))
+        away = abs(2 * i / (fall - 1) - 1) if fall > 1 else 0.0
+        length = long * (1 - taper * away)
+        end = a * fan
+        pair.tube([(a, bar, 0.0), (end, bar + length, 0.0)], 0.0003, metal)
+        beads = max(1, int(length / (2.6 * r)))
+        for k in range(beads):
+            s = (k + 0.5) / beads
+            pair.ball((a + (end - a) * s, bar + length * s, 0.0),
+                      r * (1.0 if k < beads - 1 else 1.7), m['look'], rows=6, sides=10)
+
+
 def looks():
     """The jewels' materials, made once, by look."""
     out = {}
@@ -251,7 +330,7 @@ def build(scene):
     `earring-<name>`), its points weighted to the lobe it hangs from: the parts make.py takes."""
     material = looks()
     parts = []
-    for name, kind, m in designs():
+    for name, kind, m in generations():
         pair = made(kind, m)
         used = sorted(set(pair.look))
         mesh = bpy.data.meshes.new('earring_%s' % name.replace('-', '_'))

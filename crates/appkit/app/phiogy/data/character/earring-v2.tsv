@@ -1,0 +1,43 @@
+# The second generation of earrings built in code (script/character/earring.py), beside the
+# first (earring.tsv), which is left exactly as it was: the two pairs of the accessories sketch
+# sheet that the first generation had nothing for.
+#
+# kind: `clusters` the sheet's beaded chandelier, rows of small beaded clusters in a kite,
+# one at the top, widening to `wide` across the middle and back to one at the point (`cluster`
+# the bead at a cluster's middle, `petals` the smaller beads round it at `petal` of its size,
+# `row_gap` down and `gap` across, `top` how far under the lobe the first cluster hangs);
+# `dropchain` the sheet's elongated drop chain, a stone on the lobe (`top`) and under it
+# `fall` chains of beads (`bead_r`), the middle one `long` and the outer ones shorter by
+# `taper`, spread `spread` across the bar and fanning out by `fan` as they fall. `metal` and
+# `look` are earring.py's LOOK. Lengths in metres.
+#
+# earring	name	kind	measures
+earring	cluster-chandelier-pave	clusters	wide=3 cluster=0.0026 petal=0.50 petals=7 row_gap=0.0078 gap=0.0080 top=0.005 look=pave metal=silver
+earring	cluster-chandelier-crystal	clusters	wide=3 cluster=0.0024 petal=0.52 petals=7 row_gap=0.0074 gap=0.0076 top=0.005 look=crystal metal=silver
+earring	cluster-chandelier-pearl	clusters	wide=3 cluster=0.0028 petal=0.48 petals=8 row_gap=0.0082 gap=0.0084 top=0.005 look=pearl metal=gold
+earring	cluster-chandelier-jet	clusters	wide=2 cluster=0.0030 petal=0.50 petals=7 row_gap=0.0090 gap=0.0092 top=0.004 look=jet metal=silver
+earring	cluster-chandelier-steel	clusters	wide=2 cluster=0.0026 petal=0.52 petals=7 row_gap=0.0078 gap=0.0080 top=0.004 look=steel metal=silver
+earring	drop-chain-pearl	dropchain	fall=5 long=0.072 spread=0.013 bead_r=0.0014 taper=0.30 fan=1.18 top=0.0036 look=pearl metal=silver
+earring	drop-chain-jet	dropchain	fall=5 long=0.080 spread=0.012 bead_r=0.0013 taper=0.32 fan=1.20 top=0.0034 look=jet metal=silver
+earring	drop-chain-crystal	dropchain	fall=7 long=0.068 spread=0.016 bead_r=0.0012 taper=0.38 fan=1.15 top=0.0032 look=crystal metal=silver
+earring	drop-chain-gold	dropchain	fall=3 long=0.090 spread=0.008 bead_r=0.0015 taper=0.22 fan=1.25 top=0.0038 look=gold metal=gold
+earring	drop-chain-steel	dropchain	fall=5 long=0.075 spread=0.014 bead_r=0.0014 taper=0.30 fan=1.20 top=0.0036 look=steel metal=silver
+earring	drop-chain-sapphire	dropchain	fall=5 long=0.066 spread=0.013 bead_r=0.0013 taper=0.28 fan=1.20 top=0.0034 look=sapphire metal=silver
+earring	drop-chain-pink	dropchain	fall=7 long=0.060 spread=0.015 bead_r=0.0012 taper=0.35 fan=1.15 top=0.0032 look=pink metal=gold
+#
+# Who wears which: the sixteen base figures, the only ones with nothing in their ears, so a
+# pair of this generation is seen on a character without taking a pair off anybody.
+#
+# worn	character	earring
+worn	ls-base-01	cluster-chandelier-pave
+worn	ls-base-02	cluster-chandelier-crystal
+worn	ls-base-03	cluster-chandelier-pearl
+worn	ls-base-04	cluster-chandelier-jet
+worn	ls-base-05	cluster-chandelier-steel
+worn	ls-base-06	drop-chain-pearl
+worn	ls-base-07	drop-chain-jet
+worn	ls-base-08	drop-chain-crystal
+worn	ls-base-09	drop-chain-gold
+worn	ls-base-10	drop-chain-steel
+worn	ls-base-11	drop-chain-sapphire
+worn	ls-base-12	drop-chain-pink
