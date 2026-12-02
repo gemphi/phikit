@@ -14,6 +14,7 @@ use ring::rand::{SecureRandom, SystemRandom};
 use serde_json::{Value, json};
 
 use crate::letter::{self, Letter, address, plain};
+use crate::look;
 use crate::refused::{Refused, refused};
 use crate::secret::same;
 use crate::set::{Mail, Set};
@@ -56,7 +57,8 @@ pub fn ask(set: &Set, mail: &Mail, book: &CodeBook, body: &[u8], now: Instant) -
     let life = Duration::from_secs(number(set, "life"));
     let minutes = (life.as_secs() / 60).to_string();
     let fill = [("app", app), ("code", code.as_str()), ("minutes", minutes.as_str())];
-    let letter = Letter::new(&mail.from, &to, &Set::fill(&set.code, "subject", &fill), &Set::fill(&set.code, "text", &fill)).ok_or_else(|| refused(400, "letter", ""))?;
+    let look = look::letter("code", app, &[fill[0], fill[1], fill[2], ("email", to.as_str())]);
+    let letter = Letter::new(&mail.from, &to, &Set::fill(&set.code, "subject", &fill), &Set::fill(&set.code, "text", &fill)).ok_or_else(|| refused(400, "letter", ""))?.with_html(look);
     let key = to.to_lowercase();
     {
         let mut book = book.open();
