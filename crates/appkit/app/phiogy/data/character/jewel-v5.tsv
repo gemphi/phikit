@@ -1,0 +1,55 @@
+# The fifth generation of jewellery built in code, beside the first four, which are left
+# exactly as they are: the pieces read off the studio sheets and the runway photographs of
+# 2 December 2026 - Fashion 96's pink satin look, the portrait study of headwear, the outdoor
+# runway study, the clear-hat photographs, and the maker's own copper figure of eight.
+#
+# Which sheet each came off:
+#   `pearl-collar-five`      Fashion 96, the wide pearl choker of five strands
+#   `curb-chain-choker`      the portrait study, left: the chunky flat-link gold chain
+#   `pearl-rope-layers`      the portrait study, middle: layered pearl and bead ropes
+#   `medallion-pearl-rope`   the same, its ornate medallion on the longest rope
+#   `gold-bead-choker`       the portrait study, right: the gold bead choker
+#   `cross-chain`            the same, the cross on a fine chain (the font's own plus, cut
+#                            as a charm: the kit has no cross of its own to cut)
+#   `crystal-ball-choker`    the clear-hat photograph: the choker of crystal-set balls
+#   `bead-fringe-collar`     the same: the dark bead collar with its long fringe
+#   `figure-eight-pendant`   the maker's own piece, in copper gone green
+#   `gold-bangle-stack`      the outdoor runway study: thin gold bangles stacked
+#   `pave-wide-bangle`       the clear-glove photograph: the wide crystal-set bangle, built
+#                            as rows of crystal-set balls, since a solid band takes a colour
+#                            and not stones
+#   `resin-bangle-pair`      the same: the marbled resin bangles stacked over the glove
+#
+# style `eight` is new: a strip of flat metal bent in its own plane into two loops of unequal
+# size, hung at the front of the string (`small_loop`, `big_loop`, `band` the strip's width,
+# `thick` its metal, `ring` the link it hangs on).
+#
+# jewel	name	kind	style	measures
+jewel	pearl-collar-five	necklace	beads	front=1.472 back=1.504 r=0.0034 look=pearl metal=silver gap=0.0012 space=0.0004 wire=0.0003 layers=5 layer_drop=0.0062
+jewel	curb-chain-choker	necklace	chain	front=1.458 back=1.498 link=0.020 wide=0.015 wire=0.0028 metal=gold look=gold gap=0.0016
+jewel	pearl-rope-layers	necklace	beads	front=1.448 back=1.500 r=0.0030 look=pearl metal=silver gap=0.0014 space=0.0004 wire=0.0003 layers=4 layer_drop=0.0240
+jewel	medallion-pearl-rope	necklace	beads	front=1.436 back=1.498 r=0.0032 look=pearl metal=silver gap=0.0014 space=0.0004 wire=0.0003 layers=2 layer_drop=0.0280 pendant=0.0260 pendant_shape=cushion pendant_look=pave drop=0.0150 drop_look=crystal drop_shape=pear
+jewel	gold-bead-choker	necklace	beads	front=1.470 back=1.502 r=0.0032 look=gold metal=gold gap=0.0012 space=0.0005 wire=0.0004
+jewel	cross-chain	necklace	chain	front=1.452 back=1.498 link=0.006 wide=0.004 wire=0.0006 metal=gold look=gold gap=0.0010 charms=+ height=0.0230 every=0.019 span=0.02
+jewel	crystal-ball-choker	necklace	graduated	front=1.466 back=1.500 small=0.0062 large=0.0130 look=pave metal=silver gap=0.0016 space=0.0005 level=2
+jewel	bead-fringe-collar	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=jet metal=silver gap=0.0015 space=0.0006 fringe=0.0520 fringe_r=0.0016 fringe_look=jet
+jewel	figure-eight-pendant	necklace	eight	front=1.448 back=1.498 wire=0.0006 metal=copper look=verdigris gap=0.0014 small_loop=0.0085 big_loop=0.0135 band=0.0026 thick=0.0011 ring=0.0022
+jewel	gold-bangle-stack	bracelet	band	at=0.78 gap=0.0020 width=0.0035 thick=0.0018 look=gold metal=gold rows=5 row_gap=0.0075
+jewel	pave-wide-bangle	bracelet	beads	at=0.70 gap=0.0020 r=0.0032 look=pave metal=silver space=0.0004 level=2 rows=4 row_gap=0.0068
+jewel	resin-bangle-pair	bracelet	band	at=0.82 gap=0.0022 width=0.0110 thick=0.0050 look=lilac metal=silver rows=2 row_gap=0.0130
+#
+# Who wears which: the six base figures with no necklace of ours yet (ls-base-11 to 16) and,
+# for the bracelets, three who wear nothing on the forearm. The rest are in the catalogue: the
+# thirty-two runway looks took the fourth generation's letters, and a second necklace on one
+# neck is two necklaces on one neck.
+#
+# worn	character	jewel
+worn	ls-base-11	pearl-collar-five
+worn	ls-base-12	curb-chain-choker
+worn	ls-base-13	pearl-rope-layers
+worn	ls-base-14	medallion-pearl-rope
+worn	ls-base-15	crystal-ball-choker
+worn	ls-base-16	figure-eight-pendant
+worn	ls-base-11	gold-bangle-stack
+worn	ls-base-12	pave-wide-bangle
+worn	ls-base-13	resin-bangle-pair

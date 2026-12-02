@@ -36,7 +36,11 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
         # The second generation (1 December 2026): the steel-grey pearls of the blue runway
         # photograph, and the red and the green of the two gem charts.
         'steel': ((0.30, 0.36, 0.44), 0.1, 0.18, 1.0),
-        'ruby': ((0.46, 0.012, 0.055), 0.0, 0.06, 1.0), 'emerald': ((0.015, 0.34, 0.20), 0.0, 0.06, 1.0)}
+        'ruby': ((0.46, 0.012, 0.055), 0.0, 0.06, 1.0), 'emerald': ((0.015, 0.34, 0.20), 0.0, 0.06, 1.0),
+        # The studies of 2 December 2026: the lilac and the pink of the resin bangles stacked over
+        # a clear glove, and copper gone green, as the maker's own figure of eight has gone.
+        'lilac': ((0.62, 0.55, 0.80), 0.0, 0.32, 0.86), 'copper': ((0.58, 0.24, 0.10), 1.0, 0.34, 1.0),
+        'verdigris': ((0.22, 0.42, 0.36), 0.35, 0.52, 1.0)}
 
 
 # The generations, each its own table and its own prefix on a name, so a pair made later is a
@@ -226,6 +230,8 @@ def made(kind, m):
             clusters(pair, m, metal)
         case 'dropchain':
             dropchain(pair, m, metal)
+        case 'fringehoop':
+            fringehoop(pair, m, metal)
         case 'bigpear':
             # A large cut pear, its point up, hung from a small round stone on the lobe.
             top, w, h = m['top'], m['width'], m['length']
@@ -311,6 +317,52 @@ def dropchain(pair, m, metal):
             s = (k + 0.5) / beads
             pair.ball((a + (end - a) * s, bar + length * s, 0.0),
                       r * (1.0 if k < beads - 1 else 1.7), m['look'], rows=6, sides=10)
+
+
+def fringehoop(pair, m, metal):
+    """The hoop chandelier of the runway photograph (2 December 2026): a hoop set all round with
+    small stones, a second hoop inside it, and from the lower rim a fringe of bead strands, the
+    middle one longest, each ending in a cut pear. The whole of it hangs from a small cluster at
+    the lobe, which is what carries the weight in the photograph.
+
+    `r` the hoop, `inner` the hoop within it, `stones` how many round the rim and `stone` each;
+    `fall` how many strands, `long` the longest, `spread` how far round the rim they hang from,
+    `bead_r` their beads and `drop` the pear at each end."""
+    r, wire = m['r'], m.get('wire', 0.0009)
+    inner = m.get('inner', r * 0.62)
+    stone = m.get('stone', 0.0016)
+    look = m['look']
+    # The cluster on the lobe, and the link down to the hoop's top.
+    pair.ball((0.0, 0.0, stone * 0.6), stone * 1.5, look, rows=8, sides=12)
+    pair.tube([(0.0, stone * 1.2, 0.0), (0.0, stone * 1.2 + 0.0035, 0.0)], wire * 0.6, metal)
+    top = stone * 1.2 + 0.0035
+    pair.tube(ring(r, top), wire, metal, closed=True)
+    pair.tube(ring(inner, top + r - inner), wire * 0.8, metal, closed=True)
+    for k in range(int(m.get('stones', 22))):
+        t = 2 * math.pi * (k + 0.5) / int(m.get('stones', 22))
+        pair.ball((r * math.sin(t), top + r - r * math.cos(t), 0.0), stone, look, rows=6, sides=10)
+    # The fringe. It hangs from the rim itself, so where a strand starts is where it ends up
+    # across the ear: the spread is read round the hoop, not across a bar.
+    fall = int(m.get('fall', 7))
+    bead_r, long = m.get('bead_r', 0.0012), m['long']
+    drop = m.get('drop', 0.0045)
+    spread = math.pi * m.get('spread', 0.62)
+    for i in range(fall):
+        a = (i / (fall - 1) - 0.5) * spread if fall > 1 else 0.0
+        start = (r * math.sin(a), top + r - r * math.cos(a + math.pi), 0.0)
+        away = abs(2 * i / (fall - 1) - 1) if fall > 1 else 0.0
+        length = long * (1 - m.get('taper', 0.45) * away)
+        end = (start[0] * 1.08, start[1] + length, 0.0)
+        pair.tube([start, end], wire * 0.4, metal)
+        beads = max(1, int(length / (2.4 * bead_r)))
+        for j in range(beads):
+            s = (j + 0.5) / beads
+            pair.ball((start[0] + (end[0] - start[0]) * s, start[1] + length * s, 0.0),
+                      bead_r, look, rows=6, sides=10)
+        for side in (1, -1):
+            put = pair.framed(side, end[0], end[1] + drop / 2, 0.0)
+            gem.faceted(put, 'pear', drop * 0.66, drop, drop * 0.3, look, pair.add, both=True)
+            gem.bezel(put, 'pear', drop * 0.66, drop, 0.0004, metal, pair.add, n=16)
 
 
 def looks():

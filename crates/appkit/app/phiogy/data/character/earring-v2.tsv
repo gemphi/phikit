@@ -25,6 +25,16 @@ earring	drop-chain-steel	dropchain	fall=5 long=0.075 spread=0.014 bead_r=0.0014 
 earring	drop-chain-sapphire	dropchain	fall=5 long=0.066 spread=0.013 bead_r=0.0013 taper=0.28 fan=1.20 top=0.0034 look=sapphire metal=silver
 earring	drop-chain-pink	dropchain	fall=7 long=0.060 spread=0.015 bead_r=0.0012 taper=0.35 fan=1.15 top=0.0032 look=pink metal=gold
 #
+# Off the studio sheets and the runway photographs of 2 December 2026: the teardrop
+# chandelier of Fashion 96, the big gold hoops of the outdoor study, the hoop chandelier
+# with its crystal fringe, and the pear cluster of the clear-hat photographs. `fringehoop`
+# is a new kind: a hoop set with stones, a hoop within it, and a fringe hung off the rim.
+#
+earring	pearl-teardrop-chandelier	cluster	top=0.0052 width=0.0145 length=0.0330 ring=0.0020 small=0.0036 count=14 look=pearl metal=silver
+earring	hoop-huge-gold	hoop	r=0.0340 wire=0.0016 metal=gold
+earring	fringehoop-crystal	fringehoop	r=0.0200 inner=0.0120 stones=24 stone=0.0016 wire=0.0009 fall=7 long=0.0420 spread=0.66 taper=0.45 bead_r=0.0012 drop=0.0048 look=crystal metal=silver
+earring	crystal-pear-cluster	cluster	top=0.0062 width=0.0215 length=0.0235 ring=0.0026 small=0.0052 count=10 look=crystal metal=silver
+#
 # The same drop chain, shorter: eight of them, from 26 to 50 mm, where the seven above fall
 # 60 to 90. No two share a count of chains, a fall, a bead, a graduation or a colour, so
 # the eight are eight shapes and not one shape eight times.
@@ -58,3 +68,5 @@ worn	ls-base-13	drop-chain-short-gold
 worn	ls-base-14	drop-chain-short-silver
 worn	ls-base-15	drop-chain-short-pearl
 worn	ls-base-16	drop-chain-short-jet
+worn	ls-base-15	fringehoop-crystal
+worn	ls-base-16	pearl-teardrop-chandelier

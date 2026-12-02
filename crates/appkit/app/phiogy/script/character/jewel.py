@@ -33,7 +33,8 @@ WRIST = 96
 # stand in two generations at once and be pictured side by side, so whether the newer one is
 # better is a thing you can see rather than a thing you are told. The first generation takes no
 # prefix, so everything already built keeps the name it had.
-GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'), ('jewel-v4', 'v4-'))
+GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'), ('jewel-v4', 'v4-'),
+               ('jewel-v5', 'v5-'))
 # The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
 # long sautoir against the chest's, so a piece's height decides which one it hangs from.
 SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')
@@ -409,6 +410,59 @@ def charmed(piece, loop, ways, m, surfaces=None):
         put = upright(centre, out, along)
         piece.here = centre.copy()
         piece.add([put(*p) for p in points], faces, look, False)
+def ribbon(put, path, wide, thick, look, add):
+    """A flat strip swept along a path drawn in a plane: `wide` across the strip, in the plane,
+    and `thick` out of it, so the strip's broad face is the face you see - a strip cut from
+    sheet and bent in its own plane, which is what a hand-made piece is. `path` its (across,
+    down) points, closed."""
+    n = len(path)
+    verts, faces = [], []
+    for i in range(n):
+        ahead, behind = path[(i + 1) % n], path[i - 1]
+        way = Vector((ahead[0] - behind[0], ahead[1] - behind[1], 0.0))
+        way = way.normalized() if way.length > 1e-9 else Vector((1.0, 0.0, 0.0))
+        side = Vector((-way.y, way.x, 0.0))
+        for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            verts.append(put(path[i][0] + side.x * s * wide / 2,
+                             path[i][1] + side.y * s * wide / 2,
+                             t * thick / 2))
+    for i in range(n):
+        j = (i + 1) % n
+        for k in range(4):
+            faces.append((i * 4 + k, i * 4 + (k + 1) % 4, j * 4 + (k + 1) % 4, j * 4 + k))
+    add(verts, faces, look, False)
+
+
+def eight(piece, loop, ways, m):
+    """The figure of eight of the maker's own piece, the copper one in the photograph (2 December
+    2026): two loops of unequal size, the smaller above the crossing and the larger below, drawn
+    as one strip of flat metal and hung at the front of the string.
+
+    `small_loop` and `big_loop` are the two loops' radii, `band` the strip's width and `thick`
+    its metal. The strip is bent in its own plane, so what you see is its full width at every
+    point, as in the photograph; a round wire would read as a wire bent twice and nothing else."""
+    small, big = m.get('small_loop', 0.008), m.get('big_loop', 0.013)
+    wide, thick = m.get('band', 0.0026), m.get('thick', 0.0011)
+    steps = int(m.get('steps', 48))
+    top, out, along = loop[0], ways[0], tangent(loop, 0)
+    ring_r = m.get('ring', 0.0022)
+    # The crossing sits a link and the small loop below the string, so the whole of it hangs
+    # clear: the small loop is what the link holds.
+    hang = top + Vector((0.0, 0.0, -(ring_r * 2 + 2 * small)))
+    put = upright(hang, out, along)
+    piece.here = hang.copy()
+    gem.world_tube([top + out * string_out(m), put(0.0, 2 * small - ring_r * 0.5, 0.0)],
+                   m.get('wire', 0.0006), m.get('metal', 'copper'), piece.add, sides=6)
+    path = []
+    for k in range(steps):
+        t = 2 * math.pi * k / steps
+        path.append((small * math.sin(t), small * (1 - math.cos(t))))
+    for k in range(steps):
+        t = 2 * math.pi * k / steps
+        path.append((-big * math.sin(t), -big * (1 - math.cos(t))))
+    ribbon(put, path, wide, thick, m['look'], piece.add)
+
+
 def clasp(piece, loop, ways, m):
     """The toggle clasp the sketch draws at a necklace's front: a ring lying against the string
     with a bar through it, both of wire, `clasp` across."""
@@ -590,6 +644,9 @@ def made(style, kind, m, surfaces, rig, seed):
                 case 'charms':
                     wired(piece, these, ways, m)
                     charmed(piece, these, ways, m, surfaces)
+                case 'eight':
+                    wired(piece, these, ways, m)
+                    eight(piece, these, ways, m)
                 case _:
                     raise ValueError(style)
             if m.get('clasp'):
