@@ -1,0 +1,101 @@
+# A jewel for every character of the kit's own font (script/character/glyph.py cuts them out
+# of PhiPillOpen-Light): the fourth generation, beside the first three, which are left exactly
+# as they are. Forty-two pieces - the twenty-six letters, the ten numerals, and six marks.
+#
+# No two are the same jewel. The form runs through five and the palette through fourteen, so
+# the two never come round together: a charm hung at the throat on a fine wire; the character
+# standing on the wire itself, a nameplate of one letter; a charm on a pearl choker; a charm on
+# a linked chain; a charm on a line of cut stones. `charms` and `word` are read letter for
+# letter, so `charms=0` is the numeral nought and not the number.
+#
+# jewel	name	kind	style	measures
+jewel	letter-a	necklace	charms	front=1.462 back=1.500 charms=A height=0.0180 every=0.019 span=0.02 look=gold metal=gold gap=0.0014 wire=0.0005
+jewel	letter-b	necklace	word	front=1.452 back=1.498 word=B height=0.0210 depth=0.0016 track=0.0016 look=silver metal=silver gap=0.0014 wire=0.0005
+jewel	letter-c	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=rose gap=0.0014 space=0.0004 wire=0.0004 charms=C charms_look=rose height=0.0190 every=0.019 span=0.02
+jewel	letter-d	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=silver gap=0.0012 look=steel charms=D height=0.0230 every=0.019 span=0.02
+jewel	letter-e	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=jet metal=silver gap=0.0015 space=0.0006 charms=E charms_look=silver height=0.0150 every=0.019 span=0.02
+jewel	letter-f	necklace	charms	front=1.462 back=1.500 charms=F height=0.0200 every=0.019 span=0.02 look=pave metal=silver gap=0.0014 wire=0.0005
+jewel	letter-g	necklace	word	front=1.452 back=1.498 word=G height=0.0230 depth=0.0016 track=0.0016 look=pearl metal=gold gap=0.0014 wire=0.0005
+jewel	letter-h	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=silver gap=0.0014 space=0.0004 wire=0.0004 charms=H charms_look=crystal height=0.0210 every=0.019 span=0.02
+jewel	letter-i	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=silver gap=0.0012 look=sapphire charms=I height=0.0170 every=0.019 span=0.02
+jewel	letter-j	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=emerald metal=gold gap=0.0015 space=0.0006 charms=J charms_look=gold height=0.0170 every=0.019 span=0.02
+jewel	letter-k	necklace	charms	front=1.462 back=1.500 charms=K height=0.0220 every=0.019 span=0.02 look=ruby metal=gold gap=0.0014 wire=0.0005
+jewel	letter-l	necklace	word	front=1.452 back=1.498 word=L height=0.0250 depth=0.0016 track=0.0016 look=slate metal=silver gap=0.0014 wire=0.0005
+jewel	letter-m	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=gold gap=0.0014 space=0.0004 wire=0.0004 charms=M charms_look=turquoise height=0.0150 every=0.019 span=0.02
+jewel	letter-n	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=gold gap=0.0012 look=amber charms=N height=0.0190 every=0.019 span=0.02
+jewel	letter-o	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=gold metal=gold gap=0.0015 space=0.0006 charms=O charms_look=gold height=0.0190 every=0.019 span=0.02
+jewel	letter-p	necklace	charms	front=1.462 back=1.500 charms=P height=0.0240 every=0.019 span=0.02 look=silver metal=silver gap=0.0014 wire=0.0005
+jewel	letter-q	necklace	word	front=1.452 back=1.498 word=Q height=0.0190 depth=0.0016 track=0.0016 look=rose metal=rose gap=0.0014 wire=0.0005
+jewel	letter-r	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=silver gap=0.0014 space=0.0004 wire=0.0004 charms=R charms_look=steel height=0.0170 every=0.019 span=0.02
+jewel	letter-s	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=silver gap=0.0012 look=jet charms=S height=0.0210 every=0.019 span=0.02
+jewel	letter-t	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=pave metal=silver gap=0.0015 space=0.0006 charms=T charms_look=silver height=0.0210 every=0.019 span=0.02
+jewel	letter-u	necklace	charms	front=1.462 back=1.500 charms=U height=0.0180 every=0.019 span=0.02 look=pearl metal=gold gap=0.0014 wire=0.0005
+jewel	letter-v	necklace	word	front=1.452 back=1.498 word=V height=0.0210 depth=0.0016 track=0.0016 look=crystal metal=silver gap=0.0014 wire=0.0005
+jewel	letter-w	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=silver gap=0.0014 space=0.0004 wire=0.0004 charms=W charms_look=sapphire height=0.0190 every=0.019 span=0.02
+jewel	letter-x	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=gold gap=0.0012 look=emerald charms=X height=0.0230 every=0.019 span=0.02
+jewel	letter-y	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=ruby metal=gold gap=0.0015 space=0.0006 charms=Y charms_look=gold height=0.0150 every=0.019 span=0.02
+jewel	letter-z	necklace	charms	front=1.462 back=1.500 charms=Z height=0.0200 every=0.019 span=0.02 look=slate metal=silver gap=0.0014 wire=0.0005
+jewel	number-0	necklace	word	front=1.452 back=1.498 word=0 height=0.0230 depth=0.0016 track=0.0016 look=turquoise metal=gold gap=0.0014 wire=0.0005
+jewel	number-1	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=gold gap=0.0014 space=0.0004 wire=0.0004 charms=1 charms_look=amber height=0.0210 every=0.019 span=0.02
+jewel	number-2	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=gold gap=0.0012 look=gold charms=2 height=0.0170 every=0.019 span=0.02
+jewel	number-3	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=silver metal=silver gap=0.0015 space=0.0006 charms=3 charms_look=silver height=0.0170 every=0.019 span=0.02
+jewel	number-4	necklace	charms	front=1.462 back=1.500 charms=4 height=0.0220 every=0.019 span=0.02 look=rose metal=rose gap=0.0014 wire=0.0005
+jewel	number-5	necklace	word	front=1.452 back=1.498 word=5 height=0.0250 depth=0.0016 track=0.0016 look=steel metal=silver gap=0.0014 wire=0.0005
+jewel	number-6	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=silver gap=0.0014 space=0.0004 wire=0.0004 charms=6 charms_look=jet height=0.0150 every=0.019 span=0.02
+jewel	number-7	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=silver gap=0.0012 look=pave charms=7 height=0.0190 every=0.019 span=0.02
+jewel	number-8	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=pearl metal=gold gap=0.0015 space=0.0006 charms=8 charms_look=gold height=0.0190 every=0.019 span=0.02
+jewel	number-9	necklace	charms	front=1.462 back=1.500 charms=9 height=0.0240 every=0.019 span=0.02 look=crystal metal=silver gap=0.0014 wire=0.0005
+jewel	mark-and	necklace	word	front=1.452 back=1.498 word=& height=0.0210 depth=0.0016 track=0.0016 look=sapphire metal=silver gap=0.0014 wire=0.0005
+jewel	mark-at	necklace	beads	front=1.464 back=1.500 r=0.0036 look=pearl metal=gold gap=0.0014 space=0.0004 wire=0.0004 charms=@ charms_look=emerald height=0.0190 every=0.019 span=0.02
+jewel	mark-hash	necklace	chain	front=1.462 back=1.500 link=0.008 wide=0.005 wire=0.0008 metal=gold gap=0.0012 look=ruby charms=# height=0.0230 every=0.019 span=0.02
+jewel	mark-plus	necklace	stones	front=1.470 back=1.502 r=0.0030 shape=round look=slate metal=silver gap=0.0015 space=0.0006 charms=+ charms_look=silver height=0.0230 every=0.019 span=0.02
+jewel	mark-star	necklace	charms	front=1.462 back=1.500 charms=* height=0.0200 every=0.019 span=0.02 look=turquoise metal=gold gap=0.0014 wire=0.0005
+jewel	mark-percent	necklace	word	front=1.452 back=1.498 word=% height=0.0230 depth=0.0016 track=0.0016 look=amber metal=gold gap=0.0014 wire=0.0005
+#
+# Who wears which: the thirty-two runway looks and the first ten base figures, the only people
+# with no necklace of ours, so no piece already drawn comes off anybody. A character wearing a
+# necklace of ours does not wear the file's own, which is how every generation has worked.
+#
+# worn	character	jewel
+worn	phigal-01	letter-a
+worn	phigal-02	letter-b
+worn	phigal-03	letter-c
+worn	phigal-04	letter-d
+worn	phigal-05	letter-e
+worn	phigal-06	letter-f
+worn	phigal-07	letter-g
+worn	phigal-08	letter-h
+worn	phigal-09	letter-i
+worn	phigal-10	letter-j
+worn	phigal-11	letter-k
+worn	phigal-12	letter-l
+worn	phigal-13	letter-m
+worn	phigal-14	letter-n
+worn	phigal-15	letter-o
+worn	phigal-16	letter-p
+worn	phigal-17	letter-q
+worn	phigal-18	letter-r
+worn	phigal-19	letter-s
+worn	phigal-20	letter-t
+worn	phigal-21	letter-u
+worn	phigal-22	letter-v
+worn	phigal-23	letter-w
+worn	phigal-24	letter-x
+worn	phigal-25	letter-y
+worn	phigal-26	letter-z
+worn	phigal-27	number-0
+worn	phigal-28	number-1
+worn	phigal-29	number-2
+worn	phigal-30	number-3
+worn	phigal-31	number-4
+worn	phigal-32	number-5
+worn	ls-base-01	number-6
+worn	ls-base-02	number-7
+worn	ls-base-03	number-8
+worn	ls-base-04	number-9
+worn	ls-base-05	mark-and
+worn	ls-base-06	mark-at
+worn	ls-base-07	mark-hash
+worn	ls-base-08	mark-plus
+worn	ls-base-09	mark-star
+worn	ls-base-10	mark-percent

@@ -33,7 +33,7 @@ WRIST = 96
 # stand in two generations at once and be pictured side by side, so whether the newer one is
 # better is a thing you can see rather than a thing you are told. The first generation takes no
 # prefix, so everything already built keeps the name it had.
-GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'))
+GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'), ('jewel-v4', 'v4-'))
 # The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
 # long sautoir against the chest's, so a piece's height decides which one it hangs from.
 SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')
@@ -43,12 +43,22 @@ LIMB = {'bracelet': 'DEF-forearm.L.001', 'anklet': 'DEF-shin.L.001'}
 def here(which):
     """Whether a generation's table is there to be read."""
     return (table.DATA / ('%s.tsv' % which)).exists()
+# What a piece says is read letter for letter, never as a number. `charms=0123456789` is ten
+# glyphs to cut; read as a number it came out 123456789.0, the leading nought lost and a full
+# stop hung on the chain. (Found 1 December 2026, making a jewel for every character of the
+# kit's own font; it had been so since the lettered pieces were first built, and it moves two
+# pieces of the third generation: numeral-charm-collar and numeral-charm-bracelet.)
+SAID = ('word', 'charms')
+
+
 def designs(which='jewel'):
     """One table's pieces: name, kind (`necklace`, `bracelet` or `anklet`), style, measures."""
     out = []
     for name, kind, style, made in table.of(table.rows(which), 'jewel'):
         values = dict(one.split('=') for one in made.split())
-        out.append((name, kind, style, {k: (float(v) if v[:1].isdigit() or v[:1] in '.-' else v) for k, v in values.items()}))
+        out.append((name, kind, style,
+                    {k: (v if k in SAID else (float(v) if v[:1].isdigit() or v[:1] in '.-' else v))
+                     for k, v in values.items()}))
     return out
 def generations():
     """Every generation's pieces, its prefix on each name, so the name is the part's own."""
