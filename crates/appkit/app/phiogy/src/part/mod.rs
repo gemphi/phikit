@@ -38,8 +38,10 @@ pub mod history;
 pub mod tabbed;
 pub mod publish;
 pub mod signin;
+pub mod standing;
 pub mod venue;
 pub mod work;
+pub mod crash;
 mod viewer;
 pub mod voice;
 
@@ -67,6 +69,8 @@ pub use publish::Publishing;
 pub use signin::Gate;
 pub use venue::Venue;
 pub use work::Working;
+pub use crash::Crashed;
+pub use standing::Standing;
 pub use viewer::Viewer;
 pub use voice::Voice;
 

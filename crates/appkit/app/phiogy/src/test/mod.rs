@@ -10,6 +10,7 @@ mod call;
 mod code;
 mod comp;
 mod couch;
+mod crash;
 #[cfg(not(target_family = "wasm"))]
 mod exchange;
 mod flow;
@@ -42,6 +43,7 @@ mod phiora;
 mod picture;
 #[cfg(not(target_family = "wasm"))]
 mod signin;
+mod standing;
 mod site;
 mod system;
 mod tab;

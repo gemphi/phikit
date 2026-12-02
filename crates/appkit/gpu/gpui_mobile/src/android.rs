@@ -11,7 +11,7 @@
 
 use std::cell::RefCell;
 use std::path::PathBuf;
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, RwLock};
 use std::time::Duration;
 
 use android_activity::input::{InputEvent, KeyAction, KeyMapChar, Keycode, MotionAction, MotionEvent};
@@ -28,8 +28,9 @@ use crate::said::{self, Said};
 use crate::shown::Shown;
 use crate::touch::Phase;
 
-/// The activity `android_main` was given.
-static APP: OnceLock<AndroidApp> = OnceLock::new();
+/// The activity `android_main` was given: the one now, never one the system ended (it may start another in the same
+/// process, whose `android_main` hands it over again).
+static APP: RwLock<Option<AndroidApp>> = RwLock::new(None);
 
 /// How long the loop waits for the activity at most: a frame.
 pub(crate) const FRAME: Duration = Duration::from_millis(16);
@@ -45,12 +46,20 @@ const SHARED: &str = "Android";
 
 /// Keep the activity, before gpui starts: `android_main` calls this first.
 pub fn begin(app: AndroidApp) {
-    _ = APP.set(app);
+    _ = APP.write().map(|mut kept| *kept = Some(app));
 }
 
 /// The activity `begin` kept, for what asks Java for something.
-pub fn app() -> Option<&'static AndroidApp> {
-    APP.get()
+pub fn app() -> Option<AndroidApp> {
+    APP.read().ok().and_then(|kept| kept.clone())
+}
+
+/// Show the on-screen keyboard, or put it away; what is typed on it comes as the window's keys.
+pub fn keyboard(app: &AndroidApp, shown: bool) {
+    match shown {
+        true => app.show_soft_input(true),
+        false => app.hide_soft_input(true),
+    }
 }
 
 pub struct AndroidHost {
@@ -63,7 +72,7 @@ impl AndroidHost {
     /// The host on the activity `begin` kept. Without one, gpui was
     /// started on Android from somewhere other than `android_main`.
     pub fn new() -> Self {
-        let app = APP.get().cloned().expect("android_main must call gpui_mobile::android::begin before gpui starts");
+        let app = app().expect("android_main must call gpui_mobile::android::begin before gpui starts");
         Self { app, window: RefCell::new(None) }
     }
 
@@ -199,11 +208,15 @@ impl Host for AndroidHost {
         crate::clip::copy(&self.app, text);
     }
 
+    /// Android ends the activity (Back, a change the app does not take itself, or memory) and may start another in
+    /// this same process. Ending the process instead, the system starts it afresh for the next one: the person's
+    /// documents and session are on disk, and nothing of the old app runs on.
+    fn end(&self) {
+        std::process::exit(0);
+    }
+
     fn keyboard(&self, shown: bool) {
-        match shown {
-            true => self.app.show_soft_input(true),
-            false => self.app.hide_soft_input(true),
-        }
+        keyboard(&self.app, shown);
     }
 
     fn folder(&self) -> Option<PathBuf> {

@@ -142,6 +142,12 @@ impl AppContext for AsyncApp {
 }
 
 impl AsyncApp {
+    /// Whether the app is still there. A task that wakes after it ended (a phone's activity closed by the system and
+    /// opened again) asks first, and does nothing: an entity's handle can outlive the app, and updating it then panics.
+    pub fn alive(&self) -> bool {
+        self.app.upgrade().is_some()
+    }
+
     /// Schedules all windows in the application to be redrawn.
     pub fn refresh(&self) {
         let app = self.app();

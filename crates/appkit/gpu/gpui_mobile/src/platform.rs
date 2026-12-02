@@ -77,6 +77,9 @@ impl Platform for MobilePlatform {
     fn run(&self, on_finish_launching: Box<dyn 'static + FnOnce()>) {
         let ground = Ground { dispatcher: self.dispatcher.clone(), shown: self.shown.clone() };
         self.host.run(ground, on_finish_launching);
+        // The system ended the app: the host ends it here, before gpui lets the app go. (gpui's own quit is not run:
+        // it waits on the main thread's queue while it holds the app, and what waits there then finds it held.)
+        self.host.end();
     }
 
     fn quit(&self) {

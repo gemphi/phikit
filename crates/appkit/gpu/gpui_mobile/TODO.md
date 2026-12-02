@@ -18,7 +18,8 @@
 
 ## keyboard
 - [x] Letters, backspace and enter reach gpui as keys (Android key events, iOS `UIKeyInput`).
-- [ ] appkit says when a field is pressed, so the host shows the keyboard (`Host::keyboard`), and puts it away after. The way: every caret is drawn through one `PPaint::caret`, the sheet keeps that one was, and the screen calls the keyboard when that changes. Waits for the uncommitted tone work in `pui/core/paint.rs`, `sheet.rs` and `src/screen/mod.rs` (another session's) to land.
+- [x] Android: appkit says when a line takes the keys, so the keyboard is shown, and put away after. Every caret is drawn through one `PPaint::caret`, the sheet keeps that one was, and the screen calls `phone::keyboard` when that changes (`android::keyboard`).
+- [ ] iOS: the same call to the host's keyboard (`ios.rs` has it; `phone::keyboard` does not reach it yet).
 - [ ] Android: text the keyboard sends as a whole (`InputEvent::TextEvent` is GameActivity's; NativeActivity gets keys).
 
 ## window

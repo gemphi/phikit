@@ -14,6 +14,7 @@
 
 mod fetch;
 mod room;
+mod standing;
 mod who;
 
 use std::cell::{Cell, RefCell};

@@ -38,9 +38,12 @@ pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
         PDeed::Paste => {
             let typed = super::key::line(&cx.read_from_clipboard().and_then(|item| item.text()).unwrap_or_default());
             let pasted = cx.spawn(async move |screen, cx| {
-                _ = screen.update(cx, |screen, cx| {
-                    typed.into_iter().for_each(|key| _ = screen.stage.send(&crate::pui::core::PEvent::KeyDown(key)));
-                    cx.notify();
+                // An app gone meanwhile (a phone closed its window) is left alone.
+                _ = cx.alive().then(|| {
+                    screen.update(cx, |screen, cx| {
+                        typed.into_iter().for_each(|key| _ = screen.stage.send(&crate::pui::core::PEvent::KeyDown(key)));
+                        cx.notify();
+                    })
                 });
             });
             pasted.detach();
@@ -70,9 +73,11 @@ pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
                 let Ok(Ok(Some(path))) = asked.await else { return };
                 let Some(path) = path.first() else { return };
                 let word = format!("{word} {}", path.display());
-                _ = screen.update(cx, |screen, cx| {
-                    screen.stage.tell(&word);
-                    cx.notify();
+                _ = cx.alive().then(|| {
+                    screen.update(cx, |screen, cx| {
+                        screen.stage.tell(&word);
+                        cx.notify();
+                    })
                 });
             });
             told.detach();
