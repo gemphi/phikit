@@ -22,6 +22,7 @@ mod own;
 
 use std::cell::{Cell, RefCell};
 
+use appkit::pui::block::spin::spin;
 use appkit::pui::control::{PControl, PField};
 use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
 use appkit::pui::window::PDeed;
@@ -29,8 +30,10 @@ use appkit::service::PTable;
 use serde_json::Value;
 
 use super::list::{Deed, Item, Lister, Seat, field};
+use super::wait::Wait;
 use super::{Desk, Tool};
 use crate::data;
+use crate::kept::Signed;
 
 /// The modal the person's profile is, which is appkit's.
 pub const PROFILE: &str = "profile";
@@ -70,26 +73,73 @@ pub struct Account {
     secret: PField,
     aim: Cell<usize>,
     fault: RefCell<String>,
+    /// What was asked while Phiora answers: a sign-in or sign-out (and which), or the copy of the person's data.
+    /// While one is out the spinner turns and nothing more is asked.
+    doing: Cell<Option<Doing>>,
+    signing: Wait<Signed>,
+    taking: Wait<Option<String>>,
+}
+
+/// What the drawer waits on: signing in with the fields, or being somebody else (out: nobody again).
+#[derive(Clone, Copy, Debug)]
+enum Doing {
+    Enter,
+    Sign(bool),
 }
 
 impl Account {
     pub fn new(desk: Desk) -> Account {
         let mut secret = PField::new(PRect::default());
         secret.secret = true;
-        Account { frame: PRect::default(), desk, list: Lister::default(), handle: PField::new(PRect::default()), secret, aim: Cell::default(), fault: RefCell::default() }
+        Account { frame: PRect::default(), desk, list: Lister::default(), handle: PField::new(PRect::default()), secret, aim: Cell::default(), fault: RefCell::default(), doing: Cell::default(), signing: Wait::default(), taking: Wait::default() }
     }
 
-    /// Sign in with what the fields hold. The password is emptied
-    /// whatever Phiora says.
+    /// Whether something asked is on its way.
+    fn busy(&self) -> bool {
+        self.signing.busy() || self.taking.busy()
+    }
+
+    /// Sign in with what the fields hold, on a thread of its own.
     fn enter(&mut self) {
-        // Waited for: this page has no spinner yet (the sign-in page asks on a thread of its own).
-        let kept = &self.desk.kept;
-        let said = kept.signed(kept.enter(&self.handle.value(), &self.secret.value()).recv().unwrap_or_default()).map(|_| ());
-        self.secret.store(String::new());
-        *self.fault.borrow_mut() = match said {
-            Ok(()) => String::new(),
-            Err(why) => Some(why).filter(|why| !why.is_empty()).unwrap_or_else(|| self.desk.text.get("account.refused").to_string()),
-        };
+        if !self.busy() {
+            self.doing.set(Some(Doing::Enter));
+            self.signing.on(self.desk.kept.enter(&self.handle.value(), &self.secret.value()));
+        }
+    }
+
+    /// What was asked, once it came: whether anything came now. The password is emptied whatever Phiora said; signed
+    /// out, the sign-in comes back, since nobody browses.
+    fn hear(&mut self) -> bool {
+        let signed = self.signing.heard().map(|answer| {
+            let said = self.desk.kept.signed(answer.unwrap_or_default());
+            let fault = match &said {
+                Ok(_) => String::new(),
+                Err(why) => Some(why.clone()).filter(|why| !why.is_empty()).unwrap_or_else(|| self.desk.text.get("account.refused").to_string()),
+            };
+            *self.fault.borrow_mut() = fault;
+            match self.doing.take() {
+                Some(Doing::Enter) => self.secret.store(String::new()),
+                // Another person has other documents, and begins where the site begins.
+                Some(Doing::Sign(out)) => {
+                    if said.is_ok() {
+                        *self.desk.now.who.borrow_mut() = None;
+                        if out {
+                            self.desk.wish.borrow_mut().push(PDeed::Open(super::signin::SIGNIN.to_string()));
+                        }
+                    }
+                }
+                None => {}
+            }
+        });
+        let took = self.taking.heard().map(|all| {
+            // Written to a file of the system's own folder for such, and the system asked where a copy goes.
+            let Some(all) = all.flatten() else { return };
+            let file = std::env::temp_dir().join(self.desk.kept.word("export.file"));
+            if std::fs::write(&file, all).is_ok() {
+                self.desk.wish.borrow_mut().push(PDeed::Save(file.to_string_lossy().to_string()));
+            }
+        });
+        signed.is_some() || took.is_some()
     }
 
     /// What the account holds, from its top down.
@@ -145,6 +195,10 @@ impl Account {
 impl PDraw for Account {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
         self.list.draw(paint, origin, self.frame, &self.desk, &self.item(), &[&self.handle, &self.secret]);
+        // While something asked is on its way, the spinner turns over the drawer.
+        if self.busy() {
+            _ = spin(paint, self.frame.moved(origin));
+        }
     }
 }
 
@@ -166,11 +220,17 @@ impl PView for Account {
 
     fn tick(&mut self) -> bool {
         (self.handle.focused, self.secret.focused) = (self.aim.get() == 0, self.aim.get() == 1);
-        false
+        // While something asked is on its way, frames go on: the spinner turns and the answer is shown as it comes.
+        let heard = self.hear();
+        heard || self.busy()
     }
 
     fn respond(&mut self, event: &PEvent) -> bool {
         self.tick();
+        // Nothing more is asked, or typed, until the answer came.
+        if self.busy() {
+            return matches!(event, PEvent::PointerDown(_));
+        }
         match *event {
             // Enter signs in; any other key is the field's that has them.
             PEvent::KeyDown(PEvent::ENTER) => {
@@ -190,18 +250,11 @@ impl PView for Account {
                     Act::Shut => self.desk.wish.borrow_mut().push(PDeed::Close),
                     Act::Field(index) => self.aim.set(index),
                     Act::Enter => self.enter(),
-                    Act::Alone => _ = self.desk.kept.alone(),
-                    Act::Export => self.export(),
+                    Act::Alone => self.desk.kept.alone(),
+                    Act::Export => self.taking.on(self.desk.kept.export()),
                     Act::Sign(who) => {
-                        // Another person has other documents, and begins
-                        // where the site begins.
-                        if self.desk.kept.sign(who.as_deref()) {
-                            *self.desk.now.who.borrow_mut() = None;
-                            // Nobody again: nobody browses, so the sign-in comes back.
-                            if who.is_none() {
-                                self.desk.wish.borrow_mut().push(PDeed::Open(super::signin::SIGNIN.to_string()));
-                            }
-                        }
+                        self.doing.set(Some(Doing::Sign(who.is_none())));
+                        self.signing.on(self.desk.kept.sign_as(who.as_deref()));
                     }
                 }
                 true

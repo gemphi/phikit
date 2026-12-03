@@ -180,7 +180,7 @@ pub fn run(word: &[String]) {
     let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
     // Phiora keeps what the person keeps where it gave the site, and where it refused it (a members' app, to somebody it
     // does not know yet), so they can sign in through it; not where it does not answer at all.
-    let kept = Kept::open(store, phiora.filter(|phiora| keep && (site.asked.as_ref().is_some_and(|(_, gave)| *gave) || phiora.answers())));
+    let kept = Kept::open(store, phiora.filter(|phiora| keep && (site.asked.as_ref().is_some_and(|(_, gave)| *gave) || appkit::screen::phone::meanwhile(|| phiora.answers()))));
     let row = |flag: &str, token: &str| given(word, flag).last().map(|value| format!("size\t{token}\t{value}\n")).unwrap_or_default();
     let look = Rc::new(Phiogy::look(&(row("--width", screen::WIDTH) + &row("--height", screen::HEIGHT))));
     // On a line it does not serve, it listens to its rooms as a page does.
@@ -214,7 +214,8 @@ pub fn run(word: &[String]) {
     });
     refused.iter().for_each(|why| println!("{}", text.fill("read.refused", "why", why)));
     // Everything Phiora keeps about the person, written to a file.
-    given(word, "--export").iter().for_each(|file| _ = app.desk().kept.export().map(|all| std::fs::write(file, all)));
+    // The command line waits for it, as it does for everything it asks.
+    given(word, "--export").iter().for_each(|file| _ = app.desk().kept.export().recv().ok().flatten().map(|all| std::fs::write(file, all)));
     // A sheet of clubs and PFTs, published on Phiora; the window is not opened.
     if let Some(sheet) = given(word, "--make").pop() {
         let ok = make::make(app.desk(), &sheet, has("--dry"));

@@ -132,7 +132,8 @@ impl Kept {
         let mut me = None;
         let known = phiora.and_then(|mut phiora| {
             phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
-            me = (0..3).find_map(|_| phiora.enter());
+            // Over the network, so on a phone the system is answered the while.
+            me = appkit::screen::phone::meanwhile(|| (0..3).find_map(|_| phiora.enter()));
             me.is_some().then_some(phiora)
         });
         let at = known.as_ref().map(|phiora| phiora.at.clone());

@@ -47,16 +47,18 @@ impl Kept {
         list.iter().map(|one| (one[self.word.get("session.on")].as_str().unwrap_or_default().to_string(), one[self.word.get("session.this")].as_bool().unwrap_or(false))).collect()
     }
 
-    /// Sign every other session out. `false` when Phiora did not.
-    pub fn alone(&self) -> bool {
+    /// Sign every other session out: asked on a thread of its own, the list asked for afresh.
+    pub fn alone(&self) {
         let body = json!({ self.word.get("revoke.other"): true }).to_string();
         self.session.again();
-        self.phiora.borrow().as_ref().is_some_and(|phiora| phiora.post(self.word.get("ask.revoke"), &body))
+        drop(self.later((), move |phiora, word| {
+            let _ = phiora.post(word.get("ask.revoke"), &body);
+        }));
     }
 
-    /// Everything Phiora keeps about the person, as it writes it.
-    pub fn export(&self) -> Option<String> {
-        self.phiora.borrow().as_ref().and_then(|phiora| phiora.get(self.word.get("ask.export")))
+    /// Everything Phiora keeps about the person, as it writes it; asked on a thread of its own.
+    pub fn export(&self) -> std::sync::mpsc::Receiver<Option<String>> {
+        self.later(None, |phiora, word| phiora.get(word.get("ask.export")))
     }
 }
 
