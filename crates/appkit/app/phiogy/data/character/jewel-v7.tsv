@@ -1,0 +1,59 @@
+# The seventh generation of jewellery built in code, beside the first six, which are left
+# exactly as they are. The user, 2 December 2026: "find all the letter necklaces and also use
+# the letters themselves to make the necklaces". The third generation laid letters on a string
+# and the fourth hung them off one; the sixth made a chain out of single characters and proved
+# the font could be the structure. This generation does the thing the letters are for - it
+# spells the house's own words, with the letters as the chain and as the open-work pendant:
+#
+#   `glyphchain` with `stand=1 turn=0`  the word's letters standing upright, edge to edge,
+#                 repeated round the neck: PHIPHIPHI, or PHINETPHINET. `links` is the word, so
+#                 the chain is spelled, not decorated.
+#   `glyphrail` with `word`             the word drawn in wire and hung at the front, every
+#                 loop of every letter swept, the eyes as well as the edges - open work, not a
+#                 plate. `track` is the gap between the letters, and they stand on one line:
+#                 a lower-case letter is shorter than a cap and would float if it were left
+#                 centred on its own box, so each is set on the word's baseline.
+#
+# The words are the house's own: PHI, PHINET, PHIGAL, PHIANO, PHITON, PHICAL, PHIPILL. The
+# third generation's `word` style laid flat letters on a plain string; these have no string
+# but the letters, and the letters are closed and edged rather than cut from a face.
+#
+# jewel	name	kind	style	measures
+jewel	phi-letter-chain	necklace	glyphchain	front=1.424 back=1.492 reach=0.20 gap=0.0016 links=PHI tall=0.0165 bite=0.04 stand=1 turn=0 lift=0.0070 plate=0.0016 steps=36 look=gold
+jewel	phinet-letter-chain	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 links=PHINET tall=0.0150 bite=0.05 stand=1 turn=0 lift=0.0066 plate=0.0015 steps=36 look=silver
+jewel	phigal-letter-chain	necklace	glyphchain	front=1.418 back=1.492 reach=0.20 gap=0.0016 links=PHIGAL tall=0.0155 bite=0.05 stand=1 turn=0 lift=0.0068 plate=0.0015 steps=36 look=rose
+jewel	phiano-letter-chain	necklace	glyphchain	front=1.416 back=1.492 reach=0.20 gap=0.0016 links=PHIANO tall=0.0150 bite=0.05 stand=1 turn=0 lift=0.0066 plate=0.0015 steps=36 look=steel
+jewel	phiton-letter-chain	necklace	glyphchain	front=1.422 back=1.492 reach=0.20 gap=0.0016 links=PHITON tall=0.0160 bite=0.05 stand=1 turn=0 lift=0.0070 plate=0.0016 steps=36 look=pave
+jewel	phical-letter-chain	necklace	glyphchain	front=1.426 back=1.492 reach=0.20 gap=0.0016 links=PHICAL tall=0.0155 bite=0.05 stand=1 turn=0 lift=0.0068 plate=0.0015 steps=36 look=copper
+jewel	phi-openwork-pendant	necklace	glyphrail	front=1.434 back=1.494 gap=0.0014 word=PHI tall=0.0300 track=0.0030 rail=0.0013 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=64 sides=6 look=gold metal=gold
+jewel	phinet-openwork-pendant	necklace	glyphrail	front=1.436 back=1.494 gap=0.0014 word=PHINET tall=0.0240 track=0.0024 rail=0.0011 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=56 sides=6 look=silver metal=silver
+jewel	phigal-openwork-pendant	necklace	glyphrail	front=1.432 back=1.494 gap=0.0014 word=PHIGAL tall=0.0250 track=0.0024 rail=0.0012 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=56 sides=6 look=rose metal=rose
+jewel	phiano-openwork-pendant	necklace	glyphrail	front=1.430 back=1.494 gap=0.0014 word=PHIANO tall=0.0250 track=0.0024 rail=0.0012 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=56 sides=6 look=steel metal=silver
+jewel	phiton-openwork-pendant	necklace	glyphrail	front=1.436 back=1.494 gap=0.0014 word=PHITON tall=0.0250 track=0.0024 rail=0.0012 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=56 sides=6 look=pave metal=silver
+jewel	phipill-openwork-pendant	necklace	glyphrail	front=1.428 back=1.494 gap=0.0014 word=PHIPILL tall=0.0220 track=0.0020 rail=0.0011 wire=0.0005 hang=0.0006 ring=0.0024 drop=0.0020 steps=52 sides=6 look=gold metal=gold
+jewel	phi-openwork-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 links=PHI tall=0.0115 bite=0.04 stand=1 turn=0 lift=0.0050 plate=0.0014 steps=28 look=gold
+jewel	phigal-openwork-bracelet	bracelet	glyphchain	at=0.70 gap=0.0022 links=PHIGAL tall=0.0105 bite=0.05 stand=1 turn=0 lift=0.0048 plate=0.0013 steps=28 look=rose
+jewel	phi-letter-anklet	anklet	glyphchain	at=0.30 gap=0.0022 links=PHI tall=0.0095 bite=0.04 stand=1 turn=0 lift=0.0040 plate=0.0012 steps=24 look=silver
+jewel	nought-letter-anklet	anklet	glyphchain	at=0.28 gap=0.0022 links=0 tall=0.0095 bite=0.04 stand=1 turn=0 lift=0.0040 plate=0.0012 steps=24 look=gold
+#
+# Who wears which: the runway looks 17 to 32, whose necks carry the fourth generation's letters
+# high and nothing at the front below them. A figure can wear one of these and what it already
+# wears, because they do not sit in the same place.
+#
+# worn	character	jewel
+worn	phigal-17	phi-letter-chain
+worn	phigal-18	phinet-letter-chain
+worn	phigal-19	phigal-letter-chain
+worn	phigal-20	phiano-letter-chain
+worn	phigal-21	phiton-letter-chain
+worn	phigal-22	phical-letter-chain
+worn	phigal-23	phi-openwork-pendant
+worn	phigal-24	phinet-openwork-pendant
+worn	phigal-25	phigal-openwork-pendant
+worn	phigal-26	phiano-openwork-pendant
+worn	phigal-27	phiton-openwork-pendant
+worn	phigal-28	phipill-openwork-pendant
+worn	phigal-29	phi-openwork-bracelet
+worn	phigal-30	phigal-openwork-bracelet
+worn	phigal-31	phi-letter-anklet
+worn	phigal-32	nought-letter-anklet

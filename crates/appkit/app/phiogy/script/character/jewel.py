@@ -34,7 +34,7 @@ WRIST = 96
 # better is a thing you can see rather than a thing you are told. The first generation takes no
 # prefix, so everything already built keeps the name it had.
 GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'), ('jewel-v4', 'v4-'),
-               ('jewel-v5', 'v5-'), ('jewel-v6', 'v6-'))
+               ('jewel-v5', 'v5-'), ('jewel-v6', 'v6-'), ('jewel-v7', 'v7-'))
 # The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
 # long sautoir against the chest's, so a piece's height decides which one it hangs from.
 SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')
@@ -555,12 +555,25 @@ def railed(piece, loop, ways, m, surfaces=None):
     What hangs comes to rest on whatever is under it (`laid` above), as a charm does. The
     string lies on the neck, and the chest below it stands further forward than the neck does:
     a pendant hung straight down off the string's own line goes into the body, which is what
-    the first picture of this showed - a 42 mm letter with only its top arc above the skin."""
-    char = str(m.get('char', '0'))
+    the first picture of this showed - a 42 mm letter with only its top arc above the skin.
+
+    Or a whole word (`word`, with `track` the gap between its letters): the same open work,
+    letter beside letter, all standing on one line. `glyph.sized` centres a character on its
+    own box, so a lower-case letter is shorter than a cap and would float if it were left
+    there; each is set on the word's baseline instead, which is what makes a word a word."""
+    word = str(m.get('word', ''))
     tall, rail = m.get('tall', 0.034), m.get('rail', 0.0011)
     steps, sides = int(m.get('steps', 64)), int(m.get('sides', 6))
-    loops, wide, high = glyph.sized(char, tall, steps)
-    if not loops:
+    if word:
+        track = m.get('track', tall * 0.10)
+        letters = [(c,) + glyph.sized(c, tall, steps) for c in word]
+        wide = sum(one[2] for one in letters) + track * (len(letters) - 1)
+        loops, high = [], tall
+    else:
+        char = str(m.get('char', '0'))
+        loops, wide, high = glyph.sized(char, tall, steps)
+        letters = None
+    if not loops and not letters:
         return
     ring_r = m.get('ring', 0.0022)
     top, out, along = loop[0], ways[0], tangent(loop, 0)
@@ -580,9 +593,19 @@ def railed(piece, loop, ways, m, surfaces=None):
     piece.here = hang.copy()
     gem.world_tube([top + out * string_out(m), put(0.0, high / 2 + ring_r * 0.3, 0.0)],
                    m.get('hang', 0.0006), m.get('metal', 'silver'), piece.add, sides=6)
-    for pts, hole in loops:
-        gem.tube(put, [(x, y, 0.0) for x, y in pts], rail * (0.72 if hole else 1.0),
-                 m.get('rail_look', m['look']), piece.add, closed=True, sides=sides)
+    if letters is None:
+        for pts, hole in loops:
+            gem.tube(put, [(x, y, 0.0) for x, y in pts], rail * (0.72 if hole else 1.0),
+                     m.get('rail_look', m['look']), piece.add, closed=True, sides=sides)
+        return
+    x = -wide / 2
+    for char, mine, w, h in letters:
+        up = (h - tall) / 2
+        for pts, hole in mine:
+            gem.tube(put, [(px + x + w / 2, py + up, 0.0) for px, py in pts],
+                     rail * (0.72 if hole else 1.0), m.get('rail_look', m['look']),
+                     piece.add, closed=True, sides=sides)
+        x += w + track
 def clasp(piece, loop, ways, m):
     """The toggle clasp the sketch draws at a necklace's front: a ring lying against the string
     with a bar through it, both of wire, `clasp` across."""
