@@ -58,7 +58,10 @@ impl PStage {
     /// more to come, or something changed.
     pub fn tick(&mut self) -> bool {
         let busy = self.content.iter_mut().fold(false, |busy, (_, view)| view.tick() || busy);
-        let turned = self.fresh();
+        // What a part wished for as it ticked (an answer come from a thread of its own) is done now, not at the next press.
+        let wished = self.wish.iter().any(|wish| !wish.borrow().is_empty());
+        self.grant();
+        let turned = self.fresh() || wished;
         if turned {
             self.lay(self.size, self.mode);
         }

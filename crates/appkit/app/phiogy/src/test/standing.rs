@@ -9,7 +9,7 @@ use appkit::pui::state::PState;
 use appkit::pui::window::{PDeed, PStage};
 use appkit::theme::PLook;
 
-use super::{DESK, drawn, shown, staged};
+use super::{DESK, drawn, shown, staged, ticked};
 use crate::Phiogy;
 use crate::part::standing::STANDING;
 
@@ -52,7 +52,7 @@ fn look_again_with_no_phiora_to_ask_keeps_nobody_out() {
         _ => None,
     });
     stage.send(&PEvent::PointerDown(at.expect("Look again is drawn")));
-    stage.lay(DESK, PMode::of_width(DESK.width));
+    ticked(&mut stage, |stage| stage.window.modal() != Some(STANDING));
     // Put away; a machine not yet joined to the work sync is taken there next, as after signing in.
     assert_ne!(stage.window.modal(), Some(STANDING), "the window is put away");
 }

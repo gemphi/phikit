@@ -8,14 +8,16 @@
 //! (part/standing.rs); one let in and not yet taken through the work sync is taken through it next.
 
 use std::cell::{Cell, RefCell};
-use std::sync::mpsc::{Receiver, TryRecvError};
 
+use appkit::pui::block::spin::spin;
 use appkit::pui::control::{PControl, PField};
 use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
 use appkit::pui::window::PDeed;
 
 use super::list::{Deed, Item, Lister, Seat, field};
+use super::wait::Wait;
 use super::Desk;
+use crate::kept::{Answer, Signed};
 
 /// The modal this is, as `data/modal.tsv` names it.
 pub const SIGNIN: &str = "signin";
@@ -65,22 +67,25 @@ pub struct Gate {
     aim: Cell<usize>,
     sent: RefCell<String>,
     fault: RefCell<String>,
-    /// A code being asked for, for that email or handle: the answer comes while the page goes on.
-    asking: RefCell<Option<(String, Receiver<Answer>)>>,
+    /// What was asked while Phiora answers (`kept/sign.rs`): a code, for the email or handle it was asked for; or a
+    /// sign-in. While one is out the spinner turns, no field has the keys (the phone's keyboard goes away) and nothing
+    /// more is asked; `before` is the field that had them.
+    coming: Wait<Answer>,
+    login: RefCell<String>,
+    signing: Wait<Signed>,
+    before: Cell<usize>,
 }
 
-/// What a code asked for came to: the code where Phiora shows it, or why not.
-type Answer = Result<Option<String>, String>;
-
-/// The fields by the number an item gives each: the email or handle, the password, the name, the code.
+/// The fields by the number an item gives each: the email or handle, the password, the name, the code; and none.
 const CODE: usize = 3;
+const NONE: usize = usize::MAX;
 
 impl Gate {
     pub fn new(desk: Desk) -> Gate {
         let mut secret = PField::new(PRect::default());
         secret.secret = true;
         let field = || PField::new(PRect::default());
-        Gate { frame: PRect::default(), desk, list: Lister::default(), handle: field(), secret, name: field(), code: field(), aim: Cell::default(), sent: RefCell::default(), fault: RefCell::default(), asking: RefCell::default() }
+        Gate { frame: PRect::default(), desk, list: Lister::default(), handle: field(), secret, name: field(), code: field(), aim: Cell::default(), sent: RefCell::default(), fault: RefCell::default(), coming: Wait::default(), login: RefCell::default(), signing: Wait::default(), before: Cell::default() }
     }
 
     /// The column the page stands in, in the middle of the window.
@@ -89,17 +94,44 @@ impl Gate {
         PRect::new(self.frame.origin.x + (self.frame.size.width - wide) / 2.0, self.frame.origin.y, wide, self.frame.size.height)
     }
 
-    /// What was asked came to something, or Phiora said why not. The password is emptied whatever it said.
-    fn done(&mut self, said: Result<(), String>) {
+    /// Whether something asked is on its way.
+    fn busy(&self) -> bool {
+        self.coming.busy() || self.signing.busy()
+    }
+
+    /// Something is asked: the field that had the keys lets them go until the answer comes; what was said is cleared.
+    fn hold(&self) {
+        self.before.set(self.aim.get());
+        self.aim.set(NONE);
+        self.fault.borrow_mut().clear();
+    }
+
+    /// Why not, in Phiora's words or the page's own; the field that had the keys has them again.
+    fn refused(&self, why: String) {
+        *self.fault.borrow_mut() = Some(why).filter(|why| !why.is_empty()).unwrap_or_else(|| self.desk.text.get("signin.refused").to_string());
+        self.aim.set(self.before.get());
+    }
+
+    /// Ask for a sign-in, unless something is on its way already.
+    fn sign(&self, asked: impl FnOnce() -> std::sync::mpsc::Receiver<Signed>) {
+        if !self.busy() {
+            self.hold();
+            self.signing.on(asked());
+        }
+    }
+
+    /// A sign-in came to something, or Phiora said why not. The password is emptied whatever it said.
+    fn done(&mut self, signed: Signed) {
         self.secret.store(String::new());
-        *self.fault.borrow_mut() = said.err().map(|why| Some(why).filter(|why| !why.is_empty()).unwrap_or_else(|| self.desk.text.get("signin.refused").to_string())).unwrap_or_default();
-        if self.fault.borrow().is_empty() && !self.desk.kept.guest() {
-            self.welcome();
+        match self.desk.kept.signed(signed) {
+            Ok(state) if !self.desk.kept.guest() => self.welcome(&state),
+            Ok(_) => self.aim.set(self.before.get()),
+            Err(why) => self.refused(why),
         }
     }
 
     /// Signed in: the way in (`enter`) for one the house let in, else where they stand.
-    fn welcome(&self) {
+    fn welcome(&self, state: &str) {
         // A members' site that was refused to nobody (Phiora asked, nothing given, no rooms read) is read again as the
         // person now signed in: at a desk the program opens again, with the words it was given.
         let refused = !cfg!(test) && self.desk.site.asked.as_ref().is_some_and(|(_, gave)| !gave) && self.desk.site.venue.is_empty();
@@ -110,70 +142,43 @@ impl Gate {
         #[cfg(any(target_family = "wasm", target_os = "android", target_os = "ios"))]
         let _ = refused;
         // Signed in is not in: one the house has not let in yet meets where they stand (part/standing.rs).
-        match super::standing::read(&self.desk) {
+        match super::standing::shelve(&self.desk, state) {
             true => self.desk.wish.borrow_mut().extend([PDeed::Close, PDeed::Open(super::standing::STANDING.to_string())]),
             false => enter(&self.desk),
         }
     }
 
-    fn make(&mut self) {
-        let said = self.desk.kept.register(&self.handle.value(), &self.name.value(), &self.secret.value());
-        self.done(said);
-    }
-
-    fn enter(&mut self) {
-        let said = self.desk.kept.enter(&self.handle.value(), &self.secret.value());
-        self.done(said);
-    }
-
-    /// Have a code mailed to the email, or to the address of the handle; the code field has the keys.
-    /// Asked on a thread of its own, the page saying so meanwhile; a press while it is out asks nothing more.
-    fn send(&mut self) {
-        if self.asking.borrow().is_some() {
-            return;
+    /// Have a code mailed to the email, or to the address of the handle.
+    fn send(&self) {
+        if !self.busy() {
+            self.hold();
+            *self.login.borrow_mut() = self.handle.value();
+            self.coming.on(self.desk.kept.ask_code(&self.handle.value()));
         }
-        let login = self.handle.value();
-        self.fault.borrow_mut().clear();
-        *self.asking.borrow_mut() = Some((login.clone(), self.desk.kept.ask_code(&login)));
     }
 
-    /// The answer to a code asked for, once it came: whether it came now. One whose thread went away without
-    /// answering is a refusal with nothing said.
+    /// What was asked, once it came: whether anything came now.
     fn hear(&mut self) -> bool {
-        let heard = self.asking.borrow().as_ref().and_then(|(login, asking)| match asking.try_recv() {
-            Ok(answer) => Some((login.clone(), answer)),
-            Err(TryRecvError::Empty) => None,
-            Err(TryRecvError::Disconnected) => Some((login.clone(), Err(String::new()))),
-        });
-        heard.map(|(login, answer)| {
-            self.asking.take();
-            self.answered(&login, answer);
-        })
-        .is_some()
+        let code = self.coming.heard().map(|answer| self.answered(answer.unwrap_or_else(|| Err(String::new()))));
+        let signed = self.signing.heard().map(|signed| self.done(signed.unwrap_or_default()));
+        code.is_some() || signed.is_some()
     }
 
     /// A code is on its way, said to whom, and the code field has the keys; or why not.
-    fn answered(&mut self, login: &str, answer: Answer) {
-        let text = &self.desk.text;
+    fn answered(&mut self, answer: Answer) {
+        let login = self.login.borrow().clone();
         match answer {
             Ok(shown) => {
                 let said = match login.contains('@') {
-                    true => text.fill("signin.sent", "to", login.trim()),
-                    false => text.get("signin.sent.handle").to_string(),
+                    true => self.desk.text.fill("signin.sent", "to", login.trim()),
+                    false => self.desk.text.get("signin.sent.handle").to_string(),
                 };
                 *self.sent.borrow_mut() = said;
-                self.fault.borrow_mut().clear();
                 self.code.store(shown.unwrap_or_default());
                 self.aim.set(CODE);
             }
-            Err(why) => *self.fault.borrow_mut() = Some(why).filter(|why| !why.is_empty()).unwrap_or_else(|| text.get("signin.refused").to_string()),
+            Err(why) => self.refused(why),
         }
-    }
-
-    /// Sign in with the code typed: the account of the address, or the first time one made for it.
-    fn take(&mut self) {
-        let said = self.desk.kept.enter_code(&self.handle.value(), &self.code.value());
-        self.done(said);
     }
 
     fn item(&self) -> Vec<Item<Act>> {
@@ -192,7 +197,7 @@ impl Gate {
             true => item.push(line(vec![Deed::word(text.get("signin.send"), false, Act::Send), Deed::word(text.get("signin.paste"), false, Act::Paste(0))])),
             false => item.extend([Item::Note(sent), Item::Field(CODE, word("signin.code"), Act::Field(CODE)), line(vec![Deed::word(text.get("account.signIn"), false, Act::Take), Deed::word(text.get("signin.paste"), false, Act::Paste(CODE)), Deed::word(text.get("signin.again"), false, Act::Send)])]),
         }
-        item.extend(self.asking.borrow().as_ref().map(|_| Item::Note(word("signin.sending"))));
+        item.extend(self.coming.busy().then(|| Item::Note(word("signin.sending"))));
         item.extend(Some(Item::Note(self.fault.borrow().clone())).filter(|_| !self.fault.borrow().is_empty()));
         // Or a password, as before.
         let (enter, make) = (Deed::word(text.get("account.signIn"), false, Act::Enter), Deed::word(text.get("signin.make"), false, Act::Make));
@@ -212,6 +217,10 @@ impl PDraw for Gate {
         let ground = paint.color(GROUND);
         paint.fill(self.frame.moved(origin), ground);
         self.list.draw(paint, origin, self.column(), &self.desk, &self.item(), &[&self.handle, &self.secret, &self.name, &self.code]);
+        // While something asked is on its way, the spinner turns over the page.
+        if self.busy() {
+            _ = spin(paint, self.frame.moved(origin));
+        }
     }
 }
 
@@ -232,21 +241,25 @@ impl PView for Gate {
 
     fn tick(&mut self) -> bool {
         (self.handle.focused, self.secret.focused, self.name.focused, self.code.focused) = (self.aim.get() == 0, self.aim.get() == 1, self.aim.get() == 2, self.aim.get() == CODE);
-        // While a code is being asked for, frames go on, so its answer is shown as it comes.
+        // While something asked is on its way, frames go on: the spinner turns and the answer is shown as it comes.
         let heard = self.hear();
-        heard || self.asking.borrow().is_some()
+        heard || self.busy()
     }
 
     fn respond(&mut self, event: &PEvent) -> bool {
         self.tick();
+        // Nothing more is asked, or typed, until the answer came.
+        if self.busy() {
+            return matches!(event, PEvent::PointerDown(_));
+        }
         match *event {
             // Enter does what the field that has the keys is for: a code for the email, the code to sign in.
             PEvent::KeyDown(PEvent::ENTER) => {
                 let unsent = self.sent.borrow().is_empty();
                 match (self.aim.get(), unsent) {
                     (0, true) => self.send(),
-                    (CODE, _) => self.take(),
-                    _ => self.enter(),
+                    (CODE, _) => self.sign(|| self.desk.kept.enter_code(&self.handle.value(), &self.code.value())),
+                    _ => self.sign(|| self.desk.kept.enter(&self.handle.value(), &self.secret.value())),
                 }
                 true
             }
@@ -266,13 +279,10 @@ impl PView for Gate {
                         self.aim.set(index);
                         self.desk.wish.borrow_mut().push(PDeed::Paste);
                     }
-                    Act::Take => self.take(),
-                    Act::Enter => self.enter(),
-                    Act::Make => self.make(),
-                    Act::Try(id) => {
-                        let said = Some(()).filter(|_| self.desk.kept.sign(Some(&id))).ok_or_else(String::new);
-                        self.done(said);
-                    }
+                    Act::Take => self.sign(|| self.desk.kept.enter_code(&self.handle.value(), &self.code.value())),
+                    Act::Enter => self.sign(|| self.desk.kept.enter(&self.handle.value(), &self.secret.value())),
+                    Act::Make => self.sign(|| self.desk.kept.register(&self.handle.value(), &self.name.value(), &self.secret.value())),
+                    Act::Try(id) => self.sign(|| self.desk.kept.sign_as(Some(&id))),
                 }
                 true
             }

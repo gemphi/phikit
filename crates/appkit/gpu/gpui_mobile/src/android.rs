@@ -54,11 +54,12 @@ pub fn app() -> Option<AndroidApp> {
     APP.read().ok().and_then(|kept| kept.clone())
 }
 
-/// Show the on-screen keyboard, or put it away; what is typed on it comes as the window's keys.
+/// Show the on-screen keyboard, or put it away; what is typed on it comes as the window's keys. It is put away however
+/// it was shown: once the person typed on it, Android counts it as theirs, and an implicit hide would leave it up.
 pub fn keyboard(app: &AndroidApp, shown: bool) {
     match shown {
         true => app.show_soft_input(true),
-        false => app.hide_soft_input(true),
+        false => app.hide_soft_input(false),
     }
 }
 

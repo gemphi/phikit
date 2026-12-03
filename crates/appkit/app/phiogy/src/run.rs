@@ -208,7 +208,10 @@ pub fn run(word: &[String]) {
     }
     // Sign in with a handle; the password is the system's setting of
     // that name, never a word of the command line.
-    let refused = given(word, "--signin").pop().and_then(|handle| app.desk().kept.enter(&handle, &std::env::var(own.get("secret")).unwrap_or_default()).err());
+    let refused = given(word, "--signin").pop().and_then(|handle| {
+        let kept = &app.desk().kept;
+        kept.signed(kept.enter(&handle, &std::env::var(own.get("secret")).unwrap_or_default()).recv().unwrap_or_default()).err()
+    });
     refused.iter().for_each(|why| println!("{}", text.fill("read.refused", "why", why)));
     // Everything Phiora keeps about the person, written to a file.
     given(word, "--export").iter().for_each(|file| _ = app.desk().kept.export().map(|all| std::fs::write(file, all)));
@@ -281,7 +284,12 @@ pub fn run(word: &[String]) {
     crashed.iter().for_each(|(path, value)| app.desk().shelf.set(path, value));
     let told = (!crashed.is_empty()).then(|| PDeed::Open(crate::part::crash::CRASH.to_string()));
     // One signed in whom the house has not let in meets where they stand, and nothing behind it.
-    let out = asked && !guest && crate::part::standing::read(app.desk());
+    // Asked before the window stands, the phone's system answered the while (`phone::meanwhile`).
+    let out = asked && !guest && {
+        let told = app.desk().kept.state();
+        let state = appkit::screen::phone::meanwhile(move || told.recv().unwrap_or_default());
+        crate::part::standing::shelve(app.desk(), &state)
+    };
     let welcome = match (kept && guest, out) {
         (true, _) => Some(PDeed::Open(crate::part::signin::SIGNIN.to_string())),
         (false, true) => Some(PDeed::Open(crate::part::standing::STANDING.to_string())),

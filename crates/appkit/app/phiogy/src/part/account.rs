@@ -82,7 +82,9 @@ impl Account {
     /// Sign in with what the fields hold. The password is emptied
     /// whatever Phiora says.
     fn enter(&mut self) {
-        let said = self.desk.kept.enter(&self.handle.value(), &self.secret.value());
+        // Waited for: this page has no spinner yet (the sign-in page asks on a thread of its own).
+        let kept = &self.desk.kept;
+        let said = kept.signed(kept.enter(&self.handle.value(), &self.secret.value()).recv().unwrap_or_default()).map(|_| ());
         self.secret.store(String::new());
         *self.fault.borrow_mut() = match said {
             Ok(()) => String::new(),

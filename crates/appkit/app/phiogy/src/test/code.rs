@@ -10,12 +10,13 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 use appkit::pui::PApp;
-use appkit::pui::core::{PEvent, PMark, PMode, PPoint};
+use appkit::pui::core::{PEvent, PMark, PMode, PPoint, PSheet};
+use appkit::theme::PTheme;
 use appkit::pui::window::{PDeed, PStage};
 use appkit::theme::PLook;
 
 use super::tools::typed;
-use super::{AT, DESK, drawn, shown, site};
+use super::{AT, DESK, drawn, shown, site, ticked};
 use crate::Phiogy;
 use crate::kept::Kept;
 use crate::part::signin::SIGNIN;
@@ -48,6 +49,10 @@ fn phiora(show: bool) -> (String, Arc<Mutex<Vec<String>>>) {
             let body = String::from_utf8_lossy(&body).to_string();
             told.lock().expect("the bodies").push(body.clone());
             let path = first.split_whitespace().nth(1).unwrap_or_default();
+            // A far server takes a while to mail a code: an address that says `slow` is answered late.
+            if path == "/auth/code" && body.contains("slow") {
+                std::thread::sleep(std::time::Duration::from_millis(1500));
+            }
             let (status, said) = match path {
                 "/me" if signed.load(Ordering::SeqCst) => ("200 OK", NEW.to_string()),
                 "/me" => ("200 OK", GUEST.to_string()),
@@ -80,15 +85,7 @@ fn gate(at: &str) -> (Phiogy, PStage, Rc<PLook>) {
 
 /// The page asks for a code on a thread of its own: it is ticked until the code's answer is shown (or a while passed).
 fn answer_of(stage: &mut PStage, look: &PLook, said: &str) -> String {
-    for _ in 0..300 {
-        stage.tick();
-        stage.lay(DESK, PMode::of_width(DESK.width));
-        let text = shown(stage, look).join(" ");
-        if text.contains(said) {
-            return text;
-        }
-        std::thread::sleep(std::time::Duration::from_millis(10));
-    }
+    ticked(stage, |stage| shown(stage, look).join(" ").contains(said));
     shown(stage, look).join(" ")
 }
 
@@ -115,6 +112,7 @@ fn an_email_and_the_code_mailed_sign_me_in_and_the_first_time_make_my_account() 
     // The code, handed back on this machine, is in its field, which has the keys: Enter signs in.
     assert!(text.contains("482913"), "{text:?}");
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
+    ticked(&mut stage, |_| !desk.kept.guest());
     assert!(!desk.kept.guest(), "signed in as the account the code made");
     let heard = heard.lock().expect("the bodies").join("\n");
     assert!(heard.contains(r#""login":"noor@example.com""#) && heard.contains(r#""code":"482913""#), "{heard}");
@@ -131,8 +129,7 @@ fn a_wrong_code_is_said_in_phioras_words_and_nobody_is_signed_in() {
     assert!(text.contains(&desk.text.get("signin.sent.handle").to_string()), "a handle's address is never said: {text:?}");
     typed(&mut stage, "111111");
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
-    stage.lay(DESK, PMode::of_width(DESK.width));
-    let text = shown(&stage, &look).join(" ");
+    let text = answer_of(&mut stage, &look, "That code is wrong or has run out.");
     assert!(text.contains("That code is wrong or has run out.") && desk.kept.guest(), "{text:?}");
 }
 
@@ -147,4 +144,26 @@ fn paste_on_the_sign_in_asks_the_screen_to_type_what_was_copied_into_that_field(
     // What the screen types then goes to the email field, which has the keys.
     typed(&mut stage, "noor@example.com");
     assert!(shown(&stage, &look).join(" ").contains("noor@example.com"));
+}
+
+#[test]
+fn while_a_code_is_on_its_way_the_field_lets_go_and_the_spinner_turns() {
+    let (at, _) = phiora(false);
+    let (app, mut stage, look) = gate(&at);
+    let desk = app.desk();
+    typed(&mut stage, "slow@example.com");
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
+    stage.tick();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    let mut sheet = PSheet::new(look.as_ref());
+    stage.draw(&mut sheet);
+    // No caret: no field has the keys, so a phone's keyboard goes away.
+    assert!(sheet.caret.is_none(), "the field let go of the keys");
+    // The spinner's dots: round, no wider than its largest.
+    let (dot, count) = (look.size("spin.dot").unwrap_or_default(), look.size("spin.count").unwrap_or_default() as usize);
+    let dots = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Fill { rect, radius, .. } if rect.size.width <= dot && *radius * 2.0 == rect.size.width)).count();
+    assert!(dots >= count, "{dots} dots of {count}");
+    // The answer came: the spinner is gone and the code field has the keys.
+    let text = answer_of(&mut stage, &look, &desk.text.fill("signin.sent", "to", "slow@example.com"));
+    assert!(text.contains(&desk.text.fill("signin.sent", "to", "slow@example.com")), "{text:?}");
 }

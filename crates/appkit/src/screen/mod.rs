@@ -56,9 +56,12 @@ pub struct PScreen {
     /// Whether a look after the theme's beat was asked for and has not
     /// come yet.
     resting: bool,
-    /// Whether a line took the keys when last drawn: the phone's keyboard is shown while one does. And whether the
-    /// window was in front: a phone puts its keyboard away when the app leaves it, so it is shown again on coming back.
-    typing: bool,
+    /// The phone's keyboard: whether it is shown, where the person pressed since the last frame, and whether the
+    /// window was in front. It is shown when a press on a line gave it the keys (a line that has them by itself, as a
+    /// page opens, waits for a press on it, as a phone's apps do), kept while a line has them, put away when none does,
+    /// and shown again on coming back, since a phone puts it away when the app leaves.
+    keyboard: bool,
+    pressed: Option<PPoint>,
     front: bool,
     /// How wide each line of text was set, kept from frame to frame.
     gauge: gauge::Gauge,
@@ -68,6 +71,7 @@ impl PScreen {
     fn press(&mut self, event: &MouseDownEvent, _: &mut Window, cx: &mut Context<Self>) {
         let at = PPoint::new(event.position.x.as_f32(), event.position.y.as_f32());
         self.stage.send(&PEvent::PointerDown(at));
+        self.pressed = Some(at);
         cx.notify();
     }
 
@@ -173,11 +177,13 @@ impl Render for PScreen {
         let tone = |name: &str, fit| album.tone(name, fit);
         let mut sheet = PSheet::gauged(look.as_ref(), &gauge).sized(&known).toned(&tone);
         self.stage.draw(&mut sheet);
-        let front = window.is_window_active();
-        if sheet.typing != self.typing || (front && !self.front && sheet.typing) {
-            phone::keyboard(sheet.typing);
+        // A press on the caret's line: within a line's height of it, up or down.
+        let on = |caret: crate::pui::core::PRect| self.pressed.is_some_and(|at| (at.y - caret.center().y).abs() <= caret.size.height * 2.0);
+        let (front, want) = (window.is_window_active(), sheet.caret.is_some_and(|caret| self.keyboard || on(caret)));
+        if want != self.keyboard || (front && !self.front && want) {
+            phone::keyboard(want);
         }
-        (self.typing, self.front) = (sheet.typing, front);
+        (self.keyboard, self.pressed, self.front) = (want, None, front);
         let mark = sheet.mark;
         let paint = move |window: &mut Window, cx: &mut App| {
             // A frame of a moving picture that is no longer shown is let
@@ -254,7 +260,7 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
                 // Shown, and brought to the front, once the first frame is
                 // drawn (the platform runs this after the window is built).
                 window.activate_window();
-                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, typing: false, front: false, gauge: gauge::Gauge::default() }
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, gauge: gauge::Gauge::default() }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

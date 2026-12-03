@@ -159,6 +159,9 @@ pub trait PPaint {
         self.fill(rect, color);
     }
 
+    /// What is drawn from here covers what was (a modal over the page): a caret under it takes no keys.
+    fn cover(&mut self) {}
+
     /// Fill a rectangle with its corners rounded by `radius`. A painter
     /// that cannot round fills it square.
     fn round(&mut self, rect: PRect, _radius: f32, color: PColor) {
