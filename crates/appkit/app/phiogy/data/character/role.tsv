@@ -1,0 +1,84 @@
+# The roles (script/character/role.py): a named figure one of the characters plays, pictured
+# after the cast into a folder of its own name; its jewels are under its name in match.tsv.
+#
+# role: its key; its name; its city; the character who plays it; the parts it goes without
+# (without the jacket, role.py joins head and body at the neck's foot, which its collar hid).
+role	queen-of-naimia	Queen of Naimia	Naim City	phigal-15	jacket belt
+#
+# dress: the role; the colourway's name; its dress's colour; its jacket's; and, for a flowered
+# cloth, the colour of its blooms and how many blooms across the cloth. The Queen's one dress
+# is pictured three times, once in each shoe of her series (heel, ankle boot, high boot).
+dress	queen-of-naimia	rose	#e98ab3	#d4588f	#f8d3e2	10
+dress	queen-of-naimia	rose-ankle	#e98ab3	#d4588f	#f8d3e2	10
+dress	queen-of-naimia	rose-high	#e98ab3	#d4588f	#f8d3e2	10
+#
+# The sixteen outfits of the outdoor-runway sketches the client sent, each a colour worn
+# whole (the boots take it too) with the jewels drawn on it. Their clothes are the designer's
+# own pieces from LS-DESIGNS, carried onto our character and cut about (attire.tsv says which
+# pieces each wears); the character file's own dress and jacket give way to them.
+role	look-royal-blue	Royal blue tiered jacket and pleated skirt	-	phigal-01	-
+role	look-purple	Purple sleeveless top and mini shorts	-	phigal-14	-
+role	look-green	Green cropped tiered jacket and skirt	-	phigal-04	-
+role	look-rust	Rust-orange ruffled top and mini shorts	-	phigal-06	-
+role	look-mustard	Mustard yellow layered coat and skirt	-	phigal-10	-
+role	look-crimson	Crimson red sleeveless top and shorts	-	phigal-16	-
+role	look-magenta	Magenta cropped tiered jacket and skirt	-	phigal-02	-
+role	look-teal	Teal ruffled top and mini shorts	-	phigal-12	-
+role	look-burnt-orange	Burnt orange layered coat, cropped top and short skirt	-	phigal-03	-
+role	look-cobalt	Cobalt tiered jacket and pleated skirt	-	phigal-05	-
+role	look-lilac	Lilac dipped top and short skirt	-	phigal-07	-
+role	look-emerald	Emerald cropped mock-neck top and pleated skirt	-	phigal-08	-
+role	look-coral	Coral tiered vest, cropped top and mini shorts	-	phigal-09	-
+role	look-navy	Navy tiered vest, band top and short skirt	-	phigal-11	-
+role	look-gold	Gold mid-length layered coat, top and short skirt	-	phigal-13	-
+role	look-ivory	Ivory tiered jacket, bandeau and mini shorts	-	phigal-17	-
+role	look-sky	Sky tank top and three-tier ruffle skirt	-	phigal-18	-
+role	look-rose	Rose puff-sleeve cropped top and pleated skirt	-	phigal-19	-
+role	look-olive	Olive belted trench with balloon sleeves over mini shorts	-	phigal-20	-
+role	look-plum	Plum halter top and long wrap skirt	-	phigal-21	-
+role	look-sand	Sand bell-sleeve top and pencil skirt	-	phigal-22	-
+role	look-mint	Mint duster jacket, bandeau and mini shorts	-	phigal-23	-
+role	look-wine	Wine puff-sleeve bolero, corset and belted midi skirt	-	phigal-24	-
+role	look-slate	Slate tiered-sleeve cropped top and mini shorts	-	phigal-25	-
+role	look-peach	Peach off-shoulder flutter top and ruffle skirt	-	phigal-26	-
+role	look-turquoise	Turquoise cap-sleeve peplum top and pencil skirt	-	phigal-27	-
+role	look-lavender	Lavender cape-sleeve cropped top and short skirt	-	phigal-28	-
+role	look-chocolate	Chocolate bell-sleeve box jacket, tank and pleated skirt	-	phigal-29	-
+role	look-charcoal	Charcoal three-quarter-sleeve top and belted midi skirt	-	phigal-30	-
+role	look-lemon	Lemon sleeveless duster, halter and mini shorts	-	phigal-31	-
+role	look-blush	Blush tiered-sleeve bolero, peplum corset and short skirt	-	phigal-32	-
+role	look-forest	Forest balloon-sleeve top and long wrap skirt	-	phigal-15	-
+dress	look-royal-blue	royal-blue	#2f4fc6	#243d9a
+dress	look-purple	purple	#6a2a8c	#52206d
+dress	look-green	green	#169b55	#117842
+dress	look-rust	rust	#c8501e	#9c3e17
+dress	look-mustard	mustard	#e3ae22	#b1871a
+dress	look-crimson	crimson	#c2182b	#971221
+dress	look-magenta	magenta	#c2187a	#97125f
+dress	look-teal	teal	#1d6f68	#165651
+dress	look-burnt-orange	burnt-orange	#c9601c	#9c4a15
+dress	look-cobalt	cobalt	#2456c8	#1c439c
+dress	look-lilac	lilac	#a98bd6	#836ca6
+dress	look-emerald	emerald	#0f8f6a	#0b6f52
+dress	look-coral	coral	#f0705a	#bb5746
+dress	look-navy	navy	#1c2f6b	#152453
+dress	look-gold	gold	#d4a017	#a57c11
+dress	look-ivory	ivory	#efe6d2	#bab3a3
+# What a look wears over the rest (a coat, a jacket) takes the second, deeper tone, so its
+# layers read apart in a picture.
+dress	look-sky	sky	#6fb7e6	#568eb3
+dress	look-rose	rose	#e0688a	#ae516b
+dress	look-olive	olive	#7c8a2e	#606b23
+dress	look-plum	plum	#7a2d6e	#5f2355
+dress	look-sand	sand	#d8b98a	#a8906b
+dress	look-mint	mint	#7fd1ae	#63a387
+dress	look-wine	wine	#7b1e3a	#5f172d
+dress	look-slate	slate	#5b6b7c	#465360
+dress	look-peach	peach	#f4a27a	#be7e5f
+dress	look-turquoise	turquoise	#1fb5b0	#188d89
+dress	look-lavender	lavender	#b79fe0	#8e7cae
+dress	look-chocolate	chocolate	#6a4028	#52311f
+dress	look-charcoal	charcoal	#3b3f46	#2e3136
+dress	look-lemon	lemon	#efd84a	#baa839
+dress	look-blush	blush	#f2b8c0	#bc8f95
+dress	look-forest	forest	#1f5a3a	#18462d

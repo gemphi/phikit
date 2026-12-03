@@ -1,0 +1,103 @@
+# The eight runway poses of the client's pose study ("Studio study: model poses 1-8", sent
+# 3 December 2026), struck by each outfit (script/character/runway.py). A pose is rows of
+# the same kinds as the singer's moves and is struck the same way (act.py: `lean`, `turn`,
+# `aim`, `step`, `knee`, `grip`, `face` - act.tsv says what each cell is). All ways are in her
+# own space as she stands at rest: +x her left, -y before her, +z up. `face` turns her from
+# facing the picture, so each pose is seen from the side the study draws it from.
+#
+# view: where a pose is pictured from; its pixels across and down. room: how much wider than
+# her joints span the picture is (her hair, her heels and her cloth reach past them).
+view	0	-1	0.05	760	900
+room	1.0
+# bone: the bones (the starts of their names) a loose thing of hers - a necklace,
+# a cuff, an earring - may ride through a pose: the one nearest it as she stands.
+bone	DEF-spine	DEF-forearm	DEF-hand
+# near: how many times a shoe set down on her standing foot is brought back onto it, once it
+# is bound to her leg (her leg's bones bend along their length, which one reckoning misses).
+near	3
+#
+# 1 swagger: walking at the picture, a foot before her, her arms swinging easy.
+lean	swagger	0	-0.02	-0.025	2	0	5
+step	swagger	L	0.035	-0.20	0	0	0	-4
+step	swagger	R	-0.02	0.15	0.025	20	0	0
+aim	swagger	upper_arm_fk.R	-0.26	-0.22	-0.94
+aim	swagger	forearm_fk.R	-0.16	-0.38	-0.91
+aim	swagger	upper_arm_fk.L	0.30	0.20	-0.93
+aim	swagger	forearm_fk.L	0.26	0.06	-0.96
+turn	swagger	head	0	0	-4
+#
+# 2 shoulder: her back to the picture, looking back over her shoulder.
+lean	shoulder	0	0	-0.01	0	0	0
+step	shoulder	L	0.03	-0.10	0	0	0	-6
+step	shoulder	R	-0.03	0.06	0.015	12	0	0
+turn	shoulder	chest	0	0	-14
+turn	shoulder	neck	0	0	-25
+turn	shoulder	head	0	0	-42
+aim	shoulder	upper_arm_fk.R	-0.28	0.10	-0.95
+aim	shoulder	forearm_fk.R	-0.24	-0.10	-0.96
+aim	shoulder	upper_arm_fk.L	0.28	-0.06	-0.96
+aim	shoulder	forearm_fk.L	0.22	-0.16	-0.96
+face	shoulder	152
+#
+# 3 lean: her weight on one hip, a hand on it, a leg crossed before the other.
+lean	lean	0.05	0	-0.02	0	0	0
+turn	lean	chest	0	-6	0
+turn	lean	head	0	5	6
+step	lean	L	-0.13	-0.07	0	0	0	12
+aim	lean	upper_arm_fk.R	-0.62	0.30	-0.72
+aim	lean	forearm_fk.R	0.40	-0.30	-0.87
+aim	lean	upper_arm_fk.L	0.30	0.04	-0.95
+aim	lean	forearm_fk.L	0.24	-0.10	-0.96
+face	lean	-14
+#
+# 4 turn: turned three-quarters from the picture, a hand on her hip, her face to it.
+lean	turn	0.02	0	-0.015	0	0	0
+step	turn	L	0.02	-0.12	0	0	0	-8
+step	turn	R	-0.02	0.05	0	0	0	6
+turn	turn	chest	0	0	-8
+turn	turn	head	0	0	-26
+aim	turn	upper_arm_fk.L	0.62	0.30	-0.72
+aim	turn	forearm_fk.L	-0.40	-0.30	-0.87
+aim	turn	upper_arm_fk.R	-0.30	0.04	-0.95
+aim	turn	forearm_fk.R	-0.24	-0.10	-0.96
+face	turn	38
+#
+# 5 stop: stopped square to the picture, her feet apart, both hands on her hips.
+lean	stop	0	0	-0.02	0	0	0
+step	stop	L	0.11	0	0	0	0	-12
+step	stop	R	-0.11	0	0	0	0	12
+aim	stop	upper_arm_fk.L	0.62	0.30	-0.72
+aim	stop	forearm_fk.L	-0.40	-0.30	-0.87
+aim	stop	upper_arm_fk.R	-0.62	0.30	-0.72
+aim	stop	forearm_fk.R	0.40	-0.30	-0.87
+#
+# 6 stride: a long step, seen from her side, her arms swung against her legs.
+lean	stride	0	-0.05	-0.06	5	0	0
+step	stride	L	0.02	-0.34	0	0	0	0
+step	stride	R	-0.02	0.27	0.045	30	0	0
+aim	stride	upper_arm_fk.R	-0.20	-0.38	-0.90
+aim	stride	forearm_fk.R	-0.14	-0.55	-0.82
+aim	stride	upper_arm_fk.L	0.20	0.36	-0.91
+aim	stride	forearm_fk.L	0.18	0.22	-0.96
+face	stride	-82
+#
+# 7 exit: walking away, her back to the picture.
+lean	exit	0	-0.02	-0.02	2	0	-4
+step	exit	L	0.03	-0.17	0	0	0	-4
+step	exit	R	-0.02	0.13	0.02	18	0	0
+aim	exit	upper_arm_fk.R	-0.28	-0.18	-0.94
+aim	exit	forearm_fk.R	-0.20	-0.30	-0.93
+aim	exit	upper_arm_fk.L	0.30	0.18	-0.94
+aim	exit	forearm_fk.L	0.26	0.06	-0.96
+face	exit	180
+#
+# 8 strut: a high step at the picture, her foot crossing before her, her arms flung out a little.
+lean	strut	0.02	-0.02	-0.035	0	0	-7
+step	strut	L	-0.07	-0.24	0.02	0	0	8
+step	strut	R	0.0	0.12	0.03	22	0	0
+turn	strut	chest	0	0	9
+turn	strut	head	0	0	-5
+aim	strut	upper_arm_fk.R	-0.44	-0.16	-0.88
+aim	strut	forearm_fk.R	-0.34	-0.34	-0.88
+aim	strut	upper_arm_fk.L	0.46	0.20	-0.86
+aim	strut	forearm_fk.L	0.42	0.04	-0.91

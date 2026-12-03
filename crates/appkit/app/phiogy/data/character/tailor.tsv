@@ -1,0 +1,160 @@
+# Clothes made to measure on the character herself (script/character/tailor.py): the pieces
+# the designer left undone or never modelled, made of cloth round her trunk (`ring`) and round
+# her arms (`arm`) from the numbers here. Every hem is level and both sides are alike.
+#
+# Her own measures at rest, arms straight out (metres up from the ground): crotch 0.903,
+# widest hip 0.928, waist 1.163, bust 1.263, armpit 1.31, shoulder joint 1.391, foot of the
+# neck 1.437, knee 0.50. The designer's layered coat hangs from 1.44 to 0.72, its pleated
+# skirt from the waist to 0.74; they are the measures the coat and the skirts here start from.
+#
+# spoke: how many ways round her an outline is read. step: metres between the heights it is
+# read at. row: metres between a cloth's rows. column: the points round a cloth without folds
+# (an arm's: half as many). round: the levels a piece is rounded. even: how many times a
+# piece's weights are evened out along it. sway: how far off her skin (metres) cloth must
+# stand to take the whole of its `sway` share of what it hangs from.
+spoke	96
+step	0.01
+row	0.0125
+column	64
+round	2
+even	3
+sway	0.08
+# lift: how far up and down her outline is taken at its widest for a cloth lying over it.
+lift	0.006
+# level: over how many steps up and down her middle (front to back) is evened out.
+level	3
+# limb: the bones (the starts of their names) whose skin is an arm's, left out of her
+# trunk's outline. girth: the least and the most an arm's skin is taken to lie from its bone.
+limb	DEF-upper_arm	DEF-forearm	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+girth	0.03	0.085
+#
+# What a ring or an arm says, each cell `word:value:...` (usual: what it says where a row is silent):
+#   z:top:bottom      a ring's heights            s:from:to   an arm's reach, shares of the arm
+#                                                             (0 her shoulder's joint, 1 her wrist)
+#   off:top:bottom    how far off her outline it lies, at its top and at its bottom
+#   bow:power         how the way from one to the other runs (1 straight, more: late, a bell)
+#   swell:by          how much farther out it swells midway (a puff, a balloon)
+#   hang              it hangs from the widest she is above it, not along her skin
+#   from:height       where a ring hangs from, when from above its own top (a tier of a coat)
+#   sway:share        how much of what it hangs from cloth standing clear of her moves with
+#   fold:kind:count:depth   pleat (sharp) or ruffle (soft), how many round, how deep at the hem
+#   gap:top:bottom    open down the front: half the opening's width at its top and bottom
+#   at:degrees        the opening turned round her from the front (a slit at a hip)
+#   neck:kind:depth:half    its top dipped at the front (vee, scoop, square): how deep, and
+#   back:kind:depth:half    half how wide (degrees round her); the same at the back
+#   shoulder:x:z:x:z  cut away from her shoulders, each side: outside the straight line from
+#                     (x from her middle, z) by her neck to (x, z) under her arm (an armhole)
+usual	off:0.006:0.006	bow:1	swell:0	fold:-:0:0	sway:0
+#
+# Tops, lying on her.
+ring	shell	z:1.447:1.15	neck:scoop:0.045:50
+ring	shell-crop	z:1.447:1.215	neck:scoop:0.05:50
+ring	vee	z:1.447:1.15	neck:vee:0.14:40
+ring	vee-crop	z:1.447:1.215	neck:vee:0.14:40
+ring	tank	z:1.447:1.15	neck:scoop:0.085:52	back:scoop:0.05:50	shoulder:0.10:1.447:0.172:1.30
+ring	halter	z:1.447:1.215	neck:vee:0.17:36	back:scoop:0.215:95	shoulder:0.05:1.447:0.155:1.285
+ring	bandeau	z:1.325:1.215
+ring	corset	z:1.33:1.10	neck:vee:0.025:40
+# The sketches' off-shoulder ruffled top: a band under her arms, a ruffle falling over it.
+ring	bardot	z:1.332:1.19
+ring	bardot	z:1.342:1.235	off:0.011:0.05	hang	fold:ruffle:18:0.024	sway:0.5
+# A peplum: a short flounce from the waist.
+ring	peplum	z:1.18:1.065	off:0.011:0.06	hang	fold:ruffle:16:0.026	sway:0.5
+# A belt.
+ring	belt	z:1.192:1.142	off:0.018:0.018
+#
+# Skirts, from the waist.
+ring	pencil	z:1.178:0.62	off:0.009:0.009
+ring	mini	z:1.178:0.80	off:0.009:0.04	hang	sway:0.5
+ring	pleated	z:1.178:0.76	off:0.009:0.05	hang	fold:pleat:32:0.022	sway:0.5
+ring	midi	z:1.178:0.47	off:0.009:0.075	hang	fold:pleat:32:0.022	sway:0.5
+ring	wrap	z:1.178:0.36	off:0.009:0.035	hang	gap:0:0.10	at:-32	sway:0.4
+# Three tiers of ruffle, each from under the hem of the one above.
+ring	tiered	z:1.178:1.03	off:0.009:0.04	hang	fold:ruffle:18:0.024	sway:0.5
+ring	tiered	z:1.055:0.905	off:0.016:0.058	hang	from:1.178	fold:ruffle:18:0.028	sway:0.5
+ring	tiered	z:0.93:0.775	off:0.024:0.076	hang	from:1.178	fold:ruffle:18:0.032	sway:0.5
+#
+# The designer's layered coat, whole: a body hanging from her shoulders, open down the front,
+# and three pleated tiers that go all the way round it, each from under the hem of the one
+# above - where the designer's own had tiers on its front panels only and a plain back that
+# dipped under them. Its cape tier is its sleeve (`cape`, below).
+ring	coat	z:1.452:0.74	off:0.014:0.07	hang	gap:0.05:0.05	sway:0.6
+ring	coat	z:1.305:1.17	off:0.024:0.062	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.012	sway:0.6
+ring	coat	z:1.20:1.02	off:0.040:0.085	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.014	sway:0.6
+ring	coat	z:1.04:0.87	off:0.052:0.097	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.016	sway:0.6
+ring	coat	z:0.89:0.725	off:0.064:0.108	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.018	sway:0.6
+# The same ended over the hip tier.
+ring	coat-mid	z:1.452:0.90	off:0.014:0.057	hang	gap:0.05:0.05	sway:0.6
+ring	coat-mid	z:1.305:1.17	off:0.024:0.062	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.012	sway:0.6
+ring	coat-mid	z:1.20:1.02	off:0.040:0.085	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.014	sway:0.6
+ring	coat-mid	z:1.04:0.885	off:0.052:0.097	hang	from:1.452	gap:0.05:0.05	fold:pleat:32:0.016	sway:0.6
+# Jackets: a box ended over the waist, a bolero ended under the bust, a duster to the thigh.
+ring	box	z:1.452:1.20	off:0.013:0.03	hang	gap:0.035:0.06	sway:0.5
+ring	bolero	z:1.452:1.27	off:0.013:0.022	hang	gap:0.05:0.09	sway:0.3
+ring	duster	z:1.452:0.60	off:0.013:0.058	hang	gap:0.05:0.10	sway:0.6
+# The duster without sleeves, cut away at the arms.
+ring	duster-vest	z:1.452:0.60	off:0.013:0.058	hang	gap:0.05:0.10	sway:0.6	shoulder:0.12:1.452:0.20:1.27
+# A trench: a wrapped body, a belt, a skirt opening under it.
+ring	trench	z:1.452:1.165	off:0.014:0.016	neck:vee:0.16:40
+ring	trench	z:1.175:0.47	off:0.016:0.085	hang	gap:0:0.07	fold:ruffle:8:0.03	sway:0.5
+ring	trench	z:1.192:1.142	off:0.021:0.021
+#
+# The eight sleeves. Each begins well inside her shoulder, lying on her there (a yoke over
+# the joint, under a coat's own shoulder), and takes its width from the joint out.
+#   cap            a short cap over the shoulder
+arm	cap	s:-0.12:0.20	off:0.008:0.03	bow:0.6	hang
+#   flutter        a ruffle flaring to the elbow
+arm	flutter	s:-0.12:0.36	off:0.008:0.075	bow:1.3	hang	fold:ruffle:10:0.03	sway:0.3
+#   puff           a short balloon gathered over the elbow
+arm	puff	s:-0.12:0.38	off:0.008:0.008	swell:0.055	fold:ruffle:10:0.012
+#   cape           the layered coat's own: two wide tiers over the upper arm
+arm	cape	s:-0.12:0.34	off:0.01:0.05	bow:0.5	hang	sway:0.3
+arm	cape	s:-0.12:0.19	off:0.012:0.062	bow:0.5	hang	sway:0.3
+#   three-quarter  a plain sleeve ended under the elbow
+arm	three-quarter	s:-0.12:0.74	off:0.01:0.014
+#   bell           a long sleeve opening into a bell at the wrist
+arm	bell	s:-0.12:0.96	off:0.01:0.065	bow:2.5	hang	fold:ruffle:8:0.02	sway:0.3
+#   balloon        a long full sleeve gathered into a cuff
+arm	balloon	s:-0.12:0.92	off:0.008:0.008	swell:0.055	fold:ruffle:10:0.012
+arm	balloon	s:0.90:1.0	off:0.007:0.007
+#   tiered         the blue jacket's: three ruffles down the arm
+arm	tiered	s:-0.12:0.62	off:0.01:0.012
+arm	tiered	s:-0.12:0.22	off:0.012:0.05	bow:0.6	hang	fold:ruffle:10:0.022	sway:0.3
+arm	tiered	s:0.15:0.43	off:0.016:0.058	hang	fold:ruffle:10:0.026	sway:0.3
+arm	tiered	s:0.36:0.66	off:0.016:0.066	hang	fold:ruffle:10:0.03	sway:0.3
+#   and, for the off-shoulder top, the balloon and the flutter begun under the bare shoulder,
+#   the top's ruffle carried on round the arm
+arm	balloon-off	s:0.13:0.92	off:0.014:0.008	swell:0.055	fold:ruffle:10:0.012
+arm	balloon-off	s:0.90:1.0	off:0.007:0.007
+arm	balloon-off	s:0.10:0.30	off:0.018:0.05	hang	fold:ruffle:10:0.024	sway:0.3
+arm	flutter-off	s:0.10:0.40	off:0.014:0.075	bow:1.5	hang	fold:ruffle:10:0.03	sway:0.3
+#
+# make: a piece; its forms; its sleeve. The names attire.tsv's looks wear.
+make	coat-flounce	coat	sleeve:cape
+make	coat-flounce-mid	coat-mid	sleeve:cape
+make	top-bardot-balloon	bardot	sleeve:balloon-off
+make	top-bardot-flutter	bardot	sleeve:flutter-off
+make	top-tank	tank
+make	top-halter	halter
+make	top-bandeau-made	bandeau
+make	top-corset	corset
+make	top-shell-bell	shell	sleeve:bell
+make	top-shell-cap-peplum	shell	peplum	sleeve:cap
+make	top-shell-balloon	shell	sleeve:balloon
+make	top-crop-puff	shell-crop	sleeve:puff
+make	top-crop-cape	shell-crop	sleeve:cape
+make	top-vee-tiered	vee-crop	sleeve:tiered
+make	top-vee-quarter	vee	sleeve:three-quarter
+make	top-corset-peplum	corset	peplum
+make	skirt-pencil	pencil
+make	skirt-a	mini
+make	skirt-level	pleated
+make	skirt-midi	midi	belt
+make	skirt-wrap	wrap
+make	skirt-ruffle	tiered
+make	jacket-box-bell	box	sleeve:bell
+make	jacket-bolero-puff	bolero	sleeve:puff
+make	jacket-bolero-tiered	bolero	sleeve:tiered
+make	jacket-duster	duster	sleeve:three-quarter
+make	jacket-duster-vest	duster-vest
+make	coat-trench	trench	sleeve:balloon

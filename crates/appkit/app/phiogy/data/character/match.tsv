@@ -1,0 +1,74 @@
+# The 32 matched sets, one a character: the earrings it wears turn about through its
+# colourways (two of one collection, and one of the show's or the house's), its necklace
+# (rope.tsv) and its cuff (cuff.tsv), picked nearest in tone to its first earrings. Every one
+# of the 96 earrings is worn once, every necklace and cuff by two. A role (role.tsv) has its
+# own row: the Queen of Naimia wears her set whole - earrings, necklace, tiara, brooch. Eight
+# characters wear a fourth earring: the eight of the outdoor-runway sketches (lobe-98..105).
+# The eight solid-colour looks (role.tsv, look-...) each wear the jewels drawn on them.
+match	phigal-01	lobe-01	lobe-02	lobe-65	rope-07	cuff-07
+match	phigal-02	lobe-22	lobe-23	lobe-72	rope-12	cuff-07
+match	phigal-03	lobe-43	lobe-44	lobe-79	rope-14	cuff-15
+match	phigal-04	lobe-64	lobe-61	lobe-86	rope-16	cuff-14
+match	phigal-05	lobe-17	lobe-18	lobe-93	rope-10	cuff-10
+match	phigal-06	lobe-38	lobe-39	lobe-68	lobe-99	rope-15	cuff-13
+match	phigal-07	lobe-59	lobe-60	lobe-75	rope-13	cuff-12
+match	phigal-08	lobe-16	lobe-13	lobe-82	lobe-105	rope-09	cuff-11
+match	phigal-09	lobe-33	lobe-34	lobe-89	lobe-102	rope-07	cuff-08
+match	phigal-10	lobe-54	lobe-55	lobe-96	rope-14	cuff-15
+match	phigal-11	lobe-11	lobe-12	lobe-71	rope-04	cuff-12
+match	phigal-12	lobe-32	lobe-29	lobe-78	rope-04	cuff-01
+match	phigal-13	lobe-49	lobe-50	lobe-85	rope-16	cuff-09
+match	phigal-14	lobe-06	lobe-07	lobe-92	rope-09	cuff-05
+match	phigal-15	lobe-27	lobe-28	lobe-67	rope-08	cuff-08
+match	phigal-16	lobe-48	lobe-45	lobe-74	lobe-104	rope-05	cuff-11
+match	phigal-17	lobe-03	lobe-04	lobe-81	rope-08	cuff-09
+match	phigal-18	lobe-24	lobe-21	lobe-88	rope-06	cuff-04
+match	phigal-19	lobe-41	lobe-42	lobe-95	lobe-98	rope-15	cuff-06
+match	phigal-20	lobe-62	lobe-63	lobe-70	rope-13	cuff-14
+match	phigal-21	lobe-19	lobe-20	lobe-77	rope-03	cuff-03
+match	phigal-22	lobe-40	lobe-37	lobe-84	lobe-100	rope-11	cuff-13
+match	phigal-23	lobe-57	lobe-58	lobe-91	lobe-103	rope-02	cuff-16
+match	phigal-24	lobe-14	lobe-15	lobe-66	rope-05	cuff-01
+match	phigal-25	lobe-35	lobe-36	lobe-73	rope-01	cuff-02
+match	phigal-26	lobe-56	lobe-53	lobe-80	rope-12	cuff-06
+match	phigal-27	lobe-09	lobe-10	lobe-87	rope-10	cuff-10
+match	phigal-28	lobe-30	lobe-31	lobe-94	rope-06	cuff-05
+match	phigal-29	lobe-51	lobe-52	lobe-69	rope-11	cuff-16
+match	phigal-30	lobe-08	lobe-05	lobe-76	rope-03	cuff-04
+match	phigal-31	lobe-25	lobe-26	lobe-83	rope-02	cuff-03
+match	phigal-32	lobe-46	lobe-47	lobe-90	lobe-101	rope-01	cuff-02
+match	queen-of-naimia	lobe-97	rope-17	crown-01	pin-01
+match	look-royal-blue	lobe-102	rope-18	cuff-17
+match	look-purple	lobe-103	rope-19
+match	look-green	lobe-98	rope-20
+match	look-rust	lobe-99	rope-21	cuff-18
+match	look-mustard	lobe-100	rope-22
+match	look-crimson	lobe-101	rope-23
+match	look-magenta	lobe-105	rope-24
+match	look-teal	lobe-104	rope-25
+# The eight further outfits made of the designer's pieces (attire.tsv) wear the same sets, turn about.
+match	look-burnt-orange	lobe-100	rope-22
+match	look-cobalt	lobe-102	rope-18	cuff-17
+match	look-lilac	lobe-103	rope-19
+match	look-emerald	lobe-98	rope-20
+match	look-coral	lobe-99	rope-21	cuff-18
+match	look-navy	lobe-105	rope-24
+match	look-gold	lobe-101	rope-23
+match	look-ivory	lobe-104	rope-25
+# The sixteen made-to-measure looks, the same jewels turn about.
+match	look-sky	lobe-102	rope-18	cuff-17
+match	look-rose	lobe-103	rope-19
+match	look-olive	lobe-98	rope-20
+match	look-plum	lobe-99	rope-21	cuff-18
+match	look-sand	lobe-100	rope-22
+match	look-mint	lobe-101	rope-23
+match	look-wine	lobe-105	rope-24
+match	look-slate	lobe-104	rope-25
+match	look-peach	lobe-102	rope-18	cuff-17
+match	look-turquoise	lobe-103	rope-19
+match	look-lavender	lobe-98	rope-20
+match	look-chocolate	lobe-99	rope-21	cuff-18
+match	look-charcoal	lobe-100	rope-22
+match	look-lemon	lobe-101	rope-23
+match	look-blush	lobe-105	rope-24
+match	look-forest	lobe-104	rope-25
