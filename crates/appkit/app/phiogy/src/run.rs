@@ -278,7 +278,7 @@ pub fn run(word: &[String]) {
     // One signed in by any way (the sign-in page, `--demo`, `--signin`) joins it, no code: an administrator connects it.
     #[cfg(not(target_family = "wasm"))]
     if asked {
-        _ = app.desk().work.join(&app.desk().kept, text.get("work.notice"));
+        app.desk().work.join(&app.desk().kept);
     }
     // Phiogy closed by itself last time: what the report said is put on the shelf, and the window that says so opens
     // when nothing else must come first (the sign-in, the work sync); the report is sent whether or not it is read.

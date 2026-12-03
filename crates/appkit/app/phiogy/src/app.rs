@@ -156,11 +156,9 @@ impl Phiogy {
         // What the person wears is put on as the window opens.
         app.desk.dressed();
         // A machine that was set up syncs as the window opens: nobody is left to remember it; one signed in
-        // and not yet joined joins (an administrator connects it).
+        // and not yet joined joins (an administrator connects it). All of it on the sync's thread.
         #[cfg(not(target_family = "wasm"))]
-        let _ = app.desk.work.join(&app.desk.kept, app.desk.text.get("work.notice"));
-        #[cfg(not(target_family = "wasm"))]
-        app.desk.work.start(&app.desk.kept);
+        app.desk.work.join(&app.desk.kept);
         app
     }
 

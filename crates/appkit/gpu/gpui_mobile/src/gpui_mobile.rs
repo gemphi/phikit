@@ -30,6 +30,8 @@ pub mod intent;
 #[cfg(target_os = "android")]
 pub mod media;
 #[cfg(target_os = "android")]
+pub mod permit;
+#[cfg(target_os = "android")]
 pub mod said;
 #[cfg(target_os = "ios")]
 pub mod ios;

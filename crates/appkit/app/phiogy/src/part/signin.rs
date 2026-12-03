@@ -31,7 +31,7 @@ pub fn enter(desk: &Desk) {
     wish.push(PDeed::Close);
     #[cfg(not(target_family = "wasm"))]
     if !desk.work.joined(&desk.kept) {
-        _ = desk.work.join(&desk.kept, desk.text.get("work.notice"));
+        desk.work.join(&desk.kept);
         wish.push(PDeed::Open(super::work::WORK.to_string()));
     }
 }
