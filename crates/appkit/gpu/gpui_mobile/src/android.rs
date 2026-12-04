@@ -54,11 +54,43 @@ pub fn app() -> Option<AndroidApp> {
     APP.read().ok().and_then(|kept| kept.clone())
 }
 
-/// Show the on-screen keyboard, or put it away; what is typed on it comes as the window's keys.
+/// The root of the phone's shared storage, where the person's own folders stand (`DCIM`, `Download`,
+/// `Pictures`): the app's own part of it is `<storage>/Android/data/<package>/files`, and the root
+/// stands over `Android`. None before the activity came.
+pub fn storage() -> Option<PathBuf> {
+    let own = app()?.external_data_path()?;
+    let shared = own.ancestors().find(|folder| folder.file_name().is_some_and(|name| name == SHARED))?;
+    Some(shared.parent()?.to_path_buf())
+}
+
+/// Whether the person has let the app read their pictures, videos and music there (`permit.rs`).
+pub fn may_read() -> bool {
+    app().is_some_and(|app| crate::permit::granted(&app))
+}
+
+/// Have the system ask them for it, in its own dialog.
+pub fn ask_read() {
+    app().into_iter().for_each(|app| crate::permit::ask(&app));
+}
+
+/// What the phone calls itself (`android.os.Build.MODEL`): the name the team's server shows for
+/// this machine.
+pub fn model() -> Option<String> {
+    let app = app()?;
+    let vm = unsafe { jni::JavaVM::from_raw(app.vm_as_ptr() as _) };
+    let said = vm.attach_current_thread(|env| -> jni::errors::Result<String> {
+        let model = env.get_static_field(jni::jni_str!("android/os/Build"), jni::jni_str!("MODEL"), jni::jni_sig!("Ljava/lang/String;"))?.l()?;
+        env.cast_local::<jni::objects::JString>(model)?.try_to_string(env)
+    });
+    said.inspect_err(|error| log::warn!("the phone's name could not be read: {error:?}")).ok().filter(|name| !name.is_empty())
+}
+
+/// Show the on-screen keyboard, or put it away; what is typed on it comes as the window's keys. It is put away however
+/// it was shown: once the person typed on it, Android counts it as theirs, and an implicit hide would leave it up.
 pub fn keyboard(app: &AndroidApp, shown: bool) {
     match shown {
         true => app.show_soft_input(true),
-        false => app.hide_soft_input(true),
+        false => app.hide_soft_input(false),
     }
 }
 
@@ -227,12 +259,9 @@ impl Host for AndroidHost {
         vec![PathBuf::from(FONTS)]
     }
 
-    /// The shared Download folder: the app's own folder of the shared
-    /// storage is `<storage>/Android/data/<package>/files`.
+    /// The shared Download folder, under the shared storage's root.
     fn kept(&self) -> Option<PathBuf> {
-        let own = self.app.external_data_path()?;
-        let shared = own.ancestors().find(|folder| folder.file_name().is_some_and(|name| name == SHARED))?;
-        Some(shared.parent()?.join(DOWNLOAD))
+        Some(storage()?.join(DOWNLOAD))
     }
 }
 

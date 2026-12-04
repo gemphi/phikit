@@ -180,7 +180,7 @@ pub fn run(word: &[String]) {
     let site = appkit::screen::phone::meanwhile(|| Site::first(phiora.as_ref(), own.get("key"), &path));
     // Phiora keeps what the person keeps where it gave the site, and where it refused it (a members' app, to somebody it
     // does not know yet), so they can sign in through it; not where it does not answer at all.
-    let kept = Kept::open(store, phiora.filter(|phiora| keep && (site.asked.as_ref().is_some_and(|(_, gave)| *gave) || phiora.answers())));
+    let kept = Kept::open(store, phiora.filter(|phiora| keep && (site.asked.as_ref().is_some_and(|(_, gave)| *gave) || appkit::screen::phone::meanwhile(|| phiora.answers()))));
     let row = |flag: &str, token: &str| given(word, flag).last().map(|value| format!("size\t{token}\t{value}\n")).unwrap_or_default();
     let look = Rc::new(Phiogy::look(&(row("--width", screen::WIDTH) + &row("--height", screen::HEIGHT))));
     // On a line it does not serve, it listens to its rooms as a page does.
@@ -208,10 +208,14 @@ pub fn run(word: &[String]) {
     }
     // Sign in with a handle; the password is the system's setting of
     // that name, never a word of the command line.
-    let refused = given(word, "--signin").pop().and_then(|handle| app.desk().kept.enter(&handle, &std::env::var(own.get("secret")).unwrap_or_default()).err());
+    let refused = given(word, "--signin").pop().and_then(|handle| {
+        let kept = &app.desk().kept;
+        kept.signed(kept.enter(&handle, &std::env::var(own.get("secret")).unwrap_or_default()).recv().unwrap_or_default()).err()
+    });
     refused.iter().for_each(|why| println!("{}", text.fill("read.refused", "why", why)));
     // Everything Phiora keeps about the person, written to a file.
-    given(word, "--export").iter().for_each(|file| _ = app.desk().kept.export().map(|all| std::fs::write(file, all)));
+    // The command line waits for it, as it does for everything it asks.
+    given(word, "--export").iter().for_each(|file| _ = app.desk().kept.export().recv().ok().flatten().map(|all| std::fs::write(file, all)));
     // A sheet of clubs and PFTs, published on Phiora; the window is not opened.
     if let Some(sheet) = given(word, "--make").pop() {
         let ok = make::make(app.desk(), &sheet, has("--dry"));
@@ -274,14 +278,19 @@ pub fn run(word: &[String]) {
     // One signed in by any way (the sign-in page, `--demo`, `--signin`) joins it, no code: an administrator connects it.
     #[cfg(not(target_family = "wasm"))]
     if asked {
-        _ = app.desk().work.join(&app.desk().kept, text.get("work.notice"));
+        app.desk().work.join(&app.desk().kept);
     }
     // Phiogy closed by itself last time: what the report said is put on the shelf, and the window that says so opens
     // when nothing else must come first (the sign-in, the work sync); the report is sent whether or not it is read.
     crashed.iter().for_each(|(path, value)| app.desk().shelf.set(path, value));
     let told = (!crashed.is_empty()).then(|| PDeed::Open(crate::part::crash::CRASH.to_string()));
     // One signed in whom the house has not let in meets where they stand, and nothing behind it.
-    let out = asked && !guest && crate::part::standing::read(app.desk());
+    // Asked before the window stands, the phone's system answered the while (`phone::meanwhile`).
+    let out = asked && !guest && {
+        let told = app.desk().kept.state();
+        let state = appkit::screen::phone::meanwhile(move || told.recv().unwrap_or_default());
+        crate::part::standing::shelve(app.desk(), &state)
+    };
     let welcome = match (kept && guest, out) {
         (true, _) => Some(PDeed::Open(crate::part::signin::SIGNIN.to_string())),
         (false, true) => Some(PDeed::Open(crate::part::standing::STANDING.to_string())),

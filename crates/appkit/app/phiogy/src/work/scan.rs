@@ -23,9 +23,12 @@ pub struct Entry {
     pub created: i64,
 }
 
-/// The person's own folder: where the first of the settings the table names points.
+/// The person's own folder: on a phone the shared storage, whose folders are the person's own
+/// (`DCIM`, `Download`; read once they let the app, `part/work.rs`); at a desk, where the first of
+/// the settings the table names points.
 pub fn home() -> Option<PathBuf> {
-    data::row(data::WORK).into_iter().filter(|cell| cell.first() == Some(&"home")).filter_map(|cell| std::env::var(cell.get(1)?).ok()).map(PathBuf::from).find(|path| path.is_dir())
+    let desk = || data::row(data::WORK).into_iter().filter(|cell| cell.first() == Some(&"home")).filter_map(|cell| std::env::var(cell.get(1)?).ok()).map(PathBuf::from).find(|path| path.is_dir());
+    appkit::screen::phone::storage().or_else(desk)
 }
 
 /// The system's own folders the table names (`known`), by the name the server knows them by, where

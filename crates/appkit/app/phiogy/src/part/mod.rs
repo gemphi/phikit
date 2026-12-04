@@ -39,6 +39,7 @@ pub mod tabbed;
 pub mod publish;
 pub mod signin;
 pub mod standing;
+mod wait;
 pub mod venue;
 pub mod work;
 pub mod crash;

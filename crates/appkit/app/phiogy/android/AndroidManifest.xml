@@ -14,6 +14,13 @@
          and later let an app put its own files there; Android 10 does
          with the old storage, and earlier ones once this is granted. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <!-- The work sync reads the person's own files in the shared storage
+         (pictures, videos, what was saved to Download), once they let it:
+         the Work sync drawer asks (gpui_mobile/src/permit.rs). Android 11
+         and later grant it as one standing on the system's page for this
+         app; the ones before grant it in the system's dialog. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />
 
     <application

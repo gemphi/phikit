@@ -26,8 +26,10 @@ fn say(status: &Mutex<Status>, change: impl FnOnce(&mut Status)) {
 }
 
 /// What this machine is called to the server.
-fn host() -> String {
-    ["COMPUTERNAME", "HOSTNAME"].iter().find_map(|name| std::env::var(name).ok()).unwrap_or_default()
+/// What this machine is called, as the server and the drawer show it: the system's setting at a
+/// desk, the phone's own name on a phone.
+pub(crate) fn host() -> String {
+    ["COMPUTERNAME", "HOSTNAME"].iter().find_map(|name| std::env::var(name).ok()).or_else(appkit::screen::phone::name).unwrap_or_default()
 }
 
 /// Send the files of the folders the server named that it lacks; how many were left unsent.
@@ -129,9 +131,12 @@ pub fn spawn(at: String, key: String, status: Arc<Mutex<Status>>, mut again: Opt
         let peeks = Peeks::spawn(&at, &key, home.clone().unwrap_or_default(), Arc::clone(&synced));
         let mut next: u64;
         while Arc::strong_count(&status) > 1 {
-            let done = match &home {
-                Some(home) => round(&server, home, &status, &mut scanned, &word, &peeks, &synced, &walking),
-                None => Err(word.get("error.home").to_string()),
+            // A machine with no key was never joined: nothing to beat with, so it goes straight to
+            // joining by the person's session (the server answers a keyless beat 403, not 401).
+            let done = match (server.named(), &home) {
+                (false, _) => Err(word.get("error.refused").to_string()),
+                (true, Some(home)) => round(&server, home, &status, &mut scanned, &word, &peeks, &synced, &walking),
+                (true, None) => Err(word.get("error.home").to_string()),
             };
             match (done, again.take()) {
                 (Ok(soon), kept) => (again, next) = (kept, soon),

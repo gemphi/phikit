@@ -200,6 +200,10 @@ impl PStage {
             (part, PRect { origin: place, size: row.size(&*paint) }, spot)
         });
         let under = paint.pressed().len();
+        // A modal over the page has the keys: a caret under it is no line being typed into.
+        if self.window.modal().is_some() && !self.docked() {
+            paint.cover();
+        }
         self.sheet(paint);
         // What can be pressed is what was just drawn: what the kit's
         // blocks said as they were drawn (with a modal open, only those

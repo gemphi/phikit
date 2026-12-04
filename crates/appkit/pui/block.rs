@@ -31,6 +31,8 @@
 //!   place, on a float's ground; a press outside puts it away.
 //! * `PTip`: what something is called, said by it under the pointer,
 //!   on a ground that floats. Any text is one.
+//! * `spin`: something is on its way: dots turning as a spiral in the
+//!   middle of a place, on a pane of their own.
 //!
 //! A block is drawn in place and says where it stands, so the page that
 //! holds it knows where a press does what. A page puts whole sections
@@ -46,6 +48,7 @@ mod menu;
 pub mod pop;
 mod row;
 mod say;
+pub mod spin;
 mod tip;
 pub mod wheel;
 

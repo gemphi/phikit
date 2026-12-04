@@ -4,8 +4,10 @@
 //! person's one right is to withdraw. This file says what each list holds and what a press does;
 //! the sync itself is `work.rs`'s.
 
+use std::cell::Cell;
 use std::rc::Rc;
 
+use appkit::pui::block::spin::spin;
 use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
 use appkit::pui::form::{PForm, PListed};
 use appkit::pui::state::PState;
@@ -26,6 +28,9 @@ type Row = Vec<String>;
 /// What the drawer holds, and what a press on it does.
 struct Steps {
     desk: Desk,
+    /// Whether a press asked to join, so the spinner turns until the machine is joined or the
+    /// server has said why not.
+    asked: Cell<bool>,
 }
 
 impl Steps {
@@ -57,7 +62,7 @@ impl Steps {
             minutes => text.fill("work.ago", "n", &minutes.to_string()),
         });
         let folders = Some(status.folders.join(", ")).filter(|folders| !folders.is_empty()).unwrap_or_else(|| "-".to_string());
-        let host = ["COMPUTERNAME", "HOSTNAME"].iter().find_map(|name| std::env::var(name).ok()).unwrap_or_default();
+        let host = crate::work::host();
         let person = self.desk.kept.me()["name"].as_str().unwrap_or_default().to_string();
         let rows = match self.step() {
             0 => vec![("work.fact.person", person), ("work.fact.machine", host), ("work.fact.seen", text.get("work.fact.seen.value").to_string())],
@@ -81,22 +86,36 @@ impl Steps {
     }
 
     /// Join the team's server, no code: the one thing that sets the machine up (an administrator
-    /// connects it). What the server said where it would not.
+    /// connects it). Asked on the sync's own thread: the spinner turns here until the machine is
+    /// joined, and the step turns over then; where the server would not, its words are shown. On a
+    /// phone not yet let read the person's files, the system asks them first (`screen::phone`).
     fn start(&self) {
-        let (desk, text) = (&self.desk, &self.desk.text);
-        match desk.work.enrol(&desk.kept, "", text.get("work.notice")) {
-            Ok(()) => self.go(LAST),
-            Err(why) => {
-                self.go(0);
-                desk.shelf.set(SAID, if why.is_empty() { text.get("work.error.reach") } else { &why });
-            }
+        let desk = &self.desk;
+        desk.shelf.set(SAID, "");
+        match appkit::screen::phone::may_read() {
+            true => {}
+            false => appkit::screen::phone::ask_read(),
+        }
+        self.asked.set(true);
+        desk.work.join(&desk.kept);
+        // Nothing could even be asked (nobody signed in, nowhere to ask): said at once.
+        if !desk.work.joining() && !desk.work.enrolled() {
+            self.asked.set(false);
+            desk.shelf.set(SAID, desk.text.get("work.error.reach"));
         }
     }
 
+    /// Whether the joining a press asked for is still on its way: nothing more is asked meanwhile.
+    fn busy(&self) -> bool {
+        let status = self.desk.work.status();
+        self.asked.get() && !self.desk.work.enrolled() && status.error.is_empty() && !status.revoked
+    }
+
     fn press(&self, deed: &str) {
-        match deed {
-            "start" => self.start(),
-            "withdraw" => {
+        match (deed, self.busy()) {
+            (_, true) => {}
+            ("start", false) => self.start(),
+            ("withdraw", false) => {
                 self.desk.kept.at.iter().for_each(|at| self.desk.work.withdraw(at));
                 self.go(0);
             }
@@ -122,21 +141,34 @@ impl PState for Steps {
 pub struct Working {
     form: PForm,
     desk: Desk,
+    steps: Rc<Steps>,
+    /// Whether the drawer has come up once: the phone's leave to read is asked for then, not before.
+    greeted: Cell<bool>,
 }
 
 impl Working {
     pub fn new(desk: Desk) -> Working {
-        let steps = Rc::new(Steps { desk: desk.clone() });
-        let rows = steps.clone();
+        let steps = Rc::new(Steps { desk: desk.clone(), asked: Cell::new(false) });
+        let (rows, kept) = (Rc::clone(&steps), Rc::clone(&steps));
         let state: Vec<(String, Rc<dyn PState>)> = vec![(WORK.to_string(), steps), ("ui".to_string(), desk.shelf.clone())];
         let source = Rc::new(PListed::new(data::LISTING, Rc::new(move |list: &str| rows.rows(list)), desk.text.clone(), state));
-        Working { form: PForm::new(WORK, data::FORM, source, desk.text.clone(), desk.shade.clone()), desk }
+        Working { form: PForm::new(WORK, data::FORM, source, desk.text.clone(), desk.shade.clone()), desk, steps: kept, greeted: Cell::new(false) }
     }
 }
 
 impl PDraw for Working {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
+        // A phone not yet let read the person's files asks as the drawer first comes up: the
+        // system's own page ("all files access"), which keeps the answer. A desk needs no leave,
+        // and asks nothing.
+        if !self.greeted.replace(true) && !appkit::screen::phone::may_read() {
+            appkit::screen::phone::ask_read();
+        }
         self.form.draw(paint, origin);
+        // While the joining is on its way, the spinner turns over the drawer.
+        if self.steps.busy() {
+            _ = spin(paint, self.form.frame().moved(origin));
+        }
     }
 }
 
@@ -150,11 +182,15 @@ impl PView for Working {
     }
 
     fn respond(&mut self, event: &PEvent) -> bool {
-        self.form.respond(event)
+        // Nothing more is asked until the joining came to something.
+        match self.steps.busy() {
+            true => matches!(event, PEvent::PointerDown(_)),
+            false => self.form.respond(event),
+        }
     }
 
     fn tick(&mut self) -> bool {
-        self.form.tick()
+        self.form.tick() || self.steps.busy()
     }
 
     fn hand(&self) -> Vec<PRect> {

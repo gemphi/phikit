@@ -32,6 +32,12 @@ impl Server {
         Server { place: Place::read(at), key: key.to_string(), word: PTable::read(data::WORK) }
     }
 
+    /// Whether the machine has a key to ask by at all: one never joined has none, and asks nothing
+    /// until it joins.
+    pub fn named(&self) -> bool {
+        !self.key.is_empty()
+    }
+
     /// Ask one thing and read the answer: its status, and its words. `Err` says why not, in the
     /// machine's own words, when the server cannot be reached or a file cannot be read.
     pub fn call(&self, verb: &str, path: &str, body: Body) -> Result<(String, String), String> {

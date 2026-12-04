@@ -2,7 +2,6 @@
 //! and all of it in dollars; the sessions signed in as them; and a
 //! copy of everything Phiora keeps about them.
 
-use appkit::pui::window::PDeed;
 use appkit::service::PTable;
 
 use super::{Account, Act, LABEL, RATE};
@@ -51,15 +50,5 @@ impl Account {
         item.extend(alone.map(|alone| Item::Line(Seat::None, String::new(), String::new(), None, vec![alone])));
         item.push(Item::Line(Seat::None, word("account.data"), String::new(), None, vec![Deed::word(text.get("account.export"), false, Act::Export)]));
         item
-    }
-
-    /// Write what Phiora keeps about the person to a file of the
-    /// system's own folder for such, and ask where a copy is to be kept.
-    pub(super) fn export(&self) {
-        let Some(all) = self.desk.kept.export() else { return };
-        let file = std::env::temp_dir().join(self.desk.kept.word("export.file"));
-        if std::fs::write(&file, all).is_ok() {
-            self.desk.wish.borrow_mut().push(PDeed::Save(file.to_string_lossy().to_string()));
-        }
     }
 }

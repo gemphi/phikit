@@ -54,19 +54,19 @@ pub struct PSheet<'a> {
     /// the innermost last.
     pub press: Vec<PRect>,
     sight: Vec<PRect>,
-    /// Whether a caret was drawn: a line takes the keys.
-    pub typing: bool,
+    /// Where a caret was drawn: the line that takes the keys. None under a modal that covers it.
+    pub caret: Option<PRect>,
 }
 
 impl<'a> PSheet<'a> {
     /// An empty sheet in that theme. Text is measured by counting.
     pub fn new(theme: &'a dyn PTheme) -> PSheet<'a> {
-        PSheet { theme, gauge: None, known: None, toned: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new(), typing: false }
+        PSheet { theme, gauge: None, known: None, toned: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new(), caret: None }
     }
 
     /// An empty sheet whose text is measured by the screen it is for.
     pub fn gauged(theme: &'a dyn PTheme, gauge: &'a dyn Fn(&str) -> f32) -> PSheet<'a> {
-        PSheet { theme, gauge: Some(gauge), known: None, toned: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new(), typing: false }
+        PSheet { theme, gauge: Some(gauge), known: None, toned: None, mark: Vec::new(), press: Vec::new(), sight: Vec::new(), caret: None }
     }
 
     /// The same sheet, told how large each picture is by what has them.
@@ -131,8 +131,12 @@ impl PPaint for PSheet<'_> {
     }
 
     fn caret(&mut self, rect: PRect, color: PColor) {
-        self.typing = true;
+        self.caret = Some(rect);
         self.fill(rect, color);
+    }
+
+    fn cover(&mut self) {
+        self.caret = None;
     }
 
     fn round(&mut self, rect: PRect, radius: f32, color: PColor) {

@@ -181,6 +181,19 @@ pub(crate) fn drawn(stage: &PStage, look: &PLook) -> Vec<PMark> {
     sheet.mark
 }
 
+/// Tick the window until `done` says so, or a while passed: a page asks Phiora on a thread of its own and takes the
+/// answer as it ticks.
+pub(crate) fn ticked(stage: &mut PStage, done: impl Fn(&PStage) -> bool) {
+    for _ in 0..300 {
+        stage.tick();
+        stage.lay(DESK, PMode::of_width(DESK.width));
+        if done(stage) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+}
+
 /// Every line of text the stage draws, in order.
 pub(crate) fn shown(stage: &PStage, look: &PLook) -> Vec<String> {
     let text = |mark: PMark| match mark {

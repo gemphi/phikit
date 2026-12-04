@@ -110,9 +110,10 @@ fn step_36_a_password_is_never_drawn_and_what_phiora_refuses_is_said_in_its_word
     let text = shown(&stage, &look);
     let mark = look.word("control.mask").unwrap_or_default().repeat(6);
     assert!(text.contains(&"noor.hale".to_string()) && text.contains(&mark) && !text.iter().any(|line| line.contains("not-it")), "{text:?}");
-    // Refused: Phiora's own words; the password is gone from the
+    // Refused: Phiora's own words, once its answer came; the password is gone from the
     // field, and the person is who they were.
     assert!(press(&mut stage, &look, &word("account.signIn")));
+    super::ticked(&mut stage, |stage| shown(stage, &look).contains(&"Handle or password is wrong.".to_string()));
     let text = shown(&stage, &look);
     assert!(text.contains(&"Handle or password is wrong.".to_string()) && !text.contains(&mark) && desk.kept.guest(), "{text:?}");
 }
@@ -125,8 +126,10 @@ fn step_37_signed_in_i_see_my_sessions_sign_the_others_out_and_take_my_data_out(
     typed(&mut stage, "noor.hale");
     assert!(press(&mut stage, &look, &word("account.secret")));
     typed(&mut stage, "not-it");
-    // Enter signs in, as the control does.
-    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)) && !desk.kept.guest());
+    // Enter signs in, as the control does; the answer comes while the drawer goes on.
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
+    super::ticked(&mut stage, |_| !desk.kept.guest());
+    assert!(!desk.kept.guest());
     // The sessions are asked for off the window's thread: here they are waited for.
     _ = desk.kept.session();
     desk.kept.arrive();
@@ -138,7 +141,16 @@ fn step_37_signed_in_i_see_my_sessions_sign_the_others_out_and_take_my_data_out(
     // Everything Phiora keeps about me is written to a file, and the
     // system is asked where a copy is to be kept.
     assert!(press(&mut stage, &look, &word("account.export")));
-    let asked = stage.errand();
+    // Phiora writes it on a thread of its own: the ask of the system comes with a later frame.
+    let mut asked = Vec::new();
+    for _ in 0..300 {
+        stage.tick();
+        asked.extend(stage.errand());
+        if !asked.is_empty() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
     let [PDeed::Save(file)] = asked.as_slice() else { panic!("{asked:?}") };
     assert!(std::fs::read_to_string(file).is_ok_and(|all| all.contains("noor.hale")), "{file}");
 }

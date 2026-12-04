@@ -9,6 +9,8 @@ mod sync;
 pub(crate) mod system;
 mod wire;
 
+pub(crate) use sync::host;
+
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
@@ -20,7 +22,6 @@ use serde_json::{Value, json};
 use crate::choice::Choice;
 use crate::data;
 use crate::kept::Kept;
-use crate::phiora::Verb;
 
 /// What is so of the sync now, which the thread says and the drawer reads.
 #[derive(Debug, Clone, Default)]
@@ -118,6 +119,11 @@ impl Agent {
         !self.keep("keep.key").is_empty()
     }
 
+    /// Whether the machine is still joining: the sync's thread runs, and no key came yet.
+    pub fn joining(&self) -> bool {
+        self.running.get() && !self.enrolled()
+    }
+
     /// Keep an id and a key the thread was given on joining again: asked every frame (the room's
     /// tick), as the window is drawn again once the thread has them.
     pub fn tend(&self) {
@@ -139,57 +145,52 @@ impl Agent {
     /// signed in there (nobody's machine syncs for a guest): the thread joins again by their session
     /// where the server no longer knows it.
     pub fn start(&self, kept: &Kept) {
+        if self.enrolled() {
+            self.run(kept);
+        }
+    }
+
+    /// The sync's thread, started once: it beats, scans and joins again by the person's session
+    /// where the server does not know the key — a machine never joined among them, whose key is
+    /// nothing. Every ask of the server is its, never the window's.
+    fn run(&self, kept: &Kept) {
         let (Some(at), false) = (kept.at.clone(), kept.guest()) else { return };
-        if self.enrolled() && !self.running.replace(true) {
+        if !self.running.replace(true) {
             let notice = PTable::read(data::TEXT).get("work.notice").to_string();
             let again = kept.asker().map(|phiora| sync::Again { phiora, notice, ring: kept.ring() });
             sync::spawn(at, self.keep("keep.key"), Arc::clone(&self.status.borrow()), again);
         }
     }
 
-    /// Set this machine up: the person's consent and its confirmation, with the invitation code and
-    /// the words they agreed to, recorded under their name. What the server said when it would not.
-    pub fn enrol(&self, kept: &Kept, code: &str, text: &str) -> Result<(), String> {
-        let word = PTable::read(data::WORK);
-        let said = kept.record(Verb::Post, "/machine/consent", &consent(code, text).to_string()).ok_or_else(|| word.get("error.reach").to_string())?;
-        let answer: Value = serde_json::from_str(&said.1).unwrap_or_default();
-        if !said.0 {
-            return Err(answer["message"].as_str().unwrap_or(word.get("error.reach")).to_string());
+    /// Join the team's server for the person signed in, with no code and no steps: the machine
+    /// shows on the administrators' page, and syncs once one of them connects it. Nothing for a
+    /// machine already joined here for them, or nobody signed in; one kept for another server or
+    /// person, or whose try the server turned away, is let go and joins anew. The joining is the
+    /// sync thread's, so nothing here waits on the server: how it goes is read from the status, and
+    /// the drawer says it.
+    pub fn join(&self, kept: &Kept) {
+        match (kept.guest(), self.joined(kept)) {
+            (true, _) => {}
+            (false, true) => self.start(kept),
+            (false, false) => {
+                self.forget();
+                let (at, who) = Agent::mine(kept);
+                self.put("keep.at", &at);
+                self.put("keep.who", &who);
+                self.run(kept);
+            }
         }
-        let (at, who) = Agent::mine(kept);
-        self.put("keep.id", answer["id"].as_str().unwrap_or_default());
-        self.put("keep.key", answer["key"].as_str().unwrap_or_default());
-        self.put("keep.at", &at);
-        self.put("keep.who", &who);
-        self.start(kept);
-        Ok(())
     }
 
-    /// Join the team's server for the person signed in, with no code and no steps: the machine shows on the
-    /// administrators' page, and syncs once one of them connects it. Nothing for a machine already joined
-    /// here for them, or nobody signed in; a machine kept for another server or person joins again.
-    /// `notice` is what the person is told, kept with the machine. Why it could not, also put where the
-    /// Work sync drawer says it.
-    pub fn join(&self, kept: &Kept, notice: &str) -> Result<(), String> {
-        if kept.guest() {
-            return Ok(());
-        }
-        // Joined already: it syncs, now that it is known for whom.
-        if self.joined(kept) {
-            self.start(kept);
-            return Ok(());
-        }
-        self.forget();
-        let joined = self.enrol(kept, "", notice);
-        if let (Err(why), Ok(mut status)) = (&joined, self.status.borrow().lock()) {
-            status.error = why.clone();
-        }
-        joined
-    }
-
-    /// Withdraw consent: the server is told, which ends it for this machine, and the key is let go.
+    /// Withdraw consent: the server is told, which ends it for this machine, and the key is let go
+    /// at once. The telling is a thread's, never the window's; a page has one thread, and tells on it.
     pub fn withdraw(&self, at: &str) {
-        _ = wire::Server::new(at, &self.keep("keep.key")).json("POST", "/machine/leave", json!({}));
+        let (at, key) = (at.to_string(), self.keep("keep.key"));
+        let leave = move || _ = wire::Server::new(&at, &key).json("POST", "/machine/leave", json!({}));
+        #[cfg(target_family = "wasm")]
+        leave();
+        #[cfg(not(target_family = "wasm"))]
+        let _ = std::thread::Builder::new().spawn(leave);
         self.forget();
     }
 }

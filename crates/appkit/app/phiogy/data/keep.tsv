@@ -8,6 +8,8 @@
 # the session Phiora gave, which is sent back the next time so the
 # person is the same one there.
 file	state.json
+# The name of a thread that asks Phiora while the window goes on (kept/later.rs).
+later	phiora
 session	session
 # Another Phiora's (a test one, `--local`): a file of its own, by its place, so it never signs the
 # person out of the app's own server.

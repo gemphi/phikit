@@ -257,10 +257,12 @@ impl List {
 }
 
 /// The folders a folder is in, the farthest first, and it last. On a
-/// phone, from the app's own files only: the folders over them are the
-/// system's, never the person's (appkit `screen::phone::asset`).
+/// phone, from the person's shared storage or the app's own files: the
+/// folders over those are the system's, never the person's (appkit
+/// `screen::phone`).
 fn over(path: &Path) -> Vec<&Path> {
-    let top = appkit::screen::phone::asset().filter(|top| path.starts_with(top));
+    let shared = appkit::screen::phone::storage().filter(|top| path.starts_with(top));
+    let top = shared.or_else(|| appkit::screen::phone::asset().filter(|top| path.starts_with(top)));
     let all: Vec<&Path> = path.ancestors().take_while(|folder| top.as_ref().is_none_or(|top| folder.starts_with(top))).collect();
     all.into_iter().rev().collect()
 }
