@@ -66,7 +66,7 @@ fn pills_that_belong_together_stand_on_one_ground_each_on_its_own_and_the_one_th
 }
 
 #[test]
-fn a_table_names_each_thing_in_its_left_half_and_its_value_stands_on_a_ground_filling_the_right_half() {
+fn a_table_names_each_thing_on_a_ground_in_its_left_half_and_its_value_stands_bare() {
     let look = PLook::read(LOOK);
     let mut sheet = PSheet::new(&look);
     let row = [("Fabric".to_string(), "silk".to_string()), ("Care".to_string(), "Dry clean only, store flat in tissue".to_string())];
@@ -78,12 +78,12 @@ fn a_table_names_each_thing_in_its_left_half_and_its_value_stands_on_a_ground_fi
         _ => None,
     }).collect();
     let silk = sheet.measure("silk");
-    // The name at the left; the value half a gap into the right half, on
-    // a ground that fills that half.
-    assert_eq!(text[0], (0.0, "Fabric".to_string()));
+    // The ground is the name's, not the value's (the user chose it, 4 December 2026): the
+    // name a quarter-gap into its lit left half, the value half a gap into the right, bare.
+    assert_eq!(text[0], (4.0, "Fabric".to_string()));
     assert_eq!(text[1], (108.0, "silk".to_string()));
     let ground: Vec<PRect> = blend(&sheet).into_iter().map(|(rect, ..)| rect).collect();
-    assert!(ground.iter().all(|rect| rect.origin.x == 100.0 && rect.size.width == 100.0), "{ground:?}");
+    assert!(ground.iter().all(|rect| rect.origin.x == 0.0 && rect.size.width == 98.0), "{ground:?}");
     // A sentence with a comma is one value; too long for its half, it is
     // cut. No line between rows.
     assert!(text[3].1.ends_with("...") && text[3].1.len() < row[1].1.len());

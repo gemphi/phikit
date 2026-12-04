@@ -252,8 +252,13 @@ pub trait PFacts {
                 }
                 false => (PRect::new(at.x + column, top, room, line + gap / 2.0 - gap / 8.0), line + gap / 2.0),
             };
-            label(paint, ground, radius, PLight::Soft, false, "");
-            paint.text(PPoint::new(at.x + indent(name), top + gap / 4.0), &rest.fit(column - indent(name) - gap / 2.0, paint), dim);
+            // THE GROUND IS THE LABEL'S, NOT THE VALUE'S (the user chose it, 4 December 2026,
+            // from two drawn options): the left half wears the light, lit from its right where
+            // the value begins, and the value stands bare beside it. The ground is as tall as
+            // the row grew (a value that is a list of pills can be lines deep), so the pair
+            // always lines up.
+            label(paint, PRect::new(at.x, top, column - gap / 8.0, ground.size.height), radius, PLight::Soft, true, "");
+            paint.text(PPoint::new(at.x + gap / 4.0 + indent(name), top + gap / 4.0), &rest.fit(column - indent(name) - gap * 0.75, paint), dim);
             match choice.len() > 1 {
                 true => _ = pill.as_slice().draw_lines(paint, PPoint::new(at.x + column + gap / 4.0, top + gap / 8.0), room - gap / 2.0),
                 false => {
