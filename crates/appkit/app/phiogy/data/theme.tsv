@@ -49,12 +49,12 @@ size	section.space	20
 size	line.width	1
 size	row.height	40
 size	row.radius	10
-# The spinner, while something is on its way (pui/block/spin.rs): the ring's width, its largest dot, how many dots
-# and how long a turn takes, in milliseconds.
+# The wait, while something is on its way (pui/block/spin.rs): Phiegg's egg,
+# breathing - its height, a breath's time in milliseconds, and how much of
+# the ink is left at the breath's lowest.
 size	spin.size	40
-size	spin.dot	9
-size	spin.count	10
-size	spin.turn	900
+size	spin.turn	1400
+size	spin.rest	0.4
 # Every section's ground, the same in every part: a gap beside what
 # stands on it and three quarters over and under it (the user, 25
 # November 2026: room enough inside every ground, section, card and tab),

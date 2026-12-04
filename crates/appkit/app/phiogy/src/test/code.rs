@@ -147,7 +147,7 @@ fn paste_on_the_sign_in_asks_the_screen_to_type_what_was_copied_into_that_field(
 }
 
 #[test]
-fn while_a_code_is_on_its_way_the_field_lets_go_and_the_spinner_turns() {
+fn while_a_code_is_on_its_way_the_field_lets_go_and_the_egg_breathes() {
     let (at, _) = phiora(false);
     let (app, mut stage, look) = gate(&at);
     let desk = app.desk();
@@ -159,11 +159,11 @@ fn while_a_code_is_on_its_way_the_field_lets_go_and_the_spinner_turns() {
     stage.draw(&mut sheet);
     // No caret: no field has the keys, so a phone's keyboard goes away.
     assert!(sheet.caret.is_none(), "the field let go of the keys");
-    // The spinner's dots: round, no wider than its largest.
-    let (dot, count) = (look.size("spin.dot").unwrap_or_default(), look.size("spin.count").unwrap_or_default() as usize);
-    let dots = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Fill { rect, radius, .. } if rect.size.width <= dot && *radius * 2.0 == rect.size.width)).count();
-    assert!(dots >= count, "{dots} dots of {count}");
-    // The answer came: the spinner is gone and the code field has the keys.
+    // The wait is the house's egg, at the theme's height - not a ring of dots.
+    let size = look.size("spin.size").unwrap_or_default();
+    let egg = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Icon { name, rect, .. } if name == "wait" && rect.size.width == size)).count();
+    assert_eq!(egg, 1, "the egg, once");
+    // The answer came: the wait is gone and the code field has the keys.
     let text = answer_of(&mut stage, &look, &desk.text.fill("signin.sent", "to", "slow@example.com"));
     assert!(text.contains(&desk.text.fill("signin.sent", "to", "slow@example.com")), "{text:?}");
 }

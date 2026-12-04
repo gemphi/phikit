@@ -66,7 +66,7 @@ fn the_mark_does_what_the_table_names_and_there_is_no_pin_without_a_menu() {
 fn bare_it_carries_the_window_s_buttons_and_is_moved_by_what_is_between_its_presses() {
     let (look, window) = (look(), picked("layout"));
     let laid = frame(&window, PMode::Desktop, &look);
-    let grip = PCaption { bare: true, over: false }.grip(&laid, &bar(), &look);
+    let grip = PCaption { bare: true, over: false, gated: false }.grip(&laid, &bar(), &look);
     let knob = [(PRect::new(760.0, 0.0, 40.0, 40.0), PGrip::Close), (PRect::new(720.0, 0.0, 40.0, 40.0), PGrip::Max), (PRect::new(680.0, 0.0, 40.0, 40.0), PGrip::Min)];
     // From the mark to the buttons, where the name is.
     let drag = (PRect::new(50.0, 0.0, 630.0, 40.0), PGrip::Drag);
@@ -80,7 +80,7 @@ fn it_draws_the_mark_the_name_and_the_buttons_the_pin_under_the_pointer_and_the_
     let (look, mut window) = (look(), picked("layout"));
     let laid = frame(&window, PMode::Desktop, &look);
     let mut sheet = PSheet::new(&look);
-    PCaption { bare: true, over: false }.draw(&laid, &bar(), &window, &mut sheet);
+    PCaption { bare: true, over: false, gated: false }.draw(&laid, &bar(), &window, &mut sheet);
     // With no logo yet the mark is the first letter of the app's name;
     // the name starts a gap inside the menu's cell, on the caption's
     // middle line.
@@ -89,7 +89,7 @@ fn it_draws_the_mark_the_name_and_the_buttons_the_pin_under_the_pointer_and_the_
     // With the pointer over the mark, the pin stands in its place, in
     // the middle of the mark's cell.
     let mut over = PSheet::new(&look);
-    PCaption { bare: true, over: true }.draw(&laid, &bar(), &window, &mut over);
+    PCaption { bare: true, over: true, gated: false }.draw(&laid, &bar(), &window, &mut over);
     assert_eq!((over.text_list(), icon(&over)), (vec!["Book"], ["pin-open", "x", "square", "minus"].map(str::to_string).to_vec()));
     assert!(over.mark.contains(&PMark::Icon { name: "pin-open".to_string(), rect: PRect::new(15.0, 10.0, 20.0, 20.0), color: PColor::default() }));
     // The bar and its menu draw neither the mark nor the name nor a
@@ -105,7 +105,7 @@ fn it_draws_the_mark_the_name_and_the_buttons_the_pin_under_the_pointer_and_the_
     PCaption::default().draw(&frame(&window, PMode::Desktop, &look), &bar(), &window, &mut shut);
     assert_eq!((shut.text_list(), icon(&shut)), (Vec::<&str>::new(), vec!["letter-b".to_string()]));
     let mut shut = PSheet::new(&look);
-    PCaption { bare: false, over: true }.draw(&frame(&window, PMode::Desktop, &look), &bar(), &window, &mut shut);
+    PCaption { bare: false, over: true, gated: false }.draw(&frame(&window, PMode::Desktop, &look), &bar(), &window, &mut shut);
     assert_eq!((shut.text_list(), icon(&shut)), (Vec::<&str>::new(), vec!["pin-shut".to_string()]));
     // A theme with no caption draws none.
     let (plain, mut none) = (PLook::read(LOOK), PSheet::new(&look));
@@ -120,7 +120,7 @@ fn the_app_s_mark_is_as_large_as_the_theme_says_and_as_an_icon_without() {
     bar.logo.icon = "book".to_string();
     let mark = |look: &PLook| {
         let mut sheet = PSheet::new(look);
-        PCaption { bare: true, over: false }.draw(&frame(&window, PMode::Desktop, look), &bar, &window, &mut sheet);
+        PCaption { bare: true, over: false, gated: false }.draw(&frame(&window, PMode::Desktop, look), &bar, &window, &mut sheet);
         sheet.mark.iter().find_map(|mark| match mark {
             PMark::Icon { name, rect, .. } if name == "book" => Some(*rect),
             _ => None,
