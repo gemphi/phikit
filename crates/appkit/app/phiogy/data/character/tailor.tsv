@@ -129,6 +129,19 @@ arm	balloon-off	s:0.90:1.0	off:0.007:0.007
 arm	balloon-off	s:0.10:0.30	off:0.018:0.05	hang	fold:ruffle:10:0.024	sway:0.3
 arm	flutter-off	s:0.10:0.40	off:0.014:0.075	bow:1.5	hang	fold:ruffle:10:0.03	sway:0.3
 #
+# From the client's film still (sent 3 December 2026), two women side by side. The one: a
+# fitted jacket cropped at the waist and closed to a stand collar, its sleeves ended over the
+# wrist in a turned-back cuff, over a long narrow skirt from a high waist. The other: a
+# strapless gown to the calf, its top dipped to a heart, a beaded band over its bust.
+ring	spencer	z:1.452:1.185	off:0.012:0.014
+ring	spencer	z:1.482:1.44	off:0.007:0.010	gap:0.012:0.014
+ring	column	z:1.215:0.42	off:0.009:0.011
+ring	gown	z:1.335:0.42	off:0.008:0.011	neck:vee:0.035:28
+ring	bead	z:1.338:1.245	off:0.012:0.012	neck:vee:0.035:28
+#   bracelet       a narrow sleeve ended over the wrist, a cuff turned back on it
+arm	bracelet	s:-0.12:0.84	off:0.01:0.013
+arm	bracelet	s:0.76:0.84	off:0.019:0.021
+#
 # make: a piece; its forms; its sleeve. The names attire.tsv's looks wear.
 make	coat-flounce	coat	sleeve:cape
 make	coat-flounce-mid	coat-mid	sleeve:cape
@@ -158,3 +171,7 @@ make	jacket-bolero-tiered	bolero	sleeve:tiered
 make	jacket-duster	duster	sleeve:three-quarter
 make	jacket-duster-vest	duster-vest
 make	coat-trench	trench	sleeve:balloon
+make	jacket-spencer	spencer	sleeve:bracelet
+make	skirt-column	column
+make	dress-gown	gown
+make	bodice-bead	bead

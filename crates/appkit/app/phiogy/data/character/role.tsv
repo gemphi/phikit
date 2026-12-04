@@ -48,6 +48,8 @@ role	look-charcoal	Charcoal three-quarter-sleeve top and belted midi skirt	-	phi
 role	look-lemon	Lemon sleeveless duster, halter and mini shorts	-	phigal-31	-
 role	look-blush	Blush tiered-sleeve bolero, peplum corset and short skirt	-	phigal-32	-
 role	look-forest	Forest balloon-sleeve top and long wrap skirt	-	phigal-15	-
+role	look-ink	Ink cropped stand-collar jacket and long narrow skirt	-	phigal-22	-
+role	look-jet	Jet strapless gown with a beaded bust	-	phigal-20	-
 dress	look-royal-blue	royal-blue	#2f4fc6	#243d9a
 dress	look-purple	purple	#6a2a8c	#52206d
 dress	look-green	green	#169b55	#117842
@@ -82,3 +84,6 @@ dress	look-charcoal	charcoal	#3b3f46	#2e3136
 dress	look-lemon	lemon	#efd84a	#baa839
 dress	look-blush	blush	#f2b8c0	#bc8f95
 dress	look-forest	forest	#1f5a3a	#18462d
+# The two looks of the film still: the gown's second tone is its beaded band's, lighter.
+dress	look-ink	ink	#1f3a40	#16292d
+dress	look-jet	jet	#17171b	#474752

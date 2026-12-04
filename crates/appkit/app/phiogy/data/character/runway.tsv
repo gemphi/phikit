@@ -101,3 +101,27 @@ aim	strut	upper_arm_fk.R	-0.44	-0.16	-0.88
 aim	strut	forearm_fk.R	-0.34	-0.34	-0.88
 aim	strut	upper_arm_fk.L	0.46	0.20	-0.86
 aim	strut	forearm_fk.L	0.42	0.04	-0.91
+#
+# Two more, from the client's film still (sent 3 December 2026).
+# 9 poise: standing three-quarters to the picture, upright, her arms straight down by her
+# sides, her head turned on past her shoulder.
+lean	poise	0	0	-0.005	0	0	0
+step	poise	L	0.02	-0.03	0	0	0	-4
+step	poise	R	-0.02	0.02	0	0	0	4
+aim	poise	upper_arm_fk.R	-0.17	0.02	-0.98
+aim	poise	forearm_fk.R	-0.11	-0.03	-0.99
+aim	poise	upper_arm_fk.L	0.17	0.02	-0.98
+aim	poise	forearm_fk.L	0.11	-0.03	-0.99
+turn	poise	head	0	0	14
+face	poise	22
+#
+# 10 aside: seen from behind her shoulder, in profile, a forearm raised before her.
+lean	aside	0	0	-0.005	0	0	0
+step	aside	L	0.02	-0.05	0	0	0	-4
+step	aside	R	-0.02	0.03	0	0	0	4
+aim	aside	upper_arm_fk.R	-0.18	0.04	-0.98
+aim	aside	forearm_fk.R	-0.12	-0.04	-0.99
+aim	aside	upper_arm_fk.L	0.20	-0.10	-0.97
+aim	aside	forearm_fk.L	0.10	-0.92	-0.20
+turn	aside	head	0	0	-8
+face	aside	124

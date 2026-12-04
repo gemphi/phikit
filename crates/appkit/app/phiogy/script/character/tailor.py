@@ -136,8 +136,14 @@ class Body:
         """Her middle at a height, front to back: what her outline is read round and cloth is
         laid round. Her neck stands behind her bust and her hips, so it is her middle at that
         height (evened out over the heights about it), not one line through all of her; where
-        there is nothing of her on her middle line, the nearest height's that has."""
-        key = round(z / self.step)
+        there is nothing of her on her middle line, the nearest height's that has. Between two
+        of the heights it is read at it runs straight from the one to the other: taken whole
+        from the nearer, a cloth's rows step forward and back and show as bands."""
+        k = z / self.step
+        key, part = math.floor(k), k - math.floor(k)
+        return self._middle_at(key) * (1 - part) + self._middle_at(key + 1) * part
+
+    def _middle_at(self, key):
         if key not in self._round_middle:
             near = []
             for k in range(key - self.even, key + self.even + 1):

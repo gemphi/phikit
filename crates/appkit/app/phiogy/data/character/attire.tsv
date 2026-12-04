@@ -118,10 +118,14 @@ look	look-charcoal	top-vee-quarter	skirt-midi
 look	look-lemon	top-halter	shorts	jacket-duster-vest
 look	look-blush	top-corset-peplum	skirt-a	jacket-bolero-tiered
 look	look-forest	top-shell-balloon	skirt-wrap
+# Two more, from the client's film still (tailor.tsv): the cropped stand-collar jacket over a
+# long narrow skirt, and the strapless gown with its beaded bust.
+look	look-ink	skirt-column	jacket-spencer
+look	look-jet	dress-gown	bodice-bead
 # over: the pieces worn over others; beneath: the fitted pieces they are worn over (tops and
 # shorts - not a skirt, which stands off the body and would push a jacket out with it). An
 # outer piece is raised clear of every one of those, so none shows through it.
-over	jacket-tier	jacket-crop	jacket-vest	coat-tier	coat-mid	coat-cape	coat-flounce	coat-flounce-mid	jacket-box-bell	jacket-bolero-puff	jacket-bolero-tiered	jacket-duster	jacket-duster-vest	coat-trench
+over	jacket-tier	jacket-crop	jacket-vest	coat-tier	coat-mid	coat-cape	coat-flounce	coat-flounce-mid	jacket-box-bell	jacket-bolero-puff	jacket-bolero-tiered	jacket-duster	jacket-duster-vest	coat-trench	jacket-spencer	bodice-bead
 beneath	top-mock	top-mock-crop	top-vee	top-vee-crop	top-band	top-bandeau	shorts
 # skinned: a fitted piece (one of `beneath`) takes the weights of her own skin under it, so
 # it bends as she does in any pose; how many times those are evened out along it (none: the

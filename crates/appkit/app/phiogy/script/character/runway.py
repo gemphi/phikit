@@ -1,6 +1,7 @@
 """Each outfit in the eight runway poses of the client's pose study (data/character/runway.tsv).
 
-    python -I runway.py [look ...]      none named: every look of attire.tsv
+    python -I runway.py [look ...] [pose ...]   no look named: every look of attire.tsv;
+                                                no pose named: every pose of the table
 
 A look is dressed exactly as its standing pictures are (colourway.py does it, and hands each
 dressed figure here in place of taking those); then she strikes each pose (act.py strikes it)
@@ -23,6 +24,9 @@ import attire
 import colourway
 import heel
 import table
+
+
+ONLY = set()  # the poses named on the command line; none: every pose
 
 
 def rows():
@@ -204,7 +208,8 @@ def taken(figure):
     out = figure['work'] / 'runway' / who
     out.mkdir(parents=True, exist_ok=True)
     scene.render.resolution_x, scene.render.resolution_y = int(across), int(down)
-    for name, pose in poses().items():
+    struck = {name: pose for name, pose in poses().items() if not ONLY or name in ONLY}
+    for name, pose in struck.items():
         frame = act.struck(rig, pose, figure['turn'], True)
         eye.data.ortho_scale = frame['wide'] * room
         centre = Vector(frame['centre'])
@@ -212,7 +217,7 @@ def taken(figure):
         eye.rotation_euler = (centre - eye.location).to_track_quat('-Z', 'Y').to_euler()
         scene.render.filepath = str(out / ('%s-%s.png' % (who, name)))
         colourway.rendered()
-    print('runway: %s in %s' % (who, ', '.join(poses())), flush=True)
+    print('runway: %s in %s' % (who, ', '.join(struck)), flush=True)
     # Back as she stood, and everything as it was handed over.
     act.rested(rig)
     colourway.stand(rig, figure['arm'])
@@ -238,4 +243,5 @@ def taken(figure):
 
 
 if __name__ == '__main__':
-    colourway.run(*(sys.argv[1:] or sorted(attire.looks())), taken=taken)
+    ONLY.update(name for name in sys.argv[1:] if name in poses())
+    colourway.run(*([name for name in sys.argv[1:] if name not in ONLY] or sorted(attire.looks())), taken=taken)

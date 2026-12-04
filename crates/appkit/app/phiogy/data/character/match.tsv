@@ -72,3 +72,7 @@ match	look-charcoal	lobe-100	rope-22
 match	look-lemon	lobe-101	rope-23
 match	look-blush	lobe-105	rope-24
 match	look-forest	lobe-104	rope-25
+# The two looks of the film still: earrings and bracelets, no necklace (a collar closed to
+# the neck; a bare neckline).
+match	look-ink	lobe-99	cuff-18
+match	look-jet	lobe-103	cuff-17
