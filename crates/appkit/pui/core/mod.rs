@@ -17,7 +17,7 @@ pub mod letter;
 mod film;
 mod glass;
 pub mod haze;
-mod icon;
+pub mod icon;
 mod lens;
 pub mod material;
 pub mod light;

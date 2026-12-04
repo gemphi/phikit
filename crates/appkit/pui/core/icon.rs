@@ -8,8 +8,15 @@
 //! square is the theme's and not the mark's, icons standing in a row
 //! are of one height however their marks are drawn.
 
+use std::collections::HashSet;
+use std::sync::OnceLock;
+
 use super::light::{self, PLight};
 use super::{PDraw, PPaint, PPoint, PRect, PSize};
+
+/// Every mark the house draws, written from the measures by
+/// `script/icon.py`: one name a line.
+const MARK: &str = include_str!("../../asset/mark.tsv");
 
 /// The theme's token an icon is tinted with.
 pub const INK: &str = "icon.ink";
@@ -18,6 +25,16 @@ pub const INK: &str = "icon.ink";
 /// stands alone.
 pub const GROUND: &str = "icon.ground";
 pub const ROUND: &str = "icon.round";
+
+/// Whether the house draws a mark of this name. An app that keeps its
+/// own names for icons asks this before it falls back on anything: a
+/// name the house already draws is drawn, and only a name it does not
+/// know needs a row in the app's map.
+pub fn drawn(name: &str) -> bool {
+    static KNOWN: OnceLock<HashSet<&str>> = OnceLock::new();
+    let known = KNOWN.get_or_init(|| MARK.lines().map(str::trim).filter(|line| !line.is_empty() && !line.starts_with('#')).collect());
+    known.contains(name)
+}
 
 /// A mark known by its name.
 #[derive(Debug, Clone, PartialEq)]
@@ -56,5 +73,23 @@ impl PDraw for PIcon {
         let (ink, rect) = (paint.color(INK), PRect { origin, size: self.size });
         ground(paint, rect);
         paint.icon(&self.name, rect, ink);
+    }
+}
+
+#[cfg(test)]
+mod test {
+    //! The roll of marks and the drawings must say the same thing: a
+    //! name on the roll with no drawing beside it is a mark an app
+    //! would ask for and never see.
+
+    #[test]
+    fn every_mark_on_the_roll_is_drawn_and_a_name_that_is_not_on_it_is_not_claimed() {
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/asset/icon");
+        let name: Vec<&str> = super::MARK.lines().map(str::trim).filter(|line| !line.is_empty() && !line.starts_with('#')).collect();
+        assert!(name.len() > 100, "{} marks", name.len());
+        let missing: Vec<&&str> = name.iter().filter(|name| !std::path::Path::new(&format!("{folder}/{name}.svg")).is_file()).collect();
+        assert!(missing.is_empty(), "on the roll with nothing drawn: {missing:?}");
+        assert!(name.iter().all(|name| super::drawn(name)));
+        assert!(!super::drawn("no-such-mark") && !super::drawn(""));
     }
 }

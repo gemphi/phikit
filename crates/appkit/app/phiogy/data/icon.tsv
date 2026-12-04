@@ -28,3 +28,33 @@ image	image
 mic	mic
 star	star
 video	video
+# What a club makes, and the items of its page: the house draws the
+# kinds of `asset/icon-wear.tsv`, and the rows here are the words that
+# are one of those kinds under another name. A name the house already
+# draws needs no row at all (`pui/core/icon.rs`, `drawn`).
+suit	jacket
+cardigan	coat
+camisole	shirt
+blouse	shirt
+bodysuit	swimsuit
+bustier	corset
+bikini	bra
+briefs	panties
+slip	dress
+negligee	dress
+nightgown	dress
+sundress	dress
+loafers	sneaker
+mules	sandal
+wedge	heels
+opera-gloves	glove
+stockings	socks
+garter	socks
+pearls	necklace
+beret	cap
+bandana	scarf
+shawl	scarf
+# What a heading or a setting stands for, where the house's word for it
+# differs from the web's.
+chart	bar-chart
+sliders	settings
