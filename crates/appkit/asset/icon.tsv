@@ -303,9 +303,15 @@ phibot	cut	13.667 7 1.333, 16.333 7 0.75, 16.333 13 1.333, 13.667 13 0.75
 # across the frame, as `list` draws its lines.
 # The menu: the pin's rounded square with an equal sign in the middle,
 # never three loose bars (the user, 4 December 2026).
+# The menu (the user chose it, 4 December 2026, from nine drawn options):
+# the pin's square, and in it two bars lying down - the top one whole, the
+# lower one left-aligned at two thirds its width and half again its height
+# (3:2 across, 2:3 down), cut sharp at its own top-left and bottom-right,
+# as the pin family cuts its corners. The web draws the same mark
+# (puikit, AppShell/MenuMark.tsx).
 menu	ring	3 3 5, 21 3 5, 21 21 5, 3 21 5
 menu	run	8 10 0, 16 10 0
-menu	run	8 14 0, 16 14 0
+menu	fill	8 12.69 0, 13.33 12.69 1.31, 13.33 15.31 0, 8 15.31 1.31
 list	pill	3.125 5.125 1.75 1.75
 list	pill	3.125 11.125 1.75 1.75
 list	pill	3.125 17.125 1.75 1.75
