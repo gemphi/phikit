@@ -55,6 +55,11 @@ size	pill.high	0
 # with its light's colour, `text.shade`, the look's own).
 size	text.lift	0
 size	icon.size	20
+# The ground every icon stands on (pui/core/icon.rs): the side of its
+# square and its corner. One side for all of them, so icons standing in
+# a row are of one height however their marks are drawn.
+size	icon.ground	32
+size	icon.round	11
 size	turn.inset	12
 size	turn.radius	16
 size	turn.share	0.7

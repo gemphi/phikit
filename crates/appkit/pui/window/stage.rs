@@ -180,7 +180,11 @@ impl PStage {
         if !self.activity.is_empty() && (!self.frame.hand || self.window.drawer()) {
             self.activity.draw(self.frame.activity, self.frame.menu, &self.window, self.over, paint);
         }
-        self.caption.draw(&self.frame, &self.activity, &self.window, paint);
+        // Behind a door the person must come through, the caption
+        // carries the menu alone (`part/caption.rs`).
+        let mut caption = self.caption;
+        caption.gated = self.window.modal().is_some_and(|name| self.modal.find(name).is_some_and(|modal| modal.must));
+        caption.draw(&self.frame, &self.activity, &self.window, paint);
         // A part draws inside its own rectangle and nowhere else, on a
         // ground of its own where it stands in the body.
         for (slot, view) in self.slot.iter().filter_map(|slot| Some((slot, self.view(&slot.part)?))) {

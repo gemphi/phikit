@@ -34,7 +34,7 @@ stroke	wide	1.75
 # corner, a corner, or the frame's, the pin's three; a radius from round
 # up is an arc, as round as its sides let it be. `script/icon.py` draws
 # every corner at the one of these nearest the radius written.
-small	radius	1
+small	radius	2
 corner	radius	3
 frame	radius	5.5
 round	radius	7
@@ -51,8 +51,12 @@ globe	ring	2.5 2.5 9.5, 21.5 2.5 9.5, 21.5 21.5 9.5, 2.5 21.5 9.5
 globe	ring	8 2.5 4, 16 2.5 4, 16 21.5 4, 8 21.5 4
 globe	run	2.5 12 0, 21.5 12 0
 # Shops: a bag, rounder at its foot than at its mouth, and its handle.
-bag	ring	3.5 8 2, 20.5 8 2, 20.5 21 6, 3.5 21 6
-bag	run	8.5 11.5 0, 8.5 3 3.5, 15.5 3 3.5, 15.5 11.5 0
+# The cart (the user, 4 December 2026): the bottom of the `user` turned
+# over for its basket, and two wheels under it - a small way below the
+# basket, a wider way apart from each other.
+bag	run	4 7 0, 4 14 4.5, 20 14 4.5, 20 7 0
+bag	ring	6.5 17 7, 9.5 17 7, 9.5 20 7, 6.5 20 7
+bag	ring	15.5 17 7, 18.5 17 7, 18.5 20 7, 15.5 20 7
 # Things: a box, its lid and its label.
 box	ring	3 4.5 3, 21 4.5 3, 21 20.5 3, 3 20.5 3
 box	run	3 9.5 0, 21 9.5 0
@@ -297,12 +301,22 @@ phibot	cut	13.667 7 1.333, 16.333 7 0.75, 16.333 13 1.333, 13.667 13 0.75
 # A list: three lines, a dot before each.
 # The button that draws a bar out (a hand's caption): three lines
 # across the frame, as `list` draws its lines.
-menu	run	3 6 0, 21 6 0
-menu	run	3 12 0, 21 12 0
-menu	run	3 18 0, 21 18 0
+# The menu: the pin's rounded square with an equal sign in the middle,
+# never three loose bars (the user, 4 December 2026).
+menu	ring	3 3 5, 21 3 5, 21 21 5, 3 21 5
+menu	run	8 10 0, 16 10 0
+menu	run	8 14 0, 16 14 0
 list	pill	3.125 5.125 1.75 1.75
 list	pill	3.125 11.125 1.75 1.75
 list	pill	3.125 17.125 1.75 1.75
 list	run	8 6 0, 21 6 0
 list	run	8 12 0, 21 12 0
 list	run	8 18 0, 21 18 0
+
+# The apps' own marks, on the icons' grid and construction, their
+# proportions the Phi font's own (the user, 4 December 2026: the logos
+# are drawn our way too, from the fonts). Phiogy's is its p: the shape,
+# the stem's counter taken out of it, and the eye.
+phiogy	fill	4.09 2 3.15, 19.91 2 3.15, 19.91 14.6 7, 12.79 22 7, 4.09 22 3.5
+phiogy	cut	7.35 5.78 1.63, 10.93 5.78 1.63, 10.93 17.17 1.63, 7.35 17.17 1.63
+phiogy	cut	12.64 6.96 7, 15.03 6.96 7, 15.03 12.65 7, 12.64 12.65 7
