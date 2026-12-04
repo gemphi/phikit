@@ -8,6 +8,7 @@
 # made when something is brought in (`make`). The drives (Volumes) are
 # the system's own, found as the library opens. `-` for none.
 home	place.home	home	system	home	-	-
+camera	place.camera	camera	system	camera	-	-
 desktop	place.desktop	layout-dashboard	system	desktop	-	-
 document	place.document	file	system	document	-	-
 download	place.download	download	system	download	-	-

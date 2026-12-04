@@ -45,10 +45,20 @@ impl Place {
 }
 
 /// The folder a place's table names: this program's own, the person's
-/// own, or one the system keeps for them.
+/// own, or one the system keeps for them. On a phone the person's own
+/// folders are the shared storage's, read once they let the app
+/// (`screen::phone`): the library opens their camera, pictures, videos
+/// and downloads as any phone's gallery does.
 fn root(name: &str) -> Option<PathBuf> {
+    match (name, appkit::screen::phone::storage()) {
+        ("asset", _) => Some(crate::Phiogy::asset()),
+        (_, Some(shared)) => phone(name, shared),
+        (_, None) => desk(name),
+    }
+}
+
+fn desk(name: &str) -> Option<PathBuf> {
     match name {
-        "asset" => Some(crate::Phiogy::asset()),
         "home" => dirs::home_dir(),
         "download" => dirs::download_dir(),
         "video" => dirs::video_dir(),
@@ -56,6 +66,21 @@ fn root(name: &str) -> Option<PathBuf> {
         "document" => dirs::document_dir(),
         "desktop" => dirs::desktop_dir(),
         "audio" => dirs::audio_dir(),
+        _ => None,
+    }
+}
+
+/// The shared storage keeps them under Android's own names; a desk's
+/// names map onto them, and `camera` is the phone's own (`DCIM`).
+fn phone(name: &str, shared: PathBuf) -> Option<PathBuf> {
+    match name {
+        "home" => Some(shared),
+        "camera" => Some(shared.join("DCIM")),
+        "download" => Some(shared.join("Download")),
+        "video" => Some(shared.join("Movies")),
+        "picture" => Some(shared.join("Pictures")),
+        "document" => Some(shared.join("Documents")),
+        "audio" => Some(shared.join("Music")),
         _ => None,
     }
 }

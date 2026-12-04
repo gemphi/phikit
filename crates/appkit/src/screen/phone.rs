@@ -105,6 +105,41 @@ pub fn meanwhile<T: Send>(work: impl FnOnce() -> T + Send) -> T {
     work()
 }
 
+/// The root of the phone's shared storage, where the person's own
+/// folders stand (`DCIM`, `Download`, `Pictures`); none at a desk,
+/// where the system says where their own folder is.
+pub fn storage() -> Option<PathBuf> {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::storage();
+    #[cfg(not(target_os = "android"))]
+    None
+}
+
+/// Whether the person has let the app read their pictures, videos and
+/// music in the shared storage; a desk needs no leave.
+pub fn may_read() -> bool {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::may_read();
+    #[cfg(not(target_os = "android"))]
+    true
+}
+
+/// Have the phone ask the person for that, in the system's own dialog;
+/// nothing anywhere else.
+pub fn ask_read() {
+    #[cfg(target_os = "android")]
+    gpui_platform::gpui_mobile::android::ask_read();
+}
+
+/// What the phone calls itself, for the name a server shows for this
+/// machine; none at a desk, which is named by its settings.
+pub fn name() -> Option<String> {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::model();
+    #[cfg(not(target_os = "android"))]
+    None
+}
+
 /// The words an Android app was started with, as a desk's command line
 /// gives them: the intent's `args` (`gpui_mobile/src/intent.rs`).
 #[cfg(target_os = "android")]
