@@ -79,7 +79,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
-use appkit::pui::core::PPaint;
+use appkit::pui::core::{PPaint, icon};
 use appkit::pui::window::{PDeed, PWish};
 use appkit::service::PTable;
 use appkit::theme::{PLook, PShade, PTheme};
@@ -216,9 +216,16 @@ impl Desk {
         ((width - wide) / 2.0, wide)
     }
 
-    /// The shared icon one of the web's is drawn with.
-    pub fn icon(&self, name: &str) -> &str {
+    /// The shared icon one of the web's is drawn with: the row of
+    /// `data/icon.tsv` where the web's name differs from the house's,
+    /// the name itself where the house already draws a mark of it, and
+    /// the `any` row only for a name nothing draws. Without the middle
+    /// one every name the map had no row for - every tab of a profile,
+    /// every heading of an item's page, every line of the settings -
+    /// came out as the same circle.
+    pub fn icon<'a>(&'a self, name: &'a str) -> &'a str {
         match self.icon.get(name) {
+            "" if icon::drawn(name) => name,
             "" => self.icon.get(ANY),
             found => found,
         }

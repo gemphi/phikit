@@ -1,0 +1,187 @@
+# What the house makes, as marks: the wardrobe, the shoes, the bags,
+# the jewellery and what is carried. Every club of Phiegg is a club of
+# one of these and wears its mark; so does every item's own page. Read
+# as one with `icon.tsv` - the construction, the square of 24 and the
+# family of corners are that file's, and nothing here is a shape of its
+# own making.
+#
+# A name not drawn here is one of these under another word, and an
+# app's own map of names says which (phiogy `data/icon.tsv`): a slip is
+# a dress, a bustier a corset, a loafer a sneaker.
+#
+# name	part	what
+#
+# --- what is worn on the body
+#
+# A dress: a narrow shoulder, a skirt that widens, a waist across it.
+dress	ring	9.5 4 2, 14.5 4 2, 15.5 10.5 0, 20.5 20.5 2, 3.5 20.5 2, 8.5 10.5 0
+# A gown: the dress with its waist high and its hem full.
+gown	ring	10 4 2, 14 4 2, 15 11 0, 21.5 20.5 2, 2.5 20.5 2, 9 11 0
+# A skirt: the dress from the waist down, its band at the top.
+skirt	ring	8 5.5 2, 16 5.5 2, 21 20.5 2, 3 20.5 2
+skirt	run	8 9 0, 16 9 0
+# Trousers: the waist, two legs, the rise between them.
+trousers	ring	6 4 2, 18 4 2, 18 20.5 2, 13.5 20.5 2, 12 11 0, 10.5 20.5 2, 6 20.5 2
+# A shirt: shoulders, a collar, the body to the hem.
+shirt	ring	6 8 2, 9 4 2, 15 4 2, 18 8 2, 18 20 3, 6 20 3
+shirt	run	10.4 4.3 0, 12 7 2, 13.6 4.3 0
+# A t-shirt: the shirt with its sleeves out and a round neck.
+tshirt	ring	3 9 2, 8 4 2, 16 4 2, 21 9 2, 17.5 11.5 2, 17.5 20 3, 6.5 20 3, 6.5 11.5 2
+tshirt	run	9.5 4.3 0, 12 7 3, 14.5 4.3 0
+# A vest: the shirt without sleeves, open down the middle.
+vest	ring	8 5 2, 16 5 2, 17.5 19.5 2, 6.5 19.5 2
+vest	run	12 9.5 0, 12 19.5 0
+vest	run	9.6 5 0, 12 9.5 2, 14.4 5 0
+# A jacket: shoulders, lapels, open, to the hip.
+jacket	ring	7 5 2, 17 5 2, 18.5 17.5 3, 5.5 17.5 3
+jacket	run	12 9 0, 12 17.5 0
+jacket	run	9.5 5 0, 12 9 2, 14.5 5 0
+# A coat: the jacket to the ankle.
+coat	ring	7 5 2, 17 5 2, 19 20.5 3, 5 20.5 3
+coat	run	12 9 0, 12 20.5 0
+coat	run	9.5 5 0, 12 9 2, 14.5 5 0
+# A robe: the coat tied at the waist.
+robe	ring	7 5 2, 17 5 2, 19 20.5 3, 5 20.5 3
+robe	run	9 5 0, 12 13 0, 15 5 0
+robe	run	5.6 13 0, 18.4 13 0
+# A hoodie: the hood over it, open from the chest down.
+hoodie	ring	6.5 8 2, 17.5 8 2, 18.5 20 3, 5.5 20 3
+hoodie	run	6.5 8 0, 8.5 3.5 3, 15.5 3.5 3, 17.5 8 0
+hoodie	run	9 15.5 0, 15 15.5 0
+# A kimono: wide sleeves, the front crossed.
+kimono	ring	3.5 8 2, 8 4.5 2, 16 4.5 2, 20.5 8 2, 17 11 2, 17 20.5 2, 7 20.5 2, 7 11 2
+kimono	run	9 5.5 0, 12 12 0, 15 5.5 0
+# A cape: open at the throat, falling full; its collar over it.
+cape	run	9 4.5 0, 3 20.5 5.5, 21 20.5 5.5, 15 4.5 0
+cape	run	9 4.5 0, 12 7.5 2, 15 4.5 0
+# A corset: the waist drawn in, laced down the middle.
+corset	ring	6.5 5 2, 17.5 5 2, 14.5 12.5 2, 17.5 19.5 2, 6.5 19.5 2, 9.5 12.5 2
+corset	run	12 5 0, 12 19.5 0
+# A bra: two cups and the band from each.
+bra	ring	5 10 7, 11 10 7, 11 16 7, 5 16 7
+bra	ring	13 10 7, 19 10 7, 19 16 7, 13 16 7
+bra	run	5.6 11 0, 3 5.5 0
+bra	run	18.4 11 0, 21 5.5 0
+bra	run	11 13 0, 13 13 0
+# A swimsuit: one piece, the neck open, the leg cut high.
+swimsuit	ring	8 4 2, 16 4 2, 17 12 2, 14.5 20.5 3, 9.5 20.5 3, 7 12 2
+swimsuit	run	8.6 4.2 0, 12 7.5 3, 15.4 4.2 0
+# Panties: the waist across, the leg cut away.
+panties	ring	5 8 2, 19 8 2, 16.5 14 3, 12 17.5 5.5, 7.5 14 3
+#
+# --- what is worn on the feet
+#
+# A heel: the toe, the instep, the ankle, and the heel under the back.
+heels	run	4 19.5 0, 4 15 3, 12.5 15 0, 19 5.5 2, 20.5 5.5 0
+heels	run	4 19.5 0, 16.5 19.5 0
+heels	run	16.5 19.5 0, 18.5 15.2 0
+# A boot: the shaft and the foot, one shape.
+boots	ring	7 3.5 2, 14 3.5 2, 14 14 2, 20 14 2, 20 20.5 2, 7 20.5 2
+boots	run	7 17.5 0, 20 17.5 0
+# A sneaker: the low upper, the toe lifted, the sole along it.
+sneaker	ring	3 20 2, 3 16.5 2, 8 13.5 2, 11.5 16 2, 19.5 16.5 3, 21 20 2
+sneaker	run	3.4 18.5 0, 20.6 18.5 0
+# A sandal: the sole, the strap over the foot, the strap at the ankle.
+sandal	run	3.5 18.5 0, 20.5 18.5 0
+sandal	run	7 18.5 0, 12 10.5 0, 17 18.5 0
+sandal	run	8.5 13.5 0, 15.5 13.5 0
+#
+# --- what is carried
+#
+# A handbag: the body and the handle over it.
+handbag	ring	4 9 2, 20 9 2, 19 20.5 3, 5 20.5 3
+handbag	run	9 9 0, 9 5.5 7, 15 5.5 7, 15 9 0
+# A clutch: flat, its flap across.
+clutch	ring	2.5 8 2, 21.5 8 2, 21.5 17 2, 2.5 17 2
+clutch	run	3.5 11.5 0, 20.5 11.5 0
+# A tote: square, with two straps.
+tote	ring	4 8 2, 20 8 2, 20 20.5 2, 4 20.5 2
+tote	run	7.5 8 0, 7.5 4.5 7, 10.5 4.5 7, 10.5 8 0
+tote	run	13.5 8 0, 13.5 4.5 7, 16.5 4.5 7, 16.5 8 0
+#
+# --- what is worn as a jewel
+#
+# A necklace: the chain round the throat, the pendant under it.
+necklace	run	5 4 0, 5 11 7, 19 11 7, 19 4 0
+necklace	ring	10.5 14.5 7, 13.5 14.5 7, 13.5 17.5 7, 10.5 17.5 7
+# Earrings: two, each a drop on its hook.
+earrings	ring	6.5 4 7, 9.5 4 7, 9.5 7 7, 6.5 7 7
+earrings	ring	5 9 7, 11 9 7, 11 15 7, 5 15 7
+earrings	ring	14.5 4 7, 17.5 4 7, 17.5 7 7, 14.5 7 7
+earrings	ring	13 9 7, 19 9 7, 19 15 7, 13 15 7
+# A bracelet: the band, its width shown by two rings.
+bracelet	ring	3.5 3.5 7, 20.5 3.5 7, 20.5 20.5 7, 3.5 20.5 7
+bracelet	ring	6 6 7, 18 6 7, 18 18 7, 6 18 7
+# A ring: the band, the stone over it.
+ring	ring	7.5 11 7, 16.5 11 7, 16.5 20 7, 7.5 20 7
+ring	fill	10 4.5 2, 14 4.5 2, 12 9.5 2
+# A brooch: the setting round its stone, the pin behind it.
+brooch	ring	5.5 5.5 7, 18.5 5.5 7, 18.5 18.5 7, 5.5 18.5 7
+brooch	ring	9.5 9.5 7, 14.5 9.5 7, 14.5 14.5 7, 9.5 14.5 7
+brooch	run	2.5 12 0, 5.6 12 0
+brooch	run	18.4 12 0, 21.5 12 0
+# A tiara: the band and its three peaks.
+tiara	run	3.5 18 0, 5 11 0, 9 15 0, 12 7 0, 15 15 0, 19 11 0, 20.5 18 0
+tiara	run	3.5 18 0, 20.5 18 0
+# A watch: the face, its hands, a strap each way.
+watch	ring	6.5 6.5 5.5, 17.5 6.5 5.5, 17.5 17.5 5.5, 6.5 17.5 5.5
+watch	run	9.5 6.5 0, 9.5 2.5 0, 14.5 2.5 0, 14.5 6.5 0
+watch	run	9.5 17.5 0, 9.5 21.5 0, 14.5 21.5 0, 14.5 17.5 0
+watch	run	12 9.5 0, 12 12 0, 14.5 12 0
+#
+# --- what is worn besides
+#
+# A hat: the crown, its band, the brim across.
+hat	run	2.5 16.5 0, 6.5 16.5 0, 6.5 9 3, 17.5 9 3, 17.5 16.5 0, 21.5 16.5 0
+hat	run	6.5 13 0, 17.5 13 0
+# A cap: the dome and its peak.
+cap	run	5.5 14 0, 5.5 9 7, 14.5 9 7, 14.5 14 0
+cap	run	5.5 14 0, 14.5 14 0
+cap	run	14.5 14 0, 21 15.5 3, 14.5 11 0
+# A scarf: the loop at the throat and the two ends falling.
+scarf	run	6 5 0, 6 9 5.5, 18 9 5.5, 18 5 0
+scarf	run	9 11 0, 8.5 20.5 0
+scarf	run	15 11 0, 15.5 20.5 0
+# A veil: the band over the head, the sheer falling from it.
+veil	run	9 4.5 0, 15 4.5 0
+veil	run	9 4.5 0, 3 20.5 5.5, 12 18.5 7, 21 20.5 5.5, 15 4.5 0
+veil	run	10.5 4.5 0, 10.5 2.5 0
+veil	run	13.5 4.5 0, 13.5 2.5 0
+# A glove: the palm and the thumb out of it.
+glove	ring	10 5 3, 17 5 3, 17 20 2, 10 20 2
+glove	run	10 9.5 0, 3.5 12 5.5, 7 17 0
+glove	run	10 16.5 0, 17 16.5 0
+# A sock: the leg and the foot, its top ribbed.
+socks	ring	8 3.5 2, 13.5 3.5 2, 13.5 15 2, 18.5 15 5.5, 18.5 19.5 5.5, 8 19.5 2
+socks	run	8 7 0, 13.5 7 0
+# Sunglasses: two lenses and the bridge between them.
+sunglasses	ring	2.5 9 5.5, 10 9 5.5, 10 15 5.5, 2.5 15 5.5
+sunglasses	ring	14 9 5.5, 21.5 9 5.5, 21.5 15 5.5, 14 15 5.5
+sunglasses	run	10 11 0, 14 11 0
+# A belt: the strap each way and the buckle in the middle.
+belt	run	2.5 12 0, 9 12 0
+belt	ring	9 8 2, 15 8 2, 15 16 2, 9 16 2
+belt	run	15 12 0, 21.5 12 0
+# A tie: the knot and the blade under it.
+tie	ring	9 3.5 2, 15 3.5 2, 16 8 2, 8 8 2
+tie	ring	9 8 2, 15 8 2, 15 16 2, 12 20.5 2, 9 16 2
+# A bow tie: two wings and the knot holding them.
+bowtie	ring	3 6.5 2, 10.5 10.5 2, 13.5 10.5 2, 21 6.5 2, 21 17.5 2, 13.5 13.5 2, 10.5 13.5 2, 3 17.5 2
+bowtie	pill	10 9.5 4 5
+# A lipstick: the case and the bullet slanted out of it.
+lipstick	ring	8.5 11 2, 15.5 11 2, 15.5 20.5 2, 8.5 20.5 2
+lipstick	ring	9 11 2, 15 11 2, 14 4.5 2, 10.5 3.5 2
+# Perfume: the bottle, the cap, the nozzle.
+perfume	ring	7 10 2, 17 10 2, 17 20.5 3, 7 20.5 3
+perfume	ring	10 5.5 2, 14 5.5 2, 14 10 2, 10 10 2
+perfume	run	14 7 0, 18 5 0
+# A fan: the arc, its ribs, the pin they turn on.
+fan	run	3.5 11 0, 12 3.5 7, 20.5 11 0
+fan	run	12 20.5 0, 3.5 11 0
+fan	run	12 20.5 0, 20.5 11 0
+fan	run	12 20.5 0, 8 7 0
+fan	run	12 20.5 0, 16 7 0
+# A parasol: the dome, the stick, the crook.
+parasol	run	2.5 13 0, 12 4 7, 21.5 13 0
+parasol	run	12 4 0, 12 20.5 0
+parasol	run	12 20.5 0, 15.5 20.5 3

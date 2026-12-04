@@ -18,6 +18,11 @@ KIND = ('run', 'ring', 'fill', 'pill', 'cut', 'hole')
 HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.dirname(HERE)
 OUT = os.path.join(KIT, 'asset', 'icon')
+ROLL = """# Every mark the house draws, as this script wrote it from the measures
+# (asset/icon*.tsv): one name a line, nothing else. The kit reads it
+# (pui/core/icon.rs) so that an app asking for a mark by its name gets
+# it, whatever the app calls its own names. Written, never edited.
+"""
 
 
 def table(paths):
@@ -176,11 +181,21 @@ def sheet(icons, measure, out, cell=96, across=13):
     page.save(out)
 
 
+def roll(icons, out):
+    """The names of the marks drawn, one a line, for the kit to read: an
+    app may ask for any of them by name, and only a name not here needs
+    a row in an app's own map of names."""
+    text = ''.join(name + '\n' for name in sorted(icons))
+    with open(out, 'w', encoding='utf-8', newline='\n') as file:
+        file.write(ROLL + text)
+
+
 if __name__ == '__main__':
     measure, icons = table(sorted(glob.glob(os.path.join(KIT, 'asset', 'icon*.tsv'))))
     for name, icon in icons.items():
         with open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf-8', newline='\n') as out:
             out.write(svg(icon, measure))
+    roll(icons, os.path.join(KIT, 'asset', 'mark.tsv'))
     args = sys.argv[1:]
     if '--sheet' in args:
         sheet(icons, measure, args[args.index('--sheet') + 1])
