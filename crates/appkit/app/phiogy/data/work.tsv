@@ -49,6 +49,10 @@ skip.end	.crdownload
 skip.end	thumbs.db
 skip.end	desktop.ini
 skip.begin	~$
+# A hidden name (one that begins with a dot: .thumbnails, .nomedia, .ssh)
+# is the system's or an app's, never the person's work - neither listed
+# nor walked into.
+skip.begin	.
 skip.folder	AppData
 # What the machine says when it cannot.
 error.reach	The server could not be reached.

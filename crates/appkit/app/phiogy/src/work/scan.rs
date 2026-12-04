@@ -66,6 +66,13 @@ pub fn locate(home: &Path, folders: &[String], rel: &str) -> Option<PathBuf> {
     }
 }
 
+/// Whether the table leaves a folder out of a walk and out of the choices:
+/// one it names among `skip.folder`, or a name the skip rules catch (a
+/// hidden folder - `.thumbnails`, `.ssh` - is a `skip.begin` of `.`).
+fn folder_skipped(name: &str, word: &[Vec<&str>]) -> bool {
+    skipped(name, word) || word.iter().any(|cell| cell.first() == Some(&"skip.folder") && cell.get(1).is_some_and(|skip| skip.eq_ignore_ascii_case(name)))
+}
+
 /// Whether the table leaves a file out: by how its name begins or ends.
 fn skipped(name: &str, word: &[Vec<&str>]) -> bool {
     let name = name.to_lowercase();
@@ -94,7 +101,9 @@ pub fn files(home: &Path, folder: &str) -> Vec<Entry> {
             let (Ok(kind), Ok(meta)) = (item.file_type(), item.metadata()) else { continue };
             let name = item.file_name().to_string_lossy().to_string();
             match (kind.is_dir(), kind.is_file()) {
-                (true, _) => open.push(item.path()),
+                // A folder the table leaves out is not walked: what the system or an app keeps
+                // (.thumbnails and its kin) synced as if it were the person's work until it was.
+                (true, _) if !folder_skipped(&name, &table) => open.push(item.path()),
                 (_, true) if !skipped(&name, &table) => {
                     let (mtime, created) = stamps(&meta);
                     let under = item.path().strip_prefix(&start).map(|path| path.components().map(|part| part.as_os_str().to_string_lossy().to_string()).collect::<Vec<_>>().join("/")).unwrap_or_default();
@@ -115,8 +124,8 @@ pub fn found(home: &Path) -> Vec<(String, u64)> {
     let table = data::row(data::WORK);
     let own = known(home);
     let kept: Vec<String> = own.iter().map(|(name, _)| name.to_lowercase()).collect();
-    let left = |name: &str| kept.contains(&name.to_lowercase()) || table.iter().any(|cell| cell.first() == Some(&"skip.folder") && cell.get(1).is_some_and(|skip| skip.eq_ignore_ascii_case(name)));
+    let left = |name: &str| kept.contains(&name.to_lowercase()) || folder_skipped(name, &table);
     let folders = std::fs::read_dir(home).into_iter().flatten().flatten().filter(|item| item.file_type().is_ok_and(|kind| kind.is_dir()));
-    let named = folders.map(|item| (item.file_name().to_string_lossy().to_string(), item.path())).filter(|(name, _)| !name.starts_with('.') && !left(name));
+    let named = folders.map(|item| (item.file_name().to_string_lossy().to_string(), item.path())).filter(|(name, _)| !left(name));
     own.into_iter().chain(named).take(60).map(|(name, path)| (name, std::fs::read_dir(path).map_or(0, |list| list.flatten().count() as u64))).collect()
 }

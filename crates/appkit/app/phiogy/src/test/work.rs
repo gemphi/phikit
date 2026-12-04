@@ -13,7 +13,7 @@ use crate::work::scan;
 fn home(name: &str) -> std::path::PathBuf {
     let home = std::env::temp_dir().join(format!("phiogy-work-{name}-{}", std::process::id()));
     _ = std::fs::remove_dir_all(&home);
-    for file in ["Videos/a.mp4", "Videos/cut/b.mp4", "Videos/c.tmp", "Videos/~$lock.docx", "Videos/Thumbs.db", "Downloads/d.zip", "Documents/secret.txt", "AppData/x.dat", ".ssh/key"] {
+    for file in ["Videos/a.mp4", "Videos/cut/b.mp4", "Videos/c.tmp", "Videos/~$lock.docx", "Videos/Thumbs.db", "Videos/.nomedia", "Videos/.thumbnails/t.jpg", "Downloads/d.zip", "Documents/secret.txt", "AppData/x.dat", ".ssh/key"] {
         let at = home.join(file);
         std::fs::create_dir_all(at.parent().expect("a folder")).expect("made");
         std::fs::write(at, file).expect("written");
@@ -29,7 +29,8 @@ fn a_scan_lists_the_files_of_the_folder_it_was_given_and_nothing_else() {
         list.sort();
         list
     };
-    // The folder's files, down its folders; not temporary files, nor what the system keeps.
+    // The folder's files, down its folders; not temporary files, nor what the system keeps, nor a
+    // hidden name (a phone's .thumbnails and .nomedia synced as if they were the person's work).
     assert_eq!(rel("Videos"), ["Videos/a.mp4", "Videos/cut/b.mp4"]);
     assert_eq!(rel("Downloads"), ["Downloads/d.zip"]);
     // A name that climbs out, or is no folder of theirs, lists nothing.
@@ -37,7 +38,7 @@ fn a_scan_lists_the_files_of_the_folder_it_was_given_and_nothing_else() {
     // An administrator is shown what folders there are to choose from, but not the profile's own.
     let mut found: Vec<(String, u64)> = scan::found(&home);
     found.sort();
-    assert_eq!(found, [("Documents".to_string(), 1), ("Downloads".to_string(), 1), ("Videos".to_string(), 5)]);
+    assert_eq!(found, [("Documents".to_string(), 1), ("Downloads".to_string(), 1), ("Videos".to_string(), 7)]);
     let one = &scan::files(&home, "Downloads")[0];
     assert_eq!((one.size, one.mtime > 0), (15, true));
     _ = std::fs::remove_dir_all(home);
