@@ -61,6 +61,12 @@ pub struct PCaption {
     pub bare: bool,
     /// Whether the pointer is over the mark, which then shows the pin.
     pub over: bool,
+    /// Whether the window stands on its welcome, behind a door the
+    /// person has not come through (a `must` modal: the sign-in, where
+    /// they stand with the house). The caption then carries the menu
+    /// alone; the mark and the app's name come once the menu is opened,
+    /// as they do on the web.
+    pub gated: bool,
 }
 
 /// Where everything on the caption is.
@@ -190,7 +196,11 @@ impl PCaption {
         };
         let over = self.over && PCaption::pinned(activity);
         let ground = square(plan.mark, chip);
-        match (activity.is_empty(), over, activity.logo.icon.is_empty()) {
+        // On the welcome, behind a door not yet come through: the menu
+        // alone, and the mark and the name once a menu is opened.
+        let shut = self.gated && activity.shown(window, lying).is_none();
+        match (activity.is_empty() || shut, over, activity.logo.icon.is_empty()) {
+            (true, ..) if shut => {}
             (true, ..) => paint.text(PPoint::new(frame.caption.origin.x + gap, middle.y - line / 2.0), name, text),
             (false, true, _) => {
                 label(paint, ground, round, PLight::Strong, false, LIT);
@@ -209,7 +219,7 @@ impl PCaption {
                 { let mark = square(plan.mark, share(paint, MARK, chip, icon)); draw_letter(paint, name, mark, ink) };
             }
         }
-        for at in plan.name.into_iter().filter(|_| !activity.is_empty()) {
+        for at in plan.name.into_iter().filter(|_| !activity.is_empty() && !shut) {
             paint.text(PPoint::new(at, middle.y - line / 2.0), name, text);
         }
         // In a hand, the button on a ground as the mark's, lit while the
