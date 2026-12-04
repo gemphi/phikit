@@ -1,0 +1,13 @@
+# The one shape the house waits in: Phiegg's egg. Not a ring - a ring is
+# every other program's wait and says nothing of whose program this is.
+# Read as one with `icon.tsv`, whose construction, square of 24 and
+# family of corners it keeps to.
+#
+# The egg is a diamond with its corners let out: wide and fully round
+# at the foot and the sides, tighter at the crown, which is what makes
+# an egg an egg rather than a circle. The web kit draws the same egg
+# from the same measures (puikit, feedback/Spinner/egg.tsx).
+#
+# name	part	what
+#
+wait	ring	12 1.5 6, 20.5 13 8.5, 12 22.5 8.5, 3.5 13 8.5
