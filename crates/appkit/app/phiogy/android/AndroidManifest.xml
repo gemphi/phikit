@@ -14,15 +14,16 @@
          and later let an app put its own files there; Android 10 does
          with the old storage, and earlier ones once this is granted. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
-    <!-- The work drawer reads the person's own files in the shared
-         storage (DCIM, Pictures, Movies, Download), with their leave:
-         Android 11 and later grant that as the one standing this names
-         (gpui_mobile permit.rs opens the system's page for it; without
-         it named here that page has no switch for this app, the ask
-         dies quietly and every scan sees empty folders), the ones
-         before through the read permission's dialog. -->
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <!-- The work drawer reads the person's own photos and videos in the
+         shared storage, with their leave, the way a photo app does: on
+         Android 13 and later the two media permissions, asked in the
+         system's own "access photos and videos?" dialog the first time
+         the drawer opens (gpui_mobile permit.rs); the Androids before
+         ask the same through the one read permission's dialog. No
+         standing, no settings page - the person says yes in the app. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />
 
     <application
