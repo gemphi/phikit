@@ -1,0 +1,23 @@
+# ACRO LADY look 03, after acro-lady-ref-03: the fuchsia floral dress - a fitted strappy
+# sheath in fuchsia, a deep-pink frill at the hem, and the print abstracted as scattered
+# blossom domes (studs). Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	gown	0.006	0.800	1.330	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	strap	0.012	1.300	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.055	0.012
+keep	strap
+wrap	frill	0.012	0.660	0.820	0.820	0.25
+wave	frill	0.018	12
+hang	frill
+stud	gown	0.052	0.016	dome	front	blossom
+look	gown	gown
+look	strap	gown
+look	frill	frill
+shine	gown	0.15	0.4
+shine	blossom	0.1	0.45
+shine	heel	0.45	0.3
+colour	floral	gown	#c2347c
+colour	floral	frill	#a82a6a
+colour	floral	blossom	#e86aa8
+colour	floral	heel	#a82a6a

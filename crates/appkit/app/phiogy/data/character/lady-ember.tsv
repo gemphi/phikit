@@ -1,0 +1,27 @@
+# ACRO LADY look 06, after acro-lady-ref-07: the ember - the second fire frame, softer
+# amber: an amber bodice, a waved skirt like rolling smoke, and over it a sheer chiffon
+# layer (a wrap worn as threads). Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	bodice	0.005	1.060	1.380	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.062	any
+wrap	smoke	0.012	0.550	1.080	1.000	0.18
+wave	smoke	0.012	9
+hang	smoke
+wrap	haze	0.030	0.750	1.000	0.950	0.10
+wave	haze	0.016	7
+sheer	haze	0.0016
+hang	haze
+look	bodice	bodice
+look	brief	brief
+look	smoke	smoke
+look	haze	haze
+shine	bodice	0.4	0.3
+shine	smoke	0.3	0.35
+shine	haze	0.5	0.3
+shine	heel	0.6	0.25
+colour	ember	bodice	#b4651f
+colour	ember	smoke	#a05318
+colour	ember	haze	#d98a3c
+colour	ember	brief	#a05318
+colour	ember	heel	#8a4512

@@ -1,0 +1,32 @@
+# ACRO LADY look 10, after acro-lady-ref-11: the red flamenco dress - a fitted red bodice,
+# a red skirt, tiered red ruffles over a white under-frill, gold hoop earrings. Written as
+# singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	bodice	0.005	1.060	1.360	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.062	any
+wrap	skirt	0.010	0.580	1.090	0.980	0.10
+hang	skirt
+wrap	frill	0.016	0.460	0.620	0.620	0.50
+wave	frill	0.020	14
+hang	frill
+wrap	under	0.022	0.380	0.540	0.540	0.55
+wave	under	0.022	16
+hang	under
+ring	hoop	hoop	0.034	0.0022
+set	hoop	DEF-spine.006	lobe	30
+look	bodice	bodice
+look	brief	brief
+look	skirt	skirt
+look	frill	frill
+look	under	under
+shine	bodice	0.25	0.35
+shine	hoop	1.0	0.2
+shine	heel	0.45	0.3
+colour	scarlet	bodice	#c21f36
+colour	scarlet	skirt	#b01b30
+colour	scarlet	frill	#c21f36
+colour	scarlet	under	#f2ece2
+colour	scarlet	brief	#b01b30
+colour	scarlet	hoop	#e0b84e
+colour	scarlet	heel	#c21f36

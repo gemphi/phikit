@@ -1,0 +1,21 @@
+# ACRO LADY look 04, after acro-lady-ref-04: the beach look - tousled beach hair, a golden
+# wrap knotted over the bust, and a wide straw sun hat (the vintage beach styling; the
+# still's sunglasses stay with the still - the house makes no borrowed eyewear). Written as
+# singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	brief	0.004	0.880	1.095	any
+wrap	towel	0.010	0.860	1.300
+hang	towel
+turn	sunhat	sunhat	1.1	0.230:-0.010	0.233:-0.004	0.150:0.002	0.098:0.006	0.094:0.014	0.088:0.070	0.050:0.080	0:0.076
+bend	sunhat	sunhat	0.100	0.030	0.020
+set	sunhat	DEF-spine.006	crown	0.040	-6
+look	brief	brief
+look	towel	towel
+shine	towel	0.1	0.5
+shine	sunhat	0.05	0.55
+shine	heel	0.45	0.3
+colour	beach	towel	#e8c23c
+colour	beach	brief	#d9b232
+colour	beach	sunhat	#d9b86a
+colour	beach	heel	#e8c23c

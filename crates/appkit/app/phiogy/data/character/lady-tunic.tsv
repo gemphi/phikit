@@ -1,0 +1,25 @@
+# ACRO LADY look 09, after acro-lady-ref-10: the white tunic with the black sash and the
+# white cap - a short white tunic dress with cap sleeves, a black band knotted at the waist,
+# a close white cap. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	tunic	0.008	1.000	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+sheath	sashband	0.018	1.095	1.150	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+sheath	brief	0.004	0.880	1.002	any
+wrap	skirt	0.010	0.840	1.030	0.980	0.10
+hang	skirt
+turn	cap	cap	1.15	0.100:0	0.103:0.015	0.096:0.045	0.070:0.080	0:0.092
+set	cap	DEF-spine.006	crown	0.012	-2
+look	tunic	tunic
+look	sashband	sashband
+look	brief	brief
+look	skirt	tunic
+shine	tunic	0.1	0.5
+shine	sashband	0.15	0.45
+shine	cap	0.1	0.5
+shine	heel	0.45	0.3
+colour	tunic	tunic	#f2efe6
+colour	tunic	sashband	#1b1a18
+colour	tunic	brief	#f2efe6
+colour	tunic	cap	#f0ede4
+colour	tunic	heel	#1b1a18

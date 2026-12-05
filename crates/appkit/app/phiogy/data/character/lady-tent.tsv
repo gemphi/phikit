@@ -1,0 +1,15 @@
+# ACRO LADY look 15, after acro-lady-ref-17: the striped-tent portrait - the big teased
+# hair over a plain black boat-necked top and black cigarette trousers; the look is the
+# portrait's restraint, the striped tent stays with the still. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	top	0.005	1.085	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+sheath	trouser	0.009	0.215	1.058	any
+look	top	top
+look	trouser	trouser
+shine	top	0.15	0.4
+shine	trouser	0.2	0.4
+shine	heel	0.45	0.3
+colour	tent	top	#141317
+colour	tent	trouser	#17161b
+colour	tent	heel	#141317

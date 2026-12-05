@@ -1,0 +1,22 @@
+# ACRO LADY look 05, after acro-lady-ref-05: Venus in the gold - the frame is one wall of
+# golden fire, so the look is molten gold: a strapless corset, a floor-sweeping gold gown,
+# fine sparkle studs, everything polished metal. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	corset	0.006	1.090	1.360	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.092	any
+wrap	gown	0.012	0.300	1.100	0.950	0.22
+hang	gown
+stud	corset	0.022	0.0045	pyramid	front	spark
+look	corset	corset
+look	brief	brief
+look	gown	gown
+shine	corset	0.9	0.2
+shine	gown	0.85	0.25
+shine	spark	1.0	0.15
+shine	heel	0.9	0.2
+colour	venus	corset	#d9a93c
+colour	venus	gown	#c9972f
+colour	venus	brief	#c9972f
+colour	venus	spark	#f2d678
+colour	venus	heel	#d9a93c

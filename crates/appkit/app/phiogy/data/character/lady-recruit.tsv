@@ -1,0 +1,24 @@
+# ACRO LADY look 07, after acro-lady-ref-08: the recruit - the military tee tucked under a
+# webbing belt, a khaki skirt, and the black domed helmet. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	tee	0.006	1.070	1.430	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+layer	webbing	tee	0.005	under	1.105
+sheath	brief	0.004	0.880	1.072	any
+wrap	skirt	0.010	0.600	1.090	0.980	0.06
+hang	skirt
+turn	helmet	helmet	1.15	0.105:0	0.108:0.012	0.102:0.030	0.085:0.075	0.055:0.098	0:0.106
+set	helmet	DEF-spine.006	crown	0.020	-3
+look	tee	tee
+look	webbing	webbing
+look	brief	brief
+look	skirt	skirt
+shine	helmet	0.5	0.3
+shine	webbing	0.1	0.5
+shine	heel	0.3	0.35
+colour	recruit	tee	#8a7f5c
+colour	recruit	webbing	#4a4432
+colour	recruit	skirt	#7a7050
+colour	recruit	brief	#7a7050
+colour	recruit	helmet	#23241f
+colour	recruit	heel	#23241f

@@ -1,0 +1,29 @@
+# ACRO LADY look 02, after acro-lady-ref-02 (left): the black cowboy hat with the beaded
+# band over the dramatic cat-eye - a white blouse with a collar, black cigarette trousers,
+# the flat-brimmed black hat, its band studded as beads. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	blouse	0.006	1.060	1.430	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+open	blouse	1.200	1.430	0.004	0.045
+layer	collar	blouse	0.005	edge	0.050
+sheath	trouser	0.010	0.215	1.058	any
+# The hat: a wide flat brim lifted a little at her sides, a tall crown dented along its top.
+turn	hat	hat	1.14	0.168:-0.004	0.171:0.002	0.150:0.004	0.096:0.008	0.092:0.016	0.086:0.096	0.058:0.106	0:0.102
+bend	hat	hat	0.100	0.016	0.006
+dent	hat	hat	0.100	0.016	0.028
+turn	hatband	hatband	1.14	0.0940:0.012	0.0962:0.015	0.0938:0.042
+stud	hatband	0.012	0.006	dome	round	bead
+set	hat	DEF-spine.006	crown	0.046	-4
+set	hatband	DEF-spine.006	crown	0.046	-4
+look	blouse	blouse
+look	collar	blouse
+look	trouser	trouser
+shine	hat	0.2	0.35
+shine	bead	0.9	0.2
+shine	heel	0.45	0.3
+colour	cowboy	blouse	#f2efe8
+colour	cowboy	trouser	#17171b
+colour	cowboy	hat	#141317
+colour	cowboy	hatband	#2a2630
+colour	cowboy	bead	#d9b14c
+colour	cowboy	heel	#141317

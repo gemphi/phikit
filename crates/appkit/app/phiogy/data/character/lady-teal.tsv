@@ -1,0 +1,18 @@
+# ACRO LADY look 13, after acro-lady-ref-15: the teal skirt with the black top - a black
+# short-sleeved top and a full teal skirt swinging at mid-calf. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	top	0.005	1.085	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+sheath	brief	0.004	0.880	1.087	any
+wrap	skirt	0.010	0.380	1.095	1.000	0.16
+hang	skirt
+look	top	top
+look	brief	brief
+look	skirt	skirt
+shine	top	0.15	0.4
+shine	skirt	0.2	0.4
+shine	heel	0.45	0.3
+colour	teal	top	#17171b
+colour	teal	skirt	#1f7a74
+colour	teal	brief	#17171b
+colour	teal	heel	#17171b

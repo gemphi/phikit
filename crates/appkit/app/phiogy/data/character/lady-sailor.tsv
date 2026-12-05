@@ -1,0 +1,34 @@
+# ACRO LADY look 01, after acro-lady-ref-01/02 (right): the sailor dress - a white dress
+# with cap sleeves, a wide blue sailor collar, a blue waistband, a flared skirt, and a white
+# beret with a blue band. Written as singer.tsv is, worn by lady.py; her signature heel
+# (lady_heel.py) is on her feet in every look.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	bodice	0.005	1.090	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+open	bodice	1.240	1.420	0.004	0.050
+layer	collar	bodice	0.006	edge	0.075
+layer	waistband	bodice	0.005	under	1.125
+sheath	brief	0.004	0.880	1.092	any
+wrap	skirt	0.010	0.840	1.100	1.050	0.14
+hang	skirt
+# The beret: a soft flat dome, longer front to back as a head is, and its band.
+turn	beret	beret	1.12	0.118:0	0.121:0.012	0.098:0.038	0.052:0.052	0:0.056
+turn	band	band	1.12	0.0960:0	0.0985:0.004	0.0960:0.014
+set	beret	DEF-spine.006	crown	0.028	-7
+set	band	DEF-spine.006	crown	0.028	-7
+look	bodice	dress
+look	collar	collar
+look	waistband	collar
+look	brief	brief
+look	skirt	dress
+shine	dress	0.1	0.5
+shine	collar	0.15	0.45
+shine	beret	0.1	0.5
+shine	band	0.2	0.4
+shine	heel	0.45	0.3
+colour	sailor	dress	#f4f2ec
+colour	sailor	collar	#2b6fae
+colour	sailor	brief	#f4f2ec
+colour	sailor	beret	#f4f2ec
+colour	sailor	band	#2b6fae
+colour	sailor	heel	#2b6fae

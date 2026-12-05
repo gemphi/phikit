@@ -1,0 +1,20 @@
+# ACRO LADY look 08, after acro-lady-ref-09: the patrol - the same military tee and belt,
+# khaki trousers, and the wide-brimmed steel helmet. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	tee	0.006	1.070	1.430	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+layer	webbing	tee	0.005	under	1.105
+sheath	trouser	0.010	0.215	1.058	any
+turn	brodie	brodie	1.1	0.155:0	0.158:0.006	0.098:0.012	0.090:0.020	0.058:0.046	0:0.052
+set	brodie	DEF-spine.006	crown	0.030	-2
+look	tee	tee
+look	webbing	webbing
+look	trouser	trouser
+shine	brodie	0.6	0.35
+shine	webbing	0.1	0.5
+shine	heel	0.3	0.35
+colour	patrol	tee	#857a58
+colour	patrol	webbing	#44402e
+colour	patrol	trouser	#6e6548
+colour	patrol	brodie	#5a5a46
+colour	patrol	heel	#23241f
