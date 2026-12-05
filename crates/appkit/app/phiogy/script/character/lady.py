@@ -16,6 +16,8 @@ of hers is filed under the work folder's acro-lady, a folder a kind (lady.tsv's 
     py -3.13 -I script/character/lady.py episodes [s01e1 ...]  the series' episode pictures
                                                      (lady_episode.py), all 28 or the codes asked
     py -3.13 -I script/character/lady.py show        the 28 episodes on one sheet, a season a row
+    py -3.13 -I script/character/lady.py guide       the series' guide page (lady_guide.py),
+                                                     pure light in light mode, the dark kept
     py -3.13 -I script/character/lady.py index       acro-lady/index.tsv rewritten
 
 The shared files (character-set.blend, the other characters' tables) are only read."""
@@ -364,6 +366,9 @@ if __name__ == '__main__':
         case 'show':
             import lady_episode
             lady_episode.sheet()
+        case 'guide':
+            import lady_guide
+            lady_guide.run()
         case 'index':
             index()
         case _:
