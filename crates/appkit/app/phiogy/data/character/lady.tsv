@@ -199,8 +199,88 @@ scene	4	6	all	madame
 at	star	0	0	0	poise
 at	1	1.35	0.45	-18	sash
 at	2	-1.35	0.45	18	poise
-at	3	2.45	0.15	-30	perch
+at	3	2.45	0.15	-30	apose
 at	rival	-2.45	0.20	30	sash
+#
+# dress: the look an episode's picture wears (everyone on it is cut from the brand, so the
+# whole scene wears the episode's look - Acro Lady in its own colourway, each friend in her
+# own colours of it, as the Acro Show dresses its hosts): the season; the episode; the look.
+dress	1	1	tent
+dress	1	2	towel
+dress	1	3	sailor
+dress	1	4	cowboy
+dress	1	5	tunic
+dress	1	6	teal
+dress	1	7	floral
+dress	1	8	towel
+dress	2	1	venus
+dress	2	2	tunic
+dress	2	3	teal
+dress	2	4	scarlet
+dress	2	5	fur
+dress	2	6	raven
+dress	2	7	raven
+dress	3	1	tunic
+dress	3	2	recruit
+dress	3	3	patrol
+dress	3	4	tent
+dress	3	5	venus
+dress	3	6	ember
+dress	3	7	venus
+dress	4	1	ember
+dress	4	2	beach
+dress	4	3	towel
+dress	4	4	raven
+dress	4	5	scarlet
+dress	4	6	venus
+#
+# face: the phigal face that plays a friend (as acro.tsv's hosts are played), from the
+# character set; Madame Silhouette is played apart from the sixteen.
+face	marina	phigal-01
+face	rodea	phigal-02
+face	fleur	phigal-03
+face	sunny	phigal-04
+face	aurelia	phigal-05
+face	embra	phigal-06
+face	pepa	phigal-07
+face	willa	phigal-08
+face	blanca	phigal-09
+face	roja	phigal-10
+face	perla	phigal-11
+face	noira	phigal-12
+face	tilda	phigal-13
+face	naranja	phigal-14
+face	greta	phigal-15
+face	magda	phigal-16
+face	madame	phigal-32
+#
+# tone: a player's own two colours, worn over the episode's look (the garments take the
+# main, the heel the deep; studs stay pale): the player; main; deep.
+tone	marina	#2b6fae	#235a8e
+tone	rodea	#141317	#101013
+tone	fleur	#c2347c	#a82a6a
+tone	sunny	#e8c23c	#d9b232
+tone	aurelia	#d9a93c	#c9972f
+tone	embra	#b4651f	#8a4512
+tone	pepa	#8a7f5c	#4a4432
+tone	willa	#6e6548	#44402e
+tone	blanca	#f2efe6	#d9d5c8
+tone	roja	#c21f36	#981830
+tone	perla	#f2ede4	#d9d2c4
+tone	noira	#17161b	#101013
+tone	tilda	#1f7a74	#16605b
+tone	naranja	#d97a1f	#a85f12
+tone	greta	#2a2a30	#17171b
+tone	magda	#bfe0c4	#9cc4a2
+tone	madame	#101013	#000000
+#
+# stage: the episode pictures' stage, which is the series' own pure light - the way the
+# camera stands from the cast (x y z); the room round them (a share); the picture's pixels;
+# its ground.
+stage	way	0.35	-1	0.22
+stage	room	0.08
+stage	size	1600	900
+stage	ground	#ffffff
 #
 # place: her filing (script/character/lady.py files as place.py files the singer's): one root
 # under the work folder, acro-lady, a folder a kind, then by id. No temp or hidden folders.
