@@ -92,8 +92,9 @@ fn glass_shape(position: vec2<f32>) -> vec4<f32> {
     let thickened = max(glass.tint.a, 0.88 * smoothstep(0.2, 0.6, abs(luma - tint_luma)));
     let thick = select(0.0, thickened, glass.tint.a > 0.0);
     color = mix(color, glass.tint.rgb, thick);
-    // Edge light: a rim that faces the light, and a soft glow inside it.
-    let rim = clamp(1.0 - abs(d + 1.0) / 2.2, 0.0, 1.0);
+    // Edge light: a rim one pixel wide, the pixel just inside the edge, that
+    // faces the light; and a soft glow inside it.
+    let rim = clamp(1.0 - abs(d + 0.5) * 2.0, 0.0, 1.0);
     let facing = max(dot(normal, vec2<f32>(-0.507, -0.862)), 0.0);
     let light = rim * (0.2 + 0.8 * facing * facing) + pow(band, 4.0) * 0.07;
     color += glass.edge.rgb * light * glass.edge.a;

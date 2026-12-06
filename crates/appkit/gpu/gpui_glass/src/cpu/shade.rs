@@ -100,8 +100,10 @@ impl Shader<'_> {
         // The lens: near the rim, read from further inside.
         let pull = band * band * band.sqrt() * m.lens;
         let c = self.colored(self.backdrop.sample(px - normal[0] * pull, py - normal[1] * pull));
-        // Edge light: a rim that faces the light, and a soft glow inside it.
-        let rim = (1.0 - (d + 1.0).abs() / 2.2).clamp(0.0, 1.0);
+        // Edge light: a rim one pixel wide (the user, 6 December 2026: "1px
+        // not 2px or more"), the pixel just inside the edge, that faces the
+        // light; and a soft glow inside it.
+        let rim = (1.0 - (d + 0.5).abs() * 2.0).clamp(0.0, 1.0);
         let facing = (normal[0] * LIGHT[0] + normal[1] * LIGHT[1]).max(0.0);
         let light = rim * (0.2 + 0.8 * facing * facing) * m.edge_strength + band.powi(4) * 0.07 * m.edge_strength;
         std::array::from_fn(|i| c[i] + m.edge[i] * light)
