@@ -10,8 +10,10 @@
 //! (`path/lay.rs`), and what only the app can say or do the guide's
 //! (`path/guide.rs`).
 
+mod column;
 mod draw;
 mod flow;
+mod ground;
 mod guide;
 mod lay;
 mod list;
@@ -154,7 +156,7 @@ impl PDraw for PPath {
         self.lift.set(self.lift.get().min(laid.more));
         let filled = self.guide.filled() && self.mode() != PMode::Spatial;
         let (still, turning) = laid.ground.split_at(laid.fixed.0.min(laid.ground.len()));
-        still.iter().for_each(|(kind, rect)| draw::ground(paint, *kind, *rect, laid.side, filled));
+        still.iter().for_each(|(kind, rect)| ground::draw(paint, *kind, *rect, laid.side, filled));
         let mut field = self.field.borrow_mut();
         let mut part = |paint: &mut dyn PPaint, piece: &PPiece| {
             let key = self.key(&piece.key);
@@ -174,7 +176,7 @@ impl PDraw for PPath {
         let (fixed, moving) = laid.piece.split_at(laid.fixed.1.min(laid.piece.len()));
         fixed.iter().for_each(|piece| part(paint, piece));
         paint.clip(laid.clip);
-        turning.iter().for_each(|(kind, rect)| draw::ground(paint, *kind, *rect, laid.side, filled));
+        turning.iter().for_each(|(kind, rect)| ground::draw(paint, *kind, *rect, laid.side, filled));
         moving.iter().for_each(|piece| part(paint, piece));
         paint.unclip();
         drop(field);

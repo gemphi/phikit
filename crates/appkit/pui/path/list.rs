@@ -23,7 +23,8 @@ impl PLayer<'_> {
         let mut inner = Vec::new();
         for one in line {
             inner.push((PGround::Within, PRect::new(pad.x, top, wide - pad.x * 2.0, one.high)));
-            piece.extend(one.piece.into_iter().map(|piece| piece.moved(PPoint::new(pad.x, top))));
+            // What stands in an option runs against the option's ground.
+            piece.extend(one.piece.into_iter().map(|piece| PPiece { end: true, ..piece.moved(PPoint::new(pad.x, top)) }));
             top += one.high + gap / 2.0;
         }
         PUnit { inner, ..PUnit::of(top - gap / 2.0 + pad.y, piece, Some(PGround::Row)) }
@@ -59,6 +60,8 @@ impl PLayer<'_> {
             side: PThird::Middle,
             on: one.go == self.base(),
             faint: false,
+            // Straight in the compartment, which is lit from its start.
+            end: true,
         });
         PUnit::of(high, piece.collect(), None)
     }

@@ -87,13 +87,19 @@ pub fn inside(mark: &[PMark]) -> usize {
 /// Paint every mark, the first the lowest.
 pub fn play(mark: &[PMark], face: &Type, album: &Album, window: &mut Window, cx: &mut App) {
     let mut next = 0;
+    // The share of its radius each corner of a fill takes (`PMark::Corner`).
+    let mut share = [1.0f32; 4];
     while let Some(now) = mark.get(next) {
         next += 1;
+        let held = share;
+        let round = move |radius: f32| Corners { top_left: px(radius * held[0]), top_right: px(radius * held[1]), bottom_right: px(radius * held[2]), bottom_left: px(radius * held[3]) };
         match now {
-            PMark::Fill { rect, radius, color } => window.paint_quad(quad(bound(rect), px(*radius), tint(color), px(0.), transparent_black(), Default::default())),
+            PMark::Corner(new) => share = *new,
+            PMark::Ring { rect, radius, wide, color } => window.paint_quad(quad(bound(rect), round(*radius), transparent_black(), px(*wide), tint(color), Default::default())),
+            PMark::Fill { rect, radius, color } => window.paint_quad(quad(bound(rect), round(*radius), tint(color), px(0.), transparent_black(), Default::default())),
             PMark::Blend { rect, radius, from, to, turn, stop } => {
                 let ground = linear_gradient(*turn, linear_color_stop(tint(from), stop[0]), linear_color_stop(tint(to), stop[1]));
-                window.paint_quad(quad(bound(rect), px(*radius), ground, px(0.), transparent_black(), Default::default()));
+                window.paint_quad(quad(bound(rect), round(*radius), ground, px(0.), transparent_black(), Default::default()));
             }
             PMark::Glass { rect, radius, glass } => {
                 let style = BackdropStyle { blur_radius: glass.blur, saturation: glass.saturation, tint: tint(&glass.tint), tint_amount: glass.share, lens: glass.lens, edge: tint(&glass.edge), edge_strength: glass.rim };

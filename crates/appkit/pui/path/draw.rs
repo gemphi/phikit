@@ -1,117 +1,35 @@
-//! Drawing a screen as it was laid: the box's grounds, then the parts on
-//! them. Every ground wears the kit's one light (`core/light.rs`): the
-//! rim from the left, what is set into it from the right, so each step
-//! in runs against the last and nothing piles up. A person who chose the
-//! filled surface has a row's ground as one soft fill instead.
+//! Drawing the parts of a screen on the grounds they were laid on
+//! (`ground.rs`). A part with a ground of its own is lit against what
+//! holds it (the user, 6 December 2026: "alternate the bgs of all
+//! children"): `PPiece::end` says from which side.
 
-use super::lay::{PGround, RIM};
+use super::ground::{INNER, LINE};
 use super::part::{PKind, PPiece, high, wide};
 use super::table::PThird;
 use crate::pui::core::light::label;
 use crate::pui::core::{PColor, PFit, PLight, PPaint, PPoint, PRect};
 
-/// The theme's tokens: the one blue and the ink on it, what a field and
-/// a small button stand on, the blue of words that are pressed, and a
-/// row's fill where the surface is filled.
+/// The theme's tokens: the one blue and the ink on it, what a field
+/// stands on, and the blue of words that are pressed.
 pub const BLUE: &str = "path.blue";
 pub const ON_BLUE: &str = "path.blue.ink";
 pub const SOFT: &str = "path.soft";
 pub const LINK: &str = "path.link";
-pub const FILL: &str = "path.fill";
 pub const INK: &str = "text.ink";
 pub const DIM: &str = "text.dim";
-/// What the box itself stands on under its light: the window's own
-/// ground, so its light reads against the ground and not against the
-/// screen's light; and the faint shade a compartment is set in with.
-pub const BASE: &str = "window.fill";
-pub const SET: &str = "path.part";
-/// How round the box, what is set into it, a row and a field are; how
-/// far apart the flutes of its short walls stand; how much of a part
-/// shows that is shaded out; and how large an icon is.
-pub const ROUND: &str = "path.round";
-pub const INNER: &str = "path.round.part";
-pub const LINE: &str = "path.round.row";
+/// How wide a radio's ring is.
+pub const RING: &str = "path.ring";
+/// The share of its radius the bottom left corner of an account's or a
+/// profile's mark takes: none, a beak, straight down its left and into
+/// a point, as a chat's bubble has (the user, 6 December 2026).
+pub const BEAK: &str = "path.beak";
+/// How round a field is; how much of a part shows that is shaded out;
+/// and how large an icon is.
 pub const FIELD: &str = "path.round.field";
-pub const FLUTE: &str = "path.flute";
 pub const FAINT: &str = "path.faint";
 pub const ICON: &str = "icon.size";
 /// The icon of the way back.
 pub const BACK: &str = "chevron-left";
-
-/// The soft ridges of the box's short walls: a row of short lit strokes
-/// along two facing edges of its rim, the top and the foot where it
-/// stands, the sides where it lies.
-fn flute(paint: &mut dyn PPaint, tray: PRect, side: bool) {
-    let (pitch, rim, round) = (paint.size(FLUTE), paint.size(RIM), paint.size(ROUND));
-    if pitch <= 0.0 {
-        return;
-    }
-    let (long, thick) = (rim * 0.6, pitch / 5.0);
-    let run = match side {
-        true => tray.size.height,
-        false => tray.size.width,
-    };
-    let count = ((run - round * 2.0) / pitch).max(0.0) as usize;
-    for index in 0..count {
-        let at = round + (index as f32 + 0.5) * pitch;
-        let pair = match side {
-            true => [PRect::new(tray.origin.x + rim * 0.2, tray.origin.y + at, long, thick), PRect::new(tray.origin.x + tray.size.width - rim * 0.2 - long, tray.origin.y + at, long, thick)],
-            false => [PRect::new(tray.origin.x + at, tray.origin.y + rim * 0.2, thick, long), PRect::new(tray.origin.x + at, tray.origin.y + tray.size.height - rim * 0.2 - long, thick, long)],
-        };
-        pair.into_iter().for_each(|stroke| label(paint, stroke, thick / 2.0, PLight::Strong, false, ""));
-    }
-}
-
-/// One ground of the box. `filled` has a row's ground one soft fill.
-///
-/// A child's ground always runs opposite its parent's (the user, 6
-/// December 2026: "the child should always be opposing the bg of the
-/// parent"). The screen is lit from the left, so the box's rim is lit
-/// from the right, its compartments from the left, a row in them from
-/// the right, and what stands in a row (an option, an icon) from the
-/// left again.
-pub fn ground(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, filled: bool) {
-    let (round, inner, line) = (paint.size(ROUND), paint.size(INNER), paint.size(LINE));
-    match (kind, filled) {
-        (PGround::Tray, _) => {
-            let base = paint.color(BASE);
-            paint.round(rect, round, base);
-            label(paint, rect, round, PLight::Rest, true, "");
-            flute(paint, rect, side);
-        }
-        // The lid's two grounds face each other, light only: the panel's
-        // from its foot up, the foot's from its top down.
-        (PGround::Panel, _) => lit(paint, rect, inner, UP),
-        (PGround::Foot, _) => lit(paint, rect, inner, DOWN),
-        (PGround::Thin | PGround::Double, _) => {
-            let set = paint.color(SET);
-            paint.round(rect, inner, set);
-            label(paint, rect, inner, PLight::Soft, false, "");
-        }
-        (PGround::Ridge, _) => label(paint, rect, rect.size.width.min(rect.size.height) / 2.0, PLight::Strong, false, ""),
-        (PGround::Row | PGround::Item | PGround::Card | PGround::Here | PGround::Within, true) => {
-            let fill = paint.color(FILL);
-            paint.round(rect, line, fill);
-        }
-        (PGround::Row | PGround::Item | PGround::Card, false) => label(paint, rect, line, PLight::Rest, true, ""),
-        (PGround::Here, false) => label(paint, rect, line, PLight::Strong, true, ""),
-        // An option runs against the question's ground it stands in.
-        (PGround::Within, false) => label(paint, rect, line, PLight::Rest, false, ""),
-    }
-}
-
-/// Where a light fades to, as `PPaint::blend` turns: up from the foot,
-/// down from the top.
-const UP: f32 = 0.0;
-const DOWN: f32 = 180.0;
-
-/// A ground that is light only, the strongest at one edge and gone before
-/// the other, along that turn.
-fn lit(paint: &mut dyn PPaint, rect: PRect, radius: f32, turn: f32) {
-    if let Some(shade) = PLight::Strong.shade(paint.theme()) {
-        paint.blend(rect, radius, shade, PColor { a: 0.0, ..shade }, turn);
-    }
-}
 
 /// A colour shown only so far: a part that is shaded out.
 fn shaded(paint: &dyn PPaint, color: PColor, faint: bool) -> PColor {
@@ -156,8 +74,9 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             paint.round(rect, half, blue);
             centred(paint, piece, on_blue);
         }
+        // A small button is a ground of its own, against what holds it.
         PKind::Small => {
-            paint.round(rect, half, soft);
+            label(paint, rect, half, PLight::Strong, piece.end, "");
             centred(paint, piece, link);
         }
         PKind::Quiet => centred(paint, piece, link),
@@ -166,7 +85,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Nav => {
             match piece.on {
                 true => paint.round(rect, half, blue),
-                false => label(paint, rect, half, PLight::Strong, false, ""),
+                false => label(paint, rect, half, PLight::Strong, piece.end, ""),
             }
             let word = match piece.on {
                 true => on_blue,
@@ -177,7 +96,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         // Where a picture or a reel shows: a ground, never a fill.
         PKind::Media | PKind::Reel => {
             let round = paint.size(LINE);
-            label(paint, rect, round, PLight::Strong, false, "");
+            label(paint, rect, round, PLight::Strong, piece.end, "");
             centred(paint, piece, dim);
         }
         PKind::Say => words(paint, &PPiece { side: PThird::Start, ..piece.clone() }, rect, ink),
@@ -187,19 +106,27 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         // at has its number filled blue.
         PKind::Back => {
             let icon = paint.size(ICON);
-            label(paint, rect, half, PLight::Strong, false, "");
+            label(paint, rect, half, PLight::Strong, piece.end, "");
             paint.icon(BACK, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), link);
         }
-        PKind::Picture | PKind::Photo => {
+        PKind::Picture | PKind::Photo | PKind::Mark => {
             let word = match piece.on {
                 true => on_blue,
                 false => shaded(paint, link, piece.faint),
             };
+            // An account's or a profile's mark has a beak at its bottom
+            // left, as a chat's bubble has; a step's number is round.
+            let beak = match piece.kind {
+                PKind::Mark => 1.0,
+                _ => paint.theme().size(BEAK).unwrap_or(1.0),
+            };
+            paint.corner([1.0, 1.0, 1.0, beak]);
             match (piece.on, piece.faint) {
                 (true, _) => paint.round(rect, half, blue),
-                (false, true) => label(paint, rect, half, PLight::Soft, false, ""),
-                (false, false) => label(paint, rect, half, PLight::Strong, false, ""),
+                (false, true) => label(paint, rect, half, PLight::Soft, piece.end, ""),
+                (false, false) => label(paint, rect, half, PLight::Strong, piece.end, ""),
             }
+            paint.corner([1.0; 4]);
             let icon = paint.size(ICON).min(rect.size.width * 0.6);
             // Its letter, or where it has no words the icon its key names.
             match piece.line.is_empty() && !piece.key.is_empty() {
@@ -210,10 +137,13 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Radio => {
             let side = rect.size.height;
             let mark = PRect::new(rect.origin.x, rect.origin.y, side, side);
-            paint.round(mark, side / 2.0, soft);
+            // A ring in the one blue, never a fill and never another
+            // colour (the user, 6 December 2026: "just the border ... you
+            // can't bring too many colours to the mix"); the one picked
+            // has its dot.
+            let wide = paint.size(RING);
+            paint.ring(mark, side / 2.0, wide, blue);
             if piece.on {
-                paint.round(mark, side / 2.0, blue);
-                paint.round(mark.inset(side * 0.1), side * 0.4, soft);
                 paint.round(mark.inset(side * 0.28), side * 0.22, blue);
             }
             let gap = paint.size(super::part::GAP);

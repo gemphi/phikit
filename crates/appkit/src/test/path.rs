@@ -11,7 +11,7 @@ use std::rc::Rc;
 use crate::pui::core::*;
 use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PScreens};
 use crate::pui::window::{PDeed, PStep, PWish};
-use crate::theme::PLook;
+use crate::theme::{PLook, PTheme};
 
 const LOOK: &str = "size\ttext.line\t20\nsize\ttext.advance\t8\nsize\thead.line\t30\nsize\ticon.size\t16\nsize\tpath.column\t390\nsize\tpath.pad\t10\nsize\tpath.rim\t12\nsize\tpath.ridge\t8\nsize\tpath.gap\t12\nsize\tpath.row\t44\nsize\tpath.button\t48\nsize\tpath.field\t48\nsize\tpath.back\t40\nsize\tpath.picture\t44\nsize\tpath.small\t34\nsize\tpath.radio\t22\nsize\tpath.box.width\t1120\nsize\tpath.box.height\t680\nsize\tpath.step.width\t460\nsize\tpath.lid\t2\nword\tpath.step\tStep {n} of {of}\n";
 const SCREEN: &str = "# a comment\nwelcome\tbrand\tmiddle\tlogo\tphiogy\t-\nwelcome\tfoot\tmiddle\tbutton\tJoin\tsignin\nsignin\ttop\tstart\tback\t-\tback\nsignin\ttop\tmiddle\tstep\tjoin\t-\nsignin\task\tmiddle\theading\tYour email?\t-\nsignin\tfield\tmiddle\tfield\tEmail\t-\nsignin\tspace\tmiddle\tspace\t-\t-\nsignin\tfoot\tmiddle\tbutton\tSend\tcode\ncode\ttop\tstart\tback\t-\tback\ncode\ttop\tmiddle\tstep\tjoin\t-\ncode\tfoot\tmiddle\tbutton\tContinue\thome\nhome\ttop\tstart\ttitle\tRooms\t-\nhome\trooms\tmiddle\tlist:room\t-\t-\nrow:room\titem\tstart\tname\t{name}\t-\nrow:room\titem\tend\tsmall\tJoin\troom\nhome@desktop\ttop\tstart\ttitle\tRooms at a desk\t-\npick\task\tmiddle\theading\tWhich?\t-\npick\task\tmiddle\tlist:room\t-\t-\n";
@@ -147,4 +147,41 @@ fn a_press_goes_where_the_table_says_once_the_app_lets_it() {
     assert_eq!(slow.asked.borrow().last(), Some(&("signin".to_string(), "code".to_string(), "me@x".to_string())), "and is told what was typed");
     assert!(press(&mut path, PKind::Back));
     assert_eq!(wish.borrow_mut().split_off(0), [PDeed::Back], "back is the way back");
+}
+
+#[test]
+fn a_mark_has_a_beak_a_block_less_of_a_corner_and_a_radio_is_a_ring_in_the_one_blue() {
+    let look = PLook::read(&format!("{LOOK}color\tshade.light\t#ffffff\nsize\tshade.share\t0.5\nsize\tshade.rest\t0.5\nsize\tshade.soft\t0.5\nsize\tshade.strong\t1\nsize\tpath.ring\t2\ncolor\tpath.blue\t#0000ff\nsize\tpath.corner\t0.5\nsize\tpath.beak\t0\n"));
+    let table = PScreens::read("who\ttop\tstart\ttitle\tWho\t-\nwho\tkin\tmiddle\tlist:kin\t-\t-\nrow:kin\titem\tstart\tpicture\t{name}\t-\nrow:kin\titem\tstart\tradio\t{name}\t-\n", "kin\tAda\t-\t-\nkin\tBo\t-\t-\n");
+    let mut path = PPath::new("screen", "who", Rc::new(table), Rc::new(PPlain), PWish::default());
+    path.set_frame(PHONE);
+    let mut sheet = PSheet::new(&look);
+    path.draw(&mut sheet, PPoint::default());
+    // What is filled round straight after a corner is said, by the
+    // bottom left corner's share: how large it is.
+    let after = |share: f32| {
+        let said = sheet.mark.windows(2).filter(|pair| pair[0] == PMark::Corner([1.0, 1.0, 1.0, share]));
+        said.filter_map(|pair| match &pair[1] {
+            PMark::Blend { rect, .. } | PMark::Fill { rect, .. } => Some(rect.size),
+            _ => None,
+        })
+        .collect::<Vec<_>>()
+    };
+    assert_eq!(after(0.0), [PSize { width: 44.0, height: 44.0 }; 2], "each account's mark has a beak at its bottom left");
+    let block = after(0.5);
+    assert!(block.len() >= 3 && block.iter().all(|size| size.width > 300.0), "every block's ground has less of a corner there: {block:?}");
+    let (less, whole) = (sheet.mark.iter().filter(|mark| matches!(mark, PMark::Corner(share) if share[3] < 1.0)).count(), sheet.mark.iter().filter(|mark| **mark == PMark::Corner([1.0; 4])).count());
+    assert_eq!(less, whole, "and every corner is given back whole");
+    // A radio is a ring in the one blue, nothing filled; the one picked
+    // has its dot, in the same blue.
+    let blue = look.color("path.blue");
+    let ring = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Ring { rect, wide, color, .. } if rect.size.width == 22.0 && *wide == 2.0 && Some(*color) == blue)).count();
+    let dot = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Fill { rect, color, .. } if rect.size.width < 22.0 && rect.size.width == rect.size.height && Some(*color) == blue)).count();
+    assert_eq!((ring, dot), (2, 1));
+    // A mark in a list's line is lit against the line: from its start.
+    let lit = sheet.mark.iter().find_map(|mark| match mark {
+        PMark::Blend { rect, from, to, .. } if rect.size.width == 44.0 => Some((from.a > 0.0, to.a > 0.0)),
+        _ => None,
+    });
+    assert_eq!(lit, Some((true, false)));
 }

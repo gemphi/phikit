@@ -82,7 +82,9 @@ pub fn ground(paint: &mut dyn PPaint, rect: PRect) {
 /// own alpha where it names none), fading to nothing along its turn. A
 /// look without the colour lays none.
 fn glow(paint: &mut dyn PPaint, rect: PRect, name: &str) {
-    if let Some(color) = paint.theme().color(name) {
+    // A clear colour is no glow: a theme names its glows clear, and a look
+    // gives one its colour.
+    if let Some(color) = paint.theme().color(name).filter(|color| color.a > 0.0) {
         let share = paint.theme().size(&format!("{name}.share")).unwrap_or(color.a);
         let turn = paint.theme().size(&format!("{name}.turn")).unwrap_or(135.0);
         paint.blend(rect, 0.0, PColor { a: share, ..color }, PColor { a: 0.0, ..color }, turn);

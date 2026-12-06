@@ -168,6 +168,20 @@ pub trait PPaint {
         self.fill(rect, color);
     }
 
+    /// From here on, each corner of what is filled round takes that share
+    /// of its radius: the top left, the top right, the bottom right, the
+    /// bottom left. All ones is every corner whole, as it is until this
+    /// is said; nothing is a square corner, a mark's beak (the user, 6
+    /// December 2026: "like a bird beak ... to give the chat message
+    /// icon"). It holds inside the clip it is said in. A painter with one
+    /// radius to a fill forgets it.
+    fn corner(&mut self, _share: [f32; 4]) {}
+
+    /// The outline of a rounded rectangle, that wide, inside its edge,
+    /// with nothing filled: a radio's ring. A painter that only fills
+    /// draws none.
+    fn ring(&mut self, _rect: PRect, _radius: f32, _wide: f32, _color: PColor) {}
+
     /// Fill a rounded rectangle with one colour that turns into another
     /// across it. `turn` says where the second lies from the first, in
     /// degrees: 0 is over it, 90 to its right. A painter with one colour

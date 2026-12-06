@@ -25,7 +25,7 @@ impl PLayer<'_> {
     /// One line of words standing alone, from `at`.
     fn words(&self, kind: PKind, text: &str, at: PPoint, on: bool, faint: bool) -> PPiece {
         let rect = PRect::new(at.x, at.y, wide(self.paint, kind, text), high(self.paint, kind));
-        PPiece { kind, rect, line: vec![text.to_string()], go: String::new(), key: String::new(), side: PThird::Start, on, faint }
+        PPiece { kind, rect, line: vec![text.to_string()], go: String::new(), key: String::new(), side: PThird::Start, on, faint, end: false }
     }
 
     /// The flow's list in a room: what the flow is called, in a block of
@@ -55,7 +55,7 @@ impl PLayer<'_> {
             // A step done shows its tick, with no number: a picture with no
             // words is the icon its key names.
             let number = Some((index + 1).to_string()).filter(|_| !done).into_iter().collect();
-            laid.piece.push(PPiece { kind: PKind::Picture, rect: mark, line: number, go: String::new(), key, side: PThird::Middle, on: here, faint: !here && !done });
+            laid.piece.push(PPiece { kind: PKind::Mark, rect: mark, line: number, go: String::new(), key, side: PThird::Middle, on: here, faint: !here && !done, end: true });
             let name = self.words(PKind::Name, &step.name, PPoint::new(mark.origin.x + dot + gap, line.center().y - high(self.paint, PKind::Name) / 2.0), here || done, !here && !done);
             laid.piece.push(name);
             top += line.size.height + gap / 2.0;

@@ -93,7 +93,7 @@ fn put(item: &[&PItem], sized: Vec<(PSize, Vec<String>)>, room: PRect, down: boo
             true => size.height,
             false => size.width,
         };
-        out.push(PPiece { kind: item.kind, rect, line, go: item.go.clone(), key: item.key.clone(), side, on: item.on, faint: false });
+        out.push(PPiece { kind: item.kind, rect, line, go: item.go.clone(), key: item.key.clone(), side, on: item.on, faint: false, end: false });
     }
 }
 

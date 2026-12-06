@@ -35,6 +35,10 @@ size	section.bare	0
 size	window.glass	0
 # A look that lays one sweep of colours under the whole window (data/look.tsv, jingle) turns this on.
 size	window.sweep	0
+# The one-shade glows a look lays over its ground (appkit's
+# `window.glow` and `window.glow2`): none in the theme itself, clear.
+color	window.glow	#00000000
+color	window.glow2	#00000000
 size	glass.blur	0
 size	window.width	1040
 size	window.height	720
@@ -406,3 +410,12 @@ color	path.fill	#ffffff99
 # The faint shade a compartment of the box is set into its rim with,
 # under its own light.
 color	path.part	#d6e4ff73
+# How wide a radio's ring is: a radio is a ring in the one blue, never a
+# fill and never another colour (the user, 6 December 2026); the one
+# picked has its dot.
+size	path.ring	2
+# The share of its radius a bottom left corner keeps: a block's ground
+# less than its other corners; an account's or a profile's mark none, a
+# beak, as a chat's bubble has (the user, 6 December 2026).
+size	path.corner	0.35
+size	path.beak	0

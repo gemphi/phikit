@@ -40,6 +40,9 @@ pub enum PKind {
     Small,
     Picture,
     Photo,
+    /// A step's number in a flow's list, or its check once it is done:
+    /// round, where an account's picture has a beak.
+    Mark,
     Shot,
     Qr,
     Name,
@@ -117,6 +120,10 @@ pub struct PPiece {
     pub on: bool,
     /// Whether it is shaded out: a step still to come.
     pub faint: bool,
+    /// Whether its own ground is lit from its end: against what holds it,
+    /// which is lit from its start. A part in a row, which is lit from
+    /// its end, is lit from its start.
+    pub end: bool,
 }
 
 impl PPiece {
@@ -168,7 +175,7 @@ pub fn size(paint: &dyn PPaint, kind: PKind, text: &str, most: f32) -> (PSize, V
     let (gap, square) = (paint.size(GAP), |token: &str| PSize { width: paint.size(token), height: paint.size(token) });
     let size = match kind {
         PKind::Back => square(BACK),
-        PKind::Picture => square(PICTURE),
+        PKind::Picture | PKind::Mark => square(PICTURE),
         PKind::Photo => square(PHOTO),
         PKind::Qr => square(QR),
         PKind::Button => PSize { width: most, height: paint.size(BUTTON) },
