@@ -1,0 +1,170 @@
+//! The parts a screen is made of, and how large each is: the few things
+//! the one renderer knows. It knows parts, never screens.
+
+use super::table::PThird;
+use crate::pui::core::{PPaint, PRect, PSize};
+
+/// The theme's tokens for the sizes of the parts.
+pub const GAP: &str = "path.gap";
+pub const ROW: &str = "path.row";
+pub const BUTTON: &str = "path.button";
+pub const FIELD: &str = "path.field";
+pub const BACK: &str = "path.back";
+pub const PICTURE: &str = "path.picture";
+pub const PHOTO: &str = "path.photo";
+pub const RADIO: &str = "path.radio";
+pub const SMALL: &str = "path.small";
+pub const SHOT: &str = "path.shot";
+pub const QR: &str = "path.qr";
+pub const LINE: &str = "text.line";
+pub const HEAD: &str = "head.line";
+
+/// What a part is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PKind {
+    Back,
+    Title,
+    Logo,
+    Step,
+    Heading,
+    Text,
+    Note,
+    Field,
+    Button,
+    Quiet,
+    Small,
+    Picture,
+    Photo,
+    Shot,
+    Qr,
+    Name,
+    Radio,
+}
+
+impl PKind {
+    /// The part a table names; nothing for a word that is none.
+    pub fn named(word: &str) -> Option<PKind> {
+        Some(match word {
+            "back" => PKind::Back,
+            "title" => PKind::Title,
+            "logo" => PKind::Logo,
+            "step" => PKind::Step,
+            "heading" => PKind::Heading,
+            "text" => PKind::Text,
+            "note" => PKind::Note,
+            "field" => PKind::Field,
+            "button" => PKind::Button,
+            "quiet" => PKind::Quiet,
+            "small" => PKind::Small,
+            "picture" => PKind::Picture,
+            "photo" => PKind::Photo,
+            "shot" => PKind::Shot,
+            "qr" => PKind::Qr,
+            "name" => PKind::Name,
+            "radio" => PKind::Radio,
+            _ => return None,
+        })
+    }
+
+    /// Whether it is set in the heading's size.
+    pub fn large(self) -> bool {
+        matches!(self, PKind::Heading | PKind::Logo)
+    }
+
+    /// Whether it takes all the width it is given: a button, a field.
+    pub fn wide(self) -> bool {
+        matches!(self, PKind::Button | PKind::Field)
+    }
+
+    /// Whether it is words that run on to another line where one is full.
+    pub fn runs(self) -> bool {
+        matches!(self, PKind::Heading | PKind::Text | PKind::Note)
+    }
+}
+
+/// One part as it is laid: what it is, where it stands, its words a line
+/// each, where a press on it goes, and what it is called among its
+/// screen's parts (a field's row, a radio's record).
+#[derive(Debug, Clone, PartialEq)]
+pub struct PPiece {
+    pub kind: PKind,
+    pub rect: PRect,
+    pub line: Vec<String>,
+    pub go: String,
+    pub key: String,
+    /// Which side its words stand at.
+    pub side: PThird,
+    /// Whether it is the one picked, of a list's radios; the step a
+    /// person is at or has done, of a flow's.
+    pub on: bool,
+    /// Whether it is shaded out: a step still to come.
+    pub faint: bool,
+}
+
+impl PPiece {
+    /// The same part moved by that much.
+    pub fn moved(mut self, by: crate::pui::core::PPoint) -> PPiece {
+        self.rect = self.rect.moved(by);
+        self
+    }
+}
+
+/// How wide a line of a part's words is set.
+pub fn wide(paint: &dyn PPaint, kind: PKind, text: &str) -> f32 {
+    match kind.large() {
+        true => paint.measure_head(text),
+        false => paint.measure(text),
+    }
+}
+
+/// How high a line of a part's words is.
+pub fn high(paint: &dyn PPaint, kind: PKind) -> f32 {
+    let line = paint.size(LINE);
+    match kind.large() {
+        true => paint.theme().size(HEAD).unwrap_or(line * 1.6),
+        false => line,
+    }
+}
+
+/// A part's words, a line each: all on one line where they fit the
+/// width or the part does not run on, else a word at a time.
+pub fn wrap(paint: &dyn PPaint, kind: PKind, text: &str, most: f32) -> Vec<String> {
+    if !kind.runs() || wide(paint, kind, text) <= most {
+        return vec![text.to_string()];
+    }
+    let mut out: Vec<String> = Vec::new();
+    for word in text.split_whitespace() {
+        let longer = out.last().map(|line| format!("{line} {word}")).filter(|line| wide(paint, kind, line) <= most);
+        match (longer, out.last_mut()) {
+            (Some(line), Some(last)) => *last = line,
+            _ => out.push(word.to_string()),
+        }
+    }
+    out
+}
+
+/// How large a part is, given the width its place has, and its words.
+pub fn size(paint: &dyn PPaint, kind: PKind, text: &str, most: f32) -> (PSize, Vec<String>) {
+    let line = wrap(paint, kind, text, most);
+    let (text_wide, text_high) = (line.iter().map(|line| wide(paint, kind, line)).fold(0.0, f32::max), high(paint, kind) * line.len() as f32);
+    let (gap, square) = (paint.size(GAP), |token: &str| PSize { width: paint.size(token), height: paint.size(token) });
+    let size = match kind {
+        PKind::Back => square(BACK),
+        PKind::Picture => square(PICTURE),
+        PKind::Photo => square(PHOTO),
+        PKind::Qr => square(QR),
+        PKind::Button => PSize { width: most, height: paint.size(BUTTON) },
+        PKind::Field => PSize { width: most, height: paint.size(FIELD) },
+        PKind::Small => PSize { width: text_wide + paint.size(SMALL), height: paint.size(SMALL) },
+        PKind::Quiet => PSize { width: text_wide + gap * 2.0, height: text_high + gap * 1.5 },
+        PKind::Radio => PSize { width: paint.size(RADIO) + gap + text_wide, height: paint.size(RADIO).max(text_high) },
+        // A picture of a screen: as high as the theme says, as wide as it is then.
+        PKind::Shot => {
+            let tall = paint.size(SHOT);
+            let natural = paint.natural(text).unwrap_or(PSize { width: tall * 0.46, height: tall });
+            PSize { width: tall * natural.width / natural.height.max(1.0), height: tall }
+        }
+        _ => PSize { width: text_wide, height: text_high },
+    };
+    (size, line)
+}

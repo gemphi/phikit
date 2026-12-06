@@ -346,3 +346,55 @@ size	activity.rim	1
 # large one is, and the ring that marks the one chosen.
 size	swatch.size	32
 size	swatch.ring	3
+# The path's screens (appkit pui/path.rs, data/screen.tsv): how wide the
+# phone's column is, how far the lunch box stands from the screen's edges
+# (pad), how wide its rim is and how thick the ridge between its two
+# compartments; the room between parts and the least a row is high; how
+# high a button and a field are; how large the way back, a picture, a
+# photo, a radio's mark, a small button, a screen's picture and a QR
+# code are; at a desk, how wide a page is at the most, how far a card's
+# parts stand from its edges and its halves from each other, how large
+# the open box is at the most and how wide a step's own rows are; how
+# round the box, what is set into it, a row and a field are; how far
+# apart the flutes of its short walls stand; and how much of a step
+# still to come shows.
+size	path.column	390
+size	path.pad	10
+size	path.rim	12
+size	path.ridge	8
+size	path.gap	12
+size	path.row	44
+size	path.button	48
+size	path.field	48
+size	path.back	40
+size	path.picture	44
+size	path.photo	104
+size	path.radio	22
+size	path.small	34
+size	path.shot	420
+size	path.qr	200
+size	path.page	1240
+size	path.card.pad	56
+size	path.card.gap	48
+size	path.box.width	1120
+size	path.box.height	680
+size	path.step.width	460
+size	path.round	42
+size	path.round.part	32
+size	path.round.row	22
+size	path.round.field	14
+size	path.flute	16
+size	path.faint	0.38
+# The lid, the box shut: its panel is twice as high as the foot under it
+# (the user, 6 December 2026: two to one, not halves).
+size	path.lid	2
+# Which step of how many a screen of a flow is.
+word	path.step	Step {n} of {of}
+# The one blue and the ink on it; what a field and a small button stand
+# on; the blue of words that are pressed; and a row's ground where the
+# person chose the filled surface. A look says its own (data/look.tsv).
+color	path.blue	#2f6bff
+color	path.blue.ink	#ffffff
+color	path.soft	#ffffff
+color	path.link	#2f6bff
+color	path.fill	#ffffff99

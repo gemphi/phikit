@@ -292,12 +292,22 @@ pub fn run(word: &[String]) {
         let state = appkit::screen::phone::meanwhile(move || told.recv().unwrap_or_default());
         crate::part::standing::shelve(app.desk(), &state)
     };
+    // Everybody begins on the path (part/way.rs, the user, 6 December 2026: a full screen with a way back, never an
+    // overlay): a guest at its welcome, one the house has not let in where they wait, anyone else at their rooms.
+    // A window that keeps nothing (`--forget`, a picture) begins on none; `--screen` shows any screen of it.
+    use crate::part::way::{HOME, WAITING, WELCOME, Way};
+    let begin = match (kept && guest, out, kept) {
+        (true, ..) => Some(Way::step(WELCOME)),
+        (false, true, _) => Some(Way::step(WAITING)),
+        (false, false, true) => Some(Way::step(HOME)),
+        (false, false, false) => None,
+    };
     let welcome = match (kept && guest, out) {
-        (true, _) => Some(PDeed::Open(crate::part::signin::SIGNIN.to_string())),
-        (false, true) => Some(PDeed::Open(crate::part::standing::STANDING.to_string())),
+        (true, _) | (false, true) => None,
         (false, false) => (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())).or(told),
     };
-    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(welcome);
+    let screen = given(word, "--screen").into_iter().map(|screen| Way::step(&screen));
+    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(begin).chain(welcome).chain(screen);
     deed.for_each(|deed| _ = stage.window.apply(&deed));
     // A tool is told to the viewer as a word: the stage does what was
     // wished for after an event, and what that wished for after another.

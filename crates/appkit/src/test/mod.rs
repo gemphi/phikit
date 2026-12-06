@@ -7,6 +7,7 @@ mod control;
 mod core;
 mod form;
 mod layout;
+mod path;
 mod screen;
 mod service;
 mod theme;

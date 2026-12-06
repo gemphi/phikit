@@ -42,3 +42,6 @@ crash	Closed by itself	check
 # Signed in is not in: one the house has not let in meets where they stand, and types the invitation code mailed to them
 # (part/standing.rs). It covers the window and only coming in or signing out puts it away.
 standing	By invitation	user	whole	bare	must
+# The path (part/way.rs, appkit pui/path.rs): Phiogy's own screens, each all of the window with its own way back in its
+# top row. A `bare` page has no head of appkit's; `must` has its lowest screen one a person cannot go back from.
+screen	Phiogy	phiogy	page	bare	must

@@ -1,0 +1,29 @@
+# The records the path's lists and flows show (data/screen.tsv): a
+# record's kind, its name, a note, and where a press on it goes. A flow
+# is a kind whose records are its steps, in order (`join`); the kind
+# `flow` names each flow, by what its list of steps is headed with.
+# Rooms are the app's own where it has them (part/way.rs): the ones here
+# stand in until it does.
+room	Lobby	Everyone, all day	-
+room	Show and tell	Bring something you made	-
+room	Music	Listening together	-
+room	Help	Ask anything	-
+setting	Layout	-	layout
+setting	Surface	-	surface
+setting	Edit profile	-	profile
+setting	Notifications	-	profile
+setting	Sign out	-	welcome
+layout	Mobile	One column, like a phone	mode:mobile
+layout	Spatial	Windows in a room: the screen, the path, the steps	mode:spatial
+layout	Desktop	Spread across the window; sign-in in the open box	mode:desktop
+surface	Gradient	Lit from one side, gone by 64%	surface:gradient
+surface	Filled	One soft fill, no light (Mobile and Desktop; Spatial is always gradient)	surface:filled
+flow	Join Phiogy	-	join
+join	How you sign in	1	signin
+receive	Username	Your username	-
+receive	Email	Your email	-
+receive	Handle	Your handle	-
+join	Code	2	code
+join	Your name	3	name
+join	Username	4	username
+join	Invitation	5	invite

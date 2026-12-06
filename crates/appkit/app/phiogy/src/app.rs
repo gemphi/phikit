@@ -115,11 +115,16 @@ impl Phiogy {
         // A phone with no look kept opens in the web's (`phone.look`),
         // and with no Appearance kept in Phiogy's blue (`phone.prefer`).
         let phone = cfg!(any(target_os = "android", target_os = "ios"));
+        // One look for now (`look.only`): what a person kept before, and what a phone would open in, are passed over, and
+        // no Appearance of their own is laid on it (the user, 6 December 2026: one plain theme everywhere).
+        let only = own.get("look.only").to_string();
         let first = |name: &str| {
             let kept = choice.get(name);
-            match (kept.is_empty(), phone) {
-                (true, true) => own.get(&format!("phone.{name}")).to_string(),
-                _ => kept,
+            match (only.is_empty(), name == "look", kept.is_empty(), phone) {
+                (false, true, ..) => only.clone(),
+                (false, false, ..) => String::new(),
+                (true, _, true, true) => own.get(&format!("phone.{name}")).to_string(),
+                (true, ..) => kept,
             }
         };
         crate::part::dressed(&shade, &first("look"));
@@ -238,6 +243,7 @@ impl PApp for Phiogy {
             crate::part::signin::SIGNIN => Some(Box::new(crate::part::Gate::new(desk))),
             crate::part::crash::CRASH => Some(Box::new(crate::part::Crashed::new(desk))),
             crate::part::standing::STANDING => Some(Box::new(crate::part::Standing::new(desk))),
+            crate::part::way::PATH => Some(Box::new(crate::part::Way::view(desk))),
             crate::part::publish::CLUB | crate::part::publish::PFT => Some(Box::new(crate::part::Publishing::new(part, desk))),
             "guide" => Some(Box::new(Guide::new(desk))),
             "shop" => Some(Box::new(Shopping::new(desk))),

@@ -40,6 +40,7 @@ pub mod publish;
 pub mod signin;
 pub mod standing;
 mod wait;
+pub mod way;
 pub mod venue;
 pub mod work;
 pub mod crash;
@@ -72,6 +73,7 @@ pub use venue::Venue;
 pub use work::Working;
 pub use crash::Crashed;
 pub use standing::Standing;
+pub use way::Way;
 pub use viewer::Viewer;
 pub use voice::Voice;
 

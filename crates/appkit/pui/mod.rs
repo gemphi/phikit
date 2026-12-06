@@ -9,6 +9,7 @@ pub mod control;
 pub mod core;
 pub mod form;
 pub mod layout;
+pub mod path;
 pub mod state;
 pub mod view;
 pub mod widget;

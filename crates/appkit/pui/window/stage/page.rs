@@ -54,7 +54,14 @@ impl PStage {
             true => PShape::Whole,
             false => PShape::Page,
         };
-        let panel = step.as_ref().map(|_| PPanel::of(under, shape(lying), trail.wide() && !lying, lying, theme.as_ref()).paged(lying).lower(top));
+        // A page whose table says `bare` is a screen of its own (`pui/path.rs`): all of the window under what the
+        // system keeps, the caption's room too, with no head, since its own top row has its way back.
+        let bare = step.as_ref().is_some_and(|step| self.modal.find(&step.page).is_some_and(|modal| modal.bare));
+        let whole = PSize { width: self.size.width, height: (self.size.height - self.inset).max(0.0) };
+        let panel = step.as_ref().map(|_| match bare {
+            true => PPanel::of(whole, PShape::Whole, true, lying, theme.as_ref()).bared(true).lower(self.inset),
+            false => PPanel::of(under, shape(lying), trail.wide() && !lying, lying, theme.as_ref()).paged(lying).lower(top),
+        });
         // Another page on top: deeper, it comes in from where its table
         // says; shallower, the one that was on top goes out the way it
         // came, and the one under it is simply there.
@@ -101,9 +108,24 @@ impl PStage {
     /// Do a deed as a press on the window's furniture would: a phone's
     /// own Back is `PDeed::Back`. `true` when it changed something.
     pub fn deed(&mut self, deed: &PDeed) -> bool {
-        let done = self.act(deed);
+        let done = !self.held_back(deed) && self.act(deed);
         self.grant();
         done
+    }
+
+    /// Whether the page on top is one a person cannot go back from: the
+    /// lowest of the trail, and a `must` of the app's table, as a
+    /// welcome is that nothing is to be done before. The app itself can
+    /// take it off still (what its parts wish for).
+    fn rooted(&self) -> bool {
+        let trail = self.window.trail();
+        trail.step().len() == 1 && trail.top().is_some_and(|step| self.modal.find(&step.page).is_some_and(|modal| modal.must))
+    }
+
+    /// Whether a deed of the person's is one such a page does not allow:
+    /// the way back, and out to the space.
+    fn held_back(&self, deed: &PDeed) -> bool {
+        self.rooted() && matches!(deed, PDeed::Back | PDeed::Jump(0))
     }
 
     /// Where the page on top stands, while one is open.
@@ -205,7 +227,8 @@ impl PStage {
     /// window's own still.
     pub(super) fn page_send(&mut self, event: &PEvent) -> Option<bool> {
         let (name, panel) = self.page().filter(|_| self.window.modal().is_none())?;
-        if event.at().is_some_and(|at| self.frame.caption.contains(at)) {
+        // A bare page lies over the caption too: a press there is its own.
+        if !panel.bare && event.at().is_some_and(|at| self.frame.caption.contains(at)) {
             return None;
         }
         let crumb = |at: PPoint| self.paging.crumb.iter().find(|(rect, _)| rect.contains(at)).map(|(_, keep)| *keep);
@@ -217,7 +240,8 @@ impl PStage {
             PEvent::PointerDown(at) => crumb(at).map(PDeed::Jump).or_else(|| panel.deed(at)).or_else(|| (self.window.trail().crumbs() && !panel.head().contains(at)).then_some(PDeed::Crumbs)),
             _ => None,
         };
-        if let Some(deed) = deed {
+        // A page a person cannot go back from keeps Escape for itself.
+        if let Some(deed) = deed.filter(|deed| !self.held_back(deed)) {
             return Some(self.act(&deed));
         }
         if let PEvent::PointerDown(_) = event {
@@ -274,7 +298,7 @@ impl PStage {
         let taken = under.as_ref().is_some_and(|name| self.content.iter_mut().any(|(known, view)| *known == *name && view.swipe(way)));
         match (taken, page.is_some() && self.window.modal().is_none(), way) {
             (true, ..) => Some(true),
-            (false, true, -1) => Some(self.act(&PDeed::Back)),
+            (false, true, -1) if !self.held_back(&PDeed::Back) => Some(self.act(&PDeed::Back)),
             _ => None,
         }
     }
