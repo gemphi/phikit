@@ -77,10 +77,20 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
             label(paint, rect, round, PLight::Rest, true, "");
             flute(paint, rect, side);
         }
-        // The lid's two grounds face each other, light only: the panel's
-        // from its foot up, the foot's from its top down.
-        (PGround::Panel, _) => lit(paint, rect, inner, UP),
-        (PGround::Foot, _) => lit(paint, rect, inner, DOWN),
+        // The lid's two grounds are set into the rim with the same shade
+        // as the base's compartments (the user, 7 December 2026: "apply
+        // the bgs to the home page where it's all white"), and face each
+        // other: the panel lit from its foot up, the foot from its top
+        // down.
+        (PGround::Panel | PGround::Foot, _) => {
+            let set = paint.color(SET);
+            paint.round(rect, inner, set);
+            let turn = match kind {
+                PGround::Foot => DOWN,
+                _ => UP,
+            };
+            lit(paint, rect, inner, turn);
+        }
         (PGround::Thin | PGround::Double, _) => {
             let set = paint.color(SET);
             paint.round(rect, inner, set);
