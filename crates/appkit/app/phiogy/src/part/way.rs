@@ -170,6 +170,11 @@ impl PGuide for Way {
             // have (a stand-in of the table's) keeps the table's screen.
             (_, record::HOST) => !self.opened(record::HOST, what),
             (_, record::DIRECT) => !self.opened(record::CHAT, what),
+            // The person's files are asked for again as their list opens.
+            (_, record::FILES) => {
+                self.desk.kept.mine_again();
+                true
+            }
             // Signing out: nobody again, and the welcome.
             (PROFILE, WELCOME) => {
                 self.signing.on(self.desk.kept.sign_as(None));
@@ -177,6 +182,11 @@ impl PGuide for Way {
             }
             _ => true,
         }
+    }
+
+    /// A file of the person's own is opened in the system's program.
+    fn link(&self, link: &str) -> bool {
+        self.desk.kept.open_mine(link)
     }
 
     fn act(&self, screen: &str, row: &str, _typed: &dyn Fn(&str) -> String) -> bool {
@@ -236,6 +246,6 @@ impl PGuide for Way {
             Ok(_) => self.desk.wish.borrow_mut().extend([PDeed::Jump(0), Way::step(WELCOME)]),
             Err(why) => self.refuse(why),
         });
-        code.is_some() || signed.is_some()
+        code.is_some() || signed.is_some() || self.hand()
     }
 }

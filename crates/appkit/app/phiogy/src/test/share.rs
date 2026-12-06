@@ -69,6 +69,14 @@ fn phiora() -> (String, Arc<Mutex<Vec<Asked>>>) {
             });
             let (status, more, answer): (&str, String, Vec<u8>) = match first.split_whitespace().take(2).collect::<Vec<_>>()[..] {
                 ["GET", "/me"] => ("200 OK", String::new(), ME.as_bytes().to_vec()),
+                // The person's own files across their rooms, newest first.
+                ["GET", "/media/mine"] => {
+                    let rows = json!({ "rows": [
+                        { "id": "p1.png", "kind": "picture", "type": "image/png", "name": "shot.png", "size": 9, "at": 1764000000000u64, "app": "phiogy", "room": "lobby", "where": "lobby", "open": "/room/phiogy/lobby/media/p1.png" },
+                        { "id": "f1.pdf", "kind": "file", "type": "application/pdf", "name": "plan v2.pdf", "size": 2_516_582, "at": 1763000000000u64, "app": "phiogy", "room": "lobby", "where": "lobby", "open": "/room/phiogy/lobby/media/f1.pdf" }
+                    ] });
+                    ("200 OK", String::new(), rows.to_string().into_bytes())
+                }
                 ["POST", path] if path.starts_with("/room/phiogy/lobby/media?name=") => {
                     let media = json!({ "media": { "id": "f9.pdf", "kind": "file", "type": "application/pdf", "name": "plan v2.pdf", "size": body.len() } });
                     ("201 Created", String::new(), media.to_string().into_bytes())
@@ -162,6 +170,31 @@ fn files_chosen_together_each_go_to_the_room_in_a_message_of_their_own() {
     id.dedup();
     assert_eq!(id.len(), 3, "no two messages share an id, though said in the same moment: {said:?}");
     assert!(until(|| desk.kept.going().is_empty()) && desk.kept.refused().is_empty());
+}
+
+#[test]
+fn the_person_s_own_files_are_listed_as_phiora_has_them_and_one_is_opened() {
+    let (at, _) = phiora();
+    let store = PStore::at(&folder("mine").to_string_lossy());
+    let kept = Kept::open(Some(store), Some(Phiora::at(&at)));
+    // Asked for off the window's thread: none yet, then the two, newest first.
+    assert!(until(|| kept.mine().len() == 2), "{:?}", kept.mine());
+    let mine = kept.mine();
+    assert_eq!((mine[0].name.as_str(), mine[0].room.as_str(), mine[0].kind.as_str(), mine[0].place.as_str()), ("shot.png", "phiogy/lobby", "picture", "lobby"));
+    assert_eq!((mine[1].name.as_str(), mine[1].size), ("plan v2.pdf", 2_516_582));
+    // A size is said in words, in the largest unit it fills.
+    let unit = "B KB MB GB";
+    assert_eq!([9, 2048, 2_516_582].map(|size| crate::kept::mine::large(size, unit)), ["9 B", "2.0 KB", "2.4 MB"]);
+    // One of them is opened by what Phiora opens it by: read, then handed
+    // to the system's own program.
+    assert!(kept.open_mine("/room/phiogy/lobby/media/p1.png") && !kept.open_mine("/room/phiogy/lobby/media/none"));
+    let mut read = Vec::new();
+    assert!(until(|| {
+        read.extend(kept.ready());
+        !read.is_empty()
+    }));
+    assert_eq!(read[0].1, Then::Open);
+    assert_eq!(std::fs::read(&read[0].0).expect("the file read"), PNG);
 }
 
 #[test]

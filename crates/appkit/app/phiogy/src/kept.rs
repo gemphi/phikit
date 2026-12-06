@@ -15,6 +15,7 @@
 mod fetch;
 mod later;
 pub mod media;
+pub mod mine;
 mod room;
 mod sign;
 mod standing;

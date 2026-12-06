@@ -4,9 +4,14 @@
 //! keeps the table's own records. And what a press on one of them opens:
 //! the host itself, the conversation itself.
 
-use appkit::pui::path::PRecord;
+use appkit::pui::path::{LINK, PRecord};
+use appkit::pui::window::PDeed;
+use appkit::service::PTable;
 
 use super::{ROOM, Way};
+use crate::data;
+use crate::kept::media::Then;
+use crate::kept::mine::large;
 use crate::part::bond::{ASKED, SENT, WITH};
 use crate::site::Member;
 
@@ -16,6 +21,11 @@ pub(super) const HOST: &str = "host";
 pub(super) const PERSON: &str = "person";
 pub(super) const CHAT: &str = "chat";
 pub(super) const DIRECT: &str = "direct";
+/// The person's own files, and the screen that lists them.
+const FILE: &str = "file";
+pub(super) const FILES: &str = "files";
+/// A file's field for what a press on Open opens.
+const OPEN: &str = "open";
 /// A record's field for the letter its mark shows.
 const INITIAL: &str = "initial";
 /// The kind the person who is signed in is, where a screen is about them.
@@ -68,9 +78,35 @@ impl Way {
         with.iter().filter_map(|id| site.member(id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name))).collect()
     }
 
+    /// The person's own files, newest first: each with how large it is
+    /// and where it was shared, its kind's letter, and a link that opens
+    /// it (`kept/mine.rs`).
+    fn file(&self) -> Vec<PRecord> {
+        let word = PTable::read(data::SHARE);
+        let note = |size: u64, place: &str| format!("{} - {place}", large(size, word.get("size.unit")));
+        self.desk.kept.mine().iter().map(|one| PRecord::new(FILE, &one.name, &note(one.size, &one.place), FILES).with(INITIAL, &initial(&one.kind)).with(OPEN, &format!("{LINK}{}", one.open))).collect()
+    }
+
+    /// Hand every file the person asked to open that was read to the
+    /// system, as the room's own view hands one (`stream.rs`). `true`
+    /// when there was one.
+    pub(super) fn hand(&self) -> bool {
+        let read = self.desk.kept.ready();
+        let handed = !read.is_empty();
+        self.desk.wish.borrow_mut().extend(read.into_iter().map(|(at, then)| match then {
+            Then::Open => PDeed::Launch(at.to_string_lossy().to_string()),
+            Then::Keep | Then::Show => PDeed::Save(at.to_string_lossy().to_string()),
+        }));
+        handed
+    }
+
     /// The records Phiogy has of a kind; nothing for a kind it has none
-    /// of, which keeps the table's own.
+    /// of, which keeps the table's own. One who is signed in has their
+    /// own files and no others, though they have none yet.
     pub(super) fn own(&self, kind: &str) -> Option<Vec<PRecord>> {
+        if kind == FILE && !self.desk.kept.guest() {
+            return Some(self.file());
+        }
         let list = match kind {
             ROOM => self.room(),
             HOST => self.host(),

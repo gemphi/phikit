@@ -42,6 +42,13 @@ pub trait PGuide {
         true
     }
 
+    /// A press on a part whose go is a link (`link:` and a path or an
+    /// address): something outside the path, which only the app can
+    /// open. `true` when it did.
+    fn link(&self, _link: &str) -> bool {
+        false
+    }
+
     /// A press on a part of that row that goes nowhere: something only
     /// the app can do, such as sending a code again. `true` when it did.
     fn act(&self, _screen: &str, _row: &str, _typed: &dyn Fn(&str) -> String) -> bool {

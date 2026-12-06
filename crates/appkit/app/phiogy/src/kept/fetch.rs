@@ -34,12 +34,23 @@ pub(super) struct Once {
 impl Once {
     /// The list at that path of Phiora: as it came, or none yet.
     pub(super) fn list(&self, kept: &Kept, path: &str) -> Vec<Value> {
+        self.rows(kept, path, "")
+    }
+
+    /// The same, where Phiora answers with more than the list: the list
+    /// under that name in what it says.
+    pub(super) fn rows(&self, kept: &Kept, path: &str, name: &str) -> Vec<Value> {
         if !self.asked.replace(true)
             && let Some(phiora) = kept.asker()
         {
-            let (held, ring, path) = (Arc::clone(&self.held), kept.ring(), path.to_string());
+            let (held, ring, path, name) = (Arc::clone(&self.held), kept.ring(), path.to_string(), name.to_string());
             let read = move || {
-                let list = phiora.get(&path).and_then(|text| serde_json::from_str::<Vec<Value>>(&text).ok()).unwrap_or_default();
+                let said = phiora.get(&path).and_then(|text| serde_json::from_str::<Value>(&text).ok()).unwrap_or_default();
+                let list = match name.is_empty() {
+                    true => said.as_array().cloned(),
+                    false => said[name.as_str()].as_array().cloned(),
+                }
+                .unwrap_or_default();
                 if let Ok(mut held) = held.lock() {
                     *held = Some(list);
                 }

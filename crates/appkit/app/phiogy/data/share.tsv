@@ -50,6 +50,18 @@ answer.poster	poster
 answer.message	message
 moved	302
 location	location
+# The person's own files across the rooms they can still see, newest
+# first (kept/mine.rs): what Phiora is asked, the list in what it says,
+# and the names in each row besides a file's own: the app and the room
+# it was shared in, that place in words, and what opens it. And the
+# units a size is said in, the smallest first.
+mine	/media/mine
+mine.rows	rows
+mine.app	app
+mine.room	room
+mine.where	where
+mine.open	open
+size.unit	B KB MB GB
 # Why a file was not sent, where Phiora did not say: {name} is its name.
 say.guest	Sign in to share pictures, videos and files with the room.
 say.nowhere	The room cannot be reached just now, so {name} was not sent.

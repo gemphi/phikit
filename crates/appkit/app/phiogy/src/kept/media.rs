@@ -54,6 +54,8 @@ pub struct Media {
     /// the files asked for already.
     read: Mutex<Option<Sender<Want>>>,
     asked: Mutex<HashSet<String>>,
+    /// The person's own files across their rooms (`mine.rs`).
+    pub(super) mine: super::fetch::Once,
 }
 
 /// The kind a file is by its ending, and the type it is sent as.
