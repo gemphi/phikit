@@ -40,11 +40,18 @@ weight	0.08	2.0	-0.055
 # right leg .. 1 all on her left); her head's turn (as lady-pose.tsv's head rows: rx ry
 # rz); the shape each arm holds; the shape each leg holds; her grip (side:share or -);
 # the foot her weight rests through (touch side or -).
-pose	both-hips	scarlet	0.4	8	0	-10	hip	hip	stand	cross	-	L
-pose	hands-high	venus	0.5	12	-6	15	raised	raised	stand	lift	-	L
+pose	both-hips	scarlet	0.4	8	0	-10	hip	hip	stand	stand	-	L
+pose	hands-high	venus	0.5	12	-6	15	raised	raised	stand	cross	-	L
 pose	parade	teal	0.0	5	0	0	hang	hang	stride	trail	-	R
 pose	kick-left	ember	-0.6	18	-7	-32	out	out	kick	stand	L:0.7	R
 pose	look-back	raven	-0.4	16	-9	-160	hang	glance	stand	tip	-	R
 pose	coquette	seville	0.5	10	3	-24	hip	collar	stand	cross	-	L
 pose	perch-call	fur	0.4	30	-12	-18	out	perch	stand	cross	R:0.9	L
 pose	preen-hair	tunic	0.3	6	-10	14	hair	preen	stand	tip	-	R
+#
+# both-hips and hands-high are written with a milder leg than their first draft (both-hips:
+# stand, not cross; hands-high: cross, not lift) - the client's review found their dresses
+# broken: the crossed or lifted knee lands right where scarlet's tiered frill and venus's
+# floor-length gown hang, a close fit no skin-weighted drape can pass a limb through without
+# tearing. Both read fine with the milder leg, and lose nothing a hands-on-hips or a
+# hands-raised pose needs from its legs (6 Dec).
