@@ -8,8 +8,11 @@
 //! header's first cell, exactly as wide as the sidebar under it.
 //!
 //! In a hand (`PFrame::hand`) the caption is the web's bar on a phone
-//! (puikit `AppShell`): at its left the button that draws the bar out
-//! (`menu`), then the mark and the app's name; at its right the user.
+//! (puikit `AppShell`): at its left the one button that draws the bar
+//! out, in the app's own shape where its table names one (`hand`), then
+//! the app's name; at its right the user. No mark stands beside the
+//! button: the button is the app's mark there (the user, 6 December
+//! 2026: "the menu must be the Phiogy icon, not two").
 //!
 //! Where the window has no bar of the system's (`bare`), the caption is
 //! what the window is moved by, and its right end carries the window's
@@ -21,7 +24,7 @@ use super::menu::{INK, LIT, ROUND, ROW};
 use super::{GAP, ICON, INK as TEXT, PActivity, ROW as LINE};
 use crate::pui::core::letter::draw_letter;
 use crate::pui::core::light::label;
-use crate::pui::core::{PLight, PPaint, PPoint, PRect};
+use crate::pui::core::{PLight, PPaint, PPoint, PRect, PSize};
 use crate::pui::window::{PDeed, PFrame, PWindow};
 use crate::theme::PTheme;
 
@@ -103,13 +106,12 @@ impl PCaption {
         let knob: Vec<(PRect, PGrip)> = PGrip::KNOB.iter().enumerate().map(|(nth, (grip, _))| (PRect::new(right - (nth + 1) as f32 * high, top, high, high), *grip)).filter(|_| self.bare).collect();
         let gap = theme.size(GAP).unwrap_or_default();
         match frame.hand {
-            // In a hand: the button, the mark and the name from the
-            // left; the user at the right, before the window's buttons.
+            // In a hand: the button and the name from the left; the user
+            // at the right, before the window's buttons. No mark.
             true => {
                 let draw = PRect::new(row.origin.x, top, high, high);
-                let mark = PRect::new(row.origin.x + high, top, high, high);
                 let user = PRect::new(right - (knob.len() + 1) as f32 * high, top, high, high);
-                Plan { mark, name: Some(mark.origin.x + high + gap / 4.0), knob, draw: Some(draw), user: Some(user) }
+                Plan { mark: PRect::default(), name: Some(draw.origin.x + high + gap / 4.0), knob, draw: Some(draw), user: Some(user) }
             }
             false => Plan { mark, name: beside.then(|| menu.origin.x + gap), knob, draw: None, user: None },
         }
@@ -172,6 +174,42 @@ impl PCaption {
         out
     }
 
+    /// Draw what is shown in the caption's middle: its start is the
+    /// app's (the mark or the button, the name), its end the person's,
+    /// and its middle what the window shows now, centred on the whole
+    /// row and kept clear of both ends (the user, 6 December 2026: "we
+    /// always do 3 areas and the centre is missing"), on a ground of its
+    /// own. Another room or person, and the top changes with it. Only in
+    /// a hand: at a desk the page's own title heads it.
+    pub fn centre(&self, frame: &PFrame, activity: &PActivity, window: &PWindow, title: &str, paint: &mut dyn PPaint) {
+        let row = frame.caption;
+        if !frame.hand || row.size.height <= 0.0 || title.is_empty() || activity.is_empty() {
+            return;
+        }
+        let plan = self.plan(frame, paint.theme());
+        let (line, gap, text, round) = (paint.size(LINE), paint.size(GAP), paint.color(TEXT), paint.size(ROUND));
+        let name = match activity.logo.label.is_empty() {
+            true => window.title.as_str(),
+            false => activity.logo.label.as_str(),
+        };
+        // Where the start ends and the end begins.
+        let start = plan.name.map_or(plan.mark.origin.x + plan.mark.size.width, |at| at + paint.measure(name));
+        let end = plan.user.iter().chain(plan.knob.iter().map(|(rect, _)| rect)).map(|rect| rect.origin.x).fold(row.origin.x + row.size.width, f32::min);
+        let room = (end - start - gap * 2.0).max(0.0);
+        let said = crate::pui::block::PText::fit(title, room, &*paint);
+        let wide = paint.measure(&said);
+        if wide <= 0.0 {
+            return;
+        }
+        let size = |wide: f32| Some(PSize { width: wide.max(0.0), height: line });
+        let [_, middle, _] = crate::pui::layout::places(row, crate::pui::layout::PRun::Across, [size(start - row.origin.x), size(wide), size(row.origin.x + row.size.width - end)], gap);
+        let Some(middle) = middle else { return };
+        let chip = (paint.size(ROW) - gap / 4.0).min(row.size.height);
+        let ground = PRect::new(middle.origin.x - gap / 2.0, row.center().y - chip / 2.0, wide + gap, chip);
+        label(paint, ground, round, PLight::Soft, false, "");
+        paint.text(middle.origin, &said, text);
+    }
+
     /// Draw the caption: the mark on a ground as the bar's icons are,
     /// the pin in its place while the pointer is over it, the name, and
     /// the window's buttons. An app with no bar has its name alone.
@@ -182,12 +220,14 @@ impl PCaption {
         }
         let (ink, text) = (paint.color(INK), paint.color(TEXT));
         let (icon, round, line, gap) = (paint.size(ICON), paint.size(ROUND), paint.size(LINE), paint.size(GAP));
-        let chip = (paint.size(ROW) - gap / 4.0).min(plan.mark.size.height);
+        // As high as the caption at most (in a hand there is no mark).
+        let chip = (paint.size(ROW) - gap / 4.0).min(frame.caption.size.height);
         let name = match activity.logo.label.is_empty() {
             true => window.title.as_str(),
             false => activity.logo.label.as_str(),
         };
-        let middle = plan.mark.center();
+        // The row's middle, down; across, the mark's (in a hand there is none).
+        let middle = PPoint::new(plan.mark.center().x, frame.caption.center().y);
         let lying = frame.activity.size.width > frame.activity.size.height;
         // The pin shows which way a press goes: wide while a menu is shown.
         let pin = match activity.shown(window, lying) {
@@ -201,6 +241,8 @@ impl PCaption {
         let shut = self.gated && activity.shown(window, lying).is_none();
         match (activity.is_empty() || shut, over, activity.logo.icon.is_empty()) {
             (true, ..) if shut => {}
+            // In a hand there is no mark: the button is the app's mark.
+            (false, ..) if frame.hand => {}
             (true, ..) => paint.text(PPoint::new(frame.caption.origin.x + gap, middle.y - line / 2.0), name, text),
             (false, true, _) => {
                 label(paint, ground, round, PLight::Strong, false, LIT);
@@ -230,7 +272,12 @@ impl PCaption {
                 false => PLight::Soft,
             };
             label(paint, square(draw, chip), round, light, false, "");
-            paint.icon(DRAW, square(draw, icon), ink);
+            let (picture, side) = match activity.draw.as_deref() {
+                // The app's own shape is a mark: as large as the mark is.
+                Some(own) => (own, share(paint, MARK, chip, icon)),
+                None => (DRAW, icon),
+            };
+            paint.icon(picture, square(draw, side), ink);
         }
         for (user, at) in activity.user.iter().zip(plan.user) {
             let side = user.face.as_ref().map_or(chip, |_| share(paint, super::activity::FACE, chip, icon * 7.0 / 5.0));

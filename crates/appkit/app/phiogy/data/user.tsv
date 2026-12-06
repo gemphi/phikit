@@ -48,6 +48,7 @@ value.solid	Solid
 value.gradient	Gradient
 value.glass	Glass
 value.silver	Silver
+value.blue	Blue
 value.plain	Plain
 value.liquid	Liquid
 value.vision	Vision
@@ -66,6 +67,8 @@ value.forest	Forest
 value.dusk	Dusk
 value.amber	Amber
 value.graphite	Graphite
+place.blue	light blue plain
+place.blue-dark	dark blue plain
 place.glass	dark glass plain
 place.frost	light glass plain
 place.liquid	light glass liquid

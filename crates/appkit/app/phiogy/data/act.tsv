@@ -31,10 +31,14 @@ message	message-circle	person.message
 follow	star	person.follow
 follow.on	star	person.following
 # Among friends, at the end of a person's line: part from them, or
-# take back or turn down a request; accept one; ask.
+# take back or turn down a request; accept one; ask. On a person's
+# profile the one of these their standing allows is a step beside
+# Message (part/bond.rs `step`): ask, take the request back, accept,
+# or part.
 part	x	friend.remove
 accept	check	friend.accept
 ask	user-plus	friend.ask
+cancel	x	friend.cancel
 # In the bag, at the end of a line: take the thing out.
 out	x	shop.remove
 # At the head of the account: put it away.

@@ -1,32 +1,18 @@
-# What a row of the bar shows beside it: the row, the seat of the group
-# (top, center, bottom), the group, then slug, label, icon, and what a
-# press does. A `head` row is its group's heading. A `side` row has the
-# group hold the host app.tsv calls `side`: the hosts the person joined
-# with their rooms, which takes the room the other groups leave.
-room	top	go	start	Start	home	tell	start
-room	top	go	venue	Hosts	globe	space	venue
-room	center	joined	guide	Rooms	chat	side
-venue	top	go	start	Start	home	tell	start
-venue	top	go	room	Room	chat	space	room
-venue	center	joined	guide	Rooms	chat	side
-menu	top	go	start	Start	home	tell	start
-menu	top	go	venue	Hosts	globe	space	venue
-menu	center	look	look	Appearance		head
-menu	center	look	light	Light	sun	tell	look light
-menu	center	look	dark	Dark	moon	tell	look dark
-menu	center	look	glass	Glass	layers	tell	look glass
-menu	center	look	frost	Glass Light	blend	tell	look frost
-menu	center	look	liquid	Liquid Glass	layers	tell	look liquid
-menu	center	look	liquid-dark	Liquid Glass Dark	layers	tell	look liquid-dark
-menu	center	look	plain	Plain	square	tell	look plain
-menu	center	look	plain-dark	Plain Dark	square	tell	look plain-dark
-menu	center	look	silver	Silver	circle	tell	look silver
-menu	bottom	you	account	Account	wallet	modal	account
-menu	bottom	you	profile	Profile	user	modal	profile
-menu	bottom	you	work	Work sync	check	modal	work
-shop	top	go	start	Start	home	tell	start
-shop	top	go	venue	Hosts	globe	space	venue
-shop	center	joined	guide	Rooms	chat	side
-# The library and an item opened from it have no menu: the library is
-# its own two columns, the tree and what is in it, as Reality Composer
-# Pro's Project Browser is; the inspector has the way back.
+# A row of the bar's menu beside it: the row's slug, the seat of the
+# group (top, center, bottom), the group, then slug, label, icon, and
+# what a press does. A `head` row is a group's heading; a `side` row has
+# the group hold the app's side part (app.tsv `side` = guide): the rooms
+# of the place the row stands for, as the web draws them in its second
+# column.
+#
+# The primary places are the rail itself (data/activity.tsv), built from
+# the site. A row's menu beside the bar is its rooms, not a list of
+# pinned destinations: Start and the like are the home screen's, not
+# pinned on every page (the user, 6 December 2026). Appearance (Mode and
+# Theme) is the profile's own, on its axes, shown in You (the account
+# modal, data/modal.tsv), never a primary item.
+#
+# Direct (the bar's own first row) shows the direct list - friends and
+# the people a person talks to - in the side. The hosts the person is in
+# are the live rows (Desk::place); each shows its own rooms in the side.
+direct	center	joined	guide	Direct	chat	side

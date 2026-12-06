@@ -12,6 +12,13 @@
 //!
 //! Its controls are rows of `data/act.tsv`; its words `person.*` in
 //! `data/text.tsv`.
+//!
+//! As a page of the trail (`Person::paged`, the modal `person`), it is
+//! the person whose id the trail names, not the one beside the room: its
+//! head is appkit's (the way back, the crumbs, Expand at a desk), their
+//! picture runs the whole width a third of the page high, and under what
+//! can be done with them stand their hosts, each a press away (another
+//! page on the trail).
 
 mod card;
 mod pop;
@@ -24,7 +31,8 @@ use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
 use appkit::pui::form::PForm;
 use appkit::pui::layout::section_toned;
 
-use super::{Desk, GAP, Tool};
+use super::{Desk, GAP, Tool, bond};
+use appkit::pui::window::{PDeed, PStep};
 use crate::data;
 use crate::site::Member;
 
@@ -38,6 +46,13 @@ pub const WIDE: &str = "wide";
 pub const MESSAGE: &str = "message";
 pub const FOLLOW: &str = "follow";
 pub const QUIET: &str = "quiet";
+/// The pages of the trail a person and a host are, as `data/modal.tsv`
+/// names them.
+pub const PAGE: &str = "person";
+pub const PLACE: &str = "place";
+/// The theme's token for how much of the page's height their picture
+/// takes, as a page.
+pub const HERO: &str = "person.hero";
 
 /// What a press on the profile does.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -46,8 +61,11 @@ enum Act {
     Wide,
     Big,
     Message(String),
+    Bond,
     Follow,
     Mute,
+    /// One of their hosts, by its id and its name: another page.
+    Host(String, String),
 }
 
 /// A person, beside the room.
@@ -73,18 +91,47 @@ pub struct Person {
     /// where it floated when it was drawn last, in the window.
     pop: bool,
     placed: Cell<PRect>,
+    /// Whether it is a page of the trail, and whose: the id the trail
+    /// told it.
+    paged: bool,
+    own: std::rc::Rc<RefCell<Option<String>>>,
 }
 
 impl Person {
     pub fn new(desk: Desk) -> Person {
         let form = RefCell::new(held::form(&desk));
-        Person { frame: PRect::default(), desk, tool: Tool::read(data::ACT), origin: Cell::default(), spot: RefCell::default(), form, under: Cell::default(), lift: Cell::default(), fixed: Cell::default(), big: Cell::default(), grow: Cell::default(), pop: false, placed: Cell::default() }
+        Person { frame: PRect::default(), desk, tool: Tool::read(data::ACT), origin: Cell::default(), spot: RefCell::default(), form, under: Cell::default(), lift: Cell::default(), fixed: Cell::default(), big: Cell::default(), grow: Cell::default(), pop: false, placed: Cell::default(), paged: false, own: std::rc::Rc::default() }
     }
 
-    /// Who it is about.
+    /// The pages of the trail a person and a host are, for the app.
+    pub const PAGE: &'static str = PAGE;
+    pub const PLACE: &'static str = PLACE;
+
+    /// The person as a page of the trail.
+    pub fn paged(desk: Desk) -> Person {
+        let own = std::rc::Rc::<RefCell<Option<String>>>::default();
+        let form = RefCell::new(held::form_of(&desk, Some(own.clone())));
+        Person { paged: true, own, form, ..Person::new(desk) }
+    }
+
+    /// Who it is about: as a page, whom the trail names; else the one
+    /// beside the room.
     fn who(&self) -> Option<Member> {
-        let id = self.desk.now.who.borrow().clone()?;
+        let id = match self.paged {
+            true => self.own.borrow().clone()?,
+            false => self.desk.now.who.borrow().clone()?,
+        };
         self.desk.person(&id)
+    }
+
+    /// The hosts they are in: those with a room that lists them, or
+    /// that a space of theirs names. Each by its id, its name and its
+    /// icon.
+    pub fn hosts(&self, one: &Member) -> Vec<(String, String, String)> {
+        let named = |venue: &crate::site::Venue| one.space.iter().any(|space| *space == venue.id || *space == venue.label);
+        let listed = |venue: &crate::site::Venue| venue.plate.iter().any(|plate| plate.member.contains(&one.id));
+        let venue = self.desk.site.venue.iter().filter(|venue| named(venue) || listed(venue));
+        venue.map(|venue| (venue.id.clone(), venue.label.clone(), self.desk.icon(&venue.icon).to_string())).collect()
     }
 
     /// The colour their picture has on the whole, for the card's ground:
@@ -93,6 +140,25 @@ impl Person {
         let face = self.desk.site.face(&one.id);
         let banner = Some(one.banner.as_str()).filter(|banner| !banner.is_empty()).and_then(|banner| paint.tone(banner, PFit::Cover));
         banner.or_else(|| face.and_then(|cell| paint.tone(&cell.sheet, PFit::Cell { column: cell.column, index: cell.index })))
+    }
+
+    /// What can be done with somebody, in order: write to them; the one
+    /// step their standing as a friend allows (ask, take the request back,
+    /// accept, part - lit while they are friends or were asked); follow
+    /// them; mute them. Each a control of `data/act.tsv` as a pill (icon,
+    /// word, whether it is on) and what a press on it does. Nothing for
+    /// the person themself. The profile and its floating card draw these.
+    fn deeds<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
+        let text = &self.desk.text;
+        let other = one.id != self.desk.site.me;
+        let stand = self.desk.bond(&one.id);
+        let all = [
+            (MESSAGE, Act::Message(self.desk.direct_room(&one.id)), false),
+            (bond::step(&stand), Act::Bond, matches!(stand.as_str(), bond::WITH | bond::SENT)),
+            (FOLLOW, Act::Follow, self.desk.follows(&one.id)),
+            (QUIET, Act::Mute, self.desk.muted(&one.id)),
+        ];
+        all.into_iter().filter(|_| other).filter_map(|(name, act, on)| self.tool.of(name, on, text).map(|(icon, word)| ((icon, word, on), act))).collect()
     }
 }
 
@@ -113,13 +179,17 @@ impl PDraw for Person {
         let begin = origin.y + gap / 2.0;
         // The way back, and what this is; at the end, widen it over the
         // room to see everything while talking, or put it back beside.
-        let back: Vec<(&str, &str, bool)> = self.tool.of(BACK, false, text).map(|(icon, _)| (icon, text.get("person.title"), false)).into_iter().collect();
+        // As a page, the head row is appkit's: the page's own head.
+        let back: Vec<(&str, &str, bool)> = self.tool.of(BACK, false, text).map(|(icon, _)| (icon, text.get("person.title"), false)).into_iter().filter(|_| !self.paged).collect();
         spot.extend(back.draw(paint, PPoint::new(left, begin)).into_iter().map(|rect| (rect, Act::Back)));
         let widened = self.desk.now.wide.get();
-        let widen: Vec<(&str, &str, bool)> = self.tool.of(WIDE, widened, text).map(|(icon, word)| (icon, word, widened)).into_iter().collect();
+        let widen: Vec<(&str, &str, bool)> = self.tool.of(WIDE, widened, text).map(|(icon, word)| (icon, word, widened)).into_iter().filter(|_| !self.paged).collect();
         spot.extend(widen.draw_end(paint, PPoint::new(left + wide, begin)).into_iter().map(|rect| (rect, Act::Wide)));
         // Under the head row, who they are scrolls away first.
-        let fixed = begin + back.high(paint) + gap * 0.75;
+        let fixed = match self.paged {
+            true => begin,
+            false => begin + back.high(paint) + gap * 0.75,
+        };
         self.fixed.set(fixed - origin.y);
         paint.unclip();
         paint.clip(PRect::new(origin.x, fixed, self.frame.size.width, (self.frame.size.height - (fixed - origin.y)).max(0.0)));
@@ -128,15 +198,22 @@ impl PDraw for Person {
         let tone = self.tone(paint, &one);
         let mut top = section_toned(paint, PPoint::new(left, from), wide, tone, &mut |paint| self.card(paint, PPoint::new(left, from), wide, &one)) + gap * 0.75;
         spot.push((self.grow.get(), Act::Big));
-        // What can be done: write to them, follow them, mute them.
-        let direct = Some(self.desk.direct_room(&one.id)).filter(|_| one.id != self.desk.site.me);
-        let other = one.id != self.desk.site.me;
-        let deed = [(MESSAGE, direct.map(Act::Message), false), (FOLLOW, Some(Act::Follow).filter(|_| other), self.desk.follows(&one.id)), (QUIET, Some(Act::Mute).filter(|_| other), self.desk.muted(&one.id))];
-        let deed: Vec<((&str, &str, bool), Act)> = deed.into_iter().filter_map(|(name, act, on)| Some(((self.tool.of(name, on, text)?.0, self.tool.of(name, on, text)?.1, on), act?))).collect();
+        // What can be done: write to them, befriend them, follow them,
+        // mute them.
+        let deed = self.deeds(&one);
         let pill: Vec<(&str, &str, bool)> = deed.iter().map(|(pill, _)| *pill).collect();
         // As many on a line as the column is wide, the rest under them.
         let (rect, high) = pill.draw_lines(paint, PPoint::new(left, top), wide);
         spot.extend(rect.into_iter().zip(deed.into_iter().map(|(_, act)| act)));
+        top += match pill.is_empty() {
+            true => 0.0,
+            false => high + gap / 2.0,
+        };
+        // As a page, their hosts: each a press away, another page.
+        let host: Vec<(String, String, String)> = self.hosts(&one).into_iter().filter(|_| self.paged).collect();
+        let pill: Vec<(&str, &str, bool)> = host.iter().map(|(_, label, icon)| (icon.as_str(), label.as_str(), false)).collect();
+        let (rect, high) = pill.draw_lines(paint, PPoint::new(left, top), wide);
+        spot.extend(rect.into_iter().zip(host.iter().map(|(id, label, _)| Act::Host(id.clone(), label.clone()))));
         top += match pill.is_empty() {
             true => 0.0,
             false => high + gap / 2.0,
@@ -172,6 +249,19 @@ impl PView for Person {
 
     fn set_frame(&mut self, frame: PRect) {
         self.frame = frame;
+    }
+
+    /// As a page: the trail names whom it is about now. All of it is
+    /// theirs from the top: who they are is in sight again.
+    fn visit(&mut self, id: &str) -> bool {
+        self.lift.set(0.0);
+        *self.own.borrow_mut() = Some(id.to_string());
+        self.paged
+    }
+
+    /// A swipe steps their tabs.
+    fn swipe(&mut self, way: i32) -> bool {
+        self.form.get_mut().swipe(way)
     }
 
     /// What lies under who they are is the form's: told it as it stands
@@ -217,7 +307,7 @@ impl PView for Person {
             PEvent::PointerDown(at) => {
                 let place = at.plus(self.origin.get());
                 let Some(act) = self.spot.borrow().iter().find(|(rect, _)| rect.contains(place)).map(|(_, act)| act.clone()) else { return false };
-                let who = self.desk.now.who.borrow().clone().unwrap_or_default();
+                let who = self.who().map(|one| one.id).unwrap_or_default();
                 match act {
                     Act::Back => {
                         *self.desk.now.who.borrow_mut() = None;
@@ -226,8 +316,10 @@ impl PView for Person {
                     Act::Wide => self.desk.now.wide.set(!self.desk.now.wide.get()),
                     Act::Big => self.big.set(!self.big.get()),
                     Act::Message(room) => _ = self.desk.show(&room),
+                    Act::Bond => self.desk.befriend(&who),
                     Act::Follow => self.desk.follow(&who),
                     Act::Mute => self.desk.mute(&who),
+                    Act::Host(id, label) => self.desk.wish.borrow_mut().push(PDeed::Go(PStep::new(PLACE, &id, &label))),
                 }
                 true
             }

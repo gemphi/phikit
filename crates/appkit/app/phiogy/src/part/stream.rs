@@ -207,13 +207,17 @@ impl PView for Stream {
     /// after it: the picture is posted. The word with no path asks the
     /// system, as a press on the control does.
     fn tell(&mut self, word: &str) -> bool {
-        match word.strip_prefix(POST) {
-            // The word alone is a press on the control: the system is asked.
-            Some("") => {
-                self.act(Act::Post);
+        // A posted file comes back as `post <path>`: that picture is said.
+        if let Some(path) = word.strip_prefix(POST).and_then(|rest| rest.strip_prefix(' ')) {
+            return self.desk.post(path);
+        }
+        // Every other control word is one of the stream's acts, the one
+        // way (act.rs): a press and a word told from elsewhere run alike.
+        match Act::parse(word) {
+            Some(act) => {
+                self.act(act);
                 true
             }
-            Some(rest) => rest.strip_prefix(' ').is_some_and(|path| self.desk.post(path)),
             None => false,
         }
     }
@@ -254,7 +258,9 @@ impl PView for Stream {
                 if found.is_none() && !message.is_empty() && !self.thread {
                     self.open(&message);
                 }
-                found.into_iter().for_each(|act| self.act(act));
+                // Every press runs through the one dispatch (tell), as a
+                // word told from elsewhere does, not a second way of its own.
+                found.into_iter().for_each(|act| _ = self.tell(&act.word()));
                 if !message.is_empty() {
                     *self.over.borrow_mut() = message;
                 }

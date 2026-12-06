@@ -1,10 +1,20 @@
 # The house looks every appkit app wears, the web's as the browser worked them out (script/web-look.mjs).
 # An app names the ones it wears (Phiogy: data/app.tsv `kit.look`); <id> is dark, <id>-light light.
 # look	kind	token	value
+# DEPTH IS A SIDE, NOT A STRENGTH. puikit settles this (src/tokens/tokens.scss,
+# the rules around --phi-with / --phi-against): a ground on the page is lit
+# from its left, a ground inside it runs AGAINST that, from the right, and
+# the next from the left again. The strength never climbs with depth - there
+# are three shades only (shade.strong/rest/soft, 1 / .72 / .48 of one glass
+# figure), and a nested ground wears the same one, turned. Alphas that grow
+# with depth pile light on the same pixels and read as a flat fill.
 # spacex: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(0, 0, 0, 0) 62%)
 # spacex: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(0, 82, 136, 0.137) 0%, rgba(0, 0, 0, 0) 62%)
-spacex	size	window.sweep	0
+spacex	size	window.sweep	1
 spacex	color	window.fill	#000000
+spacex	color	window.from	#171717
+spacex	color	window.mid	#0a0a0a
+spacex	color	window.to	#000000
 spacex	color	text.ink	#f4f6f8
 spacex	color	control.ink	#f4f6f8
 spacex	color	control.accent	#f4f6f8
@@ -22,8 +32,11 @@ spacex	size	light.from	0.3
 spacex	size	light.to	0.7
 # spacex-light: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0) 62%)
 # spacex-light: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(0, 82, 136, 0.11) 0%, rgba(0, 0, 0, 0) 62%)
-spacex-light	size	window.sweep	0
+spacex-light	size	window.sweep	1
 spacex-light	color	window.fill	#ffffff
+spacex-light	color	window.from	#ffffff
+spacex-light	color	window.mid	#f7f7f7
+spacex-light	color	window.to	#ebebeb
 spacex-light	color	text.ink	#000000
 spacex-light	color	control.ink	#000000
 spacex-light	color	control.accent	#000000
@@ -43,10 +56,10 @@ spacex-light	size	light.to	0.7
 # apple: a tint appkit does not lay yet: radial-gradient(90% 80% at 96% -6%, rgba(191, 90, 242, 0.34) 0%, rgba(0, 0, 0, 0) 52%)
 # apple: a tint appkit does not lay yet: radial-gradient(70% 60% at 62% 120%, rgba(10, 132, 255, 0.4) 0%, rgba(0, 0, 0, 0) 60%)
 apple	size	window.sweep	1
-apple	color	window.from	#05060c
-apple	color	window.mid	#0b0d1a
-apple	color	window.to	#120c1c
 apple	color	window.fill	#0b0d1a
+apple	color	window.from	#191d3a
+apple	color	window.mid	#111428
+apple	color	window.to	#0b0d1a
 apple	color	text.ink	#f1f1f4
 apple	color	control.ink	#f1f1f4
 apple	color	control.accent	#f1f1f4
@@ -66,10 +79,10 @@ apple	size	light.to	0.7
 # apple-light: a tint appkit does not lay yet: radial-gradient(90% 80% at 96% -6%, rgba(255, 159, 10, 0.22) 0%, rgba(0, 0, 0, 0) 52%)
 # apple-light: a tint appkit does not lay yet: radial-gradient(70% 60% at 62% 120%, rgba(48, 176, 199, 0.26) 0%, rgba(0, 0, 0, 0) 60%)
 apple-light	size	window.sweep	1
-apple-light	color	window.from	#eef0f7
-apple-light	color	window.mid	#f7f6fb
-apple-light	color	window.to	#fbf7f1
 apple-light	color	window.fill	#f7f6fb
+apple-light	color	window.from	#f7f6fb
+apple-light	color	window.mid	#eeebf6
+apple-light	color	window.to	#dedaee
 apple-light	color	text.ink	#171721
 apple-light	color	control.ink	#171721
 apple-light	color	control.accent	#171721
@@ -88,8 +101,11 @@ apple-light	size	light.to	0.7
 # glass: a tint appkit does not lay yet: radial-gradient(70% 70% at 12% 20%, color(srgb 0.160784 0.592157 1 / 0.7) 0%, rgba(0, 0, 0
 # glass: a tint appkit does not lay yet: radial-gradient(60% 70% at 88% 30%, color(srgb 0.52549 0.52549 0.545098 / 0.6) 0%, rgba(0,
 # glass: a tint appkit does not lay yet: radial-gradient(80% 60% at 50% 110%, color(srgb 1 0.623529 0.0392157 / 0.55) 0%, rgba(0, 0
-glass	size	window.sweep	0
+glass	size	window.sweep	1
 glass	color	window.fill	#0b0f19
+glass	color	window.from	#192239
+glass	color	window.mid	#111727
+glass	color	window.to	#0b0f19
 glass	color	text.ink	#f8fafc
 glass	color	control.ink	#f8fafc
 glass	color	control.accent	#f8fafc
@@ -108,8 +124,11 @@ glass	size	light.to	0.7
 # glass-light: a tint appkit does not lay yet: radial-gradient(70% 70% at 12% 20%, color(srgb 0 0.443137 0.890196 / 0.7) 0%, rgba(0, 0, 0
 # glass-light: a tint appkit does not lay yet: radial-gradient(60% 70% at 88% 30%, color(srgb 0.52549 0.52549 0.545098 / 0.6) 0%, rgba(0,
 # glass-light: a tint appkit does not lay yet: radial-gradient(80% 60% at 50% 110%, color(srgb 1 0.623529 0.0392157 / 0.55) 0%, rgba(0, 0
-glass-light	size	window.sweep	0
+glass-light	size	window.sweep	1
 glass-light	color	window.fill	#ffffff
+glass-light	color	window.from	#ffffff
+glass-light	color	window.mid	#f7f7f7
+glass-light	color	window.to	#ebebeb
 glass-light	color	text.ink	#0f172a
 glass-light	color	control.ink	#0f172a
 glass-light	color	control.accent	#0f172a
@@ -127,8 +146,11 @@ glass-light	size	light.from	0.3
 glass-light	size	light.to	0.7
 # organic: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(198, 113, 57, 0.325) 0%, rgba(0, 0, 0, 0) 62%)
 # organic: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(121, 137, 93, 0.25) 0%, rgba(0, 0, 0, 0) 62%)
-organic	size	window.sweep	0
+organic	size	window.sweep	1
 organic	color	window.fill	#29231e
+organic	color	window.from	#3f362e
+organic	color	window.mid	#29231e
+organic	color	window.to	#191512
 organic	color	text.ink	#f4f2f1
 organic	color	control.ink	#f4f2f1
 organic	color	control.accent	#f4f2f1
@@ -146,8 +168,11 @@ organic	size	light.from	0.3
 organic	size	light.to	0.7
 # organic-light: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(182, 104, 53, 0.26) 0%, rgba(0, 0, 0, 0) 62%)
 # organic-light: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(110, 124, 85, 0.2) 0%, rgba(0, 0, 0, 0) 62%)
-organic-light	size	window.sweep	0
+organic-light	size	window.sweep	1
 organic-light	color	window.fill	#f5ead8
+organic-light	color	window.from	#f5ead8
+organic-light	color	window.mid	#f2e3cc
+organic-light	color	window.to	#edd9b8
 organic-light	color	text.ink	#211d17
 organic-light	color	control.ink	#211d17
 organic-light	color	control.accent	#211d17
@@ -165,8 +190,11 @@ organic-light	size	light.from	0.3
 organic-light	size	light.to	0.7
 # muse: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(106, 168, 255, 0.18) 0%, rgba(0, 0, 0, 0) 62%)
 # muse: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(4, 87, 203, 0.137) 0%, rgba(0, 0, 0, 0) 62%)
-muse	size	window.sweep	0
+muse	size	window.sweep	1
 muse	color	window.fill	#0a1317
+muse	color	window.from	#182d37
+muse	color	window.mid	#101f25
+muse	color	window.to	#0a1317
 muse	color	text.ink	#f3f6f8
 muse	color	control.ink	#f3f6f8
 muse	color	control.accent	#f3f6f8
@@ -184,8 +212,11 @@ muse	size	light.from	0.3
 muse	size	light.to	0.7
 # muse-light: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(4, 87, 203, 0.14) 0%, rgba(0, 0, 0, 0) 62%)
 # muse-light: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(4, 87, 203, 0.11) 0%, rgba(0, 0, 0, 0) 62%)
-muse-light	size	window.sweep	0
+muse-light	size	window.sweep	1
 muse-light	color	window.fill	#ffffff
+muse-light	color	window.from	#ffffff
+muse-light	color	window.mid	#f7f7f7
+muse-light	color	window.to	#ebebeb
 muse-light	color	text.ink	#0a1317
 muse-light	color	control.ink	#0a1317
 muse-light	color	control.accent	#0a1317
@@ -202,10 +233,10 @@ muse-light	size	shade.soft	0.48
 muse-light	size	light.from	0.3
 muse-light	size	light.to	0.7
 gradient	size	window.sweep	1
-gradient	color	window.from	#4966a8
-gradient	color	window.mid	#155f7c
-gradient	color	window.to	#775113
 gradient	color	window.fill	#155f7c
+gradient	color	window.from	#1b789d
+gradient	color	window.mid	#155f7c
+gradient	color	window.to	#114d64
 gradient	color	text.ink	#f8fafc
 gradient	color	control.ink	#f8fafc
 gradient	color	control.accent	#f8fafc
@@ -222,10 +253,10 @@ gradient	size	shade.soft	0.48
 gradient	size	light.from	0.3
 gradient	size	light.to	0.7
 gradient-light	size	window.sweep	1
-gradient-light	color	window.from	#7ea3ff
-gradient-light	color	window.mid	#93dbf4
-gradient-light	color	window.to	#fad28f
 gradient-light	color	window.fill	#93dbf4
+gradient-light	color	window.from	#b6e7f8
+gradient-light	color	window.mid	#93dbf4
+gradient-light	color	window.to	#7ad3f1
 gradient-light	color	text.ink	#0f172a
 gradient-light	color	control.ink	#0f172a
 gradient-light	color	control.accent	#0f172a
@@ -242,10 +273,10 @@ gradient-light	size	shade.soft	0.48
 gradient-light	size	light.from	0.3
 gradient-light	size	light.to	0.7
 jingle	size	window.sweep	1
-jingle	color	window.from	#5d62a8
-jingle	color	window.mid	#642671
-jingle	color	window.to	#775113
 jingle	color	window.fill	#642671
+jingle	color	window.from	#7d308e
+jingle	color	window.mid	#642671
+jingle	color	window.to	#511f5c
 jingle	color	text.ink	#f8fafc
 jingle	color	control.ink	#f8fafc
 jingle	color	control.accent	#f8fafc
@@ -262,10 +293,10 @@ jingle	size	shade.soft	0.48
 jingle	size	light.from	0.3
 jingle	size	light.to	0.7
 jingle-light	size	window.sweep	1
-jingle-light	color	window.from	#999cf6
-jingle-light	color	window.mid	#e3a3e8
-jingle-light	color	window.to	#fad28f
 jingle-light	color	window.fill	#e3a3e8
+jingle-light	color	window.from	#ecc2f0
+jingle-light	color	window.mid	#e3a3e8
+jingle-light	color	window.to	#dc8de2
 jingle-light	color	text.ink	#0f172a
 jingle-light	color	control.ink	#0f172a
 jingle-light	color	control.accent	#0f172a
@@ -282,10 +313,10 @@ jingle-light	size	shade.soft	0.48
 jingle-light	size	light.from	0.3
 jingle-light	size	light.to	0.7
 phiogy	size	window.sweep	1
-phiogy	color	window.from	#284ea8
-phiogy	color	window.mid	#104587
-phiogy	color	window.to	#186085
 phiogy	color	window.fill	#104587
+phiogy	color	window.from	#1456a9
+phiogy	color	window.mid	#104587
+phiogy	color	window.to	#0d386e
 phiogy	color	text.ink	#f1f2f4
 phiogy	color	control.ink	#f1f2f4
 phiogy	color	control.accent	#f1f2f4
@@ -302,10 +333,10 @@ phiogy	size	shade.soft	0.48
 phiogy	size	light.from	0.3
 phiogy	size	light.to	0.7
 phiogy-light	size	window.sweep	1
-phiogy-light	color	window.from	#6893f6
-phiogy-light	color	window.mid	#80b4f3
-phiogy-light	color	window.to	#88d6f9
 phiogy-light	color	window.fill	#80b4f3
+phiogy-light	color	window.from	#a3c9f6
+phiogy-light	color	window.mid	#80b4f3
+phiogy-light	color	window.to	#66a5f1
 phiogy-light	color	text.ink	#171b21
 phiogy-light	color	control.ink	#171b21
 phiogy-light	color	control.accent	#171b21

@@ -57,6 +57,10 @@ pub const THING: &str = include_str!("../data/thing.tsv");
 pub const ASIDE: &str = include_str!("../data/aside.tsv");
 /// A record's page: the facts of each kind.
 pub const RECORD: &str = include_str!("../data/record.tsv");
+/// The path's screens, each a line a part, and the records its lists and
+/// flows show (appkit pui/path.rs).
+pub const SCREEN: &str = include_str!("../data/screen.tsv");
+pub const SCREEN_RECORD: &str = include_str!("../data/screen-record.tsv");
 /// Where the pictures the site names are on disk.
 pub const ASSET: &str = include_str!("../data/asset.tsv");
 /// The rules of a call.

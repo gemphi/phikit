@@ -20,3 +20,7 @@ deed.side	side
 deed.fold	fold
 deed.pick	pick {name}
 deed.hold	hold {name}
+deed.go	go {name}
+deed.back	back
+deed.jump	jump
+deed.crumbs	crumbs

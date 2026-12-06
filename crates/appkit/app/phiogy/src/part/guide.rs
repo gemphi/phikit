@@ -32,7 +32,9 @@ const RULE: &str = "line.ink";
 /// in; and the word before a look's name when one was chosen.
 pub const START: &str = "start";
 pub const LOOK: &str = "look ";
-/// What the profile tells, before all that is preferred.
+/// What the profile tells, before all that is preferred. Appearance (the
+/// mode and the theme) is the profile's own, on its axes (part/profile),
+/// shown in You - never a primary menu item (the user, 6 December 2026).
 pub const PREFER: &str = "prefer ";
 
 /// A row of the guide: a place's heading, or one of its rooms.

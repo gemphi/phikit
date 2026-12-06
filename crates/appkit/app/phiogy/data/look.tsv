@@ -21,6 +21,64 @@
 # whole, never see-through: what shows through it (a light desktop) would
 # make the ground lighter than what stands on it (the user, the same day).
 # Its panes are still glass, blurring the window inside it.
+# Blue: the one plain look (the user, 6 December 2026: "one plain
+# light-blue theme everywhere ... a very clean screen everywhere, and
+# then we start adding in complexity"). A light-blue ground lit from one
+# side, the light gone by 64% of the way; fields and small buttons
+# white; one blue for what is pressed. `blue-dark` is the same look
+# turned down, never other rows: the ground stays darker than anything
+# on it. Phiogy opens in it and in no other for now (data/app.tsv,
+# `look.only`).
+blue	color	window.fill	#e4eeff
+blue	size	tint.share	0
+blue	color	line.ink	#e2e8f2
+blue	color	text.ink	#0f1a2e
+blue	color	text.dim	#5b6b85
+blue	color	icon.ink	#0f1a2e
+blue	color	control.ink	#0f1a2e
+blue	color	control.accent	#2f6bff
+blue	color	shade.light	#ffffff
+blue	size	shade.share	0.9
+blue	size	shade.rest	0.8
+blue	size	shade.soft	0.6
+blue	size	shade.strong	1
+blue	size	light.to	0.64
+blue	size	window.glass	0
+blue	size	window.sweep	0
+blue	color	window.glow	#ffffff
+blue	size	window.glow.share	0.92
+blue	size	window.glow.turn	90
+blue	color	modal.fill	#e4eeff
+blue	color	modal.veil	#0f1a2e33
+blue	size	surface.turn	90
+blue	size	label.turn	90
+blue-dark	color	window.fill	#0a1430
+blue-dark	size	tint.share	0
+blue-dark	color	line.ink	#ffffff14
+blue-dark	color	text.ink	#eef3ff
+blue-dark	color	text.dim	#9fb2d9
+blue-dark	color	icon.ink	#eef3ff
+blue-dark	color	control.ink	#eef3ff
+blue-dark	color	control.accent	#2f6bff
+blue-dark	color	shade.light	#8cafff
+blue-dark	size	shade.share	0.2
+blue-dark	size	shade.rest	0.8
+blue-dark	size	shade.soft	0.5
+blue-dark	size	shade.strong	1
+blue-dark	size	light.to	0.64
+blue-dark	size	window.glass	0
+blue-dark	size	window.sweep	0
+blue-dark	color	window.glow	#78a0ff
+blue-dark	size	window.glow.share	0.16
+blue-dark	size	window.glow.turn	90
+blue-dark	color	modal.fill	#0a1430
+blue-dark	color	modal.veil	#00000066
+blue-dark	size	surface.turn	90
+blue-dark	size	label.turn	90
+blue-dark	color	path.soft	#16244a
+blue-dark	color	path.link	#8fb0ff
+blue-dark	color	path.fill	#8cafff14
+blue-dark	color	path.part	#040a1c73
 glass	color	window.fill	#1e1e1c
 glass	color	modal.tint	#1e1e1cd9
 glass	color	line.ink	#ffffff24

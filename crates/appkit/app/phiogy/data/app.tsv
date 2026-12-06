@@ -3,7 +3,7 @@
 # window, the host shown in the bar's menu, the space a room is shown
 # in, whether the spaces are shown as tabs over the body, the person's
 # own folder for Phiogy and the file there what they chose is kept in.
-name	Phiogy
+name	phiogy
 key	phiogy
 front	room
 side	guide
@@ -56,7 +56,7 @@ phone.prefer	color shade.light #3b73f7;color window.fill #0f1e46;size shade.shar
 # The house looks Phiogy wears, from appkit's own table every app shares
 # (appkit asset/look.tsv, the web's as the browser works them out):
 # never copied here by hand.
-kit.look	muse jingle
+kit.look	spacex apple glass organic muse gradient jingle phiogy
 # The setting of the system that holds a password for `phiogy
 # --signin`, so none is ever a word of a command line.
 secret	PHIOGY_SECRET
@@ -66,3 +66,6 @@ secret	PHIOGY_SECRET
 bare	library model
 # The tabs over the guide's rooms, in order.
 guide	recent favorite older
+# The one look Phiogy is shown in for now, whatever a person kept before and whatever a phone would open in (the user,
+# 6 December 2026: one plain theme everywhere, then complexity is added back). Empty, and looks are chosen again.
+look.only	blue

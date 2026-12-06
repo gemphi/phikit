@@ -168,9 +168,10 @@ fn auto_at_the_end_of_the_mode_row_follows_the_system_s_light_and_dark_until_a_m
     let first = desk.shade.name().to_string();
     assert!(press(&mut stage, &look, &word("value.auto")));
     let (day, night) = desk.shade.following().expect("on Auto");
-    assert_eq!(night, first);
-    assert!(desk.shade.system(false) && desk.shade.name() == day);
+    // Phiogy opens in its one light blue, whose dark is its twin.
+    assert_eq!((day.as_str(), night.as_str()), (first.as_str(), "blue-dark"));
     assert!(desk.shade.system(true) && desk.shade.name() == night);
+    assert!(desk.shade.system(false) && desk.shade.name() == day);
     stage.send(&PEvent::KeyUp(' '));
     assert_eq!(desk.choice.get("look"), format!("auto {day} {night}"));
     // A mode chosen by hand stops it.

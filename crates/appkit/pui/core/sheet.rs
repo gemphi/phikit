@@ -28,6 +28,15 @@ pub enum PMark {
     /// The picture of that name in `rect`, its corners rounded, lying
     /// as `fit` says.
     Picture { name: String, rect: PRect, radius: f32, fit: PFit },
+    /// From here on what is filled round is filled as this outline, a
+    /// path in a box of a hundred units stretched to that rectangle; an
+    /// empty one ends it.
+    Outline { path: String, rect: PRect },
+    /// The outline of a rounded rectangle, that wide, nothing filled.
+    Ring { rect: PRect, radius: f32, wide: f32, color: PColor },
+    /// From here on each corner of what is filled round takes that share
+    /// of its radius: top left, top right, bottom right, bottom left.
+    Corner([f32; 4]),
     /// What follows, up to the `Unclip` that ends it, is kept inside the
     /// rectangle.
     Clip(PRect),
@@ -137,6 +146,18 @@ impl PPaint for PSheet<'_> {
 
     fn cover(&mut self) {
         self.caret = None;
+    }
+
+    fn corner(&mut self, share: [f32; 4]) {
+        self.mark.push(PMark::Corner(share));
+    }
+
+    fn outline(&mut self, path: &str, whole: PRect) {
+        self.mark.push(PMark::Outline { path: path.to_string(), rect: whole });
+    }
+
+    fn ring(&mut self, rect: PRect, radius: f32, wide: f32, color: PColor) {
+        self.mark.push(PMark::Ring { rect, radius, wide, color });
     }
 
     fn round(&mut self, rect: PRect, radius: f32, color: PColor) {

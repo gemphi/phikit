@@ -3,15 +3,15 @@
 # What the command line says when it is asked what it read: where
 # from ({at}), each host with its rooms ({label}, {count}), and each
 # room ({id}, {label}).
-read.from	Phiogy read its hosts and rooms from {at}
+read.from	phiogy read its hosts and rooms from {at}
 read.venue	{label}: rooms {count}
 read.room	- {id}: {label}
 # And what was said in the room it is opened on ({room}): who, when
 # and what.
 read.said	{room}: {by} at {at}: {text}
 # What the command line says when it serves the line alone.
-line.open	Phiogy's line is open at http://{at}
-line.fail	Phiogy's line could not open: {why}
+line.open	phiogy's line is open at http://{at}
+line.fail	phiogy's line could not open: {why}
 # What a caller with no window says: {peer} is its name on the line,
 # {key} the room, {at} the line, {count} a number, {why} what failed.
 caller.begin	{peer} is joining {key} on {at}

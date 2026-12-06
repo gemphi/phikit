@@ -129,3 +129,14 @@ standing.say	standing.say	0	text:1	-
 standing.code	standing.code	0	text:1	-
 standing.said	standing.said	0	1	-
 standing.tool	standing.tool	0	text:1	2
+# People (part/social.rs): the field's hint; everyone a search finds
+# (id, name, icon, the handle under the name, the face); and the count.
+people.find	people.find	0	text:1	2
+people.found	people.found	0	1	2	-	-	-	-	-	3	-	-	4
+people.count	people.count	0	1	-
+# Friends (part/social.rs): the tabs (value, label with its count); the
+# add-search field's hint; and the active tab's people (id, name, icon,
+# the state under the name, the face, and what can be done at the end).
+friend.tab	friend.tab	0	1	-
+friend.find	friend.find	0	text:1	2
+friend.list	friend.list	0	1	2	-	-	-	-	-	3	-	-	4	-	-	5

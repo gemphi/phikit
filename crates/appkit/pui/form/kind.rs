@@ -39,6 +39,7 @@ pub const DIM: &str = "text.dim";
 pub const LINE: &str = "text.line";
 pub const GAP: &str = "gap";
 pub const RADIUS: &str = "row.radius";
+pub const ICON: &str = "icon.size";
 
 /// One choice of a list: what is kept when it is pressed, its words, a
 /// line about it, a note at its end, its icon, its face (a cell of a
@@ -79,8 +80,9 @@ pub struct PDo {
 pub fn deeds<'a>(kind: &str, choice: &'a [PChoice]) -> Vec<(&'a PChoice, &'a PDo)> {
     match kind {
         "picture" => choice.iter().take(1).flat_map(|c| c.deed.iter().map(move |d| (c, d))).collect(),
-        // A player card's controls stand along its foot, every card's.
-        "player" => choice.iter().flat_map(|c| c.deed.iter().map(move |d| (c, d))).collect(),
+        // A player card's controls stand along its foot, every card's; a
+        // row's stand at its right end, every row's.
+        "player" | "rows" => choice.iter().flat_map(|c| c.deed.iter().map(move |d| (c, d))).collect(),
         _ => Vec::new(),
     }
 }
@@ -178,11 +180,15 @@ fn text(choice: &[PChoice], paint: &mut dyn PPaint, at: PPoint, wide: f32) -> f3
     y
 }
 
-/// Rows, each lit from the left, a note and a level at the end.
+/// Rows, each lit from the left; a note, a level, or round action buttons
+/// at the end. A choice's deeds stand at its right, every row's, and are
+/// returned after all the rows (as `deeds` lists them), so a press on one
+/// is told apart from a press on the row it stands on.
 fn rows(variant: &str, choice: &[PChoice], now: &str, paint: &mut dyn PPaint, at: PPoint, wide: f32, right: bool) -> (f32, Vec<PRect>) {
-    let (gap, line, radius, dim) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS), paint.color(DIM));
+    let (gap, line, radius, icon, dim, ink) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS), paint.size(ICON), paint.color(DIM), paint.color(INK));
     let high = paint.theme().size(ROW).unwrap_or(line * 2.0 + gap / 2.0);
-    let mut rect = Vec::new();
+    let round = icon + gap * 0.5;
+    let (mut rect, mut did) = (Vec::new(), Vec::new());
     for (index, c) in choice.iter().enumerate() {
         let r = PRect::new(at.x, at.y + index as f32 * (high + gap / 4.0), wide, high);
         let light = match c.value == now && !now.is_empty() {
@@ -191,19 +197,35 @@ fn rows(variant: &str, choice: &[PChoice], now: &str, paint: &mut dyn PPaint, at
         };
         label(paint, r, radius, light, right, "");
         let inner = r.inset(gap / 4.0);
-        let right = inner.origin.x + inner.size.width - gap / 4.0;
+        let edge = inner.origin.x + inner.size.width - gap / 4.0;
+        // Its deeds, round, at the row's right; what is on is lit.
+        let count = c.deed.len() as f32;
+        let span = (count * round + (count - 1.0).max(0.0) * gap / 4.0).max(0.0);
+        for (n, deed) in c.deed.iter().enumerate() {
+            let place = PRect::new(edge - span + n as f32 * (round + gap / 4.0), inner.center().y - round / 2.0, round, round);
+            let lit = match deed.on {
+                true => PLight::Strong,
+                false => PLight::Soft,
+            };
+            label(paint, place, round / 2.0, lit, false, "");
+            paint.icon(&deed.icon, PRect::new(place.center().x - icon / 2.0, place.center().y - icon / 2.0, icon, icon), ink);
+            did.push(place);
+        }
+        // Where no deed stands, the note at its end or a level's bar.
         let note = paint.measure(&c.end);
-        (!c.end.is_empty()).then(|| paint.text(PPoint::new(right - note, inner.center().y - line), &c.end, dim));
+        (!c.end.is_empty() && span == 0.0).then(|| paint.text(PPoint::new(edge - note, inner.center().y - line), &c.end, dim));
         let meter = c.level.map_or(0.0, |level| {
             let (most, bar) = (paint.size(METER), paint.size(BAR));
             let long = level.clamp(0.0, 1.0) * most;
-            (long >= 1.0).then(|| label(paint, PRect::new(right - most, inner.center().y + (line - bar) / 2.0, long, bar), bar / 2.0, PLight::Strong, false, ""));
+            (long >= 1.0 && span == 0.0).then(|| label(paint, PRect::new(edge - most, inner.center().y + (line - bar) / 2.0, long, bar), bar / 2.0, PLight::Strong, false, ""));
             most
         });
-        (c.lead(), c.label.as_str(), c.note.as_str()).row(paint, PRect::new(inner.origin.x + gap / 4.0, inner.origin.y, inner.size.width - gap / 2.0, inner.size.height), note.max(meter) + gap / 2.0);
+        let reserve = span.max(note).max(meter) + gap / 2.0;
+        (c.lead(), c.label.as_str(), c.note.as_str()).row(paint, PRect::new(inner.origin.x + gap / 4.0, inner.origin.y, inner.size.width - gap / 2.0, inner.size.height), reserve);
         rect.push(r);
     }
     let end = at.y + choice.len() as f32 * (high + gap / 4.0) - gap / 4.0;
+    rect.extend(did);
     (end.max(at.y), rect)
 }
 

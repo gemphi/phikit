@@ -33,7 +33,24 @@ pub fn next(bond: &str) -> (&'static str, &'static str) {
     }
 }
 
+/// The control of `data/act.tsv` that takes that one step from a bond,
+/// on somebody's profile.
+pub fn step(bond: &str) -> &'static str {
+    match bond {
+        SENT => "cancel",
+        ASKED => "accept",
+        WITH => "part",
+        _ => "ask",
+    }
+}
+
 impl Desk {
+    /// Take the one step the person's standing with somebody allows: ask,
+    /// take the request back, accept theirs, or part.
+    pub fn befriend(&self, id: &str) {
+        self.bind(id, next(&self.bond(id)).0);
+    }
+
     /// How the person and somebody stand, given what the person said:
     /// that, else what the rooms' file says.
     fn stand(&self, said: &Value, id: &str) -> String {

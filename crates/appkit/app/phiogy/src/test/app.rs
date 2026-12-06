@@ -16,7 +16,7 @@ use crate::board::lock;
 #[test]
 fn phiogy_supplies_everything_its_window_names_and_a_view_for_every_part() {
     let app = Phiogy::new(Rc::new(Phiogy::look("")));
-    assert_eq!((app.name(), app.front(), app.side()), ("Phiogy", "room", "guide"));
+    assert_eq!((app.name(), app.front(), app.side()), ("phiogy", "room", "guide"));
     assert!(app.missing().is_empty(), "{:?}", app.missing());
     let bare: Vec<&str> = app.part().list().iter().map(|part| part.slug()).filter(|part| app.content(part).is_none()).collect();
     assert!(bare.is_empty(), "{bare:?}");

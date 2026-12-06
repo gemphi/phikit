@@ -41,12 +41,21 @@ fn the_mark_is_over_the_bar_and_is_the_pin_of_the_bar_s_menu() {
     let spot = PCaption::default().spot(&frame(&window, PMode::Mobile, &look), &bar(), &look);
     assert_eq!(spot, [(PRect::new(0.0, 0.0, 40.0, 40.0), PDeed::Side)]);
     // Where the bar is a drawer, the caption is the web's bar on a
-    // phone: the button at its start draws the bar out, as the mark
-    // after it does, and the user at its end opens what their row does.
+    // phone: the one button at its start draws the bar out (there is no
+    // mark beside it), and the user at its end opens what their row does.
     let look = PLook::read(&format!("{LOOK}size\tcaption.height\t40\nsize\tactivity.drawer\t1\n"));
     let spot = PCaption::default().spot(&frame(&window, PMode::Mobile, &look), &bar(), &look);
     let user = PDeed::Open("profile".to_string());
-    assert_eq!(spot, [(PRect::new(40.0, 0.0, 40.0, 40.0), PDeed::Side), (PRect::new(0.0, 0.0, 40.0, 40.0), PDeed::Side), (PRect::new(760.0, 0.0, 40.0, 40.0), user)]);
+    assert_eq!(spot, [(PRect::new(0.0, 0.0, 40.0, 40.0), PDeed::Side), (PRect::new(760.0, 0.0, 40.0, 40.0), user)]);
+}
+
+#[test]
+fn a_hand_s_button_is_the_icon_the_table_seats_hand_and_no_row_of_the_bar() {
+    let bar = PActivity::read("book\tBook\tfeather\thead\tspace\tlayout\ndraw\tBook\tbook-pin\thand\nlayout\tLayout\tgrid\ttop\tspace\tlayout\n");
+    assert_eq!(bar.draw.as_deref(), Some("book-pin"));
+    assert_eq!(bar.item.iter().map(|item| item.entry.slug.as_str()).collect::<Vec<_>>(), ["layout"]);
+    // A table with none keeps the kit's.
+    assert_eq!(PActivity::read("book\tBook\tfeather\thead\n").draw, None);
 }
 
 #[test]
