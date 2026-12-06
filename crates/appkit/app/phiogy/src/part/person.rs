@@ -24,7 +24,7 @@ use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
 use appkit::pui::form::PForm;
 use appkit::pui::layout::section_toned;
 
-use super::{Desk, GAP, Tool};
+use super::{Desk, GAP, Tool, bond};
 use crate::data;
 use crate::site::Member;
 
@@ -46,6 +46,7 @@ enum Act {
     Wide,
     Big,
     Message(String),
+    Bond,
     Follow,
     Mute,
 }
@@ -94,6 +95,25 @@ impl Person {
         let banner = Some(one.banner.as_str()).filter(|banner| !banner.is_empty()).and_then(|banner| paint.tone(banner, PFit::Cover));
         banner.or_else(|| face.and_then(|cell| paint.tone(&cell.sheet, PFit::Cell { column: cell.column, index: cell.index })))
     }
+
+    /// What can be done with somebody, in order: write to them; the one
+    /// step their standing as a friend allows (ask, take the request back,
+    /// accept, part - lit while they are friends or were asked); follow
+    /// them; mute them. Each a control of `data/act.tsv` as a pill (icon,
+    /// word, whether it is on) and what a press on it does. Nothing for
+    /// the person themself. The profile and its floating card draw these.
+    fn deeds<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
+        let text = &self.desk.text;
+        let other = one.id != self.desk.site.me;
+        let stand = self.desk.bond(&one.id);
+        let all = [
+            (MESSAGE, Act::Message(self.desk.direct_room(&one.id)), false),
+            (bond::step(&stand), Act::Bond, matches!(stand.as_str(), bond::WITH | bond::SENT)),
+            (FOLLOW, Act::Follow, self.desk.follows(&one.id)),
+            (QUIET, Act::Mute, self.desk.muted(&one.id)),
+        ];
+        all.into_iter().filter(|_| other).filter_map(|(name, act, on)| self.tool.of(name, on, text).map(|(icon, word)| ((icon, word, on), act))).collect()
+    }
 }
 
 impl PDraw for Person {
@@ -128,11 +148,9 @@ impl PDraw for Person {
         let tone = self.tone(paint, &one);
         let mut top = section_toned(paint, PPoint::new(left, from), wide, tone, &mut |paint| self.card(paint, PPoint::new(left, from), wide, &one)) + gap * 0.75;
         spot.push((self.grow.get(), Act::Big));
-        // What can be done: write to them, follow them, mute them.
-        let direct = Some(self.desk.direct_room(&one.id)).filter(|_| one.id != self.desk.site.me);
-        let other = one.id != self.desk.site.me;
-        let deed = [(MESSAGE, direct.map(Act::Message), false), (FOLLOW, Some(Act::Follow).filter(|_| other), self.desk.follows(&one.id)), (QUIET, Some(Act::Mute).filter(|_| other), self.desk.muted(&one.id))];
-        let deed: Vec<((&str, &str, bool), Act)> = deed.into_iter().filter_map(|(name, act, on)| Some(((self.tool.of(name, on, text)?.0, self.tool.of(name, on, text)?.1, on), act?))).collect();
+        // What can be done: write to them, befriend them, follow them,
+        // mute them.
+        let deed = self.deeds(&one);
         let pill: Vec<(&str, &str, bool)> = deed.iter().map(|(pill, _)| *pill).collect();
         // As many on a line as the column is wide, the rest under them.
         let (rect, high) = pill.draw_lines(paint, PPoint::new(left, top), wide);
@@ -226,6 +244,7 @@ impl PView for Person {
                     Act::Wide => self.desk.now.wide.set(!self.desk.now.wide.get()),
                     Act::Big => self.big.set(!self.big.get()),
                     Act::Message(room) => _ = self.desk.show(&room),
+                    Act::Bond => self.desk.befriend(&who),
                     Act::Follow => self.desk.follow(&who),
                     Act::Mute => self.desk.mute(&who),
                 }
