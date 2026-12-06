@@ -140,9 +140,12 @@ impl Platform for MobilePlatform {
         Task::ready(Ok(()))
     }
 
-    fn prompt_for_paths(&self, _options: PathPromptOptions) -> oneshot::Receiver<Result<Option<Vec<PathBuf>>>> {
+    /// A phone has no disk to look through: the host shows the system's
+    /// picker, several at once where several are asked for, and the
+    /// files chosen are answered by the paths of their copies.
+    fn prompt_for_paths(&self, options: PathPromptOptions) -> oneshot::Receiver<Result<Option<Vec<PathBuf>>>> {
         let (sender, receiver) = oneshot::channel();
-        _ = sender.send(Ok(None));
+        self.host.choose(options.multiple, sender);
         receiver
     }
 

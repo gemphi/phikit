@@ -32,6 +32,8 @@
 - [x] A file kept (`Save`, the download buttons): no dialog; it goes to the phone's downloads under its own name, numbered when taken (`kept.rs`). Android: the shared `Download` folder, and the media index is told at once (`media.rs`), so Files lists it; iOS: the app's Documents, shown in Files.
 - [x] Android: HTTPS trusts the phone's own roots (`SSL_CERT_DIR`), and `temp_dir` is the app's cache (appkit `screen/phone.rs`).
 - [x] Android: the words a desk takes on its command line come in the start intent's `args` (`intent.rs`).
+- [x] Android: choose files (`prompt_for_paths`): the system's picker of documents (`pick.rs`, phiogy `android/java` `Pick`, a fragment that hears the picker's answer), any kind, several at once where the app asks for several; each copied into the app's `files/chosen` (`chosen.rs`), their paths the answer. No permission: the pick is the person's leave.
+- [ ] iOS: choose files through `UIDocumentPickerViewController` into `IosHost::choose` (the same `chosen::wait` / `chosen::answer`); until then the control answers nothing chosen. Not written: it cannot be built or tried from Windows.
 - [ ] Android 8 and 9: ask for `WRITE_EXTERNAL_STORAGE` at run time (JNI), or the copy into Download is refused.
 - [ ] Tell the person where the file went (a notice on the stage), since no dialog showed it.
 - [ ] Android: open a link and copy through Java (`ClipboardManager`, an `ACTION_VIEW` intent).

@@ -8,6 +8,7 @@
 //! Everything but the two hosts compiles on every system, so a desk
 //! checks it and runs its tests.
 
+pub mod chosen;
 mod dispatcher;
 mod display;
 mod host;
@@ -31,6 +32,8 @@ pub mod intent;
 pub mod media;
 #[cfg(target_os = "android")]
 pub mod permit;
+#[cfg(target_os = "android")]
+pub mod pick;
 #[cfg(target_os = "android")]
 pub mod said;
 #[cfg(target_os = "ios")]

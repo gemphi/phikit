@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Phiogy on Android: a NativeActivity with no Java of its own. The
-     activity loads libphiogy.so and starts it at android_main
-     (src/phone.rs). It draws with Vulkan, talks to phiegg.com, and
+<!-- Phiogy on Android: a NativeActivity, with a few lines of Java of
+     the app's own beside it (java/, Pick: the picker of files, a
+     fragment added to the activity). The activity loads libphiogy.so
+     and starts it at android_main (src/phone.rs). It draws with Vulkan, talks to phiegg.com, and
      keeps its own window across a turn of the screen or a keyboard. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.phiegg.phiogy"
@@ -28,7 +29,7 @@
 
     <application
         android:label="phiogy"
-        android:hasCode="false"
+        android:hasCode="true"
         android:requestLegacyExternalStorage="true"
         android:theme="@style/Phiogy">
         <activity
