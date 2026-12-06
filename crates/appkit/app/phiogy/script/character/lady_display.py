@@ -124,7 +124,7 @@ def first():
     look = table.one(told_, 'firstlook')[0]
     plants = [(name, collection, (float(x), float(y), float(z)), float(turn)) for name, collection, x, y, z, turn in table.of(told_, 'firstplant')]
     couches = [(asset, float(x), float(y), float(turn)) for asset, x, y, turn in table.of(told_, 'firstcouch')]
-    hx, hy, hturn, hmove = table.one(told_, 'firsther')
+    hx, hy, hturn, htable, hmove = table.one(told_, 'firsther')
     shots = {name: (tuple(float(c) for c in cells[:3]), tuple(float(c) for c in cells[3:6]), float(cells[6]), float(cells[7])) for name, *cells in table.of(told_, 'firstshot')}
     undone = wear.dressed(look)
     try:
@@ -138,7 +138,7 @@ def first():
         tones = singer.tones()
         her = player.own(rig, player.faces(source, [mine], instead), parts)
         player.cast(her, mine, source, instead, tones[next(iter(tones))], set())
-        act.struck(her['rig'], act.moves('vogue')[hmove], heel.TURN[lady_heel.NAME])
+        act.struck(her['rig'], act.moves(htable)[hmove], heel.TURN[lady_heel.NAME])
         player.put(her, (float(hx), float(hy)), float(hturn))
         stage = {'scene': scene, 'eye': eye, 'ground': ground}
         for name, (way_to, centre, wide, lens) in shots.items():

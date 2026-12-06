@@ -365,9 +365,11 @@ place	check	acro-lady/clip	clipping	checks
 # 01 sailor, 02 cowboy, 03 floral, 04 beach, 05 venus, 07 ember, 08 recruit, 09 patrol,
 # 10 tunic, 11 scarlet, 12 fur, 13+14 raven, 15 teal, 16 seville, 17 tent, 01-left towel
 # (06 is a video-player frame, not a look).
-worn	lady-sailor	sailor	vogue	poise	sash
-worn	lady-cowboy	cowboy	vogue	sash	poise
-worn	lady-floral	floral	vogue	poise	bend
+# Looks with a measured move of her own (lady-pose.tsv, measured from the stills) strike
+# it; the rest hold the vogue moves. The three bead moves wait for the silver bead look.
+worn	lady-sailor	sailor	lady-pose	sailor-walk
+worn	lady-cowboy	cowboy	lady-pose	cowboy-stand
+worn	lady-floral	floral	lady-pose	chatty-bird
 worn	lady-beach	beach	vogue	perch	poise
 worn	lady-venus	venus	vogue	sash	poise
 worn	lady-ember	ember	vogue	poise	sash
@@ -383,6 +385,8 @@ worn	lady-tent	tent	vogue	sit	poise
 worn	lady-towel	towel	vogue	poise	bend
 # The MUSE line's lily dress (lady-lily.tsv), the seventeenth of her wardrobe.
 worn	lady-lily	lily	vogue	poise	sash
+# The first scene's blue-black (lady-saloon.tsv), the eighteenth, in its own dance kick.
+worn	lady-saloon	saloon	lady-pose	saloon-kick
 # sheet: how tall a cell of the collection sheet is (pixels); ground: the sheet's ground
 # (the series is pure light: a white ground, dark ink).
 sheet	520
