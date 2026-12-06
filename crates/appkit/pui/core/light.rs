@@ -55,8 +55,16 @@ pub const INK: &str = "text.ink";
 pub const SWEEP: &str = "window.sweep";
 pub const SWEPT: [&str; 3] = ["window.from", "window.mid", "window.to"];
 
-/// The window's ground: the look's sweep where it lays one, else its
-/// one colour (`window.fill`).
+/// The one-shade glows a look lays over its ground, each its own colour
+/// fading to nothing: `window.glow` and `window.glow2`, with a `.share`
+/// (how much of the colour shows at the most) and a `.turn` (the way it
+/// fades, as `SURFACE`) each. A glow is one shade to nothing, never two
+/// colours in one gradient (the user, 6 December 2026); a look names one
+/// from each far corner where it wants two, as the muse look's tints are.
+pub const GLOW: [&str; 2] = ["window.glow", "window.glow2"];
+
+/// The window's ground: the look's sweep where it lays one, else its one
+/// colour (`window.fill`); then any one-shade glows it names, over it.
 pub fn ground(paint: &mut dyn PPaint, rect: PRect) {
     let swept = paint.size(SWEEP) > 0.0;
     let colours: Vec<PColor> = SWEPT.iter().filter(|_| swept).filter_map(|token| paint.theme().color(token)).collect();
@@ -66,6 +74,18 @@ pub fn ground(paint: &mut dyn PPaint, rect: PRect) {
             paint.fill(rect, fill);
         }
         _ => paint.sweep(rect, &colours),
+    }
+    GLOW.iter().for_each(|name| glow(paint, rect, name));
+}
+
+/// One glow over the ground: the look's colour at the share it names (its
+/// own alpha where it names none), fading to nothing along its turn. A
+/// look without the colour lays none.
+fn glow(paint: &mut dyn PPaint, rect: PRect, name: &str) {
+    if let Some(color) = paint.theme().color(name) {
+        let share = paint.theme().size(&format!("{name}.share")).unwrap_or(color.a);
+        let turn = paint.theme().size(&format!("{name}.turn")).unwrap_or(135.0);
+        paint.blend(rect, 0.0, PColor { a: share, ..color }, PColor { a: 0.0, ..color }, turn);
     }
 }
 
