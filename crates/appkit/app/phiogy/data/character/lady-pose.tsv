@@ -8,9 +8,10 @@
 #
 # The stills: the client's attachments of 6 December 2026. They were briefed as
 # acro-lady/reference/acro-lady-ref-18..29, but the files on disk under those names hold
-# other material (phone-roll frames, a clock, a flower), so the six stills measured here are
+# other material (phone-roll frames, a clock, a flower), so the stills measured here are
 # filed beside their proofs instead, as acro-lady/pose/<move>-still.*; the intended ref
-# numbers are named on each move.
+# numbers are named on each move. Every bead view of the set is measured, each a move of
+# its own, and each of the two chatty statues has its own hold.
 #
 # chatty-bird is measured from acro-lady-ref-31 (the sculptor's chatty-statue, pulled from
 # the client's Drive on 6 December 2026); ref-30 is the same piece's bust detail. The
@@ -137,6 +138,82 @@ step	bead-dance	L	-0.006	-0.001	0.000	0	0	0
 knee	bead-dance	R	-0.496	0.218	-1.166
 knee	bead-dance	L	-0.383	0.236	0.267
 hold	bead-dance	none
+#
+# bead-hair: the silver bead set, hand in hair (the client's "hand-in-hair" view) - her
+# left hand buried in her hair, her right arm down past her bracelet wrist to the
+# skirt's front, her legs crossed low.
+lean	bead-hair	-0.013	-0.034	-0.055	-0.8	-0.8	-0.0
+turn	bead-hair	head	18.9	0.2	41.6
+turn	bead-hair	hand_fk.L	13.3	-8.7	-0.9
+turn	bead-hair	hand_fk.R	18.7	-4.4	-2.2
+aim	bead-hair	upper_arm_fk.R	0.08	-0.39	-0.92
+aim	bead-hair	forearm_fk.R	0.59	-0.46	-0.66
+# Her left hand rises past her face's side into the hair at her crown (a swing toward
+# behind her head was tried and sat 38 degrees off the painting: the measured way wins;
+# in the beach proof the sunhat stands where her hair would be).
+aim	bead-hair	upper_arm_fk.L	0.86	-0.33	-0.39
+aim	bead-hair	forearm_fk.L	0.05	-0.47	0.88
+step	bead-hair	L	-0.043	-0.106	0.000	0	0	0
+step	bead-hair	R	0.063	0.106	0.000	0	0	0
+knee	bead-hair	R	0.390	0.513	0.447
+knee	bead-hair	L	0.389	0.493	0.270
+hold	bead-hair	none
+touch	bead-hair	L	R
+#
+# bead-preen: the silver bead set, hand in hair with the hair worn high - turned a
+# quarter to her right, her left hand gripping the hair, her right hand at her hip front.
+lean	bead-preen	-0.032	0.016	-0.055	-3.4	-1.5	0.1
+turn	bead-preen	head	30.1	2.6	-78.9
+turn	bead-preen	hand_fk.L	-2.7	-6.5	-5.9
+turn	bead-preen	hand_fk.R	-5.6	-4.6	3.2
+aim	bead-preen	upper_arm_fk.R	-0.69	-0.20	-0.69
+aim	bead-preen	forearm_fk.R	-0.47	-0.58	-0.67
+# Her left hand grips the hair at the side of her head (the backward swing sat 38
+# degrees off the painting: the measured way wins).
+aim	bead-preen	upper_arm_fk.L	0.85	0.04	-0.53
+aim	bead-preen	forearm_fk.L	-0.62	-0.47	0.63
+step	bead-preen	R	-0.017	-0.066	0.000	0	0	0
+step	bead-preen	L	0.017	0.026	0.000	0	0	0
+knee	bead-preen	R	-0.417	0.463	0.275
+knee	bead-preen	L	-0.526	0.569	0.533
+hold	bead-preen	none
+touch	bead-preen	L	R
+#
+# bead-holder: the silver bead set with the gold cigarette holder - stood with her legs
+# crossed close, her right hand at her hip, her left arm down by her thigh (the holder
+# is not modelled), her face a little to her right.
+lean	bead-holder	-0.012	-0.035	-0.055	-2.0	1.7	-0.1
+turn	bead-holder	head	18.7	-2.7	42.5
+turn	bead-holder	hand_fk.L	8.9	-8.1	2.2
+turn	bead-holder	hand_fk.R	-10.2	4.5	-13.9
+aim	bead-holder	upper_arm_fk.R	0.25	-0.54	-0.80
+aim	bead-holder	forearm_fk.R	0.77	-0.50	-0.40
+aim	bead-holder	upper_arm_fk.L	0.64	-0.26	-0.73
+aim	bead-holder	forearm_fk.L	0.61	-0.43	-0.66
+step	bead-holder	R	0.026	0.055	0.000	0	0	0
+step	bead-holder	L	-0.026	-0.065	0.000	0	0	0
+knee	bead-holder	R	0.517	0.631	0.191
+knee	bead-holder	L	0.415	0.487	-0.107
+grip	bead-holder	L	0.4
+hold	bead-holder	none
+touch	bead-holder	R
+#
+# chatty-shoulder: Chatty-Whims with the parrot at her shoulder (ref-30, the bust detail
+# of the sculptor's parrot piece) - stood square, her weight even, her left hand raised
+# toward her chin as if steadying the perch at her left shoulder, her head turned a
+# little toward the bird, her right arm at rest. A bust alone, and which side it shows
+# cannot be read off the bronze: the right-side reading sat 109 degrees off at the fit,
+# the left settles, so the bird is taken at her LEFT shoulder. Her head, neck, near
+# shoulder and raised hand are measured, the rest written from the brief and proved held.
+lean	chatty-shoulder	0.000	0.000	-0.010	0.0	0.0	0.0
+turn	chatty-shoulder	head	5	-5	60
+aim	chatty-shoulder	upper_arm_fk.L	0.25	-0.25	-0.93
+aim	chatty-shoulder	forearm_fk.L	-0.20	-0.35	0.91
+aim	chatty-shoulder	upper_arm_fk.R	-0.20	0.00	-0.98
+aim	chatty-shoulder	forearm_fk.R	-0.15	-0.10	-0.98
+grip	chatty-shoulder	L	0.3
+hold	chatty-shoulder	none
+touch	chatty-shoulder	L
 #
 # chatty-bird: Chatty-Whims holding the bird (ref-31, the statue) - her right elbow low,
 # the forearm raised so the bird perches on her fist at the height of her face, her head
