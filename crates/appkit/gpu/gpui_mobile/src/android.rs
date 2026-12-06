@@ -46,6 +46,8 @@ const DOWNLOAD: &str = "Download";
 /// Where Android keeps its fonts.
 const FONTS: &str = "/system/fonts";
 const SHARED: &str = "Android";
+/// The folder of the app's own that a picture chosen is copied into.
+const CHOSEN: &str = "chosen";
 
 /// When the system says an input happened, as an `Instant`: its time is
 /// `System.nanoTime`, the monotonic clock `Instant` reads too, so it is
@@ -247,6 +249,17 @@ impl Host for AndroidHost {
 
     fn open_url(&self, url: &str) {
         crate::link::open(&self.app, url);
+    }
+
+    /// The photo picker (`pick.rs`); the picture chosen is copied into
+    /// the app's own folder, where it stays for the stream to show.
+    fn choose(&self, answer: crate::chosen::Answer) {
+        let Some(folder) = self.app.internal_data_path() else {
+            _ = answer.send(Ok(None));
+            return;
+        };
+        crate::chosen::wait(answer, folder.join(CHOSEN));
+        crate::pick::ask(&self.app);
     }
 }
 

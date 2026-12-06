@@ -39,6 +39,8 @@
 - [x] Android 8 to 10: `WRITE_EXTERNAL_STORAGE` asked for at run time (`permit.rs`); until it is granted a copy goes to the app's own Download folder. Not tried: the emulator is Android 14.
 - [x] Tell the person where the file went: appkit tells the app `kept <path>` (`screen/errand.rs`), and Phiogy's status line says "Saved to Download/<name>" for `status.kept` seconds (seen on the emulator).
 - [x] Android: open a link (`link.rs`, an `ACTION_VIEW` intent). Nothing in Phiogy opens one yet, so it is not seen.
+- [x] Android: choose a file (`prompt_for_paths`): the system's photo picker (`pick.rs`, phiogy `android/java` `Pick`, a fragment that hears the picker's answer), the picture copied into the app's `files/chosen` (`chosen.rs`), its path the answer; so the composer's picture control posts on a phone as on a desk.
+- [ ] iOS: choose a file through `PHPickerViewController` into `IosHost::choose` (the same `chosen::wait` / `chosen::answer`); until then the picture control answers nothing chosen. Not written: it cannot be built or tried from Windows.
 - [ ] Android: copy through Java (`ClipboardManager`, which wants a thread with a Looper); and open a kept file in its own app (`Launch`, which wants a content address).
 - [ ] iOS: open a link (`openURL:options:completionHandler:`).
 - [x] Android: the launcher's icon, an adaptive icon of the mark on the look's ground (`android/res.ps1`; seen on the emulator).
