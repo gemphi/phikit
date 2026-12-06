@@ -11,6 +11,7 @@
 //! others leave.
 
 use super::{DIM, GAP, ICON, INK as TEXT, ROW as LINE};
+use crate::pui::block::PText;
 use crate::pui::core::light::label;
 use crate::pui::core::{PLight, PPaint, PPoint, PRect};
 use crate::pui::window::{PDeed, PEntry, PWindow};
@@ -76,6 +77,10 @@ pub struct PGroup {
     pub item: Vec<PItem>,
     /// Whether it holds the app's side part in place of rows.
     pub side: bool,
+    /// Whether its rows stand side by side in a grid of chips, as many a
+    /// row as the width allows, instead of one under another. A heading's
+    /// target names it (`head grid`).
+    pub grid: bool,
 }
 
 /// A group as it is laid out: its ground, its heading's row, its rows.
@@ -103,20 +108,43 @@ impl PItem {
         });
         let group = &mut self.group[index];
         match word(5) {
-            HEAD => group.head = word(3).to_string(),
+            HEAD => {
+                group.head = word(3).to_string();
+                group.grid = word(6) == "grid";
+            }
             SIDE => group.side = true,
             _ => group.item.push(PItem { entry: PEntry::new(word(2), word(3), word(4)), deed, ..PItem::default() }),
         }
     }
 }
 
-/// How high a group is: half a gap round its rows, a row for each and one
+/// How many chips stand in a row of a grid group, given the width a row
+/// has: as many as fit a chip two rows wide, at least one and never more
+/// than there are chips.
+fn grid_cols(items: usize, band: f32, row: f32) -> usize {
+    let cell = (row * 2.5).max(1.0);
+    ((band / cell).floor() as usize).clamp(1, items.max(1))
+}
+
+/// How many lines of rows a group lays: one per row down a list, or the
+/// rows of a grid when its chips stand side by side.
+fn lines(group: &PGroup, band: f32, row: f32) -> usize {
+    match group.grid {
+        true => {
+            let n = grid_cols(group.item.len(), band, row);
+            group.item.len().div_ceil(n)
+        }
+        false => group.item.len(),
+    }
+}
+
+/// How high a group is: half a gap round its rows, a line for each and one
 /// for its heading. One that holds the side part has no height of its
 /// own.
-fn high(group: &PGroup, row: f32, pad: f32) -> f32 {
+fn high(group: &PGroup, row: f32, pad: f32, band: f32) -> f32 {
     match group.side {
         true => 0.0,
-        false => pad * 2.0 + (group.item.len() + usize::from(!group.head.is_empty())) as f32 * row,
+        false => pad * 2.0 + (lines(group, band, row) + usize::from(!group.head.is_empty())) as f32 * row,
     }
 }
 
@@ -127,15 +155,28 @@ fn high(group: &PGroup, row: f32, pad: f32) -> f32 {
 /// ones otherwise; the one that holds the side part takes what is left.
 pub fn lay<'a>(group: &'a [PGroup], room: PRect, theme: &dyn PTheme) -> Vec<PLaid<'a>> {
     let (row, pad) = (theme.size(ROW).unwrap_or_default(), theme.size(GAP).unwrap_or_default() / 2.0);
+    // The width a group's rows have, inside the half-gap round the card and
+    // the whole gap each side its rows keep: what a grid lays its chips in.
+    let band = (room.size.width - pad * 6.0).max(0.0);
     let seated = |seat: PSeat| group.iter().filter(move |group| group.seat == seat);
-    let tall = |seat: PSeat| seated(seat).map(|group| high(group, row, pad) + pad).sum::<f32>();
-    let (top, foot) = (room.origin.y + tall(PSeat::Top), room.origin.y + room.size.height - tall(PSeat::Bottom));
+    let tall = |seat: PSeat| seated(seat).map(|group| high(group, row, pad, band) + pad).sum::<f32>();
+    let top = room.origin.y + tall(PSeat::Top);
+    // When the groups do not all fit, they stand one under another from the
+    // top, so none laps another: the foot ones follow the middle instead of
+    // being pinned to the foot. A side group still takes what is left.
+    let has_side = seated(PSeat::Center).any(|group| group.side);
+    let content = tall(PSeat::Top) + tall(PSeat::Center) + tall(PSeat::Bottom);
+    let overflow = !has_side && content > room.size.height;
+    let foot = match overflow {
+        true => top + tall(PSeat::Center),
+        false => room.origin.y + room.size.height - tall(PSeat::Bottom),
+    };
     // What the middle may take, and what its groups with rows do take.
     let (free, fixed) = ((foot - pad - top).max(0.0), (tall(PSeat::Center) - pad).max(0.0));
     let spare = (free - fixed).max(0.0);
-    let middle = match seated(PSeat::Center).any(|group| group.side) {
-        true => top,
-        false => (room.center().y - fixed / 2.0).min(foot - pad - fixed).max(top),
+    let middle = match (has_side, overflow) {
+        (true, _) | (_, true) => top,
+        (false, false) => (room.center().y - fixed / 2.0).min(foot - pad - fixed).max(top),
     };
     let mut at = [(PSeat::Top, room.origin.y), (PSeat::Center, middle), (PSeat::Bottom, foot)];
     let (left, wide) = (room.origin.x + pad, room.size.width - pad * 2.0);
@@ -144,12 +185,27 @@ pub fn lay<'a>(group: &'a [PGroup], room: PRect, theme: &dyn PTheme) -> Vec<PLai
         let slot = at.iter_mut().find(|(seat, _)| *seat == one.seat).expect("every seat is in the list");
         let height = match one.side {
             true => spare,
-            false => high(one, row, pad),
+            false => high(one, row, pad, band),
         };
         let rect = PRect::new(left, slot.1, wide, height);
         slot.1 += height + pad;
         let first = rect.origin.y + pad + usize::from(!one.head.is_empty()) as f32 * row;
-        let line = |index: usize| PRect::new(left + pad, first + index as f32 * row, wide - pad * 2.0, row);
+        // Child rows keep a clear margin inside the group card: a half gap
+        // was too tight to read the step from parent card to child, so they
+        // are inset a whole gap each side (the user, 6 December 2026).
+        let inset = pad * 2.0;
+        // A list lays one row under another the whole width; a grid lays
+        // its chips side by side, as many a row as the width allows, each
+        // chip half a gap from the next.
+        let cols = match one.grid {
+            true => grid_cols(one.item.len(), wide - inset * 2.0, row),
+            false => 1,
+        };
+        let cell = ((wide - inset * 2.0) / cols as f32).max(0.0);
+        let line = |index: usize| {
+            let (down, across) = (index / cols, index % cols);
+            PRect::new(left + inset + across as f32 * cell, first + down as f32 * row, (cell - pad).max(0.0), row)
+        };
         out.push(PLaid { group: one, rect, row: one.item.iter().enumerate().map(|(index, item)| (line(index), item)).collect() });
     }
     out
@@ -180,20 +236,41 @@ pub fn draw(group: &[PGroup], room: PRect, window: &PWindow, over: Option<PPoint
     let (icon, round, line, row) = (paint.size(ICON), paint.size(ROUND), paint.size(LINE), paint.size(ROW));
     let pad = paint.size(GAP) / 2.0;
     for PLaid { group, rect, row: list } in lay(group, room, paint.theme()).into_iter().filter(|laid| laid.rect.size.height > 0.0) {
-        label(paint, rect, round, PLight::Rest, true, "");
+        // Depth is a side, not a strength (puikit tokens.scss): one shade
+        // at every level, the light turning each step in so nested grounds
+        // weave instead of piling up. The card, on the page, is lit from
+        // the left; its rows run against it from the right; an icon chip
+        // in a row turns back to the left.
+        label(paint, rect, round, PLight::Rest, false, "");
         if !group.head.is_empty() {
             paint.text(PPoint::new(rect.origin.x + pad * 2.0, rect.origin.y + pad + (row - line) / 2.0), &group.head, dim);
         }
         for (rect, item) in list {
             let on = item.deed.as_ref().is_some_and(|deed| window.shows(deed));
-            match (on, over.is_some_and(|at| rect.contains(at)) && item.deed.is_some()) {
-                (true, _) => label(paint, rect, round / 2.0, PLight::Rest, false, LIT),
-                (false, true) => label(paint, rect, round / 2.0, PLight::Soft, false, ""),
+            let hover = over.is_some_and(|at| rect.contains(at)) && item.deed.is_some();
+            // Every row is a ground against its card, the same shade lit
+            // from the right. Emphasis is the other axis, laid on top: the
+            // shown row wears the active fill, the hovered one is brought
+            // up to the strong shade - same depth, more light.
+            label(paint, rect, round / 2.0, PLight::Rest, true, "");
+            match (on, hover) {
+                (true, _) => label(paint, rect, round / 2.0, PLight::Strong, true, LIT),
+                (false, true) => label(paint, rect, round / 2.0, PLight::Strong, true, ""),
                 (false, false) => {}
             }
             let middle = rect.center().y;
-            paint.icon(&item.entry.icon, PRect::new(rect.origin.x + pad, middle - icon / 2.0, icon, icon), ink);
-            paint.text(PPoint::new(rect.origin.x + pad * 2.0 + icon, middle - line / 2.0), &item.entry.label, text);
+            // And every icon stands on a chip against its row, the light
+            // turned back to the left.
+            let side = icon + pad;
+            let tile = PRect::new(rect.origin.x + pad, middle - side / 2.0, side, side);
+            label(paint, tile, side * 0.32, PLight::Rest, false, "");
+            paint.icon(&item.entry.icon, PRect::new(tile.center().x - icon / 2.0, tile.center().y - icon / 2.0, icon, icon), ink);
+            // The label stands after the tile, cut to what the row leaves:
+            // a chip in a grid has far less width than a row down a list.
+            let textx = tile.origin.x + side + pad;
+            let avail = (rect.origin.x + rect.size.width - textx).max(0.0);
+            let words = item.entry.label.as_str().fit(avail, &*paint);
+            paint.text(PPoint::new(textx, middle - line / 2.0), &words, text);
         }
     }
 }
