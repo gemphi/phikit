@@ -43,7 +43,7 @@ weight	0.08	2.0	-0.055
 pose	both-hips	scarlet	0.4	8	0	-10	hip	hip	stand	stand	-	L
 pose	hands-high	venus	0.5	12	-6	15	raised	raised	stand	cross	-	L
 pose	parade	teal	0.0	5	0	0	hang	hang	stride	trail	-	R
-pose	kick-left	ember	-0.6	18	-7	-32	out	out	kick	stand	L:0.7	R
+pose	kick-left	ember	-0.6	18	-7	-32	out	out	cross	stand	-	R
 pose	look-back	raven	-0.4	16	-9	-160	hang	glance	stand	tip	-	R
 pose	coquette	seville	0.5	10	3	-24	hip	collar	stand	cross	-	L
 pose	perch-call	fur	0.4	30	-12	-18	out	perch	stand	cross	R:0.9	L
@@ -55,3 +55,8 @@ pose	preen-hair	tunic	0.3	6	-10	14	hair	preen	stand	tip	-	R
 # floor-length gown hang, a close fit no skin-weighted drape can pass a limb through without
 # tearing. Both read fine with the milder leg, and lose nothing a hands-on-hips or a
 # hands-raised pose needs from its legs (6 Dec).
+#
+# kick-left is written calmer still (cross, not the full kick) - the client's second
+# review: this collection reads as the house's normal, modest poses, not a dance
+# frame's own high kick bearing her leg through a slit; the kick stays where it
+# belongs, the first scene's own struck move (lady-display.tsv's firsther).
