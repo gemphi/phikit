@@ -198,7 +198,10 @@ impl PStage {
         let hand = self.drawn();
         let lit = self.down.is_some_and(|point| least(&hand, point).is_some());
         self.down = next;
-        next.is_none() && lit
+        // In a hand there is no pointer once the finger is lifted: nothing
+        // stays lit where it last touched.
+        let lifted = next.is_none() && self.frame.hand && self.over.take().is_some();
+        (next.is_none() && lit) || lifted
     }
 
     /// Light what the pointer is over, of the things a part says can be

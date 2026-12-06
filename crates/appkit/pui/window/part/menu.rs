@@ -212,7 +212,13 @@ pub fn lay<'a>(group: &'a [PGroup], room: PRect, theme: &dyn PTheme) -> Vec<PLai
         let apart = theme.size(APART).unwrap_or_default().min(row / 2.0);
         let line = |index: usize| {
             let (down, across) = (index / cols, index % cols);
-            PRect::new(left + inset + across as f32 * cell, first + down as f32 * row + apart / 2.0, (cell - pad).max(0.0), row - apart)
+            // Down a list a row has all its card leaves it; in a grid a
+            // chip stands half a gap from the next.
+            let wide = match cols {
+                1 => cell,
+                _ => (cell - pad).max(0.0),
+            };
+            PRect::new(left + inset + across as f32 * cell, first + down as f32 * row + apart / 2.0, wide, row - apart)
         };
         out.push(PLaid { group: one, rect, row: one.item.iter().enumerate().map(|(index, item)| (line(index), item)).collect() });
     }

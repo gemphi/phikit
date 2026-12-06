@@ -68,5 +68,8 @@ fn in_a_theme_with_light_the_bar_and_its_menu_are_one_pane_their_lights_woven_an
     // large as a chip, in the light's colour at full strength; then
     // the menu's three groups.
     assert!(sheet.mark.iter().any(|mark| matches!(mark, PMark::Icon { name, rect, color } if name == "soft-fill" && *rect == PRect::new(6.25, 556.25, 37.5, 37.5) && color.a == 0.5)));
-    assert_eq!(lit.len(), 9);
+    // After the pane's two lights and the bar's four chips: the menu's
+    // three groups, each of their three rows, and a tile under each
+    // row's icon.
+    assert_eq!(lit.len(), 15);
 }

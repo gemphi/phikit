@@ -56,11 +56,12 @@ fn a_group_in_the_middle_stands_round_the_middle_while_there_is_room() {
 #[test]
 fn a_press_on_a_row_does_its_deed() {
     let spot = menu::spot(&group("layout"), ROOM, &PLook::read(LOOK));
-    let tell = (PRect::new(60.0, 55.0, 180.0, 40.0), PDeed::Tell("begin".to_string()));
-    let show = (PRect::new(60.0, 95.0, 180.0, 40.0), PDeed::Show("shading".to_string()));
-    assert_eq!(spot, [tell, show, (PRect::new(60.0, 550.0, 180.0, 40.0), PDeed::Open("pref".to_string()))]);
+    // A row stands a whole gap, 10, inside its group's card at each side.
+    let tell = (PRect::new(65.0, 55.0, 170.0, 40.0), PDeed::Tell("begin".to_string()));
+    let show = (PRect::new(65.0, 95.0, 170.0, 40.0), PDeed::Show("shading".to_string()));
+    assert_eq!(spot, [tell, show, (PRect::new(65.0, 550.0, 170.0, 40.0), PDeed::Open("pref".to_string()))]);
     // Under a heading the rows start a row lower.
-    assert_eq!(menu::spot(&group("more"), ROOM, &PLook::read(LOOK))[0].0, PRect::new(60.0, 305.0, 180.0, 40.0));
+    assert_eq!(menu::spot(&group("more"), ROOM, &PLook::read(LOOK))[0].0, PRect::new(65.0, 305.0, 170.0, 40.0));
 }
 
 #[test]
@@ -75,21 +76,26 @@ fn every_group_has_a_ground_of_its_own_and_the_row_shown_is_lit_against_it() {
         };
         (sheet.mark.iter().filter_map(blend).collect::<Vec<_>>(), sheet.text_list().into_iter().map(str::to_string).collect::<Vec<_>>())
     };
-    // The three groups, each lit from its right, against the bar's
-    // icons beside them; the window shows the layout space, so no row
+    // Depth is a side: each group's card is lit from its left, every row
+    // on it against that from its right, and the icon's tile in the row
+    // from the left again. The window shows the layout space, so no row
     // is what it shows.
-    let ground = [(PRect::new(55.0, 50.0, 190.0, 90.0), 12.0, 0.0, 0.25, 90.0), (PRect::new(55.0, 145.0, 190.0, 395.0), 12.0, 0.0, 0.25, 90.0), (PRect::new(55.0, 545.0, 190.0, 50.0), 12.0, 0.0, 0.25, 90.0)];
-    assert_eq!(lit(&window(), "layout"), (ground.to_vec(), vec!["New".to_string(), "Open".to_string(), "Preferences".to_string()]));
-    // Showing the other space lights the row that goes there, the other
-    // way: from its left.
+    let card = |top: f32, high: f32| (PRect::new(55.0, top, 190.0, high), 12.0, 0.25, 0.0, 90.0);
+    let line = |top: f32| [(PRect::new(65.0, top, 170.0, 40.0), 6.0, 0.0, 0.25, 90.0), (PRect::new(70.0, top + 7.5, 25.0, 25.0), 8.0, 0.25, 0.0, 90.0)];
+    let ground = [vec![card(50.0, 90.0)], line(55.0).to_vec(), line(95.0).to_vec(), vec![card(145.0, 395.0), card(545.0, 50.0)], line(550.0).to_vec()].concat();
+    assert_eq!(lit(&window(), "layout"), (ground, vec!["New".to_string(), "Open".to_string(), "Preferences".to_string()]));
+    // Showing the other space lights the row that goes there more, from
+    // the same side: emphasis is laid over the row's own ground.
     let mut shading = window();
     assert!(shading.show("shading"));
-    assert_eq!(lit(&shading, "layout").0[1], (PRect::new(60.0, 95.0, 180.0, 40.0), 6.0, 0.25, 0.0, 90.0));
+    assert_eq!(lit(&shading, "layout").0[3..5], [(PRect::new(65.0, 95.0, 170.0, 40.0), 6.0, 0.0, 0.25, 90.0), (PRect::new(65.0, 95.0, 170.0, 40.0), 6.0, 0.0, 0.5, 90.0)]);
     // A heading stands over its rows, a gap in.
     assert_eq!(lit(&window(), "more").1, ["Look", "Light", "Dark"]);
     let mut sheet = PSheet::new(&look);
     menu::draw(&group("more"), ROOM, &window(), None, &mut sheet);
     assert!(sheet.mark.contains(&PMark::Text { at: PPoint::new(65.0, 275.0), text: "Look".to_string(), color: look.color("text.dim").unwrap_or_default() }));
-    assert!(sheet.mark.contains(&PMark::Icon { name: "sun".to_string(), rect: PRect::new(65.0, 315.0, 20.0, 20.0), color: PColor::default() }));
-    assert!(sheet.mark.contains(&PMark::Text { at: PPoint::new(90.0, 315.0), text: "Light".to_string(), color: PColor::default() }));
+    // A row's icon stands in the middle of its tile, half a gap inside the
+    // row, and its words half a gap after the tile.
+    assert!(sheet.mark.contains(&PMark::Icon { name: "sun".to_string(), rect: PRect::new(72.5, 315.0, 20.0, 20.0), color: PColor::default() }));
+    assert!(sheet.mark.contains(&PMark::Text { at: PPoint::new(100.0, 315.0), text: "Light".to_string(), color: PColor::default() }));
 }
