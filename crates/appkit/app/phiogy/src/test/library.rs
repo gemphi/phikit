@@ -289,8 +289,9 @@ fn eight_looks_and_the_plain_ones_draw_a_faint_line_down_the_sidebar() {
     let (app, stage, _) = staged(DESK);
     let list = app.desk().shade.list();
     // Eight looks, Silver, and sixteen of glass (the user, 25 November
-    // 2026), and the web's Jingle and Muse (28 November 2026).
-    assert_eq!(list.len(), 27, "{list:?}");
+    // 2026), the web's Jingle and Muse (28 November 2026), and Phiogy's
+    // blue, first (6 December 2026).
+    assert_eq!(list.len(), 28, "{list:?}");
     assert!(["plain", "plain-dark", "silver", "vision", "horizon", "graphite"].iter().all(|name| list.contains(name)));
     let shade = app.desk().shade.clone();
     // The sidebar's line: down its edge, where the page begins (a

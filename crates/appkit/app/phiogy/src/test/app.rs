@@ -147,6 +147,25 @@ fn every_icon_a_table_names_has_a_drawing_on_disk() {
 }
 
 #[test]
+fn on_a_desk_and_in_a_hand_phiogy_opens_blue_and_a_look_chosen_after_is_that_look_whole() {
+    // Nobody has kept a look: the first of data/look.tsv, Phiogy's blue,
+    // at every size (the user, 6 December 2026: the desk as the phone).
+    for size in [DESK, HAND] {
+        let (app, _, _) = staged(size);
+        let shade = app.desk().shade.clone();
+        let ground = shade.color("window.fill").expect("a ground");
+        assert_eq!(shade.name(), "blue");
+        assert!(ground.b > ground.r && ground.b > ground.g && ground.a == 1.0, "{ground:?}");
+        assert_eq!(shade.color("shade.light"), PLook::read("color\tc\t#3b73f7").color("c"));
+        // Another look chosen is that look, none of the blue over it.
+        assert!(app.desk().dress("silver"));
+        let own = Phiogy::shade(&Phiogy::look(""));
+        assert!(own.turn("silver"));
+        assert_eq!((shade.color("window.fill"), shade.color("shade.light")), (own.color("window.fill"), own.color("shade.light")));
+    }
+}
+
+#[test]
 fn in_every_dark_look_the_ground_is_whole_and_no_lighter_than_its_own_colour_whatever_the_light() {
     use appkit::theme::{PTheme, lightness};
     let look = crate::app::Phiogy::look("");

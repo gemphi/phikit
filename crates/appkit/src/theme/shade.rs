@@ -38,22 +38,38 @@ impl PShade {
     /// look's name, and after it a row that changes the theme for that
     /// look, as a theme writes one. A row `from` and another look's name
     /// begins it with that look's rows, which the rows after it change
-    /// (the sixteen glass looks are Liquid Glass with their own tint). In
-    /// the table's order, the first shown.
+    /// (the sixteen glass looks are Liquid Glass with their own tint). The
+    /// look it names may be written later in the table, as a house look
+    /// an app wears is. In the table's order, the first shown.
     pub fn read(base: &PLook, table: &str) -> PShade {
-        let mut list: Vec<(String, String)> = Vec::new();
+        // Each look's rows as written: a row, or the look it begins with.
+        let mut list: Vec<(String, Vec<Result<String, String>>)> = Vec::new();
         for line in table.lines().filter(|line| !line.trim().is_empty() && !line.starts_with('#')) {
             let (name, row) = line.split_once('\t').unwrap_or((line, ""));
-            let rows = match row.split_once('\t') {
-                Some(("from", other)) => list.iter().find(|(known, _)| known == other.trim()).map(|(_, rows)| rows.clone()).unwrap_or_default(),
-                _ => format!("{row}\n"),
+            let part = match row.split_once('\t') {
+                Some(("from", other)) => Err(other.trim().to_string()),
+                _ => Ok(format!("{row}\n")),
             };
             match list.iter_mut().find(|(known, _)| known == name.trim()) {
-                Some((_, own)) => *own += &rows,
-                None => list.push((name.trim().to_string(), rows)),
+                Some((_, own)) => own.push(part),
+                None => list.push((name.trim().to_string(), vec![part])),
             }
         }
-        PShade::new(list.into_iter().map(|(name, rows)| (name, base.with(&rows))).collect())
+        let look = list.iter().map(|(name, _)| (name.clone(), base.with(&PShade::rows(&list, name, list.len())))).collect();
+        PShade::new(look)
+    }
+
+    /// A look's rows, those of the look it begins with first; no deeper
+    /// than `left` looks, so two that begin with each other end.
+    fn rows(list: &[(String, Vec<Result<String, String>>)], name: &str, left: usize) -> String {
+        let own = list.iter().find(|(known, _)| known == name).map(|(_, own)| own.as_slice()).unwrap_or_default();
+        own.iter()
+            .map(|part| match (part, left) {
+                (Ok(row), _) => row.clone(),
+                (Err(_), 0) => String::new(),
+                (Err(other), _) => PShade::rows(list, other, left - 1),
+            })
+            .collect()
     }
 
     /// Follow the system's light and dark (the user, 25 November 2026):

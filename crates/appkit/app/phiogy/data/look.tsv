@@ -12,7 +12,22 @@
 # ground lets the desktop show, blurred by the system (window.glass), and
 # the window's panes, its bar and a panel that floats, blur what is
 # behind them inside it (glass.*). Buttons, rows and icons are not glass.
-# Glass opens first: it is the default (the user, 25 November 2026).
+#
+# Phiogy's blue opens first, on a phone and on a desk alike, for anyone
+# who has kept no look of their own (the user, 27 November 2026:
+# "Phiogy should be blue"; 6 December 2026: the desk the same as the
+# phone and the web). It is Muse, the web's look (a house look, below),
+# with Phiogy's blue light and a navy ground under it; the light's
+# colour tints the ground (data/theme.tsv `tint.token`), so it stays as
+# dark as Muse's own. A modal stands on the same navy.
+blue	from	muse
+blue	color	shade.light	#3b73f7
+blue	color	window.fill	#0f1e46
+blue	color	modal.tint	#0f1e46d9
+blue	size	shade.share	0.12
+blue	size	surface.turn	90
+blue	size	label.turn	90
+# Glass was the default until then (the user, 25 November 2026).
 # In the dark looks the light is faint, so what is chosen or on is lit
 # three and a half times the share (`shade.strong`): it reads as chosen.
 # Glass with nothing open keeps its own grey ground; only a modal's veil
@@ -59,14 +74,16 @@ dark	size	shade.share	0.08
 dark	size	shade.strong	3.5
 # Jingle, the web Phiogy's look: its rows are appkit's house looks (the
 # web's as the browser works them out, appkit asset/look.tsv, named in
-# data/app.tsv `kit.look`), never copied here. A phone opens in it (data/app.tsv `phone.look`; the user,
-# 28 November 2026: the phone's look is to be the web's). Here only what
-# the web has no token for: a modal's tint, the window's middle colour
-# let through, and the veil over the window under it.
-jingle	color	modal.tint	#642671d9
+# data/app.tsv `kit.look`), never copied here. Here only what
+# the web has no token for: a modal's tint, and the veil over the window
+# under it. The tint is Phiogy's blue, the web Phiogy's middle colour
+# (appkit asset/look.tsv `phiogy` window.mid), as light as Jingle's own
+# purple, let through: a modal is Phiogy's, never another hue's.
+jingle	color	modal.tint	#104587d9
 jingle	color	modal.veil	#00000055
-# Muse, the web's look a phone opens in: its rows are appkit's house
-# looks too; here only a modal's tint, its ground let through, and the
+# Muse, the web's look (the user, 28 November 2026: "default theme is
+# this: muse"), which Phiogy's blue begins with: its rows are appkit's
+# house looks too; here only a modal's tint, its ground let through, and the
 # veil under it. (Its two faint glows, radial, are not laid yet.)
 muse	color	modal.tint	#0a1317d9
 muse	color	modal.veil	#00000077

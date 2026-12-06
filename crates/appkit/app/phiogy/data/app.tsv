@@ -45,14 +45,6 @@ phone.asset	asset
 # them (the user, 1 December 2026: the package was 133 MB, nearly all
 # of it the characters' and Once City's scenes).
 phone.leave	*.usda *.usdc *.usdz *.usd *.blend *.png *.jpg *.jpeg *.webp *.exr *.hdr *.ktx2
-# The look a phone opens in while the person has kept none: Muse, the
-# web's (the user, 28 November 2026: "default theme is this: muse").
-phone.look	muse
-# What a phone prefers over that look while the person has kept no
-# Appearance of their own: Phiogy's blue, as the desk wears it (the
-# user, 27 November 2026: "Phiogy should be blue"), written as the
-# profile's Appearance keeps it.
-phone.prefer	color shade.light #3b73f7;color window.fill #0f1e46;size shade.share 0.12;size surface.turn 90;size label.turn 90
 # The house looks Phiogy wears, from appkit's own table every app shares
 # (appkit asset/look.tsv, the web's as the browser works them out):
 # never copied here by hand.

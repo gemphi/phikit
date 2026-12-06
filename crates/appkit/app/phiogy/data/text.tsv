@@ -57,6 +57,7 @@ venue.room	rooms: {count}
 venue.none	No host was read from {at}
 guide.none	No rooms
 # The looks.
+look.blue	Blue
 look.light	Light
 look.dark	Dark
 look.glass	Glass

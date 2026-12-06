@@ -112,18 +112,10 @@ impl Phiogy {
         PHost::declare(&mut host, data::REGION);
         let shade = Rc::new(Phiogy::shade(&look));
         let choice = store.map(|store| Choice::kept(store, own.get("setting"))).unwrap_or_default();
-        // A phone with no look kept opens in the web's (`phone.look`),
-        // and with no Appearance kept in Phiogy's blue (`phone.prefer`).
-        let phone = cfg!(any(target_os = "android", target_os = "ios"));
-        let first = |name: &str| {
-            let kept = choice.get(name);
-            match (kept.is_empty(), phone) {
-                (true, true) => own.get(&format!("phone.{name}")).to_string(),
-                _ => kept,
-            }
-        };
-        crate::part::dressed(&shade, &first("look"));
-        shade.prefer(&first("prefer"));
+        // With no look kept, a phone and a desk alike open in the first
+        // of data/look.tsv: Phiogy's blue.
+        crate::part::dressed(&shade, &choice.get("look"));
+        shade.prefer(&choice.get("prefer"));
         let choice = Rc::new(choice);
         // The library is a desk's: a browser has no disk to read it from.
         #[cfg(not(target_family = "wasm"))]

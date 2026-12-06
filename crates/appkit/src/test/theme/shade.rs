@@ -79,3 +79,17 @@ fn a_look_of_a_table_begins_from_another_and_changes_what_it_says() {
     assert!(shade.turn("light") && shade.color("ink") == Some(PColor::new(0.0, 0.0, 0.0, 1.0)));
 }
 
+#[test]
+fn a_look_may_begin_from_one_written_after_it_as_a_house_look_is() {
+    let base = PLook::read("color\tink\t#000000\nsize\tblur\t1\n");
+    // Blue is first, so shown first, and begins with Muse, whose rows
+    // come later (an app's own rows, then the house's); its own hold.
+    let table = "blue\tfrom\tmuse\nblue\tsize\tblur\t20\nmuse\tsize\tblur\t8\nmuse\tcolor\tink\t#ffffff\n";
+    let shade = PShade::read(&base, table);
+    assert_eq!((shade.list(), shade.name()), (vec!["blue", "muse"], "blue"));
+    assert_eq!((shade.color("ink"), shade.size("blur")), (Some(PColor::new(1.0, 1.0, 1.0, 1.0)), Some(20.0)));
+    // Two looks that begin with each other still read.
+    let round = PShade::read(&base, "a\tfrom\tb\nb\tfrom\ta\nb\tsize\tblur\t3\n");
+    assert!(round.turn("a") && round.size("blur") == Some(3.0));
+}
+
