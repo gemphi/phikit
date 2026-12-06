@@ -43,6 +43,8 @@ const DOWNLOAD: &str = "Download";
 /// Where Android keeps its fonts.
 const FONTS: &str = "/system/fonts";
 const SHARED: &str = "Android";
+/// The folder of the app's own that the files chosen are copied into.
+const CHOSEN: &str = "chosen";
 
 /// Keep the activity, before gpui starts: `android_main` calls this first.
 pub fn begin(app: AndroidApp) {
@@ -262,6 +264,17 @@ impl Host for AndroidHost {
     /// The shared Download folder, under the shared storage's root.
     fn kept(&self) -> Option<PathBuf> {
         Some(storage()?.join(DOWNLOAD))
+    }
+
+    /// The picker of documents (`pick.rs`); each file chosen is copied
+    /// into the app's own folder, where it stays for the stream to show.
+    fn choose(&self, many: bool, answer: crate::chosen::Answer) {
+        let Some(folder) = self.app.internal_data_path() else {
+            _ = answer.send(Ok(None));
+            return;
+        };
+        crate::chosen::wait(answer, folder.join(CHOSEN));
+        crate::pick::ask(&self.app, many);
     }
 }
 
