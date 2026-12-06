@@ -13,7 +13,7 @@ use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PRecord, P
 use crate::pui::window::{PDeed, PStep, PWish};
 use crate::theme::{PLook, PTheme};
 
-const LOOK: &str = "size\ttext.line\t20\nsize\ttext.advance\t8\nsize\thead.line\t30\nsize\ticon.size\t16\nsize\tpath.column\t390\nsize\tpath.pad\t10\nsize\tpath.rim\t12\nsize\tpath.ridge\t8\nsize\tpath.gap\t12\nsize\tpath.row\t44\nsize\tpath.button\t48\nsize\tpath.field\t48\nsize\tpath.back\t40\nsize\tpath.picture\t44\nsize\tpath.small\t34\nsize\tpath.radio\t22\nsize\tpath.box.width\t1120\nsize\tpath.box.height\t680\nsize\tpath.step.width\t460\nsize\tpath.lid\t2\nword\tpath.step\tStep {n} of {of}\n";
+const LOOK: &str = "size\ttext.line\t20\nsize\ttext.advance\t8\nsize\thead.line\t30\nsize\ticon.size\t16\nsize\tpath.column\t390\nsize\tpath.pad\t10\nsize\tpath.rim\t12\nsize\tpath.ridge\t8\nsize\tpath.gap\t12\nsize\tpath.row\t44\nsize\tpath.button\t48\nsize\tpath.field\t48\nsize\tpath.back\t40\nsize\tpath.picture\t44\nsize\tpath.small\t34\nsize\tpath.radio\t22\nsize\tpath.box.width\t1120\nsize\tpath.box.height\t680\nsize\tpath.step.width\t460\nsize\tpath.lid\t2\nsize\tpath.flute\t6\nsize\tpath.flute.wide\t6\nsize\tpath.flute.long\t15\nword\tpath.step\tStep {n} of {of}\n";
 const SCREEN: &str = "# a comment\nwelcome\tbrand\tmiddle\tlogo\tphiogy\t-\nwelcome\tfoot\tmiddle\tbutton\tJoin\tsignin\nsignin\ttop\tstart\tback\t-\tback\nsignin\ttop\tmiddle\tstep\tjoin\t-\nsignin\task\tmiddle\theading\tYour email?\t-\nsignin\tfield\tmiddle\tfield\tEmail\t-\nsignin\tspace\tmiddle\tspace\t-\t-\nsignin\tfoot\tmiddle\tbutton\tSend\tcode\ncode\ttop\tstart\tback\t-\tback\ncode\ttop\tmiddle\tstep\tjoin\t-\ncode\tfoot\tmiddle\tbutton\tContinue\thome\nhome\ttop\tstart\ttitle\tRooms\t-\nhome\trooms\tmiddle\tlist:room\t-\t-\nrow:room\titem\tstart\tname\t{name}\t-\nrow:room\titem\tend\tsmall\tJoin\troom\nhome@desktop\ttop\tstart\ttitle\tRooms at a desk\t-\npick\task\tmiddle\theading\tWhich?\t-\npick\task\tmiddle\tlist:room\t-\t-\n";
 const RECORD: &str = "room\tLobby\tAll day\t-\nroom\tMusic\tTogether\t-\njoin\tEmail\t1\tsignin\njoin\tCode\t2\tcode\nflow\tJoin us\t-\tjoin\n";
 const PHONE: PRect = PRect { origin: PPoint { x: 0.0, y: 0.0 }, size: PSize { width: 390.0, height: 800.0 } };
@@ -199,6 +199,32 @@ fn a_screen_s_own_rows_are_filled_from_the_record_it_is_about() {
     // A mark is a part the table names: round, of the size a picture is.
     let laid = PLayer { paint: &sheet, table: &table, guide: &PPlain, screen: "you", mode: PMode::Mobile }.lay(PHONE, 0.0);
     assert!(laid.piece.iter().any(|piece| piece.kind == PKind::Mark && piece.rect.size.width == 44.0 && piece.line == ["#"]));
+}
+
+#[test]
+fn the_box_has_six_flutes_an_edge_each_lit_at_the_edge_and_fading_inward() {
+    let look = PLook::read(&format!("{LOOK}color\tshade.light\t#ffffff\nsize\tshade.share\t0.5\nsize\tshade.rest\t0.5\nsize\tshade.soft\t0.5\nsize\tshade.strong\t1\n"));
+    let mut path = PPath::new("screen", "welcome", Rc::new(table()), Rc::new(PPlain), PWish::default());
+    path.set_frame(PHONE);
+    let mut sheet = PSheet::new(&look);
+    path.draw(&mut sheet, PPoint::default());
+    // A flute is a blend as wide and as long as the theme says, the light
+    // at the edge and nothing at its far end.
+    let flute: Vec<(f32, f32, f32)> = sheet.mark.iter().filter_map(|mark| match mark {
+        PMark::Blend { rect, from, to, turn, .. } if rect.size.width == 6.0 && rect.size.height == 15.0 => Some((rect.origin.y, *turn, from.a - to.a)),
+        _ => None,
+    }).collect();
+    assert_eq!(flute.len(), 12, "six at the top and six at the foot: {flute:?}");
+    let (top, foot): (Vec<_>, Vec<_>) = flute.iter().partition(|(y, ..)| *y < 400.0);
+    assert!(top.len() == 6 && top.iter().all(|(_, turn, fade)| *turn == 180.0 && *fade > 0.0), "down from the top edge: {top:?}");
+    assert!(foot.len() == 6 && foot.iter().all(|(_, turn, fade)| *turn == 0.0 && *fade > 0.0), "up from the foot: {foot:?}");
+    // Where the box lies on its side they are on its walls, fading across.
+    let mut desk = PPath::new("screen", "code", Rc::new(table()), Rc::new(PPlain), PWish::default());
+    desk.set_frame(DESK);
+    let mut sheet = PSheet::new(&look);
+    desk.draw(&mut sheet, PPoint::default());
+    let across = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Blend { rect, turn, .. } if rect.size.width == 15.0 && rect.size.height == 6.0 && (*turn == 90.0 || *turn == 270.0))).count();
+    assert_eq!(across, 12);
 }
 
 #[test]

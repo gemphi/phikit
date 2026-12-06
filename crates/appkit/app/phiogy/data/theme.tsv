@@ -359,9 +359,10 @@ size	swatch.ring	3
 # code are; at a desk, how wide a page is at the most, how far a card's
 # parts stand from its edges and its halves from each other, how large
 # the open box is at the most and how wide a step's own rows are; how
-# round the box, what is set into it, a row and a field are; how far
-# apart the flutes of its short walls stand; and how much of a step
-# still to come shows.
+# round the box, what is set into it, a row and a field are; how many
+# flutes its short walls have (the user, 7 December 2026: six, "twice
+# as thick, round, soft, and fading away from the edge"), how wide and
+# how long each is; and how much of a step still to come shows.
 size	path.column	390
 size	path.pad	10
 size	path.rim	12
@@ -387,7 +388,9 @@ size	path.round	42
 size	path.round.part	32
 size	path.round.row	22
 size	path.round.field	14
-size	path.flute	16
+size	path.flute	6
+size	path.flute.wide	6
+size	path.flute.long	15
 size	path.faint	0.38
 # The lid, the box shut: its panel is twice as high as the foot under it
 # (the user, 6 December 2026: two to one, not halves).

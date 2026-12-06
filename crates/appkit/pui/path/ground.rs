@@ -19,34 +19,42 @@ pub const SET: &str = "path.part";
 /// The share of its radius the bottom left corner of a block's ground
 /// takes: less than the others (the user, 6 December 2026).
 pub const LESS: &str = "path.corner";
-/// How round the box, what is set into it and a row are; and how far
-/// apart the flutes of its short walls stand.
+/// How round the box, what is set into it and a row are; and how many
+/// flutes its short walls have, how wide and how long each is.
 pub const ROUND: &str = "path.round";
 pub const INNER: &str = "path.round.part";
 pub const LINE: &str = "path.round.row";
 pub const FLUTE: &str = "path.flute";
+pub const WIDE: &str = "path.flute.wide";
+pub const LONG: &str = "path.flute.long";
 
-/// The soft ridges of the box's short walls: a row of short lit strokes
-/// along two facing edges of its rim, the top and the foot where it
-/// stands, the sides where it lies.
+/// The flutes of the box's short walls, as the lunch box has them: a
+/// few thick, round ridges along two facing edges of its rim (the top
+/// and the foot where it stands, the sides where it lies), spaced
+/// evenly between the corners, each the theme's light at the edge and
+/// gone before it reaches what is set into the rim (the user, 7
+/// December 2026: "six of them, twice as thick, round, soft, and fading
+/// away from the edge").
 fn flute(paint: &mut dyn PPaint, tray: PRect, side: bool) {
-    let (pitch, rim, round) = (paint.size(FLUTE), paint.size(RIM), paint.size(ROUND));
-    if pitch <= 0.0 {
-        return;
-    }
-    let (long, thick) = (rim * 0.6, pitch / 5.0);
-    let run = match side {
-        true => tray.size.height,
-        false => tray.size.width,
+    let (count, wide, long) = (paint.size(FLUTE).max(0.0) as usize, paint.size(WIDE), paint.size(LONG));
+    let (rim, round) = (paint.size(RIM), paint.size(ROUND));
+    let Some(shade) = PLight::Strong.shade(paint.theme()).filter(|_| count > 0 && wide > 0.0 && long > 0.0) else { return };
+    let (run, far) = match side {
+        true => (tray.size.height, tray.size.width),
+        false => (tray.size.width, tray.size.height),
     };
-    let count = ((run - round * 2.0) / pitch).max(0.0) as usize;
+    // A quarter of the rim in from the edge, as far from each corner as
+    // the box is round, and the rest shared out between them.
+    let (edge, each) = (rim * 0.25, (run - round * 2.0) / count as f32);
     for index in 0..count {
-        let at = round + (index as f32 + 0.5) * pitch;
+        let at = round + (index as f32 + 0.5) * each - wide / 2.0;
+        // Lit at the edge, fading inward: down from the top, up from
+        // the foot; across from each wall where the box lies.
         let pair = match side {
-            true => [PRect::new(tray.origin.x + rim * 0.2, tray.origin.y + at, long, thick), PRect::new(tray.origin.x + tray.size.width - rim * 0.2 - long, tray.origin.y + at, long, thick)],
-            false => [PRect::new(tray.origin.x + at, tray.origin.y + rim * 0.2, thick, long), PRect::new(tray.origin.x + at, tray.origin.y + tray.size.height - rim * 0.2 - long, thick, long)],
+            true => [(PRect::new(tray.origin.x + edge, tray.origin.y + at, long, wide), RIGHT), (PRect::new(tray.origin.x + far - edge - long, tray.origin.y + at, long, wide), LEFT)],
+            false => [(PRect::new(tray.origin.x + at, tray.origin.y + edge, wide, long), DOWN), (PRect::new(tray.origin.x + at, tray.origin.y + far - edge - long, wide, long), UP)],
         };
-        pair.into_iter().for_each(|stroke| label(paint, stroke, thick / 2.0, PLight::Strong, false, ""));
+        pair.into_iter().for_each(|(stroke, turn)| paint.blend(stroke, wide / 2.0, shade, PColor { a: 0.0, ..shade }, turn));
     }
 }
 
@@ -99,9 +107,11 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
 }
 
 /// Where a light fades to, as `PPaint::blend` turns: up from the foot,
-/// down from the top.
+/// down from the top, and across from either wall.
 const UP: f32 = 0.0;
+const RIGHT: f32 = 90.0;
 const DOWN: f32 = 180.0;
+const LEFT: f32 = 270.0;
 
 /// A ground that is light only, the strongest at one edge and gone before
 /// the other, along that turn.
