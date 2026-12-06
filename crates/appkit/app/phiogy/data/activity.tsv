@@ -12,8 +12,12 @@
 # no row has a menu. After these rows the bar has one for each host
 # the person is in, with its mark (`Desk::place`). A row that names
 # nothing to do only shows its menu (data/menu.tsv); one that names
-# something does that as well.
+# something does that as well. The row seated `hand` is, on a phone, the
+# one button at the caption's start that draws the bar out, in place of
+# the three lines, with no mark beside it: the web's pin holding
+# Phiogy's bars (script/pin.py, the user, 29 November 2026).
 phiogy	phiogy	phiogy	head	space	room
+draw	phiogy	phiogy-pin	hand
 room	Rooms	chat	top	tell	direct
 venue	Hosts	globe	top	space	venue
 menu	Menu	layout-grid	center

@@ -21,6 +21,7 @@ pub mod region;
 mod set;
 pub mod space;
 mod stage;
+mod trail;
 pub mod zone;
 
 pub use area::PArea;
@@ -36,6 +37,7 @@ pub use region::PRegion;
 pub use set::{PEntry, PSet};
 pub use space::PSpace;
 pub use stage::{KEEP, PStage};
+pub use trail::{PFrom, PStep, PTrail};
 /// What the app keeps the width a person dragged the bar's menu to under.
 pub use part::activity::KEPT as MENU_WIDTH;
 pub use zone::PZone;
@@ -88,12 +90,14 @@ pub struct PWindow {
     fold: bool,
     /// The row of the bar whose menu is the one to show.
     pick: String,
+    /// The pages opened over the space, the last on top (`trail.rs`).
+    trail: PTrail,
 }
 
 impl PWindow {
     /// A window on these spaces, showing the first.
     pub fn new(title: &str, space: Vec<PSpace>) -> PWindow {
-        PWindow { title: title.to_string(), space, active: 0, front: 0, modal: None, wide: false, drawer: false, fold: false, pick: String::new() }
+        PWindow { title: title.to_string(), space, active: 0, front: 0, modal: None, wide: false, drawer: false, fold: false, pick: String::new(), trail: PTrail::default() }
     }
 
     /// The space it shows.
@@ -141,6 +145,11 @@ impl PWindow {
     /// Have that row's menu be the one to show, without drawing it out.
     pub fn choose(&mut self, row: &str) {
         self.pick = row.to_string();
+    }
+
+    /// The pages opened over the space.
+    pub fn trail(&self) -> &PTrail {
+        &self.trail
     }
 
     /// The modal that is open, if one is.

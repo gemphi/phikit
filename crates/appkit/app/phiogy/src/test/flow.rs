@@ -110,8 +110,9 @@ fn step_7_my_profile_says_where_the_line_is_and_how_many_are_on_it() {
 fn step_8_in_a_hand_the_room_is_alone_and_the_caption_draws_my_rooms_out() {
     let (app, mut stage, look) = staged(HAND);
     assert_eq!(part(&stage), ["title", "room", "status"]);
-    // The caption's button draws the bar out, my rooms beside it.
-    assert!(icon(&mut stage, &look, "menu"));
+    // The caption's one button, Phiogy's pin, draws the bar out, my
+    // rooms beside it.
+    assert!(icon(&mut stage, &look, "phiogy-pin"));
     assert_eq!(part(&stage), ["guide"]);
     // The Rooms row draws out the direct list; a press on one opens it.
     assert!(press(&mut stage, &look, "Lora Vale"));

@@ -1,8 +1,10 @@
 //! The person's card as it floats over the room, beside a face or a name
 //! pressed in what was said: the same card the people's place shows
 //! (`card.rs`) and the same things to do with them, on a float's ground
-//! (the kit's `pop`), as wide as the theme says. Its arrow opens them in
-//! the people's place, whole; a press outside it, or Escape, puts it away.
+//! (the kit's `pop`), as wide as the theme says. Its arrow opens them
+//! whole, as a page of the trail that slides in over everything (the
+//! user, 6 December 2026: "it should open its window with a button");
+//! a press outside it, or Escape, puts it away.
 
 use appkit::pui::block::{PBand, pop};
 use appkit::pui::core::{PPaint, PPoint, PRect, PSize};
@@ -79,8 +81,8 @@ impl Person {
         match act {
             Some(Act::Big) => {
                 *now.card.borrow_mut() = None;
-                *now.thread.borrow_mut() = None;
-                *now.who.borrow_mut() = Some(id);
+                let name = self.desk.person(&id).map(|one| one.name).unwrap_or_default();
+                self.desk.wish.borrow_mut().push(appkit::pui::window::PDeed::Go(appkit::pui::window::PStep::new(super::PAGE, &id, &name)));
             }
             Some(Act::Message(room)) => {
                 *now.card.borrow_mut() = None;
@@ -88,7 +90,7 @@ impl Person {
             }
             Some(Act::Follow) => self.desk.follow(&id),
             Some(Act::Mute) => self.desk.mute(&id),
-            Some(Act::Back | Act::Wide) | None => {}
+            Some(Act::Back | Act::Wide | Act::Host(..)) | None => {}
         }
         true
     }

@@ -5,7 +5,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use super::{PLevel, PSpace, PWindow};
+use super::{PLevel, PSpace, PStep, PWindow};
 
 /// Deeds a part of the app's asks the window for: a press on a chat's
 /// title wishes its space shown. The app hands the stage the list, its
@@ -57,6 +57,16 @@ pub enum PDeed {
     /// is told this word with a space and the file's path after it;
     /// nothing, when they choose none.
     Choose(String),
+    /// Put a page on the trail, over what is shown (`trail.rs`): a
+    /// person, a host, a message opened from where it was pressed.
+    Go(PStep),
+    /// Take the page on top off the trail: the way back.
+    Back,
+    /// Keep that many pages of the trail and take the rest off: a press
+    /// on a crumb. None kept is the space again.
+    Jump(usize),
+    /// Show the trail's crumbs under the page's head, or put them away.
+    Crumbs,
 }
 
 impl PDeed {
@@ -70,6 +80,7 @@ impl PDeed {
             "side" => Some(PDeed::Side),
             "fold" => Some(PDeed::Fold),
             "tell" => Some(PDeed::Tell(target.to_string())),
+            "page" => Some(PDeed::Go(PStep::new(target, "", ""))),
             _ => None,
         }
     }
@@ -83,14 +94,23 @@ impl PWindow {
         // Each deed is a step a crash report tells of.
         crate::service::PCrash::deed(deed);
         match deed {
+            // Another space or host is another place: the pages over the
+            // one before go.
             PDeed::Show(space) => {
-                self.drawer = false;
+                (self.drawer, _) = (false, self.trail.jump(0));
                 self.show(space)
             }
             PDeed::Front(host) => {
-                self.drawer = false;
+                (self.drawer, _) = (false, self.trail.jump(0));
                 self.reach(host)
             }
+            PDeed::Go(step) => {
+                self.drawer = false;
+                self.trail.push(step.clone())
+            }
+            PDeed::Back => self.trail.back(),
+            PDeed::Jump(keep) => self.trail.jump(*keep),
+            PDeed::Crumbs => self.trail.show_crumbs(!self.trail.crumbs()),
             PDeed::Side => {
                 self.drawer = !self.drawer;
                 true
@@ -121,10 +141,14 @@ impl PWindow {
                 self.close();
                 true
             }
-            PDeed::Expand => {
-                self.wide = !self.wide;
-                true
-            }
+            // With no modal open, it is the page on top that is made larger.
+            PDeed::Expand => match self.modal.is_some() {
+                true => {
+                    self.wide = !self.wide;
+                    true
+                }
+                false => self.trail.widen(),
+            },
         }
     }
 
@@ -151,7 +175,9 @@ impl PWindow {
             PDeed::Open(modal) => self.modal() == Some(modal.as_str()),
             PDeed::Side => self.drawer,
             PDeed::Pick(row) => self.pick == *row,
-            PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Go(step) => self.trail.top() == Some(step),
+            PDeed::Crumbs => self.trail.crumbs(),
+            PDeed::Back | PDeed::Jump(_) | PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
         }
     }
 }

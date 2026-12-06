@@ -40,14 +40,19 @@ fn step_24_a_press_on_a_face_puts_that_person_beside_the_room() {
     assert_eq!(desk.now.card.borrow().clone().map(|(id, _)| id), Some("tavi".to_string()));
     let card = laid(&mut stage, &look, DESK);
     assert!(card.contains(&"tavi · Member · Away".to_string()), "{card:?}");
-    // Its arrow opens them whole beside the room; the card goes.
+    // Its arrow opens them whole, as a page of the trail over the room;
+    // the card goes. The way back is the room again.
     let arrow = drawn(&stage, &look).iter().rev().find_map(|mark| match mark {
         appkit::pui::core::PMark::Icon { name, rect, .. } if name == "arrow-left" => Some(rect.center()),
         _ => None,
     });
     assert!(stage.send(&PEvent::PointerDown(arrow.expect("the card's arrow"))));
     assert!(desk.now.card.borrow().is_none());
-    assert_eq!(desk.now.who.borrow().as_deref(), Some("tavi"));
+    assert_eq!(stage.window.trail().top().map(|step| (step.page.as_str(), step.id.as_str())), Some((crate::part::Person::PAGE, "tavi")));
+    assert!(stage.deed(&appkit::pui::window::PDeed::Back) && stage.window.trail().top().is_none());
+    // The people's place puts them beside the room, as a press on a face
+    // there does (part/present.rs).
+    *desk.now.who.borrow_mut() = Some("tavi".to_string());
     // They stand where the people of the room stood, beside the stream.
     let text = laid(&mut stage, &look, DESK);
     let words = |name: &str| desk.text.get(name).to_string();

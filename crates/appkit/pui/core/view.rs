@@ -64,6 +64,28 @@ pub trait PView: PDraw {
         false
     }
 
+    /// It is a page of the trail, and now shows the record of that id
+    /// (`window/trail.rs`): a person, a host. Everything it shows is that
+    /// record's, its top too. `true` when it took it.
+    fn visit(&mut self, _id: &str) -> bool {
+        false
+    }
+
+    /// What it shows, in a few words, for the caption's middle: the
+    /// room, the page. Nothing for a view that names nothing; the space
+    /// shown is named then.
+    fn title(&self) -> Option<String> {
+        None
+    }
+
+    /// A swipe across it: on to the next (`1`, the finger went left) or
+    /// back to the one before (`-1`, it went right), as tabs and sliders
+    /// step. `true` when it took it; a page that does not take a swipe
+    /// to the right goes back.
+    fn swipe(&mut self, _way: i32) -> bool {
+        false
+    }
+
     /// Where a press on it does something, in the window: the pointer
     /// is a hand there. A view that says nothing has the pointer as it
     /// is everywhere.

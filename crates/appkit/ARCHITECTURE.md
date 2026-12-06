@@ -82,6 +82,22 @@ graph TB
     pn --> ly
 ```
 
+## Moving between things: the trail
+
+```mermaid
+graph TB
+    pr["a press in a part<br/>a face's card, a host of theirs"] --> go["PDeed::Go(PStep)<br/>page · record id · what the crumbs call it"]
+    go --> tr["PWindow's PTrail<br/>a linked list of pages, the last on top"]
+    tr --> lp["PStage::lay_page<br/>hand: the whole window under the caption<br/>desk: a square, Expand makes it whole"]
+    lp --> vi["PView::visit(id)<br/>the page's view: everything is that record's"]
+    lp --> sl["slides in from the right, left or middle;<br/>the one taken off goes out fast"]
+    bk["the way back · Escape · a swipe right"] --> back["PDeed::Back"] --> tr
+    pull["the title, or the head pulled down"] --> cr["PDeed::Crumbs: the space, every page"]
+    cr -- "a press on a step" --> jump["PDeed::Jump(keep)"] --> tr
+    sw["a swipe across"] --> swv["PView::swipe: tabs step<br/>(PForm's first tabs)"]
+    sh["a modal in a hand"] --> sheet["a sheet a third high;<br/>its grab line or a pull up: whole;<br/>pulled down: a third, then away"]
+```
+
 ## An answer over time
 
 ```mermaid

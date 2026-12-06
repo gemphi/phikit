@@ -110,6 +110,10 @@ impl PItem {
     }
 }
 
+/// The theme's token for the room between two items that repeat, rows
+/// of a menu: a theme without it has them at their pitch, touching.
+pub const APART: &str = "item.gap";
+
 /// How high a group is: half a gap round its rows, a row for each and one
 /// for its heading. One that holds the side part has no height of its
 /// own.
@@ -149,7 +153,11 @@ pub fn lay<'a>(group: &'a [PGroup], room: PRect, theme: &dyn PTheme) -> Vec<PLai
         let rect = PRect::new(left, slot.1, wide, height);
         slot.1 += height + pad;
         let first = rect.origin.y + pad + usize::from(!one.head.is_empty()) as f32 * row;
-        let line = |index: usize| PRect::new(left + pad, first + index as f32 * row, wide - pad * 2.0, row);
+        // Rows never touch: each keeps half the room between items above
+        // and below it, at the same pitch (the user, 6 December 2026: "the
+        // items must never touch so you must always have a gap").
+        let apart = theme.size(APART).unwrap_or_default().min(row / 2.0);
+        let line = |index: usize| PRect::new(left + pad, first + index as f32 * row + apart / 2.0, wide - pad * 2.0, row - apart);
         out.push(PLaid { group: one, rect, row: one.item.iter().enumerate().map(|(index, item)| (line(index), item)).collect() });
     }
     out

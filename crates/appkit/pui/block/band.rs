@@ -7,6 +7,16 @@ use crate::pui::core::light::label;
 use crate::pui::core::{PLight, PPaint, PPoint, PRect};
 use crate::pui::layout::PDry;
 
+/// The theme's token for the room between two pills, so they never
+/// touch (the user, 6 December 2026): a theme without it has a quarter
+/// of a gap.
+pub const APART: &str = "item.gap";
+
+/// The room between two pills, as the theme says.
+fn apart(paint: &dyn PPaint) -> f32 {
+    paint.theme().size(APART).unwrap_or(paint.size(GAP) / 4.0)
+}
+
 /// Pills that belong together, on one ground.
 pub trait PBand {
     /// Its pills, in order.
@@ -23,7 +33,7 @@ pub trait PBand {
         let gap = paint.size(GAP);
         let (mut lines, mut wide): (Vec<Vec<usize>>, f32) = (Vec::new(), gap / 2.0);
         for (index, pill) in self.pill().iter().enumerate() {
-            let more = pill.size(paint).width + gap / 4.0;
+            let more = pill.size(paint).width + apart(paint);
             match lines.last_mut() {
                 Some(line) if wide + more <= most => line.push(index),
                 _ => {
@@ -47,7 +57,7 @@ pub trait PBand {
     fn span(&self, paint: &dyn PPaint) -> f32 {
         let (gap, list) = (paint.size(GAP), self.pill());
         let all: f32 = list.iter().map(|pill| pill.size(paint).width).sum();
-        all + list.len().saturating_sub(1) as f32 * gap / 4.0 + gap / 2.0
+        all + list.len().saturating_sub(1) as f32 * apart(paint) + gap / 2.0
     }
 
     /// Draw it from a place in no more than that width: where its pills
@@ -69,7 +79,7 @@ pub trait PBand {
         let mut left = at.x + gap / 4.0;
         let place = |pill: &&dyn PPill| {
             let rect = pill.lay(paint, PPoint::new(left, at.y + gap / 4.0), true, room);
-            left += rect.size.width + gap / 4.0;
+            left += rect.size.width + apart(paint);
             rect
         };
         list.iter().map(place).collect()
@@ -82,7 +92,7 @@ pub trait PBand {
         let (gap, radius, list) = (paint.size(GAP), paint.size(RADIUS), self.pill());
         let count = list.len().max(1) as f32;
         let held: f32 = list.iter().map(|pill| pill.sized(paint, 0.0).width).sum();
-        let room = (wide - gap / 2.0 - (count - 1.0) * gap / 4.0 - held) / count;
+        let room = (wide - gap / 2.0 - (count - 1.0) * apart(paint) - held) / count;
         match (room >= gap, list.is_empty()) {
             (_, true) => Vec::new(),
             (false, false) => self.draw_in(paint, at, wide),
@@ -94,7 +104,7 @@ pub trait PBand {
                 let mut left = at.x + gap / 4.0;
                 let place = |pill: &&dyn PPill| {
                     let rect = pill.lay(paint, PPoint::new(left, at.y + gap / 4.0), true, room);
-                    left += rect.size.width + gap / 4.0;
+                    left += rect.size.width + apart(paint);
                     rect
                 };
                 list.iter().map(place).collect()
@@ -117,11 +127,11 @@ pub trait PBand {
                 let mut rect = Vec::new();
                 for (row, line) in lines.iter().enumerate() {
                     let size: Vec<_> = line.iter().map(|index| off[*index].size(paint)).collect();
-                    let span = size.iter().map(|size| size.width).sum::<f32>() + (size.len() as f32 - 1.0) * gap / 4.0;
+                    let span = size.iter().map(|size| size.width).sum::<f32>() + (size.len() as f32 - 1.0) * apart(paint);
                     let (mut left, top) = (at.x + (wide - span) / 2.0, at.y + row as f32 * (high + gap / 4.0) + gap / 4.0);
                     for size in size {
                         rect.push(PRect::new(left, top, size.width, size.height));
-                        left += size.width + gap / 4.0;
+                        left += size.width + apart(paint);
                     }
                 }
                 rect
@@ -158,7 +168,7 @@ pub trait PBand {
         let mut lines: Vec<Lined> = Vec::new();
         let mut wide = gap / 2.0;
         for pill in self.pill() {
-            let more = pill.size(paint).width + gap / 4.0;
+            let more = pill.size(paint).width + apart(paint);
             match lines.last_mut() {
                 Some(line) if wide + more <= most || line.0.is_empty() => line.0.push(pill),
                 _ => {
