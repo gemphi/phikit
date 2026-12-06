@@ -66,7 +66,14 @@ colour	acro-lady	hair	#e9c879
 # show: her series - its key; its title (one case); its kind; the minutes an episode runs.
 show	acro-lady	ACRO LADY	Sky drama saga	44
 # said: the series in a few lines.
-said	Acro Lady is the spirit of love: an actress at the helm of every dimension of fame - gold digger, musician, model - all adventure, curiosity, love and play. The topmost model of her age and the queen of the modern silhouette, she wears her own brand, ACRO LADY, and the highest heel of all time. Four seasons, twenty-eight episodes, sixteen looks, sixteen friends, one lady.
+said	Acro Lady is the spirit of love: an actress at the helm of every dimension of fame - gold digger, musician, model - all adventure, curiosity, love and play. The topmost model of her age and the queen of the modern silhouette, she wears her own brand, ACRO LADY, and the highest heel of all time. Four seasons, twenty-eight episodes, sixteen looks, sixteen friends, one lady - the drama of a grandmother who was carefree, the love of joy.
+#
+# coming: what the Acro world has beside this series (never confused with it): the Acro
+# Show (acro.tsv), the Acro Wars (wars.tsv), and the Acro Ship, to come; the client's Excel
+# sheet will bring the detail of this drama.
+coming	acro-show	told	acro.tsv
+coming	acro-wars	told	wars.tsv
+coming	acro-ship	soon	the	client's	Excel	sheet	brings	the	detail
 #
 # theme: the series' default look where the series carries one, as the Acro Show carries its
 # stage light in acro.tsv - the mode; whether it is the series' default; pure (the ground
@@ -74,6 +81,14 @@ said	Acro Lady is the spirit of love: an actress at the helm of every dimension 
 # light mode by default; dark stays available.
 theme	light	default	pure	#ffffff	#1d1d1b
 theme	dark	kept	-	#100c16	#f4f1f8
+#
+# line: a brand line of the house - its key; its name (one case); its inventor (the
+# phipal's own head, as pal.tsv keeps it) and its muse (a phigal); its dress (a look
+# table); its line in words. The pair of the client's still of 2026-12-06 is abstracted as
+# the house abstracts everyone - no real person's name or face enters the data: the
+# inventor is the house's own, the muse a phigal, the styling carried (his olive tee and
+# dark trousers are the recruit cut; her floral mini the floral).
+line	muse	MUSE	pal:head-02	phigal-17	lady-lily	The inventor and his muse: rockets by day, windows by night. The lily is her dress, and the gold lovers of the crown are their statue.
 #
 # brand: the fashion brand the series wears - its key; its name (one case); its line. The
 # sixteen looks are its first collection; the lady-heel (lady_heel.py) its signature icon.
@@ -274,13 +289,21 @@ tone	greta	#2a2a30	#17171b
 tone	magda	#bfe0c4	#9cc4a2
 tone	madame	#101013	#000000
 #
-# stage: the episode pictures' stage, which is the series' own pure light - the way the
-# camera stands from the cast (x y z); the room round them (a share); the picture's pixels;
-# its ground.
-stage	way	0.35	-1	0.22
-stage	room	0.08
+# stage: the episode pictures' stage - the picture's pixels; the sheet's ground (the
+# series' pure light). The scenes themselves stand on the singer's own stage (venue.py),
+# lit and backed as the Acro Show's episodes are (episode.py).
 stage	size	1600	900
 stage	ground	#ffffff
+# shot: the Acro Show's shots every scene is taken with (acro.tsv's `shot` rows); the
+# first is the episode's card (<code>.jpg), the rest its own pictures (<code>-<shot>.jpg).
+stage	shot	wide	close	high
+#
+# city: the Bold City a season of hers plays in (the folder names of acro.tsv's cities),
+# laid behind the stage as the Acro Show lays its seasons'.
+city	1	acro-city
+city	2	lace-city
+city	3	once-city
+city	4	naim-city
 #
 # place: her filing (script/character/lady.py files as place.py files the singer's): one root
 # under the work folder, acro-lady, a folder a kind, then by id. No temp or hidden folders.
@@ -292,6 +315,49 @@ place	item	acro-lady/item	her	signature	heel:	its	file	and	its	colourways
 place	source	acro-lady/source	her	baked	set	file:	acro-lady-set.blend
 place	reference	acro-lady/reference	the	sixteen	stills	her	looks	are	made	after
 place	show	acro-lady/show	the	ACRO	LADY	series'	own	files
+place	city	acro-lady/city	city	things	taken	out	piece	by	piece:	<city>/<piece>.blend
+#
+# runwaylook: the look the fashion show walks in. runway: a city piece (lady-city.tsv's
+# files) set round the stage for the show - its file name; its collection; where it stands
+# from the stage's middle (x y z, metres); its turn.
+runwaylook	venus
+runway	flower-building	FLOWER-BUILDING	-18	30	0	15
+runway	dome-02	DOME-02	16	34	0	-10
+runway	statue-01	Statue-01	-7	16	0	0
+runway	yacht-01	Yacht-01	24	18	0	-30
+runway	fountain-08	Fountain-08	0	22	0	0
+#
+# where: the location an episode's event is held at - the season; the episode; the zone
+# and the place, as lady-city.tsv names Acro City's (every event has its location on the
+# city's map).
+where	1	1	harbor	pier
+where	1	2	fashion	window-front
+where	1	3	harbor	pier
+where	1	4	garden	bower
+where	1	5	fashion	shop-floor
+where	1	6	crown	fountain-ring
+where	1	7	harbor	pier
+where	1	8	fashion	window-front
+where	2	1	crown	fountain-ring
+where	2	2	fashion	shop-floor
+where	2	3	fashion	balcony
+where	2	4	garden	lawn
+where	2	5	ground	outer-rim
+where	2	6	crown	dome-floor
+where	2	7	fashion	shop-floor
+where	3	1	fashion	shop-floor
+where	3	2	fashion	balcony
+where	3	3	fashion	window-front
+where	3	4	way	skyway-stop
+where	3	5	crown	dome-floor
+where	3	6	crown	fountain-ring
+where	3	7	crown	dome-floor
+where	4	1	fashion	window-front
+where	4	2	ground	outer-rim
+where	4	3	fashion	shop-floor
+where	4	4	garden	bower
+where	4	5	harbor	pier
+where	4	6	crown	dome-floor
 place	check	acro-lady/clip	clipping	checks
 #
 # worn: a look pictured (lady.py, through the vogue machinery) - its table; the colourway it
@@ -315,6 +381,8 @@ worn	lady-teal	teal	vogue	apose	sash
 worn	lady-seville	seville	vogue	call	sash
 worn	lady-tent	tent	vogue	sit	poise
 worn	lady-towel	towel	vogue	poise	bend
+# The MUSE line's lily dress (lady-lily.tsv), the seventeenth of her wardrobe.
+worn	lady-lily	lily	vogue	poise	sash
 # sheet: how tall a cell of the collection sheet is (pixels); ground: the sheet's ground
 # (the series is pure light: a white ground, dark ink).
 sheet	520

@@ -1,0 +1,40 @@
+# The FIRST SCENE's look, after the client's saloon still (acro-lady-ref-18, 2026-12-06):
+# the lady in the blue-black - a midnight satin corset, a ruched hip drape with a waved
+# cascade, long black gloves, dark sheer net tights, and the blue plume in her hair. Worn
+# in the opening scene of ACRO LADY, inside the extracted building with the couches.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	corset	0.006	1.050	1.345	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.052	any
+sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm.L.001	DEF-forearm.R.001
+sheath	tight	0.0015	0.13	0.93	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+net	tight	0.0022	aslant
+wrap	drape	0.014	0.740	1.100	1.020	0.50
+wave	drape	0.050	6
+hang	drape
+wrap	cascade	0.024	0.520	0.960	0.900	0.16
+wave	cascade	0.070	5
+hang	cascade
+turn	plume	plume	1.1	0.012:0	0.052:0.030	0.040:0.066	0:0.078
+peak	plume	plume	0.024	9	0.4	0.2
+set	plume	DEF-spine.006	crown	0.030	-14
+look	corset	corset
+look	brief	brief
+look	glove	glove
+look	tight	tight
+look	drape	drape
+look	cascade	cascade
+shine	corset	0.45	0.25
+shine	drape	0.35	0.3
+shine	cascade	0.3	0.3
+shine	glove	0.25	0.3
+shine	plume	0.05	0.6
+shine	heel	0.5	0.25
+colour	saloon	corset	#16222e
+colour	saloon	brief	#121418
+colour	saloon	glove	#121418
+colour	saloon	tight	#3a2e2a
+colour	saloon	drape	#1b2f3f
+colour	saloon	cascade	#2a4a66
+colour	saloon	plume	#7fb3d9
+colour	saloon	heel	#121418

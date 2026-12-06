@@ -18,6 +18,8 @@ of hers is filed under the work folder's acro-lady, a folder a kind (lady.tsv's 
     py -3.13 -I script/character/lady.py show        the 28 episodes on one sheet, a season a row
     py -3.13 -I script/character/lady.py guide       the series' guide page (lady_guide.py),
                                                      pure light in light mode, the dark kept
+    py -3.13 -I script/character/lady.py city [NAME ...]  Acro City's things taken out piece by
+                                                     piece into files of their own (lady_city.py)
     py -3.13 -I script/character/lady.py index       acro-lady/index.tsv rewritten
 
 The shared files (character-set.blend, the other characters' tables) are only read."""
@@ -369,6 +371,24 @@ if __name__ == '__main__':
         case 'guide':
             import lady_guide
             lady_guide.run()
+        case 'city':
+            import lady_city
+            lady_city.run(words[1:])
+        case 'runway':
+            import lady_episode
+            lady_episode.runway()
+        case 'atlas':
+            import lady_city
+            lady_city.document()
+        case 'display':
+            import lady_display
+            lady_display.display()
+        case 'statue':
+            import lady_display
+            lady_display.statue()
+        case 'first':
+            import lady_display
+            lady_display.first()
         case 'index':
             index()
         case _:

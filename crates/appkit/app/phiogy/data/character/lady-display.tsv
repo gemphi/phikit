@@ -1,0 +1,64 @@
+# The shop-window displays at the flower building, and the gold lovers statue
+# (script/character/lady_display.py), after the client's stills of 2026-12-06: mannequins
+# dancing in the windows, wee tables carrying the small cases, the giant handbag standing
+# as the shop's landmark, and two gold figures in love as the beauty quarter's statue. The
+# spots recorded here are the fashion shows' spots from now on. All pieces come from
+# acro-lady/city/bc-11 (lady-city.tsv), their feet at the origin.
+#
+# look: the look table the window wears (the MUSE line's lily dress, lady-lily.tsv).
+look	lady-lily
+#
+# plant: a city piece set at the shop corner - its file; its collection; x y z from the
+# display's middle; its turn.
+plant	flower-building	FLOWER-BUILDING	0	20	0	0
+plant	dome-02	DOME-02	16	34	0	-10
+plant	triangle-bag	Triangle Bag	-14	26	0	25
+plant	suitcase	Suitcase	3.4	7.2	0	-15
+plant	statue-02	Statue-02	-6.5	11	0	10
+# The sculptors' menagerie (fetched from the Drive, 2026-12-06), seeded round the shop in
+# plain mesh: the cow and the horse flanking the front, the dragon rearing by the dome.
+plant	statue-cow	statue-cow	-10	12	0	35
+plant	statue-horse	statue-horse	10	13	0	-35
+plant	statue-dragon	statue-dragon	-18	30	0	20
+plant	statue-deer	statue-deer	16	28	0	-20
+plant	statue-fox	statue-fox	-4	16	0	15
+#
+# mannequin: a window mannequin - the lily's tone she wears; x y from the middle; her
+# turn; the move she holds (the dancing windows of the client's still).
+mannequin	lily	-3.0	5.2	-12	poise
+mannequin	gilt	-1.0	5.4	6	sash
+mannequin	ivory	1.0	5.4	-6	apose
+mannequin	noir	3.0	5.2	12	sash
+#
+# table: a wee display table - x y; its radius; its height.
+table	-1.9	6.1	0.35	0.75
+table	1.9	6.1	0.35	0.75
+#
+# case: a small piece set out on show (planted like any piece, standing on a wee table).
+plant	shop-heel-17	Heel 17.005	-1.9	6.1	0.75	30
+plant	shop-heel-20	Heel 20.001	1.9	6.1	0.75	-30
+#
+# statue: the gold lovers of the crown - the two phigals they are cast from; how far each
+# stands from the middle; how far each is turned toward the other; the move each holds.
+statue	phigal-17	phigal-18	0.34	78	poise	sash
+#
+# shot: a picture - its name; where from (x y z); the middle shown (x y z); how wide
+# (metres); the lens (mm). display-* are the windows'; statue-* the lovers'.
+shot	display-front	0	-1	0.10	0	4.8	1.15	9.0	40
+shot	display-window	-0.25	-1	0.14	-1.0	5.2	1.20	4.6	60
+shot	display-corner	0.8	-0.6	0.25	0	7.0	3.0	17.0	28
+shot	statue-front	0	-1	0.12	0	0	1.15	3.4	50
+shot	statue-quarter	0.7	-0.7	0.30	0	0	1.10	3.8	45
+#
+# The FIRST SCENE of the drama (the client, 2026-12-06: the lady in the blue-black, inside
+# the extracted building, with the applied couches): what it wears, what stands in it,
+# where she stands, and its shots. firstcouch: a couch of the venue's own assets
+# (venue.tsv's seats), set down as the stage sets them.
+firstlook	lady-saloon
+firstplant	flower-building	FLOWER-BUILDING	0	0	0	0
+firstcouch	salon-sofa-red	0	2.6	0
+firstcouch	salon-chair-red	-2.3	1.7	28
+firstcouch	salon-chair-red	2.3	1.7	-28
+firsther	0	-0.4	-8	call
+firstshot	first-wide	0	-1	0.10	0	0.6	1.15	7.0	34
+firstshot	first-close	0.25	-1	0.12	0	0.2	1.10	4.2	50
