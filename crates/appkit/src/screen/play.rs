@@ -5,7 +5,7 @@
 //! the clip's rectangle. The calls are those of gpui's `painting` and
 //! `input` examples (`gpu/examples`).
 
-use gpui::{App, BackdropStyle, Bounds, ContentMask, Corners, Font, FontWeight, Hsla, Pixels, Rgba, SharedString, TextAlign, TextRun, TransformationMatrix, Window, font, linear_color_stop, linear_gradient, point, px, quad, size, transparent_black};
+use gpui::{App, BackdropStyle, Background, Bounds, ContentMask, Corners, Font, FontWeight, Hsla, Pixels, Rgba, SharedString, TextAlign, TextRun, TransformationMatrix, Window, font, linear_color_stop, linear_gradient, point, px, quad, size, transparent_black};
 
 use super::album::Album;
 use super::{FACE, warn};
@@ -84,22 +84,47 @@ pub fn inside(mark: &[PMark]) -> usize {
     mark.len()
 }
 
+/// Fill a rectangle round, or as the outline that is named (`outline.rs`).
+fn fill(window: &mut Window, shape: Option<(&str, &PRect)>, rect: &PRect, round: Corners<Pixels>, ground: Background) {
+    match shape.filter(|(path, _)| !path.is_empty()).and_then(|(path, whole)| super::outline::outline(path, whole)) {
+        Some(path) => window.paint_path(path, ground),
+        None => window.paint_quad(quad(bound(rect), round, ground, px(0.), transparent_black(), Default::default())),
+    }
+}
+
+/// Where a blend's stops fall along an outline's whole rectangle: a blend
+/// from side to side over some of the part keeps its place in the part.
+/// Any other blend runs over the whole.
+fn along(shape: Option<(&str, &PRect)>, rect: &PRect, turn: f32, stop: [f32; 2]) -> [f32; 2] {
+    match shape.filter(|(path, whole)| !path.is_empty() && turn == SIDE && whole.size.width > 0.0) {
+        Some((_, whole)) => stop.map(|at| ((rect.origin.x - whole.origin.x + at * rect.size.width) / whole.size.width).clamp(0.0, 1.0)),
+        None => stop,
+    }
+}
+
+/// The turn of a blend that runs from side to side.
+const SIDE: f32 = 90.0;
+
 /// Paint every mark, the first the lowest.
 pub fn play(mark: &[PMark], face: &Type, album: &Album, window: &mut Window, cx: &mut App) {
     let mut next = 0;
     // The share of its radius each corner of a fill takes (`PMark::Corner`).
     let mut share = [1.0f32; 4];
+    // The outline a fill takes in place of a rounded rectangle (`PMark::Outline`).
+    let mut shape: Option<(&str, &PRect)> = None;
     while let Some(now) = mark.get(next) {
         next += 1;
         let held = share;
         let round = move |radius: f32| Corners { top_left: px(radius * held[0]), top_right: px(radius * held[1]), bottom_right: px(radius * held[2]), bottom_left: px(radius * held[3]) };
         match now {
             PMark::Corner(new) => share = *new,
+            PMark::Outline { path, rect } => shape = Some((path.as_str(), rect)),
             PMark::Ring { rect, radius, wide, color } => window.paint_quad(quad(bound(rect), round(*radius), transparent_black(), px(*wide), tint(color), Default::default())),
-            PMark::Fill { rect, radius, color } => window.paint_quad(quad(bound(rect), round(*radius), tint(color), px(0.), transparent_black(), Default::default())),
+            PMark::Fill { rect, radius, color } => fill(window, shape, rect, round(*radius), tint(color).into()),
             PMark::Blend { rect, radius, from, to, turn, stop } => {
+                let stop = along(shape, rect, *turn, *stop);
                 let ground = linear_gradient(*turn, linear_color_stop(tint(from), stop[0]), linear_color_stop(tint(to), stop[1]));
-                window.paint_quad(quad(bound(rect), round(*radius), ground, px(0.), transparent_black(), Default::default()));
+                fill(window, shape, rect, round(*radius), ground);
             }
             PMark::Glass { rect, radius, glass } => {
                 let style = BackdropStyle { blur_radius: glass.blur, saturation: glass.saturation, tint: tint(&glass.tint), tint_amount: glass.share, lens: glass.lens, edge: tint(&glass.edge), edge_strength: glass.rim };

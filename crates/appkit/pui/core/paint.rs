@@ -177,6 +177,14 @@ pub trait PPaint {
     /// radius to a fill forgets it.
     fn corner(&mut self, _share: [f32; 4]) {}
 
+    /// From here on, what is filled round is filled as this outline
+    /// instead: a path as an svg writes one (`M`, `L`, `Q`, `A`, `Z`) in
+    /// a box of a hundred units, stretched to that rectangle, the whole
+    /// of the part. A light that covers only some of the part fills its
+    /// share of the one outline. An empty one is the rounded rectangle
+    /// again. A painter that only fills rectangles forgets it.
+    fn outline(&mut self, _path: &str, _whole: PRect) {}
+
     /// The outline of a rounded rectangle, that wide, inside its edge,
     /// with nothing filled: a radio's ring. A painter that only fills
     /// draws none.

@@ -19,9 +19,10 @@ pub const INK: &str = "text.ink";
 pub const DIM: &str = "text.dim";
 /// How wide a radio's ring is.
 pub const RING: &str = "path.ring";
-/// The share of its radius the bottom left corner of an account's or a
-/// profile's mark takes: none, a beak, straight down its left and into
-/// a point, as a chat's bubble has (the user, 6 December 2026).
+/// The theme's word for the outline of an account's or a profile's
+/// mark: a beak at its bottom left, straight down its left and its
+/// bottom curving up from the point, as a chat's bubble has (the user,
+/// 6 December 2026). A path in a box of a hundred units.
 pub const BEAK: &str = "path.beak";
 /// How round a field is; how much of a part shows that is shaded out;
 /// and how large an icon is.
@@ -117,16 +118,16 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             // An account's or a profile's mark has a beak at its bottom
             // left, as a chat's bubble has; a step's number is round.
             let beak = match piece.kind {
-                PKind::Mark => 1.0,
-                _ => paint.theme().size(BEAK).unwrap_or(1.0),
+                PKind::Mark => String::new(),
+                _ => paint.theme().word(BEAK).unwrap_or_default().to_string(),
             };
-            paint.corner([1.0, 1.0, 1.0, beak]);
+            paint.outline(&beak, rect);
             match (piece.on, piece.faint) {
                 (true, _) => paint.round(rect, half, blue),
                 (false, true) => label(paint, rect, half, PLight::Soft, piece.end, ""),
                 (false, false) => label(paint, rect, half, PLight::Strong, piece.end, ""),
             }
-            paint.corner([1.0; 4]);
+            paint.outline("", rect);
             let icon = paint.size(ICON).min(rect.size.width * 0.6);
             // Its letter, or where it has no words the icon its key names.
             match piece.line.is_empty() && !piece.key.is_empty() {

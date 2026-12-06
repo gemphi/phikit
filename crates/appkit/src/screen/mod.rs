@@ -19,6 +19,7 @@ pub mod errand;
 mod gauge;
 pub mod key;
 pub mod phone;
+mod outline;
 pub(crate) mod play;
 mod source;
 mod tone;

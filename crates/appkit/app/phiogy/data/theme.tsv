@@ -414,8 +414,11 @@ color	path.part	#d6e4ff73
 # fill and never another colour (the user, 6 December 2026); the one
 # picked has its dot.
 size	path.ring	2
-# The share of its radius a bottom left corner keeps: a block's ground
-# less than its other corners; an account's or a profile's mark none, a
-# beak, as a chat's bubble has (the user, 6 December 2026).
+# The share of its radius the bottom left corner of a block's ground
+# keeps: less than its other corners (the user, 6 December 2026).
 size	path.corner	0.35
-size	path.beak	0
+# The outline of an account's or a profile's mark, a path in a box of a
+# hundred units as the board draws it: round, with a beak at its bottom
+# left - straight down its left, its bottom curving up from the point -
+# as a chat's bubble has (the user, 6 December 2026).
+word	path.beak	M0 50 A50 50 0 0 1 100 50 A50 50 0 0 1 50 100 Q24 92 0 100 Z
