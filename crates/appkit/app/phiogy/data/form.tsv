@@ -159,3 +159,18 @@ standing	text	say	-	standing.say	-	-	-
 standing	field	code	standing.code	standing.code	standing/code	-	live
 standing	text	said	-	standing.said	-	-	-
 standing	band	do	-	standing.tool	standing/do	-	bar end
+# People (part/social.rs): find or start a conversation. A field searches
+# everyone as it is typed; each person it finds is a row that writes to
+# them; a note says how many there are.
+people	head	-	direct.find	-	-	-	-
+people	field	find	-	people.find	people/find	-	live
+people	rows	found	-	people.found	people/open	-	-
+people	text	count	-	people.count	-	-	-
+# Friends (part/social.rs): the tabs switch which people the one list
+# shows - here now, all, the requests that wait, and a search to ask
+# somebody. A press on a line writes to that person; what can be done
+# (accept, decline, ask, remove) stands at the line's end.
+friend	head	-	friend.title	-	-	-	-
+friend	tabs	tab	-	friend.tab	friend/tab	-	-
+friend	field	find	-	friend.find	friend/find	-	live
+friend	rows	list	-	friend.list	friend/open	-	-

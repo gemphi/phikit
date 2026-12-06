@@ -24,7 +24,7 @@ use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
 use appkit::pui::window::PDeed;
 
 use super::Desk;
-use super::friend::MOST;
+use super::social::MOST;
 use super::list::{Card, Deed, Item, Lister, Seat, field};
 use crate::data;
 use rank::sift;

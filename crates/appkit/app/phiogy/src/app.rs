@@ -20,7 +20,7 @@ use crate::comp::Limit;
 use crate::data;
 use crate::fact;
 use crate::kept::Kept;
-use crate::part::{Account, Desk, Friend, Guide, Page, ROOM, Room, SEARCH, Search, Shopping, Status, Title, Venue, Viewer};
+use crate::part::{Account, Desk, Guide, Page, ROOM, Room, SEARCH, Search, Shopping, Social, Status, Title, Venue, Viewer};
 use crate::peer::{Maker, Stand};
 use crate::site::Site;
 
@@ -246,8 +246,8 @@ impl PApp for Phiogy {
             "tree" | "library" | "item" => Some(Box::new(crate::part::Browse::new(part, desk))),
             #[cfg(not(target_family = "wasm"))]
             "model" => Some(Box::new(crate::part::Figure::new(desk))),
-            "friend" => Some(Box::new(Friend::new(desk, false))),
-            "people" => Some(Box::new(Friend::new(desk, true))),
+            "friend" => Some(Box::new(Social::new("friend", desk))),
+            "people" => Some(Box::new(Social::new("people", desk))),
             SEARCH => Some(Box::new(Search::new(desk))),
             crate::part::record::RECORD => Some(Box::new(crate::part::record::Record::new(desk))),
             "view" => Some(Box::new(Viewer::new(desk))),
