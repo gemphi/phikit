@@ -694,34 +694,22 @@ work.error.code	Enter the invitation code first.
 work.error.reach	The server could not be reached.
 # The sign-in page.
 signin.title	Sign in to Phiogy
+signin.why	Your username or email. A six-digit code comes by email - no password.
 signin.off	Phiora, which signs you in, did not answer.
 signin.try	Try again
 signin.unanswered	Phiora did not answer - try again.
 signin.refused	That did not work.
-signin.join	Join
-signin.signin	Sign in
-signin.phone	Phone
-signin.email	Email
-signin.join.head	Join Phiogy
-signin.join.line	Your number or your email, and that is all for now.
-signin.back.head	Welcome back
-signin.back.line	The number or email you joined with.
-signin.phone.hint	Phone number
-signin.email.hint	Email
-signin.join.small	Have an invitation code? You can add it in a moment.
-signin.back.small	New here? Choose Join above.
-signin.phone.none	Codes by text are not here yet - choose Email for now.
+signin.login.hint	Username or email
+signin.login.small	New here? Type your email: the code makes your account.
 signin.send	Send me a code
 signin.paste	Paste
-signin.check.phone	Check your phone
-signin.check.email	Check your mail
+signin.check	Check your mail
 signin.sent	We sent six digits to {to}.
-signin.sent.unsent	If that account has an address, six digits are on their way.
+signin.sent.unsent	If that account has an email, six digits are on their way.
 signin.code.hint	Six digits
 signin.code.small	It goes on by itself once the six digits are in.
 signin.again	Send again
-signin.change.phone	Change number
-signin.change.email	Change email
+signin.change	Change
 signin.name.head	What should we call you?
 signin.name.line	A picture can wait.
 signin.name.label	Name

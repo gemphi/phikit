@@ -3,6 +3,9 @@
 #
 # A flat window narrower than this is a mobile one.
 mobile.below	720
+# How wide a phone's screen is: a part drawn the same in every way an app is used
+# (a sign-in) stands this wide at a desk, in the middle of the window.
+phone.width	390
 # In space every area is a panel of its own, this size, and each is turned
 # this many degrees from the one beside it, around the person.
 spatial.width	480

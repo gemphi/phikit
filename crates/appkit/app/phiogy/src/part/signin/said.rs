@@ -10,7 +10,7 @@ use appkit::pui::window::PDeed;
 
 use super::super::Desk;
 use super::super::wait::Wait;
-use super::{BY, DEMO, DIGITS, DO, HANDLE, INVITE, LINE, NAME, WAY, enter};
+use super::{DEMO, DIGITS, DO, HANDLE, INVITE, LINE, NAME, enter};
 use crate::data;
 use crate::kept::{Again, Answer, Signed};
 
@@ -62,13 +62,7 @@ impl Said {
             Some(_) => Step::Login,
             None => Step::Off,
         };
-        let said = Said { desk, kept: RefCell::default(), step: Cell::new(step), login: RefCell::default(), mailed: Cell::default(), fault: RefCell::default(), coming: Wait::default(), signing: Wait::default(), trying: Wait::default(), joining: Wait::default(), redeem: Wait::default(), again: Wait::default() };
-        // The tabs begin on their first: Join, and Email (Phione mails codes; it does not text them yet).
-        for (path, list) in [(WAY, "signin.way"), (BY, "signin.by")] {
-            let first = said.table(list, Step::Login).into_iter().next().map(|row| row[0].clone()).unwrap_or_default();
-            said.keep(path, &first);
-        }
-        said
+        Said { desk, kept: RefCell::default(), step: Cell::new(step), login: RefCell::default(), mailed: Cell::default(), fault: RefCell::default(), coming: Wait::default(), signing: Wait::default(), trying: Wait::default(), joining: Wait::default(), redeem: Wait::default(), again: Wait::default() }
     }
 
     fn get(&self, path: &str) -> String {
@@ -83,11 +77,10 @@ impl Said {
         self.coming.busy() || self.signing.busy() || self.trying.busy() || self.joining.busy() || self.redeem.busy() || self.again.busy()
     }
 
-    /// The rows of `filter.tsv` for a list at a step: those whose every state after the list's name is the page's.
-    /// Each is its value, its words, its icon and its line as the page says them, and its line as the table has it.
+    /// The rows of `filter.tsv` for a list at a step: those whose every step after the list's name is this one. Each is
+    /// its value, its words, its icon and its line, as the page says them.
     fn table(&self, list: &str, step: Step) -> Vec<Row> {
-        let state = [self.get(WAY), self.get(BY), step.word().to_string()];
-        let ours = |part: &str| part.split('|').any(|one| state.iter().any(|now| now == one));
+        let ours = |part: &str| part.split('|').any(|one| one == step.word());
         let mine = |key: &str| key.strip_prefix(list).is_some_and(|rest| rest.is_empty() || rest.strip_prefix('.').is_some_and(|rest| rest.split('.').all(ours)));
         let text = &self.desk.text;
         let cell = |row: &Vec<&str>, at: usize| row.get(at).copied().filter(|cell| *cell != "-").unwrap_or_default().to_string();
@@ -98,25 +91,15 @@ impl Said {
             (true, false) => word(&format!("{name}.unsent")),
             (false, _) => word(name),
         };
-        data::row(data::FILTER).into_iter().filter(|row| row.first().is_some_and(|key| mine(key))).map(|row| vec![cell(&row, 1), word(&cell(&row, 2)), cell(&row, 3), line(&cell(&row, 4)), cell(&row, 4)]).collect()
+        data::row(data::FILTER).into_iter().filter(|row| row.first().is_some_and(|key| mine(key))).map(|row| vec![cell(&row, 1), word(&cell(&row, 2)), cell(&row, 3), line(&cell(&row, 4))]).collect()
     }
 
-    /// What a tab chosen says follows it: the line the table gives its row.
-    fn after(&self, list: &str, path: &str) -> String {
-        self.table(list, Step::Login).into_iter().find(|row| row[0] == self.get(path)).map(|row| row[4].clone()).unwrap_or_default()
-    }
-
-    /// What a list holds now: what was refused where the step shows it, the demo's members, else its table.
+    /// What a list holds now: what was refused, the demo's members, else its table.
     pub(super) fn rows(&self, list: &str) -> Vec<Row> {
         let (step, fault) = (self.step.get(), self.fault.borrow().clone());
-        let said = |shown: bool| match shown && !fault.is_empty() {
-            true => vec![vec![String::new(), fault.clone(), String::new(), String::new()]],
-            false => Vec::new(),
-        };
         let kept = &self.desk.kept;
         match list {
-            "signin.said" => said(matches!(step, Step::Login | Step::Code)),
-            "signin.fault" => said(matches!(step, Step::Off | Step::Name)),
+            "signin.said" => Some(fault).filter(|fault| !fault.is_empty()).map(|fault| vec![String::new(), fault, String::new(), String::new()]).into_iter().collect(),
             // Only where Phiora says it is a demo.
             "signin.demo" if step == Step::Login && kept.me()[kept.word("me.demo")].as_bool().unwrap_or(false) => kept.demo().into_iter().map(|(id, name, handle)| vec![id, name, self.desk.icon(self.desk.page.face()).to_string(), format!("@{handle}")]).collect(),
             "signin.demo" => Vec::new(),
@@ -169,7 +152,6 @@ impl Said {
         let (kept, text) = (&self.desk.kept, &self.desk.text);
         let code = self.coming.heard().map(|answer| match answer.unwrap_or_else(|| Err(String::new())) {
             // A way Phiora has no means to send a code by (a number, while Phione only mails): said so.
-            Ok((_, false)) if !self.after("signin.by", BY).is_empty() => *self.fault.borrow_mut() = text.get(&self.after("signin.by", BY)).to_string(),
             Ok((shown, mailed)) => {
                 self.mailed.set(mailed);
                 self.go(Step::Code);
@@ -181,8 +163,8 @@ impl Said {
             let signed = signed.unwrap_or_default();
             let made = signed.made(&kept.word("said.new"));
             match kept.signed(signed) {
-                // Joining, or an account the code just made: the name and handle it goes by come next.
-                Ok(_) if !kept.guest() && (made || self.after("signin.way", WAY) == Step::Name.word()) => {
+                // An account the code just made: the name and handle it goes by come next. A member is in.
+                Ok(_) if !kept.guest() && made => {
                     self.go(Step::Name);
                     let me = kept.me();
                     self.keep(NAME, me[kept.word("me.name")].as_str().unwrap_or_default());
@@ -242,11 +224,6 @@ impl PState for Said {
         match (path, self.step.get()) {
             (DO, _) => self.press(value),
             (DEMO, _) if !self.busy() => self.trying.on(self.desk.kept.sign_as(Some(value))),
-            // Another way to be reached: the address is asked again.
-            (BY, Step::Code) => {
-                self.keep(BY, value);
-                self.go(Step::Login);
-            }
             // The code's line keeps its digits, and with all six in it goes on by itself.
             (LINE, Step::Code) => {
                 let digits: String = value.chars().filter(char::is_ascii_digit).take(DIGITS).collect();

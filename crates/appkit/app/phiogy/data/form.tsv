@@ -152,23 +152,19 @@ crash	head	-	crash.title	-	-	-	-
 crash	text	say	-	crash.say	-	-	-
 crash	facts	sent	crash.sent	crash.fact	-	-	-
 crash	band	do	-	crash.tool	crash/do	-	bar end
-# The sign-in (part/signin.rs), as the flows canvas draws it: Join and Sign in, two tabs of one page, and under
-# them Phone and Email; one line a step - the number or the email, then the six digits mailed, which go on by
-# themselves. Joining, the name and handle the account goes by, with an invitation code if they have one. No
-# password. Where Phiora does not answer a line says so, with Try again; where it is a demo, its members to try.
+# The sign-in (part/signin.rs): the same screen at a desk, in a hand and on the web, a phone's width wide. One line
+# a step and no tabs, no password: a username or an email, then the six digits mailed, which go on by themselves.
+# One the code made an account for gives the name and handle it goes by, with an invitation code if they have one;
+# a member is in. Where Phiora does not answer a line says so, with Try again; where it is a demo, its members.
 signin	head	-	-	signin.head	-	-	-
-signin	tabs	way	-	signin.way	signin/way	-	-
-signin	band	by	-	signin.by	signin/by	way	-
-signin	field	line	-	signin.line	signin/line	way	live kept keys enter=signin/do:go
-signin	text	say	-	signin.say	-	way	-
-signin	text	said	-	signin.said	-	way	-
-signin	band	do	-	signin.do	signin/do	way	-
+signin	field	line	-	signin.line	signin/line	-	live kept keys enter=signin/do:go
+signin	text	say	-	signin.say	-	-	-
 signin	field	name	signin.name.label	signin.name	signin/name	-	live kept keys enter=signin/do:join
 signin	field	handle	signin.handle.label	signin.handle	signin/handle	-	live kept enter=signin/do:join
 signin	field	invite	signin.invite.label	signin.invite	signin/invite	-	live kept enter=signin/do:join
 signin	text	more	-	signin.more	-	-	-
-signin	text	fault	-	signin.fault	-	-	-
-signin	band	go	-	signin.go	signin/do	-	-
+signin	text	said	-	signin.said	-	-	-
+signin	band	do	-	signin.do	signin/do	-	-
 signin	rows	demo	signin.test	signin.demo	signin/demo	-	-
 # Signed in but not let in (part/standing.rs): where they stand, by their state; the invitation code's line while
 # they are invited; what Phiora said of a code that did not work; and Come in, Look again, Sign out.

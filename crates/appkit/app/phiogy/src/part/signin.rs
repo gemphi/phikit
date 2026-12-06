@@ -1,9 +1,9 @@
 //! The sign-in: what Phiogy shows until somebody has signed in. No guest browses: the window is covered by this page,
 //! which the person cannot put away (`must` in `data/modal.tsv`), and only signing in puts it away. It is a kit form
-//! (`data/form.tsv`, `signin`), as the flows canvas draws it: Join and Sign in, two tabs of one page, and Email and
-//! Phone under them; one line a step - the address, then the six digits Phione mailed, which go on by themselves once
-//! they are in. Joining, the name and handle the account goes by come next, with an invitation code where the person
-//! has one; without one they wait for the house to let them in (part/standing.rs). There is no password. Where Phiora
+//! (`data/form.tsv`, `signin`), the same screen at a desk, in a hand and on the web, a phone's width wide. One line a
+//! step and no tabs: a username or an email, then the six digits Phione mailed, which go on by themselves once they
+//! are in. One the code made an account for gives the name and handle it goes by, with an invitation code where they
+//! have one; without one they wait for the house to let them in (part/standing.rs). A member is in. There is no password. Where Phiora
 //! does not answer a line says so, with Try again; where it is a demo, its members to try things are listed, and
 //! nowhere else. What each step says is `data/filter.tsv`'s; `said.rs` answers its lists and does what is pressed, each
 //! ask on a thread of its own, while the spinner turns over the page.
@@ -13,7 +13,7 @@ mod said;
 use std::rc::Rc;
 
 use appkit::pui::block::spin::spin;
-use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
+use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView, setting};
 use appkit::pui::form::{PChoice, PForm, PListed, PSource};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
@@ -24,8 +24,6 @@ use said::Said;
 
 /// The modal this is, as `data/modal.tsv` names it, and the paths its form keeps.
 pub const SIGNIN: &str = "signin";
-const WAY: &str = "signin/way";
-const BY: &str = "signin/by";
 const LINE: &str = "signin/line";
 const NAME: &str = "signin/name";
 const HANDLE: &str = "signin/handle";
@@ -34,6 +32,8 @@ const DO: &str = "signin/do";
 const DEMO: &str = "signin/demo";
 /// The token the window is filled with: the page covers what is behind it, which is not for a guest.
 const GROUND: &str = "window.fill";
+/// The kit's word for how wide a phone's screen is (`data/mode.tsv`).
+const PHONE: &str = "phone.width";
 /// How many digits a code mailed has: with them all in, it goes on by itself.
 const DIGITS: usize = 6;
 
@@ -119,10 +119,10 @@ impl PView for Gate {
         self.frame
     }
 
-    /// The form stands in a column in the middle of the window.
+    /// The form stands in the middle of the window, a phone's width wide: the same screen in a hand and at a desk.
     fn set_frame(&mut self, frame: PRect) {
         self.frame = frame;
-        let wide = self.desk.size(super::COLUMN).min(frame.size.width);
+        let wide = setting(PHONE).min(frame.size.width);
         self.form.set_frame(PRect::new(frame.origin.x + (frame.size.width - wide) / 2.0, frame.origin.y, wide, frame.size.height));
     }
 
