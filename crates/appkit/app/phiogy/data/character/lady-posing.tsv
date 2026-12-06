@@ -20,8 +20,11 @@ arm	glance	bead-glance	R
 arm	hair	bead-hair	L
 arm	preen	bead-preen	R
 #
-# leg: a named leg shape - the measured move; the side. stand is the flat standing leg;
-# the rest are working legs (crossed, kicked, swung, lifted, striding, trailing, on tip).
+# leg: a named leg shape - the measured move; the side. rest is her leg as she rests (no
+# move, `-`: her feet 22 cm apart, the stance every skirt is cut round); the others are
+# working legs, each a measured one (stood crossed close as the bead set stands, crossed,
+# kicked, swung, lifted, striding, trailing, on tip).
+leg	rest	-	-
 leg	stand	bead-stand	R
 leg	cross	cowboy-stand	R
 leg	kick	saloon-kick	R
@@ -32,31 +35,30 @@ leg	trail	sailor-walk	R
 leg	tip	bead-glance	R
 #
 # weight: how far a full weight leans her hips (m toward the standing leg), how far it
-# rolls them (deg), and her hips' drop (guard.tsv's rule edge) - read off the measured
-# moves (bead-stand -0.115 at full right, bead-dance +0.051 easy left).
-weight	0.08	2.0	-0.055
+# rolls them (deg), and - only where a leg works - her hips' drop (guard.tsv's rule edge)
+# and their pitch (deg): on her resting legs her hips keep their own height. Read off the
+# measured moves (bead-stand -0.115 at full right, bead-dance +0.051 easy left).
+weight	0.08	2.0	-0.055	-2.0
 #
 # pose: a composed pose - its name; the look its card wears; her weight (-1 all on her
 # right leg .. 1 all on her left); her head's turn (as lady-pose.tsv's head rows: rx ry
 # rz); the shape each arm holds; the shape each leg holds; her grip (side:share or -);
 # the foot her weight rests through (touch side or -).
-pose	both-hips	scarlet	0.4	8	0	-10	hip	hip	stand	stand	-	L
-pose	hands-high	venus	0.5	12	-6	15	raised	raised	stand	cross	-	L
-pose	parade	teal	0.0	5	0	0	hang	hang	stride	trail	-	R
-pose	kick-left	ember	-0.6	18	-7	-32	out	out	cross	stand	-	R
-pose	look-back	raven	-0.4	16	-9	-160	hang	glance	stand	tip	-	R
-pose	coquette	seville	0.5	10	3	-24	hip	collar	stand	cross	-	L
-pose	perch-call	fur	0.4	30	-12	-18	out	perch	stand	cross	R:0.9	L
-pose	preen-hair	tunic	0.3	6	-10	14	hair	preen	stand	tip	-	R
+pose	both-hips	scarlet	0.4	8	0	-10	hip	hip	rest	rest	-	L
+pose	hands-high	venus	0.5	12	-6	15	raised	raised	rest	rest	-	L
+pose	parade	teal	0.0	5	0	0	hang	hang	rest	rest	-	R
+pose	open-arms	ember	-0.6	18	-7	-32	out	out	rest	rest	-	R
+pose	look-back	raven	-0.4	16	-9	-65	hang	glance	rest	rest	-	R
+pose	coquette	seville	0.5	10	3	-24	hip	collar	rest	rest	-	L
+pose	perch-call	fur	0.4	30	-12	-18	out	perch	rest	rest	R:0.9	L
+pose	preen-hair	tunic	0.3	6	-10	14	hair	preen	rest	rest	-	R
 #
-# both-hips and hands-high are written with a milder leg than their first draft (both-hips:
-# stand, not cross; hands-high: cross, not lift) - the client's review found their dresses
-# broken: the crossed or lifted knee lands right where scarlet's tiered frill and venus's
-# floor-length gown hang, a close fit no skin-weighted drape can pass a limb through without
-# tearing. Both read fine with the milder leg, and lose nothing a hands-on-hips or a
-# hands-raised pose needs from its legs (6 Dec).
-#
-# kick-left is written calmer still (cross, not the full kick) - the client's second
-# review: this collection reads as the house's normal, modest poses, not a dance
-# frame's own high kick bearing her leg through a slit; the kick stays where it
-# belongs, the first scene's own struck move (lady-display.tsv's firsther).
+# Every card stands on her resting legs (the client, 6-7 December 2026: normal poses, the
+# clothes perfect first). A skirt is a wrap cut round her as she rests, her feet apart;
+# the bead set's pin-up legs - even its `stand` is crossed close - drag a skirt's two
+# sides through each other, and the cards' skirts ribbed, tore and bared her. The working
+# legs stay named above for what wears no skirt and for the scenes that strike a measured
+# move whole (the first scene's kick, lady-display.tsv's firsther); the card once named
+# kick-left, its kick gone, is open-arms. look-back, stood facing the house, looks over
+# her shoulder as far as a neck turns (-65): the bead painting's own -160 shows a face
+# from behind only on a body turned away.

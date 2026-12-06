@@ -9,6 +9,19 @@
 # series. This table: her face rows (written as variant.tsv writes a character), her show,
 # her filing, and which look is pictured in which move.
 #
+# Two measures of her body every look table keeps to (measured 7 December 2026, the
+# client's review of the posing cards: every top stepped, every skirt out of shape).
+# A STRAPLESS top - a sheath whose rule leaves out her shoulders - ends at 1.305 or
+# under: over that her skin begins to bend with her shoulders, the sheath leaves those
+# faces out one by one, and its edge runs in steps (its own boundary wandered between
+# 1.311 and 1.360 round her); at 1.305 it is one level line all round. A SLEEVE ends the
+# same way where her forearm takes over (stepped between 0.347 and 0.366 out along her
+# arm, which rests level: shoulder joint 0.142, elbow 0.374), so a sleeved look gives its
+# sheath a `shape` row that ends it on a straight line short of that, and `keep`. And a SKIRT is a
+# wrap cut round her as she RESTS, her feet 22 cm apart: a move that crosses her legs
+# close drags its two sides through each other, so a look in a skirt is pictured on her
+# resting legs (lady-posing.tsv's `rest` leg) or in a move the look's own table proves.
+#
 # character	key	name	hair	after
 character	acro-lady	Acro Lady	strand	Spirit of love, lead of the ACRO LADY drama; vintage French-film styling abstracted from acro-lady/reference
 set	acro-lady	face.long	0.992

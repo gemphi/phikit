@@ -3,7 +3,7 @@
 # blossom domes (studs). Written as singer.tsv is.
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
-sheath	gown	0.006	0.800	1.330	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	gown	0.006	0.800	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
 sheath	strap	0.012	1.300	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
 band	strap	0.055	0.012
 keep	strap

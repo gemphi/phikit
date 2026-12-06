@@ -4,7 +4,7 @@
 # Written as singer.tsv is; the window mannequins wear its four tones.
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
-sheath	bodice	0.005	1.060	1.360	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	bodice	0.005	1.060	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
 sheath	brief	0.004	0.880	1.062	any
 wrap	petal	0.012	0.460	1.085	0.950	0.30
 wave	petal	0.085	3

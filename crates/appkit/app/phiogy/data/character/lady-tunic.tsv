@@ -4,6 +4,11 @@
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
 sheath	tunic	0.008	1.000	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+# Its cap sleeves end on one straight line across each arm, 0.200 out from her middle,
+# just over her shoulder's cap (her arms rest level, shoulder joint 0.142): left to its
+# rule the sheath ran on to her elbows and ended there in steps (7 December 2026).
+shape	tunic	both	-0.200:0.500	0.200:0.500	0.200:1.900	-0.200:1.900
+keep	tunic
 sheath	sashband	0.018	1.095	1.150	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
 sheath	brief	0.004	0.880	1.002	any
 wrap	skirt	0.010	0.840	1.030	0.980	0.10

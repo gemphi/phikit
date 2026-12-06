@@ -14,6 +14,7 @@ import table
 
 TABLE = 'lady-posing'
 SOURCE = 'lady-pose'  # the measured moves the shapes are taken from (the pose session's)
+REST = '-'            # a leg shape's move when it has none: the leg as she rests
 SIDE = 980            # pixels a pose card
 
 
@@ -61,7 +62,10 @@ def armed(source, move, side, to):
 
 
 def legged(source, move, side, to):
-    """A leg shape stood on side `to`: the measured step and knee, mirrored as the arm is."""
+    """A leg shape stood on side `to`: the measured step and knee, mirrored as the arm is.
+    A shape of no move (REST) is her leg as she rests: nothing is told of it."""
+    if move == REST:
+        return {'step': [], 'knee': []}
     flip = side != to
     step = source.get((move, 'step', side))
     knee = source.get((move, 'knee', side))
@@ -80,19 +84,20 @@ def moves():
     source = measured()
     arm = {name: (move, side) for name, move, side in table.of(told, 'arm')}
     leg = {name: (move, side) for name, move, side in table.of(told, 'leg')}
-    shift, roll, dip = (float(cell) for cell in table.one(told, 'weight'))
+    shift, roll, dip, pitch = (float(cell) for cell in table.one(told, 'weight'))
     out = {}
     for name, _, weight, rx, ry, rz, arm_l, arm_r, leg_l, leg_r, grip, _ in table.of(told, 'pose'):
         w = float(weight)
-        move = {'lean': [[shift * w, 0.0, dip, -2.0, -roll * w, 0.0]],
+        legs = [legged(source, *leg[shape], to) for shape, to in ((leg_l, 'L'), (leg_r, 'R'))]
+        works = float(any(one['step'] for one in legs))  # on her resting legs her hips keep their own height
+        move = {'lean': [[shift * w, 0.0, dip * works, pitch * works, -roll * w, 0.0]],
                 'turn': [['head', float(rx), float(ry), float(rz)]],
                 'aim': [], 'step': [], 'knee': [], 'grip': [], 'face': []}
         for shape, to in ((arm_l, 'L'), (arm_r, 'R')):
             told_arm = armed(source, *arm[shape], to)
             move['aim'] += told_arm['aim']
             move['turn'] += told_arm['turn']
-        for shape, to in ((leg_l, 'L'), (leg_r, 'R')):
-            told_leg = legged(source, *leg[shape], to)
+        for told_leg in legs:
             move['step'] += told_leg['step']
             move['knee'] += told_leg['knee']
         if grip != '-':
@@ -143,7 +148,6 @@ def run(names=()):
     out_dir.mkdir(parents=True, exist_ok=True)
     ground = tuple(int(cell) for cell in table.one(lady.rows(), 'ground'))
     kept = vogue.worn
-    cards = []
     try:
         for name, look, *_ in table.of(rows(), 'pose'):
             if names and name not in names:
@@ -154,8 +158,10 @@ def run(names=()):
             front = place.of('look', look) / ('%s-front.png' % name)
             shutil.copyfile(front, out_dir / ('%s.png' % name))
             print('lady-posing: %s in %s' % (name, look), flush=True)
-            cards.append((name, Image.open(out_dir / ('%s.png' % name)).convert('RGBA')))
     finally:
         vogue.worn = kept
+    # The sheet is every pose's card there is, not only this run's: a run of one pose
+    # must not leave a sheet of one.
+    cards = [(name, Image.open(out_dir / ('%s.png' % name)).convert('RGBA')) for name, *_ in table.of(rows(), 'pose') if (out_dir / ('%s.png' % name)).exists()]
     if cards:
         sheet(cards, ground, (29, 29, 27))
