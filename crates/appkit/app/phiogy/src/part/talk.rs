@@ -6,7 +6,9 @@
 //! and pin is Phiora's, shared by them and the web's pages alike
 //! (`kept/room.rs`); what the person adds is kept in their own
 //! documents (`kept.rs`) as well, under the room's name on the line
-//! (`app/room`), so it shows at once and without Phiora.
+//! (`app/room`), so it shows at once and without Phiora. A guest Phiora
+//! knows by no name writes, marks and pins nothing: nobody would ever
+//! see it, so the room asks them to sign in (`Desk::talks`).
 
 use serde_json::{Value, json};
 
@@ -30,6 +32,12 @@ pub const QUIET: &str = "quiet";
 pub type Given = (String, u64, bool);
 
 impl Desk {
+    /// Whether what the person writes, marks and pins in a room reaches
+    /// its people: not for a guest Phiora knows by no name.
+    pub fn talks(&self) -> bool {
+        !self.kept.unheard()
+    }
+
     /// Where the open room's own writing, marks and pins are kept.
     pub fn store(&self) -> String {
         self.key(&self.room())
@@ -102,7 +110,11 @@ impl Desk {
     }
 
     /// Say something in the open room: words, a picture, or both.
+    /// `false` for a guest, whose words would reach nobody.
     fn say(&self, words: &str, picture: Option<String>) -> bool {
+        if !self.talks() {
+            return false;
+        }
         let key = PTable::read(data::SITE);
         let answer = std::mem::take(&mut *self.now.answer.borrow_mut());
         let mut one = json!({
@@ -116,8 +128,7 @@ impl Desk {
             one[key.get("reply")] = json!(answer);
         }
         picture.into_iter().for_each(|picture| one[key.get("image")] = json!([picture]));
-        // What was said in words is said in the room on Phiora too, so its people read it; a guest says nothing there
-        // and it stays with them.
+        // What was said in words is said in the room on Phiora too, so its people read it.
         if !words.is_empty() {
             let id = one[key.get("id")].as_str().unwrap_or_default().to_string();
             self.kept.say(&self.store(), &id, words, one[key.get("reply")].as_str().unwrap_or_default());
@@ -137,6 +148,9 @@ impl Desk {
 
     /// Pin a message, or unpin it, for everyone in the room.
     pub fn pin(&self, one: &Message) {
+        if !self.talks() {
+            return;
+        }
         let on = !self.pinned(one);
         self.kept.put(PIN, &format!("{}/{}", self.store(), one.id), json!(on));
         self.kept.pin(&self.store(), &one.id, on);
@@ -149,6 +163,9 @@ impl Desk {
 
     /// Give a message a mark, or take it back.
     pub fn give(&self, id: &str, icon: &str) {
+        if !self.talks() {
+            return;
+        }
         let on = !self.gave(id, icon);
         self.kept.put(MARK, &format!("{}/{id}/{icon}", self.store()), json!(on));
         // And on Phiora, so the others in the room count it.

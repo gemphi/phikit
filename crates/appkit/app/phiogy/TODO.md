@@ -58,9 +58,11 @@ round two; none of the others is begun.
   and for a short time is not built.
 - [ ] **A forwarding unit.** A call is a mesh of 8. Rooms above that
   need a unit that forwards.
-- [ ] **Messages reaching the other person.** The board holds calls
-  only; a room shows who is on its line and its people, not what was
-  said.
+- [x] **Messages reaching the other person.** Since 28 November a
+  room is shared through Phiora (appkit `PRoom`, `kept/room.rs`): a
+  signed-in person's message reaches the room's people, whose windows
+  read the room every 4 s and web pages every 3 s. A guest cannot write,
+  like or pin; the room says to sign in where the field would be.
 - [ ] **Taking the route over on the server in the cloud.** On this
   machine it is taken over: Phiora started with `PHI_CALL_LINE` and
   `PHI_CALL_KEY` keeps no rooms and passes `/call` to this line (its
@@ -133,9 +135,12 @@ Not built, the nearest first:
   Phiora it was tried only as far as a refusal: the seed's members
   have no passwords, and making an account to try one is the user's
   to say
-- [ ] a message reaching the other people of a room: as on the web,
-  what a person writes is their own document; nothing carries it to
-  anybody else
+- [x] a message reaching the other people of a room: a signed-in
+  person's message goes to the room on Phiora and its people read it
+  (every 4 s in a window, every 3 s in a web page); a guest is asked to
+  sign in instead of writing into nothing
+- [ ] a picture posted from this disk reaching the room's other people:
+  only words go to Phiora
 - [ ] in a direct room the other person's profile beside it from the
   start, as the web has it (here who is on the line stands there
   until a face is pressed)

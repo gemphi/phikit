@@ -205,6 +205,7 @@ stream.none	Nothing was said here yet.
 stream.today	Today
 stream.hour	%H:%M
 stream.write	Message {room}
+stream.signin	Sign in to write in {room}.
 stream.thread	Answer {thread}
 stream.close	Close the thread
 stream.answer	Replying to {name}

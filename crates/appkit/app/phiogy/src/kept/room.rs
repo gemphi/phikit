@@ -2,8 +2,10 @@
 //! it: appkit's `PRoom` (every app's) says what to ask and reads what
 //! comes back; here it is asked of this window's Phiora, under the
 //! person's session, and what they say, give and pin goes there in
-//! order with their other changes. A guest hears nothing, and nothing is
-//! read through Phiora's open record list.
+//! order with their other changes. A guest Phiora knows by no name says,
+//! gives and pins nothing: the room tells them to sign in where they
+//! would write (`unheard`). Nothing is read through Phiora's open record
+//! list.
 
 use appkit::service::{PAsk, PRoom};
 use serde_json::Value;
@@ -20,6 +22,15 @@ pub fn hear(phiora: &Phiora, room: &str) -> Option<(Vec<Value>, Value)> {
 }
 
 impl Kept {
+    /// Whether what the person says in a room would reach nobody: Phiora
+    /// is there and knows them by no name, so it would refuse it. The
+    /// room asks them to sign in instead of taking it. Without Phiora the
+    /// window runs on its own and keeps what is said, as the web's
+    /// stand-in does.
+    pub fn unheard(&self) -> bool {
+        self.phiora.borrow().is_some() && self.guest()
+    }
+
     /// Ask something of Phiora in its own time, in order with the
     /// person's other changes (what they did shows at once from their
     /// own documents; the room is heard again on its next round). Nothing
