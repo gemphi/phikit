@@ -274,7 +274,7 @@ pub fn run(word: &[String]) {
     // A machine not yet set up for work sync is taken through it as the window opens, every time, until it is.
     // Nobody browses as a guest: one who is not signed in meets the sign-in first, which then takes them there.
     let (kept, guest) = (!has("--forget"), app.desk().kept.guest());
-    let asked = kept && app.desk().kept.at.is_some();
+    let asked = kept && app.desk().kept.at().is_some();
     // One signed in by any way (the sign-in page, `--demo`, `--signin`) joins it, no code: an administrator connects it.
     #[cfg(not(target_family = "wasm"))]
     if asked {

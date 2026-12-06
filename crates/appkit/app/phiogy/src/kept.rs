@@ -12,6 +12,7 @@
 //! Where there is no folder and no Phiora, a document lasts as long as
 //! the window. The names are `data/keep.tsv`.
 
+mod again;
 mod fetch;
 mod later;
 mod room;
@@ -19,6 +20,7 @@ mod sign;
 mod standing;
 mod who;
 
+pub use again::Again;
 pub use sign::{Answer, Signed};
 
 use std::cell::{Cell, RefCell};
@@ -47,8 +49,10 @@ pub struct Kept {
     /// What carries a change to Phiora: a name, and the document; and
     /// the thread that takes them there.
     post: RefCell<Option<Carry>>,
-    /// Where Phiora keeps them, when it does.
-    pub at: Option<String>,
+    /// Where Phiora keeps them, when it does (`at`); and Phiora as it was given, while it has not answered, to be
+    /// asked again (`kept/again.rs`).
+    at: RefCell<Option<String>>,
+    untried: RefCell<Option<Phiora>>,
     /// Phiora as the person's session asks it, and who it says they
     /// are.
     phiora: RefCell<Option<Phiora>>,
@@ -130,14 +134,21 @@ impl Kept {
         let mut doc = read.and_then(|text| serde_json::from_str::<Map<String, Value>>(&text).ok()).unwrap_or_default();
         // Who the person is comes with the session: entering asks it.
         let mut me = None;
+        let mut untried = None;
         let known = phiora.and_then(|mut phiora| {
             phiora.cookie = Kept::session_kept(store.as_ref(), &phiora);
             // Over the network, so on a phone the system is answered the while.
             me = appkit::screen::phone::meanwhile(|| (0..3).find_map(|_| phiora.enter()));
-            me.is_some().then_some(phiora)
+            match me.is_some() {
+                true => Some(phiora),
+                false => {
+                    untried = Some(phiora);
+                    None
+                }
+            }
         });
-        let at = known.as_ref().map(|phiora| phiora.at.clone());
-        let kept = Kept { doc: RefCell::new(std::mem::take(&mut doc)), word, store, at, phiora: RefCell::new(known), ..Kept::default() };
+        let at = RefCell::new(known.as_ref().map(|phiora| phiora.at.clone()));
+        let kept = Kept { doc: RefCell::new(std::mem::take(&mut doc)), word, store, at, untried: RefCell::new(untried), phiora: RefCell::new(known), ..Kept::default() };
         kept.fetch(false, me);
         kept.watch();
         kept

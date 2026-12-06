@@ -1,7 +1,7 @@
-//! Signing in by a code mailed, on the sign-in page: the email first, a
-//! code asked for, the code typed, and the person signed in, the first
-//! time as a new account. Asked of something that answers as Phiora does
-//! with Phione beside it on this machine, which hands the code back.
+//! The sign-in, as the flows canvas draws it: Join and Sign in tabs, Email and Phone under them, one line a step, a
+//! six-digit code mailed, and, joining, the name and handle with an invitation code where the person has one. No
+//! password anywhere. Asked of something that answers as Phiora does with Phione beside it on this machine, which
+//! hands the code back; nobody's real address is used.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
@@ -10,29 +10,42 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 use appkit::pui::PApp;
-use appkit::pui::core::{PEvent, PMark, PMode, PPoint, PSheet};
-use appkit::theme::PTheme;
+use appkit::pui::core::{PEvent, PMark, PMode, PPoint, PSheet, PSize};
 use appkit::pui::window::{PDeed, PStage};
-use appkit::theme::PLook;
+use appkit::theme::{PLook, PTheme};
 
 use super::tools::typed;
-use super::{AT, DESK, drawn, shown, site, ticked};
+use super::{AT, DESK, HAND, drawn, shown, site, ticked};
 use crate::Phiogy;
 use crate::kept::Kept;
 use crate::part::signin::SIGNIN;
+use crate::part::standing::STANDING;
 use crate::phiora::Phiora;
 
 const GUEST: &str = r#"{"id":"guest_1","name":"Guest","handle":null,"guest":true,"canDemo":false}"#;
-const NEW: &str = r#"{"id":"guest_1","name":"noor","handle":"noor","guest":false,"canDemo":false,"new":true}"#;
+const DEMO: &str = r#"{"id":"guest_1","name":"Guest","handle":null,"guest":true,"canDemo":true}"#;
+const NEW: &str = r#"{"id":"guest_1","name":"noor","handle":"noor","guest":false,"canDemo":false}"#;
+const NAMED: &str = r#"{"id":"guest_1","name":"Noor Hale","handle":"noor.hale","guest":false,"canDemo":false}"#;
 const WRONG: &str = r#"{"error":"code","message":"That code is wrong or has run out."}"#;
+const NOT_IT: &str = r#"{"error":"code","message":"That invitation code is not right."}"#;
 
-/// Something that answers as Phiora does with Phione beside it: a code
-/// asked for (handed back where `show`), and taken when it is `482913`.
-/// Where it listens, and every body it was sent.
-fn phiora(show: bool) -> (String, Arc<Mutex<Vec<String>>>) {
-    let door = TcpListener::bind("127.0.0.1:0").expect("a port");
+/// What the test Phiora is like: whether it hands codes back, and whether it lets anyone be its members to try things.
+#[derive(Clone, Copy, Default)]
+struct Like {
+    show: bool,
+    demo: bool,
+}
+
+/// Something that answers as Phiora does with Phione beside it: a code asked for (handed back where `show`; mailed to
+/// an email, and to a handle or a number nothing), taken when it is `482913` (the account made), a name and handle
+/// given, an invitation code `12345678` used, and the person asking to join. Where it listens, and every body sent.
+fn phiora(like: Like) -> (String, Arc<Mutex<Vec<String>>>) {
+    serve(TcpListener::bind("127.0.0.1:0").expect("a port"), like)
+}
+
+fn serve(door: TcpListener, like: Like) -> (String, Arc<Mutex<Vec<String>>>) {
     let at = door.local_addr().expect("where it is").to_string();
-    let (signed, heard) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(Vec::new())));
+    let (signed, named, heard) = (Arc::new(AtomicBool::new(false)), Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(Vec::new())));
     let told = Arc::clone(&heard);
     _ = std::thread::Builder::new().spawn(move || {
         for wire in door.incoming().map_while(Result::ok) {
@@ -53,16 +66,33 @@ fn phiora(show: bool) -> (String, Arc<Mutex<Vec<String>>>) {
             if path == "/auth/code" && body.contains("slow") {
                 std::thread::sleep(std::time::Duration::from_millis(1500));
             }
+            let me = match (signed.load(Ordering::SeqCst), named.load(Ordering::SeqCst), like.demo) {
+                (true, true, _) => NAMED,
+                (true, false, _) => NEW,
+                (false, _, true) => DEMO,
+                (false, _, false) => GUEST,
+            };
             let (status, said) = match path {
-                "/me" if signed.load(Ordering::SeqCst) => ("200 OK", NEW.to_string()),
-                "/me" => ("200 OK", GUEST.to_string()),
-                "/auth/code" if show => ("200 OK", r#"{"ok":true,"wait":45,"life":600,"devCode":"482913"}"#.to_string()),
-                "/auth/code" => ("200 OK", r#"{"ok":true,"wait":45,"life":600}"#.to_string()),
+                "/me" => ("200 OK", me.to_string()),
+                "/access" if signed.load(Ordering::SeqCst) => ("200 OK", r#"{"state":"asked"}"#.to_string()),
+                // An email is mailed a code; a handle with no address, or a number, is answered the same and sent none.
+                "/auth/code" => {
+                    let wait = Some(r#","wait":45,"life":600"#).filter(|_| body.contains('@')).unwrap_or_default();
+                    let code = Some(r#","devCode":"482913""#).filter(|_| like.show).unwrap_or_default();
+                    ("200 OK", format!(r#"{{"ok":true{wait}{code}}}"#))
+                }
                 "/auth/code/take" if body.contains("482913") => {
                     signed.store(true, Ordering::SeqCst);
-                    ("200 OK", NEW.to_string())
+                    ("200 OK", NEW.replace('}', r#","new":true}"#))
                 }
                 "/auth/code/take" => ("400 Bad Request", WRONG.to_string()),
+                "/auth/profile" => {
+                    named.store(true, Ordering::SeqCst);
+                    ("200 OK", NAMED.to_string())
+                }
+                "/access/redeem" if body.contains("12345678") => ("200 OK", r#"{"state":"in"}"#.to_string()),
+                "/access/redeem" => ("400 Bad Request", NOT_IT.to_string()),
+                "/auth/demo-user" if like.demo => ("200 OK", r#"[{"id":"u_ada","name":"Ada Vale","handle":"ada.vale"}]"#.to_string()),
                 _ => ("404 Not Found", "{}".to_string()),
             };
             let answer = format!("HTTP/1.1 {status}\r\nSet-Cookie: phi_sid=test; Path=/\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{said}", said.len());
@@ -72,18 +102,19 @@ fn phiora(show: bool) -> (String, Arc<Mutex<Vec<String>>>) {
     (at, heard)
 }
 
-/// The sign-in open in a window whose documents are that Phiora's.
-fn gate(at: &str) -> (Phiogy, PStage, Rc<PLook>) {
+/// The sign-in open, that size, in a window whose documents are that Phiora's; drawn once, so its line has the keys.
+fn gate(at: &str, size: PSize) -> (Phiogy, PStage, Rc<PLook>) {
     let look = Rc::new(Phiogy::look(""));
     let app = Phiogy::holding(Rc::clone(&look), site(), Phiogy::board(), Ok(AT.to_string()), None).keeping(Kept::open(None, Some(Phiora::at(at))));
     let mut stage = app.stage();
-    stage.lay(DESK, PMode::of_width(DESK.width));
+    stage.lay(size, PMode::of_width(size.width));
     assert!(stage.window.apply(&PDeed::Open(SIGNIN.to_string())));
-    stage.lay(DESK, PMode::of_width(DESK.width));
+    stage.lay(size, PMode::of_width(size.width));
+    _ = shown(&stage, &look);
     (app, stage, look)
 }
 
-/// The page asks for a code on a thread of its own: it is ticked until the code's answer is shown (or a while passed).
+/// The page asks on a thread of its own: it is ticked until that is shown (or a while passed), and drawn.
 fn answer_of(stage: &mut PStage, look: &PLook, said: &str) -> String {
     ticked(stage, |stage| shown(stage, look).join(" ").contains(said));
     shown(stage, look).join(" ")
@@ -95,61 +126,118 @@ fn press(stage: &mut PStage, look: &PLook, wanted: &str) -> bool {
         PMark::Text { at, text, .. } if text == wanted => Some(at.plus(PPoint::new(2.0, 2.0))),
         _ => None,
     });
-    stage.send(&PEvent::PointerDown(at.unwrap_or_else(|| panic!("{wanted} on the sign-in"))))
+    stage.send(&PEvent::PointerDown(at.unwrap_or_else(|| panic!("{wanted} on the sign-in: {:?}", shown(stage, look)))))
 }
 
 #[test]
-fn an_email_and_the_code_mailed_sign_me_in_and_the_first_time_make_my_account() {
-    let (at, heard) = phiora(true);
-    let (app, mut stage, look) = gate(&at);
+fn join_is_an_email_six_digits_then_a_name_and_handle_and_without_a_code_i_wait_to_be_let_in() {
+    let (at, heard) = phiora(Like { show: true, demo: false });
+    let (app, mut stage, look) = gate(&at, DESK);
     let desk = app.desk();
     let word = |name: &str| desk.text.get(name).to_string();
-    // The email is typed first: the field that has the keys as the page opens.
+    // Two tabs, Join on; Email and Phone under them; one line; no password anywhere.
+    let text = shown(&stage, &look);
+    let wanted = [word("signin.join"), word("signin.signin"), word("signin.email"), word("signin.phone"), word("signin.join.head"), word("signin.email.hint"), word("signin.send")];
+    assert!(wanted.iter().all(|one| text.contains(one)), "{text:?}");
+    assert!(!text.iter().any(|line| line.to_lowercase().contains("password")), "{text:?}");
+    // The email is typed with no press: the line has the keys as the page opens.
     typed(&mut stage, "noor@example.com");
     assert!(press(&mut stage, &look, &word("signin.send")));
-    let text = answer_of(&mut stage, &look, &desk.text.fill("signin.sent", "to", "noor@example.com"));
-    assert!(text.contains(&desk.text.fill("signin.sent", "to", "noor@example.com")), "{text:?}");
-    // The code, handed back on this machine, is in its field, which has the keys: Enter signs in.
-    assert!(text.contains("482913"), "{text:?}");
+    let sent = desk.text.fill("signin.sent", "to", "noor@example.com");
+    let text = answer_of(&mut stage, &look, &sent);
+    assert!(text.contains(&word("signin.check.email")) && text.contains(&sent) && text.contains("482913"), "{text:?}");
+    // The code, handed back on this machine, is in its line: Enter goes on.
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
-    ticked(&mut stage, |_| !desk.kept.guest());
-    assert!(!desk.kept.guest(), "signed in as the account the code made");
+    let text = answer_of(&mut stage, &look, &word("signin.name.head"));
+    assert!(!desk.kept.guest(), "the code made the account");
+    // Joining: the name and handle it goes by, what Phiora made of the address to begin with, and the invitation code.
+    let wanted = [word("signin.name.head"), word("signin.name.label"), word("signin.handle.label"), word("signin.invite.label"), "noor".to_string(), word("signin.nocode"), word("signin.go.join")];
+    assert!(wanted.iter().all(|one| text.contains(one.as_str())), "{text:?}");
+    // The name has the keys: it is typed afresh, the handle given, and Join with no code.
+    (0..4).for_each(|_| _ = stage.send(&PEvent::KeyDown(PEvent::BACKSPACE)));
+    typed(&mut stage, "Noor Hale");
+    assert!(press(&mut stage, &look, &word("signin.go.join")));
+    // No invitation code: they wait, and the page that says where they stand is in front.
+    ticked(&mut stage, |stage| stage.window.modal() == Some(STANDING));
+    assert_eq!(stage.window.modal(), Some(STANDING));
     let heard = heard.lock().expect("the bodies").join("\n");
-    assert!(heard.contains(r#""login":"noor@example.com""#) && heard.contains(r#""code":"482913""#), "{heard}");
+    assert!(heard.contains(r#""login":"noor@example.com""#) && heard.contains(r#""code":"482913""#) && heard.contains(r#""name":"Noor Hale""#) && heard.contains(r#""handle":"noor""#), "{heard}");
+    assert!(!heard.contains("password"), "{heard}");
 }
 
 #[test]
-fn a_wrong_code_is_said_in_phioras_words_and_nobody_is_signed_in() {
-    let (at, _) = phiora(false);
-    let (app, mut stage, look) = gate(&at);
+fn an_invitation_code_that_is_not_right_is_said_in_phioras_words_and_the_name_step_stays() {
+    let (at, _) = phiora(Like { show: true, demo: false });
+    let (app, mut stage, look) = gate(&at, HAND);
     let desk = app.desk();
-    typed(&mut stage, "noor.hale");
-    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)), "Enter in the email field asks for a code");
-    let text = answer_of(&mut stage, &look, desk.text.get("signin.sent.handle"));
-    assert!(text.contains(&desk.text.get("signin.sent.handle").to_string()), "a handle's address is never said: {text:?}");
-    typed(&mut stage, "111111");
+    let word = |name: &str| desk.text.get(name).to_string();
+    typed(&mut stage, "noor@example.com");
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)), "Enter on the address asks for a code");
+    answer_of(&mut stage, &look, "482913");
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
+    answer_of(&mut stage, &look, &word("signin.name.head"));
+    assert!(press(&mut stage, &look, &word("signin.invite.hint")));
+    typed(&mut stage, "87654321");
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)), "Enter on the code joins");
+    let text = answer_of(&mut stage, &look, "That invitation code is not right.");
+    assert!(text.contains("That invitation code is not right.") && text.contains(&word("signin.name.head")), "{text:?}");
+    assert_eq!(stage.window.modal(), Some(SIGNIN));
+}
+
+#[test]
+fn sign_in_by_a_handle_says_only_that_a_code_may_be_on_its_way_and_a_wrong_code_is_phioras_words() {
+    let (at, _) = phiora(Like::default());
+    let (app, mut stage, look) = gate(&at, DESK);
+    let desk = app.desk();
+    let word = |name: &str| desk.text.get(name).to_string();
+    assert!(press(&mut stage, &look, &word("signin.signin")));
+    let text = shown(&stage, &look);
+    assert!(text.contains(&word("signin.back.head")) && text.contains(&word("signin.back.small")), "{text:?}");
+    typed(&mut stage, "noor.hale");
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
+    // A handle's address is never said, nor whether it has one.
+    let text = answer_of(&mut stage, &look, &word("signin.sent.unsent"));
+    assert!(text.contains(&word("signin.sent.unsent")) && !text.contains("{to}"), "{text:?}");
+    // Six digits go on by themselves.
+    typed(&mut stage, "111111");
     let text = answer_of(&mut stage, &look, "That code is wrong or has run out.");
     assert!(text.contains("That code is wrong or has run out.") && desk.kept.guest(), "{text:?}");
+    // Change goes back to the address, as it was typed.
+    assert!(press(&mut stage, &look, &word("signin.change.email")));
+    assert!(shown(&stage, &look).contains(&"noor.hale".to_string()));
 }
 
 #[test]
-fn paste_on_the_sign_in_asks_the_screen_to_type_what_was_copied_into_that_field() {
-    let (at, _) = phiora(false);
-    let (app, mut stage, look) = gate(&at);
+fn a_number_is_told_codes_by_text_are_not_here_yet_while_phione_only_mails() {
+    let (at, _) = phiora(Like::default());
+    let (app, mut stage, look) = gate(&at, HAND);
+    let desk = app.desk();
+    let word = |name: &str| desk.text.get(name).to_string();
+    assert!(press(&mut stage, &look, &word("signin.phone")));
+    assert!(shown(&stage, &look).contains(&word("signin.phone.hint")));
+    typed(&mut stage, "+27 82 555 0100");
+    assert!(press(&mut stage, &look, &word("signin.send")));
+    let text = answer_of(&mut stage, &look, &word("signin.phone.none"));
+    assert!(text.contains(&word("signin.phone.none")) && !text.contains(&word("signin.check.phone")), "{text:?}");
+}
+
+#[test]
+fn paste_asks_the_screen_to_type_what_was_copied_into_the_line() {
+    let (at, _) = phiora(Like::default());
+    let (app, mut stage, look) = gate(&at, HAND);
     let paste = app.desk().text.get("signin.paste").to_string();
     // Pasting is the screen's errand, as copying is: the page only asks for it.
     assert!(press(&mut stage, &look, &paste));
     assert_eq!(stage.errand(), [PDeed::Paste]);
-    // What the screen types then goes to the email field, which has the keys.
+    _ = shown(&stage, &look);
     typed(&mut stage, "noor@example.com");
     assert!(shown(&stage, &look).join(" ").contains("noor@example.com"));
 }
 
 #[test]
-fn while_a_code_is_on_its_way_the_field_lets_go_and_the_egg_breathes() {
-    let (at, _) = phiora(false);
-    let (app, mut stage, look) = gate(&at);
+fn while_a_code_is_on_its_way_the_line_lets_go_and_the_egg_breathes() {
+    let (at, _) = phiora(Like::default());
+    let (app, mut stage, look) = gate(&at, DESK);
     let desk = app.desk();
     typed(&mut stage, "slow@example.com");
     assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)));
@@ -157,13 +245,50 @@ fn while_a_code_is_on_its_way_the_field_lets_go_and_the_egg_breathes() {
     stage.lay(DESK, PMode::of_width(DESK.width));
     let mut sheet = PSheet::new(look.as_ref());
     stage.draw(&mut sheet);
-    // No caret: no field has the keys, so a phone's keyboard goes away.
-    assert!(sheet.caret.is_none(), "the field let go of the keys");
+    // No caret: no line has the keys, so a phone's keyboard goes away.
+    assert!(sheet.caret.is_none(), "the line let go of the keys");
     // The wait is the house's egg, at the theme's height - not a ring of dots.
     let size = look.size("spin.size").unwrap_or_default();
     let egg = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Icon { name, rect, .. } if name == "wait" && rect.size.width == size)).count();
     assert_eq!(egg, 1, "the egg, once");
-    // The answer came: the wait is gone and the code field has the keys.
-    let text = answer_of(&mut stage, &look, &desk.text.fill("signin.sent", "to", "slow@example.com"));
+    let text = answer_of(&mut stage, &look, &desk.text.get("signin.check.email").to_string());
     assert!(text.contains(&desk.text.fill("signin.sent", "to", "slow@example.com")), "{text:?}");
+}
+
+#[test]
+fn demo_members_are_listed_only_where_phiora_says_it_is_a_demo() {
+    let (at, _) = phiora(Like::default());
+    let (app, stage, look) = gate(&at, DESK);
+    let test = app.desk().text.get("signin.test").to_string();
+    assert!(!shown(&stage, &look).contains(&test), "no demo, no test members");
+    let (at, _) = phiora(Like { show: false, demo: true });
+    let (app, mut stage, look) = gate(&at, DESK);
+    let desk = app.desk();
+    // The members are asked for once, on a thread of their own.
+    ticked(&mut stage, |stage| shown(stage, &look).contains(&"Ada Vale".to_string()));
+    let text = shown(&stage, &look);
+    assert!(text.contains(&desk.text.get("signin.test").to_string()) && text.contains(&"@ada.vale".to_string()), "{text:?}");
+}
+
+#[test]
+fn where_phiora_did_not_answer_a_line_says_so_and_try_again_finds_it_once_it_does() {
+    // A port nothing listens on yet.
+    let door = TcpListener::bind("127.0.0.1:0").expect("a port");
+    let at = door.local_addr().expect("where").to_string();
+    drop(door);
+    let look = Rc::new(Phiogy::look(""));
+    let app = Phiogy::holding(Rc::clone(&look), site(), Phiogy::board(), Ok(AT.to_string()), None).keeping(Kept::open(None, Some(Phiora::at(&at))));
+    let desk = app.desk();
+    let word = |name: &str| desk.text.get(name).to_string();
+    let mut stage = app.stage();
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(stage.window.apply(&PDeed::Open(SIGNIN.to_string())));
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    let (text, line) = (shown(&stage, &look), shown(&stage, &look).join(" "));
+    assert!(line.contains(&word("signin.off")) && text.contains(&word("signin.try")) && !text.contains(&word("signin.join")), "{text:?}");
+    // Phiora answers now: Try again finds it, and the tabs come.
+    _ = serve(TcpListener::bind(&at).expect("the same port"), Like::default());
+    assert!(press(&mut stage, &look, &word("signin.try")));
+    let text = answer_of(&mut stage, &look, &word("signin.join.head"));
+    assert!(text.contains(&word("signin.join")) && text.contains(&word("signin.email.hint")) && desk.kept.at().is_some(), "{text:?}");
 }

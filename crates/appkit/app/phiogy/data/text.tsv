@@ -320,10 +320,9 @@ account.signIn	Sign in
 account.signOut	Sign out
 account.signed	Signed in on Phiora
 account.demo	Demo members: be one of them to try things.
-account.nodemo	Phiora lets nobody in without a password here, and this window has no place to type one yet.
+account.nodemo	One code by email signs you in.
 account.offline	Signing in needs Phiora, which did not answer.
-account.handle	Handle or email
-account.secret	Password
+account.join	New here, or coming back?
 account.refused	Phiora did not sign you in.
 account.session	Sessions
 account.this	This window
@@ -695,19 +694,45 @@ work.error.code	Enter the invitation code first.
 work.error.reach	The server could not be reached.
 # The sign-in page.
 signin.title	Sign in to Phiogy
-signin.why	Phiogy is for the team. Give your email and we mail you a code - the first one makes your account.
-signin.name	Your name (to make an account)
-signin.make	Make an account
-signin.test	Test members
+signin.off	Phiora, which signs you in, did not answer.
+signin.try	Try again
+signin.unanswered	Phiora did not answer - try again.
 signin.refused	That did not work.
+signin.join	Join
+signin.signin	Sign in
+signin.phone	Phone
+signin.email	Email
+signin.join.head	Join Phiogy
+signin.join.line	Your number or your email, and that is all for now.
+signin.back.head	Welcome back
+signin.back.line	The number or email you joined with.
+signin.phone.hint	Phone number
+signin.email.hint	Email
+signin.join.small	Have an invitation code? You can add it in a moment.
+signin.back.small	New here? Choose Join above.
+signin.phone.none	Codes by text are not here yet - choose Email for now.
 signin.send	Send me a code
-signin.sending	Sending a code - the letter takes a moment.
-signin.sent	A code is on its way to {to}. Type it here - it works once.
-signin.sent.handle	If that account has an address, a code is on its way. Type it here - it works once.
-signin.code	Code from the letter
-signin.again	Send another
 signin.paste	Paste
-signin.password	Or with a password
+signin.check.phone	Check your phone
+signin.check.email	Check your mail
+signin.sent	We sent six digits to {to}.
+signin.sent.unsent	If that account has an address, six digits are on their way.
+signin.code.hint	Six digits
+signin.code.small	It goes on by itself once the six digits are in.
+signin.again	Send again
+signin.change.phone	Change number
+signin.change.email	Change email
+signin.name.head	What should we call you?
+signin.name.line	A picture can wait.
+signin.name.label	Name
+signin.name.hint	Your name
+signin.handle.label	Handle
+signin.handle.hint	@handle
+signin.invite.label	Invitation code
+signin.invite.hint	If you have one
+signin.nocode	No code? You still join, and we let you in soon.
+signin.go.join	Join
+signin.test	Test members
 # Phiogy closed by itself last time (part/crash.rs).
 crash.title	Phiogy closed by itself last time
 crash.say.1	A report went to Phiegg so it can be fixed: what broke, where, and the last steps before it.

@@ -34,7 +34,8 @@ impl PForm {
             (*b, list, self.source.get(&b.path), head)
         };
         let shown: Vec<(&Block, Vec<PChoice>, String, PHead)> = block.iter().map(one).filter(|(b, c, _, _)| !c.is_empty() || (b.kind == "field" && b.list.is_empty())).collect();
-        let (typing, draft) = (self.typing.borrow().clone(), self.draft.borrow().clone());
+        let typing = self.keyed(&shown.iter().map(|(b, ..)| *b).collect::<Vec<_>>());
+        let draft = self.draft.borrow().clone();
         let group = shown.iter().map(|(b, choice, now, head)| {
             let kind = match (b.kind.as_str(), head.layout.as_str()) {
                 ("grid", head::LIST) => "rows".to_string(),
@@ -53,6 +54,12 @@ impl PForm {
                 true => Some(draft.clone()),
                 false => None,
             };
+            // A line that is its path's shows what it keeps while it has no keys.
+            let line = match (&typed, field::says(b, "kept")) {
+                (Some(draft), _) => draft.clone(),
+                (None, true) => now.clone(),
+                (None, false) => String::new(),
+            };
             let (words, over) = (self.text.get(&b.head).to_string(), self.over.get());
             let draw = move |paint: &mut dyn PPaint, at: PPoint, wide: f32, right: bool| {
                 let words = paint.measure(&words);
@@ -61,7 +68,7 @@ impl PForm {
                     return (at.y, rect);
                 }
                 let (end, more) = match kind.as_str() {
-                    "field" => field::draw(&choice, typed.as_deref().unwrap_or_default(), typed.is_some(), paint, at, wide),
+                    "field" => field::draw(&choice, &line, typed.is_some(), paint, at, wide),
                     _ => drawn(&kind, &light, &choice, &now, paint, at, wide, right, over),
                 };
                 rect.extend(more);
@@ -95,30 +102,42 @@ impl PForm {
     /// A key, given to the line that has the keys: what Enter keeps is
     /// kept at that block's path.
     pub(super) fn typed(&self, event: &PEvent) -> bool {
-        let Some(key) = self.typing.borrow().clone() else { return false };
+        // Before the form was first drawn, the line that takes the keys by itself has them already.
+        if self.source.waiting() {
+            return false;
+        }
+        let now = self.typing.borrow().clone();
+        let Some(key) = now.or_else(|| self.taker().inspect(|key| self.hold(key))) else { return false };
         let typed = field::key(&mut self.draft.borrow_mut(), event);
-        match typed {
-            Some(PTyped::Kept(text)) => {
+        let deed = self.block.iter().find(|b| b.key == key).and_then(field::entered);
+        match (typed, deed) {
+            // Enter does the line's deed, and the line stays as it is.
+            (Some(PTyped::Kept(text)), Some((path, value))) => {
+                *self.draft.borrow_mut() = text;
+                self.source.set(&path, &value);
+                true
+            }
+            (Some(PTyped::Kept(text)), None) => {
                 let path = self.block.iter().find(|b| b.key == key).map(|b| b.path.clone()).unwrap_or_default();
                 if !text.trim().is_empty() {
                     self.source.set(&path, text.trim());
                 }
                 true
             }
-            Some(PTyped::Left) => {
+            (Some(PTyped::Left), _) => {
                 *self.typing.borrow_mut() = None;
                 true
             }
             // A line that says `live` keeps what is typed as it is typed,
             // so what it searches narrows at once.
-            Some(PTyped::Edit) => {
+            (Some(PTyped::Edit), _) => {
                 let block = self.block.iter().find(|b| b.key == key);
                 if let Some(block) = block.filter(|b| b.variant.split_whitespace().any(|word| word == "live")) {
                     self.source.set(&block.path, self.draft.borrow().trim());
                 }
                 true
             }
-            None => false,
+            (None, _) => false,
         }
     }
 }

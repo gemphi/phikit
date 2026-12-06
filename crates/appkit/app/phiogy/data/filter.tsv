@@ -64,6 +64,38 @@ work.tool.4	withdraw	work.withdraw	trash
 crash.say	1	crash.say.1	-
 crash.say	2	crash.never	-
 crash.tool	carry	crash.carry	check
+# The sign-in (part/signin.rs). A row is for its list, then, after dots, the states it is for (any of them between
+# bars): Join or Sign in (`join`, `signin`), Phone or Email (`phone`, `email`) and the step - `off` where Phiora did
+# not answer, `login`, `code` and, joining, `name`. Its value, its words, its icon and its line; `{to}` is where the
+# code went, said only when one went out (else the line's `.unsent` twin). A tab's line says what follows it: Join's
+# the step after the code (`name`), Phone's what is said where no code can go out that way.
+signin.head.off	-	signin.title	-	signin.off
+signin.head.join.login	-	signin.join.head	-	signin.join.line
+signin.head.signin.login	-	signin.back.head	-	signin.back.line
+signin.head.phone.code	-	signin.check.phone	-	signin.sent
+signin.head.email.code	-	signin.check.email	-	signin.sent
+signin.head.name	-	signin.name.head	-	signin.name.line
+signin.way.login|code	join	signin.join	user-plus	name
+signin.way.login|code	signin	signin.signin	log-in	-
+signin.by.login|code	email	signin.email	send	-
+signin.by.login|code	phone	signin.phone	phone	signin.phone.none
+signin.line.phone.login	-	signin.phone.hint	-	-
+signin.line.email.login	-	signin.email.hint	-	-
+signin.line.code	-	signin.code.hint	-	-
+signin.say.join.login	-	signin.join.small	-	-
+signin.say.signin.login	-	signin.back.small	-	-
+signin.say.code	-	signin.code.small	-	-
+signin.do.login	send	signin.send	send	-
+signin.do.login|code	paste	signin.paste	copy	-
+signin.do.code	send	signin.again	send	-
+signin.do.phone.code	back	signin.change.phone	arrow-left	-
+signin.do.email.code	back	signin.change.email	arrow-left	-
+signin.name.name	-	signin.name.hint	-	-
+signin.handle.name	-	signin.handle.hint	-	-
+signin.invite.name	-	signin.invite.hint	-	-
+signin.more.name	-	signin.nocode	-	-
+signin.go.name	join	signin.go.join	user-plus	-
+signin.go.off	again	signin.try	log-in	-
 # Where a person not let in stands (part/standing.rs): what is said for each state (`standing.say.<state>`), the
 # code's line while invited, and the tools (Come in only while invited).
 standing.say.asked	1	standing.asked.1	-

@@ -252,3 +252,71 @@ fn a_tree_where_nothing_opens_has_its_line_down_its_gap_as_an_open_one_does() {
     }).collect();
     assert!(line.iter().any(|rect| rect.size.height > 20.0), "{line:?}");
 }
+
+/// A source of one line, as a sign-in has: what it keeps, and whether it waits on something asked.
+#[derive(Default)]
+struct Line {
+    kept: RefCell<HashMap<String, String>>,
+    wait: std::cell::Cell<bool>,
+}
+
+impl PState for Line {
+    fn get(&self, path: &str) -> String {
+        self.kept.borrow().get(path).cloned().unwrap_or_default()
+    }
+
+    fn set(&self, path: &str, value: &str) {
+        self.kept.borrow_mut().insert(path.to_string(), value.to_string());
+    }
+}
+
+impl PSource for Line {
+    fn list(&self, name: &str) -> Vec<PChoice> {
+        match name {
+            "hint" => vec![PChoice { label: "Email".to_string(), ..PChoice::default() }],
+            _ => Vec::new(),
+        }
+    }
+
+    fn waiting(&self) -> bool {
+        self.wait.get()
+    }
+}
+
+#[test]
+fn a_line_that_is_its_paths_takes_the_keys_by_itself_and_enter_does_the_forms_deed() {
+    let look: Rc<dyn PTheme> = Rc::new(PLook::read(LOOK));
+    let source = Rc::new(Line::default());
+    let table = "one\tfield\tline\t-\thint\tone/line\t-\tlive kept keys enter=one/do:go\n";
+    let mut form = PForm::new("one", table, source.clone(), Rc::new(PTable::read("")), look.clone());
+    form.set_frame(PRect::new(0.0, 0.0, 300.0, 200.0));
+    let draw = |form: &PForm| {
+        let mut sheet = PSheet::new(look.as_ref());
+        form.draw(&mut sheet, PPoint::new(0.0, 0.0));
+        sheet
+    };
+    // A key before the form was first drawn goes to the line that takes the keys by itself.
+    assert!(form.respond(&PEvent::KeyDown('a')));
+    assert_eq!(source.get("one/line"), "a");
+    form.respond(&PEvent::KeyDown(PEvent::BACKSPACE));
+    // No press: the one line has the keys as the form is drawn, and what is typed is kept as it is typed.
+    assert!(draw(&form).caret.is_some(), "the line has the keys");
+    "ada@x.io".chars().for_each(|key| _ = form.respond(&PEvent::KeyDown(key)));
+    assert_eq!(source.get("one/line"), "ada@x.io");
+    // Enter does the form's deed, and the line stays.
+    assert!(form.respond(&PEvent::KeyDown(PEvent::ENTER)));
+    assert_eq!((source.get("one/do"), source.get("one/line")), ("go".to_string(), "ada@x.io".to_string()));
+    assert!(draw(&form).text_list().contains(&"ada@x.io"));
+    // What the app keeps there is the line: another step begins empty, a code handed back is in it.
+    source.set("one/line", "482913");
+    assert!(draw(&form).text_list().contains(&"482913"));
+    form.respond(&PEvent::KeyDown(PEvent::BACKSPACE));
+    assert_eq!(source.get("one/line"), "48291");
+    // While something asked is on its way no line has the keys, and nothing is typed.
+    source.wait.set(true);
+    assert!(draw(&form).caret.is_none(), "the keys let go");
+    assert!(!form.respond(&PEvent::KeyDown('7')));
+    assert_eq!(source.get("one/line"), "48291");
+    source.wait.set(false);
+    assert!(draw(&form).caret.is_some(), "the keys come back");
+}

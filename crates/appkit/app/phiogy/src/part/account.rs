@@ -10,8 +10,8 @@
 //! its panel is bare (`data/modal.tsv`), as the web's drawer has one
 //! title and no button to make it larger.
 //!
-//! Where Phiora answers a guest can sign in with a handle and a
-//! password, which is drawn as marks and sent to Phiora alone.
+//! Where Phiora answers a guest is led to the sign-in page (a code by
+//! email, Join or Sign in: `signin.rs`); no password is asked here.
 //! Signed in, the account lists the sessions signed in as the person,
 //! signs the others out, and saves a copy of everything Phiora keeps
 //! about them where they say. Making an account, an email, changing a
@@ -23,13 +23,12 @@ mod own;
 use std::cell::{Cell, RefCell};
 
 use appkit::pui::block::spin::spin;
-use appkit::pui::control::{PControl, PField};
 use appkit::pui::core::{PDraw, PEvent, PPaint, PPoint, PRect, PView};
 use appkit::pui::window::PDeed;
 use appkit::service::PTable;
 use serde_json::Value;
 
-use super::list::{Deed, Item, Lister, Seat, field};
+use super::list::{Deed, Item, Lister, Seat};
 use super::wait::Wait;
 use super::{Desk, Tool};
 use crate::data;
@@ -53,10 +52,8 @@ enum Act {
     Sign(Option<String>),
     /// Put the account away.
     Shut,
-    /// Give the keys to the field of that number.
-    Field(usize),
-    /// Sign in with what the two fields hold.
-    Enter,
+    /// Open the sign-in page.
+    SignIn,
     /// Sign the other sessions out; keep a copy of one's data.
     Alone,
     Export,
@@ -67,31 +64,24 @@ pub struct Account {
     frame: PRect,
     desk: Desk,
     list: Lister<Act>,
-    /// A handle and a password, which is never drawn; which of the two
-    /// has the keys; and what Phiora said when it refused.
-    handle: PField,
-    secret: PField,
-    aim: Cell<usize>,
+    /// What Phiora said when it refused.
     fault: RefCell<String>,
-    /// What was asked while Phiora answers: a sign-in or sign-out (and which), or the copy of the person's data.
+    /// What was asked while Phiora answers: being somebody else or nobody (which), or the copy of the person's data.
     /// While one is out the spinner turns and nothing more is asked.
     doing: Cell<Option<Doing>>,
     signing: Wait<Signed>,
     taking: Wait<Option<String>>,
 }
 
-/// What the drawer waits on: signing in with the fields, or being somebody else (out: nobody again).
+/// What the drawer waits on: being somebody else (out: nobody again).
 #[derive(Clone, Copy, Debug)]
 enum Doing {
-    Enter,
     Sign(bool),
 }
 
 impl Account {
     pub fn new(desk: Desk) -> Account {
-        let mut secret = PField::new(PRect::default());
-        secret.secret = true;
-        Account { frame: PRect::default(), desk, list: Lister::default(), handle: PField::new(PRect::default()), secret, aim: Cell::default(), fault: RefCell::default(), doing: Cell::default(), signing: Wait::default(), taking: Wait::default() }
+        Account { frame: PRect::default(), desk, list: Lister::default(), fault: RefCell::default(), doing: Cell::default(), signing: Wait::default(), taking: Wait::default() }
     }
 
     /// Whether something asked is on its way.
@@ -99,16 +89,8 @@ impl Account {
         self.signing.busy() || self.taking.busy()
     }
 
-    /// Sign in with what the fields hold, on a thread of its own.
-    fn enter(&mut self) {
-        if !self.busy() {
-            self.doing.set(Some(Doing::Enter));
-            self.signing.on(self.desk.kept.enter(&self.handle.value(), &self.secret.value()));
-        }
-    }
-
-    /// What was asked, once it came: whether anything came now. The password is emptied whatever Phiora said; signed
-    /// out, the sign-in comes back, since nobody browses.
+    /// What was asked, once it came: whether anything came now. Signed out, the sign-in comes back, since nobody
+    /// browses.
     fn hear(&mut self) -> bool {
         let signed = self.signing.heard().map(|answer| {
             let said = self.desk.kept.signed(answer.unwrap_or_default());
@@ -118,7 +100,6 @@ impl Account {
             };
             *self.fault.borrow_mut() = fault;
             match self.doing.take() {
-                Some(Doing::Enter) => self.secret.store(String::new()),
                 // Another person has other documents, and begins where the site begins.
                 Some(Doing::Sign(out)) => {
                     if said.is_ok() {
@@ -156,14 +137,14 @@ impl Account {
         let shut = Tool::read(data::ACT).of(SHUT, false, text).map(|(icon, said)| Deed::icon(icon, said, Act::Shut));
         // Sign out stands beside who they are, at the top, never far down.
         let mut deed = vec![Deed::word(text.get("account.profile"), false, Act::Profile)];
-        deed.extend((kept.at.is_some() && !guest).then(|| Deed::word(text.get("account.signOut"), false, Act::Sign(None))));
+        deed.extend((kept.at().is_some() && !guest).then(|| Deed::word(text.get("account.signOut"), false, Act::Sign(None))));
         let mut item = vec![Item::Top(word("account.title"), shut.into_iter().collect()), Item::Line(Seat::Icon(self.desk.icon(self.desk.page.face()).to_string()), name, under, None, deed)];
         item.push(Item::Head(word("account.wallet")));
         item.extend(self.wallet());
         let look = self.desk.shade.list().into_iter().map(|look| Deed::word(text.get(&format!("look.{look}")), look == self.desk.shade.name(), Act::Look(look.to_string())));
         item.extend([Item::Head(word("account.look")), Item::Tabs(look.collect()), Item::Head(word("account.account"))]);
         // Being somebody: only where Phiora answers.
-        match (kept.at.is_some(), guest) {
+        match (kept.at().is_some(), guest) {
             // Phiora gave the site, and this window keeps nothing: it
             // was not asked who the person is. Else it did not answer.
             (false, _) => item.push(Item::Note(word(match self.desk.site.asked {
@@ -175,9 +156,9 @@ impl Account {
                 item.extend(self.signed());
             }
             (true, true) => {
-                // A handle and a password, for an account made on Phiora.
-                let enter = Deed::word(text.get("account.signIn"), false, Act::Enter);
-                item.extend([Item::Field(0, word("account.handle"), Act::Field(0)), Item::Field(1, word("account.secret"), Act::Field(1)), Item::Line(Seat::None, String::new(), String::new(), None, vec![enter])]);
+                // The sign-in page: a code by email, Join or Sign in.
+                let enter = Deed::word(text.get("account.signIn"), false, Act::SignIn);
+                item.push(Item::Line(Seat::None, word("account.join"), String::new(), None, vec![enter]));
                 item.extend(Some(Item::Note(self.fault.borrow().clone())).filter(|_| !self.fault.borrow().is_empty()));
                 let demo = Some(kept.demo()).filter(|_| me[kept.word("me.demo")].as_bool().unwrap_or(false)).unwrap_or_default();
                 item.push(Item::Note(word(match demo.is_empty() {
@@ -194,7 +175,7 @@ impl Account {
 
 impl PDraw for Account {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
-        self.list.draw(paint, origin, self.frame, &self.desk, &self.item(), &[&self.handle, &self.secret]);
+        self.list.draw(paint, origin, self.frame, &self.desk, &self.item(), &[]);
         // While something asked is on its way, the spinner turns over the drawer.
         if self.busy() {
             _ = spin(paint, self.frame.moved(origin));
@@ -214,12 +195,9 @@ impl PView for Account {
 
     fn set_frame(&mut self, frame: PRect) {
         self.frame = frame;
-        self.handle.set_frame(field(&self.desk, frame.size.width));
-        self.secret.set_frame(field(&self.desk, frame.size.width));
     }
 
     fn tick(&mut self) -> bool {
-        (self.handle.focused, self.secret.focused) = (self.aim.get() == 0, self.aim.get() == 1);
         // While something asked is on its way, frames go on: the spinner turns and the answer is shown as it comes.
         let heard = self.hear();
         heard || self.busy()
@@ -232,15 +210,6 @@ impl PView for Account {
             return matches!(event, PEvent::PointerDown(_));
         }
         match *event {
-            // Enter signs in; any other key is the field's that has them.
-            PEvent::KeyDown(PEvent::ENTER) => {
-                self.enter();
-                true
-            }
-            PEvent::KeyDown(_) => match self.aim.get() {
-                0 => self.handle.respond(event),
-                _ => self.secret.respond(event),
-            },
             PEvent::Scroll(_, by) => self.list.wheel(by.y),
             PEvent::PointerDown(at) => {
                 let Some(act) = self.list.press(at) else { return false };
@@ -248,8 +217,7 @@ impl PView for Account {
                     Act::Look(look) => _ = self.desk.dress(&look),
                     Act::Profile => self.desk.wish.borrow_mut().push(PDeed::Open(PROFILE.to_string())),
                     Act::Shut => self.desk.wish.borrow_mut().push(PDeed::Close),
-                    Act::Field(index) => self.aim.set(index),
-                    Act::Enter => self.enter(),
+                    Act::SignIn => self.desk.wish.borrow_mut().extend([PDeed::Close, PDeed::Open(super::signin::SIGNIN.to_string())]),
                     Act::Alone => self.desk.kept.alone(),
                     Act::Export => self.taking.on(self.desk.kept.export()),
                     Act::Sign(who) => {

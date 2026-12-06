@@ -84,7 +84,7 @@ impl Agent {
 
     /// The server and the person a machine joined now would be for.
     fn mine(kept: &Kept) -> (String, String) {
-        (kept.at.clone().unwrap_or_default(), kept.me()[kept.word("me.id")].as_str().unwrap_or_default().to_string())
+        (kept.at().unwrap_or_default(), kept.me()[kept.word("me.id")].as_str().unwrap_or_default().to_string())
     }
 
     /// Whether the machine is joined to this server for this person. A key kept before the server
@@ -154,7 +154,7 @@ impl Agent {
     /// where the server does not know the key — a machine never joined among them, whose key is
     /// nothing. Every ask of the server is its, never the window's.
     fn run(&self, kept: &Kept) {
-        let (Some(at), false) = (kept.at.clone(), kept.guest()) else { return };
+        let (Some(at), false) = (kept.at(), kept.guest()) else { return };
         if !self.running.replace(true) {
             let notice = PTable::read(data::TEXT).get("work.notice").to_string();
             let again = kept.asker().map(|phiora| sync::Again { phiora, notice, ring: kept.ring() });

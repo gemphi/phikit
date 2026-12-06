@@ -116,7 +116,7 @@ impl Steps {
             (_, true) => {}
             ("start", false) => self.start(),
             ("withdraw", false) => {
-                self.desk.kept.at.iter().for_each(|at| self.desk.work.withdraw(at));
+                self.desk.kept.at().iter().for_each(|at| self.desk.work.withdraw(at));
                 self.go(0);
             }
             _ => {}

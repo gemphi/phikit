@@ -1,6 +1,6 @@
 //! Signing in and out, as the web's account does (`puikit/app/phi-kit/src/auth.ts`): a code mailed (the first one
-//! makes the account), a handle and a password, a new account, one of the members Phiora lets anyone be, or nobody
-//! again. Each is asked on a thread of its own (`later.rs`), with all that follows it there too: what changed so far
+//! makes the account, whose name and handle are then the person's to say), one of the members Phiora lets anyone be
+//! where it is a demo, or nobody again; a handle and a password only from the command line (`--signin`). Each is asked on a thread of its own (`later.rs`), with all that follows it there too: what changed so far
 //! goes first under who the person was, then the ask, who Phiora now says they are and how they stand with the house.
 //! The window only takes the answer (`signed`), so it never waits on a far server. The names are `data/keep.tsv`'s.
 
@@ -12,8 +12,9 @@ use serde_json::{Value, json};
 use super::{Kept, standing, who};
 use crate::phiora::Phiora;
 
-/// What a code asked for came to: the code where a Phione on this machine shows it, or why not.
-pub type Answer = Result<Option<String>, String>;
+/// What a code asked for came to: the code where a Phione on this machine shows it, and whether one went out at all
+/// (an address Phiora has nothing for is answered the same, so nobody learns which handles have one); or why not.
+pub type Answer = Result<(Option<String>, bool), String>;
 
 /// What a sign-in came to: whether Phiora did it and what it said, who it says the person is now, how they stand,
 /// and Phiora as their session now is (one of its members, or nobody again, is a session of its own).
@@ -26,6 +27,14 @@ pub struct Signed {
     phiora: Option<Phiora>,
 }
 
+impl Signed {
+    /// Whether what was taken made the account (the first code of an address), Phiora saying so under that name: its
+    /// name and handle are then asked.
+    pub fn made(&self, new: &str) -> bool {
+        self.done && serde_json::from_str::<Value>(&self.said).ok().is_some_and(|said| said[new].as_bool().unwrap_or(false))
+    }
+}
+
 impl Kept {
     /// Have a code mailed to the address of that email or handle (Phione makes it, Phiora never sees it).
     pub fn ask_code(&self, login: &str) -> Receiver<Answer> {
@@ -33,7 +42,10 @@ impl Kept {
         self.later(Err(String::new()), move |phiora, word| {
             let (done, said) = phiora.said(word.get("ask.code"), &body).unwrap_or_default();
             match done {
-                true => Ok(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[word.get("said.code")].as_str().map(str::to_string))),
+                true => {
+                    let said = serde_json::from_str::<Value>(&said).unwrap_or(Value::Null);
+                    Ok((said[word.get("said.code")].as_str().map(str::to_string), !said[word.get("said.wait")].is_null()))
+                }
                 false => Err(who::refused(&word, &said)),
             }
         })
@@ -44,15 +56,16 @@ impl Kept {
         self.signing("ask.code.take", json!({ self.word.get("code.login"): login.trim(), self.word.get("code.code"): code.trim() }))
     }
 
-    /// Sign in with a handle and a password; the password is sent and not kept.
+    /// Sign in with a handle and a password, for the command line alone (`--signin`, the password the system's setting);
+    /// the password is sent and not kept. No window asks for one.
     pub fn enter(&self, handle: &str, secret: &str) -> Receiver<Signed> {
         self.signing("ask.signin", json!({ self.word.get("signin.handle"): handle.trim(), self.word.get("signin.secret"): secret }))
     }
 
-    /// Make an account with a handle, a name and a password: the guest's own session becomes it, so what it had
-    /// carries over.
-    pub fn register(&self, handle: &str, name: &str, secret: &str) -> Receiver<Signed> {
-        self.signing("ask.register", json!({ self.word.get("signin.handle"): handle.trim(), self.word.get("register.name"): name.trim(), self.word.get("signin.secret"): secret }))
+    /// The name and the handle of the account a code just made (joining): who Phiora then says the person is comes
+    /// back, as after a sign-in, or why not in its words (a handle taken).
+    pub fn profile(&self, name: &str, handle: &str) -> Receiver<Signed> {
+        self.signing("ask.profile", json!({ self.word.get("profile.name"): name.trim(), self.word.get("profile.handle"): handle.trim().trim_start_matches('@') }))
     }
 
     /// Be one of the members Phiora lets anyone be; or, with nobody named, be nobody again: a guest with a session of

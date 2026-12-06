@@ -125,6 +125,21 @@ work.tool	work.tool	0	text:1	2
 crash.say	crash.say	0	text:1	-
 crash.fact	crash.fact	0	1	-	-	-	-	-	-	-	2
 crash.tool	crash.tool	0	text:1	2
+# The sign-in's lists (part/signin.rs): each row its value, its words, its icon and its line, as the page says them.
+signin.head	signin.head	0	1	2	-	-	-	-	-	3
+signin.way	signin.way	0	1	2	-	-	-	-	-	3
+signin.by	signin.by	0	1	2	-	-	-	-	-	3
+signin.line	signin.line	0	1	2	-	-	-	-	-	3
+signin.say	signin.say	0	1	2	-	-	-	-	-	3
+signin.said	signin.said	0	1	2	-	-	-	-	-	3
+signin.do	signin.do	0	1	2	-	-	-	-	-	3
+signin.name	signin.name	0	1	2	-	-	-	-	-	3
+signin.handle	signin.handle	0	1	2	-	-	-	-	-	3
+signin.invite	signin.invite	0	1	2	-	-	-	-	-	3
+signin.more	signin.more	0	1	2	-	-	-	-	-	3
+signin.fault	signin.fault	0	1	2	-	-	-	-	-	3
+signin.go	signin.go	0	1	2	-	-	-	-	-	3
+signin.demo	signin.demo	0	1	2	-	-	-	-	-	3
 standing.say	standing.say	0	text:1	-
 standing.code	standing.code	0	text:1	-
 standing.said	standing.said	0	1	-

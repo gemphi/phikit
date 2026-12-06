@@ -70,9 +70,9 @@ ask.out	/auth/logout
 # does nothing there, and what is worn is its theme's own setting.
 doc.quiet	room-quiet
 doc.wear	shop-wear
-# Signing in with a handle and a password: what it is asked by, the
-# names the two are sent under, and the name of what Phiora says when
-# it refuses.
+# Signing in with a handle and a password, from the command line alone
+# (`--signin`): what it is asked by, the names the two are sent under,
+# and the name of what Phiora says when it refuses.
 ask.signin	/auth/signin
 signin.handle	handle
 signin.secret	password
@@ -97,9 +97,11 @@ watch	4000
 # over a wire of its own, when the window opens and after signing in
 # (src/kept/fetch.rs).
 fetch.together	4
-# Making an account on Phiora: where, and what it is told besides the handle and the password.
-ask.register	/auth/register
-register.name	name
+# Joining: the name and handle of the account a code just made, where
+# they are given and the names they are sent under.
+ask.profile	/auth/profile
+profile.name	name
+profile.handle	handle
 # Signing in, or making an account, by a code mailed (Phione makes and
 # checks it): where a code is asked for and where it is handed back, the
 # names the email or handle and the code are sent under, and the name
@@ -109,6 +111,10 @@ ask.code.take	/auth/code/take
 code.login	login
 code.code	code
 said.code	devCode
+# Whether a code went out (Phione says how long to wait for another), and
+# whether the code just taken made the account.
+said.wait	wait
+said.new	new
 # How the person stands with the house (kept/standing.rs): what it is asked by, the name of their state in what it
 # answers and the state that is in; using the invitation code mailed to them (sent as `code.code`).
 ask.access	/access

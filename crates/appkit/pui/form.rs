@@ -78,6 +78,12 @@ pub trait PSource: PState {
         false
     }
 
+    /// Whether something it asked is on its way: no line has the keys
+    /// and nothing is typed until it came.
+    fn waiting(&self) -> bool {
+        false
+    }
+
     /// What it watches that may change at any time, as a number that
     /// changes when it does; nothing for nothing.
     fn beat(&self) -> Option<u64> {

@@ -85,7 +85,7 @@ fn marks_pins_and_a_search_are_the_site_s_with_the_person_s_own_over_them() {
 fn what_a_person_keeps_is_in_their_folder_and_there_the_next_time() {
     let store = folder("kept");
     let kept = Kept::open(Some(store.clone()), None);
-    assert_eq!((kept.get("pin"), kept.at.clone()), (Value::Null, None));
+    assert_eq!((kept.get("pin"), kept.at()), (Value::Null, None));
     kept.put("pin", "phiogy/lobby/d3", json!(true));
     kept.set("sent", json!({ "phiogy/lobby": [{ "id": "m1", "text": "Hello" }] }));
     // One file, the documents by the names Phiora keeps them under.
@@ -108,7 +108,7 @@ fn step_23_with_phiora_answering_what_a_person_keeps_is_kept_there_under_their_s
     let store = folder("phiora");
     let word = PTable::read(data::KEEP);
     let kept = Kept::open(Some(store.clone()), Some(Phiora::at(&line.at())));
-    assert_eq!(kept.at, Some(line.at()));
+    assert_eq!(kept.at(), Some(line.at()));
     // The session it was given is kept, to be the same person again.
     let session = store.read(&Phiora::at(&line.at()).kept_as(&word)).expect("the session is kept");
     assert!(session.starts_with("phi_sid="), "{session}");
@@ -125,7 +125,7 @@ fn step_23_with_phiora_answering_what_a_person_keeps_is_kept_there_under_their_s
     let other = Kept::open(Some(folder("other")), Some(Phiora::at(&line.at())));
     assert_eq!(other.flag("mark", "phiogy/lobby/d2/heart"), None);
     let alone = Kept::open(Some(folder("alone")), Some(Phiora::at("127.0.0.1:9")));
-    assert_eq!(alone.at, None);
+    assert_eq!(alone.at(), None);
 }
 
 #[test]
@@ -142,7 +142,7 @@ fn a_test_phiora_keeps_its_session_apart_from_the_app_s_own_server() {
     assert!(store.write(&own, "phi_sid=theirs"));
     let line = line();
     let test = Kept::open(Some(store.clone()), Some(Phiora::at(&line.at())));
-    assert_eq!(test.at, Some(line.at()));
+    assert_eq!(test.at(), Some(line.at()));
     assert!(store.read(&Phiora::at(&line.at()).kept_as(&word)).is_some_and(|sid| sid.starts_with("phi_sid=")));
     assert_eq!(store.read(&own).as_deref(), Some("phi_sid=theirs"));
 }

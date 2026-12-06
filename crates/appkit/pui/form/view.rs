@@ -42,7 +42,7 @@ impl PView for PForm {
                     self.source.set(DROP, "");
                 }
                 match hit {
-                    Some((path, key)) if path == FOCUS => *self.typing.borrow_mut() = Some(key),
+                    Some((path, key)) if path == FOCUS => self.hold(&key),
                     Some((path, value)) => {
                         *self.typing.borrow_mut() = None;
                         self.source.set(&path, &value);

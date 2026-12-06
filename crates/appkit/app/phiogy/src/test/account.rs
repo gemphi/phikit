@@ -67,7 +67,7 @@ fn where_phiora_answers_the_account_says_who_it_says_i_am() {
     // lets be nobody else.
     let line = line();
     let kept = Kept::open(None, Some(Phiora::at(&line.at())));
-    assert_eq!(kept.at, Some(line.at()));
+    assert_eq!(kept.at(), Some(line.at()));
     assert!(kept.me()["id"].as_str().is_some_and(|id| id.starts_with("guest_")), "{}", kept.me());
     let look = Rc::new(Phiogy::look(""));
     let app = Phiogy::holding(Rc::clone(&look), site(), Phiogy::board(), Ok(AT.to_string()), None).keeping(kept);
