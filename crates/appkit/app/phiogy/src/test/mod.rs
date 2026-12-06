@@ -59,6 +59,7 @@ mod tree;
 mod viewer;
 mod voice;
 mod watch;
+mod way;
 
 use std::rc::Rc;
 

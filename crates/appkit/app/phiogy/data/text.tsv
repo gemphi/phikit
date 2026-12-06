@@ -264,6 +264,7 @@ friend.pending	Pending
 friend.add	Add a friend
 friend.search	Search people
 friend.message	Message
+way.members	{n} members
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept
