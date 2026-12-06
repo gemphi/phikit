@@ -2,8 +2,9 @@
 # square in the middle (said or not), a `drawer` at the right edge, or a
 # `sheet` at the foot, or the `whole` window. `bare` after the shape
 # leaves its panel without a head: no title, no buttons of appkit's.
-# The profile's content is appkit's.
-profile	Profile	user
+# The profile's content is appkit's; on the phone it slides in from the
+# right over the page and goes with a Back button, the footer kept.
+profile	Profile	user	drawer
 # The account: the person, their wallet, the look, and being somebody
 # to Phiora; at the window's right edge, as the web's is.
 account	You	user	drawer	bare
