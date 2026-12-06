@@ -3,7 +3,6 @@
 # what is left.
 room	header	center	title
 room	center	center	room
-room	footer	center	status
 venue	center	center	venue
 guide	center	center	guide
 friend	center	center	friend

@@ -17,10 +17,13 @@ fn the_title_names_the_room_and_says_its_topic() {
 }
 
 #[test]
-fn a_room_with_nobody_on_its_line_says_so_and_where_a_page_reaches_it() {
+fn a_room_with_nobody_on_its_line_says_so_and_to_a_developer_where_a_page_reaches_it() {
+    use appkit::pui::state::{ON, PState};
     let (app, stage, look) = staged(DESK);
     let text = shown(&stage, &look).join(" ");
     assert!(text.contains(app.desk().text.get("present.none")), "{text}");
+    assert!(!shown(&stage, &look).concat().contains(AT), "{text}");
+    app.desk().shelf.set(crate::fact::DEV, ON);
     assert!(shown(&stage, &look).concat().contains(&format!("http://{AT}/call/phiogy/lora")), "{text}");
 }
 
@@ -114,17 +117,44 @@ fn a_host_opened_shows_every_channel_and_itself_beside_its_room_as_phiegg_keeps_
 }
 
 #[test]
-fn the_status_says_where_the_line_is_and_what_it_holds() {
-    let (app, stage, look) = staged(DESK);
-    let (text, limit) = (shown(&stage, &look), Limit::own());
-    assert!(text.contains(&format!("The line is open at {AT}")), "{text:?}");
-    // The limits are the table's.
-    assert!(text.contains(&format!("{} in a call · {} pages on a line · a beat every {} s", limit.caller, limit.watch, limit.beat / 1000)), "{text:?}");
-    // In a hand there is room for where it is, and the limits are left out.
-    let (_, stage, look) = staged(HAND);
-    let text = shown(&stage, &look);
-    assert!(text.contains(&format!("The line is open at {AT}")) && !text.iter().any(|line| line.contains("in a call")), "{text:?}");
-    drop(app);
+fn step_10_a_room_says_nothing_of_its_line_while_all_is_well() {
+    // At a desk and in a hand: no strip at its foot, no words of the
+    // line (where it is, its limits, its beat), and the room down to the
+    // window's foot.
+    for size in [DESK, HAND] {
+        let (app, stage, look) = staged(size);
+        let text = shown(&stage, &look).join(" ");
+        let limit = Limit::own();
+        let line = [AT.to_string(), "The line is".to_string(), format!("{} pages on a line", limit.watch), "a beat every".to_string()];
+        assert!(line.iter().all(|word| !text.contains(word.as_str())), "{text}");
+        assert!(app.desk().notice().is_none());
+        let room = super::rect(&stage, "room");
+        assert_eq!(room.origin.y + room.size.height, stage.frame().body.origin.y + stage.frame().body.size.height, "{room:?}");
+    }
+}
+
+#[test]
+fn step_10_offline_the_room_says_so_at_its_head() {
+    use std::rc::Rc;
+
+    use appkit::pui::PApp;
+    use appkit::pui::core::PMode;
+    // Phiora was asked for the site and did not answer.
+    for size in [DESK, HAND] {
+        let look = Rc::new(crate::Phiogy::look(""));
+        let site = crate::site::Site { asked: Some(("http://localhost:9".to_string(), false)), ..super::site() };
+        let app = crate::Phiogy::holding(Rc::clone(&look), site, crate::Phiogy::board(), Ok(AT.to_string()), None);
+        let mut stage = app.stage();
+        stage.lay(size, PMode::of_width(size.width));
+        let said = app.desk().text.get("status.offline").to_string();
+        assert_eq!(said, "You're offline - your words stay here.");
+        let text = shown(&stage, &look);
+        assert!(text.contains(&said) && !text.contains(&app.desk().text.get("status.again").to_string()), "{text:?}");
+        // It stands at the room's head, over what was said.
+        let room = super::rect(&stage, "room");
+        let at = super::written(&stage, &look, &said).expect("the notice is drawn");
+        assert!(at.y < room.origin.y + app.desk().size("status.high"), "{at:?} {room:?}");
+    }
 }
 
 #[test]

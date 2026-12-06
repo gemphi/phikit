@@ -79,7 +79,7 @@ use std::sync::{Arc, Mutex};
 
 use appkit::pui::PApp;
 use appkit::pui::core::{PMode, PSize};
-use appkit::pui::state::PState;
+use appkit::pui::state::{ON, PState};
 use appkit::pui::window::PDeed;
 use appkit::screen;
 use appkit::service::{PBundle, PFolder, PStore, PTable};
@@ -195,6 +195,11 @@ pub fn run(word: &[String]) {
     let (over, shown) = (caller::over(word), film.clone());
     let app = app.carried(Rc::new(move || caller::engine(&over, &shown)));
     given(word, "--look").iter().for_each(|look| _ = app.desk().shade.turn(look));
+    // A developer's window: the profile says, besides, where the line is,
+    // its limits and what carries a call (fact.rs); a person's never does.
+    if has("--dev") {
+        app.desk().shelf.set(crate::fact::DEV, ON);
+    }
     // The page it opens on: its space is wished for, and shown once
     // the window stands.
     given(word, "--room").iter().for_each(|room| _ = app.desk().show(room));

@@ -123,7 +123,8 @@ impl Aside {
     }
 
     /// Who is on a line: their name (and handle), their place on the
-    /// line, what this window's call knows of them, how loud they are.
+    /// line, where they are in this window's call in plain words (in it,
+    /// connecting, cannot connect, muted), how loud they are.
     fn line(&self, roster: &Roster, icon: &str) -> Vec<Row> {
         let text = &self.desk.text;
         let between = format!(" {} ", text.get("between"));
@@ -132,17 +133,15 @@ impl Aside {
             let name = caller.handle.as_deref().map_or(caller.name.clone(), |handle| format!("{}{between}{handle}", caller.name));
             let far = seen.as_ref().and_then(|seen| seen.far.iter().find(|far| far.peer == *peer));
             let known = match (far, seen.is_some() && self.desk.me().as_deref() == Some(peer)) {
-                (_, true) => text.get("call.here").to_string(),
+                (_, true) => text.get("call.you").to_string(),
                 (Some(far), _) => {
                     let stage = match far.stage {
-                        Stage::New => "call.new",
-                        Stage::Connecting => "call.connecting",
-                        Stage::Connected => "call.connected",
-                        Stage::Failed => "call.failed",
+                        Stage::New | Stage::Connecting => "call.state.connecting",
+                        Stage::Connected => "call.incall",
+                        Stage::Failed => "call.state.failed",
                     };
                     let muted = Some(text.get("call.muted").to_string()).filter(|_| far.quiet);
-                    let pictures = Some(text.fill("call.seen", "count", &far.seen.to_string())).filter(|_| far.seen > 0);
-                    std::iter::once(text.get(stage).to_string()).chain(muted).chain(pictures).collect::<Vec<_>>().join(&between)
+                    std::iter::once(text.get(stage).to_string()).chain(muted).collect::<Vec<_>>().join(&between)
                 }
                 (None, false) => String::new(),
             };
@@ -209,8 +208,9 @@ impl Aside {
                 let picture = [&host, &club].into_iter().flatten().map(|found| found.picture.clone()).find(|picture| !picture.is_empty()).unwrap_or_default();
                 Some(vec![plate.id.clone(), String::new(), picture]).filter(|row| !row[2].is_empty()).into_iter().collect()
             }
-            // Nobody on the line: say so, and where a page reaches it; and
-            // why this window is not in the call, and what carries it.
+            // Nobody on the line: say so; and, to a developer (`--dev`),
+            // where a page reaches it. Why a call is not on is said at the
+            // room's head (status.rs), what carries it in the profile.
             "aside.line" => {
                 let (call, watch) = desk.on(&plate.id);
                 // A line a window serves is reached at its rooms' own path;
@@ -221,10 +221,9 @@ impl Aside {
                     Some(_) => text.fill("present.web", "at", &crate::Phiogy::server("server.web")),
                     None => text.get("present.shut").to_string(),
                 };
-                let nobody = Some([text.get("present.none").to_string(), how]).filter(|_| call.is_empty() && watch.is_empty()).into_iter().flatten();
-                let carried = desk.calling().map(|seen| text.fill("call.carry", "engine", &seen.engine));
-                let said = nobody.chain(Some(desk.why()).filter(|why| !why.is_empty())).chain(carried);
-                said.enumerate().map(|(index, said)| vec![index.to_string(), said]).collect()
+                let how = Some(how).filter(|_| desk.dev());
+                let nobody = Some([Some(text.get("present.none").to_string()), how]).filter(|_| call.is_empty() && watch.is_empty()).into_iter().flatten().flatten();
+                nobody.enumerate().map(|(index, said)| vec![index.to_string(), said]).collect()
             }
             "aside.call" => self.line(&desk.on(&plate.id).0, CALL),
             "aside.watch" => self.line(&desk.on(&plate.id).1, WATCH),

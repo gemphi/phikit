@@ -15,7 +15,7 @@ use crate::{Phiogy, fact};
 fn step_1_it_opens_on_the_room_i_begin_in_with_my_rooms_beside_it() {
     let (app, stage, look) = staged(DESK);
     assert_eq!(app.desk().open.borrow().as_str(), "lora");
-    assert_eq!(part(&stage), ["title", "room", "status", "guide"]);
+    assert_eq!(part(&stage), ["title", "room", "guide"]);
     let text = shown(&stage, &look);
     // The room over the body, and beside the bar the one place its room
     // is in: the direct list, alone.
@@ -30,14 +30,17 @@ fn step_1_it_opens_on_the_room_i_begin_in_with_my_rooms_beside_it() {
 
 #[test]
 fn step_3_a_press_on_a_room_in_the_bar_opens_it() {
+    use appkit::pui::state::{ON, PState};
     let (app, mut stage, look) = staged(DESK);
     assert!(app.desk().visit("phiace") && row(&mut stage, &look, "lobby"));
     assert_eq!(app.desk().open.borrow().as_str(), "lobby");
     let text = shown(&stage, &look);
     // Its topic is after its name, cut where the search field needs the room.
     assert!(text.iter().any(|said| said.starts_with("Say hello, tell us")), "{text:?}");
-    // Its line is the room's own.
-    assert!(text.concat().contains(&format!("http://{AT}/call/phiogy/lobby")));
+    // Where a page reaches it is a developer's (`--dev`): the room's own line.
+    assert!(!text.concat().contains(AT), "{text:?}");
+    app.desk().shelf.set(fact::DEV, ON);
+    assert!(shown(&stage, &look).concat().contains(&format!("http://{AT}/call/phiogy/lobby")));
 }
 
 #[test]
@@ -50,7 +53,7 @@ fn step_4_the_hosts_row_lists_every_place_and_a_host_opened_goes_to_its_first_ro
     assert_eq!(stage.window.modal(), Some("host"));
     assert!(press(&mut stage, &look, app.desk().text.get("host.open")));
     stage.lay(DESK, appkit::pui::core::PMode::of_width(DESK.width));
-    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("n_swan", vec!["title", "room", "status", "guide"]));
+    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("n_swan", vec!["title", "room", "guide"]));
 }
 
 #[test]
@@ -58,7 +61,7 @@ fn step_5_start_brings_me_back_to_the_room_i_begin_in() {
     let (app, mut stage, look) = staged(DESK);
     assert!(app.desk().visit("phiace") && row(&mut stage, &look, "lobby") && icon(&mut stage, &look, "globe"));
     assert!(row(&mut stage, &look, "Start"));
-    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lora", vec!["title", "room", "status", "guide"]));
+    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lora", vec!["title", "room", "guide"]));
 }
 
 #[test]
@@ -86,13 +89,21 @@ fn step_6_a_look_is_chosen_in_the_menu_and_phiogy_opens_the_way_i_left_it() {
 }
 
 #[test]
-fn step_7_my_profile_says_where_the_line_is_and_how_many_are_on_it() {
+fn step_7_my_profile_says_my_look_and_to_a_developer_where_the_line_is_and_how_many_are_on_it() {
+    use appkit::pui::state::{ON, PState};
     let (app, mut stage, look) = staged(DESK);
     opened(&mut lock(&app.desk().board), "phiogy/lora", "peer-aaaaaaaa", 1);
     opened(&mut lock(&app.desk().board), "phiogy/lobby", "peer-bbbbbbbb", 2);
     post(&mut lock(&app.desk().board), "phiogy/lobby", "guest_2", &joining("peer-bbbbbbbb", true)).unwrap();
+    // A person reads their look and which Phiogy this is, nothing of the line.
+    let said = fact::fact(app.desk());
+    assert_eq!((said.get("Look"), said.get("Phiogy"), said.get("Line"), said.get("Limits"), said.get("Rooms open")), ("Glass", env!("CARGO_PKG_VERSION"), "", "", ""));
+    // A developer's window (`--dev`) says where the line is, its limits, how many are on it.
+    app.desk().shelf.set(fact::DEV, ON);
     let said = fact::fact(app.desk());
     assert_eq!((said.get("Line"), said.get("Rooms open"), said.get("In calls"), said.get("Hosts"), said.get("Look")), (AT, "2", "1", "4", "Glass"));
+    let limit = crate::comp::Limit::own();
+    assert_eq!(said.get("Limits"), format!("{} in a call · {} pages on a line · a beat every {} s", limit.caller, limit.watch, limit.beat / 1000));
     assert_eq!(said.get("Kept in"), app.desk().text.get("fact.nowhere"));
     // Where its hosts and rooms were read from: here, nobody was asked.
     assert_eq!(said.get("Read from"), app.desk().text.get("fact.file"));
@@ -109,13 +120,13 @@ fn step_7_my_profile_says_where_the_line_is_and_how_many_are_on_it() {
 #[test]
 fn step_8_in_a_hand_the_room_is_alone_and_the_caption_draws_my_rooms_out() {
     let (app, mut stage, look) = staged(HAND);
-    assert_eq!(part(&stage), ["title", "room", "status"]);
+    assert_eq!(part(&stage), ["title", "room"]);
     // The caption's button draws the bar out, my rooms beside it.
     assert!(icon(&mut stage, &look, "menu"));
     assert_eq!(part(&stage), ["guide"]);
     // The Rooms row draws out the direct list; a press on one opens it.
     assert!(press(&mut stage, &look, "Lora Vale"));
-    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lora", vec!["title", "room", "status"]));
+    assert_eq!((app.desk().open.borrow().as_str(), part(&stage)), ("lora", vec!["title", "room"]));
 }
 
 #[test]

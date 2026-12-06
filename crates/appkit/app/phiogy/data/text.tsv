@@ -41,14 +41,16 @@ aside.fact.holders	Holders
 aside.fact.floor	Floor
 aside.fact.chain	Chain
 aside.fact.tags	Tags
-# The line, at the foot of a room.
-status.open	The line is open at {at}
-status.shut	The line is not open: {why}
+# What a room says at its head, and only when it matters to the person
+# (part/status.rs): that they are offline, or that the call they asked
+# for cannot be reached, with Try again. Where the line is and what it
+# holds are the developer's facts (`fact.*`, with --dev). `status.off`
+# and `status.browser` are why there is no line, for those facts.
+status.offline	You're offline - your words stay here.
+status.unreached	Can't reach the call.
+status.again	Try again
 status.browser	a browser has no line of its own
 status.off	it was not asked for
-status.caller	{count} in a call
-status.watch	{count} pages on a line
-status.beat	a beat every {count} s
 # The hosts.
 venue.head	Hosts
 venue.count	members: {count}
@@ -84,9 +86,18 @@ look.forest	Forest
 look.dusk	Dusk
 look.amber	Amber
 look.graphite	Graphite
-# What is true now, in the profile.
+# What is true now, in the profile (fact.rs): the look and which Phiogy
+# this is, for everybody. Started with --dev it also says what only a
+# developer reads: where the line is or why it is not, its limits, how
+# many rooms have a page on it and how many people are in calls, the
+# hosts and where they were read from, where choices are kept, what
+# carries the call this window is in, and why the last call was refused.
 fact.line	Line
-fact.closed	not open
+fact.closed	not open: {why}
+fact.limit	Limits
+fact.caller	{count} in a call
+fact.watch	{count} pages on a line
+fact.beat	a beat every {count} s
 fact.room	Rooms open
 fact.call	In calls
 fact.venue	Hosts
@@ -94,6 +105,8 @@ fact.count	{count}
 fact.look	Look
 fact.keep	Kept in
 fact.nowhere	nowhere: this window keeps nothing
+fact.engine	Call carried by
+fact.refused	Call refused
 fact.version	Phiogy
 # Where the hosts and rooms were read from: Phiora, the app's own
 # files, or the files because Phiora did not answer ({at} is where it
@@ -103,8 +116,7 @@ fact.phiora	Phiora at {at}
 fact.file	its own files
 fact.unanswered	its own files - Phiora did not answer at {at}
 # This window as a caller: the pills of a room, what is said of each
-# caller, and why a call could not be joined ({why} is what the line
-# or the system said).
+# caller, and what the call needs that the system did not give.
 call.join	Join
 call.leave	Leave
 call.start	Call
@@ -113,18 +125,19 @@ call.end	End the call
 call.incoming	{name} is calling
 call.mute	Mute
 call.unmute	Unmute
-call.here	this window
 call.muted	muted
-call.new	finding a way
-call.connecting	connecting
-call.connected	connected
-call.failed	no way found
-call.seen	pictures: {count}
-call.refused	The call could not be joined: {why}
+# Where a call is, in plain words: at its head (part/call.rs) and by
+# each caller beside the room. Once somebody is with you the head shows
+# the call's time instead.
+call.state.calling	Calling...
+call.state.waiting	Waiting for others
+call.state.connecting	Connecting...
+call.state.reconnecting	Reconnecting...
+call.state.failed	Can't connect
+# Why the call this window was in let it go: by the status the call
+# answered with, else that it ended.
 call.over.409	The call is full.
-call.over	The line let this window go.
-call.carry	Carried by {engine}.
-call.calling	Calling {room}
+call.over	Call ended.
 call.you	You
 call.incall	In the call
 call.ringing	Ringing
@@ -134,10 +147,10 @@ call.cam.off	Camera off
 call.share	Share a screen
 call.unshare	Stop sharing
 call.live	Your microphone, camera and screen go to everyone who joins this call.
-call.fault.mic	The system gave no microphone, so nobody hears you ({why}).
-call.fault.camera	The system gave no camera ({why}).
-call.fault.speaker	The system gave no sound out, so you hear nobody ({why}).
-call.fault.scene	The system gave no screen to share ({why}).
+call.fault.mic	Phiogy can't use your microphone, so nobody hears you.
+call.fault.camera	Phiogy can't use your camera.
+call.fault.speaker	Phiogy can't play sound, so you hear nobody.
+call.fault.scene	Phiogy can't share your screen.
 # A call's menus: the one at its head, the one of each tile, and the
 # one beside each of its buttons (`data/pick.tsv` says what those list).
 call.more	More

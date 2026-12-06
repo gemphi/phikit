@@ -78,7 +78,7 @@ fn step_25_the_hosts_are_cards_to_open_and_one_that_is_joined_stands_in_my_rail(
     assert!(press(&mut stage, &look, "venue", "The Swan Salon"));
     assert!(super::press(&mut stage, &look, &word("host.open")));
     stage.lay(DESK, PMode::of_width(DESK.width));
-    assert_eq!((desk.open.borrow().as_str(), part(&stage)), ("n_swan", vec!["title", "room", "status", "guide"]));
+    assert_eq!((desk.open.borrow().as_str(), part(&stage)), ("n_swan", vec!["title", "room", "guide"]));
 }
 
 #[test]

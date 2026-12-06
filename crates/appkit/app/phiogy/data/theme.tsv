@@ -177,8 +177,9 @@ size	control.caret	2
 word	control.mask	•
 size	control.radius	14
 size	button.width	84
-# The foot of a room, where the line says where it is.
-size	region.footer	56
+# What a room tells the person at its head (offline, a call that cannot
+# be reached), while it says something; it takes no room otherwise.
+size	status.high	56
 # The hosts: how far down their heading is, and how high a host's row.
 size	venue.top	72
 size	venue.row	72

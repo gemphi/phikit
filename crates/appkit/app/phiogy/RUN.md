@@ -24,7 +24,8 @@ first. The window serves the line on `localhost:4310` itself.
 Useful flags: `--room lobby`, `--look dark`, `--port 4300`, `--at
 HOST:PORT` (be a client of a line someone else serves), `--host NAME`
 (serve the line at that name, see 2), `--line` (the line alone, no
-window), `--forget` (keep nothing). Real sound and pictures need the
+window), `--forget` (keep nothing), `--dev` (the profile also says where
+the line is, its limits and what carries a call; a room never does). Real sound and pictures need the
 `rtc` build: `target/phiogy_run.ps1 -Verb build -Rtc` (it uses the
 prebuilt WebRTC already on this disk and fetches nothing).
 

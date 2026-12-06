@@ -1,6 +1,7 @@
-//! Phiogy's parts: what each slot of its window shows. `title`,
-//! `present` and `status` are the room host's (`data/region.tsv`):
-//! which room it is, who is on its line, and where the line is. `venue`
+//! Phiogy's parts: what each slot of its window shows. `title` and
+//! `room` are the room host's (`data/region.tsv`): which room it is, and
+//! the room, who is on its line beside it (`present`) and, at its head
+//! only when it matters, what it must tell the person (`status`). `venue`
 //! is the hosts space's: every place with rooms. `guide` is the guide
 //! host's, in the bar's menu: the places a person joined and their
 //! rooms. Each is a view; appkit gives it its rectangle and sends it

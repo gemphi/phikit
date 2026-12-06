@@ -101,11 +101,12 @@ impl Voice {
         let text = |name: &str| desk.text.get(name).to_string();
         let fault = |seen: crate::peer::Seen| {
             let named = seen.own.fault.first().cloned().zip(seen.own.why.first().cloned());
-            named.map(|(name, why)| desk.text.fill(&format!("call.fault.{name}"), "why", &why)).filter(|said| !said.is_empty())
+            named.map(|(name, _)| desk.text.get(&format!("call.fault.{name}")).to_string()).filter(|said| !said.is_empty())
         };
         match (desk.line.is_ok(), desk.calling()) {
             (false, _) => text("voice.soundless"),
-            (true, None) => Some(desk.why()).filter(|why| !why.is_empty()).unwrap_or_else(|| text("voice.wait")),
+            // Why a call is not on is the room's to say, at its head (status.rs).
+            (true, None) => text("voice.wait"),
             (true, Some(seen)) => fault(seen).unwrap_or_else(|| text("voice.live")),
         }
     }

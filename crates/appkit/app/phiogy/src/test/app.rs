@@ -26,15 +26,14 @@ fn phiogy_supplies_everything_its_window_names_and_a_view_for_every_part() {
 #[test]
 fn at_a_desk_the_room_has_the_body_and_my_rooms_are_in_the_bar_s_menu() {
     let (_, stage, _) = staged(DESK);
-    assert_eq!(part(&stage), ["title", "room", "status", "guide"]);
+    assert_eq!(part(&stage), ["title", "room", "guide"]);
     // The caption is the window's first 44. Under it the bar is 56 wide
     // and its menu 200, 8 clear of the window's side and foot; there
-    // are no tabs. The room has what is left: its header
-    // and its footer have the heights the theme gives.
+    // are no tabs. The room has what is left: its header has the height
+    // the theme gives, and there is no strip at its foot.
     assert_eq!(stage.frame().caption, PRect::new(0.0, 0.0, 1040.0, 44.0));
     assert_eq!(rect(&stage, "title"), PRect::new(264.0, 44.0, 776.0, 56.0));
-    assert_eq!(rect(&stage, "room"), PRect::new(264.0, 100.0, 776.0, 564.0));
-    assert_eq!(rect(&stage, "status"), PRect::new(264.0, 664.0, 776.0, 56.0));
+    assert_eq!(rect(&stage, "room"), PRect::new(264.0, 100.0, 776.0, 620.0));
     assert_eq!(stage.frame().tab.size.height, 0.0);
     let guide = rect(&stage, "guide");
     assert!(stage.frame().menu.contains(guide.origin) && guide.size.height > 300.0, "{guide:?}");
@@ -43,7 +42,7 @@ fn at_a_desk_the_room_has_the_body_and_my_rooms_are_in_the_bar_s_menu() {
 #[test]
 fn narrowed_it_is_a_mobile_app_and_shows_the_room_alone() {
     let (_, stage, _) = staged(HAND);
-    assert_eq!(part(&stage), ["title", "room", "status"]);
+    assert_eq!(part(&stage), ["title", "room"]);
     // As the web is on a phone: no bar at the foot, the room runs down
     // to it, and the bar is a drawer the caption draws out.
     let frame = stage.frame();

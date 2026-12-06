@@ -1,6 +1,8 @@
 //! A call in a room, over its stream, as the web's call stands there.
 //! At its head the room called, what more can be done with the call,
-//! and how long it has been on. Then the tiles (`tile`), a row that
+//! and where it is in plain words (Calling..., Waiting for others,
+//! Connecting..., Reconnecting...) or, once somebody is with this window
+//! in it, how long it has been on; never how it is carried. Then the tiles (`tile`), a row that
 //! folds where the part is narrow: a camera at four to three, a screen
 //! wider, a face round; one in focus large over the rest (`lay`), each
 //! with what more can be done with it at its foot (`show`). Under them
@@ -30,7 +32,7 @@ use appkit::service::PTable;
 use super::present::BAR;
 use super::{DIM, Desk, GAP, INK, LINE, RADIUS, fit};
 use crate::data;
-use crate::peer::Seen;
+use crate::peer::{Seen, Stage};
 pub use tile::{Shown, Tile};
 pub use watch::{Deed, Menu, Watch};
 
@@ -69,12 +71,15 @@ pub struct Calling {
     ground: Cell<Option<PRect>>,
     menu_spot: RefCell<Spot>,
     watch: RefCell<Watch>,
+    /// Whether somebody was with this window in the call it is in: once
+    /// they were, a call with nobody reached is reconnecting.
+    met: Cell<bool>,
 }
 
 impl Calling {
     pub fn new(desk: Desk) -> Calling {
         let (spot, anchor, menu_spot) = (RefCell::default(), RefCell::default(), RefCell::default());
-        Calling { frame: PRect::default(), desk, table: PTable::read(data::PEER), origin: Cell::default(), line: Cell::new(1.0), row: Cell::new(1.0), share: Cell::new(1.0), spot, anchor, ground: Cell::default(), menu_spot, watch: RefCell::default() }
+        Calling { frame: PRect::default(), desk, table: PTable::read(data::PEER), origin: Cell::default(), line: Cell::new(1.0), row: Cell::new(1.0), share: Cell::new(1.0), spot, anchor, ground: Cell::default(), menu_spot, watch: RefCell::default(), met: Cell::new(false) }
     }
 
     /// The tiles there are now.
@@ -121,11 +126,29 @@ impl Calling {
             .collect()
     }
 
+    /// Where the call is, as its head says it: the words for it, or how
+    /// long it has been on once somebody is with this window in it.
+    fn state(&self, seen: &Seen) -> String {
+        let with = seen.far.iter().any(|far| far.stage == Stage::Connected);
+        self.met.set(self.met.get() || with);
+        // A direct room's person is rung while nobody else is in the call.
+        let rung = seen.far.is_empty() && self.desk.plate(&self.desk.room()).is_some_and(|plate| !plate.with.is_empty());
+        let word = match (with, seen.joined, seen.far.is_empty(), rung, self.met.get()) {
+            (true, ..) => return self.desk.since().map(|since| format!("{:02}:{:02}", since / 60, since % 60)).unwrap_or_default(),
+            (false, false, ..) => "call.state.connecting",
+            (false, true, true, true, _) => "call.state.calling",
+            (false, true, true, false, _) => "call.state.waiting",
+            (false, true, false, _, true) => "call.state.reconnecting",
+            (false, true, false, _, false) => "call.state.connecting",
+        };
+        self.desk.text.get(word).to_string()
+    }
+
     /// What the call does with what this window sends; or, first, what
     /// the system did not give it.
     fn said(&self) -> String {
         let fault = self.desk.calling().and_then(|seen| seen.own.fault.first().cloned().zip(seen.own.why.first().cloned()));
-        let named = fault.map(|(name, why)| self.desk.text.fill(&format!("call.fault.{name}"), "why", &why)).filter(|said| !said.is_empty());
+        let named = fault.map(|(name, _)| self.desk.text.get(&format!("call.fault.{name}")).to_string()).filter(|said| !said.is_empty());
         named.unwrap_or_else(|| self.desk.text.get("call.live").to_string())
     }
 
@@ -148,7 +171,11 @@ impl Calling {
 impl PDraw for Calling {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
         let every = self.tile();
-        let Some(seen) = self.desk.calling().filter(|_| self.frame.size.height > 0.0) else { return self.spot.borrow_mut().clear() };
+        let Some(seen) = self.desk.calling().filter(|_| self.frame.size.height > 0.0) else {
+            // Out of a call, the next one begins with nobody met yet.
+            self.met.set(self.desk.calling().is_some() && self.met.get());
+            return self.spot.borrow_mut().clear();
+        };
         let (gap, line, radius, icon) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS), paint.size("icon.size"));
         let (ink, dim) = (paint.color(INK), paint.color(DIM));
         let wide = self.frame.size.width;
@@ -158,14 +185,14 @@ impl PDraw for Calling {
         paint.clip(PRect { origin, size: self.frame.size });
         let inner = PRect::new(origin.x + gap / 2.0, origin.y + gap / 2.0, wide - gap, self.frame.size.height - gap);
         light::surface(paint, inner, radius, PLight::Soft, "");
-        // The head: the room called, what more can be done, and how long
-        // the call has been on.
+        // The head: the room called, what more can be done, and where the
+        // call is or how long it has been on.
         let room = self.desk.plate(&self.desk.room()).map(|plate| plate.label).unwrap_or_default();
-        let clock = self.desk.since().map(|since| format!("{:02}:{:02}", since / 60, since % 60)).unwrap_or_default();
+        let state = self.state(&seen);
         let top = origin.y + gap;
-        let end = origin.x + wide - gap * 1.5 - paint.measure(&clock);
-        paint.text(PPoint::new(origin.x + gap * 1.5, top), &fit(&self.desk.text.fill("call.calling", "room", &room), end - origin.x - gap * 3.0 - icon, paint), ink);
-        paint.text(PPoint::new(end, top), &clock, dim);
+        let end = origin.x + wide - gap * 1.5 - paint.measure(&state);
+        paint.text(PPoint::new(origin.x + gap * 1.5, top), &fit(&room, end - origin.x - gap * 3.0 - icon, paint), ink);
+        paint.text(PPoint::new(end, top), &state, dim);
         self.more(paint, PRect::new(end - gap / 2.0 - icon, top + (line - icon) / 2.0, icon, icon), Menu::Head);
         let tile = self.watch.borrow().view(every.clone());
         let (rect, tiles) = self.lay(&tile, wide - gap, self.share.get());

@@ -51,7 +51,7 @@ with another caller, [`doc/call-rtc.png`](doc/call-rtc.png).
 | `src/kept.rs`, `src/hour.rs` | a person's own documents, in their folder and on Phiora; the hour on their clock, for what they write |
 | `src/hosted.rs` | where a picture's key is on disk: the public folder of the app it names |
 | `src/app.rs` | `Phiogy`, which is `PApp`: the four sets read from `data/`, and the view of each part |
-| `src/part/` | the parts: the room's `title` with the tools that begin a call and the pill that joins one (`join`); a call over the stream (`call`) and a voice room (`voice`); the `room`, which is what was said (`stream`) and who is `present`; the `viewer` of a posted picture; the line's `status`; the `venue` list; the `guide` in the bar's menu |
+| `src/part/` | the parts: the room's `title` with the tools that begin a call and the pill that joins one (`join`); a call over the stream (`call`) and a voice room (`voice`); the `room`, which is what was said (`stream`) and who is `present`; the `viewer` of a posted picture; what a room tells the person at its head, only when it matters (`status`: offline, a call that cannot be reached); the `venue` list; the `guide` in the bar's menu |
 | `src/choice.rs`, `fact.rs` | what a person chose, kept; what is true now, as the profile shows it |
 | `src/run.rs`, `main.rs`, `web.rs` | opening it: the one way, and its two starts |
 | `src/test/` | the tests, in the same folders |

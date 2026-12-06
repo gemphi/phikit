@@ -206,13 +206,15 @@ impl Desk {
     }
 
     /// Why this window is not in the open room's call though it asked
-    /// to be, in a person's words; nothing when there is no reason.
+    /// to be, in a person's words: it could not be reached (what the line
+    /// or the system said is the developer's, `fact.refused`), it is full,
+    /// or it ended; nothing when there is no reason.
     pub fn why(&self) -> String {
         let refused = self.refused.borrow();
         let call = self.call.borrow();
         let over = call.as_ref().filter(|call| call.key == self.key(&self.room())).and_then(|call| call.seen().over);
         match (refused.is_empty(), over) {
-            (false, _) => self.text.fill("call.refused", "why", &refused),
+            (false, _) => self.text.get("status.unreached").to_string(),
             (true, Some(status)) => match self.text.get(&format!("call.over.{status}")) {
                 "" => self.text.get("call.over").to_string(),
                 said => said.to_string(),

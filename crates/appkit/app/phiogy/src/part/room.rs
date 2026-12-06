@@ -5,7 +5,9 @@
 //! place to a call this window is in (`call`). A press on a
 //! face puts that person (`person`) in the people's place and, where
 //! the part is narrow, in the room's. A voice room has who is in it
-//! and its way in (`voice`) where another has what was said.
+//! and its way in (`voice`) where another has what was said. At its
+//! head, only when it matters to the person, what it must tell them
+//! (`status`): that they are offline, or a call that cannot be reached.
 //!
 //! A page is made of blocks, as the app's own file writes them. A block
 //! that is a room is drawn here; one of a kind this window does not
@@ -17,7 +19,7 @@ use appkit::pui::layout::{GRIP, PSide, PSplit};
 mod edge;
 
 
-use super::{Calling, DIM, Desk, GAP, LINE, Person, Present, RADIUS, Stream, Voice};
+use super::{Calling, DIM, Desk, GAP, LINE, Person, Present, RADIUS, Status, Stream, Voice};
 
 /// The theme's tokens: how wide the part must be for the people to
 /// stand beside the stream, how wide they stand there, and the share of
@@ -45,11 +47,13 @@ pub struct Room {
     /// The edge between the stream and the people's column, which the
     /// pointer drags.
     edge: PSplit,
+    /// What it must tell the person, at its head; nothing most of the time.
+    status: Status,
 }
 
 impl Room {
     pub fn new(desk: Desk) -> Room {
-        Room { frame: PRect::default(), stream: Stream::new(desk.clone()), calling: Calling::new(desk.clone()), voice: Voice::new(desk.clone()), present: Present::new(desk.clone()), person: Person::new(desk.clone()), thread: Stream::thread(desk.clone()), pop: Person::pop(desk.clone()), edge: PSplit::new(PSide::End, Room::kept(&desk)), desk }
+        Room { frame: PRect::default(), stream: Stream::new(desk.clone()), calling: Calling::new(desk.clone()), voice: Voice::new(desk.clone()), present: Present::new(desk.clone()), person: Person::new(desk.clone()), thread: Stream::thread(desk.clone()), pop: Person::pop(desk.clone()), edge: PSplit::new(PSide::End, Room::kept(&desk)), status: Status::new(desk.clone()), desk }
     }
 
 
@@ -79,9 +83,10 @@ impl Room {
         self.frame.size.width < self.desk.size(SPLIT) || self.desk.now.wide.get()
     }
 
-    /// How high the lines that name blocks not drawn yet are.
+    /// How high what stands at its head is: the lines that name blocks
+    /// not drawn yet, and what it must tell the person.
     fn band(&self) -> f32 {
-        self.desk.undrawn().len() as f32 * self.desk.size(LINE)
+        self.desk.undrawn().len() as f32 * self.desk.size(LINE) + self.status.high()
     }
 }
 
@@ -92,6 +97,7 @@ impl PDraw for Room {
             let said = self.desk.text.fill("room.undrawn", "kind", kind);
             paint.text(origin.plus(PPoint::new(gap, index as f32 * line)), &said, dim);
         }
+        show(&self.status, paint, origin);
         // A person takes the people's place; narrow or widened, the whole
         // room under the call this window is in.
         if self.picked() && self.narrow() {
@@ -140,7 +146,7 @@ impl PView for Room {
             (false, true) => self.person.hand(),
             (false, false) => self.present.hand(),
         };
-        [room, side, self.pop.hand()].concat()
+        [room, side, self.pop.hand(), self.status.hand()].concat()
     }
 
     fn frame(&self) -> PRect {
@@ -150,6 +156,8 @@ impl PView for Room {
     fn set_frame(&mut self, frame: PRect) {
         self.frame = frame;
         let (top, size) = (self.band(), frame.size);
+        let status = self.status.high();
+        self.status.set_frame(PRect::new(0.0, top - status, size.width, status));
         let high = (size.height - top).max(0.0);
         let (stream, present) = match size.width >= self.desk.size(SPLIT) {
             true => {
@@ -226,6 +234,9 @@ impl PView for Room {
         }
         if let Some(taken) = self.drag(event) {
             return taken;
+        }
+        if send(&mut self.status, event) {
+            return true;
         }
         let room = |room: &mut Room| match room.desk.voice() {
             true => send(&mut room.voice, event),

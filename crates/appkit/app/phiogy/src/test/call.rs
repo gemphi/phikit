@@ -32,10 +32,11 @@ fn step_38_in_a_call_i_see_its_tiles_and_turn_my_camera_and_a_screen_on_and_off(
     assert!(super::tools::tool(&mut stage, &look, "phone"));
     until("this window is in the call", || app.desk().calling().is_some_and(|seen| seen.joined));
     stage.lay(DESK, PMode::of_width(DESK.width));
-    // The call stands over the stream: the room called, this window's
-    // own tile, the person of the room ringing, and what the call does.
+    // The call stands over the stream: the room called and, while its
+    // person is rung, Calling...; this window's own tile, the person of
+    // the room ringing, and what the call does.
     let text = shown(&stage, &look);
-    let wanted = ["Calling Lora Vale", "You", "Ringing", "Mute", "Camera on", "Share a screen", "End the call"];
+    let wanted = ["Lora Vale", "Calling...", "You", "Ringing", "Mute", "Camera on", "Share a screen", "End the call"];
     assert!(wanted.iter().all(|line| text.contains(&line.to_string())), "{text:?}");
     // What the call does is said whole, broken over as many lines as it needs.
     assert!(text.join(" ").contains("Your microphone, camera and screen go to everyone who joins this call."), "{text:?}");
@@ -70,7 +71,7 @@ fn step_38_in_a_call_i_see_its_tiles_and_turn_my_camera_and_a_screen_on_and_off(
     // End the call: it is gone from the room.
     assert!(press(&mut stage, &look, "End the call"));
     stage.lay(DESK, PMode::of_width(DESK.width));
-    assert!(!has(&stage, "Camera on") && !has(&stage, "Calling Lora Vale"));
+    assert!(!has(&stage, "Camera on") && !has(&stage, "Calling..."));
     // The call is kept, never what was said or seen in it: the room, when,
     // that a camera was on, how long it lasted.
     let kept = app.desk().history();
