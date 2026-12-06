@@ -198,6 +198,11 @@ impl PDraw for Title {
 }
 
 impl PView for Title {
+    /// The room open, for the caption's middle: another room, another top.
+    fn title(&self) -> Option<String> {
+        self.desk.plate(&self.desk.room()).map(|plate| plate.label)
+    }
+
     /// More's menu, while it floats: the tools folded into it.
     fn float(&self) -> Option<(PRect, Vec<PItem>)> {
         let text = &self.desk.text;

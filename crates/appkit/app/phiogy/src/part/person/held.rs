@@ -97,11 +97,17 @@ struct Kept {
 pub struct Held {
     desk: Desk,
     kept: RefCell<Kept>,
+    /// As a page of the trail, whose it is: the trail's person, not the
+    /// one beside the room.
+    page: Option<Rc<RefCell<Option<String>>>>,
 }
 
 impl Held {
     fn who(&self) -> String {
-        self.desk.now.who.borrow().clone().unwrap_or_default()
+        match &self.page {
+            Some(own) => own.borrow().clone().unwrap_or_default(),
+            None => self.desk.now.who.borrow().clone().unwrap_or_default(),
+        }
     }
 
     /// What the person shown holds, read again when another is shown.
@@ -304,7 +310,14 @@ impl Held {
                 desk.open_record(kind, id);
             }
             Some(("room", id)) => _ = desk.show(id),
-            Some(("who", id)) => *desk.now.who.borrow_mut() = Some(id.to_string()),
+            // Another person: as a page, another page on the trail.
+            Some(("who", id)) => match &self.page {
+                Some(_) => {
+                    let name = desk.person(id).map(|one| one.name).unwrap_or_default();
+                    desk.wish.borrow_mut().push(appkit::pui::window::PDeed::Go(appkit::pui::window::PStep::new(super::PAGE, id, &name)));
+                }
+                None => *desk.now.who.borrow_mut() = Some(id.to_string()),
+            },
             _ => {}
         }
     }
@@ -365,7 +378,13 @@ pub fn tables() -> (String, String) {
 
 /// The profile's form, its lists and values from a person's records.
 pub fn form(desk: &Desk) -> PForm {
-    let held = Rc::new(Held { desk: desk.clone(), kept: RefCell::default() });
+    form_of(desk, None)
+}
+
+/// The same form, as a page of the trail: whose it is, the cell the
+/// trail tells.
+pub fn form_of(desk: &Desk, page: Option<Rc<RefCell<Option<String>>>>) -> PForm {
+    let held = Rc::new(Held { desk: desk.clone(), kept: RefCell::default(), page });
     let rows = held.clone();
     let state: Vec<(String, Rc<dyn PState>)> = vec![("who".to_string(), held), ("ui".to_string(), desk.shelf.clone())];
     let (form, list) = tables();

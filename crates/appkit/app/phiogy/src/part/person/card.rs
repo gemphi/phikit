@@ -10,7 +10,7 @@ use appkit::pui::core::light::label;
 use appkit::pui::core::{PFit, PLight, PPaint, PPoint, PRect};
 use appkit::pui::layout::wrap;
 
-use super::{BANNER, FACE, Person};
+use super::{BANNER, FACE, HERO, Person};
 use crate::part::{DIM, GAP, ICON, INK, LINE, RADIUS};
 use crate::site::Member;
 
@@ -22,17 +22,20 @@ fn left_of(from: f32, wide: f32, size: f32) -> f32 {
 impl Person {
     /// The card, from `at` down; how far it goes.
     pub(super) fn card(&self, paint: &mut dyn PPaint, at: PPoint, wide: f32, one: &Member) -> f32 {
+        if self.paged {
+            return self.hero(paint, at, wide, one);
+        }
         // Their face as large as the theme says, never wider than the card:
         // the picture is what a profile is about (the user, 25 November
         // 2026: "make that picture bigger").
-        let (gap, line, radius) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS));
+        let (gap, radius) = (paint.size(GAP), paint.size(RADIUS));
         // The arrow at its left widens it to the whole column, and back.
         let face = match self.big.get() {
             true => wide,
             false => paint.size(FACE).min(wide),
         };
         let middle = left_of(at.x, wide, face);
-        let (ink, dim, text) = (paint.color(INK), paint.color(DIM), &self.desk.text);
+        let ink = paint.color(INK);
         let (left, mut top) = (at.x, at.y);
         let cell = self.desk.site.face(&one.id).map(|cell| (cell.sheet.as_str(), cell.column, cell.index));
         // The picture over the profile, and the face standing over its
@@ -64,6 +67,34 @@ impl Person {
         let size = paint.size(ICON);
         paint.icon(icon, PRect::new(place.center().x - size / 2.0, place.center().y - size / 2.0, size, size), ink);
         self.grow.set(place);
+        self.about(paint, PPoint::new(left, top), wide, one)
+    }
+
+    /// As a page: their picture the whole width, as high as the theme's
+    /// share of the page (a third, on a phone), their header over all
+    /// of it; then who they are under it. With no picture over their
+    /// profile, their face covers it.
+    fn hero(&self, paint: &mut dyn PPaint, at: PPoint, wide: f32, one: &Member) -> f32 {
+        let (gap, radius) = (paint.size(GAP), paint.size(RADIUS));
+        let high = (self.frame.size.height * paint.size(HERO)).max(paint.size(FACE)).min(wide);
+        let rect = PRect::new(at.x, at.y, wide, high);
+        let cell = self.desk.site.face(&one.id).map(|cell| (cell.sheet.clone(), cell.column, cell.index));
+        match (one.banner.is_empty(), cell) {
+            (false, _) => paint.picture(&one.banner, rect, radius, PFit::Cover),
+            (true, Some((sheet, column, index))) => paint.picture(&sheet, rect, radius, PFit::Cell { column, index }),
+            (true, None) => (None::<(&str, u32, u32)>, one.name.as_str()).face(paint, rect),
+        }
+        self.grow.set(PRect::default());
+        self.about(paint, PPoint::new(at.x, at.y + high + gap / 2.0), wide, one)
+    }
+
+    /// Who they are, from `at` down: their name and how they stand, how
+    /// many, what they say of themself, their tags, since when. How far
+    /// it goes.
+    fn about(&self, paint: &mut dyn PPaint, at: PPoint, wide: f32, one: &Member) -> f32 {
+        let (gap, line, radius) = (paint.size(GAP), paint.size(LINE), paint.size(RADIUS));
+        let (ink, dim, text) = (paint.color(INK), paint.color(DIM), &self.desk.text);
+        let (left, mut top) = (at.x, at.y);
         // Their name; under it their handle, role and how they stand.
         let under = [one.handle.clone(), one.role.clone(), one.state.clone()];
         let said = under.iter().filter(|said| !said.is_empty()).cloned().collect::<Vec<_>>().join(&format!(" {} ", text.get("between")));

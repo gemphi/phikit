@@ -26,6 +26,14 @@ work	Work sync	check	drawer
 # (part/publish.rs).
 newclub	Publish a club	plus	drawer
 newpft	Publish a PFT	plus	drawer
+# The pages of the trail (appkit window/trail.rs): a person, and a host,
+# opened from where they were pressed and slid in from the right over
+# everything; the way back, the crumbs (pull its head down) and, at a
+# desk, Expand are appkit's. In a hand a page is the whole window under
+# the caption, at a desk a square (the user, 6 December 2026). `left` or
+# `centre` after `page` has one come in from there instead.
+person	Person	user	page
+place	Host	globe	page
 
 # The sign-in: nobody browses as a guest. It covers the window and only signing in puts it away (part/signin.rs).
 signin	Sign in	user	whole	bare	must

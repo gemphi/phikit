@@ -4,7 +4,11 @@
 #
 # The row seated `head` is Phiogy's own mark (logo script/logo.py draws
 # on the font), shown in the window's caption; the way home is the mark
-# (part/caption.rs), the caption the navigation session's.
+# (part/caption.rs), the caption the navigation session's. The row seated
+# `hand` is, on a phone, the one button at the caption's start that draws
+# the bar out, in place of the three lines, with no mark beside it: the
+# web's pin holding Phiogy's bars (script/pin.py, the user, 29 November
+# 2026).
 #
 # The primary places are the rail, as the web Phiogy has them (its own
 # phiogy.json, read by Desk::place): Direct is the bar's own first row
@@ -16,6 +20,7 @@
 # are the home screen's, never pinned on the rail (the user, 6 December
 # 2026).
 phiogy	phiogy	phiogy	head	tell	start
+draw	phiogy	phiogy-pin	hand
 direct	Direct	chat	top	tell	direct
 _hosts	Add a host	plus	center	space	venue
 _shops	Add a shop	compass	center	space	shop

@@ -251,6 +251,9 @@ impl PApp for Phiogy {
             SEARCH => Some(Box::new(Search::new(desk))),
             crate::part::record::RECORD => Some(Box::new(crate::part::record::Record::new(desk))),
             "view" => Some(Box::new(Viewer::new(desk))),
+            // The pages of the trail (appkit window/trail.rs): a person and a host.
+            crate::part::Person::PAGE => Some(Box::new(crate::part::Person::paged(desk))),
+            crate::part::Person::PLACE => Some(Box::new(Venue::new(crate::part::venue::HOST, desk))),
             _ => None,
         }
     }

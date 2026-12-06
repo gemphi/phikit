@@ -118,6 +118,10 @@ impl PItem {
     }
 }
 
+/// The theme's token for the room between two items that repeat, rows
+/// of a menu: a theme without it has them at their pitch, touching.
+pub const APART: &str = "item.gap";
+
 /// How many chips stand in a row of a grid group, given the width a row
 /// has: as many as fit a chip two rows wide, at least one and never more
 /// than there are chips.
@@ -202,9 +206,13 @@ pub fn lay<'a>(group: &'a [PGroup], room: PRect, theme: &dyn PTheme) -> Vec<PLai
             false => 1,
         };
         let cell = ((wide - inset * 2.0) / cols as f32).max(0.0);
+        // Rows never touch: each keeps half the room between items above
+        // and below it, at the same pitch (the user, 6 December 2026: "the
+        // items must never touch so you must always have a gap").
+        let apart = theme.size(APART).unwrap_or_default().min(row / 2.0);
         let line = |index: usize| {
             let (down, across) = (index / cols, index % cols);
-            PRect::new(left + inset + across as f32 * cell, first + down as f32 * row, (cell - pad).max(0.0), row)
+            PRect::new(left + inset + across as f32 * cell, first + down as f32 * row + apart / 2.0, (cell - pad).max(0.0), row - apart)
         };
         out.push(PLaid { group: one, rect, row: one.item.iter().enumerate().map(|(index, item)| (line(index), item)).collect() });
     }

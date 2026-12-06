@@ -7,6 +7,7 @@
 mod float;
 mod hold;
 mod laid;
+mod page;
 
 pub use hold::KEEP;
 
@@ -72,6 +73,8 @@ pub struct PStage {
     /// How far down the screen the system keeps for itself (a phone's
     /// cutout): the frame is laid under it (`PFrame::lowered`).
     inset: f32,
+    /// The page of the trail on top, and how pages move (`stage/page.rs`).
+    paging: page::PPaging,
 }
 
 impl PStage {
@@ -92,7 +95,7 @@ impl PStage {
         let content = part.chain(modal).filter_map(built).collect();
         let home = Some(app.focus().to_string()).filter(|part| !part.is_empty());
         let (frame, size, focus) = (PFrame::default(), PSize::default(), home.clone());
-        let mut stage = PStage { window: app.open(), theme: app.theme(), host: app.host().clone(), modal: app.modal().clone(), content, activity: app.activity().with(&user), rail: app.rail(), caption: PCaption::default(), tab: PTab, tabbed: app.tab(), front: app.front().to_string(), side: app.side().to_string(), wish: app.wish(), errand: Vec::new(), frame, slot: Vec::new(), spot: Vec::new(), over: None, holder: None, menu_edge: crate::pui::layout::PSplit::default(), down: None, slide: laid::PSlide::default(), panel: None, size, mode: PMode::Desktop, home, focus, drawn: std::cell::RefCell::default(), floated: std::cell::RefCell::default(), inset: 0.0 };
+        let mut stage = PStage { window: app.open(), theme: app.theme(), host: app.host().clone(), modal: app.modal().clone(), content, activity: app.activity().with(&user), rail: app.rail(), caption: PCaption::default(), tab: PTab, tabbed: app.tab(), front: app.front().to_string(), side: app.side().to_string(), wish: app.wish(), errand: Vec::new(), frame, slot: Vec::new(), spot: Vec::new(), over: None, holder: None, menu_edge: crate::pui::layout::PSplit::default(), down: None, slide: laid::PSlide::default(), panel: None, size, mode: PMode::Desktop, home, focus, drawn: std::cell::RefCell::default(), floated: std::cell::RefCell::default(), inset: 0.0, paging: page::PPaging::default() };
         let pick = stage.activity.first(&stage.window).to_string();
         stage.window.choose(&pick);
         stage.face();
@@ -133,7 +136,7 @@ impl PStage {
         let caption = self.frame.caption.origin.y + self.frame.caption.size.height;
         let (top, under) = (caption, PSize { width: size.width, height: size.height - caption });
         let known = |name: &str| self.modal.find(name).map(|modal| (modal.shape, modal.bare, modal.docked)).unwrap_or_default();
-        self.panel = self.window.modal().map(|name| PPanel::of(under, known(name).0, self.window.wide(), lying, theme.as_ref()).bared(known(name).1).docked(known(name).2 && !lying).lower(top));
+        self.panel = self.window.modal().map(|name| PPanel::of(under, known(name).0.held(lying), self.window.wide(), lying, theme.as_ref()).bared(known(name).1).docked(known(name).2 && !lying).lower(top));
         let mut body = self.frame.body;
         if let Some(panel) = self.panel.filter(|panel| panel.docked) {
             let gap = theme.size(super::panel::MARGIN).unwrap_or_default();
@@ -166,6 +169,9 @@ impl PStage {
             let view = self.content.iter_mut().find(|(known, _)| *known == name);
             view.into_iter().for_each(|(_, view)| view.set_frame(rect));
         }
+        // The page of the trail on top, over all that.
+        let lively = self.moves();
+        self.lay_page(under, top, lying, lively);
     }
 
     /// Draw the window: its ground, the tabs, the bar and the caption,
@@ -185,16 +191,19 @@ impl PStage {
         let mut caption = self.caption;
         caption.gated = self.window.modal().is_some_and(|name| self.modal.find(name).is_some_and(|modal| modal.must));
         caption.draw(&self.frame, &self.activity, &self.window, paint);
+        caption.centre(&self.frame, &self.activity, &self.window, &self.title(), paint);
         // A part draws inside its own rectangle and nowhere else, on a
-        // ground of its own where it stands in the body.
-        for (slot, view) in self.slot.iter().filter_map(|slot| Some((slot, self.view(&slot.part)?))) {
+        // ground of its own where it stands in the body. Under a page
+        // that covers the body, nothing of it is drawn.
+        let covered = self.covered();
+        for (slot, view) in self.slot.iter().filter(|_| !covered).filter_map(|slot| Some((slot, self.view(&slot.part)?))) {
             self.ground(slot.rect, &slot.region, paint);
             paint.clip(slot.rect);
             show(view, paint, PPoint::default());
             paint.unclip();
         }
         // A menu a part floats, over everything, beside its control.
-        let floated = self.slot.iter().find_map(|slot| Some((slot.part.clone(), self.view(&slot.part)?.float()?)));
+        let floated = self.slot.iter().filter(|_| !covered).find_map(|slot| Some((slot.part.clone(), self.view(&slot.part)?.float()?)));
         // Inside the window, half a gap clear of its edges.
         let clear = paint.size(crate::pui::block::GAP) / 2.0;
         let window = PRect::new(clear, clear, (self.size.width - clear * 2.0).max(0.0), (self.size.height - clear * 2.0).max(0.0));
@@ -204,6 +213,7 @@ impl PStage {
             (part, PRect { origin: place, size: row.size(&*paint) }, spot)
         });
         let under = paint.pressed().len();
+        self.draw_page(paint);
         // A modal over the page has the keys: a caret under it is no line being typed into.
         if self.window.modal().is_some() && !self.docked() {
             paint.cover();
@@ -214,9 +224,10 @@ impl PStage {
         // drawn over it), and what each part says of itself. Kept, so
         // that a move of the pointer need not ask every part again.
         let said = paint.pressed();
-        let said = match self.window.modal().filter(|_| !self.docked()) {
-            Some(_) => said.get(under..).map(<[PRect]>::to_vec).unwrap_or_default(),
-            None => said,
+        let over = self.window.modal().filter(|_| !self.docked()).is_some() || self.page().is_some();
+        let said = match over {
+            true => said.get(under..).map(<[PRect]>::to_vec).unwrap_or_default(),
+            false => said,
         };
         *self.drawn.borrow_mut() = self.pressed().into_iter().chain(said).collect();
         self.glow(paint);
@@ -237,11 +248,23 @@ impl PStage {
     /// content's, and Escape closes it. Otherwise an event goes to the
     /// parts (`pass`). `true` when it was handled.
     pub fn send(&mut self, event: &PEvent) -> bool {
+        // A swipe or a pull, where the finger is let go (`stage/page.rs`).
+        if let Some(taken) = self.gesture(event) {
+            self.grant();
+            let held = self.held(event);
+            return held || taken;
+        }
         if let Some(taken) = self.floating(event) {
             return taken;
         }
         if let Some(taken) = self.menu_drag(event) {
             return taken;
+        }
+        // A page of the trail open, and no modal over it: it is the page's.
+        if let Some(taken) = self.page_send(event) {
+            self.grant();
+            let held = self.held(event);
+            return self.hover(event) || held || taken;
         }
         let deed = match (event, self.panel) {
             (PEvent::PointerDown(at), Some(panel)) => panel.deed(*at).or_else(|| self.spot.iter().find(|(rect, _)| panel.beside(*at) && rect.contains(*at)).map(|(_, deed)| deed.clone())),

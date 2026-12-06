@@ -52,6 +52,7 @@ mod talk;
 #[cfg(not(target_family = "wasm"))]
 mod told;
 mod tools;
+mod trail;
 #[cfg(not(target_family = "wasm"))]
 mod tree;
 mod viewer;

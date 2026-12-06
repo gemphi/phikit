@@ -208,6 +208,8 @@ pub struct Venue {
     /// first time it is drawn, not as the window opens: a window that
     /// opens on a room waits for nobody.
     ask: std::cell::RefCell<Option<Desk>>,
+    /// What it works on: the host a page of the trail shows is kept there.
+    desk: Desk,
 }
 
 impl Venue {
@@ -217,7 +219,7 @@ impl Venue {
         let rows = hosts.clone();
         let state: Vec<(String, Rc<dyn PState>)> = vec![("hosts".to_string(), hosts.clone()), ("make".to_string(), hosts.clone()), ("host".to_string(), hosts), ("ui".to_string(), desk.shelf.clone())];
         let source = Rc::new(PListed::new(data::LISTING, Rc::new(move |list: &str| rows.rows(list)), desk.text.clone(), state));
-        Venue { form: PForm::new(name, data::FORM, source, desk.text.clone(), desk.shade.clone()), ask }
+        Venue { form: PForm::new(name, data::FORM, source, desk.text.clone(), desk.shade.clone()), ask, desk }
     }
 }
 
@@ -247,5 +249,16 @@ impl PView for Venue {
 
     fn hand(&self) -> Vec<PRect> {
         self.form.hand()
+    }
+
+    /// As a page of the trail (the modal `place`), the host the trail
+    /// names is the one it shows.
+    fn visit(&mut self, id: &str) -> bool {
+        self.desk.shelf.set(OPEN, id);
+        true
+    }
+
+    fn swipe(&mut self, way: i32) -> bool {
+        self.form.swipe(way)
     }
 }
