@@ -221,6 +221,10 @@ stream.muted	{name} is muted - what they said is not shown
 stream.seek	Go to the message {name} wrote
 stream.open	Open {name}
 stream.see	Open the picture {name} posted
+stream.play	Play the video {name} posted
+stream.keep	Download {name}
+stream.sending	Sending {name} - {part}%
+stream.size	B KB MB GB
 # The hosts' page, as the web's says it ({n} is a number).
 host.add	Add a host
 host.create	Create your host
@@ -260,6 +264,7 @@ friend.pending	Pending
 friend.add	Add a friend
 friend.search	Search people
 friend.message	Message
+way.members	{n} members
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept
@@ -397,7 +402,7 @@ room.like	Like
 room.pin	Pin
 room.unpin	Unpin
 room.send	Send
-room.post	Post a picture
+room.post	Share a picture, a video or a file
 room.unanswer	Answer nobody
 room.find	Search this room
 room.pins	Pinned messages

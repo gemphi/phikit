@@ -33,6 +33,7 @@ mod ring;
 mod room;
 mod save;
 mod search;
+mod share;
 mod shop;
 mod part;
 mod peer;
@@ -58,6 +59,7 @@ mod tree;
 mod viewer;
 mod voice;
 mod watch;
+mod way;
 
 use std::rc::Rc;
 

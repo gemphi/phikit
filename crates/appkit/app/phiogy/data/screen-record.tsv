@@ -9,6 +9,7 @@ room	Lobby	Everyone, all day	-
 room	Show and tell	Bring something you made	-
 room	Music	Listening together	-
 room	Help	Ask anything	-
+setting	Your files	-	files
 setting	Layout	-	layout
 setting	Surface	-	surface
 setting	Messages	-	inbox
@@ -50,6 +51,10 @@ notice	Spark Show let you in	Yesterday	-	initial=S
 detail	Name	Your name	editname
 detail	Username	@username	editname
 detail	About	A line about you	editname
+file	stage-plan.pdf	1.2 MB - Show and tell	-	initial=P	open=link:media/stage-plan.pdf
+file	spark-show.mp4	48 MB - Lobby	-	initial=V	open=link:media/spark-show.mp4
+file	lava-city.png	3.4 MB - Lava City	-	initial=P	open=link:media/lava-city.png
+me	Your name	@username	-	initial=B
 nav	Rooms	-	home
 nav	Feed	-	feed
 nav	Reels	-	reels

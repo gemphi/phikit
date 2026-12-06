@@ -2,7 +2,7 @@
 //! Phiora, `room.mjs`; the same room the web's pages read through the
 //! kit's `room.ts`), for every app: what was said there, what was done to
 //! its messages (marks, pins) and who said it; what is sent to say
-//! something, give a mark or pin; and the hosts somebody made that the
+//! something, send a file to it and carry that, give a mark or pin; and the hosts somebody made that the
 //! person is in. The server answers only the people of a room, so what
 //! is read here is theirs. Nothing here asks the server: the app asks
 //! its own, at the paths given here, and hands the answer back. Every
@@ -60,7 +60,7 @@ impl PRoom {
         let name = |id: &Value| people.iter().find(|one| one[self.get("answer.id")] == *id).map_or(Value::Null, |one| one[self.get("answer.name")].clone());
         let said = answer[self.get("answer.message")].as_array()?.iter().map(|one| {
             let by = &one[self.get("answer.by")];
-            let row = [("row.id", one[self.get("answer.id")].clone()), ("row.by", by.clone()), ("row.name", name(by)), ("row.at", one[self.get("answer.at")].clone()), ("row.text", one[self.get("answer.text")].clone()), ("row.reply", one[self.get("answer.reply")].clone())];
+            let row = [("row.id", one[self.get("answer.id")].clone()), ("row.by", by.clone()), ("row.name", name(by)), ("row.at", one[self.get("answer.at")].clone()), ("row.text", one[self.get("answer.text")].clone()), ("row.reply", one[self.get("answer.reply")].clone()), ("row.media", one[self.get("answer.media")].clone())];
             Value::Object(row.into_iter().map(|(field, value)| (self.get(field).to_string(), value)).collect())
         });
         Some(PHeard { said: said.collect(), done: answer[self.get("answer.mark")].clone() })
@@ -77,6 +77,34 @@ impl PRoom {
             body.insert(self.get("send.reply").to_string(), json!(reply));
         }
         (self.word.fill("say", "room", room), Value::Object(body).to_string())
+    }
+
+    /// Say something that carries files the person sent to the room
+    /// (`send`): each by its id there, with words where there are any.
+    pub fn carry(&self, room: &str, id: &str, words: &str, media: &[String], reply: &str) -> PAsk {
+        let (path, body) = self.say(room, id, words, reply);
+        let mut body: Value = serde_json::from_str(&body).unwrap_or_default();
+        body[self.get("send.media")] = json!(media);
+        (path, body.to_string())
+    }
+
+    /// Where a file is sent to a room: as its body, under its name.
+    pub fn send(&self, room: &str, name: &str) -> String {
+        let name: String = name.bytes().map(|byte| match byte.is_ascii_alphanumeric() || b"-._~".contains(&byte) {
+            true => (byte as char).to_string(),
+            false => format!("%{byte:02X}"),
+        }).collect();
+        self.word.fill("media", "room", room).replace("{name}", &name)
+    }
+
+    /// Where a file the room keeps is read, by its id there; `down` as a
+    /// download, whatever its kind.
+    pub fn file(&self, room: &str, id: &str, down: bool) -> String {
+        let path = self.word.fill("file", "room", room).replace("{id}", id);
+        match down {
+            true => path + self.get("file.down"),
+            false => path,
+        }
     }
 
     /// Give a message a mark, or take it back.

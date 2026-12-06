@@ -14,6 +14,8 @@
 
 mod fetch;
 mod later;
+pub mod media;
+pub mod mine;
 mod room;
 mod sign;
 mod standing;
@@ -80,6 +82,8 @@ pub struct Kept {
     /// thread.
     demo: fetch::Once,
     session: fetch::Once,
+    /// What is shared in rooms besides words (kept/media.rs).
+    media: media::Media,
 }
 
 impl Kept {
@@ -189,7 +193,8 @@ impl Kept {
     /// documents read from Phiora put in place, once they came).
     pub fn fresh(&self) -> u64 {
         self.land();
-        self.fresh.load(std::sync::atomic::Ordering::Relaxed)
+        // A file shared in a room that was read since shows as well.
+        self.fresh.load(std::sync::atomic::Ordering::Relaxed) + self.got()
     }
 
     /// Ask Phiora now what has been said in the room the person is in and

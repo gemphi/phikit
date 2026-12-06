@@ -103,6 +103,15 @@ pub trait Host {
         None
     }
 
+    /// Have the person choose files, one or `many` (gpui's
+    /// `prompt_for_paths`): the system's own picker, and each file chosen
+    /// copied into the app's folder (`chosen.rs`), their paths the
+    /// answer. A host with no picker answers at once that nothing was
+    /// chosen.
+    fn choose(&self, _many: bool, answer: crate::chosen::Answer) {
+        _ = answer.send(Ok(None));
+    }
+
     /// Leave the app, where the system lets an app do that.
     fn quit(&self) {}
 

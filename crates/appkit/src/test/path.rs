@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::pui::core::*;
-use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PScreens};
+use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PRecord, PScreens};
 use crate::pui::window::{PDeed, PStep, PWish};
 use crate::theme::{PLook, PTheme};
 
@@ -49,15 +49,17 @@ fn a_table_is_read_as_screens_rows_and_flows() {
 fn a_cover_is_the_box_shut_and_any_other_screen_the_box_open() {
     let shut = laid("welcome", PMode::Mobile, PHONE);
     // The box's own grounds, without the block every row keeps.
-    let kinds = |laid: &crate::pui::path::PLaid| laid.ground.iter().map(|(kind, _)| *kind).filter(|kind| *kind != PGround::Row).collect::<Vec<_>>();
+    let kinds = |laid: &crate::pui::path::PLaid| laid.ground.iter().map(|(kind, _)| *kind).filter(|kind| ![PGround::Row, PGround::Turned].contains(kind)).collect::<Vec<_>>();
     let of = |laid: &crate::pui::path::PLaid, kind: PGround| laid.ground.iter().find(|(known, _)| *known == kind).expect("that ground").1;
     assert_eq!(kinds(&shut), [PGround::Tray, PGround::Panel, PGround::Foot], "one panel in the rim, and its foot");
     let (panel, foot, button) = (of(&shut, PGround::Panel), of(&shut, PGround::Foot), shut.piece.iter().find(|piece| piece.kind == PKind::Button).expect("its button"));
     assert!((panel.size.height - foot.size.height * 2.0).abs() < 1.0, "the panel is twice the foot, not a half");
     assert!(foot.contains(button.rect.center()), "the foot holds what is pressed");
-    assert_eq!(shut.ground.iter().filter(|(kind, _)| *kind == PGround::Row).count(), 2, "every row keeps a ground of its own");
+    assert_eq!(shut.ground.iter().filter(|(kind, _)| *kind == PGround::Turned).count(), 2, "every row keeps a ground of its own, lit against the rim it shows on");
+    assert!(shut.piece.iter().all(|piece| piece.end), "and what stands in such a row runs against the row");
     let open = laid("signin", PMode::Mobile, PHONE);
     assert_eq!(kinds(&open), [PGround::Tray, PGround::Thin, PGround::Ridge, PGround::Double]);
+    assert!(open.ground.iter().all(|(kind, _)| *kind != PGround::Turned), "in a compartment a row is lit from its end, against the compartment");
     let (thin, double) = (of(&open, PGround::Thin), of(&open, PGround::Double));
     let back = open.piece.iter().find(|piece| piece.kind == PKind::Back).expect("the way back");
     assert!(thin.contains(back.rect.center()), "the top row is in the thin compartment");
@@ -170,6 +172,33 @@ fn the_line_that_has_the_keys_is_turned_into_sight_where_the_room_grows_small() 
     let seen = field(&path);
     let foot = laid("signin", PMode::Mobile, low).clip;
     assert!(seen.origin.y < whole.origin.y && seen.origin.y + seen.size.height <= foot.origin.y + foot.size.height, "{seen:?} in {foot:?}");
+}
+
+/// An app that knows who the screen is about.
+struct Known;
+
+impl PGuide for Known {
+    fn about(&self, kind: &str) -> Option<PRecord> {
+        (kind == "me").then(|| PRecord::new("me", "Ana", "@ana", "-"))
+    }
+}
+
+#[test]
+fn a_screen_s_own_rows_are_filled_from_the_record_it_is_about() {
+    let table = PScreens::read("you\ttop\tstart\ttitle\t{me.name}\t-\nyou\tface\tmiddle\tnote\tHello {me.note}\t-\nyou\tface\tstart\tmark\t#\t-\n", "me\tYour name\t@username\t-\nme\tSecond\t@two\t-\n");
+    let look = PLook::read(LOOK);
+    let sheet = PSheet::new(&look);
+    let words = |guide: &dyn PGuide| {
+        let laid = PLayer { paint: &sheet, table: &table, guide, screen: "you", mode: PMode::Mobile }.lay(PHONE, 0.0);
+        laid.piece.iter().filter(|piece| piece.kind != PKind::Mark).flat_map(|piece| piece.line.clone()).collect::<Vec<_>>()
+    };
+    // The board's own way: the kind's first record.
+    assert_eq!(words(&PPlain), ["Your name", "Hello @username"]);
+    // An app that knows who it is about says so.
+    assert_eq!(words(&Known), ["Ana", "Hello @ana"]);
+    // A mark is a part the table names: round, of the size a picture is.
+    let laid = PLayer { paint: &sheet, table: &table, guide: &PPlain, screen: "you", mode: PMode::Mobile }.lay(PHONE, 0.0);
+    assert!(laid.piece.iter().any(|piece| piece.kind == PKind::Mark && piece.rect.size.width == 44.0 && piece.line == ["#"]));
 }
 
 #[test]

@@ -26,6 +26,18 @@ pub fn of(_: u128, _: &str) -> String {
     String::new()
 }
 
+/// A moment no other thing of this window was given: now, or the one
+/// after the last given. Several things said in the same thousandth of a
+/// second (files chosen together) are still told apart by it, and stand
+/// in the order they were said.
+pub fn fresh() -> u128 {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static LAST: AtomicU64 = AtomicU64::new(0);
+    let now = moment() as u64;
+    let before = LAST.fetch_update(Ordering::SeqCst, Ordering::SeqCst, |last| Some(now.max(last + 1))).unwrap_or(now);
+    now.max(before + 1) as u128
+}
+
 /// The moment now: thousandths of a second since 1970.
 #[cfg(not(target_family = "wasm"))]
 pub fn moment() -> u128 {

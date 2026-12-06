@@ -38,6 +38,9 @@ pub const PAGE: &str = include_str!("../data/page.tsv");
 pub const MAKE: &str = include_str!("../data/make.tsv");
 /// What a person keeps: their own documents, and where.
 pub const KEEP: &str = include_str!("../data/keep.tsv");
+/// What people share in a room besides words: the kinds of file sent, where
+/// what was read is kept, and why one was not sent (kept/media.rs).
+pub const SHARE: &str = include_str!("../data/share.tsv");
 /// A room's controls, and the viewer's: what each does, its icon, its
 /// word.
 pub const ACT: &str = include_str!("../data/act.tsv");

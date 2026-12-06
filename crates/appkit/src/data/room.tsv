@@ -8,8 +8,15 @@ read	/room/{room}
 say	/room/{room}
 give	/room/{room}/mark
 pin	/room/{room}/pin
+# Where a file is sent to a room ({name} is its name, as the person's
+# system has it), and where one it keeps is read ({id} is its id there);
+# a file of any kind read as a download.
+media	/room/{room}/media?name={name}
+file	/room/{room}/media/{id}
+file.down	?download
 # The names in what the server answers: the messages, a message's id,
-# who wrote it, when, its words, the one it answers; the people who
+# who wrote it, when, its words, the one it answers, the files it
+# carries (each as the server keeps it); the people who
 # wrote (by id) and the name of each; what was done to each message, a
 # mark's count and whether it is the person's own, a pin.
 answer.message	message
@@ -24,22 +31,27 @@ answer.mark	mark
 answer.n	n
 answer.mine	mine
 answer.pin	pin
+answer.media	media
 # The names in what is sent: a message's own id, its words, the one it
-# answers; the message a change is to, the mark's icon, and yes or no.
+# answers, the files it carries (by their ids); the message a change is
+# to, the mark's icon, and yes or no.
 send.ref	ref
 send.text	text
 send.reply	reply
 send.message	message
 send.icon	icon
 send.on	on
+send.media	media
 # A message as the app reads it, a row of: its id, who wrote it, their
-# name, when (milliseconds), its words, the one it answers.
+# name, when (milliseconds), its words, the one it answers, the files
+# it carries.
 row.id	ref
 row.by	ownerId
 row.name	authorName
 row.at	at
 row.text	text
 row.reply	reply
+row.media	media
 # The hosts somebody made that the person is in, and making one: {app}
 # is the app's name; `made` is where the answer lists them.
 host.mine	/host/{app}

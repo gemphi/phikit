@@ -1,4 +1,4 @@
-use crate::pui::block::{PBand, PCrumb, PDeck, PFacts, PLead, PPill, PRow, PSay, PText, PTip};
+use crate::pui::block::{PBand, PCarry, PCrumb, PDeck, PFacts, PLead, PPill, PRow, PSay, PText, PTip};
 use crate::pui::core::*;
 use crate::theme::{PLook, PTheme};
 
@@ -271,6 +271,49 @@ fn a_message_says_whom_it_answers_who_said_it_what_and_what_it_was_marked_with()
     let mut on = PSheet::new(&look);
     let follows = Said("And more.", "", true).say(&mut on, PRect::new(0.0, 0.0, 400.0, 0.0));
     assert_eq!((follows.face, follows.quote, on.text_list()[0]), (None, None, "And more."));
+}
+
+/// A message that carries a video with its poster, one with none, and a file.
+struct Carrying;
+
+impl PSay for Carrying {
+    fn by(&self) -> &str {
+        "Kairo Finch"
+    }
+
+    fn carry(&self) -> Vec<PCarry<'_>> {
+        vec![PCarry::Film { poster: "trip-poster" }, PCarry::Film { poster: "" }, PCarry::File { name: "plan.pdf", size: "2.4 MB" }]
+    }
+}
+
+#[test]
+fn a_message_carries_videos_under_the_play_mark_and_files_as_cards_with_their_download() {
+    let look = PLook::read(&format!("{LOOK}size	say.face	36
+size	say.wide	200
+size	say.high	100
+"));
+    let mut sheet = PSheet::new(&look);
+    let (gap, line) = (look.size("gap").unwrap_or_default(), look.size("text.line").unwrap_or_default());
+    let laid = Carrying.say(&mut sheet, PRect::new(0.0, 0.0, 400.0, 0.0));
+    let left = 36.0 + gap;
+    // Each under the one before, as wide as a picture; a video as high as one, a file two lines and a gap.
+    assert_eq!(laid.carry, [
+        PRect::new(left, line + gap / 4.0, 200.0, 100.0),
+        PRect::new(left, line + 100.0 + gap * 0.75, 200.0, 100.0),
+        PRect::new(left, line + 200.0 + gap * 1.25, 200.0, line * 2.0 + gap),
+    ]);
+    // A poster covers its frame; one with none is not asked for.
+    let picture: Vec<&str> = sheet.mark.iter().filter_map(|mark| match mark {
+        PMark::Picture { name, .. } => Some(name.as_str()),
+        _ => None,
+    }).collect();
+    assert_eq!(picture, ["trip-poster"]);
+    let icon: Vec<&str> = sheet.mark.iter().filter_map(|mark| match mark {
+        PMark::Icon { name, .. } => Some(name.as_str()),
+        _ => None,
+    }).collect();
+    assert!(icon.ends_with(&["play", "play", "file", "download"]), "{icon:?}");
+    assert!(sheet.text_list().ends_with(&["plan.pdf", "2.4 MB"]), "{:?}", sheet.text_list());
 }
 
 #[test]

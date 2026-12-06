@@ -12,8 +12,9 @@
 //!   close the dialog. A system that hides a file's ending in its
 //!   dialog gives back a name without one: the copy is then given the
 //!   file's own ending, unless something stands there under that name.
-//! * `Choose` asks the person for a file, in the system's own dialog,
-//!   and tells the app its word with the file's path after it.
+//! * `Choose` asks the person for files, in the system's own dialog,
+//!   which takes as many as they pick, and tells the app its word with
+//!   a file's path after it, once for each file, in the order given.
 
 use std::path::{Path, PathBuf};
 
@@ -29,6 +30,12 @@ pub fn place(from: &Path, to: PathBuf) -> PathBuf {
         (None, Some(ending)) => Some(to.with_extension(ending)).filter(|with| !with.exists()).unwrap_or(to),
         _ => to,
     }
+}
+
+/// What the app is told of the files a person chose: its word with a
+/// file's path after it, once for each file.
+pub fn chosen(word: &str, path: &[PathBuf]) -> Vec<String> {
+    path.iter().map(|path| format!("{word} {}", path.display())).collect()
 }
 
 /// Do one errand. A deed that is none is not the screen's, and is left.
@@ -67,15 +74,14 @@ pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
             cx.background_executor().spawn(kept).detach();
         }
         PDeed::Choose(word) => {
-            let asked = cx.prompt_for_paths(PathPromptOptions { files: true, directories: false, multiple: false, prompt: None });
+            let asked = cx.prompt_for_paths(PathPromptOptions { files: true, directories: false, multiple: true, prompt: None });
             let told = cx.spawn(async move |screen, cx| {
                 // A dialog that was closed tells nothing.
                 let Ok(Ok(Some(path))) = asked.await else { return };
-                let Some(path) = path.first() else { return };
-                let word = format!("{word} {}", path.display());
+                let word = chosen(&word, &path);
                 _ = cx.alive().then(|| {
                     screen.update(cx, |screen, cx| {
-                        screen.stage.tell(&word);
+                        word.iter().for_each(|word| _ = screen.stage.tell(word));
                         cx.notify();
                     })
                 });

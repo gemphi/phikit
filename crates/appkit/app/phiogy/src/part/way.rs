@@ -5,7 +5,8 @@
 //! with. Nothing of a screen is drawn here.
 //!
 //! One who is in comes to `home`, whose rooms are the site's own; a
-//! press on one opens the room itself. One the code made an account for
+//! press on one opens the room itself. Its hosts, its people and the
+//! person's conversations are the site's own too (`way/record.rs`). One the code made an account for
 //! goes on to their name, the preview and the confirmation; where the
 //! house has not let them in yet, the confirmation's way on is where
 //! they wait.
@@ -17,6 +18,8 @@ use appkit::pui::core::PMode;
 use appkit::pui::path::{PGuide, PPath, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
+
+mod record;
 
 use super::Desk;
 use super::wait::Wait;
@@ -35,6 +38,7 @@ const NAME: &str = "name";
 const CONFIRM: &str = "confirm";
 const ROOM: &str = "room";
 const PROFILE: &str = "profile";
+const PEOPLE: &str = "people";
 /// The row a screen's field is in, and the row that sends a code again.
 const FIELD: &str = "field";
 const AGAIN: &str = "again";
@@ -108,17 +112,24 @@ impl Way {
         }
     }
 
-    /// The site's own rooms, each under its host's name; none of the
-    /// rooms that are a conversation with one person.
-    fn room(&self) -> Vec<PRecord> {
-        let venue = self.desk.site.venue.iter();
-        venue.flat_map(|venue| venue.plate.iter().filter(|plate| plate.with.is_empty()).map(move |plate| PRecord::new(ROOM, &plate.label, &venue.label, &plate.id))).collect()
+    /// Open a record of Phiogy's own itself, under the path: every page
+    /// of the path goes. `true` when it was opened.
+    fn opened(&self, kind: &str, name: &str) -> bool {
+        let opened = self.open(kind, name);
+        if opened {
+            self.desk.wish.borrow_mut().push(PDeed::Jump(0));
+        }
+        opened
     }
 }
 
 impl PGuide for Way {
     fn record(&self, kind: &str) -> Option<Vec<PRecord>> {
-        Some(self.room()).filter(|room| kind == ROOM && !room.is_empty())
+        self.own(kind)
+    }
+
+    fn about(&self, kind: &str) -> Option<PRecord> {
+        self.one(kind)
     }
 
     fn picked(&self, kind: &str) -> Option<String> {
@@ -154,13 +165,15 @@ impl PGuide for Way {
                 false
             }
             // A room of the site's own is opened itself, under the path.
-            (HOME, ROOM) => {
-                let id = self.room().into_iter().find(|room| room.name == what).map(|room| room.go);
-                let opened = id.is_some_and(|id| self.desk.show(&id));
-                if opened {
-                    self.desk.wish.borrow_mut().push(PDeed::Jump(0));
-                }
-                !opened
+            (HOME, ROOM) => !self.opened(ROOM, what),
+            // So are a host and a conversation; one the site does not
+            // have (a stand-in of the table's) keeps the table's screen.
+            (_, record::HOST) => !self.opened(record::HOST, what),
+            (_, record::DIRECT) => !self.opened(record::CHAT, what),
+            // The person's files are asked for again as their list opens.
+            (_, record::FILES) => {
+                self.desk.kept.mine_again();
+                true
             }
             // Signing out: nobody again, and the welcome.
             (PROFILE, WELCOME) => {
@@ -171,6 +184,11 @@ impl PGuide for Way {
         }
     }
 
+    /// A file of the person's own is opened in the system's program.
+    fn link(&self, link: &str) -> bool {
+        self.desk.kept.open_mine(link)
+    }
+
     fn act(&self, screen: &str, row: &str, _typed: &dyn Fn(&str) -> String) -> bool {
         match (screen, row) {
             (CODE, AGAIN) => {
@@ -178,6 +196,8 @@ impl PGuide for Way {
                 self.ask(&login);
                 true
             }
+            // A person's one step with the person: ask, take back, accept.
+            (PEOPLE, name) => self.befriend(name),
             _ => false,
         }
     }
@@ -226,6 +246,6 @@ impl PGuide for Way {
             Ok(_) => self.desk.wish.borrow_mut().extend([PDeed::Jump(0), Way::step(WELCOME)]),
             Err(why) => self.refuse(why),
         });
-        code.is_some() || signed.is_some()
+        code.is_some() || signed.is_some() || self.hand()
     }
 }

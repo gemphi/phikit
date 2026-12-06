@@ -14,6 +14,15 @@ pub trait PGuide {
         None
     }
 
+    /// The record of a kind a screen is about just now (the person who
+    /// is signed in, the host that is open): its words fill the screen's
+    /// own rows where the table writes `{kind.field}`. Nothing where the
+    /// app has none, and the kind's first record is then the one, as the
+    /// board shows it.
+    fn about(&self, _kind: &str) -> Option<PRecord> {
+        None
+    }
+
     /// The record picked of a kind's radios, by its name; nothing while
     /// none was, and the first is then the one.
     fn picked(&self, _kind: &str) -> Option<String> {
@@ -31,6 +40,13 @@ pub trait PGuide {
     /// account made).
     fn leave(&self, _from: &str, _to: &str, _what: &str, _typed: &dyn Fn(&str) -> String) -> bool {
         true
+    }
+
+    /// A press on a part whose go is a link (`link:` and a path or an
+    /// address): something outside the path, which only the app can
+    /// open. `true` when it did.
+    fn link(&self, _link: &str) -> bool {
+        false
     }
 
     /// A press on a part of that row that goes nowhere: something only

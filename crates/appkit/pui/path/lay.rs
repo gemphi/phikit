@@ -44,6 +44,10 @@ pub enum PGround {
     Foot,
     /// A row: every block of content keeps a soft ground of its own.
     Row,
+    /// A row on a cover, which runs against the rim itself: lit from its
+    /// start (the user, 7 December 2026: "must be left to right since
+    /// the parent is different").
+    Turned,
     /// The base's two compartments.
     Thin,
     Double,
@@ -126,7 +130,8 @@ impl PLayer<'_> {
     /// record, a step's counted, a radio's picked or not.
     fn item(&self, line: &PLine, record: Option<&PRecord>, row: &str) -> Option<PItem> {
         let kind = PKind::named(&line.part)?;
-        let fill = |text: &str| Some(record.map_or(text.to_string(), |record| record.fill(text))).filter(|said| said != NONE).unwrap_or_default();
+        // First the records the screen is about, then the row's own.
+        let fill = |text: &str| Some(self.about(text)).map(|text| record.map_or(text.clone(), |record| record.fill(&text))).filter(|said| said != NONE).unwrap_or_default();
         let (text, key, on) = match (kind, record) {
             (PKind::Step, _) => {
                 let (at, of) = self.table.at(&line.value, self.screen);

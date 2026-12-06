@@ -72,7 +72,9 @@ post	Cookie: {cookie}
 post	Content-Type: application/json
 post	Content-Length: {length}
 post	Connection: keep-alive
-# patch changes a record and delete takes one away (Phiora's /tree/item).
+# patch changes a record and delete takes one away (Phiora's /tree/item);
+# send sends a file as it is ({type} is what it is) and fetch reads one,
+# whatever it is (kept/media.rs).
 patch	PATCH {path} {speak}
 patch	Host: {host}
 patch	User-Agent: {agent}
@@ -85,3 +87,19 @@ delete	Host: {host}
 delete	User-Agent: {agent}
 delete	Cookie: {cookie}
 delete	Connection: keep-alive
+send	POST {path} {speak}
+send	Host: {host}
+send	User-Agent: {agent}
+send	Cookie: {cookie}
+send	Content-Type: {type}
+send	Content-Length: {length}
+send	Connection: keep-alive
+fetch	GET {path} {speak}
+fetch	Host: {host}
+fetch	User-Agent: {agent}
+fetch	Cookie: {cookie}
+fetch	Accept: */*
+fetch	Connection: keep-alive
+# How much of a body goes at a time, so the window can say how far a
+# file it sends has gone.
+piece	65536

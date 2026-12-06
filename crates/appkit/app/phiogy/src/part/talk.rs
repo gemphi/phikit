@@ -76,7 +76,10 @@ impl Desk {
             let day = Some(hour::of(at, "%Y-%m-%d")).map(|day| if day == today { self.text.get("stream.today").to_string() } else { day }).unwrap_or_default();
             let who = text(&row, "ownerId");
             let by = Some(text(&row, "authorName")).filter(|by| !by.is_empty()).unwrap_or_else(|| name(&who));
-            Message { id: text(&row, "ref"), by, who, day, at: hour::of(at, self.text.get("stream.hour")), text: text(&row, "text"), reply: text(&row, "reply"), ..Message::default() }
+            // What it carries: the pictures among it drawn as a picture posted is, once they were read.
+            let media = self.kept.carried(&self.store(), &row["media"], key.get("posted"));
+            let image = crate::kept::media::pictures(&media);
+            Message { id: text(&row, "ref"), by, who, day, at: hour::of(at, self.text.get("stream.hour")), text: text(&row, "text"), reply: text(&row, "reply"), image, media, ..Message::default() }
         }).collect::<Vec<_>>();
         let mut said: Vec<Message> = own.into_iter().chain(others).collect();
         said.sort_by_key(|one| moment_of(&one.id));
@@ -90,15 +93,36 @@ impl Desk {
         !text.trim().is_empty() && self.say(text.trim(), None)
     }
 
-    /// Post a picture in the open room: a file of this disk, named by
-    /// where it is. `false` for a file that is not there, or is no
-    /// picture by its ending.
+    /// Share a file of this disk in the open room, named by where it is:
+    /// sent to the room, so its people see it (`kept/media.rs`), in a
+    /// message of its own answering the message the person chose to
+    /// answer. Where the room cannot take it (a guest, no Phiora) a
+    /// picture is posted as before, kept with the person; anything else
+    /// is said not to be sent. `false` for a file that is not there, or
+    /// was not shared.
     pub fn post(&self, path: &str) -> bool {
         let key = PTable::read(data::SITE);
         let file = std::path::Path::new(path.trim());
+        if !file.is_file() {
+            return false;
+        }
+        let id = format!("{}{}", key.get("sent.id"), hour::fresh());
+        let answer = self.now.answer.borrow().clone();
+        let why = match self.kept.share(&self.store(), file, &id, &answer) {
+            Ok(()) => {
+                self.now.answer.borrow_mut().clear();
+                return true;
+            }
+            Err(why) => why,
+        };
         let ending = file.extension().map(|ending| ending.to_string_lossy().to_lowercase()).unwrap_or_default();
-        let known = file.is_file() && key.get("posted.kind").split(' ').any(|kind| kind == ending);
-        known && self.say("", Some(format!("{}{}", key.get("posted"), path.trim().replace('\\', "/").trim_start_matches('/'))))
+        match key.get("posted.kind").split(' ').any(|kind| kind == ending) {
+            true => self.say("", Some(format!("{}{}", key.get("posted"), path.trim().replace('\\', "/").trim_start_matches('/')))),
+            false => {
+                self.kept.refuse(why);
+                false
+            }
+        }
     }
 
     /// Say something in the open room: words, a picture, or both.
@@ -106,7 +130,7 @@ impl Desk {
         let key = PTable::read(data::SITE);
         let answer = std::mem::take(&mut *self.now.answer.borrow_mut());
         let mut one = json!({
-            key.get("id"): format!("{}{}", key.get("sent.id"), hour::moment()),
+            key.get("id"): format!("{}{}", key.get("sent.id"), hour::fresh()),
             key.get("by"): self.site.me,
             key.get("day"): self.text.get("stream.today"),
             key.get("at"): hour::now(self.text.get("stream.hour")),
