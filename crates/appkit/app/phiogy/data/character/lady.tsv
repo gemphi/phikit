@@ -361,6 +361,16 @@ where	4	6	crown	dome-floor
 place	check	acro-lady/clip	clipping	checks
 place	posing	acro-lady/posing	composed	poses	of	the	posing	system	(lady-posing.tsv)
 #
+# room: a room of the guide page (lady_guide.py) - its picture, from acro-lady/show unless
+# the path steps up; its name; its line. link: a page of its own the guide points to.
+room	first-wide.jpg	The First Scene	The lady in the blue-black inside the flower building, striking the saloon kick measured from the dance frame.
+room	display-front.jpg	The Shop Windows	Her in the MUSE lily at the glass, the window mannequins wearing its four ways, the case heels on their wee tables.
+room	statue-front.jpg	The Gold Lovers	Two of the house poured whole in the brand's gold, facing one another on their plinth in the beauty quarter.
+room	runway-wide.jpg	The Runway	The venus and the house of sixteen taking their bow, the city's own pieces planted round the floor.
+room	../posing/posing.png	The Posing System	A pose is a few variables over the joins; eight composed so far from the eleven measured moves, and any missing pose is one row.
+room	../sheet/collection.png	The Wardrobe	Eighteen looks, each from its still, striking its own measured move where one is measured.
+link	../city/bc-11/index.html	Acro City	Six named zones, eleven event locations, the pieces each in a file of its own - the statue menagerie included.
+#
 # worn: a look pictured (lady.py, through the vogue machinery) - its table; the colourway it
 # is worn in; the table its moves are in; the moves. One look a reference still:
 # 01 sailor, 02 cowboy, 03 floral, 04 beach, 05 venus, 07 ember, 08 recruit, 09 patrol,

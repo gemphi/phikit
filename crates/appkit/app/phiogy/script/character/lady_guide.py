@@ -91,12 +91,26 @@ h1 { font: 300 clamp(48px, 8vw, 104px)/1 "phi title", "phi text", sans-serif; }
   <p class="soft brand">__KIND__ - __COUNT__</p>
   <p class="said">__SAID__</p>
   <p class="brand soft">__BRAND__</p>
+  __ROOMS__
   __SEASONS__
   <section class="cast"><h2>the house</h2><div class="people">__PEOPLE__</div></section>
 </main>
 </body>
 </html>
 '''
+
+
+def rooms_html(rows):
+    """The drama's rooms: a card a scene of the work so far, and the pages of their own
+    (lady.tsv's room and link rows)."""
+    cards = []
+    for picture, name, line in table.of(rows, 'room'):
+        cards.append('<article class="card"><img src="%s" alt="%s" loading="lazy" style="aspect-ratio:auto"><div class="body"><h3>%s</h3><p class="soft">%s</p></div></article>'
+                     % (picture, html.escape(name), html.escape(name), html.escape(line)))
+    for where, name, line in table.of(rows, 'link'):
+        cards.append('<article class="card"><div class="body"><h3><a href="%s" style="color:inherit">%s</a></h3><p class="soft">%s</p></div></article>'
+                     % (where, html.escape(name), html.escape(line)))
+    return '<section class="season"><h2>the rooms</h2><div class="grid" style="margin-top:20px">%s</div></section>' % ''.join(cards)
 
 
 def season_html(one):
@@ -134,6 +148,7 @@ def run():
             .replace('__LIGHT_GROUND__', light['ground']).replace('__LIGHT_INK__', light['ink'])
             .replace('__DARK_GROUND__', dark['ground']).replace('__DARK_INK__', dark['ink'])
             .replace('__TEXT__', face.name).replace('__LOGO__', logo.name)
+            .replace('__ROOMS__', rooms_html(lady.rows()))
             .replace('__SEASONS__', ''.join(season_html(one) for one in show['season']))
             .replace('__PEOPLE__', ''.join('<div class="person"><b>%s</b><small>%s</small><span class="soft">%s</span></div>'
                                            % (html.escape(one['name']), html.escape(one.get('post', one['kind'])), html.escape(one['line'])) for one in show['player'])))
