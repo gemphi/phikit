@@ -1,6 +1,10 @@
 # The house looks every appkit app wears, the web's as the browser worked them out (script/web-look.mjs).
 # An app names the ones it wears (Phiogy: data/app.tsv `kit.look`); <id> is dark, <id>-light light.
 # look	kind	token	value
+# light.from / light.to are where a light's curve is still mostly there and
+# where it is all but gone. puikit set the second mark to 64% on 30 November
+# ("the kit's lights end at 64% and every child runs against its parent");
+# these rows were generated before that and said 0.7. Corrected by hand.
 # DEPTH IS A SIDE, NOT A STRENGTH. puikit settles this (src/tokens/tokens.scss,
 # the rules around --phi-with / --phi-against): a ground on the page is lit
 # from its left, a ground inside it runs AGAINST that, from the right, and
@@ -29,7 +33,7 @@ spacex	size	shade.strong	1
 spacex	size	shade.rest	0.72
 spacex	size	shade.soft	0.48
 spacex	size	light.from	0.3
-spacex	size	light.to	0.7
+spacex	size	light.to	0.64
 # spacex-light: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0) 62%)
 # spacex-light: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(0, 82, 136, 0.11) 0%, rgba(0, 0, 0, 0) 62%)
 spacex-light	size	window.sweep	1
@@ -51,7 +55,7 @@ spacex-light	size	shade.strong	1
 spacex-light	size	shade.rest	0.72
 spacex-light	size	shade.soft	0.48
 spacex-light	size	light.from	0.3
-spacex-light	size	light.to	0.7
+spacex-light	size	light.to	0.64
 # apple: a tint appkit does not lay yet: radial-gradient(120% 90% at 8% 108%, rgba(94, 92, 230, 0.55) 0%, rgba(0, 0, 0, 0) 58%)
 # apple: a tint appkit does not lay yet: radial-gradient(90% 80% at 96% -6%, rgba(191, 90, 242, 0.34) 0%, rgba(0, 0, 0, 0) 52%)
 # apple: a tint appkit does not lay yet: radial-gradient(70% 60% at 62% 120%, rgba(10, 132, 255, 0.4) 0%, rgba(0, 0, 0, 0) 60%)
@@ -74,7 +78,7 @@ apple	size	shade.strong	1
 apple	size	shade.rest	0.72
 apple	size	shade.soft	0.48
 apple	size	light.from	0.3
-apple	size	light.to	0.7
+apple	size	light.to	0.64
 # apple-light: a tint appkit does not lay yet: radial-gradient(120% 90% at 8% 108%, rgba(94, 92, 230, 0.34) 0%, rgba(0, 0, 0, 0) 58%)
 # apple-light: a tint appkit does not lay yet: radial-gradient(90% 80% at 96% -6%, rgba(255, 159, 10, 0.22) 0%, rgba(0, 0, 0, 0) 52%)
 # apple-light: a tint appkit does not lay yet: radial-gradient(70% 60% at 62% 120%, rgba(48, 176, 199, 0.26) 0%, rgba(0, 0, 0, 0) 60%)
@@ -97,7 +101,7 @@ apple-light	size	shade.strong	1
 apple-light	size	shade.rest	0.72
 apple-light	size	shade.soft	0.48
 apple-light	size	light.from	0.3
-apple-light	size	light.to	0.7
+apple-light	size	light.to	0.64
 # glass: a tint appkit does not lay yet: radial-gradient(70% 70% at 12% 20%, color(srgb 0.160784 0.592157 1 / 0.7) 0%, rgba(0, 0, 0
 # glass: a tint appkit does not lay yet: radial-gradient(60% 70% at 88% 30%, color(srgb 0.52549 0.52549 0.545098 / 0.6) 0%, rgba(0,
 # glass: a tint appkit does not lay yet: radial-gradient(80% 60% at 50% 110%, color(srgb 1 0.623529 0.0392157 / 0.55) 0%, rgba(0, 0
@@ -120,7 +124,7 @@ glass	size	shade.strong	1
 glass	size	shade.rest	0.72
 glass	size	shade.soft	0.48
 glass	size	light.from	0.3
-glass	size	light.to	0.7
+glass	size	light.to	0.64
 # glass-light: a tint appkit does not lay yet: radial-gradient(70% 70% at 12% 20%, color(srgb 0 0.443137 0.890196 / 0.7) 0%, rgba(0, 0, 0
 # glass-light: a tint appkit does not lay yet: radial-gradient(60% 70% at 88% 30%, color(srgb 0.52549 0.52549 0.545098 / 0.6) 0%, rgba(0,
 # glass-light: a tint appkit does not lay yet: radial-gradient(80% 60% at 50% 110%, color(srgb 1 0.623529 0.0392157 / 0.55) 0%, rgba(0, 0
@@ -143,7 +147,7 @@ glass-light	size	shade.strong	1
 glass-light	size	shade.rest	0.72
 glass-light	size	shade.soft	0.48
 glass-light	size	light.from	0.3
-glass-light	size	light.to	0.7
+glass-light	size	light.to	0.64
 # organic: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(198, 113, 57, 0.325) 0%, rgba(0, 0, 0, 0) 62%)
 # organic: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(121, 137, 93, 0.25) 0%, rgba(0, 0, 0, 0) 62%)
 organic	size	window.sweep	1
@@ -165,7 +169,7 @@ organic	size	shade.strong	1
 organic	size	shade.rest	0.72
 organic	size	shade.soft	0.48
 organic	size	light.from	0.3
-organic	size	light.to	0.7
+organic	size	light.to	0.64
 # organic-light: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(182, 104, 53, 0.26) 0%, rgba(0, 0, 0, 0) 62%)
 # organic-light: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(110, 124, 85, 0.2) 0%, rgba(0, 0, 0, 0) 62%)
 organic-light	size	window.sweep	1
@@ -187,7 +191,7 @@ organic-light	size	shade.strong	1
 organic-light	size	shade.rest	0.72
 organic-light	size	shade.soft	0.48
 organic-light	size	light.from	0.3
-organic-light	size	light.to	0.7
+organic-light	size	light.to	0.64
 # muse: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(106, 168, 255, 0.18) 0%, rgba(0, 0, 0, 0) 62%)
 # muse: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(4, 87, 203, 0.137) 0%, rgba(0, 0, 0, 0) 62%)
 muse	size	window.sweep	1
@@ -209,7 +213,7 @@ muse	size	shade.strong	1
 muse	size	shade.rest	0.72
 muse	size	shade.soft	0.48
 muse	size	light.from	0.3
-muse	size	light.to	0.7
+muse	size	light.to	0.64
 # muse-light: a tint appkit does not lay yet: radial-gradient(70% 55% at 0% 0%, rgba(4, 87, 203, 0.14) 0%, rgba(0, 0, 0, 0) 62%)
 # muse-light: a tint appkit does not lay yet: radial-gradient(65% 50% at 100% 100%, rgba(4, 87, 203, 0.11) 0%, rgba(0, 0, 0, 0) 62%)
 muse-light	size	window.sweep	1
@@ -231,7 +235,7 @@ muse-light	size	shade.strong	1
 muse-light	size	shade.rest	0.72
 muse-light	size	shade.soft	0.48
 muse-light	size	light.from	0.3
-muse-light	size	light.to	0.7
+muse-light	size	light.to	0.64
 gradient	size	window.sweep	1
 gradient	color	window.fill	#155f7c
 gradient	color	window.from	#1b789d
@@ -251,7 +255,7 @@ gradient	size	shade.strong	1
 gradient	size	shade.rest	0.72
 gradient	size	shade.soft	0.48
 gradient	size	light.from	0.3
-gradient	size	light.to	0.7
+gradient	size	light.to	0.64
 gradient-light	size	window.sweep	1
 gradient-light	color	window.fill	#93dbf4
 gradient-light	color	window.from	#b6e7f8
@@ -271,7 +275,7 @@ gradient-light	size	shade.strong	1
 gradient-light	size	shade.rest	0.72
 gradient-light	size	shade.soft	0.48
 gradient-light	size	light.from	0.3
-gradient-light	size	light.to	0.7
+gradient-light	size	light.to	0.64
 jingle	size	window.sweep	1
 jingle	color	window.fill	#642671
 jingle	color	window.from	#7d308e
@@ -291,7 +295,7 @@ jingle	size	shade.strong	1
 jingle	size	shade.rest	0.72
 jingle	size	shade.soft	0.48
 jingle	size	light.from	0.3
-jingle	size	light.to	0.7
+jingle	size	light.to	0.64
 jingle-light	size	window.sweep	1
 jingle-light	color	window.fill	#e3a3e8
 jingle-light	color	window.from	#ecc2f0
@@ -311,7 +315,7 @@ jingle-light	size	shade.strong	1
 jingle-light	size	shade.rest	0.72
 jingle-light	size	shade.soft	0.48
 jingle-light	size	light.from	0.3
-jingle-light	size	light.to	0.7
+jingle-light	size	light.to	0.64
 phiogy	size	window.sweep	1
 phiogy	color	window.fill	#104587
 phiogy	color	window.from	#1456a9
@@ -331,7 +335,7 @@ phiogy	size	shade.strong	1
 phiogy	size	shade.rest	0.72
 phiogy	size	shade.soft	0.48
 phiogy	size	light.from	0.3
-phiogy	size	light.to	0.7
+phiogy	size	light.to	0.64
 phiogy-light	size	window.sweep	1
 phiogy-light	color	window.fill	#80b4f3
 phiogy-light	color	window.from	#a3c9f6
@@ -351,4 +355,4 @@ phiogy-light	size	shade.strong	1
 phiogy-light	size	shade.rest	0.72
 phiogy-light	size	shade.soft	0.48
 phiogy-light	size	light.from	0.3
-phiogy-light	size	light.to	0.7
+phiogy-light	size	light.to	0.64
