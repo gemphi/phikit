@@ -38,6 +38,7 @@ use appkit::pui::window::PDeed;
 
 use super::{Desk, GAP, ROW, Tool};
 use crate::data;
+use crate::kept::media::Then;
 
 /// The theme's tokens: how large a face is, and how wide and how high
 /// a picture posted in the room is drawn.
@@ -134,6 +135,13 @@ impl Stream {
             Act::Send => _ = self.say(),
             // The system asks which file; its answer comes as a word.
             Act::Post => self.desk.wish.borrow_mut().push(PDeed::Choose(POST.to_string())),
+            Act::Carried(id, name, video) => {
+                let then = match video {
+                    true => Then::Open,
+                    false => Then::Keep,
+                };
+                self.desk.kept.take(&self.desk.store(), &id, &name, then);
+            }
         }
     }
 
@@ -195,6 +203,14 @@ impl PView for Stream {
     /// A search that was left is forgotten, and the keys are the
     /// writing's again.
     fn tick(&mut self) -> bool {
+        // A video or file the person asked for that was read is handed to the system.
+        self.desk.kept.ready().into_iter().for_each(|(at, then)| {
+            let at = at.to_string_lossy().to_string();
+            self.desk.wish.borrow_mut().push(match then {
+                Then::Open => PDeed::Launch(at),
+                Then::Keep | Then::Show => PDeed::Save(at),
+            });
+        });
         if !self.finding() {
             self.find.store(String::new());
             self.aim.set(false);

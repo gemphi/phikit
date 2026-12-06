@@ -105,7 +105,7 @@ pub fn spoken(one: &Value, key: &PTable) -> Message {
     let icon = |mark: &Value| mark.get(key.get("icon")).and_then(Value::as_str).unwrap_or_default().to_string();
     let mark = list("mark").iter().map(|mark| (icon(mark), count(mark))).collect();
     let pin = one.get(key.get("pin")).and_then(Value::as_bool).unwrap_or(false);
-    Message { id: text("id"), by: text("by"), who: text("by"), day: text("day"), at: text("at"), text: text("text"), image, mark, reply: text("reply"), pin }
+    Message { id: text("id"), by: text("by"), who: text("by"), day: text("day"), at: text("at"), text: text("text"), image, media: Vec::new(), mark, reply: text("reply"), pin }
 }
 
 impl Site {

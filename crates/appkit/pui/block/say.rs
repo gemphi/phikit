@@ -3,7 +3,8 @@
 //! something, what that was, in one line; then their face on a square
 //! ground of its own, who they are, with a mark after it where the app
 //! has one (a pin); the words, broken to fit; the pictures posted with
-//! it, one under the other; what it was marked with, a pill a mark; and
+//! it, one under the other, then the videos and files it carries
+//! (`PCarry`); what it was marked with, a pill a mark; and
 //! its foot: when it was said, on a ground, and room at the right for
 //! what the app puts there (answer it, like it). One that goes on from
 //! the one before has no face or name of its own.
@@ -14,7 +15,7 @@
 use super::super::core::light::label;
 use super::super::core::{PFit, PLight, PPaint, PPoint, PRect};
 use super::super::layout::wrap;
-use super::{DIM, GAP, ICON, INK, LINE, PFace, PPill, PText, RADIUS};
+use super::{DIM, GAP, ICON, INK, LINE, PCarry, PFace, PPill, PText, RADIUS};
 
 /// The theme's tokens: how large the face of who said it is, and how
 /// wide and how high a picture posted with it is at most.
@@ -31,8 +32,10 @@ pub struct PSaid {
     pub face: Option<PRect>,
     /// Who said it, by name, where it stands; none where the face is none.
     pub name: Option<PRect>,
-    /// Its pictures, in order, and its marks, in order.
+    /// Its pictures, in order, what else it carries, in order, and its
+    /// marks, in order.
     pub image: Vec<PRect>,
+    pub carry: Vec<PRect>,
     pub mark: Vec<PRect>,
     /// How far down its own first line is, under what it answers.
     pub head: f32,
@@ -73,6 +76,11 @@ pub trait PSay {
 
     /// The pictures posted with it, by their keys.
     fn image(&self) -> Vec<&str> {
+        Vec::new()
+    }
+
+    /// The videos and files it carries besides its pictures.
+    fn carry(&self) -> Vec<PCarry<'_>> {
         Vec::new()
     }
 
@@ -139,6 +147,12 @@ pub trait PSay {
             top += high + gap / 2.0;
             rect
         }).collect();
+        // Its videos and files, under the pictures.
+        let carry: Vec<PRect> = self.carry().into_iter().map(|one| {
+            let rect = one.draw(paint, PPoint::new(left, top + gap / 4.0), wide);
+            top += rect.size.height + gap / 2.0;
+            rect
+        }).collect();
         // What it was marked with: a pill a mark, lit when the person gave it.
         let mut next = left;
         let mark: Vec<PRect> = self.mark().into_iter().map(|pill| {
@@ -162,6 +176,6 @@ pub trait PSay {
             paint.text(PPoint::new(pill.origin.x + gap / 2.0, pill.center().y - line / 2.0), when, dim);
         }
         let end = foot.origin.y + row + gap / 2.0;
-        PSaid { quote, face: face_at, name, image, mark, head, foot, end }
+        PSaid { quote, face: face_at, name, image, carry, mark, head, foot, end }
     }
 }

@@ -37,7 +37,14 @@ window and a web page meet in the lobby. Left for the window:
   sets roles and rooms' rights; Phiora keeps everyone to them, the window
   too, but the window cannot change them or show why a room is closed.
 - [ ] **Polls and votes, status and Show me as** of other people.
-- [ ] **A picture posted from this disk** stays on it: there is no upload.
+- [x] **Sharing in a room** (2026-12-06): a picture, a video or a file of
+  this disk goes to the room through Phiora (`kept/media.rs`), and what
+  the room's people shared is read back and drawn. Still open: choosing
+  more than one file at a time; a video's poster when Phiogy sends one
+  (the web makes one, the window sends none, so its own videos stand
+  under the play mark on the surface's light); playing a video inside
+  the window (it opens in the system's own program); a file read for a
+  picture that failed once is not asked for again until Phiogy opens.
 
 ## Not in this round
 
@@ -139,9 +146,8 @@ Not built, the nearest first:
 - [ ] in a direct room the other person's profile beside it from the
   start, as the web has it (here who is on the line stands there
   until a face is pressed)
-- [ ] a picture posted from this disk is named by where the file is,
-  so the web, which cannot open a file of a disk, does not show it;
-  Phiora has nowhere to put a file yet
+- [ ] a picture a guest posts from this disk is named by where the file
+  is, so the web does not show it (a member's goes to the room)
 - [ ] a Phiora behind HTTPS: it is asked over plain HTTP
 - [ ] the rooms' and the hosts' files from Phiora: the web reads them
   from the app's own files too, so there is nothing to ask yet

@@ -19,8 +19,11 @@ pub enum Act {
     /// Close the thread open beside the room.
     Close,
     Send,
-    /// Ask for a picture of this disk, to post it.
+    /// Ask for a file of this disk, to share it in the room.
     Post,
+    /// Play a video shared in the room, or keep a copy of a file: its
+    /// id there and its name, and whether it is a video.
+    Carried(String, String, bool),
 }
 
 /// A place to press, as it was drawn last: where, what it does, and

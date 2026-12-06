@@ -62,6 +62,21 @@ pub struct Plate {
     pub message: Vec<Message>,
 }
 
+/// A file a message carries besides its words, as the room keeps it
+/// (`kept/media.rs`): its id there, its kind (`picture`, `video`,
+/// `file`), its name and how big it is; a video's poster (a picture's
+/// id); and the key a picture, or a video's poster, is drawn by once it
+/// was read (empty until then).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Carried {
+    pub id: String,
+    pub kind: String,
+    pub name: String,
+    pub size: u64,
+    pub poster: String,
+    pub shown: String,
+}
+
 /// Something said in a room.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Message {
@@ -75,6 +90,8 @@ pub struct Message {
     pub text: String,
     /// The pictures posted with it, by their keys.
     pub image: Vec<String>,
+    /// The files shared with it in the room: pictures, videos, files.
+    pub media: Vec<Carried>,
     /// What people marked it with: an icon, and how many did.
     pub mark: Vec<(String, u64)>,
     /// The message it answers, by id; nothing for one that answers none.

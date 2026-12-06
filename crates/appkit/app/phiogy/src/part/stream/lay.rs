@@ -124,6 +124,15 @@ impl Stream {
             }
             high += line + gap / 2.0;
         }
+        // Over all that, a line each: what is on its way to the room and
+        // how far it has gone, then why what was not sent was not.
+        let going = self.desk.kept.going().into_iter().map(|(name, part)| (text.fill("stream.sending", "name", &name).replace("{part}", &format!("{:.0}", part * 100.0)), ink));
+        let mut top = origin.y + frame.origin.y - gap / 2.0 - (high - row - gap);
+        for (said, color) in going.chain(self.desk.kept.refused().into_iter().map(|why| (why, dim))) {
+            top -= line;
+            paint.text(PPoint::new(origin.x + frame.origin.x, top), &fit(&said, frame.size.width, paint), color);
+            high += line;
+        }
         high
     }
 

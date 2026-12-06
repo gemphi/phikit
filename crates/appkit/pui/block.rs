@@ -21,6 +21,8 @@
 //!   large. `(lead, title, note)` is one.
 //! * `PSay`: what somebody said: their face, who and when, the words,
 //!   the pictures posted with it, what it was marked with.
+//! * `PCarry`: a file a message carries besides its pictures: a video
+//!   under the play mark, or a card with its name, size and download.
 //! * `PText`: a text cut to fit a width.
 //! * `PCrumb`: the way to something, each step before it with the mark
 //!   of what comes next. Any list of texts is one.
@@ -41,6 +43,7 @@
 mod band;
 mod banner;
 mod card;
+mod carry;
 mod swatch;
 mod crumb;
 mod face;
@@ -55,6 +58,7 @@ pub mod wheel;
 pub use band::{PBand, PTabMove};
 pub use banner::{BANNER, PBanner};
 pub use card::{CARD, FACE, PCard, PDeck};
+pub use carry::PCarry;
 pub use crumb::PCrumb;
 pub use face::PFace;
 pub use menu::{PItem, PMenu, PMenuSpot};
