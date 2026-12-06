@@ -244,3 +244,11 @@ editname	top	middle	title	Your Name	-
 editname	field	middle	field	Your name	-
 editname	space	middle	space	-	-
 editname	foot	middle	button	Save	back
+files	top	start	back	‹	back
+files	top	middle	title	Your files	-
+files	ask	middle	text	Everything you shared in a room, newest first.	-
+files	all	middle	list:file	-	-
+row:file	item	start	mark	{initial}	-
+row:file	item	middle	name	{name}	-
+row:file	item	middle	note	{note}	-
+row:file	item	end	small	Open	{open}

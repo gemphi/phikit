@@ -89,7 +89,7 @@ fn phiora() -> (String, Arc<Mutex<Vec<Asked>>>) {
                 ["GET", "/room/phiogy/lobby/media/p1.png"] => ("200 OK", String::new(), PNG.to_vec()),
                 ["GET", "/room/phiogy/lobby/media/p2.jpg"] => ("302 Found", format!("Location: http://{here}/store/p2?signed=1\r\n"), Vec::new()),
                 ["GET", "/store/p2?signed=1"] => ("200 OK", String::new(), JPG.to_vec()),
-                ["GET", "/room/phiogy/lobby/media/f1.pdf?download"] => ("200 OK", String::new(), PDF.to_vec()),
+                ["GET", "/room/phiogy/lobby/media/f1.pdf?download"] | ["GET", "/room/phiogy/lobby/media/f1.pdf"] => ("200 OK", String::new(), PDF.to_vec()),
                 _ => ("404 Not Found", String::new(), b"{}".to_vec()),
             };
             let head = format!("HTTP/1.1 {status}\r\nSet-Cookie: phi_sid=test; Path=/\r\n{more}Content-Length: {}\r\nConnection: close\r\n\r\n", answer.len());
@@ -195,6 +195,36 @@ fn the_person_s_own_files_are_listed_as_phiora_has_them_and_one_is_opened() {
     }));
     assert_eq!(read[0].1, Then::Open);
     assert_eq!(std::fs::read(&read[0].0).expect("the file read"), PNG);
+}
+
+#[test]
+fn your_files_shows_what_the_person_shared_and_open_reads_one() {
+    let (at, _) = phiora();
+    let look = Rc::new(Phiogy::look(""));
+    let store = PStore::at(&folder("files").to_string_lossy());
+    let app = Phiogy::holding(Rc::clone(&look), site(), Phiogy::board(), Ok(AT.to_string()), None).keeping(Kept::open(Some(store), Some(Phiora::at(&at))));
+    let desk = app.desk();
+    let hand = super::HAND;
+    let mut stage = app.stage();
+    stage.lay(hand, PMode::of_width(hand.width));
+    assert!(stage.deed(&crate::part::Way::step("files")), "the path shows the files");
+    // The list comes off the window's thread: the person's own two, each
+    // with how large it is and where it was shared, and no stand-in.
+    assert!(until(|| {
+        stage.tick();
+        stage.lay(hand, PMode::of_width(hand.width));
+        super::shown(&stage, &look).contains(&"shot.png".to_string())
+    }));
+    let text = super::shown(&stage, &look);
+    assert!(text.contains(&"Your files".to_string()) && text.contains(&"plan v2.pdf".to_string()) && text.contains(&"2.4 MB - lobby".to_string()), "{text:?}");
+    assert!(!text.contains(&"stage-plan.pdf".to_string()), "none of the table's stand-ins: {text:?}");
+    // Open reads the file under the person's session, into their folder.
+    assert!(super::press(&mut stage, &look, "Open"));
+    let read = || [("p1.png", "shot.png"), ("f1.pdf", "plan v2.pdf")].iter().any(|(id, name)| desk.kept.local("phiogy/lobby", id, name).is_file());
+    assert!(until(|| {
+        stage.tick();
+        read()
+    }));
 }
 
 #[test]
