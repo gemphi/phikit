@@ -44,6 +44,10 @@ pub enum PGround {
     Foot,
     /// A row: every block of content keeps a soft ground of its own.
     Row,
+    /// A row on a cover, which runs against the rim itself: lit from its
+    /// start (the user, 7 December 2026: "must be left to right since
+    /// the parent is different").
+    Turned,
     /// The base's two compartments.
     Thin,
     Double,

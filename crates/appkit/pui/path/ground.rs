@@ -57,7 +57,9 @@ fn flute(paint: &mut dyn PPaint, tray: PRect, side: bool) {
 /// parent"). The screen is lit from the left, so the box's rim is lit
 /// from the right, its compartments from the left, a row in them from
 /// the right, and what stands in a row (an option, an icon) from the
-/// left again.
+/// left again. On a cover there is no compartment between the rim and a
+/// row, so a row there is lit from the left (`Turned`) and what stands
+/// in it from the right.
 pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, filled: bool) {
     let (round, inner, line) = (paint.size(ROUND), paint.size(INNER), paint.size(LINE));
     match (kind, filled) {
@@ -78,7 +80,7 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
         }
         (PGround::Ridge, _) => label(paint, rect, rect.size.width.min(rect.size.height) / 2.0, PLight::Strong, false, ""),
         // A block's ground has less of a corner at its bottom left.
-        (PGround::Row | PGround::Item | PGround::Card | PGround::Here | PGround::Within, _) => {
+        (PGround::Row | PGround::Turned | PGround::Item | PGround::Card | PGround::Here | PGround::Within, _) => {
             let less = paint.theme().size(LESS).unwrap_or(1.0);
             paint.corner([1.0, 1.0, 1.0, less]);
             match (kind, filled) {
@@ -88,7 +90,7 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
                 }
                 (PGround::Here, false) => label(paint, rect, line, PLight::Strong, true, ""),
                 // An option runs against the question's ground it stands in.
-                (PGround::Within, false) => label(paint, rect, line, PLight::Rest, false, ""),
+                (PGround::Within | PGround::Turned, false) => label(paint, rect, line, PLight::Rest, false, ""),
                 (_, false) => label(paint, rect, line, PLight::Rest, true, ""),
             }
             paint.corner([1.0; 4]);

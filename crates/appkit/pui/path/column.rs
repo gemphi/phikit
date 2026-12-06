@@ -65,6 +65,16 @@ impl PLayer<'_> {
             let under = self.unit(self.screen, None, foot.size.width - gap * 2.0, pad, &|name| name.starts_with(FOOT));
             let high = tall(&under, gap).min(foot.size.height - gap * 2.0).max(0.0);
             self.stand(under, PRect::new(foot.origin.x + gap, foot.center().y - high / 2.0, foot.size.width - gap * 2.0, high), 0.0, &mut laid);
+            // Every ground on the lid runs against the rim: a step in is
+            // a turn, so each takes the side the other has in the base.
+            laid.ground.iter_mut().for_each(|(kind, _)| {
+                *kind = match *kind {
+                    PGround::Row | PGround::Item | PGround::Card => PGround::Turned,
+                    PGround::Within => PGround::Row,
+                    other => other,
+                }
+            });
+            laid.piece.iter_mut().for_each(|piece| piece.end = !piece.end);
             laid.fix();
             return PLaid { clip: tray, ..laid };
         }

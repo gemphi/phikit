@@ -49,15 +49,17 @@ fn a_table_is_read_as_screens_rows_and_flows() {
 fn a_cover_is_the_box_shut_and_any_other_screen_the_box_open() {
     let shut = laid("welcome", PMode::Mobile, PHONE);
     // The box's own grounds, without the block every row keeps.
-    let kinds = |laid: &crate::pui::path::PLaid| laid.ground.iter().map(|(kind, _)| *kind).filter(|kind| *kind != PGround::Row).collect::<Vec<_>>();
+    let kinds = |laid: &crate::pui::path::PLaid| laid.ground.iter().map(|(kind, _)| *kind).filter(|kind| ![PGround::Row, PGround::Turned].contains(kind)).collect::<Vec<_>>();
     let of = |laid: &crate::pui::path::PLaid, kind: PGround| laid.ground.iter().find(|(known, _)| *known == kind).expect("that ground").1;
     assert_eq!(kinds(&shut), [PGround::Tray, PGround::Panel, PGround::Foot], "one panel in the rim, and its foot");
     let (panel, foot, button) = (of(&shut, PGround::Panel), of(&shut, PGround::Foot), shut.piece.iter().find(|piece| piece.kind == PKind::Button).expect("its button"));
     assert!((panel.size.height - foot.size.height * 2.0).abs() < 1.0, "the panel is twice the foot, not a half");
     assert!(foot.contains(button.rect.center()), "the foot holds what is pressed");
-    assert_eq!(shut.ground.iter().filter(|(kind, _)| *kind == PGround::Row).count(), 2, "every row keeps a ground of its own");
+    assert_eq!(shut.ground.iter().filter(|(kind, _)| *kind == PGround::Turned).count(), 2, "every row keeps a ground of its own, lit against the rim it shows on");
+    assert!(shut.piece.iter().all(|piece| piece.end), "and what stands in such a row runs against the row");
     let open = laid("signin", PMode::Mobile, PHONE);
     assert_eq!(kinds(&open), [PGround::Tray, PGround::Thin, PGround::Ridge, PGround::Double]);
+    assert!(open.ground.iter().all(|(kind, _)| *kind != PGround::Turned), "in a compartment a row is lit from its end, against the compartment");
     let (thin, double) = (of(&open, PGround::Thin), of(&open, PGround::Double));
     let back = open.piece.iter().find(|piece| piece.kind == PKind::Back).expect("the way back");
     assert!(thin.contains(back.rect.center()), "the top row is in the thin compartment");
