@@ -56,7 +56,7 @@ phone.prefer	color shade.light #3b73f7;color window.fill #0f1e46;size shade.shar
 # The house looks Phiogy wears, from appkit's own table every app shares
 # (appkit asset/look.tsv, the web's as the browser works them out):
 # never copied here by hand.
-kit.look	muse jingle
+kit.look	spacex apple glass organic muse gradient jingle phiogy
 # The setting of the system that holds a password for `phiogy
 # --signin`, so none is ever a word of a command line.
 secret	PHIOGY_SECRET
