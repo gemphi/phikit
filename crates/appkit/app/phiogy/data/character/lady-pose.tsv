@@ -1,0 +1,158 @@
+# ACRO LADY's own poses, measured from the client's stills of 6 December 2026 (the saloon
+# dance frame and the designer's painted look sheets), written as act.tsv writes a move
+# (script/character/act.py strikes them; vogue.tsv's notes say what each row kind does): all
+# ways in her own space as she stands at rest, +x her left, -y before her, +z up. Each move
+# was measured joint by joint on a grid (mark.py's machinery over a mark table of these
+# stills) and mended toward the marks; its proof - the still and our figure side by side
+# under one grid - is beside the stills in the work folder's acro-lady/pose.
+#
+# The stills: the client's attachments of 6 December 2026. They were briefed as
+# acro-lady/reference/acro-lady-ref-18..29, but the files on disk under those names hold
+# other material (phone-roll frames, a clock, a flower), so the six stills measured here are
+# filed beside their proofs instead, as acro-lady/pose/<move>-still.*; the intended ref
+# numbers are named on each move.
+#
+# chatty-bird is measured from acro-lady-ref-31 (the sculptor's chatty-statue, pulled from
+# the client's Drive on 6 December 2026); ref-30 is the same piece's bust detail. The
+# statue's legs are under its skirt, so her head, trunk and arms are measured and her
+# stance is written from the brief (weight easy on one hip).
+#
+# low: none - every move here is stood with her hips within guard.tsv's hips rule (-0.060).
+# As with vogue.tsv's measured poses, the fit by place lowers her hips far below that (her
+# legs are longer than the pictured figures'): every move's hips were raised again to the
+# rule's edge, her knees all but straight, and the proofs were retaken held so; the
+# distances reported in the shared notes are of the raised moves.
+#
+# saloon-kick: the saloon dance frame (briefed as ref-18; a low video still) - one leg
+# kicked forward, arms out to her sides, her head turned. Her feet and her standing knee are
+# hidden or below the frame: those marks were extrapolated from the shins and her height,
+# so her legs follow the frame's direction, not a read joint.
+lean	saloon-kick	0.034	0.027	-0.055	-3.2	-1.4	-0.1
+turn	saloon-kick	head	18.7	6.7	32.0
+turn	saloon-kick	hand_fk.L	2.5	-18.8	11.7
+turn	saloon-kick	hand_fk.R	-0.7	1.1	-0.1
+aim	saloon-kick	upper_arm_fk.R	-0.71	0.21	-0.67
+aim	saloon-kick	forearm_fk.R	-0.73	0.05	-0.68
+aim	saloon-kick	upper_arm_fk.L	0.63	-0.27	-0.73
+aim	saloon-kick	forearm_fk.L	0.53	-0.42	-0.74
+step	saloon-kick	R	-0.001	-0.281	0.150	25	0	0
+step	saloon-kick	L	-0.009	0.031	0.000	0	0	0
+knee	saloon-kick	R	0.407	0.253	-0.205
+knee	saloon-kick	L	0.232	0.157	-0.060
+grip	saloon-kick	L	0.7
+hold	saloon-kick	none
+touch	saloon-kick	L
+#
+# sailor-walk: the sailor look sheet (briefed with refs 19-20) - a crossing walk, her right
+# hand raised to her collar, her left arm hanging, her head turned to her left.
+lean	sailor-walk	0.001	-0.019	-0.050	-2.9	-1.0	0.1
+turn	sailor-walk	head	21.2	4.3	-31.0
+turn	sailor-walk	hand_fk.L	-0.9	-0.7	0.4
+turn	sailor-walk	hand_fk.R	-12.5	-13.3	0.9
+aim	sailor-walk	upper_arm_fk.R	-0.64	-0.13	-0.76
+aim	sailor-walk	forearm_fk.R	-0.49	-0.66	0.57
+aim	sailor-walk	upper_arm_fk.L	0.37	0.15	-0.92
+aim	sailor-walk	forearm_fk.L	-0.27	-0.32	-0.91
+step	sailor-walk	R	-0.057	-0.069	0.000	0	0	0
+step	sailor-walk	L	0.077	0.089	0.030	15	0	0
+knee	sailor-walk	R	-0.460	0.524	-0.344
+knee	sailor-walk	L	-0.616	0.666	-0.171
+hold	sailor-walk	none
+touch	sailor-walk	R
+#
+# cowboy-stand: the cowboy look sheet (briefed with refs 19, 21) - her weight on her left
+# leg, the right crossed before it, her left hand on her hip, her right hand raised holding
+# nothing (the sheet's cigarette holder is not modelled), her face to the house.
+lean	cowboy-stand	-0.021	0.003	-0.050	-1.7	-1.6	0.1
+turn	cowboy-stand	head	12.2	0.2	-50.3
+turn	cowboy-stand	hand_fk.L	2.0	3.0	-7.0
+turn	cowboy-stand	hand_fk.R	-1.3	-3.9	-3.9
+aim	cowboy-stand	upper_arm_fk.R	-0.72	-0.15	-0.68
+aim	cowboy-stand	forearm_fk.R	-0.77	-0.37	0.51
+aim	cowboy-stand	upper_arm_fk.L	0.50	0.16	-0.85
+aim	cowboy-stand	forearm_fk.L	-0.73	-0.47	-0.50
+step	cowboy-stand	R	-0.009	-0.075	0.000	0	0	-10
+step	cowboy-stand	L	0.009	0.045	0.000	0	0	5
+knee	cowboy-stand	R	-0.416	0.507	0.165
+knee	cowboy-stand	L	-0.562	0.651	0.045
+grip	cowboy-stand	R	0.5
+hold	cowboy-stand	none
+touch	cowboy-stand	L
+#
+# bead-stand: the silver bead set, front (briefed with refs 22-27; the client's "front
+# arms-down" view) - her arms out-down by her thighs, her hands open, her left leg swung
+# up across to her left, stood on her right leg.
+# The fit (`air`) sank her standing foot 0.165 under the ground: that step is stood back
+# on it and the painted gap carried to the swung foot instead.
+lean	bead-stand	-0.115	-0.014	-0.055	-2.0	1.8	-0.1
+turn	bead-stand	head	10.2	-14.4	17.5
+turn	bead-stand	hand_fk.L	-0.0	-3.7	0.4
+turn	bead-stand	hand_fk.R	-0.8	4.5	-1.6
+aim	bead-stand	upper_arm_fk.R	-0.60	-0.26	-0.76
+aim	bead-stand	forearm_fk.R	-0.66	-0.28	-0.70
+aim	bead-stand	upper_arm_fk.L	0.61	0.18	-0.77
+aim	bead-stand	forearm_fk.L	0.75	-0.26	-0.61
+step	bead-stand	L	0.291	-0.039	0.530	20	0	15
+step	bead-stand	R	-0.041	-0.011	0.000	0	0	0
+knee	bead-stand	R	0.459	0.109	0.600
+knee	bead-stand	L	-0.439	0.025	1.030
+hold	bead-stand	none
+#
+# bead-glance: the silver bead set from behind (briefed with refs 22-27) - her back to the
+# house, looking out over her left shoulder, her right hand on her hip (the ring hand, as
+# bead-stand shows it), her left arm hanging free, her right heel raised mid-step.
+# Her glance is the painting's own cheat - the face shown whole from behind (the head
+# control turned far past a real neck, as the picture has it; the rig allows it and the
+# render reads as the pin-up does).
+lean	bead-glance	0.012	0.026	-0.055	-2.1	2.5	0.1
+turn	bead-glance	head	15.9	-8.7	-159.9
+turn	bead-glance	hand_fk.L	2.2	-3.3	2.4
+turn	bead-glance	hand_fk.R	2.5	-5.7	5.1
+aim	bead-glance	upper_arm_fk.L	0.45	-0.06	-0.89
+aim	bead-glance	forearm_fk.L	0.68	-0.22	-0.70
+aim	bead-glance	upper_arm_fk.R	-0.69	0.20	-0.69
+aim	bead-glance	forearm_fk.R	0.66	-0.39	-0.64
+step	bead-glance	L	0.000	-0.047	0.000	0	0	0
+step	bead-glance	R	-0.000	0.087	0.040	20	0	0
+knee	bead-glance	R	0.615	0.537	0.009
+knee	bead-glance	L	0.501	0.465	-0.267
+hold	bead-glance	none
+touch	bead-glance	R
+#
+# bead-dance: the silver bead set, dancing (briefed with refs 22-27) - stood on her left
+# leg, her right leg swung up bent across it, both arms raised bent at the elbows, her
+# hands open by her head.
+# The fit (`air`) sank her standing foot 0.083 under the ground: that step is stood back
+# on it and the painted gap carried to the raised foot instead.
+lean	bead-dance	0.051	-0.039	-0.055	-2.5	0.9	0.0
+turn	bead-dance	head	18.6	-9.0	-34.5
+turn	bead-dance	hand_fk.L	-4.2	-6.6	6.5
+turn	bead-dance	hand_fk.R	-3.2	4.7	4.5
+aim	bead-dance	upper_arm_fk.R	-0.86	-0.36	-0.35
+aim	bead-dance	forearm_fk.R	-0.70	-0.46	0.54
+aim	bead-dance	upper_arm_fk.L	0.69	0.31	-0.66
+aim	bead-dance	forearm_fk.L	-0.26	-0.68	0.69
+step	bead-dance	R	-0.074	-0.179	0.416	30	0	-10
+step	bead-dance	L	-0.006	-0.001	0.000	0	0	0
+knee	bead-dance	R	-0.496	0.218	-1.166
+knee	bead-dance	L	-0.383	0.236	0.267
+hold	bead-dance	none
+#
+# chatty-bird: Chatty-Whims holding the bird (ref-31, the statue) - her right elbow low,
+# the forearm raised so the bird perches on her fist at the height of her face, her head
+# turned a little toward it; her left hand down at her hip (the statue's roses are not
+# modelled); her weight easy on her left hip, the right foot set a little out.
+lean	chatty-bird	0.013	-0.061	-0.055	-1.0	5.1	-0.5
+turn	chatty-bird	head	39.4	-16.3	-22.2
+turn	chatty-bird	hand_fk.R	6.7	-5.7	-2.5
+aim	chatty-bird	upper_arm_fk.R	-0.76	0.19	-0.62
+aim	chatty-bird	forearm_fk.R	-0.56	-0.60	0.56
+aim	chatty-bird	upper_arm_fk.L	0.40	-0.11	-0.91
+aim	chatty-bird	forearm_fk.L	-0.13	-0.95	-0.29
+step	chatty-bird	L	-0.064	-0.005	0.000	0	0	0
+step	chatty-bird	R	0.049	-0.005	0.000	0	0	-8
+knee	chatty-bird	R	0.195	0.040	0.030
+knee	chatty-bird	L	-0.014	0.018	0.174
+grip	chatty-bird	R	0.9
+hold	chatty-bird	none
+touch	chatty-bird	L
