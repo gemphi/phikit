@@ -3,7 +3,7 @@
 # window, the host shown in the bar's menu, the space a room is shown
 # in, whether the spaces are shown as tabs over the body, the person's
 # own folder for Phiogy and the file there what they chose is kept in.
-name	Phiogy
+name	phiogy
 key	phiogy
 front	room
 side	guide

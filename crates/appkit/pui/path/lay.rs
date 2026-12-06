@@ -10,7 +10,7 @@
 use super::guide::PGuide;
 use super::part::{GAP, PKind, PPiece};
 use super::row::{self, PItem, PShape};
-use super::table::{CARD, EACH, FOOT, FOR, LIST, NONE, PLine, PRecord, PScreens, SPACE, TOP};
+use super::table::{CARD, EACH, FOOT, FOR, LIST, NAV, NONE, PLine, PRecord, PScreens, SPACE, TOP};
 use crate::pui::core::{PMode, PPaint, PPoint, PRect};
 
 /// The theme's tokens: how wide the phone's column is, how far the box
@@ -163,6 +163,11 @@ impl PLayer<'_> {
                 out.push(PUnit { grow: true, ..PUnit::of(0.0, Vec::new(), None) });
                 continue;
             }
+            // The main places: a kind's records side by side (`list.rs`).
+            if let Some(kind) = part.iter().find_map(|line| line.part.strip_prefix(NAV)) {
+                out.push(self.places(kind, wide));
+                continue;
+            }
             // A list: its record's row once a record. Alone in its row,
             // each is a line on a ground of its own; with other parts in
             // the row (a question over its options) the row is one region
@@ -173,7 +178,8 @@ impl PLayer<'_> {
                     true => wide,
                     false => wide - pad.x * 2.0,
                 };
-                let line: Vec<PUnit> = self.record(kind).iter().flat_map(|one| self.unit(&format!("{EACH}{kind}"), Some(one), across, PPoint::new(gap, gap * 0.8), &|_| true)).collect();
+                // A record drawn in several rows is one region of its own.
+                let line: Vec<PUnit> = self.record(kind).iter().map(|one| self.unit(&format!("{EACH}{kind}"), Some(one), across, PPoint::new(gap, gap * 0.8), &|_| true)).map(|rows| self.region(rows)).collect();
                 match over.is_empty() {
                     true => out.extend(line.into_iter().map(|unit| PUnit { ground: Some(PGround::Item), ..unit })),
                     false => out.push(self.group(&over, line, wide, pad)),
@@ -287,9 +293,18 @@ impl PLayer<'_> {
         }
         let double = PRect::new(inner.origin.x, top, inner.size.width, (inner.origin.y + inner.size.height - top).max(0.0));
         laid.ground.push((PGround::Double, double));
+        // Between the header and the foot the screen scrolls; the foot
+        // rows stay at the foot.
+        let whole = double.inset(gap);
+        let foot = self.unit(self.screen, None, whole.size.width, pad, &|name| name.starts_with(FOOT));
+        let low = match foot.is_empty() {
+            true => 0.0,
+            false => tall(&foot, gap) + gap,
+        };
+        self.stand(foot, PRect::new(whole.origin.x, whole.origin.y + whole.size.height - (low - gap).max(0.0), whole.size.width, (low - gap).max(0.0)), 0.0, &mut laid);
         laid.fix();
-        let room = double.inset(gap);
-        let body = self.unit(self.screen, None, room.size.width, pad, &|name| name != TOP);
+        let room = PRect::new(whole.origin.x, whole.origin.y, whole.size.width, (whole.size.height - low).max(0.0));
+        let body = self.unit(self.screen, None, room.size.width, pad, &|name| name != TOP && !name.starts_with(FOOT));
         let high = self.stand(body, room, lift, &mut laid);
         PLaid { clip: room, more: (high - room.size.height).max(0.0), ..laid }
     }

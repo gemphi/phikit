@@ -16,6 +16,11 @@ pub const RADIO: &str = "path.radio";
 pub const SMALL: &str = "path.small";
 pub const SHOT: &str = "path.shot";
 pub const QR: &str = "path.qr";
+/// How high one of the main places at the foot is, how high a reel is,
+/// and how high a picture's block is for its width.
+pub const NAV: &str = "path.nav";
+pub const REEL: &str = "path.reel";
+pub const MEDIA: &str = "path.media";
 pub const LINE: &str = "text.line";
 pub const HEAD: &str = "head.line";
 
@@ -39,6 +44,16 @@ pub enum PKind {
     Qr,
     Name,
     Radio,
+    /// Where a picture shows, and where a reel plays: a ground, never a
+    /// fill.
+    Media,
+    Reel,
+    /// A person's own words: read from the start, on as many lines as
+    /// they take.
+    Say,
+    /// One of the main places at the foot: the one a person is in is
+    /// filled.
+    Nav,
 }
 
 impl PKind {
@@ -62,6 +77,9 @@ impl PKind {
             "qr" => PKind::Qr,
             "name" => PKind::Name,
             "radio" => PKind::Radio,
+            "media" => PKind::Media,
+            "reel" => PKind::Reel,
+            "say" => PKind::Say,
             _ => return None,
         })
     }
@@ -73,12 +91,12 @@ impl PKind {
 
     /// Whether it takes all the width it is given: a button, a field.
     pub fn wide(self) -> bool {
-        matches!(self, PKind::Button | PKind::Field)
+        matches!(self, PKind::Button | PKind::Field | PKind::Media | PKind::Reel | PKind::Say)
     }
 
     /// Whether it is words that run on to another line where one is full.
     pub fn runs(self) -> bool {
-        matches!(self, PKind::Heading | PKind::Text | PKind::Note)
+        matches!(self, PKind::Heading | PKind::Text | PKind::Note | PKind::Say)
     }
 }
 
@@ -155,6 +173,10 @@ pub fn size(paint: &dyn PPaint, kind: PKind, text: &str, most: f32) -> (PSize, V
         PKind::Qr => square(QR),
         PKind::Button => PSize { width: most, height: paint.size(BUTTON) },
         PKind::Field => PSize { width: most, height: paint.size(FIELD) },
+        PKind::Media => PSize { width: most, height: most * paint.size(MEDIA) },
+        PKind::Reel => PSize { width: most, height: paint.size(REEL) },
+        PKind::Say => PSize { width: most, height: text_high },
+        PKind::Nav => PSize { width: most, height: paint.size(NAV) },
         PKind::Small => PSize { width: text_wide + paint.size(SMALL), height: paint.size(SMALL) },
         PKind::Quiet => PSize { width: text_wide + gap * 2.0, height: text_high + gap * 1.5 },
         PKind::Radio => PSize { width: paint.size(RADIO) + gap + text_wide, height: paint.size(RADIO).max(text_high) },

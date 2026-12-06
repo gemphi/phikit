@@ -4,9 +4,10 @@
 //! is a ground inside it, lit from the other side of the region's light.
 //! Same row, same region; a list alone in its row is lines of its own.
 
-use super::lay::{PGround, PLayer, PUnit};
-use super::part::GAP;
+use super::lay::{PGround, PLayer, PUnit, tall};
+use super::part::{GAP, NAV, PKind, PPiece};
 use super::row::{self, PItem, PShape};
+use super::table::PThird;
 use crate::pui::core::{PPoint, PRect};
 
 impl PLayer<'_> {
@@ -26,5 +27,39 @@ impl PLayer<'_> {
             top += one.high + gap / 2.0;
         }
         PUnit { inner, ..PUnit::of(top - gap / 2.0 + pad.y, piece, Some(PGround::Row)) }
+    }
+
+    /// A record's rows as one region: one row is itself, on the ground
+    /// of a list's line; several stand one under another on one ground,
+    /// none on a ground of its own (a post: who, the picture, the words,
+    /// what to do).
+    pub(super) fn region(&self, rows: Vec<PUnit>) -> PUnit {
+        let gap = self.paint.size(GAP);
+        let high = tall(&rows, gap / 2.0);
+        let mut piece = Vec::new();
+        let mut top = 0.0;
+        for one in rows {
+            piece.extend(one.piece.into_iter().map(|piece| piece.moved(PPoint::new(0.0, top))));
+            top += one.high + gap / 2.0;
+        }
+        PUnit::of(high, piece, Some(PGround::Item))
+    }
+
+    /// The main places: a kind's records side by side, each as wide as
+    /// the others, the one whose screen is shown the one a person is in.
+    pub(super) fn places(&self, kind: &str, wide: f32) -> PUnit {
+        let (gap, high, all) = (self.paint.size(GAP) / 2.0, self.paint.size(NAV), self.record(kind));
+        let each = ((wide - gap * all.len().saturating_sub(1) as f32) / all.len().max(1) as f32).max(0.0);
+        let piece = all.iter().enumerate().map(|(index, one)| PPiece {
+            kind: PKind::Nav,
+            rect: PRect::new(index as f32 * (each + gap), 0.0, each, high),
+            line: vec![one.name.clone()],
+            go: one.go.clone(),
+            key: one.name.clone(),
+            side: PThird::Middle,
+            on: one.go == self.base(),
+            faint: false,
+        });
+        PUnit::of(high, piece.collect(), None)
     }
 }

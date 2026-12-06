@@ -96,7 +96,7 @@ fact.count	{count}
 fact.look	Look
 fact.keep	Kept in
 fact.nowhere	nowhere: this window keeps nothing
-fact.version	Phiogy
+fact.version	phiogy
 # Where the hosts and rooms were read from: Phiora, the app's own
 # files, or the files because Phiora did not answer ({at} is where it
 # was asked).
@@ -492,7 +492,7 @@ library.import	Import
 library.none	Nothing here yet
 tree.volume	Volumes
 tree.system	System
-tree.own	Phiogy
+tree.own	phiogy
 tree.folder	Folders
 tree.collection	Collections
 tree.club	Clubs
@@ -696,8 +696,8 @@ work.say.4.1	This machine's Documents, Downloads and Videos sync to your team's 
 work.error.code	Enter the invitation code first.
 work.error.reach	The server could not be reached.
 # The sign-in page.
-signin.title	Sign in to Phiogy
-signin.why	Phiogy is for the team. Give your email and we mail you a code - the first one makes your account.
+signin.title	Sign in to phiogy
+signin.why	phiogy is for the team. Give your email and we mail you a code - the first one makes your account.
 signin.name	Your name (to make an account)
 signin.make	Make an account
 signin.test	Test members
@@ -711,7 +711,7 @@ signin.again	Send another
 signin.paste	Paste
 signin.password	Or with a password
 # Phiogy closed by itself last time (part/crash.rs).
-crash.title	Phiogy closed by itself last time
+crash.title	phiogy closed by itself last time
 crash.say.1	A report went to Phiegg so it can be fixed: what broke, where, and the last steps before it.
 crash.never	Never what you typed, never a password.
 crash.sent	What was sent
@@ -721,7 +721,7 @@ crash.fact.version	Version
 crash.fact.steps	Steps before it
 crash.carry	Carry on
 standing.title	You're on the list
-standing.asked.1	Due to an unprecedented number of interested people, Phiogy is by invitation. We're more than flattered by your interest - your request is in.
+standing.asked.1	Due to an unprecedented number of interested people, phiogy is by invitation. We're more than flattered by your interest - your request is in.
 standing.asked.2	We approve requests by hand, and a draw invites more every day. Your invitation comes by email, with a code.
 standing.invited.1	You're invited. Type the code from your invitation email - it works for four days.
 standing.refused.1	Your request is on the list. We'll write when a place opens.

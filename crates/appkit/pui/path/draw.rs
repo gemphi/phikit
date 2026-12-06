@@ -20,6 +20,11 @@ pub const LINK: &str = "path.link";
 pub const FILL: &str = "path.fill";
 pub const INK: &str = "text.ink";
 pub const DIM: &str = "text.dim";
+/// What the box itself stands on under its light: the window's own
+/// ground, so its light reads against the ground and not against the
+/// screen's light; and the faint shade a compartment is set in with.
+pub const BASE: &str = "window.fill";
+pub const SET: &str = "path.part";
 /// How round the box, what is set into it, a row and a field are; how
 /// far apart the flutes of its short walls stand; how much of a part
 /// shows that is shaded out; and how large an icon is.
@@ -58,18 +63,31 @@ fn flute(paint: &mut dyn PPaint, tray: PRect, side: bool) {
 }
 
 /// One ground of the box. `filled` has a row's ground one soft fill.
+///
+/// A child's ground always runs opposite its parent's (the user, 6
+/// December 2026: "the child should always be opposing the bg of the
+/// parent"). The screen is lit from the left, so the box's rim is lit
+/// from the right, its compartments from the left, a row in them from
+/// the right, and what stands in a row (an option, an icon) from the
+/// left again.
 pub fn ground(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, filled: bool) {
     let (round, inner, line) = (paint.size(ROUND), paint.size(INNER), paint.size(LINE));
     match (kind, filled) {
         (PGround::Tray, _) => {
-            label(paint, rect, round, PLight::Rest, false, "");
+            let base = paint.color(BASE);
+            paint.round(rect, round, base);
+            label(paint, rect, round, PLight::Rest, true, "");
             flute(paint, rect, side);
         }
         // The lid's two grounds face each other, light only: the panel's
         // from its foot up, the foot's from its top down.
         (PGround::Panel, _) => lit(paint, rect, inner, UP),
         (PGround::Foot, _) => lit(paint, rect, inner, DOWN),
-        (PGround::Thin | PGround::Double, _) => label(paint, rect, inner, PLight::Soft, true, ""),
+        (PGround::Thin | PGround::Double, _) => {
+            let set = paint.color(SET);
+            paint.round(rect, inner, set);
+            label(paint, rect, inner, PLight::Soft, false, "");
+        }
         (PGround::Ridge, _) => label(paint, rect, rect.size.width.min(rect.size.height) / 2.0, PLight::Strong, false, ""),
         (PGround::Row | PGround::Item | PGround::Card | PGround::Here | PGround::Within, true) => {
             let fill = paint.color(FILL);
@@ -143,21 +161,50 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             centred(paint, piece, link);
         }
         PKind::Quiet => centred(paint, piece, link),
+        // One of the main places: on a ground of its own, the one a
+        // person is in filled.
+        PKind::Nav => {
+            match piece.on {
+                true => paint.round(rect, half, blue),
+                false => label(paint, rect, half, PLight::Strong, false, ""),
+            }
+            let word = match piece.on {
+                true => on_blue,
+                false => link,
+            };
+            centred(paint, piece, word);
+        }
+        // Where a picture or a reel shows: a ground, never a fill.
+        PKind::Media | PKind::Reel => {
+            let round = paint.size(LINE);
+            label(paint, rect, round, PLight::Strong, false, "");
+            centred(paint, piece, dim);
+        }
+        PKind::Say => words(paint, &PPiece { side: PThird::Start, ..piece.clone() }, rect, ink),
+        // An icon is never on a solid fill (the user, 6 December 2026):
+        // the way back, a picture, a photo and a step's number each sit
+        // on a soft ground lit from the side. Only the step a person is
+        // at has its number filled blue.
         PKind::Back => {
             let icon = paint.size(ICON);
-            paint.round(rect, half, soft);
+            label(paint, rect, half, PLight::Strong, false, "");
             paint.icon(BACK, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), link);
         }
         PKind::Picture | PKind::Photo => {
-            let (ground, word) = match piece.on {
-                true => (blue, on_blue),
-                false => (shaded(paint, soft, piece.faint), shaded(paint, link, piece.faint)),
+            let word = match piece.on {
+                true => on_blue,
+                false => shaded(paint, link, piece.faint),
             };
-            paint.round(rect, half, ground);
+            match (piece.on, piece.faint) {
+                (true, _) => paint.round(rect, half, blue),
+                (false, true) => label(paint, rect, half, PLight::Soft, false, ""),
+                (false, false) => label(paint, rect, half, PLight::Strong, false, ""),
+            }
             let icon = paint.size(ICON).min(rect.size.width * 0.6);
-            match piece.key.is_empty() || piece.kind == PKind::Photo {
-                true => centred(paint, piece, word),
-                false => paint.icon(&piece.key, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), word),
+            // Its letter, or where it has no words the icon its key names.
+            match piece.line.is_empty() && !piece.key.is_empty() {
+                true => paint.icon(&piece.key, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), word),
+                false => centred(paint, piece, word),
             }
         }
         PKind::Radio => {

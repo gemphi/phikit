@@ -8,7 +8,7 @@
 
 use super::lay::{PGround, PLaid, PLayer, RIDGE, RIM, tall};
 use super::part::{GAP, PICTURE, PKind, PPiece, ROW, high, wide};
-use super::table::{FOOT, LOGO, PThird, TOP};
+use super::table::{FOOT, PThird, TOP};
 use crate::pui::core::{PPoint, PRect};
 
 /// The theme's tokens: how wide and how high the box is at the most, and
@@ -28,18 +28,19 @@ impl PLayer<'_> {
         PPiece { kind, rect, line: vec![text.to_string()], go: String::new(), key: String::new(), side: PThird::Start, on, faint }
     }
 
-    /// The flow's list in a room: the brand, what the flow is called,
-    /// then every step with its number, the one a person is at on a
-    /// ground of its own, the ones done ticked, the ones to come shaded.
+    /// The flow's list in a room: what the flow is called, in a block of
+    /// its own and with no logo over it, then every step with its number,
+    /// the one a person is at on a ground of its own, the ones done
+    /// ticked, the ones to come shaded.
     fn listed(&self, flow: &str, room: PRect, laid: &mut PLaid) {
         let (gap, dot, row) = (self.paint.size(GAP), self.paint.size(PICTURE) * 0.8, self.paint.size(ROW));
-        let brand = self.table.part(self.table.name().first().copied().unwrap_or_default()).find(|line| line.part == LOGO).map(|line| line.value.clone());
         let called = self.record(FLOW).into_iter().find(|record| record.go == flow).map(|record| record.name);
         let mut top = room.origin.y;
-        for (kind, text) in [(PKind::Logo, brand), (PKind::Title, called)].into_iter().filter_map(|(kind, text)| Some((kind, text?))) {
-            let piece = self.words(kind, &text, PPoint::new(room.origin.x + gap / 2.0, top), false, false);
-            top += piece.rect.size.height + gap;
-            laid.piece.push(piece);
+        if let Some(text) = called {
+            let block = PRect::new(room.origin.x, top, room.size.width, row + gap / 2.0);
+            laid.ground.push((PGround::Row, block));
+            laid.piece.push(self.words(PKind::Title, &text, PPoint::new(block.origin.x + gap, block.center().y - high(self.paint, PKind::Title) / 2.0), false, false));
+            top += block.size.height + gap;
         }
         let at = self.table.at(flow, self.screen).0;
         for (index, step) in self.record(flow).iter().enumerate() {
@@ -51,7 +52,10 @@ impl PLayer<'_> {
                 true => DONE.to_string(),
                 false => String::new(),
             };
-            laid.piece.push(PPiece { kind: PKind::Picture, rect: mark, line: vec![(index + 1).to_string()], go: String::new(), key, side: PThird::Middle, on: here, faint: !here && !done });
+            // A step done shows its tick, with no number: a picture with no
+            // words is the icon its key names.
+            let number = Some((index + 1).to_string()).filter(|_| !done).into_iter().collect();
+            laid.piece.push(PPiece { kind: PKind::Picture, rect: mark, line: number, go: String::new(), key, side: PThird::Middle, on: here, faint: !here && !done });
             let name = self.words(PKind::Name, &step.name, PPoint::new(mark.origin.x + dot + gap, line.center().y - high(self.paint, PKind::Name) / 2.0), here || done, !here && !done);
             laid.piece.push(name);
             top += line.size.height + gap / 2.0;

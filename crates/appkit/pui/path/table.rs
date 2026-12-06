@@ -49,6 +49,9 @@ pub const NONE: &str = "-";
 /// version for a mode are written.
 pub const LIST: &str = "list:";
 pub const EACH: &str = "row:";
+/// How the part that shows a kind's records as the main places, one row
+/// of them at the foot, is written.
+pub const NAV: &str = "nav:";
 pub const FOR: char = '@';
 /// The rows that are at the foot, the cards, and the top row.
 pub const FOOT: &str = "foot";
@@ -71,24 +74,58 @@ pub struct PLine {
     pub go: String,
 }
 
-/// One record of a kind.
+/// One record of a kind: its name, a note, where a press on it goes, and
+/// any more of its fields, each by its name (`likes=128`).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct PRecord {
     pub kind: String,
     pub name: String,
     pub note: String,
     pub go: String,
+    pub more: Vec<(String, String)>,
 }
 
 impl PRecord {
     pub fn new(kind: &str, name: &str, note: &str, go: &str) -> PRecord {
-        PRecord { kind: kind.to_string(), name: name.to_string(), note: note.to_string(), go: go.to_string() }
+        PRecord { kind: kind.to_string(), name: name.to_string(), note: note.to_string(), go: go.to_string(), more: Vec::new() }
     }
 
-    /// A text with this record's own words in place of `{name}`, `{note}`
-    /// and `{go}`.
+    /// The same record with one more field.
+    pub fn with(mut self, key: &str, value: &str) -> PRecord {
+        self.more.push((key.to_string(), value.to_string()));
+        self
+    }
+
+    /// A field of the record by its name; nothing for one it has not.
+    pub fn field(&self, key: &str) -> Option<&str> {
+        match key {
+            "kind" => Some(self.kind.as_str()),
+            "name" => Some(self.name.as_str()),
+            "note" => Some(self.note.as_str()),
+            "go" => Some(self.go.as_str()),
+            other => self.more.iter().find(|(known, _)| known == other).map(|(_, value)| value.as_str()),
+        }
+    }
+
+    /// A text with this record's own words in place of each `{field}`:
+    /// nothing in place of a field it has not.
     pub fn fill(&self, text: &str) -> String {
-        text.replace("{name}", &self.name).replace("{note}", &self.note).replace("{go}", &self.go).replace("{kind}", &self.kind)
+        let mut out = String::new();
+        let mut rest = text;
+        while let Some((before, after)) = rest.split_once('{') {
+            out.push_str(before);
+            match after.split_once('}') {
+                Some((key, tail)) => {
+                    out.push_str(self.field(key).unwrap_or_default());
+                    rest = tail;
+                }
+                None => {
+                    out.push('{');
+                    rest = after;
+                }
+            }
+        }
+        out + rest
     }
 }
 
@@ -109,7 +146,8 @@ impl PScreens {
     pub fn read(screen: &str, record: &str) -> PScreens {
         let cell = |row: &[&str], at: usize| row.get(at).copied().unwrap_or(NONE).to_string();
         let line = said(screen).map(|row| PLine { screen: cell(&row, 0), row: cell(&row, 1), place: PThird::named(row.get(2).copied().unwrap_or_default()), part: cell(&row, 3), value: cell(&row, 4), go: cell(&row, 5) });
-        let record = said(record).map(|row| PRecord { kind: cell(&row, 0), name: cell(&row, 1), note: cell(&row, 2), go: cell(&row, 3) });
+        let more = |row: &[&str]| row.iter().skip(4).filter_map(|cell| cell.split_once('=')).map(|(key, value)| (key.to_string(), value.to_string())).collect();
+        let record = said(record).map(|row| PRecord { kind: cell(&row, 0), name: cell(&row, 1), note: cell(&row, 2), go: cell(&row, 3), more: more(&row) });
         PScreens { line: line.collect(), record: record.collect() }
     }
 

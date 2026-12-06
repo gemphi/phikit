@@ -2,13 +2,15 @@
 //! renderer (`pui/path.rs`), and what only Phiogy can say or do of them.
 //! The table says what every screen holds and where a press goes; here
 //! is what a press must wait for: a code mailed, the code signed in
-//! with, an invitation used. Nothing of a screen is drawn here.
+//! with. Nothing of a screen is drawn here.
 //!
 //! One who is in comes to `home`, whose rooms are the site's own; a
-//! press on one opens the room itself. One not let in yet goes on to
-//! their name, their username and their invitation, or waits.
+//! press on one opens the room itself. One the code made an account for
+//! goes on to their name, the preview and the confirmation; where the
+//! house has not let them in yet, the confirmation's way on is where
+//! they wait.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use appkit::pui::core::PMode;
@@ -30,7 +32,7 @@ pub const HOME: &str = "home";
 const SIGNIN: &str = "signin";
 const CODE: &str = "code";
 const NAME: &str = "name";
-const INVITE: &str = "invite";
+const CONFIRM: &str = "confirm";
 const ROOM: &str = "room";
 const PROFILE: &str = "profile";
 /// The row a screen's field is in, and the row that sends a code again.
@@ -45,15 +47,16 @@ const FILLED: &str = "filled";
 pub struct Way {
     desk: Desk,
     /// What was asked while Phiora answers: a code, a sign-in (or a
-    /// sign-out), an invitation used.
+    /// sign-out).
     coming: Wait<Answer>,
     signing: Wait<Signed>,
-    redeem: Wait<Result<(), String>>,
     /// The email or username a code was asked for; what Phiora said when
-    /// it refused; and the record picked of each kind's radios.
+    /// it refused; the record picked of each kind's radios; and whether
+    /// the house has not let the person in yet.
     login: RefCell<String>,
     fault: RefCell<String>,
     pick: RefCell<Vec<(String, String)>>,
+    out: Cell<bool>,
 }
 
 impl Way {
@@ -61,7 +64,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), redeem: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: RefCell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: RefCell::default(), out: Cell::default() };
         PPath::new(PATH, first, table, Rc::new(way), wish)
     }
 
@@ -141,9 +144,13 @@ impl PGuide for Way {
                 self.signing.on(self.desk.kept.enter_code(&self.login.borrow(), typed(FIELD).trim()));
                 false
             }
-            (INVITE, HOME) => {
-                self.fault.borrow_mut().clear();
-                self.redeem.on(self.desk.kept.redeem(&typed(FIELD)));
+            // The confirmation's way on: in for one the house let in,
+            // and where they wait for one it has not yet.
+            (CONFIRM, HOME) => {
+                match self.out.get() {
+                    true => self.go(WAITING),
+                    false => self.enter(),
+                }
                 false
             }
             // A room of the site's own is opened itself, under the path.
@@ -185,7 +192,7 @@ impl PGuide for Way {
     }
 
     fn busy(&self) -> bool {
-        self.coming.busy() || self.signing.busy() || self.redeem.busy()
+        self.coming.busy() || self.signing.busy()
     }
 
     fn mode(&self) -> Option<PMode> {
@@ -201,25 +208,24 @@ impl PGuide for Way {
     }
 
     /// What was asked, once it came: a code that went brings its screen;
-    /// one signed in and let in is in, one not let in goes on to their
-    /// name; one signed out is at the welcome; an invitation used is in.
+    /// one signed in whom the house let in before is in, any other goes
+    /// on to their name; one signed out is at the welcome.
     fn tick(&self) -> bool {
         let code = self.coming.heard().map(|answer| match answer.unwrap_or_else(|| Err(String::new())) {
             Ok(_) => self.go(CODE),
             Err(why) => self.refuse(why),
         });
         let signed = self.signing.heard().map(|signed| match self.desk.kept.signed(signed.unwrap_or_default()) {
-            Ok(state) if !self.desk.kept.guest() => match super::standing::shelve(&self.desk, &state) {
-                true => self.go(NAME),
-                false => self.enter(),
-            },
+            Ok(state) if !self.desk.kept.guest() => {
+                self.out.set(super::standing::shelve(&self.desk, &state));
+                match self.out.get() {
+                    true => self.go(NAME),
+                    false => self.enter(),
+                }
+            }
             Ok(_) => self.desk.wish.borrow_mut().extend([PDeed::Jump(0), Way::step(WELCOME)]),
             Err(why) => self.refuse(why),
         });
-        let used = self.redeem.heard().map(|done| match done.unwrap_or_else(|| Err(String::new())) {
-            Ok(()) => self.enter(),
-            Err(why) => self.refuse(why),
-        });
-        code.is_some() || signed.is_some() || used.is_some()
+        code.is_some() || signed.is_some()
     }
 }

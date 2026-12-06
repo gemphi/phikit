@@ -27,7 +27,7 @@
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />
 
     <application
-        android:label="Phiogy"
+        android:label="phiogy"
         android:hasCode="false"
         android:requestLegacyExternalStorage="true"
         android:theme="@style/Phiogy">

@@ -67,7 +67,7 @@ fn a_cover_is_the_box_shut_and_any_other_screen_the_box_open() {
     let button = open.piece.iter().find(|piece| piece.kind == PKind::Button).expect("its button");
     let foot = double.origin.y + double.size.height;
     assert!(foot - (button.rect.origin.y + button.rect.size.height) < 40.0, "a row of space sends the foot row to the foot");
-    assert!((button.rect.size.width - double.inset(12.0).size.width).abs() < 16.0, "a button takes the row's width");
+    assert!((button.rect.size.width - double.inset(12.0).size.width).abs() < 32.0, "a button takes the row's width, inside its padding");
 }
 
 #[test]

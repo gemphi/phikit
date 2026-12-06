@@ -54,8 +54,11 @@ pub fn places(rect: PRect, run: PRun, size: [Option<PSize>; 3], gap: f32) -> [Op
         let centred = from + (long - length) / 2.0;
         // Kept clear of the sides where it can be; with no room between
         // them, it begins after the start.
+        // A middle exactly as long as the room between the sides: the
+        // last place it may begin is never before the first, whatever a
+        // sum of fractions rounds to.
         let at = match end_begins - start_ends >= length {
-            true => centred.clamp(start_ends, end_begins - length),
+            true => centred.clamp(start_ends, (end_begins - length).max(start_ends)),
             false => start_ends,
         };
         put(at, size)

@@ -1,29 +1,66 @@
-# The records the path's lists and flows show (data/screen.tsv): a
-# record's kind, its name, a note, and where a press on it goes. A flow
-# is a kind whose records are its steps, in order (`join`); the kind
-# `flow` names each flow, by what its list of steps is headed with.
-# Rooms are the app's own where it has them (part/way.rs): the ones here
-# stand in until it does.
+# The records the path's lists and flows show (data/screen.tsv), COPIED by
+# script/screen.py with the screens: a record's kind, its name, a note,
+# where a press on it goes, and after those any more of its fields as
+# `key=value`. A flow is a kind whose records are its steps, in order
+# (`join`); the kind `flow` names each flow, by what its list of steps
+# is headed with. Rooms are the app's own where it has them
+# (part/way.rs): the ones here stand in until it does.
 room	Lobby	Everyone, all day	-
 room	Show and tell	Bring something you made	-
 room	Music	Listening together	-
 room	Help	Ask anything	-
 setting	Layout	-	layout
 setting	Surface	-	surface
-setting	Edit profile	-	profile
-setting	Notifications	-	profile
+setting	Messages	-	inbox
+setting	People	-	people
+setting	Notifications	-	notices
+setting	Edit profile	-	edit
 setting	Sign out	-	welcome
 layout	Mobile	One column, like a phone	mode:mobile
 layout	Spatial	Windows in a room: the screen, the path, the steps	mode:spatial
 layout	Desktop	Spread across the window; sign-in in the open box	mode:desktop
 surface	Gradient	Lit from one side, gone by 64%	surface:gradient
 surface	Filled	One soft fill, no light (Mobile and Desktop; Spatial is always gradient)	surface:filled
-flow	Join Phiogy	-	join
-join	How you sign in	1	signin
+join	Let's go	1	signin
 receive	Username	Your username	-
 receive	Email	Your email	-
 receive	Handle	Your handle	-
-join	Code	2	code
-join	Your name	3	name
-join	Username	4	username
-join	Invitation	5	invite
+join	Access Code	2	code
+join	Your Name	3	name
+join	Preview	4	preview
+join	Confirmation	5	confirm
+message	Mina Okoro	Stage plan is up in Show and tell.	-	initial=M
+message	Wren Calloway	Come for the Spark show, staying for the worlds.	-	initial=W
+message	You	Call in five?	-	initial=B
+caller	Lora Vale	Talking	-	initial=L
+caller	Mina Okoro	Listening	-	initial=M
+caller	You	Muted	-	initial=B
+chat	Nova Gitt	See you at the show.	direct	initial=N
+chat	Lora Vale	Sent a picture	direct	initial=L
+chat	Wren Calloway	Thanks!	direct	initial=W
+line	Nova Gitt	Are you coming to the show?	-	initial=N
+line	You	Yes, at five.	-	initial=B
+line	Nova Gitt	See you at the show.	-	initial=N
+person	Mina Okoro	In Spark Show with you	-	initial=M
+person	Denzel Chikore	In Lava City with you	-	initial=D
+person	Zamani	Friend of Nova Gitt	-	initial=Z
+notice	Nova Gitt liked your post	2 h	-	initial=N
+notice	Lora Vale started a call in Lobby	3 h	-	initial=L
+notice	Spark Show let you in	Yesterday	-	initial=S
+detail	Name	Your name	editname
+detail	Username	@username	editname
+detail	About	A line about you	editname
+nav	Rooms	-	home
+nav	Feed	-	feed
+nav	Reels	-	reels
+nav	Hosts	-	hosts
+nav	You	-	profile
+post	Nova Gitt	Spark Show - 2 h	post	initial=N	picture=Picture	text=The stage plan is up in Show and tell.	likes=128	comments=14
+post	Wren Calloway	Lava City - 5 h	post	initial=W	picture=Picture	text=Come for the Spark show, staying for the worlds.	likes=64	comments=9
+comment	Mina Okoro	See you there at five.	-	initial=M
+comment	Lora Vale	Bringing the whole room.	-	initial=L
+host	Spark Show	1.2k members	host	initial=S
+host	Lava City	860 members	host	initial=L
+host	Bold Pups	412 members	host	initial=B
+host	Epic Pods	377 members	host	initial=E
+flow	Join phiogy	-	join

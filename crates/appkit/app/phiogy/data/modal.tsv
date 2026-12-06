@@ -44,4 +44,4 @@ crash	Closed by itself	check
 standing	By invitation	user	whole	bare	must
 # The path (part/way.rs, appkit pui/path.rs): Phiogy's own screens, each all of the window with its own way back in its
 # top row. A `bare` page has no head of appkit's; `must` has its lowest screen one a person cannot go back from.
-screen	Phiogy	phiogy	page	bare	must
+screen	phiogy	phiogy	page	bare	must

@@ -78,6 +78,7 @@ blue-dark	size	label.turn	90
 blue-dark	color	path.soft	#16244a
 blue-dark	color	path.link	#8fb0ff
 blue-dark	color	path.fill	#8cafff14
+blue-dark	color	path.part	#040a1c73
 glass	color	window.fill	#1e1e1c
 glass	color	modal.tint	#1e1e1cd9
 glass	color	line.ink	#ffffff24

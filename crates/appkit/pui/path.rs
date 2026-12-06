@@ -112,7 +112,10 @@ impl PPath {
             }
             (_, to, None) => {
                 if self.table.has(to) && self.guide.leave(&self.screen, to, &piece.key, &typed) {
-                    self.wish.borrow_mut().push(PPath::step(&self.page, to));
+                    // One of the main places is a place to begin from,
+                    // not a step further: the pages before it go.
+                    let before = Some(PDeed::Jump(0)).filter(|_| piece.kind == PKind::Nav);
+                    self.wish.borrow_mut().extend(before.into_iter().chain([PPath::step(&self.page, to)]));
                 }
                 true
             }
@@ -126,6 +129,18 @@ impl PPath {
         let area = |piece: &&PPiece| piece.rect.size.width * piece.rect.size.height;
         self.laid.borrow().piece.iter().filter(taken).min_by(|one, other| area(one).total_cmp(&area(other))).cloned()
     }
+}
+
+/// The field kept under that name, made the first time it is asked for:
+/// one that stands in a box something else drew.
+fn kept<'a>(field: &'a mut Vec<(String, PField)>, key: &str) -> &'a mut PField {
+    let at = field.iter().position(|(known, _)| known == key).unwrap_or_else(|| {
+        let mut new = PField::new(PRect::default());
+        new.bare = true;
+        field.push((key.to_string(), new));
+        field.len() - 1
+    });
+    &mut field[at].1
 }
 
 impl PDraw for PPath {
@@ -143,14 +158,9 @@ impl PDraw for PPath {
         let mut field = self.field.borrow_mut();
         let mut part = |paint: &mut dyn PPaint, piece: &PPiece| {
             let key = self.key(&piece.key);
-            if piece.kind == PKind::Field && !field.iter().any(|(known, _)| *known == key) {
-                let mut new = PField::new(PRect::default());
-                new.bare = true;
-                field.push((key.clone(), new));
-            }
-            let own = field.iter_mut().find(|(known, _)| *known == key && piece.kind == PKind::Field).map(|(_, field)| field);
+            let own = Some(()).filter(|_| piece.kind == PKind::Field).map(|_| kept(&mut field, &key));
             let on = self.aim.as_deref() == Some(key.as_str());
-            let blank = own.as_ref().is_none_or(|field| field.value().is_empty() && !on);
+            let blank = own.as_ref().is_none_or(|field| field.value().is_empty());
             draw::piece(paint, piece, blank);
             if let Some(field) = own {
                 field.set_frame(PRect { origin: PPoint::default(), size: PSize { width: piece.rect.size.width, height: piece.rect.size.height } });
@@ -185,14 +195,16 @@ impl PView for PPath {
         self.frame = frame;
     }
 
-    /// The trail shows another screen: it is that one, from its top, and
-    /// its first field has the keys.
+    /// The trail shows another screen: it is that one, from its top. The
+    /// field of a step of a flow has the keys as it comes; on any other
+    /// screen none has until it is pressed (a phone's keyboard stays away
+    /// from a list).
     fn visit(&mut self, id: &str) -> bool {
         let known = self.table.has(id);
         if known && id != self.screen {
             self.screen = id.to_string();
             self.lift.set(0.0);
-            let first = self.table.part(id).find(|line| line.part == "field").map(|line| line.row.clone());
+            let first = self.table.part(id).find(|line| line.part == "field").filter(|_| self.table.flow(id).is_some()).map(|line| line.row.clone());
             self.aim = first.map(|row| self.key(&row));
         }
         known
@@ -233,11 +245,9 @@ impl PView for PPath {
             PEvent::KeyDown(_) => {
                 let Some(aim) = self.aim.clone() else { return false };
                 let mut field = self.field.borrow_mut();
-                let own = field.iter_mut().find(|(known, _)| *known == aim).map(|(_, field)| field);
-                own.is_some_and(|field| {
-                    field.focused = true;
-                    field.respond(event)
-                })
+                let own = kept(&mut field, &aim);
+                own.focused = true;
+                own.respond(event)
             }
             PEvent::Scroll(_, by) => {
                 let (lift, most) = (self.lift.get(), self.laid.borrow().more);
