@@ -10,8 +10,11 @@ look	lady-lily
 #
 # plant: a city piece set at the shop corner - its file; its collection; x y z from the
 # display's middle; its turn.
-plant	flower-building	FLOWER-BUILDING	0	20	0	0
-plant	dome-02	DOME-02	16	34	0	-10
+# The building hull is left out: the scenes stage in the open on the venue (the show's
+# own look) and the city plate behind carries the setting - the hull sealed the stage in
+# purple and, with the venue and the shop set loaded too, tipped the render into the
+# silent memory death the 16-cast finales showed. The shop set stays out the same way.
+plant	dome-02	DOME-02	16	40	0	-10
 plant	triangle-bag	Triangle Bag	-14	26	0	25
 plant	suitcase	Suitcase	3.4	7.2	0	-15
 plant	statue-02	Statue-02	-6.5	11	0	10
@@ -22,6 +25,21 @@ plant	statue-horse	statue-horse	10	13	0	-35
 plant	statue-dragon	statue-dragon	-18	30	0	20
 plant	statue-deer	statue-deer	16	28	0	-20
 plant	statue-fox	statue-fox	-4	16	0	15
+#
+# The shop dressed (the client, 2026-12-06: bring the assets, the plants and the
+# mannequin things here): the greens at the window, the house figures among the displays,
+# the shop's own set behind, the trees at the door.
+plant	pot-06	Pot_06	-4.8	6.6	0	10
+plant	plant-11	Plant_11	-4.4	8.0	0	0
+plant	pot-15	POT-15	4.8	6.6	0	-10
+plant	plant-13	Plant_13	4.4	8.0	0	0
+plant	plant-04	PLANT-04	-7.2	9.4	0	20
+plant	plant-17	PLANT-17	7.2	9.4	0	-20
+plant	tuxedo-mannequin	Tuxedo (Mannequin08)	5.6	8.6	0	25
+plant	mr-bold	Mr BOLD	-6.4	10.2	0	-20
+plant	chatty-whims	Chatty-Whims.002	6.6	11.0	0	30
+plant	tree-26	TREE-26	-16	22	0	0
+plant	tree-02	Tree_02	18	24	0	0
 #
 # mannequin: a window mannequin - the lily's tone she wears; x y from the middle; her
 # turn; the move she holds (the dancing windows of the client's still).
@@ -55,7 +73,17 @@ shot	statue-quarter	0.7	-0.7	0.30	0	0	1.10	3.8	45
 # where she stands, and its shots. firstcouch: a couch of the venue's own assets
 # (venue.tsv's seats), set down as the stage sets them.
 firstlook	lady-saloon
-firstplant	flower-building	FLOWER-BUILDING	0	0	0	0
+# The building hull is left out (see the plant rows' note): the parlor plays on the open
+# venue stage, its couches and greens making the room, the city plate behind.
+# The parlor dressed (the client, 2026-12-06): the greens and the shop's small things
+# round the couches, so the first scene opens in a lived room, not a bare one.
+firstplant	pot-06	Pot_06	-3.6	3.0	0	15
+firstplant	plant-11	Plant_11	-3.4	4.2	0	0
+firstplant	pot-15	POT-15	3.6	3.0	0	-15
+firstplant	plant-13	Plant_13	3.4	4.2	0	0
+firstplant	plant-04	PLANT-04	-5.2	5.6	0	10
+firstplant	plant-17	PLANT-17	5.2	5.6	0	-10
+firstplant	suitcase	Suitcase	2.9	4.8	0	-25
 firstcouch	salon-sofa-red	0	2.6	0
 firstcouch	salon-chair-red	-2.3	1.7	28
 firstcouch	salon-chair-red	2.3	1.7	-28

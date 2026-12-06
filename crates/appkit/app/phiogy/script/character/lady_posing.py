@@ -127,48 +127,35 @@ def sheet(cards, ground, ink):
 
 
 def run(names=()):
-    """Each composed pose struck on her in its card's look and pictured on the pure light
-    ground, one card a pose and all of them on one sheet: acro-lady/posing."""
-    import act
-    import heel
-    import lady_heel
+    """Each composed pose pictured through the vogue machinery - the same safeguards,
+    shells cut to shape and arms swung clear that keep every look's renders clean (a card
+    struck bare of them tore the hems and stepped the bodice tops) - then each pose's
+    front view carded onto one sheet: acro-lady/posing."""
+    import shutil
     import place
-    import player
     import singer
-    import venue
-    import wear
+    import vogue
     from PIL import Image
     lady.ready()
     singer.readied = lady.readied
-    import bpy
+    vogue.TABLE = 'lady'
     out_dir = place.of('posing')
     out_dir.mkdir(parents=True, exist_ok=True)
-    known = moves()
     ground = tuple(int(cell) for cell in table.one(lady.rows(), 'ground'))
+    kept = vogue.worn
     cards = []
-    for name, look, *_ in table.of(rows(), 'pose'):
-        if names and name not in names:
-            continue
-        undone = wear.dressed(look if look.startswith('lady-') else 'lady-%s' % look)
-        try:
-            ready = lady.readied()
-            scene, rig, eye = ready['scene'], ready['rig'], ready['eye']
-            source, parts, mine = ready['source'], ready['parts'], ready['person']
-            singer.grounded(scene, rig, lady_heel.NAME)
-            instead = set(table.one(singer.rows(), 'instead'))
-            tones = singer.tones()
-            her = player.own(rig, player.faces(source, [mine], instead), parts)
-            player.cast(her, mine, source, instead, tones[next(iter(tones))], set())
-            stage = act.struck(rig, known[name], heel.TURN[lady_heel.NAME])
-            scene.render.film_transparent = True
-            scene.render.resolution_x = scene.render.resolution_y = SIDE
-            venue.aimed(eye, (0.25, -1.0, 0.1), stage['centre'], stage['wide'], 50)
-            out = out_dir / ('%s.png' % name)
-            scene.render.filepath = str(out)
-            bpy.ops.render.render(write_still=True)
+    try:
+        for name, look, *_ in table.of(rows(), 'pose'):
+            if names and name not in names:
+                continue
+            told_look = look if look.startswith('lady-') else 'lady-%s' % look
+            vogue.worn = lambda asked=None, row=(told_look, look, TABLE, [name]): [row]
+            vogue.run(told_look)
+            front = place.of('look', look) / ('%s-front.png' % name)
+            shutil.copyfile(front, out_dir / ('%s.png' % name))
             print('lady-posing: %s in %s' % (name, look), flush=True)
-        finally:
-            undone()
-        cards.append((name, Image.open(out_dir / ('%s.png' % name)).convert('RGBA')))
+            cards.append((name, Image.open(out_dir / ('%s.png' % name)).convert('RGBA')))
+    finally:
+        vogue.worn = kept
     if cards:
         sheet(cards, ground, (29, 29, 27))

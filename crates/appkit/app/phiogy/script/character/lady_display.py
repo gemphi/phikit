@@ -99,9 +99,12 @@ def readied(data):
     ready = singer.readied()
     scene, rig = ready['scene'], ready['rig']
     ground = singer.grounded(scene, rig, lady_heel.NAME)
-    episode.lit(scene)
-    planted(scene, ground, data['plant'])
+    # The real stage, as the episodes stand on it - the venue whole with its light and
+    # its toned discs - never a bare room: a scene sealed inside a hull reads fake.
+    disc = lady_episode.built(scene, rig, ready['eye'], ground)
     tone = plate.toned(acro.cities()['acro-city']['large'], *(float(cell) for cell in table.one(acro.rows(), 'tone')))
+    episode.floored(disc, tone)
+    planted(scene, ground, data['plant'])
     scene.render.resolution_x, scene.render.resolution_y = lady_episode.told()['size']
     return ready, ground, tone
 
