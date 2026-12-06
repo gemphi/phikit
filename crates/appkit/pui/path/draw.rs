@@ -150,9 +150,12 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             let gap = paint.size(super::part::GAP);
             words(paint, &PPiece { side: PThird::Start, ..piece.clone() }, PRect::new(rect.origin.x + side + gap, rect.origin.y, rect.size.width - side - gap, side), ink);
         }
+        // A field is a ground of its own, lit against the row it stands
+        // in, never a fill (the user, 7 December 2026: "apply the bgs
+        // ... in the content to oppose the parent").
         PKind::Field => {
             let round = paint.size(FIELD);
-            paint.round(rect, round, soft);
+            label(paint, rect, round, PLight::Strong, piece.end, "");
             if blank {
                 let gap = paint.size(super::part::GAP);
                 words(paint, &PPiece { side: PThird::Start, ..piece.clone() }, PRect::new(rect.origin.x + gap * 1.3, rect.origin.y, rect.size.width - gap * 2.6, rect.size.height), dim);
