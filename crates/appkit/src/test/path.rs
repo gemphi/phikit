@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::pui::core::*;
-use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PScreens};
+use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PRecord, PScreens};
 use crate::pui::window::{PDeed, PStep, PWish};
 use crate::theme::{PLook, PTheme};
 
@@ -170,6 +170,33 @@ fn the_line_that_has_the_keys_is_turned_into_sight_where_the_room_grows_small() 
     let seen = field(&path);
     let foot = laid("signin", PMode::Mobile, low).clip;
     assert!(seen.origin.y < whole.origin.y && seen.origin.y + seen.size.height <= foot.origin.y + foot.size.height, "{seen:?} in {foot:?}");
+}
+
+/// An app that knows who the screen is about.
+struct Known;
+
+impl PGuide for Known {
+    fn about(&self, kind: &str) -> Option<PRecord> {
+        (kind == "me").then(|| PRecord::new("me", "Ana", "@ana", "-"))
+    }
+}
+
+#[test]
+fn a_screen_s_own_rows_are_filled_from_the_record_it_is_about() {
+    let table = PScreens::read("you\ttop\tstart\ttitle\t{me.name}\t-\nyou\tface\tmiddle\tnote\tHello {me.note}\t-\nyou\tface\tstart\tmark\t#\t-\n", "me\tYour name\t@username\t-\nme\tSecond\t@two\t-\n");
+    let look = PLook::read(LOOK);
+    let sheet = PSheet::new(&look);
+    let words = |guide: &dyn PGuide| {
+        let laid = PLayer { paint: &sheet, table: &table, guide, screen: "you", mode: PMode::Mobile }.lay(PHONE, 0.0);
+        laid.piece.iter().filter(|piece| piece.kind != PKind::Mark).flat_map(|piece| piece.line.clone()).collect::<Vec<_>>()
+    };
+    // The board's own way: the kind's first record.
+    assert_eq!(words(&PPlain), ["Your name", "Hello @username"]);
+    // An app that knows who it is about says so.
+    assert_eq!(words(&Known), ["Ana", "Hello @ana"]);
+    // A mark is a part the table names: round, of the size a picture is.
+    let laid = PLayer { paint: &sheet, table: &table, guide: &PPlain, screen: "you", mode: PMode::Mobile }.lay(PHONE, 0.0);
+    assert!(laid.piece.iter().any(|piece| piece.kind == PKind::Mark && piece.rect.size.width == 44.0 && piece.line == ["#"]));
 }
 
 #[test]

@@ -40,8 +40,9 @@ pub enum PKind {
     Small,
     Picture,
     Photo,
-    /// A step's number in a flow's list, or its check once it is done:
-    /// round, where an account's picture has a beak.
+    /// A step's number in a flow's list, or its check once it is done,
+    /// and the mark of what is no person or host (a room's `#`): round,
+    /// where an account's picture has a beak.
     Mark,
     Shot,
     Qr,
@@ -76,6 +77,7 @@ impl PKind {
             "small" => PKind::Small,
             "picture" => PKind::Picture,
             "photo" => PKind::Photo,
+            "mark" => PKind::Mark,
             "shot" => PKind::Shot,
             "qr" => PKind::Qr,
             "name" => PKind::Name,

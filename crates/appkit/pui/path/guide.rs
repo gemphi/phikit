@@ -14,6 +14,15 @@ pub trait PGuide {
         None
     }
 
+    /// The record of a kind a screen is about just now (the person who
+    /// is signed in, the host that is open): its words fill the screen's
+    /// own rows where the table writes `{kind.field}`. Nothing where the
+    /// app has none, and the kind's first record is then the one, as the
+    /// board shows it.
+    fn about(&self, _kind: &str) -> Option<PRecord> {
+        None
+    }
+
     /// The record picked of a kind's radios, by its name; nothing while
     /// none was, and the first is then the one.
     fn picked(&self, _kind: &str) -> Option<String> {

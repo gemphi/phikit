@@ -18,6 +18,8 @@ pub(super) const CHAT: &str = "chat";
 pub(super) const DIRECT: &str = "direct";
 /// A record's field for the letter its mark shows.
 const INITIAL: &str = "initial";
+/// The kind the person who is signed in is, where a screen is about them.
+const ME: &str = "me";
 
 /// The letter a name's mark shows: its first, large.
 fn initial(name: &str) -> String {
@@ -77,6 +79,17 @@ impl Way {
             _ => Vec::new(),
         };
         Some(list).filter(|list| !list.is_empty())
+    }
+
+    /// The record a screen is about: the person who is signed in, as
+    /// Phiora says who they are, their handle after an `@`. Nothing for
+    /// a guest and for any other kind, which keep the table's first.
+    pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
+        let kept = &self.desk.kept;
+        let me = kept.me();
+        let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
+        let name = Some(said("me.name")).filter(|name| kind == ME && !kept.guest() && !name.is_empty())?;
+        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &initial(&name)))
     }
 
     /// Open what a record of Phiogy's own is, itself: a host at its first

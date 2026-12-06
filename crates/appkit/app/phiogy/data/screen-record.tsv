@@ -50,6 +50,7 @@ notice	Spark Show let you in	Yesterday	-	initial=S
 detail	Name	Your name	editname
 detail	Username	@username	editname
 detail	About	A line about you	editname
+me	Your name	@username	-	initial=B
 nav	Rooms	-	home
 nav	Feed	-	feed
 nav	Reels	-	reels

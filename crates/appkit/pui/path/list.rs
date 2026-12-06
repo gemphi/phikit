@@ -11,6 +11,30 @@ use super::table::PThird;
 use crate::pui::core::{PPoint, PRect};
 
 impl PLayer<'_> {
+    /// A text with the words of the records its screen is about in place
+    /// of each `{kind.field}`: the record the app says the screen is
+    /// about, else the kind's first. A plain `{field}` is left as it is,
+    /// for the row's own record.
+    pub(super) fn about(&self, text: &str) -> String {
+        let (mut out, mut rest) = (String::new(), text);
+        while let Some((before, after)) = rest.split_once('{') {
+            out.push_str(before);
+            let named = after.split_once('}').and_then(|(key, tail)| key.split_once('.').map(|(kind, field)| (kind, field, tail)));
+            match named {
+                Some((kind, field, tail)) => {
+                    let record = self.guide.about(kind).or_else(|| self.record(kind).into_iter().next());
+                    out.push_str(record.as_ref().and_then(|record| record.field(field)).unwrap_or_default());
+                    rest = tail;
+                }
+                None => {
+                    out.push('{');
+                    rest = after;
+                }
+            }
+        }
+        out + rest
+    }
+
     /// One region: what stands over the list, then the list's lines under
     /// it, each `pad` in from the region's sides.
     pub(super) fn group(&self, over: &[PItem], line: Vec<PUnit>, wide: f32, pad: PPoint) -> PUnit {

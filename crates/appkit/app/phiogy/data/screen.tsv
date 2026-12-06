@@ -54,9 +54,9 @@ name	foot	middle	button	Continue	preview
 preview	top	start	back	‹	back
 preview	top	middle	step	join	-
 preview	ask	middle	heading	Preview	-
-preview	face	middle	photo	B	-
-preview	face	middle	name	Your name	-
-preview	face	middle	note	@username	-
+preview	face	middle	photo	{me.initial}	-
+preview	face	middle	name	{me.name}	-
+preview	face	middle	note	{me.note}	-
 preview	space	middle	space	-	-
 preview	foot	middle	button	Looks good	confirm
 confirm	top	start	back	‹	back
@@ -73,28 +73,28 @@ waiting	ask	middle	text	We let new people in every week. We'll email you when it
 waiting	space2	middle	space	-	-
 waiting	foot	middle	button	Done	welcome
 home	top	start	title	Rooms	-
-home	top	end	picture	B	profile
+home	top	end	picture	{me.initial}	profile
 home	search	middle	field	Search	-
 home	rooms	middle	list:room	-	-
-row:room	item	start	picture	#	-
+row:room	item	start	mark	#	-
 row:room	item	middle	name	{name}	-
 row:room	item	middle	note	{note}	-
 row:room	item	end	small	Join	room
 room	top	start	back	‹	back
-room	top	middle	title	Lobby	-
+room	top	middle	title	{room.name}	-
 room	top	end	small	Call	call
 room	who	middle	note	3 people are here	-
 room	talk	middle	list:message	-	-
-room	foot	middle	field	Message Lobby	-
+room	foot	middle	field	Message {room.name}	-
 room	foot	end	small	Send	-
 row:message	item	start	picture	{initial}	-
 row:message	item	middle	name	{name}	-
 row:message	item	middle	say	{note}	-
 profile	top	start	back	‹	back
 profile	top	middle	title	You	-
-profile	face	middle	photo	B	-
-profile	face	middle	name	Your name	-
-profile	face	middle	note	@username	-
+profile	face	middle	photo	{me.initial}	-
+profile	face	middle	name	{me.name}	-
+profile	face	middle	note	{me.note}	-
 profile	links	middle	list:setting	-	-
 row:setting	item	start	name	{name}	-
 row:setting	item	end	quiet	›	{go}
@@ -140,13 +140,13 @@ row:post	acts	middle	quiet	Comment {comments}	post
 row:post	acts	end	quiet	Share	-
 post	top	start	back	‹	back
 post	top	middle	title	Post	-
-post	who	start	picture	N	-
-post	who	middle	name	Nova Gitt	-
-post	who	middle	note	Spark Show - 2 h	-
+post	who	start	picture	{post.initial}	-
+post	who	middle	name	{post.name}	-
+post	who	middle	note	{post.note}	-
 post	who	end	small	Follow	-
-post	pic	middle	media	Picture	-
-post	say	middle	say	The stage plan is up in Show and tell.	-
-post	acts	start	quiet	Like 128	-
+post	pic	middle	media	{post.picture}	-
+post	say	middle	say	{post.text}	-
+post	acts	start	quiet	Like {post.likes}	-
 post	acts	end	quiet	Share	-
 post	talk	middle	note	Comments	-
 post	talk	middle	list:comment	-	-
@@ -173,7 +173,7 @@ reels	acts	middle	quiet	Comment 86	-
 reels	acts	end	quiet	Share	-
 reels	foot	middle	nav:nav	-	-
 hosts	top	start	title	Hosts	-
-hosts	top	end	picture	B	profile
+hosts	top	end	picture	{me.initial}	profile
 hosts	search	middle	field	Search	-
 hosts	all	middle	list:host	-	-
 hosts	foot	middle	nav:nav	-	-
@@ -182,15 +182,15 @@ row:host	item	middle	name	{name}	-
 row:host	item	middle	note	{note}	-
 row:host	item	end	small	Open	host
 host	top	start	back	‹	back
-host	top	middle	title	Spark Show	-
-host	face	middle	photo	S	-
-host	face	middle	name	Spark Show	-
-host	face	middle	note	1.2k members	-
+host	top	middle	title	{host.name}	-
+host	face	middle	photo	{host.initial}	-
+host	face	middle	name	{host.name}	-
+host	face	middle	note	{host.note}	-
 host	join	middle	button	Join this host	-
 host	rooms	middle	note	Rooms	-
 host	rooms	middle	list:room	-	-
 call	top	start	back	‹	back
-call	top	middle	title	Lobby call	-
+call	top	middle	title	{room.name} call	-
 call	who	middle	note	3 people are in the call	-
 call	people	middle	list:caller	-	-
 call	space	middle	space	-	-
@@ -209,10 +209,10 @@ row:chat	item	middle	name	{name}	-
 row:chat	item	middle	note	{note}	-
 row:chat	item	end	quiet	›	direct
 direct	top	start	back	‹	back
-direct	top	middle	title	Nova Gitt	-
+direct	top	middle	title	{chat.name}	-
 direct	top	end	small	Call	call
 direct	talk	middle	list:line	-	-
-direct	foot	middle	field	Message Nova	-
+direct	foot	middle	field	Message {chat.name}	-
 direct	foot	end	small	Send	-
 row:line	item	start	picture	{initial}	-
 row:line	item	middle	name	{name}	-
@@ -233,7 +233,7 @@ row:notice	item	middle	say	{name}	-
 row:notice	item	middle	note	{note}	-
 edit	top	start	back	‹	back
 edit	top	middle	title	Edit profile	-
-edit	face	middle	photo	B	-
+edit	face	middle	photo	{me.initial}	-
 edit	face	middle	quiet	Change picture	-
 edit	all	middle	list:detail	-	-
 row:detail	item	start	name	{name}	-

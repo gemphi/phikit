@@ -128,6 +128,10 @@ impl PGuide for Way {
         self.own(kind)
     }
 
+    fn about(&self, kind: &str) -> Option<PRecord> {
+        self.one(kind)
+    }
+
     fn picked(&self, kind: &str) -> Option<String> {
         self.pick.borrow().iter().find(|(known, _)| known == kind).map(|(_, name)| name.clone())
     }
