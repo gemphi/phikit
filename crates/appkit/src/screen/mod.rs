@@ -64,6 +64,11 @@ pub struct PScreen {
     keyboard: bool,
     pressed: Option<PPoint>,
     front: bool,
+    /// How much of the screen's foot the system had when last drawn (its
+    /// bar, or the keyboard), and how many frames are still drawn by
+    /// themselves while a keyboard slides in or away.
+    foot: f32,
+    settle: u8,
     /// How wide each line of text was set, kept from frame to frame.
     gauge: gauge::Gauge,
 }
@@ -170,6 +175,16 @@ impl Render for PScreen {
         // On a phone the window runs under the camera's cutout: what it
         // shows is laid under that, in points.
         self.stage.inset(phone::inset() / window.scale_factor());
+        // And over what the system has at the screen's foot, its bar or
+        // the keyboard while it is up: a phone's window is the whole
+        // screen and is not made smaller for a keyboard, so a line being
+        // typed in at the foot would be under it (the user, 6 December
+        // 2026: "it's not showing the input as you type").
+        let (whole, foot) = (size, phone::foot() / window.scale_factor());
+        let size = PSize { height: (size.height - foot).max(0.0), ..size };
+        if std::mem::replace(&mut self.foot, foot) != foot {
+            self.settle = SETTLE;
+        }
         self.stage.lay(size, PMode::of_width(size.width));
         let face = Type::of(look.as_ref());
         let gauge = |text: &str| self.gauge.width(text, &face, look.as_ref(), window);
@@ -177,12 +192,23 @@ impl Render for PScreen {
         let known = |name: &str| album.size(name).map(|(width, height)| PSize { width, height });
         let tone = |name: &str, fit| album.tone(name, fit);
         let mut sheet = PSheet::gauged(look.as_ref(), &gauge).sized(&known).toned(&tone);
+        // The window's ground runs under what the system has at the foot.
+        if foot > 0.0 {
+            crate::pui::core::light::ground(&mut sheet, crate::pui::core::PRect::new(0.0, 0.0, whole.width, whole.height));
+        }
         self.stage.draw(&mut sheet);
         // A press on the caret's line: within a line's height of it, up or down.
         let on = |caret: crate::pui::core::PRect| self.pressed.is_some_and(|at| (at.y - caret.center().y).abs() <= caret.size.height * 2.0);
         let (front, want) = (window.is_window_active(), sheet.caret.is_some_and(|caret| self.keyboard || on(caret)));
         if want != self.keyboard || (front && !self.front && want) {
             phone::keyboard(want);
+            self.settle = SETTLE;
+        }
+        // A keyboard takes a moment to come up or go: the frames until
+        // then are drawn without being asked, each laid over what it has.
+        if self.settle > 0 {
+            self.settle -= 1;
+            window.request_animation_frame();
         }
         (self.keyboard, self.pressed, self.front) = (want, None, front);
         let mark = sheet.mark;
@@ -232,6 +258,10 @@ pub fn init() {
     gpui_platform::web_init();
 }
 
+/// How many frames are drawn by themselves after a phone's keyboard is
+/// asked for or put away, while it slides.
+const SETTLE: u8 = 45;
+
 /// The setting of the system that has a window open behind the others,
 /// never activated: for a run that is only pictured.
 pub const BEHIND: &str = "APPKIT_BEHIND";
@@ -272,7 +302,7 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
                     true => {}
                     false => window.activate_window(),
                 }
-                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, gauge: gauge::Gauge::default() }
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default() }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

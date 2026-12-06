@@ -150,6 +150,29 @@ fn a_press_goes_where_the_table_says_once_the_app_lets_it() {
 }
 
 #[test]
+fn the_line_that_has_the_keys_is_turned_into_sight_where_the_room_grows_small() {
+    let look = PLook::read(LOOK);
+    let mut path = PPath::new("screen", "welcome", Rc::new(table()), Rc::new(PPlain), PWish::default());
+    assert!(path.visit("signin"));
+    // Its field, as the screen draws it.
+    let field = |path: &PPath| {
+        let mut sheet = PSheet::new(&look);
+        path.draw(&mut sheet, PPoint::default());
+        // The button at the foot is drawn first; the field scrolls, after it.
+        sheet.pressed().into_iter().filter(|rect| rect.size.height == 48.0 && rect.size.width > 200.0).last().expect("the field is drawn")
+    };
+    path.set_frame(PHONE);
+    let whole = field(&path);
+    // A keyboard takes most of the screen: the field would be under the
+    // foot of what scrolls, and is turned up into it.
+    let low = PRect::new(0.0, 0.0, 390.0, 330.0);
+    path.set_frame(low);
+    let seen = field(&path);
+    let foot = laid("signin", PMode::Mobile, low).clip;
+    assert!(seen.origin.y < whole.origin.y && seen.origin.y + seen.size.height <= foot.origin.y + foot.size.height, "{seen:?} in {foot:?}");
+}
+
+#[test]
 fn a_mark_has_a_beak_a_block_less_of_a_corner_and_a_radio_is_a_ring_in_the_one_blue() {
     let look = PLook::read(&format!("{LOOK}color\tshade.light\t#ffffff\nsize\tshade.share\t0.5\nsize\tshade.rest\t0.5\nsize\tshade.soft\t0.5\nsize\tshade.strong\t1\nsize\tpath.ring\t2\ncolor\tpath.blue\t#0000ff\nsize\tpath.corner\t0.5\nword\tpath.beak\tM0 50 Q24 92 0 100 Z\n"));
     let table = PScreens::read("who\ttop\tstart\ttitle\tWho\t-\nwho\tkin\tmiddle\tlist:kin\t-\t-\nrow:kin\titem\tstart\tpicture\t{name}\t-\nrow:kin\titem\tstart\tradio\t{name}\t-\n", "kin\tAda\t-\t-\nkin\tBo\t-\t-\n");

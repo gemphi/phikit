@@ -7,11 +7,31 @@
 //! while what is between scrolls.
 
 use super::lay::{COLUMN, LID, PAD, PAGE, PGround, PLaid, PLayer, RIDGE, RIM, tall};
-use super::part::GAP;
+use super::part::{GAP, PPiece};
 use super::table::{FOOT, TOP};
 use crate::pui::core::{PPoint, PRect};
 
 impl PLayer<'_> {
+    /// The screen laid with one of its parts in sight, the line that has
+    /// the keys: where that stands under the foot of what scrolls, or
+    /// over its top, what scrolls is turned by as much and the screen
+    /// laid again. The screen, and how much of it is scrolled past then.
+    pub fn sighted(&self, frame: PRect, lift: f32, aimed: &dyn Fn(&PPiece) -> bool) -> (PLaid, f32) {
+        let (laid, gap) = (self.lay(frame, lift), self.paint.size(GAP));
+        let (top, foot) = (laid.clip.origin.y, laid.clip.origin.y + laid.clip.size.height);
+        let part = laid.piece.iter().skip(laid.fixed.1).find(|piece| aimed(piece)).map(|piece| piece.rect);
+        let by = part.map_or(0.0, |rect| match (rect.origin.y + rect.size.height + gap > foot, rect.origin.y - gap < top) {
+            (true, _) => rect.origin.y + rect.size.height + gap - foot,
+            (false, true) => rect.origin.y - gap - top,
+            (false, false) => 0.0,
+        });
+        let turned = (lift + by).clamp(0.0, laid.more.max(0.0));
+        match turned == lift {
+            true => (laid, lift),
+            false => (self.lay(frame, turned), turned),
+        }
+    }
+
     /// A desk's own version of a screen: its rows across the window, as
     /// wide as a page is at the most, every card on a ground of its own.
     pub(super) fn page(&self, frame: PRect, lift: f32) -> PLaid {

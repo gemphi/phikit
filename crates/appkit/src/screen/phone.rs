@@ -85,6 +85,16 @@ pub fn inset() -> f32 {
     0.0
 }
 
+/// How much of the foot of the screen is taken just now, in pixels: an
+/// Android phone's keyboard while it is up, else the system's bar
+/// (`gpui_mobile/src/inset.rs`); nothing anywhere else.
+pub fn foot() -> f32 {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().map_or(0.0, |app| gpui_platform::gpui_mobile::inset::bottom(&app));
+    #[cfg(not(target_os = "android"))]
+    0.0
+}
+
 /// Show the phone's on-screen keyboard while a line takes the keys, and put it away after: on Android through the
 /// activity (`gpui_mobile/src/android.rs`), whose keys come back as the window's; at a desk there is a keyboard.
 pub fn keyboard(shown: bool) {

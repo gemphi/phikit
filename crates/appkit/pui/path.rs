@@ -57,12 +57,14 @@ pub struct PPath {
     laid: RefCell<PLaid>,
     lift: Cell<f32>,
     origin: Cell<PPoint>,
+    /// How high it was and which line had the keys when last drawn.
+    seen: RefCell<(f32, Option<String>)>,
 }
 
 impl PPath {
     /// The path as the page `page` of the trail, on its first screen.
     pub fn new(page: &str, first: &str, table: Rc<PScreens>, guide: Rc<dyn PGuide>, wish: PWish) -> PPath {
-        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), origin: Cell::default() }
+        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), origin: Cell::default(), seen: RefCell::default() }
     }
 
     /// The layout: the one the person chose, else what the width says.
@@ -152,8 +154,17 @@ impl PDraw for PPath {
         // The screen stands on the window's own ground, all of it.
         ground(paint, whole);
         let shown = self.table.version(&self.screen, self.mode());
-        let laid = PLayer { paint: &*paint, table: &self.table, guide: self.guide.as_ref(), screen: &shown, mode: self.mode() }.lay(whole, self.lift.get());
-        self.lift.set(self.lift.get().min(laid.more));
+        let layer = PLayer { paint: &*paint, table: &self.table, guide: self.guide.as_ref(), screen: &shown, mode: self.mode() };
+        // Where its room changed (a phone's keyboard came up) or the keys
+        // went to another line, the line that has them is turned into
+        // sight (`column.rs`); after that a person scrolls as they like.
+        let now = (whole.size.height, self.aim.clone());
+        let keyed = |piece: &PPiece| piece.kind == PKind::Field && self.aim.as_deref() == Some(self.key(&piece.key).as_str());
+        let (laid, lift) = match self.seen.replace(now.clone()) != now {
+            true => layer.sighted(whole, self.lift.get(), &keyed),
+            false => (layer.lay(whole, self.lift.get()), self.lift.get()),
+        };
+        self.lift.set(lift.min(laid.more));
         let filled = self.guide.filled() && self.mode() != PMode::Spatial;
         let (still, turning) = laid.ground.split_at(laid.fixed.0.min(laid.ground.len()));
         still.iter().for_each(|(kind, rect)| ground::draw(paint, *kind, *rect, laid.side, filled));
