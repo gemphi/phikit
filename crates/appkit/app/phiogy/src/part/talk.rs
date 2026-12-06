@@ -106,7 +106,7 @@ impl Desk {
         if !file.is_file() {
             return false;
         }
-        let id = format!("{}{}", key.get("sent.id"), hour::moment());
+        let id = format!("{}{}", key.get("sent.id"), hour::fresh());
         let answer = self.now.answer.borrow().clone();
         let why = match self.kept.share(&self.store(), file, &id, &answer) {
             Ok(()) => {
@@ -130,7 +130,7 @@ impl Desk {
         let key = PTable::read(data::SITE);
         let answer = std::mem::take(&mut *self.now.answer.borrow_mut());
         let mut one = json!({
-            key.get("id"): format!("{}{}", key.get("sent.id"), hour::moment()),
+            key.get("id"): format!("{}{}", key.get("sent.id"), hour::fresh()),
             key.get("by"): self.site.me,
             key.get("day"): self.text.get("stream.today"),
             key.get("at"): hour::now(self.text.get("stream.hour")),

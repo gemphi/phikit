@@ -43,6 +43,9 @@ impl Act {
             Act::Close => "close".to_string(),
             Act::Send => "send".to_string(),
             Act::Post => "post".to_string(),
+            // Its kind and its id hold no space; its name, the last, may.
+            Act::Carried(id, name, true) => format!("carried video {id} {name}"),
+            Act::Carried(id, name, false) => format!("carried file {id} {name}"),
         }
     }
 
@@ -66,6 +69,11 @@ impl Act {
             "close" => Act::Close,
             "send" => Act::Send,
             "post" => Act::Post,
+            "carried" => {
+                let (kind, rest) = rest.split_once(' ')?;
+                let (id, name) = rest.split_once(' ')?;
+                Act::Carried(id.to_string(), name.to_string(), kind == "video")
+            }
             _ => return None,
         })
     }

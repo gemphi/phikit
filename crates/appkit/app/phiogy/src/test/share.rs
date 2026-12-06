@@ -135,6 +135,36 @@ fn a_file_of_this_disk_is_sent_to_the_room_and_carried_by_a_message_of_its_own()
 }
 
 #[test]
+fn files_chosen_together_each_go_to_the_room_in_a_message_of_their_own() {
+    let (at, heard) = phiora();
+    let look = Rc::new(Phiogy::look(""));
+    let store = PStore::at(&folder("many").to_string_lossy());
+    let app = Phiogy::holding(Rc::clone(&look), site(), Phiogy::board(), Ok(AT.to_string()), None).keeping(Kept::open(Some(store), Some(Phiora::at(&at))));
+    let desk = app.desk();
+    assert!(desk.show("lobby"));
+    // Three files, as the system's dialog gives them when three are picked:
+    // the kit tells the app of each (`errand::chosen`), in the order given.
+    let disk = folder("three");
+    let file: Vec<std::path::PathBuf> = ["one.pdf", "two.pdf", "three.pdf"].iter().map(|name| disk.join(name)).collect();
+    file.iter().for_each(|file| std::fs::write(file, PDF).expect("a file"));
+    let told = appkit::screen::errand::chosen("post", &file);
+    assert_eq!(told.len(), 3);
+    let mut stage = app.stage();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(told.iter().all(|word| stage.tell(word)), "each is shared");
+    // Each goes to the room, and each is carried by a message of its own.
+    let count = |path: &str| heard.lock().expect("what was asked").iter().filter(|(first, ..)| first.starts_with(path)).count();
+    assert!(until(|| count("POST /room/phiogy/lobby ") == 3), "{:?}", heard.lock().map(|all| all.iter().map(|one| one.0.clone()).collect::<Vec<_>>()));
+    assert_eq!(count("POST /room/phiogy/lobby/media"), 3);
+    let said: Vec<Value> = heard.lock().expect("what was asked").iter().filter(|(first, ..)| first.starts_with("POST /room/phiogy/lobby ")).map(|(.., body)| serde_json::from_slice(body).expect("JSON")).collect();
+    let mut id: Vec<&str> = said.iter().filter_map(|said| said["ref"].as_str()).collect();
+    id.sort_unstable();
+    id.dedup();
+    assert_eq!(id.len(), 3, "no two messages share an id, though said in the same moment: {said:?}");
+    assert!(until(|| desk.kept.going().is_empty()) && desk.kept.refused().is_empty());
+}
+
+#[test]
 fn what_is_not_taken_is_said_and_not_sent() {
     let (at, heard) = phiora();
     let look = Rc::new(Phiogy::look(""));

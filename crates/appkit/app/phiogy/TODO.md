@@ -39,8 +39,10 @@ window and a web page meet in the lobby. Left for the window:
 - [ ] **Polls and votes, status and Show me as** of other people.
 - [x] **Sharing in a room** (2026-12-06): a picture, a video or a file of
   this disk goes to the room through Phiora (`kept/media.rs`), and what
-  the room's people shared is read back and drawn. Still open: choosing
-  more than one file at a time; a video's poster when Phiogy sends one
+  the room's people shared is read back and drawn. Several files chosen
+  together each go, in a message of their own (appkit `screen/errand.rs`
+  asks for many). Still open: a phone has no way to choose a file yet;
+  a video's poster when Phiogy sends one
   (the web makes one, the window sends none, so its own videos stand
   under the play mark on the surface's light); playing a video inside
   the window (it opens in the system's own program); a file read for a
