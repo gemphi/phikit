@@ -60,6 +60,19 @@ def ready():
             return table.source()['work'].joinpath(mine[kind], *more)
         of.lady = True
         place.of = of
+    import act
+    if not getattr(act.moves, 'lady', False):
+        told = act.moves
+
+        def moves(name='act'):
+            # The posing system's poses are composed, not rows of their own: the
+            # table's name answers with them, so a scene row strikes them like any.
+            if name == 'lady-posing':
+                import lady_posing
+                return lady_posing.moves()
+            return told(name)
+        moves.lady = True
+        act.moves = moves
 
 
 def person():
@@ -389,6 +402,9 @@ if __name__ == '__main__':
         case 'first':
             import lady_display
             lady_display.first()
+        case 'posing':
+            import lady_posing
+            lady_posing.run(words[1:])
         case 'index':
             index()
         case _:

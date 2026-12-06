@@ -359,6 +359,7 @@ where	4	4	garden	bower
 where	4	5	harbor	pier
 where	4	6	crown	dome-floor
 place	check	acro-lady/clip	clipping	checks
+place	posing	acro-lady/posing	composed	poses	of	the	posing	system	(lady-posing.tsv)
 #
 # worn: a look pictured (lady.py, through the vogue machinery) - its table; the colourway it
 # is worn in; the table its moves are in; the moves. One look a reference still:

@@ -1,0 +1,50 @@
+# The posing system (script/character/lady_posing.py): a pose is a few VARIABLES over the
+# joins - her weight, her head, a named shape an arm or a leg holds - never a sheet of
+# angles. Every shape is taken by name from a measured move (lady-pose.tsv) and mirrored
+# to either side, so each number is measured once and composed many times; the poses the
+# stills provide that are not measured yet are written here as rows, and any new pose is
+# one row more. act.moves('lady-posing') answers the composed poses (lady.ready wires it),
+# so any scene row - worn, firsther, at - can name this table and strike them.
+#
+# arm: a named arm shape - the measured move it is taken from; the side it was measured
+# on (an arm asked for on the other side is mirrored).
+arm	perch	chatty-bird	R
+arm	shoulder	chatty-shoulder	R
+arm	hip	cowboy-stand	L
+arm	hang	sailor-walk	L
+arm	collar	sailor-walk	R
+arm	out	saloon-kick	L
+arm	down	bead-stand	L
+arm	raised	bead-dance	L
+arm	glance	bead-glance	R
+arm	hair	bead-hair	L
+arm	preen	bead-preen	R
+#
+# leg: a named leg shape - the measured move; the side. stand is the flat standing leg;
+# the rest are working legs (crossed, kicked, swung, lifted, striding, trailing, on tip).
+leg	stand	bead-stand	R
+leg	cross	cowboy-stand	R
+leg	kick	saloon-kick	R
+leg	swing	bead-stand	L
+leg	lift	bead-dance	R
+leg	stride	sailor-walk	L
+leg	trail	sailor-walk	R
+leg	tip	bead-glance	R
+#
+# weight: how far a full weight leans her hips (m toward the standing leg), how far it
+# rolls them (deg), and her hips' drop (guard.tsv's rule edge) - read off the measured
+# moves (bead-stand -0.115 at full right, bead-dance +0.051 easy left).
+weight	0.08	2.0	-0.055
+#
+# pose: a composed pose - its name; the look its card wears; her weight (-1 all on her
+# right leg .. 1 all on her left); her head's turn (as lady-pose.tsv's head rows: rx ry
+# rz); the shape each arm holds; the shape each leg holds; her grip (side:share or -);
+# the foot her weight rests through (touch side or -).
+pose	both-hips	scarlet	0.4	8	0	-10	hip	hip	stand	cross	-	L
+pose	hands-high	venus	0.5	12	-6	15	raised	raised	stand	lift	-	L
+pose	parade	teal	0.0	5	0	0	down	down	stride	trail	-	R
+pose	kick-left	ember	-0.6	18	-7	-32	out	out	kick	stand	L:0.7	R
+pose	look-back	raven	-0.4	16	-9	-160	hang	glance	stand	tip	-	R
+pose	coquette	seville	0.5	10	3	-24	hip	collar	stand	cross	-	L
+pose	perch-call	fur	0.4	30	-12	-18	out	perch	stand	cross	R:0.9	L
+pose	preen-hair	tunic	0.3	6	-10	14	hair	preen	stand	tip	-	R

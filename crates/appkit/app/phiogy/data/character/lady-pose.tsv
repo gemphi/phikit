@@ -80,24 +80,24 @@ grip	cowboy-stand	R	0.5
 hold	cowboy-stand	none
 touch	cowboy-stand	L
 #
-# bead-stand: the silver bead set, front (briefed with refs 22-27; the client's "front
-# arms-down" view) - her arms out-down by her thighs, her hands open, her left leg swung
-# up across to her left, stood on her right leg.
+# bead-dance: the silver bead set, the dance frame (briefed with refs 22-27) - her arms
+# flung down-out to her sides, her hands open, her left leg swung up across to her left,
+# stood on her right leg. Named the dance at the client's direction.
 # The fit (`air`) sank her standing foot 0.165 under the ground: that step is stood back
 # on it and the painted gap carried to the swung foot instead.
-lean	bead-stand	-0.115	-0.014	-0.055	-2.0	1.8	-0.1
-turn	bead-stand	head	10.2	-14.4	17.5
-turn	bead-stand	hand_fk.L	-0.0	-3.7	0.4
-turn	bead-stand	hand_fk.R	-0.8	4.5	-1.6
-aim	bead-stand	upper_arm_fk.R	-0.60	-0.26	-0.76
-aim	bead-stand	forearm_fk.R	-0.66	-0.28	-0.70
-aim	bead-stand	upper_arm_fk.L	0.61	0.18	-0.77
-aim	bead-stand	forearm_fk.L	0.75	-0.26	-0.61
-step	bead-stand	L	0.291	-0.039	0.530	20	0	15
-step	bead-stand	R	-0.041	-0.011	0.000	0	0	0
-knee	bead-stand	R	0.459	0.109	0.600
-knee	bead-stand	L	-0.439	0.025	1.030
-hold	bead-stand	none
+lean	bead-dance	-0.115	-0.014	-0.055	-2.0	1.8	-0.1
+turn	bead-dance	head	10.2	-14.4	17.5
+turn	bead-dance	hand_fk.L	-0.0	-3.7	0.4
+turn	bead-dance	hand_fk.R	-0.8	4.5	-1.6
+aim	bead-dance	upper_arm_fk.R	-0.60	-0.26	-0.76
+aim	bead-dance	forearm_fk.R	-0.66	-0.28	-0.70
+aim	bead-dance	upper_arm_fk.L	0.61	0.18	-0.77
+aim	bead-dance	forearm_fk.L	0.75	-0.26	-0.61
+step	bead-dance	L	0.291	-0.039	0.530	20	0	15
+step	bead-dance	R	-0.041	-0.011	0.000	0	0	0
+knee	bead-dance	R	0.459	0.109	0.600
+knee	bead-dance	L	-0.439	0.025	1.030
+hold	bead-dance	none
 #
 # bead-glance: the silver bead set from behind (briefed with refs 22-27) - her back to the
 # house, looking out over her left shoulder, her right hand on her hip (the ring hand, as
@@ -120,24 +120,25 @@ knee	bead-glance	L	0.501	0.465	-0.267
 hold	bead-glance	none
 touch	bead-glance	R
 #
-# bead-dance: the silver bead set, dancing (briefed with refs 22-27) - stood on her left
+# bead-skip: the silver bead set, the skip (briefed with refs 22-27; the task sheet's
+# "arms raised bent at the elbows" wording sits on this view) - stood on her left
 # leg, her right leg swung up bent across it, both arms raised bent at the elbows, her
 # hands open by her head.
 # The fit (`air`) sank her standing foot 0.083 under the ground: that step is stood back
 # on it and the painted gap carried to the raised foot instead.
-lean	bead-dance	0.051	-0.039	-0.055	-2.5	0.9	0.0
-turn	bead-dance	head	18.6	-9.0	-34.5
-turn	bead-dance	hand_fk.L	-4.2	-6.6	6.5
-turn	bead-dance	hand_fk.R	-3.2	4.7	4.5
-aim	bead-dance	upper_arm_fk.R	-0.86	-0.36	-0.35
-aim	bead-dance	forearm_fk.R	-0.70	-0.46	0.54
-aim	bead-dance	upper_arm_fk.L	0.69	0.31	-0.66
-aim	bead-dance	forearm_fk.L	-0.26	-0.68	0.69
-step	bead-dance	R	-0.074	-0.179	0.416	30	0	-10
-step	bead-dance	L	-0.006	-0.001	0.000	0	0	0
-knee	bead-dance	R	-0.496	0.218	-1.166
-knee	bead-dance	L	-0.383	0.236	0.267
-hold	bead-dance	none
+lean	bead-skip	0.051	-0.039	-0.055	-2.5	0.9	0.0
+turn	bead-skip	head	18.6	-9.0	-34.5
+turn	bead-skip	hand_fk.L	-4.2	-6.6	6.5
+turn	bead-skip	hand_fk.R	-3.2	4.7	4.5
+aim	bead-skip	upper_arm_fk.R	-0.86	-0.36	-0.35
+aim	bead-skip	forearm_fk.R	-0.70	-0.46	0.54
+aim	bead-skip	upper_arm_fk.L	0.69	0.31	-0.66
+aim	bead-skip	forearm_fk.L	-0.26	-0.68	0.69
+step	bead-skip	R	-0.074	-0.179	0.416	30	0	-10
+step	bead-skip	L	-0.006	-0.001	0.000	0	0	0
+knee	bead-skip	R	-0.496	0.218	-1.166
+knee	bead-skip	L	-0.383	0.236	0.267
+hold	bead-skip	none
 #
 # bead-hair: the silver bead set, hand in hair (the client's "hand-in-hair" view) - her
 # left hand buried in her hair, her right arm down past her bracelet wrist to the
@@ -179,24 +180,25 @@ knee	bead-preen	L	-0.526	0.569	0.533
 hold	bead-preen	none
 touch	bead-preen	L	R
 #
-# bead-holder: the silver bead set with the gold cigarette holder - stood with her legs
+# bead-stand: the silver bead set with the gold cigarette holder (the task's "front,
+# arms down by her thighs") - stood with her legs
 # crossed close, her right hand at her hip, her left arm down by her thigh (the holder
 # is not modelled), her face a little to her right.
-lean	bead-holder	-0.012	-0.035	-0.055	-2.0	1.7	-0.1
-turn	bead-holder	head	18.7	-2.7	42.5
-turn	bead-holder	hand_fk.L	8.9	-8.1	2.2
-turn	bead-holder	hand_fk.R	-10.2	4.5	-13.9
-aim	bead-holder	upper_arm_fk.R	0.25	-0.54	-0.80
-aim	bead-holder	forearm_fk.R	0.77	-0.50	-0.40
-aim	bead-holder	upper_arm_fk.L	0.64	-0.26	-0.73
-aim	bead-holder	forearm_fk.L	0.61	-0.43	-0.66
-step	bead-holder	R	0.026	0.055	0.000	0	0	0
-step	bead-holder	L	-0.026	-0.065	0.000	0	0	0
-knee	bead-holder	R	0.517	0.631	0.191
-knee	bead-holder	L	0.415	0.487	-0.107
-grip	bead-holder	L	0.4
-hold	bead-holder	none
-touch	bead-holder	R
+lean	bead-stand	-0.012	-0.035	-0.055	-2.0	1.7	-0.1
+turn	bead-stand	head	18.7	-2.7	42.5
+turn	bead-stand	hand_fk.L	8.9	-8.1	2.2
+turn	bead-stand	hand_fk.R	-10.2	4.5	-13.9
+aim	bead-stand	upper_arm_fk.R	0.25	-0.54	-0.80
+aim	bead-stand	forearm_fk.R	0.77	-0.50	-0.40
+aim	bead-stand	upper_arm_fk.L	0.64	-0.26	-0.73
+aim	bead-stand	forearm_fk.L	0.61	-0.43	-0.66
+step	bead-stand	R	0.026	0.055	0.000	0	0	0
+step	bead-stand	L	-0.026	-0.065	0.000	0	0	0
+knee	bead-stand	R	0.517	0.631	0.191
+knee	bead-stand	L	0.415	0.487	-0.107
+grip	bead-stand	L	0.4
+hold	bead-stand	none
+touch	bead-stand	R
 #
 # chatty-shoulder: Chatty-Whims with the parrot at her shoulder (ref-30, the bust detail
 # of the sculptor's parrot piece) - stood square, her weight even, her left hand raised
