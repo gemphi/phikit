@@ -14,6 +14,7 @@ belt
 blend
 book
 bookmark
+bookmark-check
 boots
 bowtie
 box
@@ -24,6 +25,7 @@ brooch
 camera
 cap
 cape
+card
 chat
 check
 check-circle
@@ -37,6 +39,7 @@ clock
 clutch
 coat
 coin
+columns
 compass
 component
 cone
@@ -124,6 +127,7 @@ letter-x
 letter-y
 letter-z
 lightbulb
+link
 lipstick
 list
 lock
@@ -178,6 +182,7 @@ sandal
 scale
 scarf
 scissors
+screen-share
 screens
 search
 select
@@ -217,11 +222,13 @@ type
 undo
 unlock
 user
+user-check
 user-plus
 users
 veil
 vest
 video
+video-off
 volume
 volume-x
 vote

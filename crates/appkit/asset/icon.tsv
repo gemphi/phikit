@@ -145,6 +145,10 @@ download	run	3.5 16 0, 3.5 20.5 3, 20.5 20.5 3, 20.5 16 0
 external-link	run	10 6 0, 3.5 6 3, 3.5 20.5 3, 18 20.5 3, 18 14 0
 external-link	run	13.5 3.5 0, 20.5 3.5 0.5, 20.5 10.5 0
 external-link	run	20.5 3.5 0, 11 13 0
+# A link: two halves of a pill facing each other, and the bar that joins them.
+link	run	10 7 0, 2.5 7 5.5, 2.5 17 5.5, 10 17 0
+link	run	14 7 0, 21.5 7 5.5, 21.5 17 5.5, 14 17 0
+link	run	8 12 0, 16 12 0
 copy	ring	8 8 3, 21 8 3, 21 21 3, 8 21 3
 copy	run	16 4 0, 16 3 0.5, 3 3 3, 3 16 3, 4 16 0
 layers	ring	12 3 1, 21.5 8 1, 12 13 1, 2.5 8 1
@@ -164,6 +168,10 @@ mic-off	run	3.5 3.5 0, 20.5 20.5 0
 # Be seen: a camera's box and its eye.
 video	ring	2.5 6 3.5, 15 6 3.5, 15 18 3.5, 2.5 18 3.5
 video	ring	15 10 0.5, 21.5 6.5 1.5, 21.5 17.5 1.5, 15 14 0.5
+# Camera off: the camera struck through, as the mic is (the web's call, 6 December 2026).
+video-off	ring	2.5 6 3.5, 15 6 3.5, 15 18 3.5, 2.5 18 3.5
+video-off	ring	15 10 0.5, 21.5 6.5 1.5, 21.5 17.5 1.5, 15 14 0.5
+video-off	run	3.5 3.5 0, 20.5 20.5 0
 camera	ring	2.5 6.5 3.5, 21.5 6.5 3.5, 21.5 20 3.5, 2.5 20 3.5
 camera	ring	8 9.5 4, 16 9.5 4, 16 17.5 4, 8 17.5 4
 camera	run	8.5 6.5 0, 9.5 3.5 1, 14.5 3.5 1, 15.5 6.5 0
@@ -187,6 +195,10 @@ user-plus	ring	5 3 4, 13 3 4, 13 11 4, 5 11 4
 user-plus	run	2.5 21 0, 2.5 15 4.5, 15.5 15 4.5, 15.5 21 0
 user-plus	run	19.5 6 0, 19.5 12 0
 user-plus	run	16.5 9 0, 22.5 9 0
+# A friend already: the person and a check where the plus was.
+user-check	ring	5 3 4, 13 3 4, 13 11 4, 5 11 4
+user-check	run	2.5 21 0, 2.5 15 4.5, 15.5 15 4.5, 15.5 21 0
+user-check	run	16 9.5 0, 18.25 11.75 0.5, 22 7 0
 log-in	run	14.5 3.5 0, 20.5 3.5 3, 20.5 20.5 3, 14.5 20.5 0
 log-in	run	3.5 12 0, 14.5 12 0
 log-in	run	10 7.5 0, 14.5 12 0.5, 10 16.5 0
@@ -196,6 +208,10 @@ log-out	run	16 7.5 0, 20.5 12 0.5, 16 16.5 0
 message-circle	ring	2.5 2.5 9.5, 21.5 2.5 9.5, 21.5 21.5 9.5, 2.5 21.5 1.5
 wallet	ring	2.5 5.5 3, 21.5 5.5 3, 21.5 19.5 3, 2.5 19.5 3
 wallet	ring	15 10.5 1, 21.5 10.5 1, 21.5 14.5 1, 15 14.5 1
+# A card: the frame, its stripe, and the line of its number.
+card	ring	2.5 5 3, 21.5 5 3, 21.5 19 3, 2.5 19 3
+card	run	2.5 10 0, 21.5 10 0
+card	run	6 15 0, 10 15 0
 trash-2	run	4 6.5 0, 20 6.5 0
 trash-2	run	9 6.5 0, 9 3.5 1.5, 15 3.5 1.5, 15 6.5 0
 trash-2	run	5.5 6.5 0, 6.5 21 3, 17.5 21 3, 18.5 6.5 0

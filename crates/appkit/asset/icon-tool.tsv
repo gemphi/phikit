@@ -83,6 +83,10 @@ panel-left	ring	3 4 3.5, 21 4 3.5, 21 20 3.5, 3 20 3.5
 panel-left	run	9 4 0, 9 20 0
 panel-right	ring	3 4 3.5, 21 4 3.5, 21 20 3.5, 3 20 3.5
 panel-right	run	15 4 0, 15 20 0
+# Columns: the panels' frame in three.
+columns	ring	3 4 3.5, 21 4 3.5, 21 20 3.5, 3 20 3.5
+columns	run	9 4 0, 9 20 0
+columns	run	15 4 0, 15 20 0
 panel-top	ring	3 4 3.5, 21 4 3.5, 21 20 3.5, 3 20 3.5
 panel-top	run	3 9.5 0, 21 9.5 0
 panel-bottom	ring	3 4 3.5, 21 4 3.5, 21 20 3.5, 3 20 3.5

@@ -42,6 +42,9 @@ poll	pill	10 4 4 16.5
 poll	pill	16.5 8.5 4 12
 # A bookmark: a message kept.
 bookmark	ring	6 3.5 1.5, 18 3.5 1.5, 18 20.5 0, 12 15.5 1, 6 20.5 0
+# Kept: the bookmark with a check in it.
+bookmark-check	ring	6 3.5 1.5, 18 3.5 1.5, 18 20.5 0, 12 15.5 1, 6 20.5 0
+bookmark-check	run	9 8.75 0, 11 10.75 0.5, 15 6.75 0
 # A clock: a reminder.
 clock	ring	3.5 3.5 8.5, 20.5 3.5 8.5, 20.5 20.5 8.5, 3.5 20.5 8.5
 clock	run	12 7 0, 12 12 1, 15.5 14 0
@@ -49,6 +52,12 @@ clock	run	12 7 0, 12 12 1, 15.5 14 0
 monitor	ring	2.5 4 2, 21.5 4 2, 21.5 16 2, 2.5 16 2
 monitor	run	12 16 0, 12 20 0
 monitor	run	8 20.5 0, 16 20.5 0
+# Show the screen: the monitor, and the arrow up in it.
+screen-share	ring	2.5 4 2, 21.5 4 2, 21.5 16 2, 2.5 16 2
+screen-share	run	12 16 0, 12 20 0
+screen-share	run	8 20.5 0, 16 20.5 0
+screen-share	run	12 12.5 0, 12 7.5 0
+screen-share	run	9.5 10 0, 12 7.5 0.5, 14.5 10 0
 # A host: a room under a roof, its door a pill.
 host	run	2.5 11 0, 12 3.5 1.5, 21.5 11 0
 host	ring	5 9.5 0, 19 9.5 0, 19 20.5 1.5, 5 20.5 1.5
