@@ -1,0 +1,59 @@
+# What people share in a room besides words, as the web's room sends
+# it (puikit: app/phi-kit/src/media.ts; Phiora: src/media.mjs and
+# data/media.json), read by kept/media.rs.
+#
+# Each ending a file of the person's disk may have: the kind Phiora
+# takes it as and the type it is sent as. Phiora decides again from its
+# bytes, and holds each kind to its own size. A file with another
+# ending is not sent.
+png	picture	image/png
+jpg	picture	image/jpeg
+jpeg	picture	image/jpeg
+webp	picture	image/webp
+gif	picture	image/gif
+mp4	video	video/mp4
+m4v	video	video/mp4
+mov	video	video/quicktime
+webm	video	video/webm
+pdf	file	application/pdf
+txt	file	text/plain; charset=utf-8
+md	file	text/markdown; charset=utf-8
+csv	file	text/csv; charset=utf-8
+zip	file	application/zip
+docx	file	application/vnd.openxmlformats-officedocument.wordprocessingml.document
+xlsx	file	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+pptx	file	application/vnd.openxmlformats-officedocument.presentationml.presentation
+glb	file	model/gltf-binary
+usdz	file	model/vnd.usdz+zip
+blend	file	application/x-blender
+# The kinds, by those names.
+kind.picture	picture
+kind.video	video
+kind.file	file
+# Where what the room's people shared is kept in the person's folder
+# once it was read: under it, a folder a room, and in that a folder a
+# file by its id there, the file under its own name. Where there is no
+# folder, under the system's own place for passing files.
+folder	media
+passing	phiogy-media
+# What Phiora answers: that it took a file, and the names in what it
+# says (the file as it keeps it, its id, a poster's, why it did not
+# take it); that what is asked for is elsewhere (the media store), and
+# the head that says where.
+taken	201
+answer.media	media
+answer.id	id
+answer.kind	kind
+answer.name	name
+answer.size	size
+answer.poster	poster
+answer.message	message
+moved	302
+location	location
+# Why a file was not sent, where Phiora did not say: {name} is its name.
+say.guest	Sign in to share pictures, videos and files with the room.
+say.nowhere	The room cannot be reached just now, so {name} was not sent.
+say.kind	{name} is no picture, video or file the room takes.
+say.unread	{name} could not be read on this disk.
+say.unsent	{name} was not sent: {why}
+say.why	the room did not take it

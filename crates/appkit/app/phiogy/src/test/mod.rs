@@ -33,6 +33,7 @@ mod ring;
 mod room;
 mod save;
 mod search;
+mod share;
 mod shop;
 mod part;
 mod peer;

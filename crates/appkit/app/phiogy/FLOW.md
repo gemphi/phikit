@@ -72,7 +72,8 @@ As a user I would like to:
 | 30 | look at what a shop has | a page of its menu is its things in a grid: picture, name, price, and how each stands, a press on which adds it to the bag or takes it out; a press on a thing opens its own page (52): its picture and views, its tabs of what is said of it, its facts, its figures, its other colours and more like it, and the way back | `shop::step_30_a_page_of_a_shop_is_its_things_and_a_thing_has_a_page_of_its_own` |
 | 31 | pay for my bag | the bag lists what I picked with the subtotal, the total and what my wallet holds, each sum on a ground of its own at its line's end; Pay from wallet takes the whole total, empties the bag and puts the things under Yours; a bag the wallet cannot pay is not paid; a line is taken out at its end | `shop::step_31_the_bag_is_paid_from_the_wallet_and_what_was_bought_stays_mine` |
 | 32 | see my account | Account, in the Menu, is a drawer at the right: who I am, my wallet coin by coin and in all, each amount on a ground of its own at its line's end, the look, my profile; where Phiora lets anyone be one of its members to try things, being one and being nobody again | `account::step_32_the_account_is_who_i_am_my_wallet_and_the_look`, `account::where_phiora_answers_the_account_says_who_it_says_i_am`; against the real Node Phiora: step 7 of `node script/phiora.mjs` |
-| 33 | post a picture | the control before Send asks the system which file of this disk; the picture is said in the room as a message of mine, drawn in the stream, and the last of the room's pictures in the viewer. A file that is no picture is not posted | `left::step_33_a_picture_of_this_disk_is_posted_in_a_room_and_opens_in_the_viewer` |
+| 33 | share a picture, a video or a file | the control before Send asks the system which file of this disk; with Phiora answering and the person signed in, it goes to the room under their session ("Sending NAME - N%" over the field as it goes) and a message of its own carries it, so the room's people see it, on the web too. A guest, or a window with no Phiora, posts a picture as before, kept with them; a file the room does not take is said not to be sent | `left::step_33_a_picture_of_this_disk_is_posted_in_a_room_and_opens_in_the_viewer`, `share::a_file_of_this_disk_is_sent_to_the_room_and_carried_by_a_message_of_its_own`, `share::what_is_not_taken_is_said_and_not_sent` |
+| 33b | see what the room's people shared | what a message carries is read through Phiora (only the room's people reach it) and kept in my folder, each once: a picture stands where a posted picture does and is in the viewer, a video stands as its poster under the play mark and plays in the system's own program when pressed, a file is a card with its name, its size and the download mark, and a press keeps a copy where I say | `share::what_the_room_s_people_shared_is_read_through_phiora_and_drawn_where_it_was_posted` |
 | 34 | mute somebody | Mute, on their profile, keeps what they said out of the stream: a line says they are muted where a row of theirs begins; Unmute brings it back | `left::step_34_what_a_muted_person_said_is_not_shown_until_they_are_unmuted` |
 | 35 | wear a theme | a theme's card shows its own colours; once bought, the press that stood for the bag puts it on, and the window's light takes its colour; the same press takes it off | `left::step_35_a_theme_shows_its_swatch_and_once_bought_is_worn_and_taken_off` |
 | 36 | sign in | in the account, where Phiora answers: a handle and a password, which is drawn as marks and gone from the field after; what Phiora refuses is said in Phiora's words | `signin::step_36_a_password_is_never_drawn_and_what_phiora_refuses_is_said_in_its_words`; against the real Node Phiora: step 8 of `node script/phiora.mjs` |
@@ -162,8 +163,10 @@ graph TB
     s12 --> s21["21 answer, like, pin"]
     s12 --> s22["22 search, and the pinned"]
     s12 --> s24["24 who somebody is"]
-    s20 --> s33["33 post a picture"]
+    s20 --> s33["33 share a picture, a video or a file"]
     s33 --> s15
+    s12 --> s33b["33b what the room's people shared"]
+    s33b --> s15
     s24 --> s34["34 mute them"]
     s14 --> s15["15 the viewer"]
     s24 --> s15

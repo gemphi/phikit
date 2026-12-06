@@ -64,7 +64,8 @@ enum Fault {
 
 /// The kinds of ask `data/phiora.tsv` has a head for: it reads (`Get`), keeps
 /// a document (`Put`), asks for something to be done or a record made
-/// (`Post`), changes a record (`Patch`) or takes one away (`Delete`).
+/// (`Post`), changes a record (`Patch`) or takes one away (`Delete`); sends
+/// a file as it is (`Send`) or reads one, whatever it is (`Fetch`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Verb {
     Get,
@@ -72,10 +73,12 @@ pub enum Verb {
     Post,
     Patch,
     Delete,
+    Send,
+    Fetch,
 }
 
 impl Verb {
-    pub const ALL: [Verb; 5] = [Verb::Get, Verb::Put, Verb::Post, Verb::Patch, Verb::Delete];
+    pub const ALL: [Verb; 7] = [Verb::Get, Verb::Put, Verb::Post, Verb::Patch, Verb::Delete, Verb::Send, Verb::Fetch];
 
     /// The name of its rows in `data/phiora.tsv`.
     fn row(self) -> &'static str {
@@ -85,6 +88,8 @@ impl Verb {
             Verb::Post => "post",
             Verb::Patch => "patch",
             Verb::Delete => "delete",
+            Verb::Send => "send",
+            Verb::Fetch => "fetch",
         }
     }
 }
@@ -106,6 +111,8 @@ pub struct Phiora {
 
 /// What Phiora answered: its status, the lines of its head, its words.
 type Answer = (String, Vec<String>, String);
+/// The same, what follows its head as it came.
+pub type Bytes = (String, Vec<String>, Vec<u8>);
 
 impl Phiora {
     /// What the window calls itself, with the system it runs on by the
@@ -154,17 +161,25 @@ impl Phiora {
     /// Ask one thing, and read all of the answer. Nothing when Phiora is
     /// not there, or takes longer than it is waited for.
     fn ask(&self, verb: Verb, path: &str, body: &str) -> Option<Answer> {
-        let kind = verb.row();
+        let (status, said, body) = self.ask_bytes(verb, path, "", body.as_bytes(), &mut |_| ())?;
+        Some((status, said, String::from_utf8(body).ok()?))
+    }
+
+    /// Ask one thing with a body of any kind (`kind` is its type, for a
+    /// `Send`), saying how far the body has gone (0 to 1) as it goes, and
+    /// read all of the answer as it came.
+    pub(crate) fn ask_bytes(&self, verb: Verb, path: &str, kind: &str, body: &[u8], told: &mut dyn FnMut(f32)) -> Option<Bytes> {
+        let row = verb.row();
         let path = format!("{}{path}", self.place.base);
-        let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", &self.speak).replace("{host}", &self.place.authority()).replace("{agent}", &self.agent()).replace("{cookie}", &self.cookie).replace("{length}", &body.len().to_string());
-        let lines = self.line.iter().filter(|(known, _)| known == kind).map(|(_, line)| fill(line) + "\r\n");
-        let asked = lines.collect::<String>() + "\r\n" + body;
+        let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", &self.speak).replace("{host}", &self.place.authority()).replace("{agent}", &self.agent()).replace("{cookie}", &self.cookie).replace("{length}", &body.len().to_string()).replace("{type}", kind);
+        let lines = self.line.iter().filter(|(known, _)| known == row).map(|(_, line)| fill(line) + "\r\n");
+        let asked = lines.collect::<String>() + "\r\n";
         // Over the wire kept from the last answer; where the server let
         // that go while it waited, over a new one.
-        match self.held.take().map(|wire| self.over(wire, &asked)) {
+        match self.held.take().map(|wire| self.over(wire, asked.as_bytes(), body, told)) {
             Some(Ok(answer)) => Some(answer),
             Some(Err(Fault::Failed)) => None,
-            Some(Err(Fault::Gone)) | None => self.over(self.wire()?, &asked).ok(),
+            Some(Err(Fault::Gone)) | None => self.over(self.wire()?, asked.as_bytes(), body, told).ok(),
         }
     }
 
@@ -178,8 +193,15 @@ impl Phiora {
     /// Send an ask over a wire and read its answer; the wire is kept for
     /// the next one unless the server said it ends it, or did not say
     /// where its answer ends.
-    fn over(&self, mut wire: BufReader<Wire>, asked: &str) -> Result<Answer, Fault> {
-        wire.get_mut().write_all(asked.as_bytes()).map_err(|_| Fault::Gone)?;
+    fn over(&self, mut wire: BufReader<Wire>, asked: &[u8], body: &[u8], told: &mut dyn FnMut(f32)) -> Result<Bytes, Fault> {
+        wire.get_mut().write_all(asked).map_err(|_| Fault::Gone)?;
+        // The body a piece at a time, saying how far it has gone; a wire
+        // that fails after the first piece failed the ask (it may be taken).
+        let piece = self.word.get("piece").parse::<usize>().unwrap_or(1).max(1);
+        for (at, part) in body.chunks(piece).enumerate() {
+            wire.get_mut().write_all(part).map_err(|_| if at == 0 { Fault::Gone } else { Fault::Failed })?;
+            told(((at * piece + part.len()) as f32 / body.len() as f32).min(1.0));
+        }
         let (status, said) = match head(&mut wire) {
             Ok((status, _)) if status.is_empty() => return Err(Fault::Gone),
             Ok(answer) => answer,
@@ -195,7 +217,7 @@ impl Phiora {
         if !ends && (net::framed(&said) || status == self.word.get("kept")) {
             self.held.keep(wire);
         }
-        Ok((status, said, String::from_utf8(body).map_err(|_| Fault::Failed)?))
+        Ok((status, said, body))
     }
 
     /// What Phiora answers a path with. Nothing when it is not there,
