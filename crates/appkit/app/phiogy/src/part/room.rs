@@ -112,6 +112,13 @@ impl PDraw for Room {
         match self.desk.voice() {
             true => show(&self.voice, paint, origin),
             false => {
+                // The stream stands on a soft ground of its own, so the
+                // room reads as a grouped surface and not a bare white
+                // field (the user, 7 December 2026: "bgs are not in
+                // place, it's all filled white").
+                for room in [self.stream.frame()].into_iter().filter(|room| room.size.width > 0.0 && room.size.height > 0.0) {
+                    light::label(paint, PRect { origin: origin.plus(room.origin), size: room.size }.inset(gap / 4.0), radius, PLight::Soft, true, "");
+                }
                 show(&self.calling, paint, origin);
                 show(&self.stream, paint, origin);
             }
