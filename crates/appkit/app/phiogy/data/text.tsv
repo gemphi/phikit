@@ -451,6 +451,25 @@ guide.tab.older	Older
 guide.none.recent	Nothing recent
 guide.none.favorite	No favorites yet
 guide.none.older	Nothing older
+guide.tab.unread	Unread
+guide.none.unread	Nothing unread
+# The direct list, as Snapchat's chat list reads (the user, 7 December
+# 2026): a conversation's last word and how it stands - sent (mine, on
+# its way), delivered (mine, the room has it), opened (theirs, seen),
+# unread (theirs, not yet) - how long ago, the two together, a message
+# that is a picture alone, and a conversation nothing was said in.
+inbox.title	Messages
+chat.sent	Sent
+chat.delivered	Delivered
+chat.opened	Opened
+chat.unread	Unread
+chat.when	{status} - {ago}
+chat.picture	Sent a picture
+chat.none	Nothing said yet
+ago.now	Now
+ago.minute	{n}m
+ago.hour	{n}h
+ago.day	{n}d
 room.fave	Add to favorites
 room.unfave	Remove from favorites
 search.hint	Search rooms, people, hosts, worlds, clubs, shows

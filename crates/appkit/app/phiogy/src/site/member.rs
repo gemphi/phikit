@@ -42,6 +42,17 @@ pub struct Member {
     pub verified: bool,
 }
 
+/// The word of the rooms' file for somebody who is not about.
+pub const OFF: &str = "off";
+
+impl Member {
+    /// Whether they are here now: the file says where they are, and not
+    /// that they are off.
+    pub fn here(&self) -> bool {
+        !self.presence.is_empty() && self.presence != OFF
+    }
+}
+
 /// A club somebody holds: its id, its name, its mark, its holders.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Club {

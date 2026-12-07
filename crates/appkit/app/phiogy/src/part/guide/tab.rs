@@ -1,9 +1,11 @@
-//! The tabs over the guide: Recent, Favorites, Older. With none chosen
-//! the guide lists every place and room; a tab keeps the rooms it is
-//! for, and a press on the chosen one lets them all back. Which tabs
-//! there are is `data/app.tsv`'s (`guide`), and what a person chose is
-//! kept with their other choices.
+//! The tabs over the guide: Unread, Recent, Favorites, Older. With none
+//! chosen the guide lists every place and room; a tab keeps the rooms
+//! it is for, and a press on the chosen one lets them all back. Which
+//! tabs there are is `data/app.tsv`'s (`guide`), and what a person
+//! chose is kept with their other choices.
 //!
+//! * Unread: a room where something waits (`last.rs`); the chip counts
+//!   how many rooms do, as Snapchat's does.
 //! * Recent: a room the person opened not long ago (`recent`, in hours,
 //!   of `data/app.tsv`), or one where something waits for them.
 //! * Favorites: a room they starred from its title, and the room of a
@@ -20,11 +22,12 @@ use appkit::service::PTable;
 use appkit::pui::state::{PState, flag};
 
 use super::super::state::CHOICE;
-use super::super::{Desk, GAP, LINE, Rung};
+use super::super::{Desk, GAP, Rung};
 use crate::{data, hour};
 
 /// What the chosen tab is kept under, and the tabs by their names.
 pub const TAB: &str = "guide";
+pub const UNREAD: &str = "unread";
 pub const RECENT: &str = "recent";
 pub const FAVORITE: &str = "favorite";
 /// The theme's token for how many hours ago a room was opened at most
@@ -86,6 +89,12 @@ impl Desk {
         }).filter(|(_, rung)| !rung.is_empty()).collect()
     }
 
+    /// How many rooms of the place open something waits in: what the
+    /// Unread chip counts, since it sifts that place's rooms.
+    pub fn unread_here(&self) -> usize {
+        self.opened().map_or(0, |(_, all, _)| all.iter().filter(|rung| self.waits(&rung.id)).count())
+    }
+
     /// Whether the chosen tab keeps none of the open place's rooms, which
     /// stand all the same.
     pub fn unsifted(&self) -> bool {
@@ -98,6 +107,7 @@ impl Desk {
         let chosen = self.tabs().1;
         let keeps = |rung: &Rung| match chosen.as_str() {
             "" => true,
+            UNREAD => self.waits(&rung.id),
             RECENT => self.lately(rung),
             FAVORITE => self.starred(&rung.id) || (!rung.with.is_empty() && self.follows(&rung.with)),
             _ => !self.lately(rung),
@@ -136,9 +146,9 @@ impl Desk {
 
 impl super::Guide {
     /// How high what stands over the rows is: the banner, as it was last
-    /// drawn, then the tabs, a row and a little under it.
+    /// drawn, then the tabs as they were, and a little under them.
     pub(super) fn head(&self) -> f32 {
-        self.banner.get() + self.desk.size(LINE) + self.desk.size(GAP) * 1.25
+        self.banner.get() + self.tall.get() + self.desk.size(GAP) / 4.0
     }
 
     /// The host whose room is open, by its picture and its name, for the
@@ -184,13 +194,24 @@ impl super::Guide {
     }
 
     /// Draw the tabs, the kit's group of pills, from a place: where
-    /// each stands, with its name.
+    /// each stands, with its name; Unread with how many rooms of the
+    /// place wait, while any does.
     pub(super) fn tabs(&self, paint: &mut dyn PPaint, origin: PPoint) -> Vec<(PRect, String)> {
         let (all, chosen) = self.desk.tabs();
-        let said: Vec<&str> = all.iter().map(|name| self.desk.text.get(&format!("guide.tab.{name}"))).collect();
-        let pill: Vec<(&str, &str, bool)> = said.iter().zip(&all).map(|(said, name)| ("", *said, *name == chosen)).collect();
-        // In the list's own width, a quarter of a gap in from each side.
+        let tally = self.desk.unread_here();
+        let said: Vec<String> = all.iter().map(|name| {
+            let word = self.desk.text.get(&format!("guide.tab.{name}"));
+            match (name.as_str(), tally) {
+                (UNREAD, tally) if tally > 0 => format!("{word} {tally}"),
+                _ => word.to_string(),
+            }
+        }).collect();
+        let pill: Vec<(&str, &str, bool)> = said.iter().zip(&all).map(|(said, name)| ("", said.as_str(), *name == chosen)).collect();
+        // In the list's own width, a quarter of a gap in from each side;
+        // on as many lines as they need, each a band of its own.
         let apart = paint.size(GAP) / 4.0;
-        pill.draw_in(paint, PPoint::new(origin.x + apart, origin.y), self.frame.size.width - apart * 2.0).into_iter().zip(all).collect()
+        let (rect, tall) = pill.draw_lines(paint, PPoint::new(origin.x + apart, origin.y), self.frame.size.width - apart * 2.0);
+        self.tall.set(tall);
+        rect.into_iter().zip(all).collect()
     }
 }

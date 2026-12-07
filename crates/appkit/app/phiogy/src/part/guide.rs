@@ -10,7 +10,8 @@
 //! shown at a time: the one whose room is open (`tab.rs`, `sifted`).
 //! While the person is in a voice room, that room stands at its foot
 //! (`foot`), whichever page is open. Over its rows are its tabs (`tab`):
-//! Recent, Favorites, Older.
+//! Unread, Recent, Favorites, Older. The person a conversation is with
+//! wears a dot at their face while they are here now (`here.rs`).
 
 mod foot;
 pub mod tab;
@@ -61,13 +62,16 @@ pub struct Guide {
     point: Cell<Option<PPoint>>,
     tab: RefCell<Vec<(PRect, String)>>,
     /// How high the open host's banner stood when last drawn (none
-    /// without one).
+    /// without one), and how high the tabs stood: on one line, or on
+    /// more where the column is too narrow for them side by side.
     banner: Cell<f32>,
+    tall: Cell<f32>,
 }
 
 impl Guide {
     pub fn new(desk: Desk) -> Guide {
-        Guide { frame: PRect::default(), foot: Foot::new(desk.clone()), desk, scroll: Cell::default(), origin: Cell::default(), over: Cell::default(), point: Cell::default(), tab: RefCell::default(), banner: Cell::default() }
+        let tall = Cell::new(desk.size(LINE) + desk.size(GAP));
+        Guide { frame: PRect::default(), foot: Foot::new(desk.clone()), desk, scroll: Cell::default(), origin: Cell::default(), over: Cell::default(), point: Cell::default(), tab: RefCell::default(), banner: Cell::default(), tall }
     }
 
     /// Every row, in order: each place's name, its categories, their
@@ -172,6 +176,10 @@ impl PDraw for Guide {
                     match self.desk.site.face(&plate.with) {
                         Some(cell) => paint.picture(&cell.sheet, seat.inset(-gap / 8.0), icon, PFit::Cell { column: cell.column, index: cell.index }),
                         None => paint.icon(self.desk.icon(&plate.icon), seat, ink),
+                    }
+                    // The person a conversation is with, here now.
+                    if self.desk.here(&plate.with) {
+                        super::here::dot(paint, seat);
                     }
                     // How many are on its line; else how many things wait there.
                     let waits = Some(plate.count.max(self.desk.waiting(&plate.id))).filter(|count| *count > 0).map(|count| count.to_string());

@@ -167,6 +167,11 @@ impl PLayer<'_> {
             (_, Some(record)) => (fill(&line.value), record.name.clone(), false),
             (_, None) => (fill(&line.value), row.to_string(), false),
         };
+        // A dot for one who is not here, a badge with nothing to count:
+        // no part, and no room taken.
+        if kind.silent() && text.is_empty() {
+            return None;
+        }
         Some(PItem { kind, place: line.place, text, go: fill(&line.go), key, on })
     }
 

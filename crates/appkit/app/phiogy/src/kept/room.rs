@@ -58,6 +58,13 @@ impl Kept {
         }
     }
 
+    /// What was said in a room as Phiora last gave it, without asking
+    /// for the room: for a list of every conversation, which asks for
+    /// none of them (the thread asks for the one the person is in).
+    pub fn overheard(&self, room: &str) -> Vec<Value> {
+        self.said.lock().map(|said| said.get(room).cloned().unwrap_or_default()).unwrap_or_default()
+    }
+
     /// What was done to the messages of the room the person is in, as
     /// Phiora has it.
     fn done(&self) -> Value {

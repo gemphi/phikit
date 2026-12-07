@@ -170,6 +170,10 @@ impl PDraw for Title {
             Some(cell) => {
                 let rect = PRect::new(origin.x + start, middle - face / 2.0, face, face);
                 paint.picture(&cell.sheet, rect, face / 2.0, PFit::Cell { column: cell.column, index: cell.index });
+                // Here now: the dot at their face (`here.rs`).
+                if self.desk.here(&plate.with) {
+                    super::here::dot(paint, rect);
+                }
                 self.face.set(rect);
                 (face, start + face + gap / 2.0)
             }

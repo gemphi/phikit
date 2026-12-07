@@ -37,13 +37,13 @@ message	You	Call in five?	-	initial=B
 caller	Lora Vale	Talking	-	initial=L
 caller	Mina Okoro	Listening	-	initial=M
 caller	You	Muted	-	initial=B
-chat	Nova Gitt	See you at the show.	direct	initial=N
-chat	Lora Vale	Sent a picture	direct	initial=L
-chat	Wren Calloway	Thanks!	direct	initial=W
+chat	Nova Gitt	See you at the show.	direct	initial=N	status=Unread	ago=8m	when=Unread - 8m	here=Here now
+chat	Lora Vale	Sent a picture	direct	initial=L	status=Delivered	ago=1h	when=Delivered - 1h
+chat	Wren Calloway	Thanks!	direct	initial=W	status=Opened	ago=2d	when=Opened - 2d	here=Here now
 line	Nova Gitt	Are you coming to the show?	-	initial=N
 line	You	Yes, at five.	-	initial=B
 line	Nova Gitt	See you at the show.	-	initial=N
-person	Mina Okoro	In Spark Show with you	-	initial=M
+person	Mina Okoro	In Spark Show with you	-	initial=M	here=Here now
 person	Denzel Chikore	In Lava City with you	-	initial=D
 person	Zamani	Friend of Nova Gitt	-	initial=Z
 notice	Nova Gitt liked your post	2 h	-	initial=N
@@ -56,7 +56,8 @@ file	stage-plan.pdf	1.2 MB - Show and tell	-	initial=P	open=link:media/stage-pla
 file	spark-show.mp4	48 MB - Lobby	-	initial=V	open=link:media/spark-show.mp4
 file	lava-city.png	3.4 MB - Lava City	-	initial=P	open=link:media/lava-city.png
 me	Your name	@username	-	initial=B
-nav	Rooms	-	home
+inbox	Messages	-	-	unread=1
+nav	Rooms	-	home	badge={inbox.unread}
 nav	Feed	-	feed
 nav	Reels	-	reels
 nav	Hosts	-	hosts

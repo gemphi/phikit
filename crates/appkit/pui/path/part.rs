@@ -26,6 +26,10 @@ pub const MEDIA: &str = "path.media";
 /// names an icon in place of words.
 pub const STAGE: &str = "path.stage";
 pub const TILE: &str = "path.tile";
+/// How large the dot is that says somebody is here now, and how high a
+/// count's badge is.
+pub const DOT: &str = "path.dot";
+pub const BADGE: &str = "path.badge";
 pub const ICON: &str = "icon:";
 pub const LINE: &str = "text.line";
 pub const HEAD: &str = "head.line";
@@ -79,6 +83,12 @@ pub enum PKind {
     Icon,
     /// The whole of one record in a collection: what a press picks.
     Cell,
+    /// A dot that says somebody is here now: drawn where its words say
+    /// so, no part at all where they are empty.
+    Dot,
+    /// A count that waits (unread conversations), small and filled as a
+    /// tag is; no part at all where it is empty.
+    Badge,
 }
 
 impl PKind {
@@ -110,8 +120,16 @@ impl PKind {
             "tile" => PKind::Tile,
             "swatch" => PKind::Swatch,
             "tag" => PKind::Tag,
+            "dot" => PKind::Dot,
+            "badge" => PKind::Badge,
             _ => return None,
         })
+    }
+
+    /// Whether it is nothing without words: a dot for one who is not
+    /// here, a badge with nothing to count.
+    pub fn silent(self) -> bool {
+        matches!(self, PKind::Dot | PKind::Badge)
     }
 
     /// Whether it is set in the heading's size.
@@ -217,6 +235,13 @@ pub fn size(paint: &dyn PPaint, kind: PKind, text: &str, most: f32) -> (PSize, V
         PKind::Stage => PSize { width: most, height: paint.size(STAGE) },
         PKind::Tile | PKind::Swatch => square(TILE),
         PKind::Tag => PSize { width: text_wide + gap, height: text_high + gap / 3.0 },
+        PKind::Dot => square(DOT),
+        // Never narrower than it is high, nor lower than its line: one
+        // digit stands on a round.
+        PKind::Badge => {
+            let high = paint.size(BADGE).max(text_high);
+            PSize { width: (text_wide + gap / 2.0).max(high), height: high }
+        }
         PKind::Tab => PSize { width: text_wide + gap * 2.0, height: paint.size(SMALL) },
         PKind::Small => PSize { width: text_wide + paint.size(SMALL), height: paint.size(SMALL) },
         PKind::Quiet => PSize { width: text_wide + gap * 2.0, height: text_high + gap * 1.5 },

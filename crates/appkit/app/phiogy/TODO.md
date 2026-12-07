@@ -48,6 +48,27 @@ window and a web page meet in the lobby. Left for the window:
   the window (it opens in the system's own program); a file read for a
   picture that failed once is not asked for again until Phiogy opens.
 
+## The direct list as Snapchat's chat list (7 December 2026)
+
+Every row says the last word, how long ago and how it stands; the Unread
+chip, the dots and the counts are `part/last.rs` and `part/here.rs`
+(FLOW.md step 78). Left:
+
+- [ ] **Opened, from the other side.** Whether the other person opened
+  what I sent Phiora does not say: `stand` says delivered once the room
+  gave my message back, never opened. The server needs a read-receipt
+  route, `POST /room/<app>/<room>/read` with `{ "upTo": "<message ref>" }`
+  under the reader's session, and each row of `GET /room/<app>/<room>`
+  (or its `done` part) saying `readBy` (who, and when); the window then
+  posts it where a room is opened (`page.rs::show`, where `room-read` is
+  kept) and reads it back in `last.rs::stand`. Until then opened is what
+  this person has seen of theirs.
+- [ ] **A moment for the site's own messages.** The site's file writes a
+  day and an hour, never a moment, so a row of the site's own reads
+  "Today" or "Yesterday" where one of Phiora's reads "8m".
+- [ ] **Who is here now, from Phiora.** The dot reads the rooms' file's
+  `presence`; Phiora's sessions (`/auth/session`) could say who is on now.
+
 ## Not in this round
 
 These were left out of round one on purpose. The first was done in

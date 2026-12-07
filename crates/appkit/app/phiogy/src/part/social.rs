@@ -18,8 +18,6 @@ use crate::site::Member;
 
 /// The theme's token for how many people a search lists at most.
 pub const MOST: &str = "people.most";
-/// The word of the rooms' file for somebody who is not about.
-const OFF: &str = "off";
 /// The paths the forms keep and are told.
 const FIND: &str = "people/find";
 const OPEN: &str = "people/open";
@@ -56,7 +54,7 @@ impl Meet {
     fn tabs(&self) -> Vec<Row> {
         let text = &self.desk.text;
         let with = self.desk.bonded(WITH);
-        let here = with.iter().filter(|one| !one.presence.is_empty() && one.presence != OFF).count();
+        let here = with.iter().filter(|one| one.here()).count();
         let waiting = self.desk.bonded(ASKED).len() + self.desk.bonded(SENT).len();
         let count = |word: &str, n: usize, keep: bool| match keep {
             true => format!("{} {n}", text.get(word)),
@@ -76,7 +74,7 @@ impl Meet {
         let (text, tab) = (&self.desk.text, self.desk.shelf.get(TAB));
         let friend = |one: &Member| self.line(one, &one.state, "part:x");
         match if tab.is_empty() { "here" } else { tab.as_str() } {
-            "here" => self.desk.bonded(WITH).iter().filter(|one| !one.presence.is_empty() && one.presence != OFF).map(friend).collect(),
+            "here" => self.desk.bonded(WITH).iter().filter(|one| one.here()).map(friend).collect(),
             "all" => self.desk.bonded(WITH).iter().map(friend).collect(),
             "pending" => {
                 let theirs = self.desk.bonded(ASKED).into_iter().map(|one| self.line(&one, text.get("friend.asked"), "accept:check decline:x"));

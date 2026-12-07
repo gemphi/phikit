@@ -1,8 +1,10 @@
 //! What the path's lists hold that is Phiogy's own, in place of the
 //! table's stand-in records: the site's rooms, its hosts, its people and
-//! the conversations the person has. A list of a kind none of these is
-//! keeps the table's own records. And what a press on one of them opens:
-//! the host itself, the conversation itself.
+//! the conversations the person has, each with its last word, how long
+//! ago and how it stands (`part/last.rs`) and whether the person is
+//! here now (`part/here.rs`). A list of a kind none of these is keeps
+//! the table's own records. And what a press on one of them opens: the
+//! host itself, the conversation itself.
 
 use appkit::pui::path::{LINK, PRecord};
 use appkit::pui::window::PDeed;
@@ -28,8 +30,18 @@ pub(super) const FILES: &str = "files";
 const OPEN: &str = "open";
 /// A record's field for the letter its mark shows.
 const INITIAL: &str = "initial";
-/// The kind the person who is signed in is, where a screen is about them.
+/// A person's or a conversation's field that says they are here now;
+/// a conversation's for how its last word stands, how long ago, and the
+/// two in one line; the direct list's for how many conversations wait.
+const HERE: &str = "here";
+const STATUS: &str = "status";
+const AGO: &str = "ago";
+const WHEN: &str = "when";
+const UNREAD: &str = "unread";
+/// The kind the person who is signed in is, where a screen is about
+/// them; and the direct list, where a screen counts what waits in it.
 const ME: &str = "me";
+const INBOX: &str = "inbox";
 
 /// The letter a name's mark shows: its first, large.
 fn initial(name: &str) -> String {
@@ -61,21 +73,54 @@ impl Way {
             ASKED => self.desk.text.get("friend.asked").to_string(),
             _ => Some(member.role.clone()).filter(|role| !role.is_empty()).unwrap_or_else(|| format!("@{}", member.handle)),
         };
-        site.member.iter().filter(|member| member.id != site.me).map(|member| PRecord::new(PERSON, &member.name, &note(member), &member.id).with(INITIAL, &initial(&member.name))).collect()
+        site.member.iter().filter(|member| member.id != site.me).map(|member| PRecord::new(PERSON, &member.name, &note(member), &member.id).with(INITIAL, &initial(&member.name)).with(HERE, &self.here(&member.id))).collect()
+    }
+
+    /// Whether somebody is here now, in words, or nothing: the dot.
+    fn here(&self, id: &str) -> String {
+        match self.desk.here(id) {
+            true => self.desk.text.get("friend.here").to_string(),
+            false => String::new(),
+        }
     }
 
     /// The people the person has a conversation with: those they began
-    /// one with, newest first, then those the site has a room with.
+    /// one with, newest first, then those the site has a room with. Each
+    /// with the first words of the last thing said, how it stands and
+    /// how long ago (`part/last.rs`), and whether they are here now.
     fn chat(&self) -> Vec<PRecord> {
-        let site = &self.desk.site;
+        let (desk, site) = (&self.desk, &self.desk.site);
         let written = site.venue.iter().flat_map(|venue| &venue.plate).map(|plate| plate.with.clone()).filter(|with| !with.is_empty());
         let mut with: Vec<String> = Vec::new();
-        self.desk.begun().into_iter().chain(written).for_each(|id| {
+        desk.begun().into_iter().chain(written).for_each(|id| {
             if !with.contains(&id) {
                 with.push(id);
             }
         });
-        with.iter().filter_map(|id| site.member(id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name))).collect()
+        with.iter().filter_map(|id| site.member(id)).map(|member| {
+            let room = desk.direct_room(&member.id);
+            let last = desk.last(&room);
+            let note = last.as_ref().map_or_else(|| member.state.clone(), |last| desk.glimpse(&last.text));
+            let (status, ago) = last.as_ref().map(|last| (desk.text.get(desk.stand_of(&room, last).word()).to_string(), desk.ago(last))).unwrap_or_default();
+            PRecord::new(CHAT, &member.name, &note, &member.id).with(INITIAL, &initial(&member.name)).with(STATUS, &status).with(AGO, &ago).with(WHEN, &desk.when(&room, last.as_ref())).with(HERE, &self.here(&member.id))
+        }).collect()
+    }
+
+    /// The person the open room is a conversation with, as a record:
+    /// their name, their handle, and whether they are here now. Nothing
+    /// where the open room is with nobody.
+    fn with(&self) -> Option<PRecord> {
+        let room = self.desk.room();
+        let with = self.desk.plate(&room).map(|plate| plate.with).filter(|with| !with.is_empty())?;
+        let member = self.desk.site.member(&with)?;
+        Some(PRecord::new(CHAT, &member.name, &format!("@{}", member.handle), &member.id).with(INITIAL, &initial(&member.name)).with(HERE, &self.here(&member.id)))
+    }
+
+    /// The direct list as a record: how many conversations and rooms
+    /// something waits in, or nothing where none does.
+    fn inbox(&self) -> PRecord {
+        let tally = Some(self.desk.tally()).filter(|tally| *tally > 0).map(|tally| tally.to_string()).unwrap_or_default();
+        PRecord::new(INBOX, self.desk.text.get("inbox.title"), "", "").with(UNREAD, &tally)
     }
 
     /// The person's own files, newest first: each with how large it is
@@ -118,13 +163,24 @@ impl Way {
     }
 
     /// The record a screen is about: the person who is signed in, as
-    /// Phiora says who they are, their handle after an `@`. Nothing for
-    /// a guest and for any other kind, which keep the table's first.
+    /// Phiora says who they are, their handle after an `@` (nothing for
+    /// a guest); the person the open conversation is with; the direct
+    /// list with what waits. Any other kind keeps the table's first.
     pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
+        match kind {
+            ME => self.me(),
+            CHAT => self.with(),
+            INBOX => Some(self.inbox()),
+            _ => None,
+        }
+    }
+
+    /// The person who is signed in; nothing for a guest.
+    fn me(&self) -> Option<PRecord> {
         let kept = &self.desk.kept;
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
-        let name = Some(said("me.name")).filter(|name| kind == ME && !kept.guest() && !name.is_empty())?;
+        let name = Some(said("me.name")).filter(|name| !kept.guest() && !name.is_empty())?;
         Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &initial(&name)))
     }
 

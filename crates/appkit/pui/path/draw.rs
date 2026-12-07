@@ -83,6 +83,14 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             centred(paint, piece, link);
         }
         PKind::Quiet => centred(paint, piece, link),
+        // Somebody here now: a dot in the one blue, since a state never
+        // brings a new colour (the board's rule 68). A count that waits:
+        // filled, as a tag is.
+        PKind::Dot => paint.round(rect, half, blue),
+        PKind::Badge => {
+            paint.round(rect, half, blue);
+            centred(paint, piece, on_blue);
+        }
         // One of the main places: on a ground of its own, the one a
         // person is in filled.
         PKind::Nav | PKind::Tab => {

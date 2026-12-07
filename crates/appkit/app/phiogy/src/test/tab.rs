@@ -14,7 +14,7 @@ fn step_46_the_guide_s_tabs_keep_the_recent_the_starred_and_the_older_rooms() {
     // the three tabs; a tab sifts that place's rooms. Opal Atelier's.
     assert!(["Recent", "Favorites", "Older", "Lora Vale"].iter().all(|text| has(&stage, text)) && !has(&stage, "front-row"));
     assert!(desk.visit("h_opal") && has(&stage, "front-row"));
-    assert_eq!(desk.tabs(), (vec!["recent".to_string(), "favorite".to_string(), "older".to_string()], String::new()));
+    assert_eq!(desk.tabs(), (vec!["unread".to_string(), "recent".to_string(), "favorite".to_string(), "older".to_string()], String::new()));
     // Nothing is starred yet: the tab says so, over every room of the
     // place all the same, so a host is never an empty list.
     assert!(press(&mut stage, &look, "Favorites"));

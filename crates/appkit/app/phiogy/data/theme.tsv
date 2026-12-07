@@ -403,6 +403,13 @@ size	path.lid	2
 # How high one of the main places at the foot is; how high a reel is;
 # and how high a picture's block is for its width (three to four).
 size	path.nav	44
+# How large the dot is that says somebody is here now (beside a picture
+# in a list, by a face in the guide and in a title), how high the badge
+# is that counts what waits (the foot's Rooms, the home's bell), and how
+# many letters of a conversation's last word its row shows.
+size	path.dot	10
+size	path.badge	20
+size	chat.glimpse	36
 size	path.reel	300
 size	path.media	0.75
 # A collection (pui/path/collection.rs, gallery.rs): how high the stage

@@ -25,8 +25,6 @@ use crate::site::Member;
 
 /// The theme's token for how many people a search lists at most.
 pub const MOST: &str = "people.most";
-/// The word of the rooms' file for somebody who is not about.
-pub const OFF: &str = "off";
 /// The tabs of friends, in order: each is `friend.` and this.
 pub const TAB: [&str; 4] = ["here", "all", "pending", "add"];
 
@@ -102,7 +100,7 @@ impl Friend {
         let text = &self.desk.text;
         let word = |name: &str| text.get(name).to_string();
         let (with, asked, sent) = (self.desk.bonded(WITH), self.desk.bonded(ASKED), self.desk.bonded(SENT));
-        let here: Vec<&Member> = with.iter().filter(|one| !one.presence.is_empty() && one.presence != OFF).collect();
+        let here: Vec<&Member> = with.iter().filter(|one| one.here()).collect();
         let count = [Some(here.len()), Some(with.len()), Some(asked.len() + sent.len()).filter(|count| *count > 0), None];
         let tab = TAB.iter().enumerate().map(|(index, name)| {
             let label = count[index].map_or_else(|| word(&format!("friend.{name}")), |count| format!("{} {count}", text.get(&format!("friend.{name}"))));

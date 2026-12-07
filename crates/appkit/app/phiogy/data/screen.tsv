@@ -83,6 +83,8 @@ waiting	ask	middle	text	We let new people in every week. We'll email you when it
 waiting	space2	middle	space	-	-
 waiting	foot	middle	button	Done	welcome
 home	top	start	title	Rooms	-
+home	top	end	small	icon:bell	notices
+home	top	end	badge	{inbox.unread}	notices
 home	top	end	picture	{me.initial}	profile
 home	search	middle	field	Search	-
 home	rooms	middle	list:room	-	-
@@ -215,11 +217,14 @@ inbox	top	middle	title	Messages	-
 inbox	search	middle	field	Search	-
 inbox	all	middle	list:chat	-	-
 row:chat	item	start	picture	{initial}	-
+row:chat	item	start	dot	{here}	-
 row:chat	item	middle	name	{name}	-
 row:chat	item	middle	note	{note}	-
+row:chat	item	middle	note	{when}	-
 row:chat	item	end	quiet	›	direct
 direct	top	start	back	‹	back
 direct	top	middle	title	{chat.name}	-
+direct	top	end	dot	{chat.here}	-
 direct	top	end	small	Call	call
 direct	talk	middle	list:line	-	-
 direct	foot	middle	field	Message {chat.name}	-
@@ -232,6 +237,7 @@ people	top	middle	title	People	-
 people	search	middle	field	Search	-
 people	all	middle	list:person	-	-
 row:person	item	start	picture	{initial}	-
+row:person	item	start	dot	{here}	-
 row:person	item	middle	name	{name}	-
 row:person	item	middle	note	{note}	-
 row:person	item	end	small	Add	-

@@ -5,10 +5,13 @@
 //! Same row, same region; a list alone in its row is lines of its own.
 
 use super::lay::{PGround, PLayer, PUnit, tall};
-use super::part::{GAP, NAV, PKind, PPiece};
+use super::part::{GAP, NAV, PKind, PPiece, size};
 use super::row::{self, PItem, PShape};
 use super::table::PThird;
 use crate::pui::core::{PPoint, PRect};
+
+/// The field of a main place's record that counts what waits there.
+pub const BADGE: &str = "badge";
 
 impl PLayer<'_> {
     /// A text with the words of the records its screen is about in place
@@ -72,20 +75,34 @@ impl PLayer<'_> {
 
     /// The main places: a kind's records side by side, each as wide as
     /// the others, the one whose screen is shown the one a person is in.
+    /// A place whose record has a `badge` (`{kind.field}` of a record
+    /// the screen is about) wears the count at its top end corner.
     pub(super) fn places(&self, kind: &str, wide: f32) -> PUnit {
         let (gap, high, all) = (self.paint.size(GAP) / 2.0, self.paint.size(NAV), self.record(kind));
         let each = ((wide - gap * all.len().saturating_sub(1) as f32) / all.len().max(1) as f32).max(0.0);
-        let piece = all.iter().enumerate().map(|(index, one)| PPiece {
-            kind: PKind::Nav,
-            rect: PRect::new(index as f32 * (each + gap), 0.0, each, high),
-            line: vec![one.name.clone()],
-            go: one.go.clone(),
-            key: one.name.clone(),
-            side: PThird::Middle,
-            on: one.go == self.base(),
-            faint: false,
-            // Straight in the compartment, which is lit from its start.
-            end: true,
+        let piece = all.iter().enumerate().flat_map(|(index, one)| {
+            let left = index as f32 * (each + gap);
+            let place = PPiece {
+                kind: PKind::Nav,
+                rect: PRect::new(left, 0.0, each, high),
+                line: vec![one.name.clone()],
+                go: one.go.clone(),
+                key: one.name.clone(),
+                side: PThird::Middle,
+                on: one.go == self.base(),
+                faint: false,
+                // Straight in the compartment, which is lit from its start.
+                end: true,
+            };
+            // The badge rides the place's top end corner, half over its
+            // edge, clear of its word; it takes no press of its own: the
+            // place under it does.
+            let count = self.about(one.field(BADGE).unwrap_or_default());
+            let badge = Some(count).filter(|count| !count.is_empty()).map(|count| {
+                let (size, line) = size(self.paint, PKind::Badge, &count, each);
+                PPiece { kind: PKind::Badge, rect: PRect::new(left + each - size.width - gap / 2.0, -size.height / 2.0, size.width, size.height), line, go: String::new(), key: String::new(), side: PThird::Middle, on: false, faint: false, end: true }
+            });
+            std::iter::once(place).chain(badge)
         });
         PUnit::of(high, piece.collect(), None)
     }

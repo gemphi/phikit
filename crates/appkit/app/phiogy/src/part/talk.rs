@@ -247,6 +247,6 @@ impl Desk {
 }
 
 /// When a message of this window was said: the moment its id ends with.
-fn moment_of(id: &str) -> u128 {
+pub(super) fn moment_of(id: &str) -> u128 {
     id.trim_start_matches(|one: char| !one.is_ascii_digit()).parse().unwrap_or_default()
 }
