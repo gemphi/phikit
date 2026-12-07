@@ -2,6 +2,8 @@
 //! one's data out: asked of something that answers as Phiora does,
 //! and either takes the sign-in or refuses it. No account is made and
 //! no password of anybody's is used: what is typed here is nonsense.
+//! And the way in by a code: the step kept to come back to, and the
+//! username step (`part/way/join.rs`).
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
@@ -15,13 +17,16 @@ use appkit::pui::window::{PDeed, PStage};
 use appkit::theme::{PLook, PTheme};
 
 use super::tools::typed;
-use super::{AT, DESK, drawn, shown, site};
+use super::{AT, DESK, HAND, drawn, shown, site};
 use crate::Phiogy;
 use crate::kept::Kept;
+use crate::part::Way;
 use crate::phiora::Phiora;
 
 const GUEST: &str = r#"{"id":"guest_1","name":"Guest","handle":null,"guest":true,"canDemo":false}"#;
 const NOOR: &str = r#"{"id":"u_noor","name":"Noor Hale","handle":"noor.hale","guest":false,"canDemo":false}"#;
+const NOOR2: &str = r#"{"id":"u_noor","name":"Noor Hale","handle":"noor2","guest":false,"canDemo":false}"#;
+const TAKEN: &str = r#"{"error":"handle_taken","message":"That handle is taken."}"#;
 const WRONG: &str = r#"{"error":"bad_credentials","message":"Handle or password is wrong."}"#;
 const SESSION: &str = r#"[{"id":"a","current":true,"browser":"Phiogy on Windows"},{"id":"b","current":false,"browser":"Chrome on Windows"}]"#;
 
@@ -31,6 +36,7 @@ fn phiora(grant: bool) -> String {
     let door = TcpListener::bind("127.0.0.1:0").expect("a port");
     let at = door.local_addr().expect("where it is").to_string();
     let signed = Arc::new(AtomicBool::new(false));
+    let renamed = Arc::new(AtomicBool::new(false));
     _ = std::thread::Builder::new().spawn(move || {
         for wire in door.incoming().map_while(Result::ok) {
             let mut reader = BufReader::new(wire);
@@ -41,18 +47,28 @@ fn phiora(grant: bool) -> String {
                 length = line.to_lowercase().strip_prefix("content-length:").and_then(|rest| rest.trim().parse().ok()).unwrap_or(length);
                 line.clear();
             }
-            _ = reader.read_exact(&mut vec![0; length]);
-            let path = first.split_whitespace().nth(1).unwrap_or_default();
-            let me = match signed.load(Ordering::SeqCst) {
-                true => NOOR,
-                false => GUEST,
+            let mut sent = vec![0; length];
+            _ = reader.read_exact(&mut sent);
+            let sent = String::from_utf8_lossy(&sent).to_string();
+            let (method, path) = (first.split_whitespace().next().unwrap_or_default(), first.split_whitespace().nth(1).unwrap_or_default());
+            let me = match (signed.load(Ordering::SeqCst), renamed.load(Ordering::SeqCst)) {
+                (true, true) => NOOR2,
+                (true, false) => NOOR,
+                (false, _) => GUEST,
             };
             let (status, body) = match (path, grant) {
+                ("/me", _) if method == "PATCH" && sent.contains("taken") => ("409 Conflict", TAKEN),
+                ("/me", _) if method == "PATCH" => {
+                    renamed.store(true, Ordering::SeqCst);
+                    ("200 OK", NOOR2)
+                }
                 ("/me", _) => ("200 OK", me),
-                ("/auth/signin", true) => {
+                ("/auth/signin", true) | ("/auth/code/take", true) => {
                     signed.store(true, Ordering::SeqCst);
                     ("200 OK", NOOR)
                 }
+                ("/auth/code", _) => ("200 OK", r#"{"devCode":"123456"}"#),
+                ("/access", _) => ("200 OK", r#"{"state":"asked"}"#),
                 ("/auth/signin", false) => ("401 Unauthorized", WRONG),
                 ("/auth/session", _) => ("200 OK", SESSION),
                 ("/auth/session/revoke", _) => ("200 OK", r#"{"ok":true,"revoked":1}"#),
@@ -153,4 +169,80 @@ fn step_37_signed_in_i_see_my_sessions_sign_the_others_out_and_take_my_data_out(
     }
     let [PDeed::Save(file)] = asked.as_slice() else { panic!("{asked:?}") };
     assert!(std::fs::read_to_string(file).is_ok_and(|all| all.contains("noor.hale")), "{file}");
+}
+
+#[test]
+fn step_82_i_come_back_where_i_left_off_on_the_way_in_and_choose_my_username() {
+    let look = Rc::new(Phiogy::look(""));
+    let app = Phiogy::holding(Rc::clone(&look), site(), Phiogy::board(), Ok(AT.to_string()), None).keeping(Kept::open(None, Some(Phiora::at(&phiora(true)))));
+    let mut stage = app.stage();
+    let desk = app.desk();
+    let lay = |stage: &mut PStage| stage.lay(HAND, PMode::of_width(HAND.width));
+    let go = |stage: &mut PStage, screen: &str| {
+        assert!(stage.deed(&PDeed::Jump(0)) | stage.deed(&Way::step(screen)));
+        lay(stage);
+        stage.tick();
+        lay(stage);
+    };
+    // Phiora answers on a thread of its own: the window is ticked until the screen came.
+    let until = |stage: &mut PStage, wanted: &str| {
+        for _ in 0..300 {
+            stage.tick();
+            lay(stage);
+            if shown(stage, &look).contains(&wanted.to_string()) {
+                return true;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        false
+    };
+    let step = || (desk.choice.get("way/step"), desk.choice.get("way/login"));
+    // A code asked for: the login is kept, and the code's screen is the
+    // step; closed here, the next window says Welcome back.
+    go(&mut stage, "signin");
+    assert!(press(&mut stage, &look, "Your username"));
+    typed(&mut stage, "noor.hale");
+    assert!(press(&mut stage, &look, "Send me a code") && until(&mut stage, "Access Code"));
+    assert_eq!(step(), ("code".to_string(), "noor.hale".to_string()));
+    assert_eq!(Way::first_of(desk, false), "resume");
+    // The code signs in; the house has not let them in yet: their name next.
+    assert!(press(&mut stage, &look, "Six digits"));
+    typed(&mut stage, "123456");
+    assert!(press(&mut stage, &look, "Continue") && until(&mut stage, "Your Name"));
+    assert!(!desk.kept.guest() && step().0 == "name" && Way::first_of(desk, true) == "resume");
+    // Their name, then their username: the one Phiora gave, and a field to change it.
+    assert!(press(&mut stage, &look, "Your name"));
+    typed(&mut stage, "Noor");
+    assert!(press(&mut stage, &look, "Continue"));
+    lay(&mut stage);
+    let text = shown(&stage, &look);
+    assert!(text.contains(&"Your Username".to_string()) && text.contains(&"@noor.hale".to_string()) && step().0 == "username", "{text:?}");
+    // One that is taken is refused in Phiora's words, and the step stays.
+    assert!(press(&mut stage, &look, "Change it"));
+    typed(&mut stage, "taken");
+    assert!(press(&mut stage, &look, "Continue"));
+    lay(&mut stage);
+    let text = shown(&stage, &look);
+    assert!(text.contains(&"That handle is taken.".to_string()) && !text.contains(&"Preview".to_string()), "{text:?}");
+    // Another is theirs from then on (the button let the keys go: the
+    // field is pressed to have them again).
+    assert!(press(&mut stage, &look, "taken"));
+    (0..5).for_each(|_| _ = stage.send(&PEvent::KeyDown(PEvent::BACKSPACE)));
+    typed(&mut stage, "noor2");
+    assert!(press(&mut stage, &look, "Continue"));
+    lay(&mut stage);
+    assert!(shown(&stage, &look).contains(&"Preview".to_string()) && desk.kept.me()["handle"] == serde_json::json!("noor2") && step().0 == "preview");
+    // Welcome back carries on at the step kept.
+    go(&mut stage, "resume");
+    assert!(press(&mut stage, &look, "Carry on"));
+    stage.tick();
+    lay(&mut stage);
+    assert!(shown(&stage, &look).contains(&"Preview".to_string()));
+    // Confirmed, on the list: nothing to come back to.
+    assert!(press(&mut stage, &look, "Looks good"));
+    lay(&mut stage);
+    assert!(press(&mut stage, &look, "Open phiogy"));
+    stage.tick();
+    lay(&mut stage);
+    assert_eq!((step(), Way::first_of(desk, true)), ((String::new(), String::new()), "waiting"));
 }

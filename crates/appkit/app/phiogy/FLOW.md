@@ -17,6 +17,7 @@ every screen of a call, by who sees it and what they do, in [`doc/scene/`](doc/s
 [a posted picture in the viewer](doc/view.png) ([dark](doc/view-dark.png), [in a hand](doc/hand-view.png), [shown larger](doc/view-large.png)),
 [a message written in a room](doc/written.png), [a room searched](doc/find.png),
 [friends](doc/friends.png), [finding somebody](doc/people.png),
+[Welcome back](doc/resume.png) ([dark](doc/resume-dark.png)), [the username step](doc/username.png) ([dark](doc/username-dark.png)),
 [the shops](doc/shops.png), [a shop's landing](doc/shop.png), [a page of its menu](doc/shelf.png),
 [the bag](doc/bag.png) ([after paying](doc/bag-paid.png)), [themes](doc/themes.png)
 ([one worn](doc/worn.png)), [the account](doc/account.png)
@@ -115,6 +116,7 @@ As a user I would like to:
 | 75 | see a person, all of the top theirs | as a page, everything is the person's: their picture runs the whole width, a third of the page high (`person.hero`), their name on the head; another person, and all of it changes, the top too; their tabs are theirs | `trail::step_75_their_picture_runs_the_whole_width_a_third_of_the_page_high` |
 | 76 | see a person at a desk | at a desk the same page is a square in the middle with Expand, which makes it as large as the window, and back; a press beside it goes back to the space | `trail::step_76_at_a_desk_a_person_is_a_square_that_expand_makes_as_large_as_the_window`, appkit `window::stage::page::at_a_desk_a_page_is_a_square_with_expand_and_a_press_beside_it_goes_back_to_the_space` |
 | 77 | slide through tabs and pull sheets up on a phone | a swipe across steps the tabs under the finger, a form's and a page's, to the next as the finger goes left and back as it goes right; on a phone what opens as a square at a desk comes up from the foot as a sheet a third of the window high, its grab line in the middle of its head: a press on it, or the head pulled up, makes it the whole window; pulled down it is a third again, then goes | appkit `window::stage::page::a_swipe_steps_the_tabs_under_the_finger_and_on_a_page_with_none_to_step_to_the_right_it_goes_back`, `window::stage::page::on_a_phone_a_square_comes_up_as_a_sheet_a_third_high_and_its_grab_line_or_a_pull_takes_it_up_or_away`, `window::stage::page::a_form_s_tabs_step_on_a_swipe_and_stop_at_their_ends` |
+| 82 | come back where I left off on the way in, and choose my username | one who closed the window after asking for a code, or after the code while the house had not let them in yet, meets Welcome back: one button, Carry on, which asks the code again or opens the step they were at (the step and the login are kept with their choices, `way/step` and `way/login`, and go once they are in, on the list, or signed out). After Your Name comes Your Username: the username Phiora gave, and a field to change it; one typed is asked of Phiora (`PATCH /me`, not on Phiora yet: TODO.md) and refused in its words where it is taken, the step staying; none typed keeps the one they have. Not wanted from Snapchat's way in: a password step (sign-in is a code), and Continue with Google (no choices on the way in) | `signin::step_82_i_come_back_where_i_left_off_on_the_way_in_and_choose_my_username` |
 
 Moving between things (the trail):
 
@@ -190,6 +192,7 @@ graph TB
     s30 --> s31["31 the bag, paid"]
     s1 --> s32["32 my account"]
     s32 --> s36["36 sign in"]
+    s36 --> s82["82 welcome back, and a username"]
     s36 --> s37["37 my sessions, my data"]
     s30 --> s35["35 wear a theme"]
 ```

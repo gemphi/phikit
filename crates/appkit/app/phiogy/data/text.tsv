@@ -265,6 +265,8 @@ friend.add	Add a friend
 friend.search	Search people
 friend.message	Message
 way.members	{n} members
+# The way in (part/way/join.rs): a username Phiora would not give, where it says nothing itself.
+way.username.taken	That username is taken.
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept

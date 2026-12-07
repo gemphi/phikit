@@ -29,21 +29,22 @@ receive	Email	Your email	-
 receive	Handle	Your handle	-
 join	Access Code	2	code
 join	Your Name	3	name
-join	Preview	4	preview
-join	Confirmation	5	confirm
+join	Your Username	4	username
+join	Preview	5	preview
+join	Confirmation	6	confirm
 message	Mina Okoro	Stage plan is up in Show and tell.	-	initial=M
 message	Wren Calloway	Come for the Spark show, staying for the worlds.	-	initial=W
 message	You	Call in five?	-	initial=B
 caller	Lora Vale	Talking	-	initial=L
 caller	Mina Okoro	Listening	-	initial=M
 caller	You	Muted	-	initial=B
-chat	Nova Gitt	See you at the show.	direct	initial=N
-chat	Lora Vale	Sent a picture	direct	initial=L
-chat	Wren Calloway	Thanks!	direct	initial=W
+chat	Nova Gitt	See you at the show.	direct	initial=N	status=Unread	ago=8m	when=Unread - 8m	here=Here now
+chat	Lora Vale	Sent a picture	direct	initial=L	status=Delivered	ago=1h	when=Delivered - 1h
+chat	Wren Calloway	Thanks!	direct	initial=W	status=Opened	ago=2d	when=Opened - 2d	here=Here now
 line	Nova Gitt	Are you coming to the show?	-	initial=N
 line	You	Yes, at five.	-	initial=B
 line	Nova Gitt	See you at the show.	-	initial=N
-person	Mina Okoro	In Spark Show with you	-	initial=M
+person	Mina Okoro	In Spark Show with you	-	initial=M	here=Here now
 person	Denzel Chikore	In Lava City with you	-	initial=D
 person	Zamani	Friend of Nova Gitt	-	initial=Z
 notice	Nova Gitt liked your post	2 h	-	initial=N
@@ -56,7 +57,8 @@ file	stage-plan.pdf	1.2 MB - Show and tell	-	initial=P	open=link:media/stage-pla
 file	spark-show.mp4	48 MB - Lobby	-	initial=V	open=link:media/spark-show.mp4
 file	lava-city.png	3.4 MB - Lava City	-	initial=P	open=link:media/lava-city.png
 me	Your name	@username	-	initial=B
-nav	Rooms	-	home
+inbox	Messages	-	-	unread=1
+nav	Rooms	-	home	badge={inbox.unread}
 nav	Feed	-	feed
 nav	Reels	-	reels
 nav	Hosts	-	hosts
@@ -69,7 +71,6 @@ host	Spark Show	1.2k members	host	initial=S
 host	Lava City	860 members	host	initial=L
 host	Bold Pups	412 members	host	initial=B
 host	Epic Pods	377 members	host	initial=E
-flow	Join phiogy	-	join
 phigal	Phigal 01	Deep side part (swept left)	-	key=phigal-01	picture=phiogy:phigal/face/phigal-01.webp	still=phiogy:phigal/still/phigal-01-sage.webp	skin=Tone 1	hair=Deep side part (swept left)	lip=Lip 3	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 01	group=Tone 1
 phigal	Phigal 02	Swept hard to one side	-	key=phigal-02	picture=phiogy:phigal/face/phigal-02.webp	still=phiogy:phigal/still/phigal-02-sage.webp	skin=Tone 2	hair=Swept hard to one side	lip=Lip 1	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 02	group=Tone 2
 phigal	Phigal 03	Centre, sleek	-	key=phigal-03	picture=phiogy:phigal/face/phigal-03.webp	still=phiogy:phigal/still/phigal-03-sage.webp	skin=Tone 3	hair=Centre, sleek	lip=Lip 5	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 03	group=Tone 3
@@ -260,3 +261,4 @@ category	Shoes	18	-	of=shoe
 category	Jewels	32	-	of=jewel
 category	Pose	10	-	of=pose
 category	Wish	-	-	of=wish	kept=liked	empty=Like what she wears and it waits here.
+flow	Join phiogy	-	join

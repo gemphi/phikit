@@ -11,6 +11,7 @@ use appkit::service::PTable;
 use serde_json::{Value, json};
 
 use super::Kept;
+use crate::phiora::Verb;
 
 impl Kept {
     /// Who the person is, as Phiora says it; nothing where it does not
@@ -45,6 +46,20 @@ impl Kept {
     pub fn session(&self) -> Vec<(String, bool)> {
         let list = self.session.list(self, self.word.get("ask.session"));
         list.iter().map(|one| (one[self.word.get("session.on")].as_str().unwrap_or_default().to_string(), one[self.word.get("session.this")].as_bool().unwrap_or(false))).collect()
+    }
+
+    /// Make the person's username that, on Phiora, at once (`ask.rename`): on the way in, where the preview waits on
+    /// it. Why not, in Phiora's words; the window's own where Phiora did not answer at all.
+    pub fn rename(&self, handle: &str) -> Result<(), String> {
+        let body = json!({ self.word.get("rename.handle"): handle }).to_string();
+        match self.record(Verb::Patch, self.word.get("ask.rename"), &body) {
+            Some((true, _)) => {
+                self.me.borrow_mut()[self.word.get("me.handle")] = json!(handle);
+                Ok(())
+            }
+            Some((false, said)) => Err(refused(&self.word, &said)),
+            None => Err(self.word.get("say.offline").to_string()),
+        }
     }
 
     /// Sign every other session out: asked on a thread of its own, the list asked for afresh.

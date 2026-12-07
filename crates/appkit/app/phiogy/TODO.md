@@ -37,6 +37,17 @@ window and a web page meet in the lobby. Left for the window:
   sets roles and rooms' rights; Phiora keeps everyone to them, the window
   too, but the window cannot change them or show why a room is closed.
 - [ ] **Polls and votes, status and Show me as** of other people.
+- [ ] **A username of one's own** (7 December 2026). The way in has a
+  username step (FLOW.md 82): the handle Phiora gave, and a field to
+  change it, sent as `PATCH /me { handle }` (`data/keep.tsv`,
+  `ask.rename`). Phiora has no such route: `account.mjs` claims a handle
+  only at `/auth/register` and refuses one taken with 409
+  `handle_taken` ("That handle is taken."). The route the window is
+  written against: `PATCH /me { handle }` by the signed-in person,
+  checked and claimed as the sign-up's is, answered `200` with the
+  person as `GET /me` gives them, or `409 { error: "handle_taken",
+  message }`. Until then the window says Phiora's refusal, or that the
+  server could not be reached.
 - [x] **Sharing in a room** (2026-12-06): a picture, a video or a file of
   this disk goes to the room through Phiora (`kept/media.rs`), and what
   the room's people shared is read back and drawn. Several files chosen

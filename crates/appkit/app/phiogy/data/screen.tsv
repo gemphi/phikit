@@ -60,7 +60,14 @@ name	top	middle	step	join	-
 name	ask	middle	heading	Your Name	-
 name	field	middle	field	Your name	-
 name	space	middle	space	-	-
-name	foot	middle	button	Continue	preview
+name	foot	middle	button	Continue	username
+username	top	start	back	‹	back
+username	top	middle	step	join	-
+username	ask	middle	heading	Your Username	-
+username	ask	middle	text	{me.note}	-
+username	field	middle	field	Change it	-
+username	space	middle	space	-	-
+username	foot	middle	button	Continue	preview
 preview	top	start	back	‹	back
 preview	top	middle	step	join	-
 preview	ask	middle	heading	Preview	-
@@ -82,7 +89,15 @@ waiting	ask	middle	heading	You're on the list	-
 waiting	ask	middle	text	We let new people in every week. We'll email you when it's your turn.	-
 waiting	space2	middle	space	-	-
 waiting	foot	middle	button	Done	welcome
+resume	top	start	back	‹	back
+resume	space	middle	space	-	-
+resume	ask	middle	heading	Welcome back	-
+resume	ask	middle	text	Carry on where you were.	-
+resume	space2	middle	space	-	-
+resume	foot	middle	button	Carry on	signin
 home	top	start	title	Rooms	-
+home	top	end	small	icon:bell	notices
+home	top	end	badge	{inbox.unread}	notices
 home	top	end	picture	{me.initial}	profile
 home	search	middle	field	Search	-
 home	rooms	middle	list:room	-	-
@@ -215,11 +230,14 @@ inbox	top	middle	title	Messages	-
 inbox	search	middle	field	Search	-
 inbox	all	middle	list:chat	-	-
 row:chat	item	start	picture	{initial}	-
+row:chat	item	start	dot	{here}	-
 row:chat	item	middle	name	{name}	-
 row:chat	item	middle	note	{note}	-
+row:chat	item	middle	note	{when}	-
 row:chat	item	end	quiet	›	direct
 direct	top	start	back	‹	back
 direct	top	middle	title	{chat.name}	-
+direct	top	end	dot	{chat.here}	-
 direct	top	end	small	Call	call
 direct	talk	middle	list:line	-	-
 direct	foot	middle	field	Message {chat.name}	-
@@ -232,6 +250,7 @@ people	top	middle	title	People	-
 people	search	middle	field	Search	-
 people	all	middle	list:person	-	-
 row:person	item	start	picture	{initial}	-
+row:person	item	start	dot	{here}	-
 row:person	item	middle	name	{name}	-
 row:person	item	middle	note	{note}	-
 row:person	item	end	small	Add	-

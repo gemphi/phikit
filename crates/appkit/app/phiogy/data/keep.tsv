@@ -100,6 +100,10 @@ fetch.together	4
 # Making an account on Phiora: where, and what it is told besides the handle and the password.
 ask.register	/auth/register
 register.name	name
+# Changing one's username, on the way in (part/way/join.rs): where it is asked and the name it is sent under.
+# Phiora has no such route yet (TODO.md, "A username of one's own").
+ask.rename	/me
+rename.handle	handle
 # Signing in, or making an account, by a code mailed (Phione makes and
 # checks it): where a code is asked for and where it is handed back, the
 # names the email or handle and the code are sent under, and the name

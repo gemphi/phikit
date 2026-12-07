@@ -295,13 +295,9 @@ pub fn run(word: &[String]) {
     // Everybody begins on the path (part/way.rs, the user, 6 December 2026: a full screen with a way back, never an
     // overlay): a guest at its welcome, one the house has not let in where they wait, anyone else at their rooms.
     // A window that keeps nothing (`--forget`, a picture) begins on none; `--screen` shows any screen of it.
-    use crate::part::way::{HOME, WAITING, WELCOME, Way};
-    let begin = match (kept && guest, out, kept) {
-        (true, ..) => Some(Way::step(WELCOME)),
-        (false, true, _) => Some(Way::step(WAITING)),
-        (false, false, true) => Some(Way::step(HOME)),
-        (false, false, false) => None,
-    };
+    // One who closed the window on their way in comes back where they were (part/way/join.rs).
+    use crate::part::way::Way;
+    let begin = kept.then(|| Way::step(Way::first_of(app.desk(), out)));
     let welcome = match (kept && guest, out) {
         (true, _) | (false, true) => None,
         (false, false) => (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())).or(told),

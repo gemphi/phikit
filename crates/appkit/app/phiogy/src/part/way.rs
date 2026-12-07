@@ -7,9 +7,10 @@
 //! One who is in comes to `home`, whose rooms are the site's own; a
 //! press on one opens the room itself. Its hosts, its people and the
 //! person's conversations are the site's own too (`way/record.rs`). One the code made an account for
-//! goes on to their name, the preview and the confirmation; where the
+//! goes on to their name, their username, the preview and the confirmation; where the
 //! house has not let them in yet, the confirmation's way on is where
-//! they wait.
+//! they wait. One who closed the window on the way comes back where
+//! they were (`way/join.rs`).
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -19,6 +20,7 @@ use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
+mod join;
 mod record;
 
 use super::Desk;
@@ -94,12 +96,14 @@ impl Way {
     }
 
     fn go(&self, screen: &str) {
+        self.mark(screen);
         self.desk.wish.borrow_mut().push(Way::step(screen));
     }
 
     /// In: what signing in ends with everywhere (`signin::enter`), then
     /// the path begins again at the rooms.
     fn enter(&self) {
+        self.done();
         super::signin::enter(&self.desk);
         self.desk.wish.borrow_mut().extend([PDeed::Jump(0), Way::step(HOME)]);
     }
@@ -115,6 +119,7 @@ impl Way {
         if !self.busy() && !login.trim().is_empty() {
             self.fault.borrow_mut().clear();
             *self.login.borrow_mut() = login.trim().to_string();
+            self.keep_login(login.trim());
             self.coming.on(self.desk.kept.ask_code(login.trim()));
         }
     }
@@ -168,7 +173,7 @@ impl PGuide for Way {
     }
 
     fn leave(&self, from: &str, to: &str, what: &str, typed: &dyn Fn(&str) -> String) -> bool {
-        match (from, to) {
+        let went = match (from, to) {
             // A code is mailed first; the code's screen comes once it went.
             (SIGNIN, _) => {
                 self.ask(&typed(FIELD));
@@ -180,11 +185,22 @@ impl PGuide for Way {
                 self.signing.on(self.desk.kept.enter_code(&self.login.borrow(), typed(FIELD).trim()));
                 false
             }
+            // Welcome back carries on where the person was.
+            (join::RESUME, _) => {
+                self.resume();
+                false
+            }
+            // A username typed is theirs once Phiora agrees.
+            (join::USERNAME, _) => self.renamed(&typed(FIELD)),
             // The confirmation's way on: in for one the house let in,
-            // and where they wait for one it has not yet.
+            // and where they wait for one it has not yet; either way the
+            // way in is done.
             (CONFIRM, HOME) => {
                 match self.out.get() {
-                    true => self.go(WAITING),
+                    true => {
+                        self.done();
+                        self.go(WAITING);
+                    }
                     false => self.enter(),
                 }
                 false
@@ -202,11 +218,17 @@ impl PGuide for Way {
             }
             // Signing out: nobody again, and the welcome.
             (PROFILE, WELCOME) => {
+                self.done();
                 self.signing.on(self.desk.kept.sign_as(None));
                 false
             }
             _ => true,
+        };
+        // A step of the way in that is come to is the one kept.
+        if went {
+            self.mark(to);
         }
+        went
     }
 
     /// A file of the person's own is opened in the system's program.
