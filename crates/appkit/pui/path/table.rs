@@ -201,6 +201,15 @@ impl PScreens {
         self.record.iter().filter(move |record| record.kind == kind)
     }
 
+    /// The kinds whose records name one of that kind in a field called
+    /// as the kind is (a character's `colour`), each once.
+    pub fn owner(&self, kind: &str) -> Vec<&str> {
+        let mut out: Vec<&str> = Vec::new();
+        let named = self.record.iter().filter(|record| record.kind != kind && record.more.iter().any(|(key, _)| key == kind));
+        named.for_each(|record| if !out.contains(&record.kind.as_str()) { out.push(record.kind.as_str()) });
+        out
+    }
+
     /// Which step of its flow a screen is, the first being nothing, and
     /// how many steps the flow has.
     pub fn at(&self, flow: &str, screen: &str) -> (Option<usize>, usize) {

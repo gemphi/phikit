@@ -15,7 +15,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use appkit::pui::core::PMode;
-use appkit::pui::path::{PGuide, PPath, PRecord, PScreens};
+use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
@@ -55,11 +55,12 @@ pub struct Way {
     coming: Wait<Answer>,
     signing: Wait<Signed>,
     /// The email or username a code was asked for; what Phiora said when
-    /// it refused; the record picked of each kind's radios; and whether
-    /// the house has not let the person in yet.
+    /// it refused; what is picked of each kind (a radio, a tab, what a
+    /// character wears) and what was kept; and whether the house has
+    /// not let the person in yet.
     login: RefCell<String>,
     fault: RefCell<String>,
-    pick: RefCell<Vec<(String, String)>>,
+    pick: PPicks,
     out: Cell<bool>,
 }
 
@@ -68,7 +69,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: RefCell::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
         PPath::new(PATH, first, table, Rc::new(way), wish)
     }
 
@@ -133,13 +134,31 @@ impl PGuide for Way {
     }
 
     fn picked(&self, kind: &str) -> Option<String> {
-        self.pick.borrow().iter().find(|(known, _)| known == kind).map(|(_, name)| name.clone())
+        self.pick.picked(kind)
     }
 
     fn pick(&self, kind: &str, name: &str) {
-        let mut pick = self.pick.borrow_mut();
-        pick.retain(|(known, _)| known != kind);
-        pick.push((kind.to_string(), name.to_string()));
+        self.pick.pick(kind, name);
+    }
+
+    fn take(&self, screen: &str, kind: &str, name: &str) {
+        self.pick.take(screen, kind, name);
+    }
+
+    fn undo(&self, screen: &str) {
+        self.pick.undo(screen);
+    }
+
+    fn trail(&self) -> Vec<(String, String)> {
+        self.pick.trail()
+    }
+
+    fn keep(&self, kind: &str, name: &str) {
+        self.pick.keep(kind, name);
+    }
+
+    fn kept(&self) -> Vec<(String, String)> {
+        self.pick.kept()
     }
 
     fn leave(&self, from: &str, to: &str, what: &str, typed: &dyn Fn(&str) -> String) -> bool {

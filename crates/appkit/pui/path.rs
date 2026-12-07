@@ -10,21 +10,29 @@
 //! (`path/lay.rs`), and what only the app can say or do the guide's
 //! (`path/guide.rs`).
 
+mod bar;
+mod collection;
 mod column;
 mod draw;
 mod flow;
+mod fold;
+mod gallery;
 mod ground;
 mod guide;
 mod lay;
 mod list;
+mod menu;
 mod part;
+mod pick;
 mod press;
 mod row;
+mod shown;
 mod table;
 
 pub use guide::{PGuide, PPlain};
 pub use lay::{PGround, PLaid, PLayer};
 pub use part::{PKind, PPiece};
+pub use pick::PPicks;
 pub use table::{PLine, PThird, PRecord, PScreens};
 
 use std::cell::{Cell, RefCell};
@@ -117,6 +125,8 @@ impl PDraw for PPath {
         // The screen stands on the window's own ground, all of it.
         ground(paint, whole);
         let shown = self.table.version(&self.screen, self.mode());
+        // What is typed into a collection's search is what it shows.
+        self.guide.pick(gallery::FOUND, &self.typed(gallery::FIND));
         let layer = PLayer { paint: &*paint, table: &self.table, guide: self.guide.as_ref(), screen: &shown, mode: self.mode() };
         // Where its room changed (a phone's keyboard came up) or the keys
         // went to another line, the line that has them is turned into
@@ -143,7 +153,7 @@ impl PDraw for PPath {
                 field.focused = on;
                 field.draw(paint, piece.rect.origin);
             }
-            if !piece.go.is_empty() || matches!(piece.kind, PKind::Radio | PKind::Field) {
+            if !piece.go.is_empty() || matches!(piece.kind, PKind::Radio | PKind::Field | PKind::Tab | PKind::Icon | PKind::Cell) {
                 paint.press(piece.rect);
             }
         };
@@ -153,6 +163,9 @@ impl PDraw for PPath {
         turning.iter().for_each(|(kind, rect)| ground::draw(paint, *kind, *rect, laid.side, filled));
         moving.iter().for_each(|piece| part(paint, piece));
         paint.unclip();
+        // What floats is over everything: an open menu.
+        laid.lid.iter().for_each(|(kind, rect)| ground::draw(paint, *kind, *rect, laid.side, filled));
+        laid.over.iter().for_each(|piece| part(paint, piece));
         drop(field);
         // While something asked is on its way, the wait breathes over it.
         if self.guide.busy() {

@@ -98,7 +98,14 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
         }
         (PGround::Ridge, _) => label(paint, rect, rect.size.width.min(rect.size.height) / 2.0, PLight::Strong, false, ""),
         // A block's ground has less of a corner at its bottom left.
-        (PGround::Row | PGround::Turned | PGround::Item | PGround::Card | PGround::Here | PGround::Within, _) => {
+        // What floats over the screen stands on the window's own
+        // ground, so what is under it does not show through.
+        (PGround::Menu, _) => {
+            let base = paint.color(BASE);
+            paint.round(rect, inner, base);
+            label(paint, rect, inner, PLight::Rest, true, "");
+        }
+        (PGround::Row | PGround::Turned | PGround::Item | PGround::Card | PGround::Here | PGround::Within | PGround::Worn, _) => {
             let less = paint.theme().size(LESS).unwrap_or(1.0);
             paint.corner([1.0, 1.0, 1.0, less]);
             match (kind, filled) {
@@ -108,10 +115,15 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
                 }
                 (PGround::Here, false) => label(paint, rect, line, PLight::Strong, true, ""),
                 // An option runs against the question's ground it stands in.
-                (PGround::Within | PGround::Turned, false) => label(paint, rect, line, PLight::Rest, false, ""),
+                (PGround::Within | PGround::Turned | PGround::Worn, false) => label(paint, rect, line, PLight::Rest, false, ""),
                 (_, false) => label(paint, rect, line, PLight::Rest, true, ""),
             }
             paint.corner([1.0; 4]);
+            // The one worn is ringed in the one blue.
+            if kind == PGround::Worn {
+                let (wide, blue) = (paint.size(super::draw::RING), paint.color(super::draw::BLUE));
+                paint.ring(rect, line, wide, blue);
+            }
         }
     }
 }

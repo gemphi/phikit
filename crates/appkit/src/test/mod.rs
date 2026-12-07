@@ -6,6 +6,7 @@ mod block;
 mod control;
 mod core;
 mod form;
+mod gallery;
 mod layout;
 mod path;
 mod screen;

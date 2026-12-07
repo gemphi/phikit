@@ -15,12 +15,22 @@
 #            heading, text, note, say, field, button, quiet, small,
 #            picture, photo, media, reel, shot (a picture file), qr,
 #            name, radio (one of a list's records to pick), space,
-#            list:<kind>, or nav:<kind>
+#            list:<kind>, or nav:<kind>; and what a collection brings:
+#            stage (where a character stands), tile (a record's
+#            picture), swatch (a colour), tag (a small label),
+#            tabs:<kind> (a kind's records as tabs, one open) and
+#            grid:<kind> (a kind's records under one bar; `grid:@<kind>`
+#            shows the kind the open tab of <kind> names). A row whose
+#            name begins `side` stays beside the collection: over it in
+#            a hand, the thin third at a desk.
 #   value    its words (unused for a list). A field valued `@<kind>`
 #            follows what is picked of that kind's radios: it shows the
-#            picked record's note.
+#            picked record's note. `@<kind>.<field>` is that field of
+#            the kind's picked record ({@<kind>.<field>} inside other
+#            words), and `icon:<name>` an icon in place of words.
 #   go       where a press goes: a screen, `back`, `mode:<mobile|
-#            spatial|desktop>` or `surface:<gradient|filled>`
+#            spatial|desktop>` or `surface:<gradient|filled>`; `like`
+#            keeps what is worn and `undo` takes the last pick back
 # The records are data/screen-record.tsv.
 welcome	top	end	quiet	English	-
 welcome	space	middle	space	-	-
@@ -252,3 +262,59 @@ row:file	item	start	mark	{initial}	-
 row:file	item	middle	name	{name}	-
 row:file	item	middle	note	{note}	-
 row:file	item	end	small	Open	{open}
+phigals	top	start	back	icon:chevron-left	back
+phigals	top	middle	title	Choose your phigal	-
+phigals	top	end	small	icon:search	find
+phigals	all	middle	grid:phigal	Phigals	-
+row:phigal	cell	middle	tile	{picture}	phigal
+row:phigal	cell	middle	name	{name}	-
+row:phigal	cell	middle	tag	{mark}	-
+phigals@desktop	top	start	back	icon:chevron-left	back
+phigals@desktop	top	middle	title	Choose your phigal	-
+phigals@desktop	top	end	small	icon:search	find
+phigals@desktop	side	middle	stage	@phigal.still	-
+phigals@desktop	sidename	middle	name	@phigal.name	-
+phigals@desktop	sidename	middle	note	@phigal.note	-
+phigals@desktop	sidefoot	middle	button	Choose her	builder
+phigals@desktop	all	middle	grid:phigal	Phigals	-
+row:phigal@desktop	cell	middle	tile	{picture}	-
+row:phigal@desktop	cell	middle	name	{name}	-
+row:phigal@desktop	cell	middle	tag	{mark}	-
+phigal	top	start	back	icon:chevron-left	back
+phigal	top	middle	title	@phigal.name	-
+phigal	side	middle	stage	@phigal.still	-
+phigal	who	middle	name	@phigal.name	-
+phigal	who	middle	note	@phigal.note	-
+phigal	foot	middle	button	Choose her	builder
+builder	top	start	back	icon:chevron-left	back
+builder	top	middle	title	@phigal.name	-
+builder	top	end	small	icon:search	find
+builder	top	end	small	icon:save	saved
+builder	side	middle	stage	@phigal.still	-
+builder	side	end	small	icon:heart	like
+builder	side	end	small	icon:undo	undo
+builder	options	middle	tabs:category	-	-
+builder	options	middle	grid:@category	@category.name	-
+row:skin	cell	middle	swatch	{colour}	-
+row:skin	cell	middle	name	{name}	-
+row:hair	cell	middle	tile	{picture}	-
+row:hair	cell	middle	name	{name}	-
+row:lip	cell	middle	swatch	{colour}	-
+row:lip	cell	middle	name	{name}	-
+row:look	cell	middle	tile	{picture}	-
+row:look	cell	middle	name	{name}	-
+row:colour	cell	middle	swatch	{colour}	-
+row:colour	cell	middle	name	{name}	-
+row:shoe	cell	middle	tile	{picture}	-
+row:shoe	cell	middle	name	{name}	-
+row:jewel	cell	middle	tile	{picture}	-
+row:jewel	cell	middle	name	{name}	-
+row:pose	cell	middle	tile	{picture}	-
+row:pose	cell	middle	name	{name}	-
+row:pose	cell	middle	note	{note}	-
+saved	top	start	back	icon:chevron-left	back
+saved	top	middle	title	@phigal.name	-
+saved	side	middle	stage	@phigal.still	-
+saved	ask	middle	heading	Saved	-
+saved	ask	middle	text	She is your character on phiogy now.	-
+saved	foot	middle	button	Done	profile
