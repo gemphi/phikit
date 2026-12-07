@@ -405,6 +405,10 @@ size	path.lid	2
 size	path.nav	44
 size	path.reel	300
 size	path.media	0.75
+# How wide a friend's story avatar is in the rings row, and how high a
+# story's progress bar is.
+size	path.rings	52
+size	path.bar	4
 # A collection (pui/path/collection.rs, gallery.rs): how high the stage
 # is over it in a hand and how far each of its layers is set in; how
 # large a record's picture is in a line; how many cells stand across,

@@ -10,7 +10,7 @@
 use super::guide::PGuide;
 use super::part::{GAP, PKind, PPiece};
 use super::row::{self, PItem, PShape};
-use super::table::{CARD, EACH, FOR, LIST, NAV, NONE, PLine, PRecord, PScreens, SPACE};
+use super::table::{CARD, EACH, FOR, LIST, NAV, NONE, PLine, PRecord, PScreens, RINGS, SPACE};
 use crate::pui::core::{PMode, PPaint, PPoint, PRect};
 
 /// The theme's tokens: how wide the phone's column is, how far the box
@@ -152,6 +152,12 @@ impl PLayer<'_> {
                 let word = self.paint.theme().word(STEP).unwrap_or("{n} / {of}").to_string();
                 (word.replace("{n}", &at.map_or(0, |at| at + 1).to_string()).replace("{of}", &of.to_string()), String::new(), false)
             }
+            // A progress bar reads which of how many the app is showing
+            // of the kind its value names (a story's shots).
+            (PKind::Bar, _) => {
+                let (at, of) = self.guide.span(&line.value).unwrap_or((0, 0));
+                (format!("{at}/{of}"), String::new(), false)
+            }
             (PKind::Radio, Some(record)) => {
                 let picked = self.guide.picked(&record.kind).or_else(|| self.record(&record.kind).first().map(|first| first.name.clone()));
                 (fill(&line.value), format!("{}/{}", record.kind, record.name), picked.as_deref() == Some(record.name.as_str()))
@@ -185,6 +191,12 @@ impl PLayer<'_> {
             // The main places: a kind's records side by side (`list.rs`).
             if let Some(kind) = part.iter().find_map(|line| line.part.strip_prefix(NAV)) {
                 out.push(self.places(kind, wide));
+                continue;
+            }
+            // A row of story rings: a kind's records as ringed marks
+            // (`list.rs`).
+            if let Some(kind) = part.iter().find_map(|line| line.part.strip_prefix(RINGS)) {
+                out.push(self.rings(kind, wide));
                 continue;
             }
             // A list: its record's row once a record. Alone in its row,

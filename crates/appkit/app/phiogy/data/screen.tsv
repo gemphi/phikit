@@ -84,6 +84,7 @@ waiting	space2	middle	space	-	-
 waiting	foot	middle	button	Done	welcome
 home	top	start	title	Rooms	-
 home	top	end	picture	{me.initial}	profile
+home	stories	middle	rings:story	-	-
 home	search	middle	field	Search	-
 home	rooms	middle	list:room	-	-
 row:room	item	start	mark	#	-
@@ -318,3 +319,18 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+story	top	start	back	‹	back
+story	top	middle	name	{story.name}	-
+story	top	end	note	{story.note}	-
+story	bar	middle	bar	shot	-
+story	pic	middle	media	{shot.picture}	-
+story	cap	middle	say	{shot.name}	-
+story	prev	start	quiet	‹ Previous	-
+story	next	end	quiet	Next ›	-
+newstory	top	start	back	‹	back
+newstory	top	middle	title	Your story	-
+newstory	ask	middle	heading	Add to your story	-
+newstory	pic	middle	quiet	Choose a photo	-
+newstory	field	middle	field	Say something	-
+newstory	space	middle	space	-	-
+newstory	foot	middle	button	Post to your story	home

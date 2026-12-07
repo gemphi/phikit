@@ -49,6 +49,16 @@ person	Zamani	Friend of Nova Gitt	-	initial=Z
 notice	Nova Gitt liked your post	2 h	-	initial=N
 notice	Lora Vale started a call in Lobby	3 h	-	initial=L
 notice	Spark Show let you in	Yesterday	-	initial=S
+story	Your story	Add a photo	newstory	initial=+	seen=
+story	Nova Gitt	2 h	story	initial=N	seen=
+story	Lora Vale	4 h	story	initial=L	seen=
+story	Wren Calloway	Yesterday	story	initial=W	seen=1
+shot	In Lava City	2 h	-	story=Nova Gitt	picture=story/nova-1.png
+shot	Backstage	1 h	-	story=Nova Gitt	picture=story/nova-2.png
+shot	On the runway	4 h	-	story=Lora Vale	picture=story/lora-1.png
+shot	Rehearsal	4 h	-	story=Lora Vale	picture=story/lora-2.png
+shot	Show time	3 h	-	story=Lora Vale	picture=story/lora-3.png
+shot	At the Spark Show	Yesterday	-	story=Wren Calloway	picture=story/wren-1.png
 detail	Name	Your name	editname
 detail	Username	@username	editname
 detail	About	A line about you	editname

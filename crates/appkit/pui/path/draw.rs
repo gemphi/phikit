@@ -96,6 +96,27 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             };
             centred(paint, piece, word);
         }
+        // A friend's story: their mark on a soft round ground, a ring
+        // round it in the one blue - full where their story is unseen,
+        // faint where it is seen - and their letter.
+        PKind::Ring => {
+            let thick = paint.size(RING) + 1.0;
+            let avatar = rect.inset(thick + paint.size(super::part::GAP) / 4.0);
+            label(paint, avatar, avatar.size.height / 2.0, PLight::Soft, piece.end, "");
+            paint.ring(rect, half, thick, shaded(paint, blue, piece.faint));
+            centred(paint, &PPiece { rect: avatar, ..piece.clone() }, link);
+        }
+        // A story's progress: a segment for each shot, those up to the
+        // one shown in the one blue, the rest faint. Never words.
+        PKind::Bar => {
+            let (at, of) = piece.line.first().and_then(|word| word.split_once('/')).map(|(at, of)| (at.parse().unwrap_or(0), of.parse().unwrap_or(0))).unwrap_or((0usize, 0usize));
+            let gap = paint.size(super::part::GAP) / 2.0;
+            let each = ((rect.size.width - gap * of.saturating_sub(1) as f32) / of.max(1) as f32).max(0.0);
+            for index in 0..of {
+                let seg = PRect::new(rect.origin.x + index as f32 * (each + gap), rect.origin.y, each, rect.size.height);
+                paint.round(seg, half, shaded(paint, blue, index > at));
+            }
+        }
         // Where a picture or a reel shows: a ground, never a fill.
         PKind::Media | PKind::Reel => {
             let round = paint.size(LINE);

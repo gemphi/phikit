@@ -52,6 +52,9 @@ pub const EACH: &str = "row:";
 /// How the part that shows a kind's records as the main places, one row
 /// of them at the foot, is written.
 pub const NAV: &str = "nav:";
+/// How the part that shows a kind's records as a row of story rings is
+/// written.
+pub const RINGS: &str = "rings:";
 pub const FOR: char = '@';
 /// The rows that are at the foot, the cards, and the top row.
 pub const FOOT: &str = "foot";

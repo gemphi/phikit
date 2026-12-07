@@ -29,6 +29,14 @@ pub trait PGuide {
         None
     }
 
+    /// Which of how many records of a kind the app is showing just now
+    /// (the shot of a story in the viewer): its index, from nought, and
+    /// how many there are. A progress bar reads it. Nothing where the
+    /// app is showing none, and the bar is then empty.
+    fn span(&self, _kind: &str) -> Option<(usize, usize)> {
+        None
+    }
+
     /// A radio was pressed: that record of that kind is the one picked.
     fn pick(&self, _kind: &str, _name: &str) {}
 
@@ -70,6 +78,13 @@ pub trait PGuide {
     /// address): something outside the path, which only the app can
     /// open. `true` when it did.
     fn link(&self, _link: &str) -> bool {
+        false
+    }
+
+    /// A word the system told the window from outside (`PView::tell`):
+    /// what a file errand answered, a word and the path chosen after it
+    /// (a photo for a story). `true` when the app took it.
+    fn chose(&self, _word: &str) -> bool {
         false
     }
 

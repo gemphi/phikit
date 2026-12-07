@@ -5,10 +5,15 @@
 //! Same row, same region; a list alone in its row is lines of its own.
 
 use super::lay::{PGround, PLayer, PUnit, tall};
-use super::part::{GAP, NAV, PKind, PPiece};
+use super::part::{GAP, NAV, PKind, PPiece, RINGS, high};
 use super::row::{self, PItem, PShape};
-use super::table::PThird;
+use super::table::{PRecord, PThird};
 use crate::pui::core::{PPoint, PRect};
+
+/// A record's field for the letter its ring shows, and the one that says
+/// a story is seen.
+const INITIAL: &str = "initial";
+const SEEN: &str = "seen";
 
 impl PLayer<'_> {
     /// A text with the words of the records its screen is about in place
@@ -88,5 +93,29 @@ impl PLayer<'_> {
             end: true,
         });
         PUnit::of(high, piece.collect(), None)
+    }
+
+    /// A row of story rings: a kind's records left to right, each a ring
+    /// with the person's letter, bright where their story is unseen and
+    /// faint where it is seen, their name under it. A press opens the
+    /// viewer. The first record is the person's own story to add to.
+    pub(super) fn rings(&self, kind: &str, wide: f32) -> PUnit {
+        let (gap, mark) = (self.paint.size(GAP), self.paint.size(RINGS));
+        let name = high(self.paint, PKind::Name);
+        let (each, tall) = (mark + gap, mark + gap / 2.0 + name);
+        let across = wide.max(mark);
+        let letter = |one: &PRecord| one.field(INITIAL).map(str::to_string).unwrap_or_else(|| one.name.chars().next().map(|first| first.to_uppercase().collect()).unwrap_or_default());
+        let mut piece = Vec::new();
+        for (index, one) in self.record(kind).iter().enumerate() {
+            let left = index as f32 * each;
+            // No more than fill the row: the rest wait off its end.
+            if left + mark > across {
+                break;
+            }
+            let seen = one.field(SEEN).is_some_and(|seen| !seen.is_empty());
+            piece.push(PPiece { kind: PKind::Ring, rect: PRect::new(left, 0.0, mark, mark), line: vec![letter(one)], go: one.go.clone(), key: one.name.clone(), side: PThird::Middle, on: !seen, faint: seen, end: true });
+            piece.push(PPiece { kind: PKind::Name, rect: PRect::new(left, mark + gap / 2.0, mark, name), line: vec![one.name.clone()], go: String::new(), key: one.name.clone(), side: PThird::Middle, on: false, faint: seen, end: true });
+        }
+        PUnit::of(tall, piece, None)
     }
 }

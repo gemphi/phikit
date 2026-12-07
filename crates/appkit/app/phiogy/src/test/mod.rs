@@ -46,6 +46,7 @@ mod picture;
 mod signin;
 mod standing;
 mod site;
+mod stories;
 mod system;
 mod tab;
 #[cfg(not(target_family = "wasm"))]

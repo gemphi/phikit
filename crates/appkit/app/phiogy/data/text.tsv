@@ -265,6 +265,7 @@ friend.add	Add a friend
 friend.search	Search people
 friend.message	Message
 way.members	{n} members
+story.now	Just now
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept

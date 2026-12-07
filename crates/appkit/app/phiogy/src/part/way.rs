@@ -20,6 +20,7 @@ use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
 mod record;
+mod story;
 
 use super::Desk;
 use super::wait::Wait;
@@ -67,6 +68,13 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// The path's screens, to read the stories and shots the table holds
+    /// (`story.rs`); which story the viewer has open and which shot of it
+    /// is shown; and the shots the person posted this session.
+    table: Rc<PScreens>,
+    open: RefCell<String>,
+    at: Cell<usize>,
+    posted: RefCell<Vec<PRecord>>,
 }
 
 impl Way {
@@ -74,7 +82,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), table: Rc::clone(&table), open: RefCell::default(), at: Cell::default(), posted: RefCell::default() };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -136,7 +144,15 @@ impl PGuide for Way {
     }
 
     fn about(&self, kind: &str) -> Option<PRecord> {
-        self.one(kind)
+        self.story_about(kind).or_else(|| self.one(kind))
+    }
+
+    fn span(&self, kind: &str) -> Option<(usize, usize)> {
+        self.shot_span(kind)
+    }
+
+    fn chose(&self, word: &str) -> bool {
+        self.chose_photo(word)
     }
 
     fn picked(&self, kind: &str) -> Option<String> {
@@ -189,6 +205,11 @@ impl PGuide for Way {
                 }
                 false
             }
+            // A friend's story opens in the viewer, from its first shot.
+            (_, story::STORY) => {
+                self.open_story(what);
+                true
+            }
             // A room of the site's own is opened itself, under the path.
             (HOME, ROOM) => !self.opened(ROOM, what),
             // So are a host and a conversation; one the site does not
@@ -219,6 +240,20 @@ impl PGuide for Way {
             (CODE, AGAIN) => {
                 let login = self.login.borrow().clone();
                 self.ask(&login);
+                true
+            }
+            // The viewer steps through a story's shots; the posting
+            // screen asks the system for a photo (the share path).
+            (story::STORY, story::NEXT) => {
+                self.step_shot(true);
+                true
+            }
+            (story::STORY, story::PREV) => {
+                self.step_shot(false);
+                true
+            }
+            (story::NEWSTORY, story::PHOTO) => {
+                self.ask_photo();
                 true
             }
             // A person's one step with the person: ask, take back, accept.
