@@ -64,7 +64,7 @@ impl Desk {
         let room = self.room();
         let site = self.plate(&room).map(|plate| plate.message).unwrap_or_default();
         let own = self.kept.get(SENT).get(self.store()).and_then(Value::as_array).cloned().unwrap_or_default();
-        let name = |id: &str| self.site.member(id).map_or_else(|| id.to_string(), |member| member.name.clone());
+        let name = |id: &str| self.speaker(id);
         let own = own.iter().map(|one| spoken(one, &key)).map(|one| Message { by: name(&one.who), ..one }).collect::<Vec<_>>();
         // What the room's people wrote in it, as Phiora has it (the person too, in a web page or another window), but
         // for what this window already has from them, above.
@@ -88,9 +88,14 @@ impl Desk {
 
     /// Write something in the open room, answering the message the
     /// person chose to answer, if they chose one. `false` for nothing
-    /// but spaces.
+    /// but spaces. In the assistant's room (`part/ai.rs`) what was said is
+    /// answered at once, the reply kept as a message of its own.
     pub fn write(&self, text: &str) -> bool {
-        !text.trim().is_empty() && self.say(text.trim(), None)
+        let said = !text.trim().is_empty() && self.say(text.trim(), None);
+        if said && self.is_ai(&self.room()) {
+            self.ai_answer();
+        }
+        said
     }
 
     /// Share a file of this disk in the open room, named by where it is:
@@ -125,30 +130,39 @@ impl Desk {
         }
     }
 
-    /// Say something in the open room: words, a picture, or both.
-    fn say(&self, words: &str, picture: Option<String>) -> bool {
+    /// Keep one message in the open room's own document (`sent`), by
+    /// whoever said it: a fresh id, the day and the hour now, its words,
+    /// what it answers, and a picture posted with it. Its id. The person's
+    /// writing and the assistant's reply (`part/ai.rs`) are both kept so.
+    pub(crate) fn keep_said(&self, by: &str, words: &str, reply: &str, picture: Option<&str>) -> String {
         let key = PTable::read(data::SITE);
-        let answer = std::mem::take(&mut *self.now.answer.borrow_mut());
+        let id = format!("{}{}", key.get("sent.id"), hour::fresh());
         let mut one = json!({
-            key.get("id"): format!("{}{}", key.get("sent.id"), hour::fresh()),
-            key.get("by"): self.site.me,
+            key.get("id"): id,
+            key.get("by"): by,
             key.get("day"): self.text.get("stream.today"),
             key.get("at"): hour::now(self.text.get("stream.hour")),
             key.get("text"): words,
         });
-        if !answer.is_empty() {
-            one[key.get("reply")] = json!(answer);
+        if !reply.is_empty() {
+            one[key.get("reply")] = json!(reply);
         }
         picture.into_iter().for_each(|picture| one[key.get("image")] = json!([picture]));
-        // What was said in words is said in the room on Phiora too, so its people read it; a guest says nothing there
-        // and it stays with them.
-        if !words.is_empty() {
-            let id = one[key.get("id")].as_str().unwrap_or_default().to_string();
-            self.kept.say(&self.store(), &id, words, one[key.get("reply")].as_str().unwrap_or_default());
-        }
         let mut all = self.kept.get(SENT).get(self.store()).and_then(Value::as_array).cloned().unwrap_or_default();
         all.push(one);
         self.kept.put(SENT, &self.store(), Value::Array(all));
+        id
+    }
+
+    /// Say something in the open room: words, a picture, or both.
+    fn say(&self, words: &str, picture: Option<String>) -> bool {
+        let answer = std::mem::take(&mut *self.now.answer.borrow_mut());
+        let id = self.keep_said(&self.site.me, words, &answer, picture.as_deref());
+        // What was said in words is said in the room on Phiora too, so its people read it; a guest says nothing there
+        // and it stays with them.
+        if !words.is_empty() {
+            self.kept.say(&self.store(), &id, words, &answer);
+        }
         true
     }
 

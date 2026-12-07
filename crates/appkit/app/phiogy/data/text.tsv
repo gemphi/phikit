@@ -282,6 +282,16 @@ direct.find	Find or start a conversation
 direct.search	Search people
 direct.none	Nobody has that name
 direct.count	{n} people
+# The AI assistant ("My AI"): a conversation pinned at the top of the
+# chat list that answers. Its id names its room (dm-<id>); its icon is a
+# mark the house draws (asset/mark.tsv). Its reply is a stub that echoes
+# ({text} is what was written) until a model is wired behind the
+# Responder seam (part/ai.rs) - no provider and no key here.
+ai.id	phi
+ai.name	Phi
+ai.note	Ask me anything
+ai.icon	phibot
+ai.echo	You said "{text}". I am Phi - a real assistant is not wired up yet, so for now I echo you back.
 # The shops, a thing and the bag, as the web's pages say them ({n} is
 # a number).
 shop.add	Shops

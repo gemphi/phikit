@@ -32,7 +32,7 @@ mod view;
 
 pub use guide::{PGuide, PPlain};
 pub use lay::{PGround, PLaid, PLayer};
-pub use part::{PKind, PPiece};
+pub use part::{ICON, PKind, PPiece};
 pub use pick::PPicks;
 pub use table::{PLine, PThird, PRecord, PScreens};
 

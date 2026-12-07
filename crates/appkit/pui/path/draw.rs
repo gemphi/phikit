@@ -131,10 +131,15 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             }
             paint.outline("", rect);
             let icon = paint.size(ICON).min(rect.size.width * 0.6);
-            // Its letter, or where it has no words the icon its key names.
-            match piece.line.is_empty() && !piece.key.is_empty() {
-                true => paint.icon(&piece.key, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), word),
-                false => centred(paint, piece, word),
+            let square = PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon);
+            // The icon its value names (`icon:<name>`, as a record gives
+            // the assistant its own mark), else its letter, else - where it
+            // has no words - the icon its key names.
+            let named = piece.line.first().and_then(|line| line.strip_prefix(super::part::ICON));
+            match (named, piece.line.is_empty() && !piece.key.is_empty()) {
+                (Some(name), _) => paint.icon(name, square, word),
+                (None, true) => paint.icon(&piece.key, square, word),
+                (None, false) => centred(paint, piece, word),
             }
         }
         PKind::Radio => {

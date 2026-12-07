@@ -105,9 +105,13 @@ impl Desk {
         written.map_or_else(|| format!("{}{person}", self.page.id(DIRECT)), |plate| plate.id.clone())
     }
 
-    /// A room by its id: one of the site, one of a host the person
-    /// made, or a direct conversation, named after who it is with.
+    /// A room by its id: the assistant's (`part/ai.rs`), one of the site,
+    /// one of a host the person made, or a direct conversation, named
+    /// after who it is with.
     pub fn plate(&self, id: &str) -> Option<Plate> {
+        if self.is_ai(id) {
+            return Some(Plate { id: id.to_string(), label: self.ai_name(), icon: self.ai_icon(), ..Plate::default() });
+        }
         let made = || self.made().into_iter().flat_map(|venue| venue.plate).find(|plate| plate.id == id);
         let direct = || {
             let person = self.direct_with(id)?;
