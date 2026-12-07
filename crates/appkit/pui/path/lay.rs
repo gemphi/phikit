@@ -31,6 +31,13 @@ pub const FOLLOW: char = '@';
 /// The theme's token for how many times as high as its foot the lid's
 /// panel is.
 pub const LID: &str = "path.lid";
+/// The fixed height of an open screen's head (its thin compartment) and
+/// of its foot: so a head stands at one height and a foot at one height
+/// on every screen, whatever each holds (the user, 7 December 2026: "on
+/// all the screens the footer and the headers are aligned"). A theme
+/// without them keeps the old height, which grew with what the row held.
+pub const HEAD: &str = "path.head";
+pub const SOLE: &str = "path.foot";
 
 /// A ground of the box, under the parts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

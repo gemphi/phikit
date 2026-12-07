@@ -368,6 +368,8 @@ size	path.pad	10
 size	path.rim	12
 size	path.ridge	8
 size	path.gap	12
+size	path.head	72
+size	path.foot	62
 size	path.row	44
 size	path.button	48
 size	path.field	48
