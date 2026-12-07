@@ -60,6 +60,15 @@ pub enum PGround {
     Within,
     /// The step a person is at, in a flow's list.
     Here,
+    /// The cell of a collection that is the one worn: ringed.
+    Worn,
+    /// What floats over the screen: a menu of a collection's bar.
+    Menu,
+    /// The line of a menu's choice that is the one picked: outlined,
+    /// and on a ground the others have not (the user, 7 December 2026:
+    /// "when a radio is selected it gets the outline and a different bg
+    /// to the rest").
+    Picked,
 }
 
 /// A screen as it was laid: its grounds and its parts, the first `fixed`
@@ -74,6 +83,10 @@ pub struct PLaid {
     pub clip: PRect,
     pub more: f32,
     pub side: bool,
+    /// What floats over all of it while a menu is open (`menu.rs`):
+    /// its grounds and its parts.
+    pub lid: Vec<(PGround, PRect)>,
+    pub over: Vec<PPiece>,
 }
 
 impl PLaid {
@@ -128,10 +141,11 @@ impl PLayer<'_> {
 
     /// A line of the table as a part to lay: its words filled from the
     /// record, a step's counted, a radio's picked or not.
-    fn item(&self, line: &PLine, record: Option<&PRecord>, row: &str) -> Option<PItem> {
+    pub(super) fn item(&self, line: &PLine, record: Option<&PRecord>, row: &str) -> Option<PItem> {
         let kind = PKind::named(&line.part)?;
         // First the records the screen is about, then the row's own.
-        let fill = |text: &str| Some(self.about(text)).map(|text| record.map_or(text.clone(), |record| record.fill(&text))).filter(|said| said != NONE).unwrap_or_default();
+        // And in both, the records that stand picked (`pick.rs`).
+        let fill = |text: &str| Some(self.about(&self.own(text))).map(|text| record.map_or(text.clone(), |record| self.held(&record.fill(&text)))).filter(|said| said != NONE).unwrap_or_default();
         let (text, key, on) = match (kind, record) {
             (PKind::Step, _) => {
                 let (at, of) = self.table.at(&line.value, self.screen);
@@ -242,9 +256,12 @@ impl PLayer<'_> {
 
     /// Lay the screen in a frame, `lift` of what scrolls gone past its top.
     pub fn lay(&self, frame: PRect, lift: f32) -> PLaid {
-        match (self.mode, self.table.flow(self.screen).is_some(), self.screen.contains(FOR)) {
-            (PMode::Desktop, true, _) => self.boxed(frame),
-            (PMode::Desktop, false, true) => self.page(frame, lift),
+        // A screen with something at its side, or a collection, is
+        // laid as one (`gallery.rs`) in every mode.
+        match (self.shows(), self.mode, self.table.flow(self.screen).is_some(), self.screen.contains(FOR)) {
+            (true, ..) => self.gallery(frame, lift),
+            (false, PMode::Desktop, true, _) => self.boxed(frame),
+            (false, PMode::Desktop, false, true) => self.page(frame, lift),
             _ => self.column(frame, lift),
         }
     }

@@ -326,3 +326,9 @@ list	run	8 18 0, 21 18 0
 phiogy	fill	4.09 2 3.15, 19.91 2 3.15, 19.91 14.6 7, 12.79 22 7, 4.09 22 3.5
 phiogy	cut	7.35 5.78 1.63, 10.93 5.78 1.63, 10.93 17.17 1.63, 7.35 17.17 1.63
 phiogy	cut	12.64 6.96 7, 15.03 6.96 7, 15.03 12.65 7, 12.64 12.65 7
+# Keep it (the user, 7 December 2026: "instead of save use the floppy
+# disc icon"): the frame with one corner cut, its label at the head,
+# its shutter at the foot.
+save	ring	3.5 3.5 3, 16 3.5 1, 20.5 8 1, 20.5 20.5 3, 3.5 20.5 3
+save	run	7.5 3.5 0, 7.5 8.5 1, 14.5 8.5 1, 14.5 3.5 0
+save	run	7 20.5 0, 7 14 1, 17 14 1, 17 20.5 0

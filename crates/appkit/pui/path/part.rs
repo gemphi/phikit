@@ -21,6 +21,12 @@ pub const QR: &str = "path.qr";
 pub const NAV: &str = "path.nav";
 pub const REEL: &str = "path.reel";
 pub const MEDIA: &str = "path.media";
+/// How high the stage is over a collection in a hand, how large a
+/// record's picture is in a line, and what a value begins with that
+/// names an icon in place of words.
+pub const STAGE: &str = "path.stage";
+pub const TILE: &str = "path.tile";
+pub const ICON: &str = "icon:";
 pub const LINE: &str = "text.line";
 pub const HEAD: &str = "head.line";
 
@@ -58,6 +64,21 @@ pub enum PKind {
     /// One of the main places at the foot: the one a person is in is
     /// filled.
     Nav,
+    /// Where a character stands while a person chooses for her: her
+    /// picture on layers of light.
+    Stage,
+    /// A record's picture in a collection, and a colour in three
+    /// sections.
+    Tile,
+    Swatch,
+    /// A small filled label on a cell ("Yours").
+    Tag,
+    /// One of a collection's tabs: the open one is filled.
+    Tab,
+    /// An icon of a collection's bar: it opens a menu.
+    Icon,
+    /// The whole of one record in a collection: what a press picks.
+    Cell,
 }
 
 impl PKind {
@@ -85,6 +106,10 @@ impl PKind {
             "media" => PKind::Media,
             "reel" => PKind::Reel,
             "say" => PKind::Say,
+            "stage" => PKind::Stage,
+            "tile" => PKind::Tile,
+            "swatch" => PKind::Swatch,
+            "tag" => PKind::Tag,
             _ => return None,
         })
     }
@@ -96,7 +121,7 @@ impl PKind {
 
     /// Whether it takes all the width it is given: a button, a field.
     pub fn wide(self) -> bool {
-        matches!(self, PKind::Button | PKind::Field | PKind::Media | PKind::Reel | PKind::Say)
+        matches!(self, PKind::Button | PKind::Field | PKind::Media | PKind::Reel | PKind::Say | PKind::Stage)
     }
 
     /// Whether it is words that run on to another line where one is full.
@@ -186,6 +211,13 @@ pub fn size(paint: &dyn PPaint, kind: PKind, text: &str, most: f32) -> (PSize, V
         PKind::Reel => PSize { width: most, height: paint.size(REEL) },
         PKind::Say => PSize { width: most, height: text_high },
         PKind::Nav => PSize { width: most, height: paint.size(NAV) },
+        // A small button that is an icon is as wide as it is high.
+        PKind::Small if text.starts_with(ICON) => square(SMALL),
+        PKind::Icon => square(SMALL),
+        PKind::Stage => PSize { width: most, height: paint.size(STAGE) },
+        PKind::Tile | PKind::Swatch => square(TILE),
+        PKind::Tag => PSize { width: text_wide + gap, height: text_high + gap / 3.0 },
+        PKind::Tab => PSize { width: text_wide + gap * 2.0, height: paint.size(SMALL) },
         PKind::Small => PSize { width: text_wide + paint.size(SMALL), height: paint.size(SMALL) },
         PKind::Quiet => PSize { width: text_wide + gap * 2.0, height: text_high + gap * 1.5 },
         PKind::Radio => PSize { width: paint.size(RADIO) + gap + text_wide, height: paint.size(RADIO).max(text_high) },

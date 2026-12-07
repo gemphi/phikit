@@ -15,6 +15,7 @@ setting	Surface	-	surface
 setting	Messages	-	inbox
 setting	People	-	people
 setting	Notifications	-	notices
+setting	Your phigal	-	phigals
 setting	Edit profile	-	edit
 setting	Sign out	-	welcome
 layout	Mobile	One column, like a phone	mode:mobile
@@ -69,3 +70,193 @@ host	Lava City	860 members	host	initial=L
 host	Bold Pups	412 members	host	initial=B
 host	Epic Pods	377 members	host	initial=E
 flow	Join phiogy	-	join
+phigal	Phigal 01	Deep side part (swept left)	-	key=phigal-01	picture=phiogy:phigal/face/phigal-01.webp	still=phiogy:phigal/still/phigal-01-sage.webp	skin=Tone 1	hair=Deep side part (swept left)	lip=Lip 3	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 01	group=Tone 1
+phigal	Phigal 02	Swept hard to one side	-	key=phigal-02	picture=phiogy:phigal/face/phigal-02.webp	still=phiogy:phigal/still/phigal-02-sage.webp	skin=Tone 2	hair=Swept hard to one side	lip=Lip 1	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 02	group=Tone 2
+phigal	Phigal 03	Centre, sleek	-	key=phigal-03	picture=phiogy:phigal/face/phigal-03.webp	still=phiogy:phigal/still/phigal-03-sage.webp	skin=Tone 3	hair=Centre, sleek	lip=Lip 5	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 03	group=Tone 3
+phigal	Phigal 04	Deep side, big waves	-	key=phigal-04	picture=phiogy:phigal/face/phigal-04.webp	still=phiogy:phigal/still/phigal-04-sage.webp	skin=Tone 4	hair=Deep side, big waves	lip=Lip 7	look=Dress	colour=Sage	shoe=Heel 13	jewel=Set 04	group=Tone 4
+phigal	Phigal 05	Centre, short, strong wave	-	key=phigal-05	picture=phiogy:phigal/face/phigal-05.webp	still=phiogy:phigal/still/phigal-05-sage.webp	skin=Tone 5	hair=Centre, short, strong wave	lip=Lip 8	look=Dress	colour=Sage	shoe=Heel 14	jewel=Set 05	group=Tone 5
+phigal	Phigal 06	Centre, chin length	-	key=phigal-06	picture=phiogy:phigal/face/phigal-06.webp	still=phiogy:phigal/still/phigal-06-sage.webp	skin=Tone 6	hair=Centre, chin length	lip=Lip 6	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 06	group=Tone 6
+phigal	Phigal 07	Centre, extra long, sleek	-	key=phigal-07	picture=phiogy:phigal/face/phigal-07.webp	still=phiogy:phigal/still/phigal-07-sage.webp	skin=Tone 7	hair=Centre, extra long, sleek	lip=Lip 2	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 07	group=Tone 7
+phigal	Phigal 08	Centre, soft waves	-	key=phigal-08	picture=phiogy:phigal/face/phigal-08.webp	still=phiogy:phigal/still/phigal-08-sage.webp	skin=Tone 8	hair=Centre, soft waves	lip=Lip 4	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 08	group=Tone 8
+phigal	Phigal 09	Deep side, big waves	-	key=phigal-09	picture=phiogy:phigal/face/phigal-09.webp	still=phiogy:phigal/still/phigal-09-sage.webp	skin=Tone 4	hair=Deep side, big waves	lip=Lip 6	look=Dress	colour=Sage	shoe=Heel 13	jewel=Set 09	group=Tone 4
+phigal	Phigal 10	Centre, short, strong wave	-	key=phigal-10	picture=phiogy:phigal/face/phigal-10.webp	still=phiogy:phigal/still/phigal-10-sage.webp	skin=Tone 5	hair=Centre, short, strong wave	lip=Lip 2	look=Dress	colour=Sage	shoe=Heel 14	jewel=Set 10	group=Tone 5
+phigal	Phigal 11	Centre, chin length	-	key=phigal-11	picture=phiogy:phigal/face/phigal-11.webp	still=phiogy:phigal/still/phigal-11-sage.webp	skin=Tone 6	hair=Centre, chin length	lip=Lip 4	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 11	group=Tone 6
+phigal	Phigal 12	Centre, extra long, sleek	-	key=phigal-12	picture=phiogy:phigal/face/phigal-12.webp	still=phiogy:phigal/still/phigal-12-sage.webp	skin=Tone 7	hair=Centre, extra long, sleek	lip=Lip 3	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 12	group=Tone 7
+phigal	Phigal 13	Centre, soft waves	-	key=phigal-13	picture=phiogy:phigal/face/phigal-13.webp	still=phiogy:phigal/still/phigal-13-sage.webp	skin=Tone 8	hair=Centre, soft waves	lip=Lip 1	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 13	group=Tone 8
+phigal	Phigal 14	Centre, extra long, loose wave	-	key=phigal-14	picture=phiogy:phigal/face/phigal-14.webp	still=phiogy:phigal/still/phigal-14-sage.webp	skin=Tone 1	hair=Centre, extra long, loose wave	lip=Lip 5	look=Dress	colour=Sage	shoe=Heel 13	jewel=Set 14	group=Tone 1
+phigal	Phigal 15	Deep side part (swept right)	-	key=phigal-15	picture=phiogy:phigal/face/phigal-15.webp	still=phiogy:phigal/still/phigal-15-sage.webp	skin=Tone 2	hair=Deep side part (swept right)	lip=Lip 7	look=Dress	colour=Sage	shoe=Heel 14	jewel=Set 15	group=Tone 2
+phigal	Phigal 16	Centre, tight crimp	-	key=phigal-16	picture=phiogy:phigal/face/phigal-16.webp	still=phiogy:phigal/still/phigal-16-sage.webp	skin=Tone 3	hair=Centre, tight crimp	lip=Lip 8	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 16	group=Tone 3
+phigal	Phigal 17	Centre, extra long, sleek	-	key=phigal-17	picture=phiogy:phigal/face/phigal-17.webp	still=phiogy:phigal/still/phigal-17-sage.webp	skin=Tone 7	hair=Centre, extra long, sleek	lip=Lip 5	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 17	group=Tone 7
+phigal	Phigal 18	Centre, soft waves	-	key=phigal-18	picture=phiogy:phigal/face/phigal-18.webp	still=phiogy:phigal/still/phigal-18-sage.webp	skin=Tone 8	hair=Centre, soft waves	lip=Lip 7	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 18	group=Tone 8
+phigal	Phigal 19	Centre, extra long, loose wave	-	key=phigal-19	picture=phiogy:phigal/face/phigal-19.webp	still=phiogy:phigal/still/phigal-19-sage.webp	skin=Tone 1	hair=Centre, extra long, loose wave	lip=Lip 8	look=Dress	colour=Sage	shoe=Heel 13	jewel=Set 19	group=Tone 1	mark=Yours
+phigal	Phigal 20	Deep side part (swept right)	-	key=phigal-20	picture=phiogy:phigal/face/phigal-20.webp	still=phiogy:phigal/still/phigal-20-sage.webp	skin=Tone 2	hair=Deep side part (swept right)	lip=Lip 6	look=Dress	colour=Sage	shoe=Heel 14	jewel=Set 20	group=Tone 2
+phigal	Phigal 21	Centre, tight crimp	-	key=phigal-21	picture=phiogy:phigal/face/phigal-21.webp	still=phiogy:phigal/still/phigal-21-sage.webp	skin=Tone 3	hair=Centre, tight crimp	lip=Lip 2	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 21	group=Tone 3
+phigal	Phigal 22	Side part, long, tight waves	-	key=phigal-22	picture=phiogy:phigal/face/phigal-22.webp	still=phiogy:phigal/still/phigal-22-sage.webp	skin=Tone 4	hair=Side part, long, tight waves	lip=Lip 4	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 22	group=Tone 4
+phigal	Phigal 23	Side part, shoulder length	-	key=phigal-23	picture=phiogy:phigal/face/phigal-23.webp	still=phiogy:phigal/still/phigal-23-sage.webp	skin=Tone 5	hair=Side part, shoulder length	lip=Lip 3	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 23	group=Tone 5
+phigal	Phigal 24	Side part, extra long, wavy	-	key=phigal-24	picture=phiogy:phigal/face/phigal-24.webp	still=phiogy:phigal/still/phigal-24-sage.webp	skin=Tone 6	hair=Side part, extra long, wavy	lip=Lip 1	look=Dress	colour=Sage	shoe=Heel 13	jewel=Set 24	group=Tone 6
+phigal	Phigal 25	Deep side part (swept right)	-	key=phigal-25	picture=phiogy:phigal/face/phigal-25.webp	still=phiogy:phigal/still/phigal-25-sage.webp	skin=Tone 2	hair=Deep side part (swept right)	lip=Lip 4	look=Dress	colour=Sage	shoe=Heel 14	jewel=Set 25	group=Tone 2
+phigal	Phigal 26	Centre, tight crimp	-	key=phigal-26	picture=phiogy:phigal/face/phigal-26.webp	still=phiogy:phigal/still/phigal-26-sage.webp	skin=Tone 3	hair=Centre, tight crimp	lip=Lip 3	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 26	group=Tone 3
+phigal	Phigal 27	Side part, long, tight waves	-	key=phigal-27	picture=phiogy:phigal/face/phigal-27.webp	still=phiogy:phigal/still/phigal-27-sage.webp	skin=Tone 4	hair=Side part, long, tight waves	lip=Lip 1	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 27	group=Tone 4
+phigal	Phigal 28	Side part, shoulder length	-	key=phigal-28	picture=phiogy:phigal/face/phigal-28.webp	still=phiogy:phigal/still/phigal-28-sage.webp	skin=Tone 5	hair=Side part, shoulder length	lip=Lip 5	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 28	group=Tone 5
+phigal	Phigal 29	Side part, extra long, wavy	-	key=phigal-29	picture=phiogy:phigal/face/phigal-29.webp	still=phiogy:phigal/still/phigal-29-sage.webp	skin=Tone 6	hair=Side part, extra long, wavy	lip=Lip 7	look=Dress	colour=Sage	shoe=Heel 13	jewel=Set 29	group=Tone 6
+phigal	Phigal 30	Side part, waves	-	key=phigal-30	picture=phiogy:phigal/face/phigal-30.webp	still=phiogy:phigal/still/phigal-30-sage.webp	skin=Tone 7	hair=Side part, waves	lip=Lip 8	look=Dress	colour=Sage	shoe=Heel 14	jewel=Set 30	group=Tone 7
+phigal	Phigal 31	Side part, short, wavy	-	key=phigal-31	picture=phiogy:phigal/face/phigal-31.webp	still=phiogy:phigal/still/phigal-31-sage.webp	skin=Tone 8	hair=Side part, short, wavy	lip=Lip 6	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 31	group=Tone 8
+phigal	Phigal 32	Deep side part (swept left)	-	key=phigal-32	picture=phiogy:phigal/face/phigal-32.webp	still=phiogy:phigal/still/phigal-32-sage.webp	skin=Tone 1	hair=Deep side part (swept left)	lip=Lip 2	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 32	group=Tone 1
+skin	Tone 1	-	-	colour=#f3d9bb
+skin	Tone 2	-	-	colour=#e8c3a0
+skin	Tone 3	-	-	colour=#d9a876
+skin	Tone 4	-	-	colour=#c48e5c
+skin	Tone 5	-	-	colour=#a9794f
+skin	Tone 6	-	-	colour=#8a5a36
+skin	Tone 7	-	-	colour=#6b4226
+skin	Tone 8	-	-	colour=#4a2c18
+hair	Centre, sleek	As Phigal 03 wears it	-	picture=phiogy:phigal/face/phigal-03.webp	group=Loose
+hair	Deep side part (swept right)	As Phigal 15 wears it	-	picture=phiogy:phigal/face/phigal-15.webp	group=Tail
+hair	Deep side part (swept left)	As Phigal 01 wears it	-	picture=phiogy:phigal/face/phigal-01.webp	group=Loose
+hair	Centre, soft waves	As Phigal 08 wears it	-	picture=phiogy:phigal/face/phigal-08.webp	group=Loose
+hair	Side part, waves	As Phigal 30 wears it	-	picture=phiogy:phigal/face/phigal-30.webp	group=Tail
+hair	Centre, chin length	As Phigal 06 wears it	-	picture=phiogy:phigal/face/phigal-06.webp	group=Loose
+hair	Side part, shoulder length	As Phigal 23 wears it	-	picture=phiogy:phigal/face/phigal-23.webp	group=Tail
+hair	Deep side, big waves	As Phigal 04 wears it	-	picture=phiogy:phigal/face/phigal-04.webp	group=Loose
+hair	Centre, tight crimp	As Phigal 16 wears it	-	picture=phiogy:phigal/face/phigal-16.webp	group=Tail
+hair	Swept hard to one side	As Phigal 02 wears it	-	picture=phiogy:phigal/face/phigal-02.webp	group=Tail
+hair	Centre, extra long, loose wave	As Phigal 14 wears it	-	picture=phiogy:phigal/face/phigal-14.webp	group=Loose
+hair	Side part, short, wavy	As Phigal 31 wears it	-	picture=phiogy:phigal/face/phigal-31.webp	group=Tail
+hair	Centre, extra long, sleek	As Phigal 07 wears it	-	picture=phiogy:phigal/face/phigal-07.webp	group=Loose
+hair	Side part, extra long, wavy	As Phigal 24 wears it	-	picture=phiogy:phigal/face/phigal-24.webp	group=Tail
+hair	Centre, short, strong wave	As Phigal 05 wears it	-	picture=phiogy:phigal/face/phigal-05.webp	group=Loose
+hair	Side part, long, tight waves	As Phigal 22 wears it	-	picture=phiogy:phigal/face/phigal-22.webp	group=Tail
+lip	Lip 1	-	-	colour=#c08479
+lip	Lip 2	-	-	colour=#b06a66
+lip	Lip 3	-	-	colour=#b4615f
+lip	Lip 4	-	-	colour=#ad615e
+lip	Lip 5	-	-	colour=#a85a58
+lip	Lip 6	-	-	colour=#a05a60
+lip	Lip 7	-	-	colour=#9e4f46
+lip	Lip 8	-	-	colour=#8f3a3c
+look	Dress	The file's own dress and jacket	-	picture=phiogy:phigal/tile/still/{@phigal.key}-sage.webp	group=Dress
+look	Royal blue	Tiered jacket and pleated skirt	-	picture=phiogy:phigal/tile/look/look-royal-blue.webp	own=phigal-01	still=phiogy:phigal/look/look-royal-blue.webp	group=Skirt
+look	Purple	Sleeveless top and mini shorts	-	picture=phiogy:phigal/tile/look/look-purple.webp	own=phigal-14	still=phiogy:phigal/look/look-purple.webp	group=Shorts
+look	Green	Cropped tiered jacket and skirt	-	picture=phiogy:phigal/tile/look/look-green.webp	own=phigal-04	still=phiogy:phigal/look/look-green.webp	group=Skirt
+look	Rust	-orange ruffled top and mini shorts	-	picture=phiogy:phigal/tile/look/look-rust.webp	own=phigal-06	still=phiogy:phigal/look/look-rust.webp	group=Shorts
+look	Mustard	Yellow layered coat and skirt	-	picture=phiogy:phigal/tile/look/look-mustard.webp	own=phigal-10	still=phiogy:phigal/look/look-mustard.webp	group=Skirt
+look	Crimson	Red sleeveless top and shorts	-	picture=phiogy:phigal/tile/look/look-crimson.webp	own=phigal-16	still=phiogy:phigal/look/look-crimson.webp	group=Shorts
+look	Magenta	Cropped tiered jacket and skirt	-	picture=phiogy:phigal/tile/look/look-magenta.webp	own=phigal-02	still=phiogy:phigal/look/look-magenta.webp	group=Skirt
+look	Teal	Ruffled top and mini shorts	-	picture=phiogy:phigal/tile/look/look-teal.webp	own=phigal-12	still=phiogy:phigal/look/look-teal.webp	group=Shorts
+look	Burnt orange	Layered coat, cropped top and short skirt	-	picture=phiogy:phigal/tile/look/look-burnt-orange.webp	own=phigal-03	still=phiogy:phigal/look/look-burnt-orange.webp	group=Skirt
+look	Cobalt	Tiered jacket and pleated skirt	-	picture=phiogy:phigal/tile/look/look-cobalt.webp	own=phigal-05	still=phiogy:phigal/look/look-cobalt.webp	group=Skirt
+look	Lilac	Dipped top and short skirt	-	picture=phiogy:phigal/tile/look/look-lilac.webp	own=phigal-07	still=phiogy:phigal/look/look-lilac.webp	group=Skirt
+look	Emerald	Cropped mock-neck top and pleated skirt	-	picture=phiogy:phigal/tile/look/look-emerald.webp	own=phigal-08	still=phiogy:phigal/look/look-emerald.webp	group=Skirt
+look	Coral	Tiered vest, cropped top and mini shorts	-	picture=phiogy:phigal/tile/look/look-coral.webp	own=phigal-09	still=phiogy:phigal/look/look-coral.webp	group=Shorts
+look	Navy	Tiered vest, band top and short skirt	-	picture=phiogy:phigal/tile/look/look-navy.webp	own=phigal-11	still=phiogy:phigal/look/look-navy.webp	group=Skirt
+look	Gold	Mid-length layered coat, top and short skirt	-	picture=phiogy:phigal/tile/look/look-gold.webp	own=phigal-13	still=phiogy:phigal/look/look-gold.webp	group=Skirt
+look	Ivory	Tiered jacket, bandeau and mini shorts	-	picture=phiogy:phigal/tile/look/look-ivory.webp	own=phigal-17	still=phiogy:phigal/look/look-ivory.webp	group=Shorts
+look	Sky	Tank top and three-tier ruffle skirt	-	picture=phiogy:phigal/tile/look/look-sky.webp	own=phigal-18	still=phiogy:phigal/look/look-sky.webp	group=Skirt
+look	Rose	Puff-sleeve cropped top and pleated skirt	-	picture=phiogy:phigal/tile/look/look-rose.webp	own=phigal-19	still=phiogy:phigal/look/look-rose.webp	group=Skirt
+look	Olive	Belted trench with balloon sleeves over mini shorts	-	picture=phiogy:phigal/tile/look/look-olive.webp	own=phigal-20	still=phiogy:phigal/look/look-olive.webp	group=Shorts
+look	Plum	Halter top and long wrap skirt	-	picture=phiogy:phigal/tile/look/look-plum.webp	own=phigal-21	still=phiogy:phigal/look/look-plum.webp	group=Skirt
+look	Sand	Bell-sleeve top and pencil skirt	-	picture=phiogy:phigal/tile/look/look-sand.webp	own=phigal-22	still=phiogy:phigal/look/look-sand.webp	group=Skirt
+look	Mint	Duster jacket, bandeau and mini shorts	-	picture=phiogy:phigal/tile/look/look-mint.webp	own=phigal-23	still=phiogy:phigal/look/look-mint.webp	group=Shorts
+look	Wine	Puff-sleeve bolero, corset and belted midi skirt	-	picture=phiogy:phigal/tile/look/look-wine.webp	own=phigal-24	still=phiogy:phigal/look/look-wine.webp	group=Skirt
+look	Slate	Tiered-sleeve cropped top and mini shorts	-	picture=phiogy:phigal/tile/look/look-slate.webp	own=phigal-25	still=phiogy:phigal/look/look-slate.webp	group=Shorts
+look	Peach	Off-shoulder flutter top and ruffle skirt	-	picture=phiogy:phigal/tile/look/look-peach.webp	own=phigal-26	still=phiogy:phigal/look/look-peach.webp	group=Skirt
+look	Turquoise	Cap-sleeve peplum top and pencil skirt	-	picture=phiogy:phigal/tile/look/look-turquoise.webp	own=phigal-27	still=phiogy:phigal/look/look-turquoise.webp	group=Skirt
+look	Lavender	Cape-sleeve cropped top and short skirt	-	picture=phiogy:phigal/tile/look/look-lavender.webp	own=phigal-28	still=phiogy:phigal/look/look-lavender.webp	group=Skirt
+look	Chocolate	Bell-sleeve box jacket, tank and pleated skirt	-	picture=phiogy:phigal/tile/look/look-chocolate.webp	own=phigal-29	still=phiogy:phigal/look/look-chocolate.webp	group=Skirt
+look	Charcoal	Three-quarter-sleeve top and belted midi skirt	-	picture=phiogy:phigal/tile/look/look-charcoal.webp	own=phigal-30	still=phiogy:phigal/look/look-charcoal.webp	group=Skirt
+look	Lemon	Sleeveless duster, halter and mini shorts	-	picture=phiogy:phigal/tile/look/look-lemon.webp	own=phigal-31	still=phiogy:phigal/look/look-lemon.webp	group=Shorts
+look	Blush	Tiered-sleeve bolero, peplum corset and short skirt	-	picture=phiogy:phigal/tile/look/look-blush.webp	own=phigal-32	still=phiogy:phigal/look/look-blush.webp	group=Skirt
+look	Forest	Balloon-sleeve top and long wrap skirt	-	picture=phiogy:phigal/tile/look/look-forest.webp	own=phigal-15	still=phiogy:phigal/look/look-forest.webp	group=Skirt
+look	Ink	Cropped stand-collar jacket and long narrow skirt	-	picture=phiogy:phigal/tile/look/look-ink.webp	own=phigal-22	still=phiogy:phigal/look/look-ink.webp	group=Skirt
+look	Jet	Strapless gown with a beaded bust	-	picture=phiogy:phigal/tile/look/look-jet.webp	own=phigal-20	still=phiogy:phigal/look/look-jet.webp	group=Gown
+colour	Sage	-	-	colour=#7fd9a0	shade=#1e6a3c	still=phiogy:phigal/still/{@phigal.key}-sage.webp
+colour	Rose	-	-	colour=#e8a0ab	shade=#7a2430	still=phiogy:phigal/still/{@phigal.key}-rose.webp
+colour	Amber	-	-	colour=#e8b35a	shade=#8a5412	still=phiogy:phigal/still/{@phigal.key}-amber.webp
+colour	Gold	-	-	colour=#e0c468	shade=#8a6f1a	still=phiogy:phigal/still/{@phigal.key}-gold.webp
+colour	Lime	-	-	colour=#b8d95a	shade=#5a7a1a	still=phiogy:phigal/still/{@phigal.key}-lime.webp
+colour	Teal	-	-	colour=#6ec9c2	shade=#1f6b64	still=phiogy:phigal/still/{@phigal.key}-teal.webp
+colour	Sky	-	-	colour=#7fc4e8	shade=#215c82	still=phiogy:phigal/still/{@phigal.key}-sky.webp
+colour	Azure	-	-	colour=#6a92e0	shade=#1f3c8a	still=phiogy:phigal/still/{@phigal.key}-azure.webp
+colour	Indigo	-	-	colour=#8a7fe0	shade=#38258a	still=phiogy:phigal/still/{@phigal.key}-indigo.webp
+colour	Violet	-	-	colour=#b07fe0	shade=#5a258a	still=phiogy:phigal/still/{@phigal.key}-violet.webp
+colour	Plum	-	-	colour=#c97fc2	shade=#6b2564	still=phiogy:phigal/still/{@phigal.key}-plum.webp
+colour	Magenta	-	-	colour=#e07fa8	shade=#8a2554	still=phiogy:phigal/still/{@phigal.key}-magenta.webp
+colour	Crimson	-	-	colour=#d9666a	shade=#7a1f22	still=phiogy:phigal/still/{@phigal.key}-crimson.webp
+colour	Coral	-	-	colour=#e89166	shade=#8a4418	still=phiogy:phigal/still/{@phigal.key}-coral.webp
+colour	Sand	-	-	colour=#d9c0a0	shade=#8a7152	still=phiogy:phigal/still/{@phigal.key}-sand.webp
+colour	Slate	-	-	colour=#8a99a8	shade=#3f4a56	still=phiogy:phigal/still/{@phigal.key}-slate.webp
+shoe	Heel 09	Sage	-	picture=phiogy:phigal/tile/worn/heel-09-sage.webp	group=Heel
+shoe	Ankle boot 09	Amber	-	picture=phiogy:phigal/tile/worn/ankle-09-amber.webp	group=Ankle boot
+shoe	High boot 09	Lime	-	picture=phiogy:phigal/tile/worn/high-09-lime.webp	group=High boot
+shoe	Heel 10	Sky	-	picture=phiogy:phigal/tile/worn/heel-10-sky.webp	group=Heel
+shoe	Ankle boot 10	Indigo	-	picture=phiogy:phigal/tile/worn/ankle-10-indigo.webp	group=Ankle boot
+shoe	High boot 10	Plum	-	picture=phiogy:phigal/tile/worn/high-10-plum.webp	group=High boot
+shoe	Heel 11	Crimson	-	picture=phiogy:phigal/tile/worn/heel-11-crimson.webp	group=Heel
+shoe	Ankle boot 11	Sand	-	picture=phiogy:phigal/tile/worn/ankle-11-sand.webp	group=Ankle boot
+shoe	High boot 11	Lime	-	picture=phiogy:phigal/tile/worn/high-11-lime.webp	group=High boot
+shoe	Heel 13	Sky	-	picture=phiogy:phigal/tile/worn/heel-13-sky.webp	group=Heel
+shoe	Ankle boot 13	Indigo	-	picture=phiogy:phigal/tile/worn/ankle-13-indigo.webp	group=Ankle boot
+shoe	High boot 13	Lime	-	picture=phiogy:phigal/tile/worn/high-13-lime.webp	group=High boot
+shoe	Heel 14	Crimson	-	picture=phiogy:phigal/tile/worn/heel-14-crimson.webp	group=Heel
+shoe	Ankle boot 14	Sand	-	picture=phiogy:phigal/tile/worn/ankle-14-sand.webp	group=Ankle boot
+shoe	High boot 14	Plum	-	picture=phiogy:phigal/tile/worn/high-14-plum.webp	group=High boot
+shoe	Sneaker 01	Rose	-	picture=phiogy:phigal/tile/worn/sneaker-01-rose.webp	group=Sneaker
+shoe	Sneaker 02	Gold	-	picture=phiogy:phigal/tile/worn/sneaker-02-gold.webp	group=Sneaker
+shoe	Sneaker 03	Teal	-	picture=phiogy:phigal/tile/worn/sneaker-03-teal.webp	group=Sneaker
+jewel	Set 01	lobe-01, lobe-02, lobe-65, rope-07, cuff-07	-	picture=phiogy:phigal/tile/jewel/lobe-01.webp
+jewel	Set 02	lobe-22, lobe-23, lobe-72, rope-12, cuff-07	-	picture=phiogy:phigal/tile/jewel/lobe-22.webp
+jewel	Set 03	lobe-43, lobe-44, lobe-79, rope-14, cuff-15	-	picture=phiogy:phigal/tile/jewel/lobe-43.webp
+jewel	Set 04	lobe-64, lobe-61, lobe-86, rope-16, cuff-14	-	picture=phiogy:phigal/tile/jewel/lobe-64.webp
+jewel	Set 05	lobe-17, lobe-18, lobe-93, rope-10, cuff-10	-	picture=phiogy:phigal/tile/jewel/lobe-17.webp
+jewel	Set 06	lobe-38, lobe-39, lobe-68, lobe-99, rope-15, cuff-13	-	picture=phiogy:phigal/tile/jewel/lobe-38.webp
+jewel	Set 07	lobe-59, lobe-60, lobe-75, rope-13, cuff-12	-	picture=phiogy:phigal/tile/jewel/lobe-59.webp
+jewel	Set 08	lobe-16, lobe-13, lobe-82, lobe-105, rope-09, cuff-11	-	picture=phiogy:phigal/tile/jewel/lobe-16.webp
+jewel	Set 09	lobe-33, lobe-34, lobe-89, lobe-102, rope-07, cuff-08	-	picture=phiogy:phigal/tile/jewel/lobe-33.webp
+jewel	Set 10	lobe-54, lobe-55, lobe-96, rope-14, cuff-15	-	picture=phiogy:phigal/tile/jewel/lobe-54.webp
+jewel	Set 11	lobe-11, lobe-12, lobe-71, rope-04, cuff-12	-	picture=phiogy:phigal/tile/jewel/lobe-11.webp
+jewel	Set 12	lobe-32, lobe-29, lobe-78, rope-04, cuff-01	-	picture=phiogy:phigal/tile/jewel/lobe-32.webp
+jewel	Set 13	lobe-49, lobe-50, lobe-85, rope-16, cuff-09	-	picture=phiogy:phigal/tile/jewel/lobe-49.webp
+jewel	Set 14	lobe-06, lobe-07, lobe-92, rope-09, cuff-05	-	picture=phiogy:phigal/tile/jewel/lobe-06.webp
+jewel	Set 15	lobe-27, lobe-28, lobe-67, rope-08, cuff-08	-	picture=phiogy:phigal/tile/jewel/lobe-27.webp
+jewel	Set 16	lobe-48, lobe-45, lobe-74, lobe-104, rope-05, cuff-11	-	picture=phiogy:phigal/tile/jewel/lobe-48.webp
+jewel	Set 17	lobe-03, lobe-04, lobe-81, rope-08, cuff-09	-	picture=phiogy:phigal/tile/jewel/lobe-03.webp
+jewel	Set 18	lobe-24, lobe-21, lobe-88, rope-06, cuff-04	-	picture=phiogy:phigal/tile/jewel/lobe-24.webp
+jewel	Set 19	lobe-41, lobe-42, lobe-95, lobe-98, rope-15, cuff-06	-	picture=phiogy:phigal/tile/jewel/lobe-41.webp
+jewel	Set 20	lobe-62, lobe-63, lobe-70, rope-13, cuff-14	-	picture=phiogy:phigal/tile/jewel/lobe-62.webp
+jewel	Set 21	lobe-19, lobe-20, lobe-77, rope-03, cuff-03	-	picture=phiogy:phigal/tile/jewel/lobe-19.webp
+jewel	Set 22	lobe-40, lobe-37, lobe-84, lobe-100, rope-11, cuff-13	-	picture=phiogy:phigal/tile/jewel/lobe-40.webp
+jewel	Set 23	lobe-57, lobe-58, lobe-91, lobe-103, rope-02, cuff-16	-	picture=phiogy:phigal/tile/jewel/lobe-57.webp
+jewel	Set 24	lobe-14, lobe-15, lobe-66, rope-05, cuff-01	-	picture=phiogy:phigal/tile/jewel/lobe-14.webp
+jewel	Set 25	lobe-35, lobe-36, lobe-73, rope-01, cuff-02	-	picture=phiogy:phigal/tile/jewel/lobe-35.webp
+jewel	Set 26	lobe-56, lobe-53, lobe-80, rope-12, cuff-06	-	picture=phiogy:phigal/tile/jewel/lobe-56.webp
+jewel	Set 27	lobe-09, lobe-10, lobe-87, rope-10, cuff-10	-	picture=phiogy:phigal/tile/jewel/lobe-09.webp
+jewel	Set 28	lobe-30, lobe-31, lobe-94, rope-06, cuff-05	-	picture=phiogy:phigal/tile/jewel/lobe-30.webp
+jewel	Set 29	lobe-51, lobe-52, lobe-69, rope-11, cuff-16	-	picture=phiogy:phigal/tile/jewel/lobe-51.webp
+jewel	Set 30	lobe-08, lobe-05, lobe-76, rope-03, cuff-04	-	picture=phiogy:phigal/tile/jewel/lobe-08.webp
+jewel	Set 31	lobe-25, lobe-26, lobe-83, rope-02, cuff-03	-	picture=phiogy:phigal/tile/jewel/lobe-25.webp
+jewel	Set 32	lobe-46, lobe-47, lobe-90, lobe-101, rope-01, cuff-02	-	picture=phiogy:phigal/tile/jewel/lobe-46.webp
+pose	Swagger	Royal blue	-	picture=phiogy:phigal/tile/pose/look-royal-blue-swagger.webp	still=phiogy:phigal/pose/{@phigal.key}-swagger.webp
+pose	Shoulder	Purple	-	picture=phiogy:phigal/tile/pose/look-purple-shoulder.webp	still=phiogy:phigal/pose/{@phigal.key}-shoulder.webp
+pose	Lean	Green	-	picture=phiogy:phigal/tile/pose/look-green-lean.webp	still=phiogy:phigal/pose/{@phigal.key}-lean.webp
+pose	Turn	Rust	-	picture=phiogy:phigal/tile/pose/look-rust-turn.webp	still=phiogy:phigal/pose/{@phigal.key}-turn.webp
+pose	Stop	Mustard	-	picture=phiogy:phigal/tile/pose/look-mustard-stop.webp	still=phiogy:phigal/pose/{@phigal.key}-stop.webp
+pose	Stride	Crimson	-	picture=phiogy:phigal/tile/pose/look-crimson-stride.webp	still=phiogy:phigal/pose/{@phigal.key}-stride.webp
+pose	Exit	Magenta	-	picture=phiogy:phigal/tile/pose/look-magenta-exit.webp	still=phiogy:phigal/pose/{@phigal.key}-exit.webp
+pose	Strut	Teal	-	picture=phiogy:phigal/tile/pose/look-teal-strut.webp	still=phiogy:phigal/pose/{@phigal.key}-strut.webp
+pose	Poise	Burnt orange	-	picture=phiogy:phigal/tile/pose/look-burnt-orange-poise.webp	still=phiogy:phigal/pose/{@phigal.key}-poise.webp
+pose	Aside	Cobalt	-	picture=phiogy:phigal/tile/pose/look-cobalt-aside.webp	still=phiogy:phigal/pose/{@phigal.key}-aside.webp
+view	Grid	-	-	icon=grid	as=cells
+view	Grouped	-	-	icon=list	as=rows
+sort	As made	-	-
+sort	By name	-	-	by=name
+filter	All	-	-
+find	Search	-	-
+category	Skin	8	-	of=skin
+category	Hair	16	-	of=hair
+category	Lips	8	-	of=lip
+category	Look	35	-	of=look
+category	Colour	16	-	of=colour
+category	Shoes	18	-	of=shoe
+category	Jewels	32	-	of=jewel
+category	Pose	10	-	of=pose
+category	Wish	-	-	of=wish	kept=liked	empty=Like what she wears and it waits here.

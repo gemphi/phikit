@@ -10,8 +10,15 @@ that says what they are, and adds the one record the board's renderer
 writes by hand instead: what a flow's list of steps is headed with
 (kind `flow`).
 
+More screens approved apart from the board join it: a folder that
+holds `rows.tsv` and `records.tsv` in the same columns (the character
+builder's, _review/phigal-builder), named after the board. Its
+`join.tsv`, where it has one, is records for lists the board already
+has: each stands before the record of its kind its `before` names.
+
 Usage: python script/screen.py <the board's index.html, or the folder
-       that holds screen.tsv and screen-record.tsv>
+       that holds screen.tsv and screen-record.tsv> [<a folder of more
+       screens> ...]
 """
 import pathlib
 import re
@@ -36,12 +43,22 @@ SCREEN_HEAD = """# Every screen of the path, as data (appkit pui/path.rs draws t
 #            heading, text, note, say, field, button, quiet, small,
 #            picture, photo, media, reel, shot (a picture file), qr,
 #            name, radio (one of a list's records to pick), space,
-#            list:<kind>, or nav:<kind>
+#            list:<kind>, or nav:<kind>; and what a collection brings:
+#            stage (where a character stands), tile (a record's
+#            picture), swatch (a colour), tag (a small label),
+#            tabs:<kind> (a kind's records as tabs, one open) and
+#            grid:<kind> (a kind's records under one bar; `grid:@<kind>`
+#            shows the kind the open tab of <kind> names). A row whose
+#            name begins `side` stays beside the collection: over it in
+#            a hand, the thin third at a desk.
 #   value    its words (unused for a list). A field valued `@<kind>`
 #            follows what is picked of that kind's radios: it shows the
-#            picked record's note.
+#            picked record's note. `@<kind>.<field>` is that field of
+#            the kind's picked record ({@<kind>.<field>} inside other
+#            words), and `icon:<name>` an icon in place of words.
 #   go       where a press goes: a screen, `back`, `mode:<mobile|
-#            spatial|desktop>` or `surface:<gradient|filled>`
+#            spatial|desktop>` or `surface:<gradient|filled>`; `like`
+#            keeps what is worn and `undo` takes the last pick back
 # The records are data/screen-record.tsv.
 """
 
@@ -72,10 +89,29 @@ def rows(source: pathlib.Path) -> tuple[str, str]:
     return block(page, "screens"), block(page, "records")
 
 
+def joined(record: str, more: str) -> str:
+    """The records with each of `more` standing before the record of its
+    kind that its `before` names; at the end where that is not there."""
+    out = record.splitlines()
+    for line in more.splitlines():
+        cell = line.split("\t")
+        before = next((part[len("before="):] for part in cell[4:] if part.startswith("before=")), None)
+        kept = "\t".join(part for part in cell if not part.startswith("before="))
+        at = next((index for index, known in enumerate(out) if known.split("\t")[:2] == [cell[0], before]), len(out))
+        out.insert(at, kept)
+    return "".join(line + "\n" for line in out)
+
+
 def main() -> None:
     screen, record = rows(pathlib.Path(sys.argv[1]))
     bare = lambda text: "".join(line + "\n" for line in text.splitlines() if line.strip() and not line.startswith("#"))
-    screen, record = SCREEN_HEAD + bare(screen), RECORD_HEAD + bare(record)
+    screen, record = bare(screen), bare(record)
+    # More approved screens join the board's, each folder in turn.
+    for folder in map(pathlib.Path, sys.argv[2:]):
+        read = lambda name: bare((folder / name).read_text(encoding="utf-8")) if (folder / name).exists() else ""
+        record = joined(record, read("join.tsv"))
+        screen, record = screen + read("rows.tsv"), record + read("records.tsv")
+    screen, record = SCREEN_HEAD + screen, RECORD_HEAD + record
     if "\nflow\t" not in record:
         record += FLOW
     # Both are whole before either file is opened.
