@@ -32,6 +32,30 @@ pub trait PGuide {
     /// A radio was pressed: that record of that kind is the one picked.
     fn pick(&self, _kind: &str, _name: &str) {}
 
+    /// A cell of a collection was pressed on that screen: that record
+    /// is the one picked, and the pick can be taken back. An app that
+    /// keeps no more than picks has it picked.
+    fn take(&self, _screen: &str, kind: &str, name: &str) {
+        self.pick(kind, name);
+    }
+
+    /// The last pick made on that screen is taken back.
+    fn undo(&self, _screen: &str) {}
+
+    /// The kinds picked from and what stands picked of each, the
+    /// newest pick first.
+    fn trail(&self) -> Vec<(String, String)> {
+        Vec::new()
+    }
+
+    /// Keep that record of that kind, or let it go where it was kept.
+    fn keep(&self, _kind: &str, _name: &str) {}
+
+    /// Everything kept: each its kind and its name.
+    fn kept(&self) -> Vec<(String, String)> {
+        Vec::new()
+    }
+
     /// A press that goes from one screen to another: on what (the part's
     /// row, or for a part of a record's row the record's name), with
     /// what was typed on the first (`typed` gives a field's text by its

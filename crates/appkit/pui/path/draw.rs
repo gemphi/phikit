@@ -59,7 +59,7 @@ fn words(paint: &mut dyn PPaint, piece: &PPiece, room: PRect, color: PColor) {
 }
 
 /// A part's words in the middle of the part, whatever side it reads from.
-fn centred(paint: &mut dyn PPaint, piece: &PPiece, color: PColor) {
+pub(super) fn centred(paint: &mut dyn PPaint, piece: &PPiece, color: PColor) {
     words(paint, &PPiece { side: PThird::Middle, ..piece.clone() }, piece.rect, color);
 }
 
@@ -74,6 +74,9 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             paint.round(rect, half, blue);
             centred(paint, piece, on_blue);
         }
+        // What a collection brought, and a small button that is an icon.
+        PKind::Stage | PKind::Tile | PKind::Swatch | PKind::Tag | PKind::Icon | PKind::Cell => super::shown::piece(paint, piece),
+        PKind::Small if piece.line.first().is_some_and(|word| word.starts_with(super::part::ICON)) => super::shown::piece(paint, piece),
         // A small button is a ground of its own, against what holds it.
         PKind::Small => {
             label(paint, rect, half, PLight::Strong, piece.end, "");
@@ -82,7 +85,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Quiet => centred(paint, piece, link),
         // One of the main places: on a ground of its own, the one a
         // person is in filled.
-        PKind::Nav => {
+        PKind::Nav | PKind::Tab => {
             match piece.on {
                 true => paint.round(rect, half, blue),
                 false => label(paint, rect, half, PLight::Strong, piece.end, ""),
@@ -106,7 +109,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         // at has its number filled blue.
         PKind::Back => {
             let icon = paint.size(ICON);
-            label(paint, rect, half, PLight::Strong, piece.end, "");
+            super::shown::ground(paint, rect, half, piece.end);
             paint.icon(BACK, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), link);
         }
         PKind::Picture | PKind::Photo | PKind::Mark => {

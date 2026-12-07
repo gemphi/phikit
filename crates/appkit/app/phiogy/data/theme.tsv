@@ -405,6 +405,21 @@ size	path.lid	2
 size	path.nav	44
 size	path.reel	300
 size	path.media	0.75
+# A collection (pui/path/collection.rs, gallery.rs): how high the stage
+# is over it in a hand and how far each of its layers is set in; how
+# large a record's picture is in a line; how many cells stand across,
+# standing and lying; how much of a colour is left where a section of
+# a swatch ends.
+size	path.stage	204
+size	path.stage.layer	12
+size	path.tile	56
+size	path.grid	4
+size	path.grid.side	6
+size	path.swatch.fade	0.7
+# How much of the one blue an icon's ground has at its lit side, before
+# it runs to nothing (the user, 7 December 2026: every icon on a ground
+# that disappears).
+size	path.icon.ground	0.22
 # Which step of how many a screen of a flow is.
 word	path.step	Step {n} of {of}
 # The one blue and the ink on it; what a field and a small button stand
