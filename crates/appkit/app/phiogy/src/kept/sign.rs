@@ -31,7 +31,9 @@ impl Kept {
     pub fn ask_code(&self, login: &str) -> Receiver<Answer> {
         let body = json!({ self.word.get("code.login"): login.trim() }).to_string();
         self.later(Err(String::new()), move |phiora, word| {
-            let (done, said) = phiora.said(word.get("ask.code"), &body).unwrap_or_default();
+            // No answer at all is said as that: the server could not be
+            // reached, which is not a refusal.
+            let Some((done, said)) = phiora.said(word.get("ask.code"), &body) else { return Err(word.get("say.offline").to_string()) };
             match done {
                 true => Ok(serde_json::from_str::<Value>(&said).ok().and_then(|said| said[word.get("said.code")].as_str().map(str::to_string))),
                 false => Err(who::refused(&word, &said)),

@@ -10,6 +10,10 @@ pub enum PEvent {
     PointerDown(PPoint),
     PointerUp(PPoint),
     PointerMove(PPoint),
+    /// The pointer held still on something: a finger held down and
+    /// lifted where it went down, the right button at a desk. What is
+    /// under it offers what else it can do (a line: copy, paste).
+    PointerHold(PPoint),
     /// The pointer's place, and how far the wheel turned.
     Scroll(PPoint, PPoint),
     KeyDown(char),
@@ -43,7 +47,7 @@ impl PEvent {
     /// none: it goes to whoever is listening, not to what is under it.
     pub fn at(&self) -> Option<PPoint> {
         match *self {
-            PEvent::PointerDown(at) | PEvent::PointerUp(at) | PEvent::PointerMove(at) | PEvent::Scroll(at, _) => Some(at),
+            PEvent::PointerDown(at) | PEvent::PointerUp(at) | PEvent::PointerMove(at) | PEvent::PointerHold(at) | PEvent::Scroll(at, _) => Some(at),
             PEvent::KeyDown(_) | PEvent::KeyUp(_) => None,
         }
     }
@@ -55,6 +59,7 @@ impl PEvent {
             PEvent::PointerDown(at) => PEvent::PointerDown(at.minus(origin)),
             PEvent::PointerUp(at) => PEvent::PointerUp(at.minus(origin)),
             PEvent::PointerMove(at) => PEvent::PointerMove(at.minus(origin)),
+            PEvent::PointerHold(at) => PEvent::PointerHold(at.minus(origin)),
             PEvent::Scroll(at, by) => PEvent::Scroll(at.minus(origin), by),
             PEvent::KeyDown(_) | PEvent::KeyUp(_) => *self,
         }

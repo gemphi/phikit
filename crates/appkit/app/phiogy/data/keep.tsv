@@ -104,6 +104,8 @@ register.name	name
 # checks it): where a code is asked for and where it is handed back, the
 # names the email or handle and the code are sent under, and the name
 # the code comes back under from a Phione on this machine that shows it.
+# What is said to the person where Phiora does not answer at all.
+say.offline	phiogy could not reach its server. Check the connection and try again.
 ask.code	/auth/code
 ask.code.take	/auth/code/take
 code.login	login

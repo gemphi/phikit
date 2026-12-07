@@ -13,7 +13,7 @@ use crate::pui::path::{PGround, PGuide, PKind, PLayer, PPath, PPlain, PRecord, P
 use crate::pui::window::{PDeed, PStep, PWish};
 use crate::theme::{PLook, PTheme};
 
-const LOOK: &str = "size\ttext.line\t20\nsize\ttext.advance\t8\nsize\thead.line\t30\nsize\ticon.size\t16\nsize\tpath.column\t390\nsize\tpath.pad\t10\nsize\tpath.rim\t12\nsize\tpath.ridge\t8\nsize\tpath.gap\t12\nsize\tpath.row\t44\nsize\tpath.button\t48\nsize\tpath.field\t48\nsize\tpath.back\t40\nsize\tpath.picture\t44\nsize\tpath.small\t34\nsize\tpath.radio\t22\nsize\tpath.box.width\t1120\nsize\tpath.box.height\t680\nsize\tpath.step.width\t460\nsize\tpath.lid\t2\nsize\tpath.flute\t6\nsize\tpath.flute.wide\t6\nsize\tpath.flute.long\t15\nword\tpath.step\tStep {n} of {of}\n";
+const LOOK: &str = "size\ttext.line\t20\nsize\ttext.advance\t8\nsize\thead.line\t30\nsize\ticon.size\t16\nsize\tpath.column\t390\nsize\tpath.pad\t10\nsize\tpath.rim\t12\nsize\tpath.ridge\t8\nsize\tpath.gap\t12\nsize\tpath.row\t44\nsize\tpath.button\t48\nsize\tpath.field\t48\nsize\tpath.back\t40\nsize\tpath.picture\t44\nsize\tpath.small\t34\nsize\tpath.radio\t22\nsize\tpath.box.width\t1120\nsize\tpath.box.height\t680\nsize\tpath.step.width\t460\nsize\tpath.ridge.side\t4\nsize\tpath.facing\t8\nsize\tpath.lid\t2\nsize\tpath.flute\t6\nsize\tpath.flute.wide\t6\nsize\tpath.flute.long\t15\nword\tpath.step\tStep {n} of {of}\n";
 const SCREEN: &str = "# a comment\nwelcome\tbrand\tmiddle\tlogo\tphiogy\t-\nwelcome\tfoot\tmiddle\tbutton\tJoin\tsignin\nsignin\ttop\tstart\tback\t-\tback\nsignin\ttop\tmiddle\tstep\tjoin\t-\nsignin\task\tmiddle\theading\tYour email?\t-\nsignin\tfield\tmiddle\tfield\tEmail\t-\nsignin\tspace\tmiddle\tspace\t-\t-\nsignin\tfoot\tmiddle\tbutton\tSend\tcode\ncode\ttop\tstart\tback\t-\tback\ncode\ttop\tmiddle\tstep\tjoin\t-\ncode\tfoot\tmiddle\tbutton\tContinue\thome\nhome\ttop\tstart\ttitle\tRooms\t-\nhome\trooms\tmiddle\tlist:room\t-\t-\nrow:room\titem\tstart\tname\t{name}\t-\nrow:room\titem\tend\tsmall\tJoin\troom\nhome@desktop\ttop\tstart\ttitle\tRooms at a desk\t-\npick\task\tmiddle\theading\tWhich?\t-\npick\task\tmiddle\tlist:room\t-\t-\n";
 const RECORD: &str = "room\tLobby\tAll day\t-\nroom\tMusic\tTogether\t-\njoin\tEmail\t1\tsignin\njoin\tCode\t2\tcode\nflow\tJoin us\t-\tjoin\n";
 const PHONE: PRect = PRect { origin: PPoint { x: 0.0, y: 0.0 }, size: PSize { width: 390.0, height: 800.0 } };
@@ -225,6 +225,56 @@ fn the_box_has_six_flutes_an_edge_each_lit_at_the_edge_and_fading_inward() {
     desk.draw(&mut sheet, PPoint::default());
     let across = sheet.mark.iter().filter(|mark| matches!(mark, PMark::Blend { rect, turn, .. } if rect.size.width == 15.0 && rect.size.height == 6.0 && (*turn == 90.0 || *turn == 270.0))).count();
     assert_eq!(across, 12);
+}
+
+#[test]
+fn the_button_lets_the_keys_go_the_caret_blinks_and_a_hold_on_a_line_floats_copy_and_paste() {
+    // The caret is drawn in the accent, which this look must name.
+    let (look, wish) = (PLook::read(&format!("{LOOK}color\tcontrol.accent\t#2f6bff\n")), PWish::default());
+    let mut path = PPath::new("screen", "welcome", Rc::new(table()), Rc::new(PPlain), wish.clone()).worded("Take a copy", "Put it in");
+    path.set_frame(PHONE);
+    assert!(path.visit("signin"));
+    let drawn = |path: &PPath| {
+        let mut sheet = PSheet::new(&look);
+        path.draw(&mut sheet, PPoint::default());
+        sheet
+    };
+    // Its line has the keys from the start: a caret, and a beat to blink on.
+    assert!(drawn(&path).caret.is_some() && path.beat().is_some());
+    // The caret is always there while the line has the keys (a phone's
+    // keyboard follows it); it blinks by its colour: two beats in sight,
+    // two beats clear. The line above took the first beat.
+    let lit = |sheet: &PSheet| {
+        let caret = sheet.caret.expect("the caret is there");
+        sheet.mark.iter().any(|mark| matches!(mark, PMark::Fill { rect, color, .. } if *rect == caret && color.a > 0.0))
+    };
+    let shown: Vec<bool> = (0..4).map(|_| {
+        path.beat();
+        lit(&drawn(&path))
+    }).collect();
+    assert_eq!(shown, [false, false, true, true], "the caret blinks on the beat");
+    // A key brings it back into sight at once.
+    "ab".chars().for_each(|key| _ = path.respond(&PEvent::KeyDown(key)));
+    assert!(lit(&drawn(&path)));
+    // A hold on the line floats Copy and Paste under it, in the app's words.
+    let line = drawn(&path).pressed().into_iter().filter(|rect| rect.size.height == 48.0 && rect.size.width > 200.0).last().expect("the line");
+    assert!(path.respond(&PEvent::PointerHold(line.center())));
+    let (at, row) = path.float().expect("a menu floats");
+    assert!(at.origin.y >= line.origin.y + line.size.height && (at.origin.x - line.origin.x).abs() < 1.0, "under the line: {at:?} {line:?}");
+    assert_eq!(row, [crate::pui::block::PItem::Pick("copy".to_string(), "Take a copy".to_string(), false), crate::pui::block::PItem::Pick(String::new(), "Put it in".to_string(), false)]);
+    // Copy sends the line's text; Paste asks for what was copied; either puts the menu away.
+    assert!(path.floated(Some(0)) && path.float().is_none());
+    assert!(path.respond(&PEvent::PointerHold(line.center())) && path.floated(Some(1)));
+    assert_eq!(wish.borrow_mut().split_off(0), [PDeed::Copy("ab".to_string()), PDeed::Paste]);
+    // A press elsewhere puts it away with nothing done.
+    assert!(path.respond(&PEvent::PointerHold(line.center())) && path.floated(None) && wish.borrow().is_empty());
+    // The button sends what was typed on its way and lets the keys go:
+    // no caret, no beat (on a phone, the keyboard goes down).
+    let button = drawn(&path).pressed().into_iter().find(|rect| rect.size.height == 48.0 && rect.size.width > 200.0).expect("the button");
+    assert!(path.respond(&PEvent::PointerDown(button.center())));
+    assert!(drawn(&path).caret.is_none() && path.beat().is_none(), "the keys are let go of");
+    // Not on a part that is no line.
+    assert!(!path.respond(&PEvent::PointerHold(button.center())) && path.float().is_none());
 }
 
 #[test]

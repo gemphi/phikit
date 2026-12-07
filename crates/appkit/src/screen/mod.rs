@@ -64,6 +64,10 @@ pub struct PScreen {
     keyboard: bool,
     pressed: Option<PPoint>,
     front: bool,
+    /// Whether a caret was drawn last frame: one that newly appears (a
+    /// step of a flow opens on its line) brings the keyboard up by
+    /// itself.
+    caret: bool,
     /// How much of the screen's foot the system had when last drawn (its
     /// bar, or the keyboard), and how many frames are still drawn by
     /// themselves while a keyboard slides in or away.
@@ -79,6 +83,14 @@ impl PScreen {
         self.stage.send(&PEvent::PointerDown(at));
         self.pressed = Some(at);
         cx.notify();
+    }
+
+    /// The right button, or a finger held still: a hold on what is under it.
+    fn hold(&mut self, event: &MouseDownEvent, _: &mut Window, cx: &mut Context<Self>) {
+        let at = PPoint::new(event.position.x.as_f32(), event.position.y.as_f32());
+        if self.stage.send(&PEvent::PointerHold(at)) {
+            cx.notify();
+        }
     }
 
     /// The button let go: what was held down is held no more.
@@ -199,7 +211,9 @@ impl Render for PScreen {
         self.stage.draw(&mut sheet);
         // A press on the caret's line: within a line's height of it, up or down.
         let on = |caret: crate::pui::core::PRect| self.pressed.is_some_and(|at| (at.y - caret.center().y).abs() <= caret.size.height * 2.0);
-        let (front, want) = (window.is_window_active(), sheet.caret.is_some_and(|caret| self.keyboard || on(caret)));
+        let fresh = sheet.caret.is_some() && !self.caret;
+        self.caret = sheet.caret.is_some();
+        let (front, want) = (window.is_window_active(), sheet.caret.is_some_and(|caret| self.keyboard || on(caret) || fresh));
         if want != self.keyboard || (front && !self.front && want) {
             phone::keyboard(want);
             self.settle = SETTLE;
@@ -239,7 +253,7 @@ impl Render for PScreen {
         // resized from, the cursor for that.
         let hand = self.stage.hand().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_pointer());
         let edge = self.stage.edge().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_col_resize());
-        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
+        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_down(MouseButton::Right, cx.listener(Self::hold)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
     }
 }
 
@@ -302,7 +316,7 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
                     true => {}
                     false => window.activate_window(),
                 }
-                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default() }
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, caret: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default() }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

@@ -47,6 +47,11 @@ const AGAIN: &str = "again";
 const CHOSEN: &str = "path";
 const FILLED: &str = "filled";
 
+/// The app's words for the two rows a hold on a line floats.
+fn desk_text(way: &Way) -> (String, String) {
+    (way.desk.text.get("field.copy").to_string(), way.desk.text.get("field.paste").to_string())
+}
+
 /// What the path asks of Phiogy.
 pub struct Way {
     desk: Desk,
@@ -70,7 +75,8 @@ impl Way {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
         let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
-        PPath::new(PATH, first, table, Rc::new(way), wish)
+        let text = desk_text(&way);
+        PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
 
     /// The screen a person begins at: the welcome for a guest, their

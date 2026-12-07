@@ -20,6 +20,11 @@ pub const OWN: &str = "path.step.width";
 pub const FLOW: &str = "flow";
 /// The icon of a step that is done.
 pub const DONE: &str = "check";
+/// The theme's tokens for how the box's two compartments stand on their
+/// side: how much room is either side of the ridge between them, and
+/// how much padding each keeps on the side that faces the other.
+pub const SIDE: &str = "path.ridge.side";
+pub const FACING: &str = "path.facing";
 
 impl PLayer<'_> {
     /// One line of words standing alone, from `at`.
@@ -69,15 +74,24 @@ impl PLayer<'_> {
         let (across, down) = (size(WIDE, frame.size.width), size(HIGH, frame.size.height));
         let tray = PRect::new(frame.center().x - across / 2.0, frame.center().y - down / 2.0, across, down);
         let inner = tray.inset(rim + gap / 3.0);
-        let third = ((inner.size.width - ridge * 3.0) / 3.0).max(0.0);
+        // The two compartments stand close: the ridge with a little
+        // either side (the user, 7 December 2026: "we don't need that
+        // big gap on desk between these columns").
+        let (side, facing, out) = (self.paint.size(SIDE), self.paint.size(FACING), gap * 2.5);
+        let apart = ridge + side * 2.0;
+        let third = ((inner.size.width - apart) / 3.0).max(0.0);
         let thin = PRect::new(inner.origin.x, inner.origin.y, third, inner.size.height);
-        let double = PRect::new(inner.origin.x + third + ridge * 3.0, inner.origin.y, inner.size.width - third - ridge * 3.0, inner.size.height);
-        let between = PRect::new(thin.origin.x + third + ridge, inner.origin.y + gap * 2.0, ridge, inner.size.height - gap * 4.0);
+        let double = PRect::new(inner.origin.x + third + apart, inner.origin.y, inner.size.width - third - apart, inner.size.height);
+        let between = PRect::new(thin.origin.x + third + side, inner.origin.y + gap * 2.0, ridge, inner.size.height - gap * 4.0);
+        // Each keeps its outer padding on three sides and less on the
+        // side that faces the other.
+        let thin_room = PRect::new(thin.origin.x + out, thin.origin.y + out, (thin.size.width - out - facing).max(0.0), (thin.size.height - out * 2.0).max(0.0));
+        let double_room = PRect::new(double.origin.x + facing, double.origin.y + out, (double.size.width - facing - out).max(0.0), (double.size.height - out * 2.0).max(0.0));
         let mut laid = PLaid { ground: vec![(PGround::Tray, tray), (PGround::Thin, thin), (PGround::Ridge, between), (PGround::Double, double)], side: true, ..PLaid::default() };
         let flow = self.table.flow(self.screen).unwrap_or_default().to_string();
-        self.listed(&flow, thin.inset(gap * 2.5), &mut laid);
+        self.listed(&flow, thin_room, &mut laid);
         // The step: its top row, its foot, and between them its rows.
-        let (room, pad) = (double.inset(gap * 2.5), PPoint::new(gap / 2.0, gap / 3.0));
+        let (room, pad) = (double_room, PPoint::new(gap / 2.0, gap / 3.0));
         let own = self.paint.theme().size(OWN).unwrap_or(room.size.width).min(room.size.width);
         let left = room.origin.x + (room.size.width - own) / 2.0;
         let head = self.unit(self.screen, None, room.size.width, pad, &|name| name == TOP);

@@ -16,6 +16,7 @@ use super::lay::{PGround, PLayer, PUnit};
 use super::part::{GAP, PKind, PPiece, high};
 use super::row::PItem;
 use super::table::{EACH, PLine, PRecord, PThird};
+use crate::pui::block::CUT;
 use crate::pui::core::{PMode, PPoint, PRect};
 
 /// How a collection's part and the tabs beside it are written.
@@ -49,8 +50,6 @@ pub const TINT: &str = "tint";
 pub const SHADE: &str = "shade";
 /// How many cells stand across: in the upright box and in the one that
 /// lies on its side.
-/// What stands where words were cut.
-pub const MORE_MARK: &str = "...";
 pub const ACROSS: &str = "path.grid";
 pub const ACROSS_SIDE: &str = "path.grid.side";
 
@@ -96,7 +95,8 @@ impl PLayer<'_> {
 
     /// Words cut to a width, with the mark of more where they were cut.
     fn cut(&self, text: &str, most: f32) -> String {
-        let said = |kept: &[char]| format!("{}{MORE_MARK}", kept.iter().collect::<String>().trim_end());
+        let mark = self.paint.theme().word(CUT).unwrap_or_default().to_string();
+        let said = |kept: &[char]| format!("{}{mark}", kept.iter().collect::<String>().trim_end());
         let mut kept: Vec<char> = text.chars().collect();
         match self.paint.measure(text) <= most {
             true => text.to_string(),

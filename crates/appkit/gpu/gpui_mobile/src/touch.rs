@@ -14,6 +14,8 @@ use gpui::{Modifiers, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent,
 
 /// How far a finger moves before a tap becomes a pan, in points.
 pub const SLOP: Pixels = px(8.);
+/// How long a finger is held still before its lift is a hold, not a tap.
+pub const HOLD: std::time::Duration = std::time::Duration::from_millis(500);
 
 /// What the system says a finger did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -32,6 +34,8 @@ struct Finger {
     start: Point<Pixels>,
     last: Point<Pixels>,
     panning: bool,
+    /// When it went down: held still past `HOLD`, its lift is a hold.
+    since: std::time::Instant,
 }
 
 /// The finger followed, if one is down.
@@ -50,7 +54,16 @@ fn wheel(at: Point<Pixels>, by: Point<Pixels>, phase: TouchPhase) -> PlatformInp
 }
 
 fn tap(at: Point<Pixels>) -> Vec<PlatformInput> {
-    let (button, modifiers) = (MouseButton::Left, Modifiers::default());
+    press(at, MouseButton::Left)
+}
+
+/// A finger held still and lifted: the right button, as a desk has it.
+fn hold(at: Point<Pixels>) -> Vec<PlatformInput> {
+    press(at, MouseButton::Right)
+}
+
+fn press(at: Point<Pixels>, button: MouseButton) -> Vec<PlatformInput> {
+    let modifiers = Modifiers::default();
     vec![
         PlatformInput::MouseDown(MouseDownEvent { button, position: at, modifiers, click_count: 1, first_mouse: false }),
         PlatformInput::MouseUp(MouseUpEvent { button, position: at, modifiers, click_count: 1 }),
@@ -68,7 +81,7 @@ impl Touch {
         let held = self.finger.filter(|finger| finger.id == id);
         match (phase, held) {
             (Phase::Down, None) if self.finger.is_none() => {
-                self.finger = Some(Finger { id, start: at, last: at, panning: false });
+                self.finger = Some(Finger { id, start: at, last: at, panning: false, since: std::time::Instant::now() });
                 // The pointer is where the finger is, for what lights under it.
                 vec![PlatformInput::MouseMove(MouseMoveEvent { position: at, pressed_button: None, modifiers: Modifiers::default() })]
             }
@@ -86,9 +99,10 @@ impl Touch {
             }
             (Phase::Up, Some(finger)) => {
                 self.finger = None;
-                match finger.panning {
-                    true => vec![wheel(finger.start, Point::default(), TouchPhase::Ended)],
-                    false => tap(finger.start),
+                match (finger.panning, finger.since.elapsed() >= HOLD) {
+                    (true, _) => vec![wheel(finger.start, Point::default(), TouchPhase::Ended)],
+                    (false, true) => hold(finger.start),
+                    (false, false) => tap(finger.start),
                 }
             }
             (Phase::Cancel, Some(finger)) => {

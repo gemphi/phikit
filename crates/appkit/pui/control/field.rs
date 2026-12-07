@@ -9,7 +9,7 @@
 
 use super::{ACCENT, CARET, FILL, INK, LINE, PAction, PControl, RADIUS, ROW, inside};
 use crate::pui::core::light::surface;
-use crate::pui::core::{PDraw, PEvent, PLight, PPaint, PPoint, PRect, PSize, PView};
+use crate::pui::core::{PColor, PDraw, PEvent, PLight, PPaint, PPoint, PRect, PSize, PView};
 
 /// The theme's word for the mark drawn in place of each character of
 /// a secret.
@@ -24,6 +24,11 @@ pub struct PField {
     enabled: bool,
     /// Whether it takes the keys: set by a press on it.
     pub focused: bool,
+    /// Whether its caret is in sight this frame: what blinks it clears
+    /// this on the beats between, and the caret is still there, only
+    /// not drawn (so what follows the caret, such as a phone's keyboard,
+    /// is not fooled).
+    pub blink: bool,
     /// Whether it draws no ground of its own: it stands in a box that
     /// something else drew.
     pub bare: bool,
@@ -35,7 +40,7 @@ pub struct PField {
 
 impl PField {
     pub fn new(frame: PRect) -> PField {
-        PField { frame, text: String::new(), caret: 0, enabled: true, focused: false, bare: false, secret: false, action: None }
+        PField { frame, text: String::new(), caret: 0, enabled: true, focused: false, blink: true, bare: false, secret: false, action: None }
     }
 
     /// How many characters stand before the caret.
@@ -113,7 +118,11 @@ impl PDraw for PField {
             let high = paint.theme().size(ROW).unwrap_or(size.height - at.y * 2.0);
             let wide = paint.theme().size(CARET).unwrap_or(line);
             let caret = PRect::new(origin.x + at.x + paint.measure(&before) - wide, origin.y + at.y, wide, high);
-            paint.caret(caret, accent);
+            let shown = match self.blink {
+                true => accent,
+                false => PColor { a: 0.0, ..accent },
+            };
+            paint.caret(caret, shown);
         }
     }
 }

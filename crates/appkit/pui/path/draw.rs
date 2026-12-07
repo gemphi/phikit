@@ -9,11 +9,10 @@ use super::table::PThird;
 use crate::pui::core::light::label;
 use crate::pui::core::{PColor, PFit, PLight, PPaint, PPoint, PRect};
 
-/// The theme's tokens: the one blue and the ink on it, what a field
-/// stands on, and the blue of words that are pressed.
+/// The theme's tokens: the one blue and the ink on it, and the blue of
+/// words that are pressed.
 pub const BLUE: &str = "path.blue";
 pub const ON_BLUE: &str = "path.blue.ink";
-pub const SOFT: &str = "path.soft";
 pub const LINK: &str = "path.link";
 pub const INK: &str = "text.ink";
 pub const DIM: &str = "text.dim";
@@ -67,7 +66,7 @@ pub(super) fn centred(paint: &mut dyn PPaint, piece: &PPiece, color: PColor) {
 /// One part. `blank` is for a field nothing was typed into yet: its
 /// words stand in it, dim, until something is.
 pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
-    let (blue, on_blue, soft, link) = (paint.color(BLUE), paint.color(ON_BLUE), paint.color(SOFT), paint.color(LINK));
+    let (blue, on_blue, link) = (paint.color(BLUE), paint.color(ON_BLUE), paint.color(LINK));
     let (ink, dim) = (shaded(paint, paint.color(INK), piece.faint), shaded(paint, paint.color(DIM), piece.faint));
     let (rect, half) = (piece.rect, piece.rect.size.height / 2.0);
     match piece.kind {
@@ -168,9 +167,12 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             let round = paint.size(INNER);
             paint.picture(piece.line.first().map(String::as_str).unwrap_or_default(), rect, round, PFit::Cover);
         }
+        // Where a QR code shows: a ground lit against its row, as a field
+        // is; nothing on a screen is a solid fill but the main button and
+        // the place a person is in (the board's rule 76).
         PKind::Qr => {
             let round = paint.size(INNER);
-            paint.round(rect, round, soft);
+            label(paint, rect, round, PLight::Strong, piece.end, "");
             centred(paint, piece, dim);
         }
         PKind::Logo => {

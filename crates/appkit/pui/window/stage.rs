@@ -202,8 +202,18 @@ impl PStage {
             show(view, paint, PPoint::default());
             paint.unclip();
         }
-        // A menu a part floats, over everything, beside its control.
+        let under = paint.pressed().len();
+        self.draw_page(paint);
+        // A modal over the page has the keys: a caret under it is no line being typed into.
+        if self.window.modal().is_some() && !self.docked() {
+            paint.cover();
+        }
+        self.sheet(paint);
+        // A menu a part floats, over everything, beside its control: a
+        // part of the space's, or the page on top, which lies over the
+        // parts; drawn last, so nothing lies over it.
         let floated = self.slot.iter().filter(|_| !covered).find_map(|slot| Some((slot.part.clone(), self.view(&slot.part)?.float()?)));
+        let floated = floated.or_else(|| self.page().and_then(|(name, _)| Some((name.clone(), self.view(&name)?.float()?))));
         // Inside the window, half a gap clear of its edges.
         let clear = paint.size(crate::pui::block::GAP) / 2.0;
         let window = PRect::new(clear, clear, (self.size.width - clear * 2.0).max(0.0), (self.size.height - clear * 2.0).max(0.0));
@@ -212,13 +222,6 @@ impl PStage {
             let spot = row.draw(paint, place);
             (part, PRect { origin: place, size: row.size(&*paint) }, spot)
         });
-        let under = paint.pressed().len();
-        self.draw_page(paint);
-        // A modal over the page has the keys: a caret under it is no line being typed into.
-        if self.window.modal().is_some() && !self.docked() {
-            paint.cover();
-        }
-        self.sheet(paint);
         // What can be pressed is what was just drawn: what the kit's
         // blocks said as they were drawn (with a modal open, only those
         // drawn over it), and what each part says of itself. Kept, so

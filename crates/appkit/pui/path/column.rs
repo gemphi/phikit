@@ -7,7 +7,7 @@
 //! while what is between scrolls.
 
 use super::lay::{COLUMN, LID, PAD, PAGE, PGround, PLaid, PLayer, RIDGE, RIM, tall};
-use super::part::{GAP, PPiece};
+use super::part::{GAP, PKind, PPiece};
 use super::table::{FOOT, TOP};
 use crate::pui::core::{PPoint, PRect};
 
@@ -20,6 +20,14 @@ impl PLayer<'_> {
         let (laid, gap) = (self.lay(frame, lift), self.paint.size(GAP));
         let (top, foot) = (laid.clip.origin.y, laid.clip.origin.y + laid.clip.size.height);
         let part = laid.piece.iter().skip(laid.fixed.1).find(|piece| aimed(piece)).map(|piece| piece.rect);
+        // And what the app says under it (a note within a few gaps), so a
+        // word about what was typed is seen with the line.
+        let foot_of = |rect: PRect| rect.origin.y + rect.size.height;
+        let part = part.map(|rect| {
+            let under = laid.piece.iter().skip(laid.fixed.1).filter(|piece| piece.kind == PKind::Note && piece.rect.origin.y >= foot_of(rect) && piece.rect.origin.y <= foot_of(rect) + gap * 3.0);
+            let low = under.map(|piece| foot_of(piece.rect)).fold(foot_of(rect), f32::max);
+            PRect::new(rect.origin.x, rect.origin.y, rect.size.width, low - rect.origin.y)
+        });
         let by = part.map_or(0.0, |rect| match (rect.origin.y + rect.size.height + gap > foot, rect.origin.y - gap < top) {
             (true, _) => rect.origin.y + rect.size.height + gap - foot,
             (false, true) => rect.origin.y - gap - top,

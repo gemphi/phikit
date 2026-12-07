@@ -714,6 +714,9 @@ signin.sent.handle	If that account has an address, a code is on its way. Type it
 signin.code	Code from the letter
 signin.again	Send another
 signin.paste	Paste
+# The two rows a hold on a line floats (appkit pui/path.rs).
+field.copy	Copy
+field.paste	Paste
 signin.password	Or with a password
 # Phiogy closed by itself last time (part/crash.rs).
 crash.title	phiogy closed by itself last time

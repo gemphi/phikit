@@ -6,11 +6,12 @@
 //! stays too, and only its records turn under a wheel. At a desk it
 //! lies on its side (`flow.rs` lays a flow's step the same way): the
 //! `side...` rows are the thin third, the rest the two thirds, and the
-//! two stand close (the user, 7 December 2026: "we don't need that big
-//! gap on desk between these columns").
+//! two stand close, by the same measures as a flow's step (the user,
+//! 7 December 2026: "we don't need that big gap on desk between these
+//! columns").
 
 use super::collection::{AS, GRID, ROWS, TABS, VIEW};
-use super::flow::{HIGH, WIDE};
+use super::flow::{FACING, HIGH, SIDE as BESIDE, WIDE};
 use super::lay::{COLUMN, PAD, PGround, PLaid, PLayer, PUnit, RIDGE, RIM, tall};
 use super::part::{GAP, PKind, PPiece, STAGE, size};
 use super::row::PItem;
@@ -21,11 +22,9 @@ use crate::pui::core::{PMode, PPoint, PRect};
 pub const SIDE: &str = "side";
 /// A record's field for the picture of the character as she is with it.
 pub const STILL: &str = "still";
-/// Where a press keeps what she wears, takes the last pick back, and
-/// what the theme calls the room between the two columns at a desk.
+/// Where a press keeps what she wears, and takes the last pick back.
 pub const LIKE: &str = "like";
 pub const UNDO: &str = "undo";
-pub const CLOSE: &str = "path.close";
 /// Where a press shows the collection's search, the row its field is
 /// kept under, and what is picked as what was typed into it.
 pub const FIND: &str = "find";
@@ -110,7 +109,7 @@ impl PLayer<'_> {
                 let most = |token: &str, room: f32| self.paint.theme().size(token).unwrap_or(room).min(room - gap * 4.0).max(0.0);
                 let (across, down) = (most(WIDE, frame.size.width), most(HIGH, frame.size.height));
                 let tray = PRect::new(frame.center().x - across / 2.0, frame.center().y - down / 2.0, across, down);
-                let (inner, close) = (tray.inset(rim + gap / 3.0), self.paint.size(CLOSE));
+                let (inner, close) = (tray.inset(rim + gap / 3.0), self.paint.size(BESIDE));
                 let third = ((inner.size.width - ridge - close * 2.0) / 3.0).max(0.0);
                 let between = PRect::new(inner.origin.x + third + close, inner.origin.y + gap * 2.0, ridge, inner.size.height - gap * 4.0);
                 let double = PRect::new(between.origin.x + ridge + close, inner.origin.y, inner.size.width - third - ridge - close * 2.0, inner.size.height);
@@ -131,14 +130,14 @@ impl PLayer<'_> {
     /// The screen laid in a frame, `lift` of the collection's records
     /// gone past its top.
     pub(super) fn gallery(&self, frame: PRect, lift: f32) -> PLaid {
-        let (gap, close, lying) = (self.paint.size(GAP), self.paint.size(CLOSE), self.mode == PMode::Desktop);
+        let (gap, facing, lying) = (self.paint.size(GAP), self.paint.size(FACING), self.mode == PMode::Desktop);
         let pad = PPoint::new(gap * 1.15, gap);
         let rows = self.table.row(self.screen);
         let grid = rows.iter().find(|(_, part)| part.iter().any(|line| line.part.starts_with(GRID)));
         // The top row is as wide as what holds it: the thin compartment
         // in a hand, the double one at a desk.
         let head_wide = |double: PRect| match lying {
-            true => double.size.width - gap * 2.0 - close * 2.0,
+            true => double.size.width - gap * 2.0 - facing,
             false => double.size.width - gap * 2.0,
         };
         let probe = self.boxes(frame, 0.0);
@@ -149,7 +148,7 @@ impl PLayer<'_> {
         // What the double compartment has for its rows, and where the
         // top row stands.
         let mut main = match lying {
-            true => PRect::new(double.origin.x + close * 2.0, double.origin.y + gap * 2.0, double.size.width - close * 2.0 - gap * 2.0, double.size.height - gap * 4.0),
+            true => PRect::new(double.origin.x + facing, double.origin.y + gap * 2.0, double.size.width - facing - gap * 2.0, double.size.height - gap * 4.0),
             false => double.inset(gap),
         };
         match lying {
@@ -178,7 +177,7 @@ impl PLayer<'_> {
         // everything else, the stage as high as the theme says where a
         // collection follows it and else as the rest leaves it.
         match lying {
-            true => _ = self.beside(PRect::new(thin.origin.x + gap * 2.0, thin.origin.y + gap * 2.0, thin.size.width - gap * 2.0 - close * 2.0, thin.size.height - gap * 4.0), None, &mut laid),
+            true => _ = self.beside(PRect::new(thin.origin.x + gap * 2.0, thin.origin.y + gap * 2.0, thin.size.width - gap * 2.0 - facing, thin.size.height - gap * 4.0), None, &mut laid),
             false => {
                 let stage = grid.map(|_| self.paint.size(STAGE));
                 let room = PRect::new(main.origin.x, main.origin.y, main.size.width, (main.size.height - said).max(0.0));

@@ -384,6 +384,11 @@ size	path.card.gap	48
 size	path.box.width	1120
 size	path.box.height	680
 size	path.step.width	460
+# On the box laid on its side the two compartments stand close (the
+# user, 7 December 2026; the board's rule 77): this much either side
+# of the ridge, and this much padding on each one's facing side.
+size	path.ridge.side	4
+size	path.facing	8
 size	path.round	42
 size	path.round.part	32
 size	path.round.row	22
@@ -404,15 +409,13 @@ size	path.media	0.75
 # is over it in a hand and how far each of its layers is set in; how
 # large a record's picture is in a line; how many cells stand across,
 # standing and lying; how much of a colour is left where a section of
-# a swatch ends; and the room either side of the ridge between the
-# two columns at a desk (the user, 7 December 2026: no big gap there).
+# a swatch ends.
 size	path.stage	204
 size	path.stage.layer	12
 size	path.tile	56
 size	path.grid	4
 size	path.grid.side	6
 size	path.swatch.fade	0.7
-size	path.close	4
 # How much of the one blue an icon's ground has at its lit side, before
 # it runs to nothing (the user, 7 December 2026: every icon on a ground
 # that disappears).
