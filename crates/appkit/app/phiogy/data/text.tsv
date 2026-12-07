@@ -21,6 +21,7 @@ call.when	%d %b · %H:%M
 call.with	with {who}
 call.alone	Just you
 call.now	On now
+call.missed	Missed
 aside.about	About
 aside.world	Its world
 aside.details	Details
@@ -278,6 +279,15 @@ friend.nobody	No friends here yet
 friend.nothing	No request waits
 friend.unfound	Nobody has that name
 friend.waits	A request you send waits here. Nobody is on the other side to answer it yet.
+# What is new (part/notice.rs), as the notifications screen says it: nothing
+# new, somebody asked or accepted, a room waits, a call was missed.
+notice.caught	You're all caught up
+notice.coming	New notifications will appear here.
+notice.asked	Asked to be your friend
+notice.accepted	Accepted your friend request
+notice.unread	{n} new messages
+notice.unread.one	1 new message
+notice.missed	Missed call from {who}
 direct.find	Find or start a conversation
 direct.search	Search people
 direct.none	Nobody has that name

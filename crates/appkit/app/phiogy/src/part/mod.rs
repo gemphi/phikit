@@ -35,6 +35,7 @@ mod talk;
 mod title;
 pub mod tool;
 pub mod history;
+pub mod notice;
 pub mod tabbed;
 pub mod publish;
 pub mod signin;

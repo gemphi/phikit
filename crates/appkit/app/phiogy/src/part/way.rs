@@ -19,6 +19,7 @@ use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
+mod notice;
 mod record;
 
 use super::Desk;
@@ -191,6 +192,15 @@ impl PGuide for Way {
             }
             // A room of the site's own is opened itself, under the path.
             (HOME, ROOM) => !self.opened(ROOM, what),
+            // Opening what is new: the person looked, so nothing of it
+            // is new any more.
+            (_, notice::NOTICES) => {
+                self.desk.looked();
+                true
+            }
+            // A notice about a room opens the room itself; one about a
+            // person goes on to the people.
+            (notice::NOTICES, ROOM) => !self.opened(notice::NOTICE, what),
             // So are a host and a conversation; one the site does not
             // have (a stand-in of the table's) keeps the table's screen.
             (_, record::HOST) => !self.opened(record::HOST, what),

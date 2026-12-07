@@ -8,7 +8,7 @@ use appkit::pui::path::{LINK, PRecord};
 use appkit::pui::window::PDeed;
 use appkit::service::PTable;
 
-use super::{ROOM, Way};
+use super::{ROOM, Way, notice};
 use crate::data;
 use crate::kept::media::Then;
 use crate::kept::mine::large;
@@ -27,12 +27,12 @@ pub(super) const FILES: &str = "files";
 /// A file's field for what a press on Open opens.
 const OPEN: &str = "open";
 /// A record's field for the letter its mark shows.
-const INITIAL: &str = "initial";
+pub(super) const INITIAL: &str = "initial";
 /// The kind the person who is signed in is, where a screen is about them.
 const ME: &str = "me";
 
 /// The letter a name's mark shows: its first, large.
-fn initial(name: &str) -> String {
+pub(super) fn initial(name: &str) -> String {
     name.chars().next().map(|first| first.to_uppercase().collect()).unwrap_or_default()
 }
 
@@ -102,10 +102,13 @@ impl Way {
 
     /// The records Phiogy has of a kind; nothing for a kind it has none
     /// of, which keeps the table's own. One who is signed in has their
-    /// own files and no others, though they have none yet.
+    /// own files and no others, though they have none yet; and what is
+    /// new is the app's own even when nothing is (all caught up).
     pub(super) fn own(&self, kind: &str) -> Option<Vec<PRecord>> {
-        if kind == FILE && !self.desk.kept.guest() {
-            return Some(self.file());
+        match kind {
+            FILE if !self.desk.kept.guest() => return Some(self.file()),
+            notice::NOTICE => return Some(self.notice()),
+            _ => {}
         }
         let list = match kind {
             ROOM => self.room(),
@@ -118,9 +121,14 @@ impl Way {
     }
 
     /// The record a screen is about: the person who is signed in, as
-    /// Phiora says who they are, their handle after an `@`. Nothing for
-    /// a guest and for any other kind, which keep the table's first.
+    /// Phiora says who they are, their handle after an `@`; and what is
+    /// new, as a count and the words for none (`way/notice.rs`).
+    /// Nothing for a guest and for any other kind, which keep the
+    /// table's first.
     pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
+        if kind == notice::NOTICE {
+            return Some(self.caught());
+        }
         let kept = &self.desk.kept;
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
@@ -136,6 +144,7 @@ impl Way {
         id.is_some_and(|id| match kind {
             HOST => self.desk.visit(&id),
             CHAT => self.desk.show(&self.desk.direct_room(&id)),
+            notice::NOTICE => self.open_notice(name),
             _ => self.desk.show(&id),
         })
     }

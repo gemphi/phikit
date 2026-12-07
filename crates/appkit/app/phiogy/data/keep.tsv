@@ -36,6 +36,10 @@ doc.friend	room-friend
 # Every call this window was in: the room, when, who, how long (never
 # its sound or picture).
 doc.call	room-call
+# What is new for the person (part/notice.rs): when they last looked
+# at it, and when each thing was first noticed, so what is new is what
+# came since they looked.
+doc.notice	notice-seen
 # The shops the person opened or closed; their bag; what they bought.
 doc.shop	shop-in
 doc.bag	shop-bag

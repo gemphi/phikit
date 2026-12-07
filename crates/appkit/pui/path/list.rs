@@ -5,10 +5,15 @@
 //! Same row, same region; a list alone in its row is lines of its own.
 
 use super::lay::{PGround, PLayer, PUnit, tall};
-use super::part::{GAP, NAV, PKind, PPiece};
+use super::part::{GAP, NAV, PKind, PPiece, size};
 use super::row::{self, PItem, PShape};
 use super::table::PThird;
 use crate::pui::core::{PPoint, PRect};
+
+/// A record's field for how many wait behind it (`count={notice.count}`):
+/// a main place wears it as a small tag over its top end corner, and none
+/// where it says nothing.
+pub const COUNT: &str = "count";
 
 impl PLayer<'_> {
     /// A text with the words of the records its screen is about in place
@@ -72,21 +77,24 @@ impl PLayer<'_> {
 
     /// The main places: a kind's records side by side, each as wide as
     /// the others, the one whose screen is shown the one a person is in.
+    /// A place whose record counts something (`count`) wears the count
+    /// as a small tag over its top end corner, half out of the place,
+    /// so the place's own word stays readable under it.
     pub(super) fn places(&self, kind: &str, wide: f32) -> PUnit {
         let (gap, high, all) = (self.paint.size(GAP) / 2.0, self.paint.size(NAV), self.record(kind));
         let each = ((wide - gap * all.len().saturating_sub(1) as f32) / all.len().max(1) as f32).max(0.0);
-        let piece = all.iter().enumerate().map(|(index, one)| PPiece {
-            kind: PKind::Nav,
-            rect: PRect::new(index as f32 * (each + gap), 0.0, each, high),
-            line: vec![one.name.clone()],
-            go: one.go.clone(),
-            key: one.name.clone(),
-            side: PThird::Middle,
-            on: one.go == self.base(),
-            faint: false,
+        let mut piece = Vec::new();
+        for (index, one) in all.iter().enumerate() {
+            let rect = PRect::new(index as f32 * (each + gap), 0.0, each, high);
             // Straight in the compartment, which is lit from its start.
-            end: true,
-        });
-        PUnit::of(high, piece.collect(), None)
+            piece.push(PPiece { kind: PKind::Nav, rect, line: vec![one.name.clone()], go: one.go.clone(), key: one.name.clone(), side: PThird::Middle, on: one.go == self.base(), faint: false, end: true });
+            let count = one.field(COUNT).map(|count| self.about(count)).filter(|count| !count.is_empty());
+            piece.extend(count.map(|count| {
+                let (tag, line) = size(self.paint, PKind::Tag, &count, each);
+                let at = PRect::new(rect.origin.x + each - tag.width / 2.0, -tag.height / 2.0, tag.width, tag.height);
+                PPiece { kind: PKind::Tag, rect: at, line, go: one.go.clone(), key: one.name.clone(), side: PThird::Middle, on: false, faint: false, end: true }
+            }));
+        }
+        PUnit::of(high, piece, None)
     }
 }

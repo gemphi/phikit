@@ -186,8 +186,10 @@ impl PView for Room {
 
     fn tick(&mut self) -> bool {
         // On another's line the open room's is listened to, so a call
-        // somebody began there is seen.
+        // somebody began there is seen; one that rang and stops unjoined
+        // is kept as missed.
         self.desk.listen();
+        self.desk.heed();
         // A machine that joined Work sync again keeps its new key.
         #[cfg(not(target_family = "wasm"))]
         self.desk.work.tend();

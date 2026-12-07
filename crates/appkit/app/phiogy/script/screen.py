@@ -14,7 +14,11 @@ More screens approved apart from the board join it: a folder that
 holds `rows.tsv` and `records.tsv` in the same columns (the character
 builder's, _review/phigal-builder), named after the board. Its
 `join.tsv`, where it has one, is records for lists the board already
-has: each stands before the record of its kind its `before` names.
+has: each stands before the record of its kind its `before` names. A
+row of a screen and row name the board already has takes the place of
+the board's (all of that row, where its first part stood), and so does
+a record of a kind and name it already has (the notifications',
+_review/phiogy-notices); the rest go after the board's.
 
 Usage: python script/screen.py <the board's index.html, or the folder
        that holds screen.tsv and screen-record.tsv> [<a folder of more
@@ -102,6 +106,24 @@ def joined(record: str, more: str) -> str:
     return "".join(line + "\n" for line in out)
 
 
+def merged(known: str, more: str, width: int) -> str:
+    """The known lines with the more lines: those of `more` whose first
+    `width` cells a known line has take the known lines' place, all
+    together where the first stood; the rest go after the known."""
+    key = lambda line: tuple(line.split("\t")[:width])
+    out, added = known.splitlines(), more.splitlines()
+    replaced = {key(line) for line in added} & {key(line) for line in out}
+    result, done = [], set()
+    for line in out:
+        if key(line) not in replaced:
+            result.append(line)
+        elif key(line) not in done:
+            result.extend(one for one in added if key(one) == key(line))
+            done.add(key(line))
+    result.extend(one for one in added if key(one) not in replaced)
+    return "".join(line + "\n" for line in result)
+
+
 def main() -> None:
     screen, record = rows(pathlib.Path(sys.argv[1]))
     bare = lambda text: "".join(line + "\n" for line in text.splitlines() if line.strip() and not line.startswith("#"))
@@ -110,7 +132,7 @@ def main() -> None:
     for folder in map(pathlib.Path, sys.argv[2:]):
         read = lambda name: bare((folder / name).read_text(encoding="utf-8")) if (folder / name).exists() else ""
         record = joined(record, read("join.tsv"))
-        screen, record = screen + read("rows.tsv"), record + read("records.tsv")
+        screen, record = merged(screen, read("rows.tsv"), 2), merged(record, read("records.tsv"), 2)
     screen, record = SCREEN_HEAD + screen, RECORD_HEAD + record
     if "\nflow\t" not in record:
         record += FLOW

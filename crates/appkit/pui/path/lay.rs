@@ -145,7 +145,8 @@ impl PLayer<'_> {
         let kind = PKind::named(&line.part)?;
         // First the records the screen is about, then the row's own.
         // And in both, the records that stand picked (`pick.rs`).
-        let fill = |text: &str| Some(self.about(&self.own(text))).map(|text| record.map_or(text.clone(), |record| self.held(&record.fill(&text)))).filter(|said| said != NONE).unwrap_or_default();
+        // A record's own field may name another record's (`count={notice.count}`): filled once more.
+        let fill = |text: &str| Some(self.about(&self.own(text))).map(|text| record.map_or(text.clone(), |record| self.held(&self.about(&record.fill(&text))))).filter(|said| said != NONE).unwrap_or_default();
         let (text, key, on) = match (kind, record) {
             (PKind::Step, _) => {
                 let (at, of) = self.table.at(&line.value, self.screen);
@@ -167,6 +168,11 @@ impl PLayer<'_> {
             (_, Some(record)) => (fill(&line.value), record.name.clone(), false),
             (_, None) => (fill(&line.value), row.to_string(), false),
         };
+        // Words with nothing to say are no part: a label with no count
+        // on it, a note of a field the record has not.
+        if (kind.runs() || kind == PKind::Tag) && text.is_empty() {
+            return None;
+        }
         Some(PItem { kind, place: line.place, text, go: fill(&line.go), key, on })
     }
 
@@ -206,6 +212,10 @@ impl PLayer<'_> {
                 continue;
             }
             let item: Vec<PItem> = part.iter().filter_map(|line| self.item(line, record, name)).collect();
+            // A row with no parts is no row (the words it had say nothing just now).
+            if item.is_empty() {
+                continue;
+            }
             let card = name.starts_with(CARD);
             let inside = match card {
                 true => PPoint::new(self.paint.size(INSIDE) * 1.15, self.paint.size(INSIDE)),

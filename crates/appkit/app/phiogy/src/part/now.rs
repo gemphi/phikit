@@ -42,4 +42,8 @@ pub struct Now {
     pub product: RefCell<Option<String>>,
     /// The record of Phiegg's whose page is open (a world, a club, a show).
     pub record: RefCell<Option<crate::part::search::Found>>,
+    /// Who is calling in the open room, as heard last: the room and the
+    /// caller. A ring that stops before this window joins it was a call
+    /// missed (`history.rs`).
+    pub rang: RefCell<Option<(String, String)>>,
 }

@@ -107,6 +107,7 @@ profile	face	middle	name	{me.name}	-
 profile	face	middle	note	{me.note}	-
 profile	links	middle	list:setting	-	-
 row:setting	item	start	name	{name}	-
+row:setting	item	end	tag	{count}	-
 row:setting	item	end	quiet	›	{go}
 welcome@desktop	top	start	logo	phiogy	-
 welcome@desktop	top	end	quiet	I have an account	signin
@@ -238,9 +239,10 @@ row:person	item	end	small	Add	-
 notices	top	start	back	‹	back
 notices	top	middle	title	Notifications	-
 notices	all	middle	list:notice	-	-
-row:notice	item	start	picture	{initial}	-
-row:notice	item	middle	say	{name}	-
-row:notice	item	middle	note	{note}	-
+row:notice	item	start	picture	{initial}	{go}
+row:notice	item	middle	say	{name}	{go}
+row:notice	item	middle	note	{note}	{go}
+row:notice	item	end	quiet	›	{go}
 edit	top	start	back	‹	back
 edit	top	middle	title	Edit profile	-
 edit	face	middle	photo	{me.initial}	-
@@ -318,3 +320,7 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+notices	space	middle	space	-	-
+notices	caught	middle	heading	{notice.name}	-
+notices	caught	middle	text	{notice.note}	-
+notices	space2	middle	space	-	-

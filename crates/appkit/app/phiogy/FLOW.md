@@ -26,7 +26,8 @@ every screen of a call, by who sees it and what they do, in [`doc/scene/`](doc/s
 [its pinned messages](doc/pins.png), [a person beside a room](doc/person.png)
 ([in a hand](doc/hand-person.png)),
 [the Menu](doc/menu.png), [the profile](doc/profile.png)
-([read from Phiora](doc/profile-phiora.png)),
+([read from Phiora](doc/profile-phiora.png), [with notifications waiting](doc/profile-notices.png)),
+[the notifications](doc/notices.png) ([dark](doc/notices-dark.png), [at desk size](doc/notices-desk.png), [all caught up](doc/notices-caught.png), [the You place counting them](doc/home-notices.png), [dark](doc/home-notices-dark.png)),
 [opened with no line](doc/quiet.png), [Phiogy's mark](doc/logo.html).
 In the other looks: [a room, dark](doc/room-dark.png) and
 [glass](doc/room-glass.png); [the hosts, dark](doc/venue-dark.png).
@@ -115,6 +116,7 @@ As a user I would like to:
 | 75 | see a person, all of the top theirs | as a page, everything is the person's: their picture runs the whole width, a third of the page high (`person.hero`), their name on the head; another person, and all of it changes, the top too; their tabs are theirs | `trail::step_75_their_picture_runs_the_whole_width_a_third_of_the_page_high` |
 | 76 | see a person at a desk | at a desk the same page is a square in the middle with Expand, which makes it as large as the window, and back; a press beside it goes back to the space | `trail::step_76_at_a_desk_a_person_is_a_square_that_expand_makes_as_large_as_the_window`, appkit `window::stage::page::at_a_desk_a_page_is_a_square_with_expand_and_a_press_beside_it_goes_back_to_the_space` |
 | 77 | slide through tabs and pull sheets up on a phone | a swipe across steps the tabs under the finger, a form's and a page's, to the next as the finger goes left and back as it goes right; on a phone what opens as a square at a desk comes up from the foot as a sheet a third of the window high, its grab line in the middle of its head: a press on it, or the head pulled up, makes it the whole window; pulled down it is a third again, then goes | appkit `window::stage::page::a_swipe_steps_the_tabs_under_the_finger_and_on_a_page_with_none_to_step_to_the_right_it_goes_back`, `window::stage::page::on_a_phone_a_square_comes_up_as_a_sheet_a_third_high_and_its_grab_line_or_a_pull_takes_it_up_or_away`, `window::stage::page::a_form_s_tabs_step_on_a_swipe_and_stop_at_their_ends` |
+| 78 | know what is new, and that I saw it | the profile's Notifications screen lists what is new, newest first: somebody asked to be my friend or accepted my request (a press goes on to the people), a room with messages waiting (a press opens the room), a call that rang in the open room and was not joined, with who called (its room; the Calls card reads Missed). While nothing is new it says You're all caught up in the middle of the screen. The You place at the foot and the Notifications row wear how many came since I last opened the screen, as a small tag, none when none did; opening the screen keeps that moment in my own document (`notice-seen`), with when each thing was first noticed, so the same things are not new again on the next window | `way::step_78_what_is_new_is_listed_counted_on_you_and_seen_once_looked_at`, `way::step_78_a_call_that_rang_and_was_not_joined_is_a_notice_of_its_room` |
 
 Moving between things (the trail):
 

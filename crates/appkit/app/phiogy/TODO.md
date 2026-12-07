@@ -48,6 +48,25 @@ window and a web page meet in the lobby. Left for the window:
   the window (it opens in the system's own program); a file read for a
   picture that failed once is not asked for again until Phiogy opens.
 
+## What is new (7 December 2026)
+
+The Notifications screen lists what is new from the window's own data
+(`part/notice.rs`, FLOW.md step 78): requests asked and accepted, rooms
+with messages waiting, calls that rang in the open room and were not
+joined; the You place and the Notifications row count what came since the
+screen was last opened (`notice-seen`). Left:
+
+- [ ] **Requests from Phiora.** A request between two accounts is Phiora's
+  (`/bond`, puikit `bond.mjs`); the window reads only the site file's
+  `friend.asked` and the person's own document, as the People screen does.
+  Read from `/bond` a request has its own moment; here it has the moment it
+  was first noticed.
+- [ ] **A call in a room that is not open** is not heard, so it is not
+  missed either (`ringing()` is the open room's).
+- [ ] **The first frames.** What is new may be counted before Phiora's
+  copy of `notice-seen` lands (`kept/fetch.rs`); the folder's copy serves
+  until then, and a change made meanwhile wins over Phiora's.
+
 ## Not in this round
 
 These were left out of round one on purpose. The first was done in
