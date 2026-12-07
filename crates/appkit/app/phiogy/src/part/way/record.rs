@@ -27,12 +27,12 @@ pub(super) const FILES: &str = "files";
 /// A file's field for what a press on Open opens.
 const OPEN: &str = "open";
 /// A record's field for the letter its mark shows.
-const INITIAL: &str = "initial";
+pub(super) const INITIAL: &str = "initial";
 /// The kind the person who is signed in is, where a screen is about them.
 const ME: &str = "me";
 
 /// The letter a name's mark shows: its first, large.
-fn initial(name: &str) -> String {
+pub(super) fn initial(name: &str) -> String {
     name.chars().next().map(|first| first.to_uppercase().collect()).unwrap_or_default()
 }
 
@@ -102,10 +102,14 @@ impl Way {
 
     /// The records Phiogy has of a kind; nothing for a kind it has none
     /// of, which keeps the table's own. One who is signed in has their
-    /// own files and no others, though they have none yet.
+    /// own files and no others, though they have none yet; the lists of
+    /// Find friends are its own even when empty (`find.rs`).
     pub(super) fn own(&self, kind: &str) -> Option<Vec<PRecord>> {
         if kind == FILE && !self.desk.kept.guest() {
             return Some(self.file());
+        }
+        if let Some(list) = self.listed(kind) {
+            return Some(list);
         }
         let list = match kind {
             ROOM => self.room(),
@@ -117,10 +121,14 @@ impl Way {
         Some(list).filter(|list| !list.is_empty())
     }
 
-    /// The record a screen is about: the person who is signed in, as
-    /// Phiora says who they are, their handle after an `@`. Nothing for
-    /// a guest and for any other kind, which keep the table's first.
+    /// The record a screen is about: the invitation of Find friends
+    /// (`find.rs`); the person who is signed in, as Phiora says who they
+    /// are, their handle after an `@`. Nothing for a guest and for any
+    /// other kind, which keep the table's first.
     pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
+        if kind == super::find::INVITE {
+            return Some(self.invite_record());
+        }
         let kept = &self.desk.kept;
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();

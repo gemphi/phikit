@@ -19,6 +19,7 @@ use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
+mod find;
 mod record;
 
 use super::Desk;
@@ -67,6 +68,8 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// The search of Find friends as it goes (`way/find.rs`).
+    seek: find::Seek,
 }
 
 impl Way {
@@ -74,7 +77,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), seek: find::Seek::new() };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -209,9 +212,13 @@ impl PGuide for Way {
         }
     }
 
-    /// A file of the person's own is opened in the system's program.
+    /// A suggested friend is hidden (`hide/<id>`); a file of the person's
+    /// own is opened in the system's program.
     fn link(&self, link: &str) -> bool {
-        self.desk.kept.open_mine(link)
+        match link.strip_prefix(find::HIDE) {
+            Some(id) => self.hide(id),
+            None => self.desk.kept.open_mine(link),
+        }
     }
 
     fn act(&self, screen: &str, row: &str, _typed: &dyn Fn(&str) -> String) -> bool {
@@ -223,6 +230,8 @@ impl PGuide for Way {
             }
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
+            // Invite a friend, or Add on a line of Find friends.
+            (find::FRIENDS, name) => self.find_act(name),
             _ => false,
         }
     }
@@ -256,6 +265,7 @@ impl PGuide for Way {
     /// one signed in whom the house let in before is in, any other goes
     /// on to their name; one signed out is at the welcome.
     fn tick(&self) -> bool {
+        let sought = self.seek_tick();
         let code = self.coming.heard().map(|answer| match answer.unwrap_or_else(|| Err(String::new())) {
             Ok(_) => self.go(CODE),
             Err(why) => self.refuse(why),
@@ -271,6 +281,6 @@ impl PGuide for Way {
             Ok(_) => self.desk.wish.borrow_mut().extend([PDeed::Jump(0), Way::step(WELCOME)]),
             Err(why) => self.refuse(why),
         });
-        code.is_some() || signed.is_some() || self.hand()
+        code.is_some() || signed.is_some() || sought || self.hand()
     }
 }

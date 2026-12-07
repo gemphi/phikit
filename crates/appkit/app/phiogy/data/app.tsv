@@ -34,6 +34,8 @@ server.phiora	/api
 server.line	/wrt
 server.site	/phiogy/data/phiogy.json
 server.web	/phiogy/
+# The address a friend is invited with: where the web opens a conversation with the person ({me} their id).
+invite	{server}{server.web}#/direct/{me}
 # On Android the package carries Phiogy's own files (asset/) inside
 # itself, and they are copied out into the app's folder once: the list
 # of them (one path a line, written by android/build.ps1) and

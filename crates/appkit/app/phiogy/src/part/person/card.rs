@@ -141,6 +141,8 @@ impl Person {
             paint.text(PPoint::new(left, top), &format!("{} {} {}", text.get("person.since"), text.get("between"), one.since), dim);
             top += line;
         }
+        // Since when they are friends with the person (bond.rs), where that is kept.
+        top += self.desk.friends_since(&one.id).map_or(0.0, |said| { paint.text(PPoint::new(left, top), &said, dim); line });
         top
     }
 }

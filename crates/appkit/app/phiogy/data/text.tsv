@@ -278,6 +278,15 @@ friend.nobody	No friends here yet
 friend.nothing	No request waits
 friend.unfound	Nobody has that name
 friend.waits	A request you send waits here. Nobody is on the other side to answer it yet.
+# Find friends (part/way/find.rs): why somebody is suggested, the
+# invitation, and since when two people are friends ({when} is a
+# date written as friend.when says).
+find.via	Friend of {name}
+find.phiora	On phiogy
+find.invite	Invite a friend
+find.copied	Link copied
+friend.since	Friends with {name} since {when}
+friend.when	%d %b %Y
 direct.find	Find or start a conversation
 direct.search	Search people
 direct.none	Nobody has that name

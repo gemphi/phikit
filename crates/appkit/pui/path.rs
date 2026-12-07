@@ -30,6 +30,7 @@ mod shown;
 mod table;
 mod view;
 
+pub use gallery::{FIND, FOUND};
 pub use guide::{PGuide, PPlain};
 pub use lay::{PGround, PLaid, PLayer};
 pub use part::{PKind, PPiece};

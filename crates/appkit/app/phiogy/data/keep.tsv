@@ -33,6 +33,10 @@ doc.direct	room-direct
 doc.seen	room-seen
 doc.star	room-star
 doc.friend	room-friend
+# Since when the person is friends with each (the moment the two became
+# friends), and whom they hid among those suggested as friends.
+doc.since	room-friend-since
+doc.hide	room-friend-hide
 # Every call this window was in: the room, when, who, how long (never
 # its sound or picture).
 doc.call	room-call
@@ -62,6 +66,9 @@ me.handle	handle
 me.guest	guest
 me.demo	canDemo
 ask.list	/auth/demo-user
+# The account whose handle was typed (`{app}` the app, `{find}` the handle; bond.mjs), and the list in its answer.
+ask.people	/people/{app}?find={find}
+people.rows	person
 ask.demo	/auth/demo
 demo.user	userId
 ask.out	/auth/logout

@@ -13,6 +13,7 @@ setting	Your files	-	files
 setting	Layout	-	layout
 setting	Surface	-	surface
 setting	Messages	-	inbox
+setting	Find friends	-	friends
 setting	People	-	people
 setting	Notifications	-	notices
 setting	Your phigal	-	phigals
@@ -260,3 +261,8 @@ category	Shoes	18	-	of=shoe
 category	Jewels	32	-	of=jewel
 category	Pose	10	-	of=pose
 category	Wish	-	-	of=wish	kept=liked	empty=Like what she wears and it waits here.
+suggest	Zamani	Friend of Nova Gitt	-	initial=Z	hide=link:hide/zamani
+suggest	Mina Okoro	In Spark Show with you	-	initial=M	hide=link:hide/mina
+suggest	Denzel Chikore	On phiogy	-	initial=D	hide=link:hide/denzel
+invite	Invite a friend	https://phiegg.com/phiogy/#/direct/you	-
+result	Nova Gitt	@nova	-	initial=N

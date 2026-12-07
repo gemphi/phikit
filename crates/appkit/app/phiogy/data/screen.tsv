@@ -318,3 +318,22 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+people	top	end	small	icon:user-plus	friends
+friends	top	start	back	‹	back
+friends	top	middle	title	Find friends	-
+friends	find	middle	field	Search people	-
+friends	suggest	middle	note	Suggestions	-
+friends	suggest	middle	list:suggest	-	-
+friends	invite	middle	name	{invite.name}	-
+friends	invite	middle	note	{invite.note}	-
+friends	invite	end	small	Invite	-
+friends	all	middle	list:result	-	-
+row:suggest	item	start	picture	{initial}	-
+row:suggest	item	middle	name	{name}	-
+row:suggest	item	middle	note	{note}	-
+row:suggest	item	end	small	Add	-
+row:suggest	item	end	small	icon:x	{hide}
+row:result	item	start	picture	{initial}	-
+row:result	item	middle	name	{name}	-
+row:result	item	middle	note	{note}	-
+row:result	item	end	small	Add	-
