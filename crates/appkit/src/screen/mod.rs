@@ -81,6 +81,14 @@ impl PScreen {
         cx.notify();
     }
 
+    /// The right button, or a finger held still: a hold on what is under it.
+    fn hold(&mut self, event: &MouseDownEvent, _: &mut Window, cx: &mut Context<Self>) {
+        let at = PPoint::new(event.position.x.as_f32(), event.position.y.as_f32());
+        if self.stage.send(&PEvent::PointerHold(at)) {
+            cx.notify();
+        }
+    }
+
     /// The button let go: what was held down is held no more.
     fn lift(&mut self, event: &MouseUpEvent, _: &mut Window, cx: &mut Context<Self>) {
         let at = PPoint::new(event.position.x.as_f32(), event.position.y.as_f32());
@@ -239,7 +247,7 @@ impl Render for PScreen {
         // resized from, the cursor for that.
         let hand = self.stage.hand().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_pointer());
         let edge = self.stage.edge().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_col_resize());
-        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
+        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_down(MouseButton::Right, cx.listener(Self::hold)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
     }
 }
 

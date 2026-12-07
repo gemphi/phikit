@@ -228,6 +228,49 @@ fn the_box_has_six_flutes_an_edge_each_lit_at_the_edge_and_fading_inward() {
 }
 
 #[test]
+fn the_button_lets_the_keys_go_the_caret_blinks_and_a_hold_on_a_line_floats_copy_and_paste() {
+    let (look, wish) = (PLook::read(LOOK), PWish::default());
+    let mut path = PPath::new("screen", "welcome", Rc::new(table()), Rc::new(PPlain), wish.clone()).worded("Take a copy", "Put it in");
+    path.set_frame(PHONE);
+    assert!(path.visit("signin"));
+    let drawn = |path: &PPath| {
+        let mut sheet = PSheet::new(&look);
+        path.draw(&mut sheet, PPoint::default());
+        sheet
+    };
+    // Its line has the keys from the start: a caret, and a beat to blink on.
+    assert!(drawn(&path).caret.is_some() && path.beat().is_some());
+    // Two beats on, two beats off: the line above took the first beat.
+    let shown: Vec<bool> = (0..4).map(|_| {
+        path.beat();
+        drawn(&path).caret.is_some()
+    }).collect();
+    assert_eq!(shown, [false, false, true, true], "the caret blinks on the beat");
+    // A key brings it back at once.
+    "ab".chars().for_each(|key| _ = path.respond(&PEvent::KeyDown(key)));
+    assert!(drawn(&path).caret.is_some());
+    // A hold on the line floats Copy and Paste under it, in the app's words.
+    let line = drawn(&path).pressed().into_iter().filter(|rect| rect.size.height == 48.0 && rect.size.width > 200.0).last().expect("the line");
+    assert!(path.respond(&PEvent::PointerHold(line.center())));
+    let (at, row) = path.float().expect("a menu floats");
+    assert!(at.origin.y >= line.origin.y + line.size.height && (at.origin.x - line.origin.x).abs() < 1.0, "under the line: {at:?} {line:?}");
+    assert_eq!(row, [crate::pui::block::PItem::Pick("copy".to_string(), "Take a copy".to_string(), false), crate::pui::block::PItem::Pick(String::new(), "Put it in".to_string(), false)]);
+    // Copy sends the line's text; Paste asks for what was copied; either puts the menu away.
+    assert!(path.floated(Some(0)) && path.float().is_none());
+    assert!(path.respond(&PEvent::PointerHold(line.center())) && path.floated(Some(1)));
+    assert_eq!(wish.borrow_mut().split_off(0), [PDeed::Copy("ab".to_string()), PDeed::Paste]);
+    // A press elsewhere puts it away with nothing done.
+    assert!(path.respond(&PEvent::PointerHold(line.center())) && path.floated(None) && wish.borrow().is_empty());
+    // The button sends what was typed on its way and lets the keys go:
+    // no caret, no beat (on a phone, the keyboard goes down).
+    let button = drawn(&path).pressed().into_iter().find(|rect| rect.size.height == 48.0 && rect.size.width > 200.0).expect("the button");
+    assert!(path.respond(&PEvent::PointerDown(button.center())));
+    assert!(drawn(&path).caret.is_none() && path.beat().is_none(), "the keys are let go of");
+    // Not on a part that is no line.
+    assert!(!path.respond(&PEvent::PointerHold(button.center())) && path.float().is_none());
+}
+
+#[test]
 fn a_mark_has_a_beak_a_block_less_of_a_corner_and_a_radio_is_a_ring_in_the_one_blue() {
     let look = PLook::read(&format!("{LOOK}color\tshade.light\t#ffffff\nsize\tshade.share\t0.5\nsize\tshade.rest\t0.5\nsize\tshade.soft\t0.5\nsize\tshade.strong\t1\nsize\tpath.ring\t2\ncolor\tpath.blue\t#0000ff\nsize\tpath.corner\t0.5\nword\tpath.beak\tM0 50 Q24 92 0 100 Z\n"));
     let table = PScreens::read("who\ttop\tstart\ttitle\tWho\t-\nwho\tkin\tmiddle\tlist:kin\t-\t-\nrow:kin\titem\tstart\tpicture\t{name}\t-\nrow:kin\titem\tstart\tradio\t{name}\t-\n", "kin\tAda\t-\t-\nkin\tBo\t-\t-\n");

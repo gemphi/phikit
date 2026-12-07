@@ -204,6 +204,8 @@ impl PStage {
         }
         // A menu a part floats, over everything, beside its control.
         let floated = self.slot.iter().filter(|_| !covered).find_map(|slot| Some((slot.part.clone(), self.view(&slot.part)?.float()?)));
+        // Or the page on top, which lies over the parts.
+        let floated = floated.or_else(|| self.page().and_then(|(name, _)| Some((name.clone(), self.view(&name)?.float()?))));
         // Inside the window, half a gap clear of its edges.
         let clear = paint.size(crate::pui::block::GAP) / 2.0;
         let window = PRect::new(clear, clear, (self.size.width - clear * 2.0).max(0.0), (self.size.height - clear * 2.0).max(0.0));

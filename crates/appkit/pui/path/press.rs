@@ -8,6 +8,16 @@ use crate::pui::core::PPoint;
 use crate::pui::window::PDeed;
 
 impl PPath {
+    /// A press on a part that is no field: the button sends what was
+    /// typed on its way, so the keys are let go of (on a phone, the
+    /// keyboard goes down and what the app says of it is seen).
+    pub(super) fn pressed(&mut self, piece: &PPiece) -> bool {
+        if piece.kind == PKind::Button {
+            self.aim = None;
+        }
+        self.press(piece)
+    }
+
     /// A press on a part: a radio is picked; a part that goes nowhere is
     /// the app's; `back` is the way back; a layout or a surface is
     /// chosen; a screen is gone to, once the app lets the path leave.

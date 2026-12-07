@@ -9,11 +9,10 @@ use super::table::PThird;
 use crate::pui::core::light::label;
 use crate::pui::core::{PColor, PFit, PLight, PPaint, PPoint, PRect};
 
-/// The theme's tokens: the one blue and the ink on it, what a field
-/// stands on, and the blue of words that are pressed.
+/// The theme's tokens: the one blue and the ink on it, and the blue of
+/// words that are pressed.
 pub const BLUE: &str = "path.blue";
 pub const ON_BLUE: &str = "path.blue.ink";
-pub const SOFT: &str = "path.soft";
 pub const LINK: &str = "path.link";
 pub const INK: &str = "text.ink";
 pub const DIM: &str = "text.dim";
