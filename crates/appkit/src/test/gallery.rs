@@ -196,7 +196,7 @@ fn a_press_picks_keeps_takes_back_opens_a_menu_and_searches() {
     assert_eq!(keeps.picked("girl").as_deref(), Some("Ada"));
     assert!(press(&mut path, &|piece| piece.kind == PKind::Tab && piece.line[0] == "Wish"));
     assert_eq!(cells(&now(&path)).0, ["Teal"], "what was kept waits under Wish");
-    // The hand's sheet: a rail of four icons, and beside it a section
+    // The hand's sheet: a rail of icons, and beside it a section
     // each, folded until its icon or its head is pressed; it stays up
     // while a person chooses, and a press beside it puts it away.
     assert!(press(&mut path, &|piece| piece.kind == PKind::Tab && piece.line[0] == "Shoes"));
@@ -205,9 +205,11 @@ fn a_press_picks_keeps_takes_back_opens_a_menu_and_searches() {
     let sheet = now(&path);
     let said = |laid: &PLaid| laid.over.iter().filter(|piece| piece.kind == PKind::Name).map(|piece| piece.line[0].clone()).collect::<Vec<_>>();
     assert_eq!(said(&sheet), ["Grid", "All", "As made"], "a folded section says what stands picked");
-    assert!(!sheet.over.iter().any(|piece| piece.kind == PKind::Radio) && sheet.over.iter().any(|piece| piece.kind == PKind::Field), "nothing is open yet, and the search is always there");
+    assert!(!sheet.over.iter().any(|piece| matches!(piece.kind, PKind::Radio | PKind::Field)), "nothing is open yet, and the search is the top row's, not the sheet's");
     let rail: Vec<&PPiece> = sheet.over.iter().filter(|piece| piece.kind == PKind::Icon && !piece.line[0].starts_with("chevron")).collect();
-    assert_eq!(rail.iter().map(|piece| piece.line[0].as_str()).collect::<Vec<_>>(), ["grid", "search", "filter", "sort"]);
+    assert_eq!(rail.iter().map(|piece| piece.line[0].as_str()).collect::<Vec<_>>(), ["grid", "filter", "sort"]);
+    let fold: Vec<&PPiece> = sheet.over.iter().filter(|piece| piece.kind == PKind::Icon && piece.line[0].starts_with("chevron")).collect();
+    assert!(rail.iter().zip(&fold).all(|(icon, head)| icon.rect.origin.y == head.rect.origin.y && icon.key == head.key), "each icon is level with the top of the section it opens");
     assert!(rail.windows(2).all(|pair| pair[0].rect.origin.x == pair[1].rect.origin.x && pair[0].rect.origin.y < pair[1].rect.origin.y), "one over another, at the sheet's side");
     let ground = sheet.lid.iter().find(|(kind, _)| *kind == PGround::Menu).expect("its ground").1;
     assert!(ground.size.width > 300.0 && rail.iter().all(|piece| ground.contains(piece.rect.center())));

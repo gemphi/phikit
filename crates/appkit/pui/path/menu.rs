@@ -6,21 +6,21 @@
 //! In a hand there is one sheet for everything, risen from the foot
 //! (7 December 2026: "make these search, filter and sort their own
 //! primary sidebar ... open and close their secondary content as
-//! accordions"). Its four - the layout, the search, the filter, the
-//! order - are a rail of icons at its side, from its top to its foot,
-//! out of the grounds of what they open. Beside the rail each has a
-//! section: its head says what stands picked and folds it, so many
-//! filters and many orders still fit; the search is its field, always
-//! shown. What is open is the collection's own: another kind's sheet
+//! accordions"). Its three - the layout, the filter, the order - are
+//! a rail of icons at its side, out of the grounds of what they open,
+//! each level with the top of its own section ("the icons must be
+//! aligned vertically with the top of their secondary nav and remove
+//! search"). A section's head says what stands picked and folds it,
+//! so many filters and many orders still fit. The search is the top
+//! row's icon. What is open is the collection's own: another kind's sheet
 //! opens as that one was left.
 //!
 //! Both float: laid over the screen (`PLaid::lid`, `PLaid::over`), and
 //! a press beside them puts them away.
 
 use super::collection::{FILTER, MENU, MORE, PShelf, SIFT, SORT, VIEW};
-use super::gallery::FIND;
 use super::lay::{PGround, PLaid, PLayer};
-use super::part::{FIELD, GAP, PKind, PPiece, RADIO, SMALL, high};
+use super::part::{GAP, PKind, PPiece, RADIO, SMALL, high};
 use super::table::PThird;
 use crate::pui::core::{PPoint, PRect};
 
@@ -97,33 +97,28 @@ impl PLayer<'_> {
         foot
     }
 
-    /// The hand's sheet at the foot of the box: the rail of its four
-    /// icons, and beside it what each opens.
+    /// The hand's sheet at the foot of the box: the rail of its icons,
+    /// each level with the top of the section it opens, and the
+    /// sections beside it.
     fn sheet(&self, shelf: &PShelf, tray: PRect, laid: &mut PLaid) {
-        let (gap, side, field) = (self.paint.size(GAP), self.paint.size(SMALL), self.paint.size(FIELD));
+        let (gap, side) = (self.paint.size(GAP), self.paint.size(SMALL));
         let (pad, rail) = (gap * 0.75, side + gap / 2.0);
         let whole = PRect::new(tray.origin.x + gap, 0.0, tray.size.width - gap * 2.0, 0.0);
         let room = PRect::new(whole.origin.x + pad + rail + gap / 2.0, 0.0, whole.size.width - pad * 2.0 - rail - gap / 2.0, 0.0);
-        let under = |what: &str| format!("{OPEN}{}:{what}", shelf.kind);
         let layout = self.chosen(VIEW).and_then(|view| view.field(super::collection::ICON).map(str::to_string)).unwrap_or_default();
+        let three = [(layout.as_str(), VIEW, self.choice(VIEW)), (FILTER, FILTER, self.sift(shelf)), (SORT, SORT, self.choice(SORT))];
         // Laid from nothing down, then stood at the foot once it is known how high it is.
-        let mut own = PLaid::default();
-        let mut top = self.section(&under(VIEW), self.choice(VIEW), room, 0.0, &mut own) + gap / 2.0;
-        let word = self.record(FIND).into_iter().next().map(|record| record.name).unwrap_or_default();
-        own.over.push(PPiece { kind: PKind::Field, rect: PRect::new(room.origin.x, top, room.size.width, field), line: vec![word], go: String::new(), key: FIND.to_string(), side: PThird::Start, on: false, faint: false, end: true });
-        top += field + gap / 2.0;
-        top = self.section(&under(FILTER), self.sift(shelf), room, top, &mut own) + gap / 2.0;
-        let high = self.section(&under(SORT), self.choice(SORT), room, top, &mut own);
-        // The rail: one ground from the sheet's top to its foot, its icons shared out along it.
-        let column = PRect::new(whole.origin.x + pad, 0.0, rail, high);
-        own.lid.insert(0, (PGround::Within, column));
-        let four = [(layout.as_str(), under(VIEW)), (FIND_ICON, String::new()), (FILTER, under(FILTER)), (SORT, under(SORT))];
-        let step = (high - gap / 2.0 - side) / (four.len() - 1) as f32;
-        for (at, (name, opens)) in four.into_iter().enumerate() {
-            let on = !opens.is_empty() && self.guide.picked(&opens).is_some();
-            let key = Some(opens).filter(|opens| !opens.is_empty()).map(|opens| format!("{opens}/{SHOWN}")).unwrap_or_default();
-            own.over.push(self.turn(name, key, PRect::new(column.origin.x + gap / 4.0, gap / 4.0 + at as f32 * step, side, side), on));
+        let (mut own, mut top, mut icon) = (PLaid::default(), 0.0, Vec::new());
+        for (name, what, choice) in three {
+            let under = format!("{OPEN}{}:{what}", shelf.kind);
+            let on = self.guide.picked(&under).is_some();
+            icon.push(self.turn(name, format!("{under}/{SHOWN}"), PRect::new(whole.origin.x + pad + gap / 4.0, top + gap / 4.0, side, side), on));
+            top = self.section(&under, choice, room, top, &mut own) + gap / 2.0;
         }
+        let high = top - gap / 2.0;
+        // The rail: one ground from the sheet's top to its foot under its icons.
+        own.lid.insert(0, (PGround::Within, PRect::new(whole.origin.x + pad, 0.0, rail, high)));
+        own.over.extend(icon);
         let by = PPoint::new(0.0, tray.origin.y + tray.size.height - gap - pad - high);
         laid.lid.push((PGround::Menu, PRect::new(whole.origin.x, by.y - pad, whole.size.width, high + pad * 2.0)));
         laid.lid.extend(own.lid.into_iter().map(|(ground, rect)| (ground, rect.moved(by))));
@@ -152,6 +147,3 @@ impl PLayer<'_> {
         self.choices(choice, PGround::Within, whole.inset(pad), whole.origin.y + pad, laid);
     }
 }
-
-/// The icon of the search in the sheet's rail.
-const FIND_ICON: &str = "search";

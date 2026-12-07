@@ -15,6 +15,22 @@ pub const LAYER: &str = "path.stage.layer";
 /// How much of a colour is left where a section of a swatch ends.
 pub const FADE: &str = "path.swatch.fade";
 
+/// How much of the one blue an icon's ground has where it is lit.
+pub const TINT: &str = "path.icon.ground";
+
+/// The ground of an icon: the one blue, strongest at one side and gone
+/// before the other (the user, 7 December 2026: "every icon must be in
+/// the disappearing bgs"). Light alone does not show on a lit layer,
+/// where an icon often stands; its own colour does, on any.
+pub(super) fn ground(paint: &mut dyn PPaint, rect: PRect, radius: f32, end: bool) {
+    let (blue, share) = (paint.color(BLUE), paint.theme().size(TINT).unwrap_or(0.2));
+    let (lit, gone) = (PColor { a: share, ..blue }, PColor { a: 0.0, ..blue });
+    match end {
+        false => paint.blend(rect, radius, lit, gone, 90.0),
+        true => paint.blend(rect, radius, gone, lit, 90.0),
+    }
+}
+
 /// A colour as a table writes it: `#rrggbb`.
 fn colour(word: &str) -> Option<PColor> {
     let hex = word.strip_prefix('#').filter(|hex| hex.len() == 6)?;
@@ -87,7 +103,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece) {
             let (blue, on_blue, link, icon) = (paint.color(BLUE), paint.color(ON_BLUE), paint.color(LINK), paint.size(ICON));
             match piece.on {
                 true => paint.round(rect, half, blue),
-                false => label(paint, rect, half, PLight::Strong, piece.end, ""),
+                false => ground(paint, rect, half, piece.end),
             }
             let ink = match piece.on {
                 true => on_blue,

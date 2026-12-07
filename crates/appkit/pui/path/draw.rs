@@ -110,7 +110,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         // at has its number filled blue.
         PKind::Back => {
             let icon = paint.size(ICON);
-            label(paint, rect, half, PLight::Strong, piece.end, "");
+            super::shown::ground(paint, rect, half, piece.end);
             paint.icon(BACK, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), link);
         }
         PKind::Picture | PKind::Photo | PKind::Mark => {
