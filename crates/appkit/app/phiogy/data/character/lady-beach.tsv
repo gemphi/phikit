@@ -15,6 +15,9 @@ look	towel	towel
 shine	towel	0.1	0.5
 shine	sunhat	0.05	0.55
 shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	towel	brief	heel
 colour	beach	towel	#e8c23c
 colour	beach	brief	#d9b232
 colour	beach	sunhat	#d9b86a

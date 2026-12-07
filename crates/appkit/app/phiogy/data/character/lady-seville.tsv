@@ -7,9 +7,17 @@ sheath	bodice	0.005	1.050	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-f
 sheath	brief	0.004	0.880	1.052	any
 wrap	skirt	0.010	0.550	1.070	0.950	0.14
 hang	skirt
-wrap	frill	0.016	0.440	0.600	0.600	0.45
-wave	frill	0.018	12
+# Sewn to the bodice at her waist: its top lies on her as the bodice does, and opens out to its own
+# shape 70 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	skirt	bodice	0.070
+# Hung from the skirt (lady_sewn.py): it lies just inside it, leaves it at its hem and flares
+# from there, compact - a slope of 0.25, waves of 12 mm, 12 round. Made on its own it began far
+# inside the hem above it and stood out twice as wide (7 December 2026).
+wrap	frill	0.016	0.440	0.600	0.600	0.25
+wave	frill	0.012	12
 hang	frill
+hung	frill	skirt
 stud	bodice	0.028	0.009	dome	front	pom
 stud	frill	0.026	0.009	dome	round	pom
 turn	comb	comb	1.0	0.050:0	0.070:0.030	0.020:0.062
@@ -23,6 +31,9 @@ shine	bodice	0.2	0.4
 shine	pom	0.05	0.55
 shine	comb	0.3	0.3
 shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	bodice	skirt	frill	brief
 colour	seville	bodice	#d97a1f
 colour	seville	skirt	#c96a16
 colour	seville	frill	#e08a2e

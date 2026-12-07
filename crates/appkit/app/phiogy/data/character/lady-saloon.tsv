@@ -9,12 +9,21 @@ sheath	brief	0.004	0.880	1.052	any
 sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm.L.001	DEF-forearm.R.001
 sheath	tight	0.0015	0.13	0.93	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
 net	tight	0.0022	aslant
-wrap	drape	0.014	0.740	1.100	1.020	0.50
-wave	drape	0.050	6
+# The two tiers as one skirt: the drape flares less (0.30 for 0.50), and the cascade hangs
+# from it (lady_sewn.py) - inside it, leaving it at its hem, waved to the same count. Waved
+# 6 and 5 round they crossed by 100 mm, and the cascade came through the drape in patches
+# (7 December 2026).
+wrap	drape	0.014	0.740	1.100	1.020	0.30
+wave	drape	0.030	6
 hang	drape
-wrap	cascade	0.024	0.520	0.960	0.900	0.16
-wave	cascade	0.070	5
+# Sewn to the corset at her waist: its top lies on her as the corset does, and opens out to its own
+# shape 70 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	drape	corset	0.070
+wrap	cascade	0.024	0.520	0.960	0.900	0.12
+wave	cascade	0.030	6
 hang	cascade
+hung	cascade	drape
 turn	plume	plume	1.1	0.012:0	0.052:0.030	0.040:0.066	0:0.078
 peak	plume	plume	0.024	9	0.4	0.2
 set	plume	DEF-spine.006	crown	0.030	-14
@@ -30,6 +39,9 @@ shine	cascade	0.3	0.3
 shine	glove	0.25	0.3
 shine	plume	0.05	0.6
 shine	heel	0.5	0.25
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	drape	corset	cascade	brief	glove	heel
 colour	saloon	corset	#16222e
 colour	saloon	brief	#121418
 colour	saloon	glove	#121418

@@ -21,6 +21,13 @@
 # wrap cut round her as she RESTS, her feet 22 cm apart: a move that crosses her legs
 # close drags its two sides through each other, so a look in a skirt is pictured on her
 # resting legs (lady-posing.tsv's `rest` leg) or in a move the look's own table proves.
+# A third, of her WAIST (the client, 7 December 2026: clean dresses, not that waist): a
+# skirt is the outline round all of her set off 10 mm and more, a bodice her own skin set
+# off 5, so the skirt's top stood out round the bodice as a shelf - 3 to 8 mm on the plainest
+# gown, 22 where the outline spans the hollows of her back, 24 where the skirt is waved.
+# A skirt that meets a bodice is `sewn` to it (lady_sewn.py): its top lies on her as the
+# bodice does and opens out to its own shape under it. And a top over trousers runs on
+# under their top, or a belt lies over the two: never a strip of her waist bare between.
 #
 # character	key	name	hair	after
 character	acro-lady	Acro Lady	strand	Spirit of love, lead of the ACRO LADY drama; vintage French-film styling abstracted from acro-lady/reference
@@ -223,12 +230,16 @@ scene	4	6	all	madame
 # Madame stands); x y from the middle of the floor (+y behind her, +x her left); how far
 # turned from facing the house (degrees); the move held (a move of vogue.tsv). A friend
 # holds her move in her own look of the collection; `all` stands in a half-ring of threes
-# behind these slots.
+# behind these slots. Every slot holds a move stood on resting legs (poise, apose): an
+# episode's look may be a skirt, and vogue.tsv's sash and call bring the feet together,
+# which gashed the skirts down their fronts (7 December 2026; the measures above).
 at	star	0	0	0	poise
-at	1	1.35	0.45	-18	sash
+at	1	1.35	0.45	-18	apose
 at	2	-1.35	0.45	18	poise
 at	3	2.45	0.15	-30	apose
-at	rival	-2.45	0.20	30	sash
+at	rival	-2.45	0.20	30	poise
+# bow: the moves a bow of friends strikes, in turn (lady_episode.py) - resting legs too.
+bow	poise	apose
 #
 # dress: the look an episode's picture wears (everyone on it is cut from the brand, so the
 # whole scene wears the episode's look - Acro Lady in its own colourway, each friend in her
@@ -389,27 +400,36 @@ link	../city/bc-11/index.html	Acro City	Six named zones, eleven event locations,
 # 01 sailor, 02 cowboy, 03 floral, 04 beach, 05 venus, 07 ember, 08 recruit, 09 patrol,
 # 10 tunic, 11 scarlet, 12 fur, 13+14 raven, 15 teal, 16 seville, 17 tent, 01-left towel
 # (06 is a video-player frame, not a look).
-# Looks with a measured move of her own (lady-pose.tsv, measured from the stills) strike
-# it; the rest hold the vogue moves. The three bead moves wait for the silver bead look.
+# A look in a SKIRT (a wrap in its table) is pictured on her resting legs - the composed
+# poses of lady-posing.tsv, or vogue.tsv's poise and apose: the moves that bring her feet
+# together (sash, call), bend her double or seat her dragged the skirts through
+# themselves (7 December 2026; the measures at the top of this table). A look of shells
+# alone - trousers, a romper, the coat - holds the vogue moves or her own measured move
+# (lady-pose.tsv). A look's first row is its picture on the collection sheet; the sailor
+# and the saloon keep their own measured moves as a second row, the drama's own frames.
+# The three bead moves wait for the silver bead look.
+worn	lady-sailor	sailor	lady-posing	coquette	parade
 worn	lady-sailor	sailor	lady-pose	sailor-walk
 worn	lady-cowboy	cowboy	lady-pose	cowboy-stand
 worn	lady-floral	floral	lady-pose	chatty-bird
-worn	lady-beach	beach	vogue	perch	poise
-worn	lady-venus	venus	vogue	sash	poise
-worn	lady-ember	ember	vogue	poise	sash
-worn	lady-recruit	recruit	vogue	sash	bend
+worn	lady-beach	beach	lady-posing	parade	both-hips
+worn	lady-venus	venus	lady-posing	hands-high	both-hips
+worn	lady-ember	ember	lady-posing	open-arms	coquette
+worn	lady-recruit	recruit	lady-posing	parade	both-hips
 worn	lady-patrol	patrol	vogue	sash	poise
-worn	lady-tunic	tunic	vogue	poise	perch
-worn	lady-scarlet	scarlet	vogue	call	sash
+worn	lady-tunic	tunic	lady-posing	preen-hair	coquette
+worn	lady-scarlet	scarlet	lady-posing	both-hips	look-back
 worn	lady-fur	fur	vogue	perch	sit
-worn	lady-raven	raven	vogue	call	bend
-worn	lady-teal	teal	vogue	apose	sash
-worn	lady-seville	seville	vogue	call	sash
+worn	lady-raven	raven	lady-posing	look-back	hands-high
+worn	lady-teal	teal	lady-posing	parade	open-arms
+worn	lady-seville	seville	lady-posing	coquette	look-back
 worn	lady-tent	tent	vogue	sit	poise
 worn	lady-towel	towel	vogue	poise	bend
 # The MUSE line's lily dress (lady-lily.tsv), the seventeenth of her wardrobe.
-worn	lady-lily	lily	vogue	poise	sash
-# The first scene's blue-black (lady-saloon.tsv), the eighteenth, in its own dance kick.
+worn	lady-lily	lily	lady-posing	both-hips	parade
+# The first scene's blue-black (lady-saloon.tsv), the eighteenth: stood, and in its own
+# dance kick.
+worn	lady-saloon	saloon	lady-posing	open-arms
 worn	lady-saloon	saloon	lady-pose	saloon-kick
 # sheet: how tall a cell of the collection sheet is (pixels); ground: the sheet's ground
 # (the series is pure light: a white ground, dark ink).

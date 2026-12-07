@@ -9,7 +9,12 @@ sheath	tunic	0.008	1.000	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-fo
 # rule the sheath ran on to her elbows and ended there in steps (7 December 2026).
 shape	tunic	both	-0.200:0.500	0.200:0.500	0.200:1.900	-0.200:1.900
 keep	tunic
-sheath	sashband	0.018	1.095	1.150	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+# The band's foot is cut level at 1.095 by its outline, not by the sheath's own end (now
+# 1.080, under the cut): a shell this thick is edged down to her by a rim as deep, and
+# along that foot the rim wavered 29 mm up and down (7 December 2026).
+sheath	sashband	0.018	1.080	1.150	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+shape	sashband	both	-0.500:1.095	0.500:1.095	0.500:1.900	-0.500:1.900
+keep	sashband
 sheath	brief	0.004	0.880	1.002	any
 wrap	skirt	0.010	0.840	1.030	0.980	0.10
 hang	skirt
@@ -23,6 +28,9 @@ shine	tunic	0.1	0.5
 shine	sashband	0.15	0.45
 shine	cap	0.1	0.5
 shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	tunic	sashband	brief	cap	heel
 colour	tunic	tunic	#f2efe6
 colour	tunic	sashband	#1b1a18
 colour	tunic	brief	#f2efe6

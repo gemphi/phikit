@@ -50,15 +50,18 @@ touch	saloon-kick	L	R
 # sailor-walk: the sailor look sheet (briefed with refs 19-20) - a crossing walk, her right
 # hand raised to her collar, her left arm hanging, her head turned to her left.
 # Mended with the fit clamped near the painting's own frontal view (an early fit hid
-# depth in a -60 turn).
+# depth in a -60 turn). The forearms are the pose guard's own clamped readings
+# (script/character/pose_guard.py): the mended aims folded her right elbow 24 past its
+# 120-degree hinge stop and bent her left 7 the other way - the rig's authored limits
+# project them, and the projected ways are what the table asks for.
 lean	sailor-walk	0.013	-0.030	-0.050	-2.9	-0.9	0.1
 turn	sailor-walk	head	23.7	5.6	16.8
 turn	sailor-walk	hand_fk.L	-0.8	-5.7	7.0
 turn	sailor-walk	hand_fk.R	-23.9	-10.0	19.7
 aim	sailor-walk	upper_arm_fk.R	-0.21	0.46	-0.86
-aim	sailor-walk	forearm_fk.R	0.14	-0.79	0.60
+aim	sailor-walk	forearm_fk.R	-0.14	-0.93	0.33
 aim	sailor-walk	upper_arm_fk.L	0.05	-0.34	-0.94
-aim	sailor-walk	forearm_fk.L	0.08	-0.18	-0.98
+aim	sailor-walk	forearm_fk.L	0.02	-0.28	-0.96
 step	sailor-walk	R	0.053	-0.094	0.000	0	0	0
 step	sailor-walk	L	-0.033	0.114	0.030	15	0	0
 knee	sailor-walk	R	0.086	0.423	-0.586

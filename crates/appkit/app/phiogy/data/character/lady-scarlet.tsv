@@ -7,12 +7,24 @@ sheath	bodice	0.005	1.060	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-f
 sheath	brief	0.004	0.880	1.062	any
 wrap	skirt	0.010	0.580	1.090	0.980	0.10
 hang	skirt
-wrap	frill	0.016	0.460	0.620	0.620	0.50
-wave	frill	0.020	14
+# Sewn to the bodice at her waist: its top lies on her as the bodice does, and opens out to its own
+# shape 70 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	skirt	bodice	0.070
+# Hung from the skirt (lady_sewn.py): it lies just inside it, leaves it at its hem and flares
+# from there, compact - a slope of 0.22, waves of 12 mm, 12 round. Made on its own it began far
+# inside the hem above it and stood out twice as wide (7 December 2026).
+wrap	frill	0.016	0.460	0.620	0.620	0.22
+wave	frill	0.012	12
 hang	frill
-wrap	under	0.022	0.380	0.540	0.540	0.55
-wave	under	0.022	16
+hung	frill	skirt
+# The under-frill hangs from the frill the same way, waved to the same count so the two lie
+# one in the other: at 14 and 16 waves they crossed, and the under-frill came through the
+# frill in slivers. A deeper red of the dress, a border to it, 5 cm under the frill's hem.
+wrap	under	0.022	0.410	0.540	0.540	0.22
+wave	under	0.012	12
 hang	under
+hung	under	frill
 ring	hoop	hoop	0.034	0.0022
 set	hoop	DEF-spine.006	lobe	30
 look	bodice	bodice
@@ -23,10 +35,13 @@ look	under	under
 shine	bodice	0.25	0.35
 shine	hoop	1.0	0.2
 shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	bodice	skirt	frill	under	brief	heel
 colour	scarlet	bodice	#c21f36
 colour	scarlet	skirt	#b01b30
 colour	scarlet	frill	#c21f36
-colour	scarlet	under	#f2ece2
+colour	scarlet	under	#8f1629
 colour	scarlet	brief	#b01b30
 colour	scarlet	hoop	#e0b84e
 colour	scarlet	heel	#c21f36

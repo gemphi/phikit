@@ -10,6 +10,11 @@ keep	strap
 wrap	frill	0.012	0.660	0.820	0.820	0.25
 wave	frill	0.018	12
 hang	frill
+# Its top is sewn onto the gown: left to its own round it stood off her thighs as a shelf,
+# the gown's legs showing over it (7 December 2026).
+# Bridged: round both her legs, its seam runs straight across the gap between them (taken
+# onto her point by point it dipped into the gap, a notch at its front).
+sewn	frill	gown	0.050	bridged
 stud	gown	0.052	0.016	dome	front	blossom
 look	gown	gown
 look	strap	gown
@@ -17,6 +22,9 @@ look	frill	frill
 shine	gown	0.15	0.4
 shine	blossom	0.1	0.45
 shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	gown	frill	blossom	heel
 colour	floral	gown	#c2347c
 colour	floral	frill	#a82a6a
 colour	floral	blossom	#e86aa8

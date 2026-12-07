@@ -5,6 +5,11 @@
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
 sheath	bodice	0.005	1.090	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+# Its cap sleeves end on one straight line across each arm, 0.200 out from her middle,
+# just over her shoulder's cap: left to its rule the sheath ran on to her elbows and
+# ended there in steps (7 December 2026; lady.tsv's measures).
+shape	bodice	both	-0.200:0.500	0.200:0.500	0.200:1.900	-0.200:1.900
+keep	bodice
 open	bodice	1.240	1.420	0.004	0.050
 layer	collar	bodice	0.006	edge	0.075
 layer	waistband	bodice	0.005	under	1.125
@@ -26,6 +31,9 @@ shine	collar	0.15	0.45
 shine	beret	0.1	0.5
 shine	band	0.2	0.4
 shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	dress	brief	beret	collar	band	heel
 colour	sailor	dress	#f4f2ec
 colour	sailor	collar	#2b6fae
 colour	sailor	brief	#f4f2ec

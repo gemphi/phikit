@@ -8,10 +8,18 @@ sheath	brief	0.004	0.880	1.062	any
 wrap	smoke	0.012	0.550	1.080	1.000	0.18
 wave	smoke	0.012	9
 hang	smoke
-wrap	haze	0.030	0.750	1.000	0.950	0.10
-wave	haze	0.016	7
+# Sewn to the bodice at her waist: its top lies on her as the bodice does, and opens out to its own
+# shape 80 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	smoke	bodice	0.080
+# The haze lies 18 mm over the smoke all round: the same flare and the same waves. Waved
+# to its own count (7 to the smoke's 9) the two crossed, and the haze showed only in patches
+# where it stood outside (7 December 2026).
+wrap	haze	0.030	0.750	1.000	1.000	0.18
+wave	haze	0.012	9
 sheer	haze	0.0016
 hang	haze
+laid	haze	smoke	0.018
 look	bodice	bodice
 look	brief	brief
 look	smoke	smoke
@@ -20,6 +28,9 @@ shine	bodice	0.4	0.3
 shine	smoke	0.3	0.35
 shine	haze	0.5	0.3
 shine	heel	0.6	0.25
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	bodice	smoke	haze	brief	heel
 colour	ember	bodice	#b4651f
 colour	ember	smoke	#a05318
 colour	ember	haze	#d98a3c

@@ -13,6 +13,8 @@ of hers is filed under the work folder's acro-lady, a folder a kind (lady.tsv's 
     py -3.13 -I script/character/lady.py heel        her signature heel as an item of its own:
                                                      its file and its colourways, turn about
     py -3.13 -I script/character/lady.py collection  the sixteen looks on one sheet
+    py -3.13 -I script/character/lady.py colours [NAME ...]  each look in the house's eight
+                                                     colours (lady_colour.py), a card a look
     py -3.13 -I script/character/lady.py episodes [s01e1 ...]  the series' episode pictures
                                                      (lady_episode.py), all 28 or the codes asked
     py -3.13 -I script/character/lady.py show        the 28 episodes on one sheet, a season a row
@@ -209,6 +211,7 @@ def readied():
     import bpy
     import colourway
     import lady_heel
+    import lady_sewn
     import make
     import package
     import picture
@@ -226,6 +229,7 @@ def readied():
     make.worn(mine, worn_parts(source, thing))
     picture.worn_colour(mine, source)
     picture.made_up(scene, mine, source, thing['skin'])
+    lady_sewn.worn()
     parts, _ = singer.dressed(scene, rig, thing)
     parts += lady_heel.build(scene, rig, thing['body'])
     show = picture.shown(mine, source) - set(table.one(singer.rows(), 'instead'))
@@ -247,8 +251,18 @@ def look(names):
         vogue.run(name if name.startswith('lady-') else 'lady-%s' % name)
 
 
+def wardrobe():
+    """Her looks, a row each: a look's first `worn` row - its table, its colourway, the
+    table its moves are in, the moves - the one it is pictured by on the sheets (a look may
+    have a second row: a measured move of her own beside its standing picture)."""
+    first = {}
+    for name, way, where, *moves in table.of(rows(), 'worn'):
+        first.setdefault(name, (name, way, where, moves))
+    return list(first.values())
+
+
 def looks():
-    look([name for name, *_ in table.of(rows(), 'worn')])
+    look([name for name, *_ in wardrobe()])
 
 
 def heel_():
@@ -293,7 +307,7 @@ def heel_():
     eye.data.ortho_scale = max(high - low) * 1.3
     eye.location = centre + Vector((0.72, -0.62, 0.30)).normalized() * 10
     eye.rotation_euler = (centre - eye.location).to_track_quat('-Z', 'Y').to_euler()
-    for name, way, *_ in table.of(rows(), 'worn'):
+    for name, way, *_ in wardrobe():
         colour = next(cells[2] for cells in table.of(_rows(name), 'colour') if cells[0] == way and cells[1] == 'heel')
         fresh = [heel.coloured(obj, colour) for obj in shoes]
         scene.render.filepath = str(out / ('%s.png' % way))
@@ -313,7 +327,7 @@ def collection():
     high = int(table.one(rows(), 'sheet')[0])
     ground = tuple(int(cell) for cell in table.one(rows(), 'ground'))
     told = []
-    for name, way, _, *moves in table.of(rows(), 'worn'):
+    for name, way, _, moves in wardrobe():
         found = sorted((work / way).glob('%s-*.png' % moves[0]))
         told.append((way, Image.open(found[0]).convert('RGBA') if found else None))
     across, gap, foot = 4, 14, 46
@@ -405,6 +419,9 @@ if __name__ == '__main__':
         case 'posing':
             import lady_posing
             lady_posing.run(words[1:])
+        case 'colours':
+            import lady_colour
+            lady_colour.run(words[1:])
         case 'index':
             index()
         case _:

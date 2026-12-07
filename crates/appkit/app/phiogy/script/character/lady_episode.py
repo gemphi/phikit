@@ -17,7 +17,6 @@ import table
 
 PALE = ('stud', 'bead', 'tuft', 'dot', 'pom', 'spark', 'blossom')  # the looks that stay pale on anyone
 PALE_TONE = '#f2ece0'
-CYCLE = ('sash', 'poise', 'apose', 'call')  # the moves a bow of friends strikes, in turn
 
 
 def code(season, episode):
@@ -33,6 +32,7 @@ def told():
            'face': dict(table.of(rows, 'face')),
            'tone': {name: (main, deep) for name, main, deep in table.of(rows, 'tone')},
            'at': {slot: (float(x), float(y), float(turn), move) for slot, x, y, turn, move in table.of(rows, 'at')},
+           'bow': table.one(rows, 'bow'),
            'friend': [key for key, _, kind, *_ in table.of(rows, 'player') if kind == 'friend'],
            'city': {int(s): where for s, where in table.of(rows, 'city')},
            'episode': {(int(s), int(e)): title for s, e, title, _ in table.of(rows, 'episode')}}
@@ -155,7 +155,7 @@ def run(codes=()):
                         x, y, spin, move = data['at']['rival']
                     elif bow:
                         x, y, spin = bow[ring]
-                        move = CYCLE[ring % len(CYCLE)]
+                        move = data['bow'][ring % len(data['bow'])]
                         ring += 1
                     else:
                         x, y, spin, move = data['at'][str(index + 1)]
@@ -235,7 +235,7 @@ def runway():
             x, y, spin = bow[index]
             main, deep = data['tone'][name]
             player.cast(one, people[data['face'][name]], source, instead, toned(look_rows, next(iter(way)), main, deep), set())
-            act.struck(one['rig'], known[CYCLE[index % len(CYCLE)]], turn)
+            act.struck(one['rig'], known[data['bow'][index % len(data['bow'])]], turn)
             player.put(one, (x, y), spin)
         scene.render.resolution_x, scene.render.resolution_y = data['size']
         shot = {name: (tuple(float(c) for c in cells[:3]), tuple(float(c) for c in cells[3:6]), float(cells[6]), float(cells[7])) for name, *cells in table.of(acro.rows(), 'shot')}
