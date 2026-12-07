@@ -96,7 +96,7 @@ impl Calling {
     fn whole(&self, tile: &[Tile], width: f32, share: f32) -> f32 {
         let (gap, line) = (self.desk.size(GAP), self.desk.size(LINE));
         let (_, tiles) = self.lay(tile, width - gap, share);
-        gap + line + gap / 2.0 + tiles + gap + self.desk.size(BAR) + gap / 2.0 + (line + gap + gap / 2.0) * self.row.get().max(1.0) + line * self.line.get().max(1.0) + gap
+        gap + line + gap / 2.0 + tiles + gap + self.desk.size(BAR) + gap / 2.0 + self.band.get().max(line + gap) + gap / 2.0 + line * self.line.get().max(1.0) + gap
     }
 
     /// How high the call stands in a room that wide, with that much

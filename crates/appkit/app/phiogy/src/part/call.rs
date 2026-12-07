@@ -7,9 +7,10 @@
 //! how loud this window's microphone hears its person, its buttons as
 //! the web's call has them (mute, the camera, a screen, end the call),
 //! an arrow beside the first three for their choices, and the streams
-//! watched while somebody shares a screen; then what the call does with
-//! them, or what the system did not give. What only this window shows
-//! of the call is `watch`; its menus are `menu`, drawn by the kit.
+//! watched while somebody shares a screen, in as many lines as the
+//! room takes; then what the call does with them, or what the system
+//! did not give. What only this window shows of the call is `watch`;
+//! its menus are `menu`, drawn by the kit.
 //!
 //! Every size is the theme's (`call.NAME`), every word the text
 //! table's (`call.NAME`), and the pictures are the film's.
@@ -58,8 +59,8 @@ pub struct Calling {
     origin: Cell<PPoint>,
     /// How many lines what it says took when it was drawn last.
     line: Cell<f32>,
-    /// How many rows its pills took then.
-    row: Cell<f32>,
+    /// How high its pills stood then, in the lines they took.
+    band: Cell<f32>,
     /// The share of their full size its tiles are drawn at.
     share: Cell<f32>,
     spot: RefCell<Spot>,
@@ -74,7 +75,7 @@ pub struct Calling {
 impl Calling {
     pub fn new(desk: Desk) -> Calling {
         let (spot, anchor, menu_spot) = (RefCell::default(), RefCell::default(), RefCell::default());
-        Calling { frame: PRect::default(), desk, table: PTable::read(data::PEER), origin: Cell::default(), line: Cell::new(1.0), row: Cell::new(1.0), share: Cell::new(1.0), spot, anchor, ground: Cell::default(), menu_spot, watch: RefCell::default() }
+        Calling { frame: PRect::default(), desk, table: PTable::read(data::PEER), origin: Cell::default(), line: Cell::new(1.0), band: Cell::default(), share: Cell::new(1.0), spot, anchor, ground: Cell::default(), menu_spot, watch: RefCell::default() }
     }
 
     /// The tiles there are now.
@@ -185,16 +186,18 @@ impl PDraw for Calling {
             light::label(paint, PRect::new(left, next, loud, bar), bar / 2.0, PLight::Strong, false, "");
         }
         next += bar + gap / 2.0;
-        // Its buttons: the kit's band, tightened to the room it has.
+        // Its buttons: the kit's band, in as many lines as the room
+        // takes, so the last of them, End the call, never stands past
+        // the call's edge however many there are.
         let list = self.pill(&seen);
         let pill: Vec<(&str, &str, bool)> = list.iter().map(|(icon, label, _, so, _)| (icon.as_str(), label.as_str(), *so)).collect();
-        let drawn = pill.draw_in(paint, PPoint::new(left, next), inside);
+        let (drawn, high) = pill.draw_lines(paint, PPoint::new(left, next), inside);
         for (rect, (.., deed, _, menu)) in drawn.into_iter().zip(list) {
             self.anchor.borrow_mut().extend(menu.map(|menu| (menu, rect)));
             self.spot.borrow_mut().push((rect, deed));
         }
-        self.row.set(1.0);
-        next += line + gap + gap / 2.0;
+        self.band.set(high);
+        next += high + gap / 2.0;
         // What it says is broken to fit; the next frame makes room for
         // as many lines as it took.
         let said = fold(&self.said(), inside, &|text| paint.measure(text));
