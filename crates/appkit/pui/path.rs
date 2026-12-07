@@ -21,6 +21,7 @@ mod part;
 mod press;
 mod row;
 mod table;
+mod view;
 
 pub use guide::{PGuide, PPlain};
 pub use lay::{PGround, PLaid, PLayer};
@@ -32,7 +33,7 @@ use std::rc::Rc;
 
 use crate::pui::control::{PControl, PField};
 use crate::pui::core::light::ground;
-use crate::pui::core::{PDraw, PEvent, PMode, PPaint, PPoint, PRect, PSize, PView};
+use crate::pui::core::{PDraw, PMode, PPaint, PPoint, PRect, PSize, PView};
 use crate::pui::window::{PDeed, PStep, PWish};
 
 /// The words a table writes for the way back, and before a layout and a
@@ -42,6 +43,11 @@ pub const MODE: &str = "mode";
 pub const SURFACE: &str = "surface";
 /// What a go begins with that is a link, not a screen.
 pub const LINK: &str = "link:";
+/// How many of the theme's beats a caret shows for, and then is gone for.
+pub(super) const BLINK: u64 = 2;
+/// The two rows a hold on a line floats, by their names.
+pub const COPY: &str = "copy";
+pub const PASTE: &str = "paste";
 
 /// An app's screens, one shown at a time.
 pub struct PPath {
@@ -60,6 +66,13 @@ pub struct PPath {
     laid: RefCell<PLaid>,
     lift: Cell<f32>,
     origin: Cell<PPoint>,
+    /// The beats since the line that has the keys last took one: its
+    /// caret shows on the even pairs, so it blinks.
+    pulse: Cell<u64>,
+    /// The line a hold floats Copy and Paste beside, and where; and the
+    /// words those two rows read, the app's own.
+    menu: Option<(String, PRect)>,
+    word: [String; 2],
     /// How high it was and which line had the keys when last drawn.
     seen: RefCell<(f32, Option<String>)>,
 }
@@ -67,7 +80,7 @@ pub struct PPath {
 impl PPath {
     /// The path as the page `page` of the trail, on its first screen.
     pub fn new(page: &str, first: &str, table: Rc<PScreens>, guide: Rc<dyn PGuide>, wish: PWish) -> PPath {
-        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), origin: Cell::default(), seen: RefCell::default() }
+        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), origin: Cell::default(), pulse: Cell::default(), menu: None, word: [COPY.to_string(), PASTE.to_string()], seen: RefCell::default() }
     }
 
     /// The layout: the one the person chose, else what the width says.
@@ -88,8 +101,18 @@ impl PPath {
 
     /// What was typed into the field of that row of the screen shown.
     pub fn typed(&self, row: &str) -> String {
-        let key = self.key(row);
+        self.typed_as(&self.key(row))
+    }
+
+    /// What was typed in the line of that key.
+    fn typed_as(&self, key: &str) -> String {
         self.field.borrow().iter().find(|(known, _)| *known == key).map(|(_, field)| field.value()).unwrap_or_default()
+    }
+
+    /// With the app's own words for the two rows a hold on a line floats.
+    pub fn worded(mut self, copy: &str, paste: &str) -> PPath {
+        self.word = [copy.to_string(), paste.to_string()];
+        self
     }
 
     /// The step of the trail a screen is.
@@ -100,7 +123,7 @@ impl PPath {
 
 /// The field kept under that name, made the first time it is asked for:
 /// one that stands in a box something else drew.
-fn kept<'a>(field: &'a mut Vec<(String, PField)>, key: &str) -> &'a mut PField {
+pub(super) fn kept<'a>(field: &'a mut Vec<(String, PField)>, key: &str) -> &'a mut PField {
     let at = field.iter().position(|(known, _)| known == key).unwrap_or_else(|| {
         let mut new = PField::new(PRect::default());
         new.bare = true;
@@ -141,6 +164,8 @@ impl PDraw for PPath {
             if let Some(field) = own {
                 field.set_frame(PRect { origin: PPoint::default(), size: PSize { width: piece.rect.size.width, height: piece.rect.size.height } });
                 field.focused = on;
+                // The caret is in sight two beats of every four: it blinks.
+                field.blink = (self.pulse.get() / BLINK) % 2 == 0;
                 field.draw(paint, piece.rect.origin);
             }
             if !piece.go.is_empty() || matches!(piece.kind, PKind::Radio | PKind::Field) {
@@ -159,78 +184,5 @@ impl PDraw for PPath {
             _ = crate::pui::block::spin::spin(paint, whole);
         }
         *self.laid.borrow_mut() = laid;
-    }
-}
-
-impl PView for PPath {
-    fn frame(&self) -> PRect {
-        self.frame
-    }
-
-    fn set_frame(&mut self, frame: PRect) {
-        self.frame = frame;
-    }
-
-    /// The trail shows another screen: it is that one, from its top. The
-    /// field of a step of a flow has the keys as it comes; on any other
-    /// screen none has until it is pressed (a phone's keyboard stays away
-    /// from a list).
-    fn visit(&mut self, id: &str) -> bool {
-        let known = self.table.has(id);
-        if known && id != self.screen {
-            self.screen = id.to_string();
-            self.lift.set(0.0);
-            let first = self.table.part(id).find(|line| line.part == "field").filter(|_| self.table.flow(id).is_some()).map(|line| line.row.clone());
-            self.aim = first.map(|row| self.key(&row));
-        }
-        known
-    }
-
-    fn tick(&mut self) -> bool {
-        self.guide.tick() || self.guide.busy()
-    }
-
-    fn hand(&self) -> Vec<PRect> {
-        Vec::new()
-    }
-
-    fn respond(&mut self, event: &PEvent) -> bool {
-        // Nothing more is asked, or typed, until what was asked came.
-        if self.guide.busy() {
-            return matches!(event, PEvent::PointerDown(_) | PEvent::KeyDown(_));
-        }
-        match *event {
-            PEvent::PointerDown(at) => {
-                let Some(piece) = self.under(at.plus(self.origin.get())) else {
-                    self.aim = None;
-                    return false;
-                };
-                match piece.kind {
-                    PKind::Field => {
-                        self.aim = Some(self.key(&piece.key));
-                        true
-                    }
-                    _ => self.press(&piece),
-                }
-            }
-            // Enter does what the screen's button does.
-            PEvent::KeyDown(PEvent::ENTER) => {
-                let button = self.laid.borrow().piece.iter().find(|piece| piece.kind == PKind::Button).cloned();
-                button.is_some_and(|piece| self.press(&piece))
-            }
-            PEvent::KeyDown(_) => {
-                let Some(aim) = self.aim.clone() else { return false };
-                let mut field = self.field.borrow_mut();
-                let own = kept(&mut field, &aim);
-                own.focused = true;
-                own.respond(event)
-            }
-            PEvent::Scroll(_, by) => {
-                let (lift, most) = (self.lift.get(), self.laid.borrow().more);
-                self.lift.set((lift - by.y).clamp(0.0, most));
-                self.lift.get() != lift
-            }
-            _ => false,
-        }
     }
 }
