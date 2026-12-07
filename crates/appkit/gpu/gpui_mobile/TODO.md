@@ -34,7 +34,8 @@
 - [x] Android: the words a desk takes on its command line come in the start intent's `args` (`intent.rs`).
 - [x] Android: choose files (`prompt_for_paths`): the system's picker of documents (`pick.rs`, phiogy `android/java` `Pick`, a fragment that hears the picker's answer), any kind, several at once where the app asks for several; each copied into the app's `files/chosen` (`chosen.rs`), their paths the answer. No permission: the pick is the person's leave.
 - [ ] iOS: choose files through `UIDocumentPickerViewController` into `IosHost::choose` (the same `chosen::wait` / `chosen::answer`); until then the control answers nothing chosen. Not written: it cannot be built or tried from Windows.
-- [ ] Android 8 and 9: ask for `WRITE_EXTERNAL_STORAGE` at run time (JNI), or the copy into Download is refused.
+- [x] Android 8 to 10: ask for `WRITE_EXTERNAL_STORAGE` at run time (`permit.rs`), or the copy into Download is refused.
+- [x] Android: any permission by its name (`permit::leave`), several in one dialog: a call asks for the microphone and the camera when it is begun or joined (phiogy `src/part/join.rs`, appkit `screen::phone::permit`). Nothing listens for the answer: the first call goes on without, the next has it.
 - [ ] Tell the person where the file went (a notice on the stage), since no dialog showed it.
 - [ ] Android: open a link and copy through Java (`ClipboardManager`, an `ACTION_VIEW` intent).
 - [ ] iOS: open a link (`openURL:options:completionHandler:`).

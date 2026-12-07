@@ -25,6 +25,18 @@
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- A call: the microphone and the camera, asked of the person in the
+         system's own dialog when a call is begun or joined (src/part/join.rs,
+         data/app.tsv phone.permit, gpui_mobile permit.rs); and the sound's
+         route and mode (speaker, earpiece, a headset), which the system
+         grants by itself at install. Not asked: BLUETOOTH_CONNECT, which
+         would only let the call name a Bluetooth headset among the
+         microphones; the system routes its sound without it. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />
 
     <application

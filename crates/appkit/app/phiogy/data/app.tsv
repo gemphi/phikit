@@ -69,3 +69,10 @@ guide	recent favorite older
 # The one look Phiogy is shown in for now, whatever a person kept before and whatever a phone would open in (the user,
 # 6 December 2026: one plain theme everywhere, then complexity is added back). Empty, and looks are chosen again.
 look.only	blue
+# What the phone must let the app use in a call, by Android's own
+# names of its permissions (android/AndroidManifest.xml names them
+# too): the microphone, and the camera. Both are asked for together
+# when a call is begun or joined (src/part/join.rs), so that a camera
+# turned on in the call needs no second dialog; a desk asks nothing
+# here, its system asks by itself when a device is opened.
+phone.permit	android.permission.RECORD_AUDIO android.permission.CAMERA

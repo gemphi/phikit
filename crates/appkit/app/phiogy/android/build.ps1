@@ -4,11 +4,18 @@
 #            (the emulator on a PC, android\emulator.ps1).
 #   -Check   only type-checks the library for Android, then stops.
 #   -Install puts the package on the phone adb sees (USB debugging on).
+#   -Rtc     builds the real WebRTC in (the `rtc` feature), so a call on
+#            the phone carries sound; without it a call joins and carries
+#            nothing. The library's build fetches the prebuilt WebRTC for
+#            Android from GitHub (zed-industries/livekit-rust-sdks,
+#            webrtc-android-arm64-release) unless LK_CUSTOM_WEBRTC names
+#            a copy, and needs the NDK (ANDROID_NDK_HOME, set here).
+#            Downloading it is the user's decision; not tried yet (DEMO.md).
 # What it uses, all under the person's folder (README "On a phone"):
 #   Android\android-ndk-r27c, Android\sdk (build-tools 34.0.0,
 #   platforms android-34, platform-tools), .jdks\jdk-17*.
 # The package lands at target\mobile\phiogy.apk (x86_64: phiogy-x86_64.apk).
-param([ValidateSet('arm64-v8a', 'x86_64')][string]$Abi = 'arm64-v8a', [switch]$Check, [switch]$Install)
+param([ValidateSet('arm64-v8a', 'x86_64')][string]$Abi = 'arm64-v8a', [switch]$Check, [switch]$Install, [switch]$Rtc)
 # The tools say what they do on stderr; each one's exit code is checked.
 $ErrorActionPreference = 'Continue'
 $crate = $PSScriptRoot | Split-Path
@@ -36,6 +43,10 @@ Set-Item "env:CARGO_TARGET_$($under.ToUpper())_LINKER" $clang
 # The library, optimised (the `quick` profile), at normal priority: a cargo below normal that holds the package cache's lock starves under any other work and holds every other cargo (7 December 2026).
 $verb = if ($Check) { 'check' } else { 'build' }
 $argument = @($verb, '-p', 'phiogy', '--lib', '--target', $target, '--profile', 'quick', '--target-dir', $out, '-j', '4', '--message-format', 'short')
+if ($Rtc) {
+  $argument += @('--features', 'rtc')
+  $env:ANDROID_NDK_HOME = "$home_\Android\android-ndk-r27c"
+}
 $process = Start-Process cargo -ArgumentList $argument -WorkingDirectory $root -NoNewWindow -PassThru -RedirectStandardOutput "$out\android-$Abi.out" -RedirectStandardError "$out\android-$Abi.err"
 # Read now, or PowerShell 5.1 forgets the exit code.
 $null = $process.Handle

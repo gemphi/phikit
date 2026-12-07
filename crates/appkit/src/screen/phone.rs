@@ -104,6 +104,23 @@ pub fn keyboard(shown: bool) {
     let _ = shown;
 }
 
+/// Whether the phone lets the app use what these name, by Android's own
+/// names of its permissions (`android.permission.RECORD_AUDIO`), each of
+/// which the app's manifest must name too: where one is not granted yet
+/// the phone asks the person for all that are not, in one dialog of its
+/// own, and the answer holds from the next time (`gpui_mobile/src/permit.rs`).
+/// A desk and iOS need no leave here: Windows, macOS and iOS ask by
+/// themselves when a device is opened.
+pub fn permit(names: &[&str]) -> bool {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().is_none_or(|app| gpui_platform::gpui_mobile::permit::leave(&app, names));
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = names;
+        true
+    }
+}
+
 /// Do slow work an app has before its window (reading what it shows over
 /// the network): on Android on a thread of its own while the app answers
 /// the system, which otherwise calls it "not responding"
