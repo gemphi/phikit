@@ -19,6 +19,8 @@ gpui.workspace = true
 gpui_platform.workspace = true
 # Where the screen says what went wrong: a browser has no stderr.
 log.workspace = true
+# The one answer a phone's camera gives (screen/phone.rs `snap`), waited on as gpui's own dialogs are.
+futures.workspace = true
 # What decodes a picture's file: the crate gpui itself decodes with.
 image.workspace = true
 # What reads a server's answers and writes what is sent to it (service/room.rs).

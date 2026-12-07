@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Phiogy on Android: a NativeActivity, with a few lines of Java of
-     the app's own beside it (java/, Pick: the picker of files, a
-     fragment added to the activity). The activity loads libphiogy.so
+     the app's own beside it (java/: Pick, the picker of files; Snap,
+     the camera, with Shot, the place it writes into; Share, the sheet
+     for sharing; each a fragment added to the activity, or a provider
+     of its own). The activity loads libphiogy.so
      and starts it at android_main (src/phone.rs). It draws with Vulkan, talks to phiegg.com, and
      keeps its own window across a turn of the screen or a keyboard. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -27,7 +29,10 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- A call: the microphone and the camera, asked of the person in the
          system's own dialog when a call is begun or joined (src/part/join.rs,
-         data/app.tsv phone.permit, gpui_mobile permit.rs); and the sound's
+         data/app.tsv phone.permit, gpui_mobile permit.rs), after the
+         app's own screen said why (src/part/permit.rs, data/permit.tsv);
+         the camera alone, the same way, when a picture is taken in the
+         app (java/Snap.java); and the sound's
          route and mode (speaker, earpiece, a headset), which the system
          grants by itself at install. Not asked: BLUETOOTH_CONNECT, which
          would only let the call name a Bluetooth headset among the
@@ -55,5 +60,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- The place the camera writes a picture taken in the app into
+             (java/Shot.java): a file of the app's cache, lent to the
+             camera for that one picture, and to nobody else. -->
+        <provider
+            android:name="com.phiegg.phiogy.Shot"
+            android:authorities="com.phiegg.phiogy.shot"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

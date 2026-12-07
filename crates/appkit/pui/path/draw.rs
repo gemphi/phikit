@@ -30,6 +30,8 @@ pub const FAINT: &str = "path.faint";
 pub const ICON: &str = "icon.size";
 /// The icon of the way back.
 pub const BACK: &str = "chevron-left";
+/// What a picture's key holds that a letter never does.
+const KEY: &str = "://";
 
 /// A colour shown only so far: a part that is shaded out.
 fn shaded(paint: &dyn PPaint, color: PColor, faint: bool) -> PColor {
@@ -111,6 +113,11 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             let icon = paint.size(ICON);
             super::shown::ground(paint, rect, half, piece.end);
             paint.icon(BACK, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), link);
+        }
+        // A person's picture where they gave one: its key stands where
+        // their letter would (`file:///...`, as a posted picture's).
+        PKind::Picture | PKind::Photo if piece.line.first().is_some_and(|word| word.contains(KEY)) => {
+            paint.picture(&piece.line[0], rect, half, PFit::Cover);
         }
         PKind::Picture | PKind::Photo | PKind::Mark => {
             let word = match piece.on {

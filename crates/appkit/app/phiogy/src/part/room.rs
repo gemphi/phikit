@@ -25,6 +25,8 @@ use super::{Calling, DIM, Desk, GAP, LINE, Person, Present, RADIUS, Stream, Voic
 pub const SPLIT: &str = "room.split";
 pub const SIDE: &str = "room.side";
 pub const SHARE: &str = "room.share";
+/// The row of `data/act.tsv` that takes a picture with the camera.
+pub const SNAP: &str = "snap";
 
 /// A room: its stream and its people.
 pub struct Room {
@@ -201,9 +203,17 @@ impl PView for Room {
         Some(self.present.beat().unwrap_or_default() ^ heard.rotate_left(32)).filter(|_| self.present.beat().is_some() || heard > 0)
     }
 
-    /// A word for the room is the stream's: a picture to post.
+    /// A word for the room is the stream's: a picture to post; but one
+    /// taken with the camera is asked for here (part/permit.rs), and
+    /// answers as a picture posted does.
     fn tell(&mut self, word: &str) -> bool {
-        self.stream.tell(word)
+        match word == SNAP {
+            true => {
+                self.desk.snap();
+                true
+            }
+            false => self.stream.tell(word),
+        }
     }
 
     /// The edge between the stream and the people, where they stand

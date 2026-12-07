@@ -75,6 +75,17 @@ pub fn ask_read() {
     app().into_iter().for_each(|app| crate::permit::ask_storage(&app));
 }
 
+/// Ask the phone's camera for a picture (`snap.rs`), answered as a file chosen is: its copy in the
+/// app's own folder, where the stream finds it.
+pub fn snap(app: &AndroidApp, answer: crate::chosen::Answer) {
+    let Some(folder) = app.internal_data_path() else {
+        _ = answer.send(Ok(None));
+        return;
+    };
+    crate::chosen::wait(answer, folder.join(CHOSEN));
+    crate::snap::ask(app);
+}
+
 /// What the phone calls itself (`android.os.Build.MODEL`): the name the team's server shows for
 /// this machine.
 pub fn model() -> Option<String> {

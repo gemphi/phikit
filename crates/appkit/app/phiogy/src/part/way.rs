@@ -10,6 +10,8 @@
 //! goes on to their name, the preview and the confirmation; where the
 //! house has not let them in yet, the confirmation's way on is where
 //! they wait.
+//! The phone's own flows on it (Allow, the picture, sharing out) are
+//! `way/phone.rs`.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -19,6 +21,7 @@ use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
+mod phone;
 mod record;
 
 use super::Desk;
@@ -67,6 +70,8 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// The account's picture on its way to Phiora.
+    portrait: Wait<Result<serde_json::Value, String>>,
 }
 
 impl Way {
@@ -74,7 +79,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), portrait: Wait::default() };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -209,9 +214,10 @@ impl PGuide for Way {
         }
     }
 
-    /// A file of the person's own is opened in the system's program.
+    /// A file of the person's own is opened in the system's program; a
+    /// thing is shared out by its address.
     fn link(&self, link: &str) -> bool {
-        self.desk.kept.open_mine(link)
+        self.shared(link) || self.desk.kept.open_mine(link)
     }
 
     fn act(&self, screen: &str, row: &str, _typed: &dyn Fn(&str) -> String) -> bool {
@@ -223,8 +229,14 @@ impl PGuide for Way {
             }
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
-            _ => false,
+            // The phone's own screens.
+            _ => self.phone(screen, row),
         }
+    }
+
+    /// The picture the system answered, as a word with its path after it.
+    fn tell(&self, word: &str) -> bool {
+        self.told(word)
     }
 
     fn said(&self, _screen: &str) -> Option<String> {
@@ -237,7 +249,7 @@ impl PGuide for Way {
     }
 
     fn busy(&self) -> bool {
-        self.coming.busy() || self.signing.busy()
+        self.coming.busy() || self.signing.busy() || self.portrait.busy()
     }
 
     fn mode(&self) -> Option<PMode> {
@@ -271,6 +283,6 @@ impl PGuide for Way {
             Ok(_) => self.desk.wish.borrow_mut().extend([PDeed::Jump(0), Way::step(WELCOME)]),
             Err(why) => self.refuse(why),
         });
-        code.is_some() || signed.is_some() || self.hand()
+        code.is_some() || signed.is_some() || self.pictured() || self.hand()
     }
 }

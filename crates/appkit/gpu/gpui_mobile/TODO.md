@@ -36,6 +36,9 @@
 - [ ] iOS: choose files through `UIDocumentPickerViewController` into `IosHost::choose` (the same `chosen::wait` / `chosen::answer`); until then the control answers nothing chosen. Not written: it cannot be built or tried from Windows.
 - [x] Android 8 to 10: ask for `WRITE_EXTERNAL_STORAGE` at run time (`permit.rs`), or the copy into Download is refused.
 - [x] Android: any permission by its name (`permit::leave`), several in one dialog: a call asks for the microphone and the camera when it is begun or joined (phiogy `src/part/join.rs`, appkit `screen::phone::permit`). Nothing listens for the answer: the first call goes on without, the next has it.
+- [x] Android: a picture taken with the phone's own camera (`snap.rs`, phiogy `android/java` `Snap`, a fragment; `Shot`, the provider that lends the camera a file of the cache), answered as a file chosen is (`chosen.rs`); the fragment asks the system for the camera's leave where it is wanting, after the app's own screen said why (phiogy `part/permit.rs`). Appkit `PDeed::Snap`; a desk asks for a file instead.
+- [x] Android: the sheet for sharing (`share.rs`, phiogy `android/java` `Share`, `ACTION_SEND` with a text). Appkit `PDeed::Share`; a desk copies the text.
+- [ ] iOS: the camera (`UIImagePickerController`) and the sheet (`UIActivityViewController`) the same way; until then `screen/phone.rs` answers there as a desk does.
 - [ ] Tell the person where the file went (a notice on the stage), since no dialog showed it.
 - [ ] Android: open a link and copy through Java (`ClipboardManager`, an `ACTION_VIEW` intent).
 - [ ] iOS: open a link (`openURL:options:completionHandler:`).

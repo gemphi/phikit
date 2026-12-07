@@ -36,6 +36,11 @@ impl PView for PPath {
         self.guide.tick() || self.guide.busy()
     }
 
+    /// A word for the path is the app's.
+    fn tell(&mut self, word: &str) -> bool {
+        self.guide.tell(word)
+    }
+
     /// Copy and Paste, under the line that was held.
     fn float(&self) -> Option<(PRect, Vec<PItem>)> {
         let (_, rect) = self.menu.as_ref()?;

@@ -208,10 +208,13 @@ impl Viewer {
             Act::Before => _ = self.step(-1),
             Act::After => _ = self.step(1),
             Act::Zoom => self.zoom(),
+            // Shared out by where it is on the web; a picture only on this disk by its file.
             Act::Share => {
-                let file = self.file();
-                self.told.set(file.is_some());
-                wish(file.map(PDeed::Copy));
+                let shot = self.desk.view.get().and_then(|at| self.desk.now.album.borrow().get(at).cloned());
+                let web = shot.map(|shot| shot.web).filter(|web| !web.is_empty()).map(|web| self.desk.address(super::web::FILE, &web));
+                let what = web.or_else(|| self.file());
+                self.told.set(what.is_some());
+                wish(what.map(PDeed::Share));
             }
             Act::Save => wish(self.file().map(PDeed::Save)),
             Act::Open => wish(self.file().map(PDeed::Launch)),

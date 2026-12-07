@@ -12,6 +12,7 @@
 //! Where there is no folder and no Phiora, a document lasts as long as
 //! the window. The names are `data/keep.tsv`.
 
+mod face;
 mod fetch;
 mod later;
 pub mod media;

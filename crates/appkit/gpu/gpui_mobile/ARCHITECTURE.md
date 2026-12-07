@@ -30,6 +30,10 @@ flowchart TB
     shown --> touch["touch.rs<br/>finger: tap or pan"]
     host --> android["android.rs<br/>AndroidHost: NativeActivity"]
     host --> ios["ios.rs<br/>IosHost: UIKit, PhiView"]
+    android --> pick["pick.rs · snap.rs<br/>the picker, the camera (Java fragments)"]
+    pick --> chosen["chosen.rs<br/>one question, files copied in"]
+    android --> share["share.rs<br/>the sheet for sharing"]
+    android --> permit["permit.rs<br/>leave, by a permission's name"]
     shown -.-> fling["fling: a pan that coasts"]
     shown -.-> pinch["pinch: two fingers"]
 ```

@@ -32,6 +32,7 @@ mod pill;
 mod ring;
 mod room;
 mod save;
+mod screen;
 mod search;
 mod share;
 mod shop;

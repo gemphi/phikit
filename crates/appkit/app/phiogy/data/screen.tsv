@@ -318,3 +318,35 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+allow-camera	top	start	back	‹	back
+allow-camera	top	middle	title	Camera	-
+allow-camera	ask	middle	heading	Take pictures in phiogy	-
+allow-camera	ask	middle	text	phiogy opens your camera only when you press the camera control, to take a picture for a room or for your profile. It never looks while you are not pressing it.	-
+allow-camera	space	middle	space	-	-
+allow-camera	foot	middle	button	Allow	-
+allow-camera	foot2	middle	quiet	Not now	back
+allow-microphone	top	start	back	‹	back
+allow-microphone	top	middle	title	Microphone	-
+allow-microphone	ask	middle	heading	Talk in calls	-
+allow-microphone	ask	middle	text	phiogy uses your microphone, and your camera when you turn it on, only while you are in a call. Nothing is recorded.	-
+allow-microphone	space	middle	space	-	-
+allow-microphone	foot	middle	button	Allow	-
+allow-microphone	foot2	middle	quiet	Not now	back
+allow-photos	top	start	back	‹	back
+allow-photos	top	middle	title	Photos	-
+allow-photos	ask	middle	heading	See your photos in phiogy	-
+allow-photos	ask	middle	text	phiogy reads the pictures and videos on this phone so you can share them in a room and keep them with your work. Nothing leaves the phone until you share it.	-
+allow-photos	space	middle	space	-	-
+allow-photos	foot	middle	button	Allow	-
+allow-photos	foot2	middle	quiet	Not now	back
+picture	top	start	back	‹	back
+picture	top	middle	title	Your picture	-
+picture	face	middle	photo	{me.initial}	-
+picture	ask	middle	heading	A picture of you	-
+picture	ask	middle	text	It shows on your profile and beside what you say, so people know it is you.	-
+picture	space	middle	space	-	-
+picture	foot	middle	button	Take a picture	-
+picture	foot2	middle	small	Pick one from your files	-
+picture	foot3	middle	quiet	Not now	back
+profile	top	end	small	icon:share-2	link:share person me
+row:file	item	end	small	Share	{share}

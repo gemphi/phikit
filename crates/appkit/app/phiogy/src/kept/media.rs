@@ -59,7 +59,7 @@ pub struct Media {
 }
 
 /// The kind a file is by its ending, and the type it is sent as.
-fn kind_of(path: &Path) -> Option<(String, String)> {
+pub(super) fn kind_of(path: &Path) -> Option<(String, String)> {
     let ending = path.extension()?.to_string_lossy().to_lowercase();
     data::row(data::SHARE).into_iter().find(|cell| cell.len() == 3 && cell[0] == ending).map(|cell| (cell[1].to_string(), cell[2].to_string()))
 }

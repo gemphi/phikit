@@ -66,6 +66,8 @@ pub const SCREEN: &str = include_str!("../data/screen.tsv");
 pub const SCREEN_RECORD: &str = include_str!("../data/screen-record.tsv");
 /// Where the pictures the site names are on disk.
 pub const ASSET: &str = include_str!("../data/asset.tsv");
+/// What the phone must let the app do, and the screen that says why first.
+pub const PERMIT: &str = include_str!("../data/permit.tsv");
 /// The rules of a call.
 pub const LIMIT: &str = include_str!("../data/limit.tsv");
 pub const NAME: &str = include_str!("../data/name.tsv");

@@ -89,6 +89,12 @@ ask.revoke	/auth/session/revoke
 revoke.other	others
 ask.export	/me/export
 export.file	phiogy-export.json
+# The account's picture (kept/face.rs): where a picture of the person's
+# own is sent, as its bytes under its type (as a file goes to a room,
+# data/share.tsv), and the name of its address in what Phiora says of
+# the person after. Phiora does not answer this yet (TODO.md).
+ask.picture	/me/picture
+me.picture	picture
 # The room the person is in is heard from Phiora every watch
 # milliseconds (0: never), so a room shows what others wrote; its paths
 # and names are appkit's (appkit/src/data/room.tsv, service/room.rs).

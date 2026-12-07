@@ -85,6 +85,10 @@ impl Person {
                 *now.card.borrow_mut() = None;
                 _ = self.desk.show(&room);
             }
+            Some(Act::Share) => {
+                *now.card.borrow_mut() = None;
+                self.desk.share_out(crate::part::web::PERSON, &id);
+            }
             Some(Act::Bond) => self.desk.befriend(&id),
             Some(Act::Follow) => self.desk.follow(&id),
             Some(Act::Mute) => self.desk.mute(&id),

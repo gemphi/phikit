@@ -8,11 +8,13 @@ use appkit::pui::path::{LINK, PRecord};
 use appkit::pui::window::PDeed;
 use appkit::service::PTable;
 
+use super::phone::PORTRAIT;
 use super::{ROOM, Way};
 use crate::data;
 use crate::kept::media::Then;
 use crate::kept::mine::large;
 use crate::part::bond::{ASKED, SENT, WITH};
+use crate::part::web;
 use crate::site::Member;
 
 /// The kinds of record Phiogy has itself, as `data/screen.tsv` names
@@ -24,8 +26,10 @@ pub(super) const DIRECT: &str = "direct";
 /// The person's own files, and the screen that lists them.
 const FILE: &str = "file";
 pub(super) const FILES: &str = "files";
-/// A file's field for what a press on Open opens.
+/// A file's field for what a press on Open opens, and for what a press on
+/// Share shares out.
 const OPEN: &str = "open";
+const SHARE: &str = "share";
 /// A record's field for the letter its mark shows.
 const INITIAL: &str = "initial";
 /// The kind the person who is signed in is, where a screen is about them.
@@ -79,12 +83,14 @@ impl Way {
     }
 
     /// The person's own files, newest first: each with how large it is
-    /// and where it was shared, its kind's letter, and a link that opens
-    /// it (`kept/mine.rs`).
+    /// and where it was shared, its kind's letter, a link that opens it
+    /// (`kept/mine.rs`), and one that shares it out by where it is on
+    /// the web (`part/web.rs`).
     fn file(&self) -> Vec<PRecord> {
         let word = PTable::read(data::SHARE);
         let note = |size: u64, place: &str| format!("{} - {place}", large(size, word.get("size.unit")));
-        self.desk.kept.mine().iter().map(|one| PRecord::new(FILE, &one.name, &note(one.size, &one.place), FILES).with(INITIAL, &initial(&one.kind)).with(OPEN, &format!("{LINK}{}", one.open))).collect()
+        let one = |one: &crate::kept::mine::Mine| PRecord::new(FILE, &one.name, &note(one.size, &one.place), FILES).with(INITIAL, &initial(&one.kind)).with(OPEN, &format!("{LINK}{}", one.open)).with(SHARE, &format!("{LINK}share {} {}", web::FILE, one.open));
+        self.desk.kept.mine().iter().map(one).collect()
     }
 
     /// Hand every file the person asked to open that was read to the
@@ -118,14 +124,17 @@ impl Way {
     }
 
     /// The record a screen is about: the person who is signed in, as
-    /// Phiora says who they are, their handle after an `@`. Nothing for
-    /// a guest and for any other kind, which keep the table's first.
+    /// Phiora says who they are, their handle after an `@`; their mark
+    /// is their picture where they gave one (`way.rs` `portrait`), else
+    /// their letter. Nothing for a guest and for any other kind, which
+    /// keep the table's first.
     pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
         let kept = &self.desk.kept;
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
         let name = Some(said("me.name")).filter(|name| kind == ME && !kept.guest() && !name.is_empty())?;
-        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &initial(&name)))
+        let mark = Some(self.desk.choice.get(PORTRAIT)).filter(|key| !key.is_empty()).unwrap_or_else(|| initial(&name));
+        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &mark))
     }
 
     /// Open what a record of Phiogy's own is, itself: a host at its first

@@ -26,7 +26,7 @@ graph TB
     end
     subgraph win["the window"]
         w_app["Phiogy: PApp<br/>app.rs"]
-        w_part["part/<br/>title · join · present ·<br/>status · venue · guide · search"]
+        w_part["part/<br/>title · join · present ·<br/>status · venue · guide · search ·<br/>way · permit · web"]
         w_peer["peer/<br/>the window as a caller"]
         w_site["site.rs<br/>the web Phiogy's hosts and rooms"]
     end

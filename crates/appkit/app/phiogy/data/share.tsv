@@ -62,6 +62,12 @@ mine.room	room
 mine.where	where
 mine.open	open
 size.unit	B KB MB GB
+# Where a thing is on the web, for the phone's own sheet for sharing
+# (appkit PDeed::Share, src/part/web.rs): `{web}` is the web Phiogy's
+# root on the app's server and `{phiora}` Phiora's (data/app.tsv),
+# `{id}` the thing's own.
+web.person	{web}person/{id}
+web.file	{phiora}{id}
 # Why a file was not sent, where Phiora did not say: {name} is its name.
 say.guest	Sign in to share pictures, videos and files with the room.
 say.nowhere	The room cannot be reached just now, so {name} was not sent.

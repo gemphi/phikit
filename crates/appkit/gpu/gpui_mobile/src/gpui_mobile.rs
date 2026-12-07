@@ -36,6 +36,10 @@ pub mod permit;
 pub mod pick;
 #[cfg(target_os = "android")]
 pub mod said;
+#[cfg(target_os = "android")]
+pub mod share;
+#[cfg(target_os = "android")]
+pub mod snap;
 #[cfg(target_os = "ios")]
 pub mod ios;
 

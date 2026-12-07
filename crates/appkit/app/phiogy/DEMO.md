@@ -69,11 +69,33 @@ ring and who is in the call, and is mute.
 | mute somebody here, volume | works (FLOW 70) | the menu works; no sound to change | n/a |
 | End | works, the line tells the room | works | works |
 
+## The phone's own flows (7 December 2026)
+
+What Snapchat's phone has that the user asked for, and what each asks
+the person for, and when (`FLOW.md` steps 78 to 81):
+
+| flow | what the phone asks | when |
+|---|---|---|
+| a picture for the room, with the camera control beside the one for files | the camera: first the app's own screen "Take pictures in phiogy" (Allow, Not now), then the system's dialog, once | the first press on the camera control; granted, never again |
+| a call (Call, Call with the camera) | the microphone and the camera: first the app's own screen "Talk in calls", then the system's one dialog for both | the first call; it goes on without them while the dialog is up, the next call has them |
+| the work drawer | the photos and videos: first the app's own screen "See your photos in phiogy", then the system's dialog (Android 13 and later: pictures and videos; before: the storage) | the first time the drawer opens |
+| Change picture on Edit profile | nothing of its own: Take a picture asks as the camera control does, Pick one from your files opens the system's picker, which needs no leave | - |
+| Share on a picture, a file, a profile | nothing: the phone's own sheet opens with the thing's address | - |
+
+Not now on any screen goes back; the next press shows the screen again.
+Allow once, and the screen is not shown again while the app runs; what
+the person then says in the system's dialog holds from the next time
+(Android remembers it). The picture of the account goes to Phiora at
+`POST /me/picture`, which Phiora does not answer yet (TODO.md): the
+picture is the person's in the app at once, and the screen says what
+Phiora said. Not tried on the phone: the user installs the package.
+
 ## What needs the user, in one place
 
 - Sign in on the desk and on the phone.
 - Build and install the phone package (`-Install`), and unlock the phone.
-- Allow the microphone and the camera when the phone asks.
+- Allow the microphone and the camera when the phone asks, after the
+  app's own screen said why (Allow there first).
 - Decide whether to download the Android WebRTC (`build.ps1 -Rtc`),
   and try it before the demo; it has not been tried.
 - Keep both on one Wi-Fi unless the server's relay is confirmed.

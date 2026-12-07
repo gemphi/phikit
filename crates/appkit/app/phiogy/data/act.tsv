@@ -28,6 +28,7 @@ back	chevron-left	person.back
 wide	maximize	person.wide
 wide.on	panel-right	person.narrow
 message	message-circle	person.message
+share	share-2	person.share
 follow	star	person.follow
 follow.on	star	person.following
 # Among friends, at the end of a person's line: part from them, or
@@ -43,8 +44,11 @@ cancel	x	friend.cancel
 out	x	shop.remove
 # At the head of the account: put it away.
 shut	x	account.close
-# At the stream's foot, before sending: post a picture from this disk.
+# At the stream's foot, before sending: post a picture from this disk;
+# and take one with the camera, which answers as a picture posted does
+# (part/permit.rs).
 post	image-plus	room.post
+snap	camera	room.snap
 # On a person: mute them, and unmute.
 quiet	bell-off	person.mute
 quiet.on	bell-off	person.unmute

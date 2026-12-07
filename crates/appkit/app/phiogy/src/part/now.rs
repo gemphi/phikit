@@ -13,6 +13,9 @@ pub struct Shot {
     pub by: String,
     pub when: String,
     pub file: Option<std::path::PathBuf>,
+    /// Where it is on the web, as Phiora's path, for sharing it out;
+    /// empty for one that is only on this disk.
+    pub web: String,
 }
 
 /// What is so of the open room just now. Another room begins without

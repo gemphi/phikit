@@ -44,6 +44,7 @@ pub const BANNER: &str = "person.banner";
 pub const BACK: &str = "back";
 pub const WIDE: &str = "wide";
 pub const MESSAGE: &str = "message";
+pub const SHARE: &str = "share";
 pub const FOLLOW: &str = "follow";
 pub const QUIET: &str = "quiet";
 /// The pages of the trail a person and a host are, as `data/modal.tsv`
@@ -61,6 +62,8 @@ enum Act {
     Wide,
     Big,
     Message(String),
+    /// Share their page out, by its address on the web.
+    Share,
     Bond,
     Follow,
     Mute,
@@ -142,10 +145,10 @@ impl Person {
         banner.or_else(|| face.and_then(|cell| paint.tone(&cell.sheet, PFit::Cell { column: cell.column, index: cell.index })))
     }
 
-    /// What can be done with somebody, in order: write to them; the one
-    /// step their standing as a friend allows (ask, take the request back,
-    /// accept, part - lit while they are friends or were asked); follow
-    /// them; mute them. Each a control of `data/act.tsv` as a pill (icon,
+    /// What can be done with somebody, in order: write to them; share
+    /// them; the one step their standing as a friend allows (ask, take
+    /// the request back, accept, part - lit while they are friends or
+    /// were asked); follow them; mute them. Each a control of `data/act.tsv` as a pill (icon,
     /// word, whether it is on) and what a press on it does. Nothing for
     /// the person themself. The profile and its floating card draw these.
     fn deeds<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
@@ -154,6 +157,7 @@ impl Person {
         let stand = self.desk.bond(&one.id);
         let all = [
             (MESSAGE, Act::Message(self.desk.direct_room(&one.id)), false),
+            (SHARE, Act::Share, false),
             (bond::step(&stand), Act::Bond, matches!(stand.as_str(), bond::WITH | bond::SENT)),
             (FOLLOW, Act::Follow, self.desk.follows(&one.id)),
             (QUIET, Act::Mute, self.desk.muted(&one.id)),
@@ -316,6 +320,7 @@ impl PView for Person {
                     Act::Wide => self.desk.now.wide.set(!self.desk.now.wide.get()),
                     Act::Big => self.big.set(!self.big.get()),
                     Act::Message(room) => _ = self.desk.show(&room),
+                    Act::Share => self.desk.share_out(super::web::PERSON, &who),
                     Act::Bond => self.desk.befriend(&who),
                     Act::Follow => self.desk.follow(&who),
                     Act::Mute => self.desk.mute(&who),

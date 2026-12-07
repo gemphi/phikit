@@ -92,10 +92,7 @@ impl Steps {
     fn start(&self) {
         let desk = &self.desk;
         desk.shelf.set(SAID, "");
-        match appkit::screen::phone::may_read() {
-            true => {}
-            false => appkit::screen::phone::ask_read(),
-        }
+        self.desk.photos();
         self.asked.set(true);
         desk.work.join(&desk.kept);
         // Nothing could even be asked (nobody signed in, nowhere to ask): said at once.
@@ -159,10 +156,10 @@ impl Working {
 impl PDraw for Working {
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
         // A phone not yet let read the person's files asks as the drawer first comes up: the
-        // system's own page ("all files access"), which keeps the answer. A desk needs no leave,
-        // and asks nothing.
-        if !self.greeted.replace(true) && !appkit::screen::phone::may_read() {
-            appkit::screen::phone::ask_read();
+        // app's own screen that says why, then the system's dialog (part/permit.rs). A desk
+        // needs no leave, and asks nothing.
+        if !self.greeted.replace(true) {
+            self.desk.photos();
         }
         self.form.draw(paint, origin);
         // While the joining is on its way, the spinner turns over the drawer.

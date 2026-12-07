@@ -131,10 +131,15 @@ impl Desk {
         }
     }
 
-    /// Begin a call in the open room, with the camera or without.
+    /// Begin a call in the open room, with the camera or without; on a
+    /// phone, once the screen that says why the microphone is asked for
+    /// was answered (part/permit.rs).
     pub fn dial(&self, video: bool) {
-        self.join();
-        self.camera(video);
+        let desk = self.clone();
+        if self.permit.want(&self.wish, super::permit::MICROPHONE, move || desk.dial(video)) {
+            self.join();
+            self.camera(video);
+        }
     }
 
     /// Join the open room's call, leaving any other. On a phone the
@@ -143,8 +148,12 @@ impl Desk {
     /// after has it. Where the line is not open or refuses, the reason
     /// is kept for the room to say.
     pub fn join(&self) {
+        let desk = self.clone();
+        if !self.permit.want(&self.wish, super::permit::MICROPHONE, move || desk.join()) {
+            return;
+        }
         self.leave();
-        self.permit();
+        self.permit_call();
         let (Ok(at), Some(name)) = (self.line.as_ref(), peer::name()) else { return };
         let key = self.key(&self.room());
         match Call::start(at, &key, &name, (self.engine)()) {
@@ -160,9 +169,10 @@ impl Desk {
     /// Ask the phone for leave to use what a call needs, the microphone
     /// and the camera, by Android's names of them (`data/app.tsv`,
     /// `phone.permit`), both at once so that a camera turned on in the
-    /// call needs no second dialog. A desk needs no leave here: its
-    /// system asks by itself when a device is opened.
-    fn permit(&self) {
+    /// call needs no second dialog, after the screen of our own that says
+    /// why (`join`). A desk needs no leave here: its system asks by
+    /// itself when a device is opened.
+    fn permit_call(&self) {
         let own = PTable::read(data::APP);
         let names: Vec<&str> = own.get("phone.permit").split_whitespace().collect();
         appkit::screen::phone::permit(&names);

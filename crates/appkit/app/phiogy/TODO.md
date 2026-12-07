@@ -41,12 +41,46 @@ window and a web page meet in the lobby. Left for the window:
   this disk goes to the room through Phiora (`kept/media.rs`), and what
   the room's people shared is read back and drawn. Several files chosen
   together each go, in a message of their own (appkit `screen/errand.rs`
-  asks for many). Still open: a phone has no way to choose a file yet;
-  a video's poster when Phiogy sends one
+  asks for many); a phone chooses files with its own picker, and takes a
+  picture with its camera (`android/java/Snap.java`, 7 December 2026).
+  Still open: a video's poster when Phiogy sends one
   (the web makes one, the window sends none, so its own videos stand
   under the play mark on the surface's light); playing a video inside
   the window (it opens in the system's own program); a file read for a
   picture that failed once is not asked for again until Phiogy opens.
+
+## The phone's own flows (7 December 2026)
+
+Done: the screens before each system permission dialog, the camera in
+the composer and for the account's picture, and sharing out through the
+phone's sheet (FLOW.md 78 to 81). Left:
+
+- [ ] **The account's picture on Phiora.** The window sends it to
+  `POST /me/picture` (`kept/face.rs`, `data/keep.tsv` `ask.picture`):
+  the picture's bytes as the body, `Content-Type` its type (`image/jpeg`,
+  `image/png`, `image/webp`), under the person's session cookie, as a file
+  goes to a room (`POST /room/<app>/<room>/media/<name>`). Phiora is to
+  keep it as it keeps a room's media and answer `200` with
+  `{ "picture": "<its address>" }`, and `GET /me` is then to carry
+  `picture` with that address. Phiora (puikit `app/phiora-server`) has
+  no such route yet: the picture is the person's in the window at once
+  (kept by its key, `choice` `portrait`), and the screen says what
+  Phiora answered. Once `GET /me` carries `picture`, the window should
+  read it where it has no local copy (another device) - `asset.tsv` reads
+  a picture by its app and key, not by an address, so that is a row to
+  add there.
+- [ ] **A person's page on the web.** A profile is shared by
+  `https://phiegg.com/phiogy/person/<id>` (`data/share.tsv` `web.person`);
+  the web Phiogy (puikit `app/phiogy`) shows a person in a popup of the
+  room, not at a place of its own yet, so the address needs that page.
+- [ ] **The composer's camera control.** `data/act.tsv` has the row
+  (`snap`, the camera icon, "Take a picture"); the stream's foot draws
+  `post` and `send` alone (`stream/lay.rs`, another session's files on 7
+  December): once it draws every row of the table at its foot, a press
+  tells the room the word `snap`, which the room takes (`room.rs`).
+- [ ] **iOS**: the camera (`UIImagePickerController`), the sheet
+  (`UIActivityViewController`) and the leave (`AVCaptureDevice`) are not
+  written; `screen/phone.rs` answers as a desk does there.
 
 ## Not in this round
 

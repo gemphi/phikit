@@ -79,6 +79,13 @@ pub trait PGuide {
         false
     }
 
+    /// A word told to the window that is the path's to do (what the
+    /// system answered to a question a screen asked: `portrait <path>`).
+    /// `true` when the app took it.
+    fn tell(&self, _word: &str) -> bool {
+        false
+    }
+
     /// What is said under a screen's fields: why not, or that something
     /// is on its way. Nothing while there is nothing to say.
     fn said(&self, _screen: &str) -> Option<String> {

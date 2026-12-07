@@ -1,0 +1,10 @@
+# What the phone must let phiogy do, by Android's names of its
+# permissions (android/AndroidManifest.xml names each too; appkit
+# screen::phone asks), and the screen of the path that says why in
+# plain words before the system's own dialog asks (data/screen.tsv,
+# src/part/permit.rs). Each row: what the app calls it, its screen, and
+# the permissions; `@33` after one means only Androids from 13 know
+# it, `@..32` only those before.
+camera	allow-camera	android.permission.CAMERA
+microphone	allow-microphone	android.permission.RECORD_AUDIO
+photos	allow-photos	android.permission.READ_MEDIA_IMAGES@33 android.permission.READ_MEDIA_VIDEO@33 android.permission.READ_EXTERNAL_STORAGE@..32

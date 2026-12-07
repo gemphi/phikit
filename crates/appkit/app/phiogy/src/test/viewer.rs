@@ -139,9 +139,10 @@ fn step_19_share_save_and_open_ask_the_system_for_the_picture_s_own_file() {
     assert!(Path::new(&file).is_file() && !file.contains(".."), "{file}");
     let said = app.desk().text.get("view.shared").to_string();
     assert!(!shown(&stage, &look).contains(&said));
-    // Share copies where it is, and says so by the tool.
+    // Share hands it to the system's sharing (a desk copies it), and
+    // says so by the tool: by its file, since it is on no web.
     assert!(tool(&mut stage, &look, "share-2"));
-    assert_eq!(stage.errand(), [PDeed::Copy(file.clone())]);
+    assert_eq!(stage.errand(), [PDeed::Share(file.clone())]);
     assert!(shown(&stage, &look).contains(&said));
     // Save asks where a copy is to be kept; open opens it.
     assert!(tool(&mut stage, &look, "download"));

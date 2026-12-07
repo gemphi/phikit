@@ -181,14 +181,16 @@ first `--host` run makes Windows Firewall ask about `phiogy.exe`. Before handing
 the phone lets Phiogy do is named in `android/AndroidManifest.xml`; the
 phone grants the plain ones at install and asks the person for the rest
 in its own dialog, when Phiogy first wants each
-(`gpui_mobile/src/permit.rs`). Every permission the phone asks for, and
-why:
+(`gpui_mobile/src/permit.rs`), after a screen of Phiogy's own said why
+in plain words, with Allow and Not now (`src/part/permit.rs`,
+`data/permit.tsv`, FLOW.md step 78). Every permission the phone asks
+for, and why:
 
 | permission | asked | why |
 |---|---|---|
 | `INTERNET` | at install, by the system | phiegg.com: Phiora, the line the calls are on, the site's files and pictures |
 | `RECORD_AUDIO` | when a call is begun or joined (`src/part/join.rs`, `data/app.tsv` `phone.permit`) | the microphone, so the others hear you; closed while muted |
-| `CAMERA` | in the same dialog as the microphone | the camera, when it is turned on in the call; one dialog, not a second one mid-call |
+| `CAMERA` | in the same dialog as the microphone; alone, from `android/java/Snap.java`, when a picture is taken in the app before any call | the camera, when it is turned on in the call, and for a picture taken for a room or the account; one dialog, not a second one mid-call |
 | `MODIFY_AUDIO_SETTINGS` | at install, by the system | the sound's route and mode in a call: speaker, earpiece, a headset |
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (Android 13 and later), `READ_EXTERNAL_STORAGE` (to Android 12) | when the work drawer first opens | the person's own photos and videos, as a photo app reads them |
 | `WRITE_EXTERNAL_STORAGE` (to Android 10) | at the first copy kept | a copy saved into the phone's `Download` folder; Android 11 and later need nothing |

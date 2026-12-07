@@ -15,9 +15,16 @@
 //! * `Choose` asks the person for files, in the system's own dialog,
 //!   which takes as many as they pick, and tells the app its word with
 //!   a file's path after it, once for each file, in the order given.
+//! * `Snap` asks the person for a picture taken now with the system's
+//!   camera (a phone's, `phone::snap`), and tells the app its word with
+//!   the picture's path after it. A system with no camera to open asks
+//!   for a file instead, as `Choose` does: the app hears the same word.
+//! * `Share` hands a text to the system's own way of sharing: a phone's
+//!   sheet (`phone::share`); a desk, which has none, copies it instead.
 
 use std::path::{Path, PathBuf};
 
+use futures::channel::oneshot;
 use gpui::{ClipboardItem, Context, PathPromptOptions};
 
 use super::{PScreen, warn};
@@ -42,6 +49,12 @@ pub fn chosen(word: &str, path: &[PathBuf]) -> Vec<String> {
 pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
     match deed {
         PDeed::Copy(text) => cx.write_to_clipboard(ClipboardItem::new_string(text)),
+        // A desk shares by copying.
+        PDeed::Share(text) => {
+            if !super::phone::share(&text) {
+                cx.write_to_clipboard(ClipboardItem::new_string(text));
+            }
+        }
         PDeed::Paste => {
             let typed = super::key::line(&cx.read_from_clipboard().and_then(|item| item.text()).unwrap_or_default());
             let pasted = cx.spawn(async move |screen, cx| {
@@ -73,21 +86,31 @@ pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
             };
             cx.background_executor().spawn(kept).detach();
         }
-        PDeed::Choose(word) => {
-            let asked = cx.prompt_for_paths(PathPromptOptions { files: true, directories: false, multiple: true, prompt: None });
-            let told = cx.spawn(async move |screen, cx| {
-                // A dialog that was closed tells nothing.
-                let Ok(Ok(Some(path))) = asked.await else { return };
-                let word = chosen(&word, &path);
-                _ = cx.alive().then(|| {
-                    screen.update(cx, |screen, cx| {
-                        word.iter().for_each(|word| _ = screen.stage.tell(word));
-                        cx.notify();
-                    })
-                });
-            });
-            told.detach();
-        }
+        PDeed::Choose(word) => ask(cx, word, None),
+        // The camera where the system has one to open; else the dialog.
+        PDeed::Snap(word) => ask(cx, word, super::phone::snap()),
         _ => {}
     }
+}
+
+/// What the system answers to a question asked of it: the files it was
+/// given (`asked`), or the system's dialog for files where none was.
+type Asked = oneshot::Receiver<gpui::Result<Option<Vec<PathBuf>>>>;
+
+/// Ask the person for files, and tell the app the word with each file's
+/// path after it, in the order given.
+fn ask(cx: &mut Context<PScreen>, word: String, asked: Option<Asked>) {
+    let asked = asked.unwrap_or_else(|| cx.prompt_for_paths(PathPromptOptions { files: true, directories: false, multiple: true, prompt: None }));
+    let told = cx.spawn(async move |screen, cx| {
+        // A dialog that was closed tells nothing.
+        let Ok(Ok(Some(path))) = asked.await else { return };
+        let word = chosen(&word, &path);
+        _ = cx.alive().then(|| {
+            screen.update(cx, |screen, cx| {
+                word.iter().for_each(|word| _ = screen.stage.tell(word));
+                cx.notify();
+            })
+        });
+    });
+    told.detach();
 }

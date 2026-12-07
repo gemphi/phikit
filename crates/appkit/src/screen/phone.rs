@@ -14,6 +14,8 @@
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
+use futures::channel::oneshot;
+
 /// The activity an Android app is started with.
 #[cfg(target_os = "android")]
 pub use gpui_platform::gpui_mobile::android::AndroidApp;
@@ -118,6 +120,56 @@ pub fn permit(names: &[&str]) -> bool {
     {
         let _ = names;
         true
+    }
+}
+
+/// Whether the phone lets the app use what these name already, asking
+/// nothing (`permit` asks). A desk and iOS: yes.
+pub fn allowed(names: &[&str]) -> bool {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().is_none_or(|app| names.iter().all(|name| gpui_platform::gpui_mobile::permit::granted(&app, name)));
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = names;
+        true
+    }
+}
+
+/// Which Android the phone runs, as its SDK number (33 is Android 13),
+/// for a permission that only some Androids know; nothing anywhere else.
+pub fn sdk() -> u32 {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().map_or(0, |app| app.config().sdk_version().max(0) as u32);
+    #[cfg(not(target_os = "android"))]
+    0
+}
+
+/// Ask the person for a picture taken now with the phone's own camera
+/// (Android: `gpui_mobile/src/snap.rs`), answered as gpui's dialog for
+/// files answers: the path of the picture's copy in the app's folder,
+/// none where they took none. Nothing where there is no camera to open
+/// (a desk, iOS as yet): what asked opens the dialog for files instead.
+pub fn snap() -> Option<oneshot::Receiver<gpui::Result<Option<Vec<PathBuf>>>>> {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().map(|app| {
+        let (answer, asked) = oneshot::channel();
+        gpui_platform::gpui_mobile::android::snap(&app, answer);
+        asked
+    });
+    #[cfg(not(target_os = "android"))]
+    None
+}
+
+/// Hand a text to the phone's own sheet for sharing (Android:
+/// `ACTION_SEND`, `gpui_mobile/src/share.rs`). `false` where there is
+/// none (a desk, iOS as yet): what asked copies it instead.
+pub fn share(text: &str) -> bool {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().is_some_and(|app| gpui_platform::gpui_mobile::share::send(&app, text));
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = text;
+        false
     }
 }
 

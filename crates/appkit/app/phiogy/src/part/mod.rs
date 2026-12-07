@@ -20,6 +20,7 @@ mod join;
 pub mod list;
 mod now;
 pub mod page;
+pub mod permit;
 mod person;
 mod present;
 pub mod record;
@@ -46,6 +47,7 @@ pub mod work;
 pub mod crash;
 mod viewer;
 pub mod voice;
+pub mod web;
 
 pub use account::{Account, who};
 #[cfg(not(target_family = "wasm"))]
@@ -146,6 +148,8 @@ pub struct Desk {
     pub view: Rc<Cell<Option<usize>>>,
     /// The person's own documents: what they wrote, marked and pinned.
     pub kept: Rc<Kept>,
+    /// What the phone must let the app do, and the screens that say why.
+    pub permit: Rc<permit::Permit>,
     /// What is so of the open room just now, which nothing keeps.
     pub now: Rc<Now>,
     /// The pages that are no room.
@@ -251,7 +255,9 @@ impl Desk {
     /// The pictures posted with one message.
     fn posted(&self, one: &Message) -> Vec<Shot> {
         let when = format!("{} {} {}", one.day, self.text.get("between"), one.at);
-        one.image.iter().map(|key| Shot { key: key.clone(), who: one.who.clone(), by: one.by.clone(), when: when.clone(), file: None }).collect()
+        // A picture shared through the room is on the web where Phiora keeps it.
+        let web = |key: &str| one.media.iter().find(|carried| carried.shown == key).map(|carried| appkit::service::PRoom::default().file(&self.store(), &carried.id, false)).unwrap_or_default();
+        one.image.iter().map(|key| Shot { key: key.clone(), who: one.who.clone(), by: one.by.clone(), when: when.clone(), file: None, web: web(key) }).collect()
     }
 
     /// The pictures posted in the open room, in order.
@@ -264,7 +270,7 @@ impl Desk {
     pub fn shot_of(&self, id: &str) -> Vec<Shot> {
         let said = self.site.venue.iter().flat_map(|venue| &venue.plate).flat_map(|plate| &plate.message).filter(|one| one.who == id);
         let own = self.site.member(id).map(|one| one.picture.clone()).unwrap_or_default();
-        let kept = own.into_iter().map(|key| Shot { key, who: id.to_string(), by: self.site.member(id).map(|one| one.name.clone()).unwrap_or_default(), when: String::new(), file: None });
+        let kept = own.into_iter().map(|key| Shot { key, who: id.to_string(), by: self.site.member(id).map(|one| one.name.clone()).unwrap_or_default(), ..Shot::default() });
         said.flat_map(|one| self.posted(one)).chain(kept).collect()
     }
 

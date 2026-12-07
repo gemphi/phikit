@@ -194,7 +194,7 @@ view.next	Next
 view.zoom	Zoom in
 view.fit	Fit to the window
 view.share	Share
-view.shared	Path copied
+view.shared	Shared
 view.save	Save a copy
 view.open	Open in the system's viewer
 view.strip	Pictures
@@ -346,6 +346,7 @@ person.back	Back to who is here
 person.wide	Expand
 person.narrow	Beside the room
 person.message	Message
+person.share	Share
 person.follow	Follow
 person.following	Following
 person.mute	Mute
@@ -403,6 +404,7 @@ room.pin	Pin
 room.unpin	Unpin
 room.send	Send
 room.post	Share a picture, a video or a file
+room.snap	Take a picture
 room.unanswer	Answer nobody
 room.find	Search this room
 room.pins	Pinned messages

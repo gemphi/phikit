@@ -57,6 +57,16 @@ pub enum PDeed {
     /// is told this word with a space and the file's path after it;
     /// nothing, when they choose none.
     Choose(String),
+    /// Ask the person for a picture taken now, with the system's own
+    /// camera. The app is told this word with the picture's path after
+    /// it; nothing, when they take none. A system with no camera to
+    /// open (a desk) asks for a file instead, as `Choose` does.
+    Snap(String),
+    /// Hand that text (a thing's address on the web) to the system's own
+    /// way of sharing: on a phone its sheet of apps to share with; at a
+    /// desk, which has none, it is copied where the system keeps what
+    /// was copied.
+    Share(String),
     /// Put a page on the trail, over what is shown (`trail.rs`): a
     /// person, a host, a message opened from where it was pressed.
     Go(PStep),
@@ -123,7 +133,7 @@ impl PWindow {
                 (self.pick, self.fold, self.drawer) = (row.clone(), false, true);
                 true
             }
-            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) | PDeed::Snap(_) | PDeed::Share(_) => false,
             PDeed::Hold(from, to) => {
                 let area = self.space.get_mut(self.active).into_iter().flat_map(|space| &mut space.zone).flat_map(|zone| &mut zone.area);
                 let mut held = 0;
@@ -177,7 +187,7 @@ impl PWindow {
             PDeed::Pick(row) => self.pick == *row,
             PDeed::Go(step) => self.trail.top() == Some(step),
             PDeed::Crumbs => self.trail.crumbs(),
-            PDeed::Back | PDeed::Jump(_) | PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Back | PDeed::Jump(_) | PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) | PDeed::Snap(_) | PDeed::Share(_) => false,
         }
     }
 }
