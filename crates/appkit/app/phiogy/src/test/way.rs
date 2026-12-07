@@ -2,7 +2,6 @@
 //! hosts, its people and the person's conversations stand where the
 //! table has stand-ins, and a press opens the thing itself.
 
-use appkit::pui::PApp;
 use appkit::pui::core::PMode;
 use appkit::pui::window::{PDeed, PStage};
 
@@ -15,6 +14,32 @@ fn go(stage: &mut PStage, screen: &str) {
     stage.lay(HAND, PMode::of_width(HAND.width));
     stage.tick();
     stage.lay(HAND, PMode::of_width(HAND.width));
+}
+
+/// The way in - welcome, sign in, the code and the name - draws the
+/// design, at a phone's width: each screen of the path shows its own
+/// heading, words and buttons as the welcome/sign-in mock has them.
+/// Proves the flow is on the one base and renders what was designed,
+/// with no GPU window to look at.
+#[test]
+fn the_way_in_screens_draw_the_design() {
+    let (_app, mut stage, look) = staged(HAND);
+    // The words a screen drew, joined: a line wrapped to the phone's
+    // width (the welcome tagline is two lines at 390) still reads whole.
+    let has = |stage: &PStage, want: &[&str]| {
+        let text = shown(stage, &look).join(" ");
+        for one in want {
+            assert!(text.contains(one), "{one:?} is not drawn; the screen drew {text:?}");
+        }
+    };
+    go(&mut stage, "welcome");
+    has(&stage, &["Talk, call and meet in every world you belong to.", "Join phiogy", "I have an account"]);
+    go(&mut stage, "signin");
+    has(&stage, &["Let's go", "Username", "Email", "Handle", "Send me a code"]);
+    go(&mut stage, "code");
+    has(&stage, &["Access Code", "Six digits are on their way to your email.", "Send it again", "Continue"]);
+    go(&mut stage, "name");
+    has(&stage, &["Your Name"]);
 }
 
 #[test]
