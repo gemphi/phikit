@@ -199,9 +199,10 @@ The system routes a headset's sound by itself; the permission would
 only let the call name a Bluetooth headset among the microphones
 (Android 12 and later). No permission is asked for sharing a screen,
 since a phone shares none: the library's capturer is a desk's
-(`rtc/scene.rs`). A package built without `rtc` joins a call and
-carries no sound or picture; `build.ps1 -Rtc` builds the real library
-in. The library's build fetches the prebuilt WebRTC for Android
+(`rtc/scene.rs`). A person's package always carries the real library:
+`build.ps1` builds it in unless told `-NoRtc`, which only the
+emulator's build has reason to say (a package without it joins a call
+and carries nothing). The library's build fetches the prebuilt WebRTC for Android
 (`webrtc-android-arm64-release`, the same release as Windows') from
 GitHub into the build folder unless `LK_CUSTOM_WEBRTC` names a copy,
 and compiles Oboe with the NDK's compiler. With it `cpal` gives the

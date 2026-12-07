@@ -232,8 +232,9 @@ kept in `src/peer/rtc/link.rs`:
   a machine that has one: that its picture reaches a page at the
   camera's size, that its light goes out when turned off
 - [x] a call on the phone that carries sound and its camera:
-  `android/build.ps1 -Rtc` builds the real library in (its build
-  fetches the prebuilt WebRTC for Android once), `cpal` gives the
+  `android/build.ps1` builds the real library in by default (its build
+  fetches the prebuilt WebRTC for Android once; `-NoRtc` leaves it
+  out, for the emulator), `cpal` gives the
   microphone and the sound out through Oboe, and the camera is
   Android's own camera2 (`rtc/lens.rs`, `rtc/camera2.rs`). Built and
   type-checked for aarch64 (7 December 2026); a call with sound heard

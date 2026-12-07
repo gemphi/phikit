@@ -4,18 +4,19 @@
 #            (the emulator on a PC, android\emulator.ps1).
 #   -Check   only type-checks the library for Android, then stops.
 #   -Install puts the package on the phone adb sees (USB debugging on).
-#   -Rtc     builds the real WebRTC in (the `rtc` feature), so a call on
-#            the phone carries sound; without it a call joins and carries
-#            nothing. The library's build fetches the prebuilt WebRTC for
-#            Android from GitHub (zed-industries/livekit-rust-sdks,
-#            webrtc-android-arm64-release) unless LK_CUSTOM_WEBRTC names
-#            a copy, and needs the NDK (ANDROID_NDK_HOME, set here).
-#            Downloading it is the user's decision; not tried yet (DEMO.md).
+#   -NoRtc   leaves the real WebRTC out (the `rtc` feature): a call then
+#            joins and carries nothing. A person's package always has it:
+#            the library's build fetches the prebuilt WebRTC for Android
+#            from GitHub once (zed-industries/livekit-rust-sdks,
+#            webrtc-android-arm64-release, into target\mobile) unless
+#            LK_CUSTOM_WEBRTC names a copy, and needs the NDK
+#            (ANDROID_NDK_HOME, set here). Only the emulator's x86_64
+#            build has reason to leave it out.
 # What it uses, all under the person's folder (README "On a phone"):
 #   Android\android-ndk-r27c, Android\sdk (build-tools 34.0.0,
 #   platforms android-34, platform-tools), .jdks\jdk-17*.
 # The package lands at target\mobile\phiogy.apk (x86_64: phiogy-x86_64.apk).
-param([ValidateSet('arm64-v8a', 'x86_64')][string]$Abi = 'arm64-v8a', [switch]$Check, [switch]$Install, [switch]$Rtc)
+param([ValidateSet('arm64-v8a', 'x86_64')][string]$Abi = 'arm64-v8a', [switch]$Check, [switch]$Install, [switch]$NoRtc)
 # The tools say what they do on stderr; each one's exit code is checked.
 $ErrorActionPreference = 'Continue'
 $crate = $PSScriptRoot | Split-Path
@@ -43,10 +44,15 @@ Set-Item "env:CARGO_TARGET_$($under.ToUpper())_LINKER" $clang
 # The library, optimised (the `quick` profile), at normal priority: a cargo below normal that holds the package cache's lock starves under any other work and holds every other cargo (7 December 2026).
 $verb = if ($Check) { 'check' } else { 'build' }
 $argument = @($verb, '-p', 'phiogy', '--lib', '--target', $target, '--profile', 'quick', '--target-dir', $out, '-j', '4', '--message-format', 'short')
-if ($Rtc) {
+if (-not $NoRtc) {
   $argument += @('--features', 'rtc')
   $env:ANDROID_NDK_HOME = "$home_\Android\android-ndk-r27c"
 }
+# clang and link.exe write temporary files where TMP says: a folder of
+# this build's own, made here, so a cleaned temp folder never stops a link.
+$env:TMP = "$env:LOCALAPPDATA\Temp\phiogy-build"
+New-Item -ItemType Directory -Force $env:TMP | Out-Null
+$env:TEMP = $env:TMP
 $process = Start-Process cargo -ArgumentList $argument -WorkingDirectory $root -NoNewWindow -PassThru -RedirectStandardOutput "$out\android-$Abi.out" -RedirectStandardError "$out\android-$Abi.err"
 # Read now, or PowerShell 5.1 forgets the exit code.
 $null = $process.Handle

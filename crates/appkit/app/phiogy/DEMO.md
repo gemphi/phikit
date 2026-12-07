@@ -14,14 +14,13 @@ Android part says what the phone asks the person for.
   call between this window and a Chrome page was measured both ways
   (RUN.md section 2). Without `-Rtc` the window joins and carries
   nothing.
-- **The phone package carries sound and its camera** when built with
-  `android/build.ps1 -Rtc` (7 December 2026): the real library on the
-  phone, the microphone and the sound out through `cpal` and Oboe, and
-  the camera through Android's own camera2 (`src/peer/rtc/lens.rs`, the
-  front one unless another is chosen, turned as the sensor stands). A
-  phone shares no screen: the library's capturer is a desk's, and the
-  call says so. Built without `-Rtc` the phone joins and carries
-  nothing, as before.
+- **The phone package carries sound and its camera** (7 December
+  2026): `android/build.ps1` builds the real library in by default, the
+  microphone and the sound out through `cpal` and Oboe, and the camera
+  through Android's own camera2 (`src/peer/rtc/lens.rs`, the front one
+  unless another is chosen, turned as the sensor stands). Nobody passes
+  a switch for it; `-NoRtc` is for the emulator alone. A phone shares
+  no screen: the library's capturer is a desk's, and the call says so.
 - **A call is recorded** from its buttons, on the desk and the phone
   alike (`src/peer/rtc/tape.rs`): what you say and what you hear as two
   sound files, and a picture of every tile each second, in a folder of
@@ -34,8 +33,8 @@ Android part says what the phone asks the person for.
   seen live 25 November 2026). It is the fallback if the phone package
   fails on the day.
 
-So for the demo: the desk window with `-Rtc` and the phone package
-with `-Rtc`, both signed in, in one room.
+So for the demo: the desk window with `-Rtc` and the phone package,
+both signed in, in one room.
 
 ## Before the demo (the user)
 
@@ -62,15 +61,16 @@ with `-Rtc`, both signed in, in one room.
 |---|---|---|---|
 | sign in | works, Phiora's code sign-in | the same screens; not tried on a phone | works |
 | open a room | works (FLOW 2, 61) | works: the room alone with the bar under it, seen on the emulator and on the phone | works |
-| Call, or Call with the camera | works: the window is in the room's call on phiegg.com's line, the room lists it | the buttons are there and join the line; nothing is carried | works |
+| Call, or Call with the camera | works: the window is in the room's call on phiegg.com's line, the room lists it | the buttons are there and join the line with the real library; the first call asks for the microphone and the camera | works |
 | the other end hears the ring | "X is calling" and Join by the room's name (FLOW 39) | expected the same, the code is one; not seen on a phone | works |
-| Join | works | joins; the desk sees the phone's tile with its name, no camera, no level | works |
-| hear | hears a browser; hears nothing from the phone app | **broken**: plays nothing, sends nothing (no `rtc`) | works |
-| see | shows a browser's camera; this PC has no camera of its own, so its tile is the face | **broken**: no camera on Android at all | works, both cameras |
-| Mute, Unmute | works, closes the microphone | the button works; there is nothing to mute | works |
-| camera on, off | works where the PC has one; "The system gave no camera" where not | **broken** | works |
-| share a screen | works, desk only (FLOW 68, 71) | none: a phone shares no screen | watches a desk's screen |
-| mute somebody here, volume | works (FLOW 70) | the menu works; no sound to change | n/a |
+| Join | works | joins; the desk sees the phone's tile with its name and its level | works |
+| hear | hears a browser; hears the phone once it is built with the library | built: the microphone and the sound out through Oboe; **not yet heard by a person** | works |
+| see | shows a browser's camera; this PC has no camera of its own, so its tile is the face | built: the front camera through camera2, turned upright; **not yet seen** | works, both cameras |
+| Mute, Unmute | works, closes the microphone | the same code: closes the microphone; not yet tried | works |
+| camera on, off | works where the PC has one; "The system gave no camera" where not | built, not yet tried; refused leave reads "The system gave no camera" | works |
+| share a screen | works, desk only (FLOW 68, 71) | none: a phone shares no screen, and the call says so | watches a desk's screen |
+| mute somebody here, volume | works (FLOW 70) | the menu works on the mixer's lines | n/a |
+| record the call | Record and Stop recording among the buttons (FLOW 73); tested with the stand-in, a real recording not yet listened to | the same, into the app's own folder; not yet tried | none |
 | End | works, the line tells the room | works | works |
 
 ## What needs the user, in one place
@@ -78,14 +78,14 @@ with `-Rtc`, both signed in, in one room.
 - Sign in on the desk and on the phone.
 - Build and install the phone package (`-Install`), and unlock the phone.
 - Allow the microphone and the camera when the phone asks.
-- Decide whether to download the Android WebRTC (`build.ps1 -Rtc`),
-  and try it before the demo; it has not been tried.
+- Try one call before the demo: sound and the camera on the phone have
+  been built, not yet heard or seen by a person.
 - Keep both on one Wi-Fi unless the server's relay is confirmed.
 
 ## What was checked for this page
 
-- The code, 7 December 2026: `android/build.ps1 -Rtc` type-checks and
-  builds `phiogy` with the `rtc` feature for `aarch64-linux-android`,
+- The code, 7 December 2026: `android/build.ps1` type-checks and
+  builds `phiogy` with the `rtc` feature, its default, for `aarch64-linux-android`,
   the library's build having fetched `webrtc-android-arm64-release`
   once; `rtc/lens.rs` is the camera there, `rtc/scene.rs` and
   `rtc/gear.rs` say a phone shares no screen. The same code with `rtc`
