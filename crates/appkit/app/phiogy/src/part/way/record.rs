@@ -24,7 +24,7 @@ pub(super) const HOST: &str = "host";
 pub(super) const PERSON: &str = "person";
 /// A conversation's field for the room it is: a person's direct room,
 /// a group's own.
-const WITH: &str = "room";
+const AT: &str = "room";
 pub(super) const CHAT: &str = "chat";
 pub(super) const DIRECT: &str = "direct";
 /// The person's own files, and the screen that lists them.
@@ -89,8 +89,8 @@ impl Way {
     /// has; each with the room it is.
     fn chat(&self) -> Vec<PRecord> {
         let (site, text) = (&self.desk.site, &self.desk.text);
-        let person = self.talked().into_iter().filter_map(|id| site.member(&id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)).with(WITH, &self.desk.direct_room(&member.id)));
-        let group = self.desk.group().into_iter().map(|group| PRecord::new(CHAT, &group.name, &text.fill("way.group", "n", &group.member.len().to_string()), &group.id).with(INITIAL, &initial(&group.name)).with(WITH, &group.id));
+        let person = self.talked().into_iter().filter_map(|id| site.member(&id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)).with(AT, &self.desk.direct_room(&member.id)));
+        let group = self.desk.group().into_iter().map(|group| PRecord::new(CHAT, &group.name, &text.fill("way.group", "n", &group.member.len().to_string()), &group.id).with(INITIAL, &initial(&group.name)).with(AT, &group.id));
         person.chain(group).collect()
     }
 
@@ -161,7 +161,7 @@ impl Way {
         let found = self.own(kind).into_iter().flatten().find(|record| record.name == name);
         found.is_some_and(|record| match kind {
             HOST => self.desk.visit(&record.go),
-            CHAT => self.desk.show(record.field(WITH).unwrap_or_default()),
+            CHAT => self.desk.show(record.field(AT).unwrap_or_default()),
             _ => self.desk.show(&record.go),
         })
     }

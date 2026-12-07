@@ -1,8 +1,7 @@
 //! `--press Calls` presses where those words are drawn, as a person
 //! would: once the window is laid out, in the order they are given, the
-//! last place they are drawn (in the modal, where one is open); `--press
-//! icon:circle` presses the last icon of that name drawn (a check of the
-//! picker). Words that are not drawn are passed over. With it a picture of the
+//! last place they are drawn (in the modal, where one is open). Words
+//! that are not drawn are passed over. With it a picture of the
 //! documents shows a tab or a fold as it is when pressed; `--wheel`
 //! then turns over the place pressed last.
 
@@ -22,10 +21,8 @@ fn drawn(stage: &PStage) -> Vec<PMark> {
 pub(super) fn press(stage: &mut PStage, word: &[String]) -> Option<PPoint> {
     let mut last = None;
     for wanted in given(word, "--press") {
-        let icon = wanted.strip_prefix(appkit::pui::path::ICON);
-        let at = drawn(stage).into_iter().rev().find_map(|mark| match (mark, icon) {
-            (PMark::Text { at, text, .. }, None) if text == wanted => Some(at.plus(PPoint::new(2.0, 2.0))),
-            (PMark::Icon { name, rect, .. }, Some(icon)) if name == icon => Some(rect.center()),
+        let at = drawn(stage).into_iter().rev().find_map(|mark| match mark {
+            PMark::Text { at, text, .. } if text == wanted => Some(at.plus(PPoint::new(2.0, 2.0))),
             _ => None,
         });
         at.into_iter().for_each(|at| _ = stage.send(&PEvent::PointerDown(at)));

@@ -88,6 +88,13 @@ impl Person {
             Some(Act::Bond) => self.desk.befriend(&id),
             Some(Act::Follow) => self.desk.follow(&id),
             Some(Act::Mute) => self.desk.mute(&id),
+            // Their menu, a screen of the path: the card goes.
+            Some(Act::More) => {
+                use appkit::pui::state::PState;
+                *now.card.borrow_mut() = None;
+                self.desk.shelf.set(crate::part::way::more::WHO, &id);
+                self.desk.wish.borrow_mut().push(crate::part::Way::step(crate::part::way::more::MORE));
+            }
             Some(Act::Back | Act::Wide | Act::Host(..)) | None => {}
         }
         true

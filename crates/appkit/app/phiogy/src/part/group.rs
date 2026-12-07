@@ -58,7 +58,11 @@ impl Desk {
         let key = PTable::read(data::SITE);
         let name = name.trim();
         let mut member: Vec<String> = Vec::new();
-        people.iter().filter(|id| **id != self.site.me && !member.contains(id)).for_each(|id| member.push(id.clone()));
+        for id in people.iter().filter(|id| **id != self.site.me) {
+            if !member.contains(id) {
+                member.push(id.clone());
+            }
+        }
         if name.is_empty() || member.len() < 2 {
             return None;
         }

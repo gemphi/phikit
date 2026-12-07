@@ -4,7 +4,7 @@
 //! with them, parting from them.
 
 use appkit::pui::core::{PAsset, PEvent, PFit, PMark, PMode};
-use appkit::pui::window::PDeed;
+use appkit::pui::window::{PDeed, PStage};
 use appkit::theme::PTheme;
 use serde_json::json;
 
@@ -165,7 +165,8 @@ fn step_80_a_friend_s_more_menu_shares_their_profile_sends_it_begins_a_group_and
     // Remove friend parts from them and goes back to the profile; the
     // menu then offers to ask them.
     profile(&mut stage);
-    assert!(more(&mut stage, &look) && super::press(&mut stage, &look, &word("friend.remove")));
+    assert!(more(&mut stage, &look), "More after the group: {:?}", shown(&stage, &look));
+    assert!(super::press(&mut stage, &look, &word("friend.remove")), "Remove friend: {:?}", shown(&stage, &look));
     stage.tick();
     stage.lay(DESK, PMode::of_width(DESK.width));
     assert_eq!(desk.bond("lora"), crate::part::bond::NONE);

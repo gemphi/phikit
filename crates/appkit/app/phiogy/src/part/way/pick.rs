@@ -55,7 +55,11 @@ impl Way {
         let site = &self.desk.site;
         let found = self.pick.picked(FOUND).unwrap_or_default().trim().to_lowercase();
         let mut with = self.talked();
-        site.member.iter().filter(|member| member.id != site.me && !with.contains(&member.id)).for_each(|member| with.push(member.id.clone()));
+        for member in site.member.iter().filter(|member| member.id != site.me) {
+            if !with.contains(&member.id) {
+                with.push(member.id.clone());
+            }
+        }
         let fits = |member: &Member| found.is_empty() || member.name.to_lowercase().contains(&found) || member.handle.to_lowercase().contains(&found);
         let check = self.check.borrow();
         let mark = |member: &Member| match check.contains(&member.id) {

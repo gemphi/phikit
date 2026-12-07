@@ -105,7 +105,7 @@ fn step_78_the_new_chat_picker_opens_a_room_with_one_person_or_a_named_group_wit
     typed(&mut stage, "tav");
     stage.lay(HAND, PMode::of_width(HAND.width));
     let text = shown(&stage, &look);
-    assert!(text.contains(&"Tavi Reyes".to_string()) && !text.contains(&"Lora Vale".to_string()), "{text:?}");
+    assert!(text.contains(&"Tavi Reyes".to_string()) && !text.contains(&"Nina Valcourt".to_string()), "{text:?}");
     // Chat with nobody checked opens nothing, and says so.
     let before = desk.open.borrow().clone();
     assert!(press(&mut stage, &look, "Chat"));
@@ -176,3 +176,4 @@ fn step_79_a_new_call_opens_the_room_and_begins_the_call_there() {
     assert_eq!(desk.open.borrow().as_str(), "lora");
     super::peer::until("this window is in the call", || desk.calling().is_some_and(|seen| seen.joined));
 }
+

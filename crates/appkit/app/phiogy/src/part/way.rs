@@ -218,6 +218,11 @@ impl PGuide for Way {
                 self.send_checked();
                 false
             }
+            // The menu's one friendship step is done here, and goes back.
+            (more::MORE, more::MORE) => {
+                self.did(what);
+                false
+            }
             // So are a host and a conversation; one the site does not
             // have (a stand-in of the table's) keeps the table's screen.
             (_, record::HOST) => !self.opened(record::HOST, what),
@@ -250,9 +255,8 @@ impl PGuide for Way {
             }
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
-            // A check of the picker, and a deed of the more menu.
+            // A check of the picker.
             (screen, name) if Way::picker(screen) => self.check(name),
-            (more::MORE, name) => self.did(name),
             _ => false,
         }
     }
