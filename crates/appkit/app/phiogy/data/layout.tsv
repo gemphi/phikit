@@ -8,3 +8,5 @@ library	tree	tree	1
 library	main	library	3
 model	main	model	2
 model	inspect	item	1
+showroom	main	model	2
+showroom	inspect	wear	1

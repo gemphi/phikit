@@ -5,8 +5,10 @@
 //! with somebody on its line says how many. A press on a room opens it;
 //! the word `start`, from a row of the menu, opens the room a person
 //! begins in; a look chosen in the menu or the profile is kept; and the
-//! word of a host's row of the bar goes to that host's first room, and
-//! `direct`, the bar's Rooms row, to the direct list. Only one place is
+//! word of a host's row of the bar goes to that host's first room,
+//! `direct`, the bar's Rooms row, to the direct list, and `showroom`
+//! opens a dressed character straight at her 3D view (`Desk::open_showroom`).
+//! Only one place is
 //! shown at a time: the one whose room is open (`tab.rs`, `sifted`).
 //! While the person is in a voice room, that room stands at its foot
 //! (`foot`), whichever page is open. Over its rows are its tabs (`tab`):
@@ -22,7 +24,7 @@ pub use foot::Foot;
 use appkit::pui::core::{PDraw, PEvent, PFit, PLight, PPaint, PPoint, PRect, PView, figure, light};
 use appkit::pui::layout::PScroll;
 
-use super::{DIM, Desk, GAP, ICON, INK, LINE, RADIUS, ROW, Rung, fit};
+use super::{DIM, Desk, GAP, ICON, INK, LINE, RADIUS, ROW, Rung, SHOWROOM, fit};
 use crate::board::lock;
 
 /// The kit's token for the thin line a sub-channel hangs from.
@@ -251,6 +253,7 @@ impl PView for Guide {
             (START, ..) => self.desk.show(&self.desk.site.start),
             // The bar's Rooms row: the direct list, led by friends.
             (super::page::DIRECT, ..) => self.desk.show(self.desk.page.id(super::page::FRIEND)),
+            (SHOWROOM, ..) => self.desk.open_showroom(),
             (_, Some(look), _) => self.desk.dress(look),
             (_, _, _) if word.starts_with(PREFER) => self.desk.prefer(&word[PREFER.len()..]),
             // What the window asks to be kept (a menu's width): among the person's choices.

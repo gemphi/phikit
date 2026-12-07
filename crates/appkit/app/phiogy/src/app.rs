@@ -243,7 +243,7 @@ impl PApp for Phiogy {
             "shop" => Some(Box::new(Shopping::new(desk))),
             "account" => Some(Box::new(Account::new(desk))),
             #[cfg(not(target_family = "wasm"))]
-            "tree" | "library" | "item" => Some(Box::new(crate::part::Browse::new(part, desk))),
+            "tree" | "library" | "item" | "wear" => Some(Box::new(crate::part::Browse::new(part, desk))),
             #[cfg(not(target_family = "wasm"))]
             "model" => Some(Box::new(crate::part::Figure::new(desk))),
             "friend" => Some(Box::new(Friend::new(desk, false))),

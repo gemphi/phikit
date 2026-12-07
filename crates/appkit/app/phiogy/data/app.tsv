@@ -62,7 +62,8 @@ kit.look	spacex apple glass organic muse gradient jingle phiogy
 secret	PHIOGY_SECRET
 # The spaces that stand with no menu beside the bar: the library is its
 # own two columns, its tree and what is in it; an item opened from it
-# stands beside its inspector.
-bare	library model
+# stands beside its inspector; the showroom the same, her view beside
+# her options.
+bare	library model showroom
 # The tabs over the guide's rooms, in order.
 guide	recent favorite older

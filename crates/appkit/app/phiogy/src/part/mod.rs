@@ -77,6 +77,7 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
 use appkit::pui::core::PPaint;
+use appkit::pui::state::PState;
 use appkit::pui::window::{PDeed, PWish};
 use appkit::service::PTable;
 use appkit::theme::{PLook, PShade, PTheme};
@@ -105,6 +106,9 @@ pub const CUT: &str = "text.cut";
 /// what a person's choice of room is kept under.
 pub const ANY: &str = "any";
 pub const ROOM: &str = "room";
+/// The space the showroom opens in, and the word that opens it
+/// (`data/menu.tsv`'s Showroom row, told to the guide).
+pub const SHOWROOM: &str = "showroom";
 
 /// What every part works on: the site, the board, the words a person
 /// reads, and the look, which a part asks for its measures.
@@ -291,6 +295,18 @@ impl Desk {
             self.choice.put("look", name);
         }
         turned
+    }
+
+    /// Open the showroom straight on a character already made and
+    /// dressed (`asset/character/kiro-01.usda`, the Kiro pipeline's
+    /// own): her 3D view and her items' own colours and materials at
+    /// once, no folder gone through.
+    pub fn open_showroom(&self) -> bool {
+        let path = crate::Phiogy::asset().join("character").join("kiro-01.usda");
+        self.shelf.set("ui/item", &format!("dir:{}", path.to_string_lossy()));
+        self.shelf.set("ui/part", "0");
+        self.wish.borrow_mut().push(PDeed::Show(SHOWROOM.to_string()));
+        true
     }
 }
 

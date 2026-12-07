@@ -33,6 +33,8 @@ mod room;
 mod save;
 mod search;
 mod shop;
+#[cfg(not(target_family = "wasm"))]
+mod showroom;
 mod part;
 mod peer;
 #[cfg(not(target_family = "wasm"))]

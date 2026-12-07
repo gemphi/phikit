@@ -11,6 +11,7 @@ venue	top	go	room	Room	chat	space	room
 venue	center	joined	guide	Rooms	chat	side
 menu	top	go	start	Start	home	tell	start
 menu	top	go	venue	Hosts	globe	space	venue
+menu	top	go	showroom	Showroom	sparkles	tell	showroom
 menu	center	look	look	Appearance		head
 menu	center	look	light	Light	sun	tell	look light
 menu	center	look	dark	Dark	moon	tell	look dark
