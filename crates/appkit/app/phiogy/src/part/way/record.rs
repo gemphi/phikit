@@ -8,7 +8,6 @@ use appkit::pui::path::{LINK, PRecord};
 use appkit::pui::window::PDeed;
 use appkit::service::PTable;
 
-use super::phone::PORTRAIT;
 use super::{ROOM, Way};
 use crate::data;
 use crate::kept::media::Then;
@@ -65,7 +64,15 @@ impl Way {
             ASKED => self.desk.text.get("friend.asked").to_string(),
             _ => Some(member.role.clone()).filter(|role| !role.is_empty()).unwrap_or_else(|| format!("@{}", member.handle)),
         };
-        site.member.iter().filter(|member| member.id != site.me).map(|member| PRecord::new(PERSON, &member.name, &note(member), &member.id).with(INITIAL, &initial(&member.name))).collect()
+        site.member.iter().filter(|member| member.id != site.me).map(|member| PRecord::new(PERSON, &member.name, &note(member), &member.id).with(INITIAL, &self.mark(&member.id, &member.name))).collect()
+    }
+
+    /// What stands for somebody in a row where their letter would: the
+    /// picture they gave of themself, by its key, where the window has
+    /// one (`crowd.rs` `portrait`); else the letter their name begins
+    /// with.
+    fn mark(&self, id: &str, name: &str) -> String {
+        self.desk.portrait(id).unwrap_or_else(|| initial(name))
     }
 
     /// The people the person has a conversation with: those they began
@@ -79,7 +86,7 @@ impl Way {
                 with.push(id);
             }
         });
-        with.iter().filter_map(|id| site.member(id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name))).collect()
+        with.iter().filter_map(|id| site.member(id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &self.mark(&member.id, &member.name))).collect()
     }
 
     /// The person's own files, newest first: each with how large it is
@@ -125,7 +132,7 @@ impl Way {
 
     /// The record a screen is about: the person who is signed in, as
     /// Phiora says who they are, their handle after an `@`; their mark
-    /// is their picture where they gave one (`way.rs` `portrait`), else
+    /// is their picture where they gave one (`kept/face.rs`), else
     /// their letter. Nothing for a guest and for any other kind, which
     /// keep the table's first.
     pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
@@ -133,8 +140,7 @@ impl Way {
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
         let name = Some(said("me.name")).filter(|name| kind == ME && !kept.guest() && !name.is_empty())?;
-        let mark = Some(self.desk.choice.get(PORTRAIT)).filter(|key| !key.is_empty()).unwrap_or_else(|| initial(&name));
-        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &mark))
+        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &self.mark(&said("me.id"), &name)))
     }
 
     /// Open what a record of Phiogy's own is, itself: a host at its first

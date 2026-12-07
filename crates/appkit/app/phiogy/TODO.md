@@ -64,11 +64,20 @@ phone's sheet (FLOW.md 78 to 81). Left:
   `{ "picture": "<its address>" }`, and `GET /me` is then to carry
   `picture` with that address. Phiora (puikit `app/phiora-server`) has
   no such route yet: the picture is the person's in the window at once
-  (kept by its key, `choice` `portrait`), and the screen says what
-  Phiora answered. Once `GET /me` carries `picture`, the window should
+  (kept by its key as their document `me-picture`, `data/keep.tsv`,
+  which Phiora keeps with their other documents), and the screen says
+  what Phiora answered. Once `GET /me` carries `picture`, the window should
   read it where it has no local copy (another device) - `asset.tsv` reads
   a picture by its app and key, not by an address, so that is a row to
   add there.
+- [ ] **Other people's pictures.** The chat list's rows, the people's
+  and every caller's tile draw the picture one gave of themself
+  (`crowd.rs` `portrait`, the kit's `PFace::picture`), but the window
+  knows only its own person's: Phiora carries nobody's picture on a
+  room's rows (beside `authorName`) or on the board's roster of a call,
+  so the others keep their letter or the site's cell. Once it does,
+  `portrait` reads it there, and `asset.tsv` needs a row that reads a
+  picture by its address.
 - [ ] **A person's page on the web.** A profile is shared by
   `https://phiegg.com/phiogy/person/<id>` (`data/share.tsv` `web.person`);
   the web Phiogy (puikit `app/phiogy`) shows a person in a popup of the

@@ -10,17 +10,23 @@ use appkit::pui::core::PRect;
 use super::Desk;
 
 /// One of a crowd: their id among the app's people, nothing for one
-/// who is not of them; their name; a line about them; and their
-/// picture, as a cell of a sheet, where the app has one.
+/// who is not of them; their name; a line about them; the picture they
+/// gave of themself, by its key, where the window has one; and their
+/// picture as a cell of a sheet, where the app has one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Seat {
     pub id: String,
     pub name: String,
     pub said: String,
+    pub picture: Option<String>,
     pub cell: Option<(String, u32, u32)>,
 }
 
 impl PFace for Seat {
+    fn picture(&self) -> Option<&str> {
+        self.picture.as_deref()
+    }
+
     fn cell(&self) -> Option<(&str, u32, u32)> {
         self.cell.as_ref().map(|(sheet, column, index)| (sheet.as_str(), *column, *index))
     }
@@ -55,10 +61,20 @@ impl Desk {
         self.site.face(id).map(|cell| (cell.sheet.as_str(), cell.column, cell.index))
     }
 
+    /// The picture somebody gave of themself, by its key, where the
+    /// window has one: the person's own, by the site's id for them or
+    /// Phiora's (`kept/face.rs`). Nobody else's yet: Phiora carries no
+    /// picture of the others on a room's rows or a call's roster (TODO.md).
+    pub fn portrait(&self, id: &str) -> Option<String> {
+        let me = self.kept.me();
+        let mine = !id.is_empty() && (id == self.site.me || me[self.kept.word("me.id")].as_str() == Some(id));
+        mine.then(|| self.kept.face()).filter(|key| !key.is_empty())
+    }
+
     /// A seat for one of that id and name, with a line about them.
     pub fn seat(&self, id: &str, name: &str, said: &str) -> Seat {
         let cell = self.cell(id).map(|(sheet, column, index)| (sheet.to_string(), column, index));
-        Seat { id: id.to_string(), name: name.to_string(), said: said.to_string(), cell }
+        Seat { id: id.to_string(), name: name.to_string(), said: said.to_string(), picture: self.portrait(id), cell }
     }
 }
 

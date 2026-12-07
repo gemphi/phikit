@@ -43,6 +43,15 @@ fn step_38_in_a_call_i_see_its_tiles_and_turn_my_camera_and_a_screen_on_and_off(
     let tile = app.desk().tile(&table, 0.0);
     assert_eq!(tile.len(), 2, "{tile:?}");
     assert!(matches!(&tile[0].shown, Shown::Face(id, _) if *id == app.desk().site.me) && tile[1].said == "Ringing");
+    // My tile is my face: the picture I gave of myself, once I gave one,
+    // drawn whole and round where my letter was (`crowd.rs` `portrait`).
+    let pictured = |stage: &appkit::pui::window::PStage, key: &str| super::drawn(stage, &look).iter().any(|mark| matches!(mark, appkit::pui::core::PMark::Picture { name, fit: appkit::pui::core::PFit::Cover, .. } if name == key));
+    let path = super::screen::picture("tile.png");
+    assert!(app.desk().kept.portrait(std::path::Path::new(&path)).is_some());
+    let key = app.desk().kept.face();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(pictured(&stage, &key), "my tile shows my picture");
+    assert!(matches!(&app.desk().tile(&table, 0.0)[0].shown, Shown::Face(id, _) if *id == app.desk().site.me), "it is my face still, not a camera");
     // The camera on: the tile is the film's picture of this window's
     // own, and the pill offers the way back.
     assert!(press(&mut stage, &look, "Camera on"));

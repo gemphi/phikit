@@ -350,3 +350,11 @@ picture	foot2	middle	small	Pick one from your files	-
 picture	foot3	middle	quiet	Not now	back
 profile	top	end	small	icon:share-2	link:share person me
 row:file	item	end	small	Share	{share}
+picture@desktop	top	start	back	‹	back
+picture@desktop	top	middle	title	Your picture	-
+picture@desktop	face	middle	photo	{me.initial}	-
+picture@desktop	ask	middle	heading	A picture of you	-
+picture@desktop	ask	middle	text	It shows on your profile, in your rooms and on your tile in a call, so people know it is you.	-
+picture@desktop	space	middle	space	-	-
+picture@desktop	foot2	middle	button	Pick one from your files	-
+picture@desktop	foot3	middle	quiet	Not now	back

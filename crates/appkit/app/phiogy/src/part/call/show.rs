@@ -49,7 +49,8 @@ impl Calling {
                 light::label(paint, rect, radius, PLight::Rest, false, "");
                 paint.picture(name, rect, radius, PFit::Cover);
             }
-            (Shown::Face(id, name), _) => (self.desk.cell(id), name.as_str()).face(paint, rect),
+            // Their face: the picture they gave, the site's cell, or their letter (`crowd.rs`).
+            (Shown::Face(id, name), _) => self.desk.seat(id, name, "").face(paint, rect),
         }
         let under = [(&one.name, ink), (&one.said, dim)];
         for (index, (said, color)) in under.into_iter().filter(|(said, _)| !said.is_empty()).enumerate() {

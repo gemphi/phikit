@@ -8,6 +8,12 @@ use super::{GAP, ICON, INK};
 
 /// Somebody's face.
 pub trait PFace {
+    /// A picture they gave of themself, by its key, which stands
+    /// before a cell. Nothing for one who gave none.
+    fn picture(&self) -> Option<&str> {
+        None
+    }
+
     /// Their picture, as a cell of a sheet: the sheet, how many it has
     /// in a row, and which it is. Nothing for one with no picture.
     fn cell(&self) -> Option<(&str, u32, u32)> {
@@ -26,9 +32,10 @@ pub trait PFace {
     fn face(&self, paint: &mut dyn PPaint, rect: PRect) {
         let (gap, side, ink) = (paint.size(GAP), paint.size(ICON).min(rect.size.width), paint.color(INK));
         surface(paint, rect.inset(-gap / 8.0), rect.size.width / 2.0 + gap / 8.0, PLight::Rest, "");
-        match self.cell() {
-            Some((sheet, column, index)) => paint.picture(sheet, rect, rect.size.width / 2.0, PFit::Cell { column, index }),
-            None => draw_letter(paint, self.name(), PRect::new(rect.center().x - side / 2.0, rect.center().y - side / 2.0, side, side), ink),
+        match (self.picture(), self.cell()) {
+            (Some(key), _) => paint.picture(key, rect, rect.size.width / 2.0, PFit::Cover),
+            (None, Some((sheet, column, index))) => paint.picture(sheet, rect, rect.size.width / 2.0, PFit::Cell { column, index }),
+            (None, None) => draw_letter(paint, self.name(), PRect::new(rect.center().x - side / 2.0, rect.center().y - side / 2.0, side, side), ink),
         }
     }
 }

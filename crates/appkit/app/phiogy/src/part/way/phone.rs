@@ -2,15 +2,14 @@
 //! user, 7 December 2026). The screens that ask the phone's leave
 //! (`part/permit.rs`) answer here: Allow goes on with what was wanted.
 //! Change picture on the profile's edit leads to the picture's screen,
-//! where the camera or the person's files give one, which is the
-//! account's picture then (`kept/face.rs`). And a share goes out by the
-//! thing's address (`part/web.rs`).
+//! where the camera or the person's files give one (at a desk, which
+//! has no camera to open, the files alone: `picture@desktop`), which is
+//! the account's picture then (`kept/face.rs`). And a share goes out by
+//! the thing's address (`part/web.rs`).
 
 use appkit::pui::window::PDeed;
-use appkit::service::PTable;
 
 use super::Way;
-use crate::data;
 use crate::part::permit::CAMERA;
 
 /// The profile's edit, and the picture's screen it leads to.
@@ -30,17 +29,13 @@ const SHARE: &str = "share ";
 
 impl Way {
     /// A picture of the person's own, from the camera or their files:
-    /// shown as theirs at once, by its key as a posted picture's, and sent
-    /// to Phiora as the account's picture.
+    /// theirs at once, kept by its key as their document, and sent to
+    /// Phiora as the account's picture (`kept/face.rs`). `false` for a
+    /// path that is no file.
     fn portrait(&self, path: &str) -> bool {
-        let file = std::path::Path::new(path.trim());
-        if !file.is_file() {
-            return false;
-        }
-        let key = PTable::read(data::SITE);
-        self.desk.choice.put(PORTRAIT, &format!("{}{}", key.get("posted"), path.trim().replace('\\', "/").trim_start_matches('/')));
+        let Some(heard) = self.desk.kept.portrait(std::path::Path::new(path.trim())) else { return false };
         self.fault.borrow_mut().clear();
-        self.portrait.on(self.desk.kept.portrait(file));
+        self.portrait.on(heard);
         self.desk.wish.borrow_mut().push(PDeed::Back);
         true
     }

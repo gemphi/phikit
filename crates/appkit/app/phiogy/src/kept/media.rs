@@ -58,6 +58,13 @@ pub struct Media {
     pub(super) mine: super::fetch::Once,
 }
 
+/// The key a picture of this disk is drawn by: `posted` (the site's
+/// word for one, `file:///`) and where the file is, with forward
+/// strokes.
+pub fn key(posted: &str, path: &Path) -> String {
+    format!("{posted}{}", path.to_string_lossy().replace('\\', "/").trim_start_matches('/'))
+}
+
 /// The kind a file is by its ending, and the type it is sent as.
 pub(super) fn kind_of(path: &Path) -> Option<(String, String)> {
     let ending = path.extension()?.to_string_lossy().to_lowercase();
@@ -201,7 +208,7 @@ impl Kept {
     pub fn carried(&self, room: &str, list: &Value, posted: &str) -> Vec<Carried> {
         let word = PTable::read(data::SHARE);
         let text = |one: &Value, name: &str| one[word.get(name)].as_str().unwrap_or_default().to_string();
-        let shown = |id: &str, name: &str| self.shared(room, id, name).map(|at| format!("{posted}{}", at.to_string_lossy().replace('\\', "/").trim_start_matches('/'))).unwrap_or_default();
+        let shown = |id: &str, name: &str| self.shared(room, id, name).map(|at| key(posted, &at)).unwrap_or_default();
         list.as_array().into_iter().flatten().map(|one| {
             let (id, kind, name, poster) = (text(one, "answer.id"), text(one, "answer.kind"), text(one, "answer.name"), text(one, "answer.poster"));
             let shown = match kind.as_str() {

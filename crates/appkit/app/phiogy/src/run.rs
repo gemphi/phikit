@@ -21,7 +21,8 @@
 //! writes everything Phiora keeps about the person there.
 //! `--bag s_phiogy/ID` puts that thing of that shop in the bag, and
 //! `--pay` pays for the bag.
-//! `--post` and a path posts that picture; `--mute tavi` mutes that person;
+//! `--post` and a path posts that picture; `--portrait` and a path makes
+//! that picture the account's own; `--mute tavi` mutes that person;
 //! `--wear s_phiogy/theme_sphere` puts that theme on; `--host NAME` makes a host and
 //! publishes it on Phiora; `--adopt NAME` joins one somebody published.
 //! `--fill newclub/name=Moon --publish newclub` publishes what that drawer
@@ -235,6 +236,7 @@ pub fn run(word: &[String]) {
     }
     given(word, "--write").iter().for_each(|said| _ = app.desk().write(said));
     given(word, "--post").iter().for_each(|path| _ = app.desk().post(path));
+    given(word, "--portrait").iter().for_each(|path| _ = app.desk().kept.portrait(std::path::Path::new(path)));
     given(word, "--mute").iter().filter(|id| !app.desk().muted(id)).for_each(|id| app.desk().mute(id));
     own::own(app.desk(), word);
     // Things put in the bag, each as its shop and its id; and the bag

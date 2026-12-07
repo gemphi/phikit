@@ -95,6 +95,11 @@ export.file	phiogy-export.json
 # the person after. Phiora does not answer this yet (TODO.md).
 ask.picture	/me/picture
 me.picture	picture
+# The key the picture is drawn by in this window, as a posted picture's
+# (data/site.tsv `posted`, where the file is on this disk): a document,
+# so it is the person's at once and there the next time the window
+# opens, before Phiora answers.
+doc.picture	me-picture
 # The room the person is in is heard from Phiora every watch
 # milliseconds (0: never), so a room shows what others wrote; its paths
 # and names are appkit's (appkit/src/data/room.tsv, service/room.rs).

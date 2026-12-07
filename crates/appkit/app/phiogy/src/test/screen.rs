@@ -33,7 +33,7 @@ fn says(stage: &PStage, look: &PLook, words: &str) -> bool {
 }
 
 /// A picture of the web's own, copied to a folder of the system's.
-fn picture(name: &str) -> String {
+pub(super) fn picture(name: &str) -> String {
     let from = crate::hosted::Hosted::own().place("phiegg:worlds/w_brocade.png").expect("the web's picture");
     let to = std::env::temp_dir().join(format!("phiogy-screen-{}-{name}", std::process::id()));
     std::fs::copy(from, &to).expect("it is copied");
@@ -155,7 +155,7 @@ fn change_picture_offers_the_camera_or_a_file_and_the_picture_given_is_the_perso
     // The picture the system answers is the person's: kept by its key, and drawn where their letter was.
     let path = picture("face.png");
     assert!(!stage.tell("portrait nowhere.png") && stage.tell(&format!("portrait {path}")));
-    let key = desk.choice.get("portrait");
+    let key = desk.kept.face();
     assert!(key.starts_with("file:///") && !key.contains('\\'), "{key}");
     go(&mut stage, "profile");
     assert!(drawn(&stage, &look).iter().any(|mark| matches!(mark, PMark::Picture { name, fit: PFit::Cover, .. } if *name == key)), "the profile shows the picture");
