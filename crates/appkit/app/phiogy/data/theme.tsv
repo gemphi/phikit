@@ -384,6 +384,11 @@ size	path.card.gap	48
 size	path.box.width	1120
 size	path.box.height	680
 size	path.step.width	460
+# On the box laid on its side the two compartments stand close (the
+# user, 7 December 2026; the board's rule 77): this much either side
+# of the ridge, and this much padding on each one's facing side.
+size	path.ridge.side	4
+size	path.facing	8
 size	path.round	42
 size	path.round.part	32
 size	path.round.row	22

@@ -33,13 +33,13 @@ Set-Item "env:CXX_$under" "$ndk\$target$api-clang++.cmd"
 Set-Item "env:AR_$under" "$ndk\llvm-ar.exe"
 Set-Item "env:CARGO_TARGET_$($under.ToUpper())_LINKER" $clang
 
-# The library, optimised (the `quick` profile), at low priority.
+# The library, optimised (the `quick` profile), at normal priority: a cargo below normal that holds the package cache's lock starves under any other work and holds every other cargo (7 December 2026).
 $verb = if ($Check) { 'check' } else { 'build' }
 $argument = @($verb, '-p', 'phiogy', '--lib', '--target', $target, '--profile', 'quick', '--target-dir', $out, '-j', '4', '--message-format', 'short')
 $process = Start-Process cargo -ArgumentList $argument -WorkingDirectory $root -NoNewWindow -PassThru -RedirectStandardOutput "$out\android-$Abi.out" -RedirectStandardError "$out\android-$Abi.err"
 # Read now, or PowerShell 5.1 forgets the exit code.
 $null = $process.Handle
-$process.PriorityClass = 'BelowNormal'
+$process.PriorityClass = 'Normal'
 $process.WaitForExit()
 if ($process.ExitCode -ne 0) { Get-Content "$out\android-$Abi.err" | Select-String -Pattern '^(error|warning: unused)|error\[|failed' | Select-Object -First 40; throw "cargo $verb failed ($($process.ExitCode)): $out\android-$Abi.err" }
 if ($Check) { 'checked'; return }
