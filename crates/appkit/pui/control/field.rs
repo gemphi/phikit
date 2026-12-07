@@ -111,13 +111,15 @@ impl PDraw for PField {
         if self.focused {
             let under = PRect { origin: origin.plus(PPoint::new(radius, size.height - line)), size: PSize { width: size.width - radius * 2.0, height: line } };
             paint.fill(under, accent);
-            // And has a caret where the next character goes, as high as
-            // a line of text, in the room just before that character: so
-            // it never lies over a letter.
+            // And has a caret at the point where the next character
+            // goes: a thin bar as high as a line of text, standing at the
+            // right edge of the text typed so far. So it moves with the
+            // caret as keys are pressed, and at the start of the line it
+            // stands at the text's own left edge, never off the field.
             let before: String = seen(&self.text.chars().take(self.caret).collect::<String>());
             let high = paint.theme().size(ROW).unwrap_or(size.height - at.y * 2.0);
             let wide = paint.theme().size(CARET).unwrap_or(line);
-            let caret = PRect::new(origin.x + at.x + paint.measure(&before) - wide, origin.y + at.y, wide, high);
+            let caret = PRect::new(origin.x + at.x + paint.measure(&before), origin.y + at.y, wide, high);
             let shown = match self.blink {
                 true => accent,
                 false => PColor { a: 0.0, ..accent },
@@ -175,5 +177,85 @@ impl PControl for PField {
 
     fn set_action(&mut self, action: PAction<String>) {
         self.action = Some(action);
+    }
+}
+
+#[cfg(test)]
+mod test {
+    //! The caret stands where the next character goes, and only while the
+    //! field has the keys (the user, 7 December 2026: it must show on
+    //! focus, go away on leave, and register as it moves).
+
+    use super::{PControl, PDraw, PField, PRect};
+    use crate::pui::core::{PColor, PSheet};
+    use crate::theme::PTheme;
+
+    /// A theme with the few sizes a field is drawn with. A line is 16
+    /// high, a character 10 wide, the field inset 4.
+    struct Bare;
+
+    impl PTheme for Bare {
+        fn color(&self, _token: &str) -> Option<PColor> {
+            Some(PColor::new(0.0, 0.0, 0.0, 1.0))
+        }
+
+        fn size(&self, token: &str) -> Option<f32> {
+            match token {
+                "control.inset" => Some(4.0),
+                "text.line" => Some(16.0),
+                "control.line" => Some(2.0),
+                "control.radius" => Some(6.0),
+                "control.caret" => Some(2.0),
+                "text.advance" => Some(10.0),
+                _ => None,
+            }
+        }
+    }
+
+    /// A field with the keys, drawn on a sheet, giving back where its
+    /// caret stood. `bare` so no surface is asked for.
+    fn caret_at(text: &str) -> PRect {
+        let theme = Bare;
+        let mut field = PField::new(PRect::new(0.0, 0.0, 100.0, 24.0));
+        field.bare = true;
+        field.focused = true;
+        field.blink = true;
+        field.store(text.to_string());
+        let mut sheet = PSheet::new(&theme);
+        // Drawn away from the window's corner, so a caret that stood at
+        // the field's own origin would be told from one at the window's.
+        field.draw(&mut sheet, super::PPoint::new(50.0, 30.0));
+        sheet.caret.expect("the field that has the keys draws a caret")
+    }
+
+    #[test]
+    fn the_caret_stands_at_the_lines_left_edge_when_it_is_empty_not_off_the_field() {
+        // At the start of an empty line the caret stands at the text's own
+        // left edge: the field's origin (50) plus its inset (4). It was
+        // once drawn its own width to the left of that, off the field.
+        let caret = caret_at("");
+        assert_eq!(caret.origin.x, 54.0, "caret at the text's left edge, not off it");
+        assert_eq!(caret.size.width, 2.0, "the caret is the theme's width");
+        assert_eq!(caret.size.height, 16.0, "as high as a line");
+    }
+
+    #[test]
+    fn the_caret_moves_to_the_right_of_the_text_as_it_grows() {
+        // After two characters (10 wide each) the caret has moved 20 to the
+        // right of where it stood empty: it registers as the line grows.
+        assert_eq!(caret_at("").origin.x, 54.0);
+        assert_eq!(caret_at("ab").origin.x, 74.0, "two characters move the caret 20 right");
+    }
+
+    #[test]
+    fn a_field_without_the_keys_draws_no_caret() {
+        let theme = Bare;
+        let mut field = PField::new(PRect::new(0.0, 0.0, 100.0, 24.0));
+        field.bare = true;
+        field.focused = false;
+        field.store("ab".to_string());
+        let mut sheet = PSheet::new(&theme);
+        field.draw(&mut sheet, super::PPoint::new(50.0, 30.0));
+        assert!(sheet.caret.is_none(), "a field that has not got the keys shows no caret");
     }
 }

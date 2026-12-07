@@ -84,7 +84,15 @@ impl PView for PPath {
                         self.pulse.set(0);
                         true
                     }
-                    _ => self.pressed(&piece),
+                    // A press on anything that is not a line takes the
+                    // keys from the line that had them, so its caret
+                    // leaves with the focus (the user, 7 December 2026:
+                    // the cursor must go away on leave). A press on empty
+                    // room clears it above.
+                    _ => {
+                        self.aim = None;
+                        self.pressed(&piece)
+                    }
                 }
             }
             // Enter does what the screen's button does.
