@@ -177,6 +177,37 @@ first `--host` run makes Windows Firewall ask about `phiogy.exe`. Before handing
 - The caption: the window's own top row is drawn on Windows only
   (`screen/mod.rs`, `bare`); on a Mac the system's buttons stay.
 
+**Android.** `android/build.ps1` builds the package (section 1c). What
+the phone lets Phiogy do is named in `android/AndroidManifest.xml`; the
+phone grants the plain ones at install and asks the person for the rest
+in its own dialog, when Phiogy first wants each
+(`gpui_mobile/src/permit.rs`). Every permission the phone asks for, and
+why:
+
+| permission | asked | why |
+|---|---|---|
+| `INTERNET` | at install, by the system | phiegg.com: Phiora, the line the calls are on, the site's files and pictures |
+| `RECORD_AUDIO` | when a call is begun or joined (`src/part/join.rs`, `data/app.tsv` `phone.permit`) | the microphone, so the others hear you; closed while muted |
+| `CAMERA` | in the same dialog as the microphone | the camera, when it is turned on in the call; one dialog, not a second one mid-call |
+| `MODIFY_AUDIO_SETTINGS` | at install, by the system | the sound's route and mode in a call: speaker, earpiece, a headset |
+| `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` (Android 13 and later), `READ_EXTERNAL_STORAGE` (to Android 12) | when the work drawer first opens | the person's own photos and videos, as a photo app reads them |
+| `WRITE_EXTERNAL_STORAGE` (to Android 10) | at the first copy kept | a copy saved into the phone's `Download` folder; Android 11 and later need nothing |
+
+The first call asks; it goes on without the microphone while the
+dialog is up, and the next call has it. Not asked: `BLUETOOTH_CONNECT`.
+The system routes a headset's sound by itself; the permission would
+only let the call name a Bluetooth headset among the microphones
+(Android 12 and later). No permission is asked for sharing a screen,
+since a phone shares none: the library's capturer is a desk's
+(`rtc/scene.rs`). Today the package is built without `rtc`, so a call
+on the phone joins, is seen in the room, and carries no sound or
+picture; `build.ps1 -Rtc` builds the real library in, untried, and
+needs the prebuilt WebRTC for Android (`webrtc-android-arm64-release`,
+the same release as Windows'), which the user decides to download.
+With it `cpal` gives the microphone and the sound out through Oboe;
+the camera is Windows-only (`rtc/camera.rs`), so the phone's call
+would say it has no camera. `DEMO.md` says what a demo can show.
+
 ## 4. Discord's pictures and videos
 
 **Where they are on a Windows PC.** Discord keeps nothing in tidy
