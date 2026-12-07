@@ -7,6 +7,7 @@
 use super::draw::{BLUE, ICON, LINK, ON_BLUE, centred};
 use super::ground::{INNER, LINE};
 use super::part::{PKind, PPiece};
+use crate::pui::block::avatar;
 use crate::pui::core::light::label;
 use crate::pui::core::{PColor, PFit, PLight, PPaint, PRect};
 
@@ -82,11 +83,17 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece) {
                 let by = step * index as f32;
                 label(paint, rect.inset(by), (round - by).max(0.0), PLight::Strong, piece.end == (index % 2 == 0), "");
             }
-            paint.picture(first, rect.inset(step), 0.0, PFit::Whole);
+            match avatar::spec(first) {
+                Some(spec) => avatar::draw(paint, rect.inset(step), spec),
+                None => paint.picture(first, rect.inset(step), 0.0, PFit::Whole),
+            }
         }
         PKind::Tile => {
             let round = paint.size(LINE);
-            paint.picture(first, rect, round, PFit::Cover);
+            match avatar::spec(first) {
+                Some(spec) => avatar::draw(paint, rect, spec),
+                None => paint.picture(first, rect, round, PFit::Cover),
+            }
         }
         PKind::Swatch => swatch(paint, rect, &piece.line),
         // A label on a cell ("Yours"): small, and filled, as the one

@@ -33,7 +33,7 @@ mod view;
 pub use guide::{PGuide, PPlain};
 pub use lay::{PGround, PLaid, PLayer};
 pub use part::{PKind, PPiece};
-pub use pick::PPicks;
+pub use pick::{PPicks, held};
 pub use table::{PLine, PThird, PRecord, PScreens};
 
 use std::cell::{Cell, RefCell};

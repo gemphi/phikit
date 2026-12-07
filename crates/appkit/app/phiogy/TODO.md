@@ -475,3 +475,13 @@ Not built, the nearest first:
   an `.rkassets` folder whose root `.usda` references each asset's own
   file, bound to materials under `/Root/Materials`, lit by an image
 - [ ] phibot's robot view on the kit's orbit (`pui/core/orbit.rs`)
+- [ ] the avatar (the person's own drawn figure, `pui/block/avatar.rs`,
+  built at screen `avatar`) kept across restarts: it is in `shelf` now
+  (session state), and should become a kept document as the profile
+  picture is on `phiogy-profile-photo` (`me/avatar`, read in `one("me")`
+  and `Desk::seat`)
+- [ ] other people's avatars: Phiora carries none, so only the person's
+  own figure is drawn (`Seat::avatar` is set for `site.me` alone); carry
+  a `avatar` spec on room rows / the call roster, as pictures are to
+- [ ] outfits by cut, not colour alone: the block reads `outfit=<cut>`
+  but draws one shoulder shape - a collar or neckline per cut

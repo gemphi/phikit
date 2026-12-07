@@ -125,7 +125,10 @@ impl Way {
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
         let name = Some(said("me.name")).filter(|name| kind == ME && !kept.guest() && !name.is_empty())?;
-        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &initial(&name)))
+        // Their avatar is their mark where they built one; else the
+        // letter their name begins with (`block::avatar`, `block::face`).
+        let mark = Some(self.my_avatar()).filter(|spec| !spec.is_empty()).unwrap_or_else(|| initial(&name));
+        Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &mark))
     }
 
     /// Open what a record of Phiogy's own is, itself: a host at its first

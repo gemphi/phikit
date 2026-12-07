@@ -6,6 +6,7 @@
 use super::ground::{INNER, LINE};
 use super::part::{PKind, PPiece, high, wide};
 use super::table::PThird;
+use crate::pui::block::avatar;
 use crate::pui::core::light::label;
 use crate::pui::core::{PColor, PFit, PLight, PPaint, PPoint, PRect};
 
@@ -131,10 +132,14 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             }
             paint.outline("", rect);
             let icon = paint.size(ICON).min(rect.size.width * 0.6);
-            // Its letter, or where it has no words the icon its key names.
-            match piece.line.is_empty() && !piece.key.is_empty() {
-                true => paint.icon(&piece.key, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), word),
-                false => centred(paint, piece, word),
+            // Their avatar where they have built one; else its letter, or
+            // where it has no words the icon its key names.
+            match piece.line.first().and_then(|word| avatar::spec(word)) {
+                Some(spec) => avatar::draw(paint, rect, spec),
+                None => match piece.line.is_empty() && !piece.key.is_empty() {
+                    true => paint.icon(&piece.key, PRect::new(rect.center().x - icon / 2.0, rect.center().y - icon / 2.0, icon, icon), word),
+                    false => centred(paint, piece, word),
+                },
             }
         }
         PKind::Radio => {

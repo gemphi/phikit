@@ -318,3 +318,28 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+avatar	top	start	back	icon:chevron-left	back
+avatar	top	middle	title	Your avatar	-
+avatar	side	middle	stage	avatar face={@face.key} tone={@tone.colour} crop={@crop.key} dye={@dye.colour} gaze={@gaze.key} outfit={@outfit.key} wear={@outfit.colour}	-
+avatar	side	end	small	icon:undo	undo
+avatar	options	middle	tabs:feature	-	-
+avatar	options	middle	grid:@feature	@feature.name	-
+avatar	foot	middle	button	Save	avatarsaved
+row:face	cell	middle	tile	avatar face={key} tone={@tone.colour} crop={@crop.key} dye={@dye.colour} gaze={@gaze.key} outfit={@outfit.key} wear={@outfit.colour}	-
+row:face	cell	middle	name	{name}	-
+row:tone	cell	middle	swatch	{colour}	-
+row:tone	cell	middle	name	{name}	-
+row:crop	cell	middle	tile	avatar face={@face.key} tone={@tone.colour} crop={key} dye={@dye.colour} gaze={@gaze.key} outfit={@outfit.key} wear={@outfit.colour}	-
+row:crop	cell	middle	name	{name}	-
+row:dye	cell	middle	swatch	{colour}	-
+row:dye	cell	middle	name	{name}	-
+row:gaze	cell	middle	tile	avatar face={@face.key} tone={@tone.colour} crop={@crop.key} dye={@dye.colour} gaze={key} outfit={@outfit.key} wear={@outfit.colour}	-
+row:gaze	cell	middle	name	{name}	-
+row:outfit	cell	middle	tile	avatar face={@face.key} tone={@tone.colour} crop={@crop.key} dye={@dye.colour} gaze={@gaze.key} outfit={key} wear={colour}	-
+row:outfit	cell	middle	name	{name}	-
+avatarsaved	top	start	back	icon:chevron-left	back
+avatarsaved	top	middle	title	Your avatar	-
+avatarsaved	side	middle	stage	avatar face={@face.key} tone={@tone.colour} crop={@crop.key} dye={@dye.colour} gaze={@gaze.key} outfit={@outfit.key} wear={@outfit.colour}	-
+avatarsaved	ask	middle	heading	Saved	-
+avatarsaved	ask	middle	text	This is your picture on phiogy now.	-
+avatarsaved	foot	middle	button	Done	profile

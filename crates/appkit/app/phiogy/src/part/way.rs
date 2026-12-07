@@ -39,6 +39,13 @@ const CONFIRM: &str = "confirm";
 const ROOM: &str = "room";
 const PROFILE: &str = "profile";
 const PEOPLE: &str = "people";
+/// The avatar builder, and the screen that follows a save.
+const AVATAR: &str = "avatar";
+const AVATARSAVED: &str = "avatarsaved";
+/// The template the builder's stage reads too (`data/screen.tsv`): the
+/// parts as `{@kind.field}`, resolved from what they picked. Kept under
+/// `super::ME_AVATAR`.
+const AVATAR_SPEC: &str = "avatar face={@face.key} tone={@tone.colour} crop={@crop.key} dye={@dye.colour} gaze={@gaze.key} outfit={@outfit.key} wear={@outfit.colour}";
 /// The row a screen's field is in, and the row that sends a code again.
 const FIELD: &str = "field";
 const AGAIN: &str = "again";
@@ -67,6 +74,9 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// The screens, kept so the avatar's spec can be resolved from what
+    /// is picked when the person saves it (`save_avatar`).
+    table: Rc<PScreens>,
 }
 
 impl Way {
@@ -74,7 +84,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), table: Rc::clone(&table) };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -117,6 +127,19 @@ impl Way {
             *self.login.borrow_mut() = login.trim().to_string();
             self.coming.on(self.desk.kept.ask_code(login.trim()));
         }
+    }
+
+    /// Keep the avatar the person built as their own: the spec resolved
+    /// from what they picked (`block::avatar`), kept where their mark is
+    /// read from (`record::one`). It stands as their picture at once.
+    fn save_avatar(&self) {
+        let spec = appkit::pui::path::held(&self.table, self, AVATAR_SPEC);
+        self.desk.shelf.set(super::ME_AVATAR, &spec);
+    }
+
+    /// The avatar the person kept, as a spec; empty where they built none.
+    pub(super) fn my_avatar(&self) -> String {
+        self.desk.shelf.get(super::ME_AVATAR)
     }
 
     /// Open a record of Phiogy's own itself, under the path: every page
@@ -204,6 +227,12 @@ impl PGuide for Way {
             (PROFILE, WELCOME) => {
                 self.signing.on(self.desk.kept.sign_as(None));
                 false
+            }
+            // Saving the avatar: keep what is built as the person's own,
+            // then the screen that says so.
+            (AVATAR, AVATARSAVED) => {
+                self.save_avatar();
+                true
             }
             _ => true,
         }

@@ -6,6 +6,7 @@
 
 use appkit::pui::block::{PCard, PFace};
 use appkit::pui::core::PRect;
+use appkit::pui::state::PState;
 
 use super::Desk;
 
@@ -18,11 +19,18 @@ pub struct Seat {
     pub name: String,
     pub said: String,
     pub cell: Option<(String, u32, u32)>,
+    /// The avatar they built, as a spec (`block::avatar`); only the
+    /// person's own so far, since others' are not carried yet.
+    pub avatar: Option<String>,
 }
 
 impl PFace for Seat {
     fn cell(&self) -> Option<(&str, u32, u32)> {
         self.cell.as_ref().map(|(sheet, column, index)| (sheet.as_str(), *column, *index))
+    }
+
+    fn avatar(&self) -> Option<&str> {
+        self.avatar.as_deref()
     }
 
     fn name(&self) -> &str {
@@ -55,10 +63,13 @@ impl Desk {
         self.site.face(id).map(|cell| (cell.sheet.as_str(), cell.column, cell.index))
     }
 
-    /// A seat for one of that id and name, with a line about them.
+    /// A seat for one of that id and name, with a line about them. The
+    /// person's own seat carries the avatar they built, so their drawn
+    /// face stands wherever they are shown (`block::face`).
     pub fn seat(&self, id: &str, name: &str, said: &str) -> Seat {
         let cell = self.cell(id).map(|(sheet, column, index)| (sheet.to_string(), column, index));
-        Seat { id: id.to_string(), name: name.to_string(), said: said.to_string(), cell }
+        let avatar = Some(self.shelf.get(super::ME_AVATAR)).filter(|spec| !spec.is_empty() && !id.is_empty() && id == self.site.me);
+        Seat { id: id.to_string(), name: name.to_string(), said: said.to_string(), cell, avatar }
     }
 }
 

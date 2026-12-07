@@ -6,6 +6,11 @@
 //! rooms. Each is a view; appkit gives it its rectangle and sends it
 //! what a hand does.
 
+/// Where the person keeps their own avatar, as a spec (`block::avatar`):
+/// one key for the guide that saves it (`way`) and the seat that shows
+/// it (`crowd`).
+pub(crate) const ME_AVATAR: &str = "me/avatar";
+
 mod account;
 #[cfg(not(target_family = "wasm"))]
 pub mod figure;

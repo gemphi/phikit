@@ -4,6 +4,7 @@
 #[cfg(not(target_family = "wasm"))]
 mod account;
 mod app;
+mod avatar;
 mod beside;
 mod board;
 mod call;

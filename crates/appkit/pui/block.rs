@@ -40,6 +40,7 @@
 //! holds it knows where a press does what. A page puts whole sections
 //! on grounds with `layout::section`.
 
+pub mod avatar;
 mod band;
 mod banner;
 mod card;

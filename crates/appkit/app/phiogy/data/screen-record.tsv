@@ -15,6 +15,7 @@ setting	Surface	-	surface
 setting	Messages	-	inbox
 setting	People	-	people
 setting	Notifications	-	notices
+setting	Your avatar	-	avatar
 setting	Your phigal	-	phigals
 setting	Edit profile	-	edit
 setting	Sign out	-	welcome
@@ -260,3 +261,42 @@ category	Shoes	18	-	of=shoe
 category	Jewels	32	-	of=jewel
 category	Pose	10	-	of=pose
 category	Wish	-	-	of=wish	kept=liked	empty=Like what she wears and it waits here.
+feature	Face	-	-	of=face
+feature	Skin	-	-	of=tone
+feature	Hair	-	-	of=crop
+feature	Hair colour	-	-	of=dye
+feature	Eyes	-	-	of=gaze
+feature	Outfit	-	-	of=outfit
+face	Round	-	-	key=round
+face	Oval	-	-	key=oval
+face	Square	-	-	key=square
+face	Heart	-	-	key=heart
+face	Long	-	-	key=long
+tone	Fair	-	-	colour=#f3d9bb
+tone	Light	-	-	colour=#e8c3a0
+tone	Warm	-	-	colour=#d9a876
+tone	Tan	-	-	colour=#c48e5c
+tone	Olive	-	-	colour=#a9794f
+tone	Brown	-	-	colour=#8a5a36
+tone	Deep	-	-	colour=#6b4226
+tone	Dark	-	-	colour=#4a2c18
+crop	Short	-	-	key=short
+crop	Bob	-	-	key=bob
+crop	Long	-	-	key=long
+crop	Bun	-	-	key=bun
+crop	Curly	-	-	key=curly
+crop	Bald	-	-	key=bald
+dye	Black	-	-	colour=#2b2320
+dye	Brown	-	-	colour=#5a3b22
+dye	Auburn	-	-	colour=#7a3b1e
+dye	Blonde	-	-	colour=#d8b774
+dye	Red	-	-	colour=#a83a28
+dye	Grey	-	-	colour=#9a9690
+gaze	Open	-	-	key=open
+gaze	Calm	-	-	key=calm
+gaze	Wide	-	-	key=wide
+outfit	Tee	-	-	key=tee	colour=#2f6bff
+outfit	Hoodie	-	-	key=hoodie	colour=#4a4f5a
+outfit	Jacket	-	-	key=jacket	colour=#8a5a36
+outfit	Dress	-	-	key=dress	colour=#c2557a
+outfit	Shirt	-	-	key=shirt	colour=#2fa37a
