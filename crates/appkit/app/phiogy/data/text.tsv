@@ -739,3 +739,7 @@ standing.enter	Come in
 standing.again	Look again
 standing.out	Sign out
 standing.wrong	That code is not right, or has run out.
+# Games: Higher or Lower, a card game. {n} is the score so far. Kept
+# short so they stay one line on a phone.
+game.hilo.ask	Score {n}
+game.hilo.over	Game over - score {n}

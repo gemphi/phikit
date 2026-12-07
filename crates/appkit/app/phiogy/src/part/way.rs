@@ -19,6 +19,7 @@ use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
+mod game;
 mod record;
 
 use super::Desk;
@@ -67,6 +68,8 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// Where a game under the path keeps its play (`game.rs`).
+    hilo: RefCell<game::Hilo>,
 }
 
 impl Way {
@@ -74,7 +77,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), hilo: RefCell::new(game::Hilo::new()) };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -136,7 +139,7 @@ impl PGuide for Way {
     }
 
     fn about(&self, kind: &str) -> Option<PRecord> {
-        self.one(kind)
+        self.one(kind).or_else(|| self.game_about(kind))
     }
 
     fn picked(&self, kind: &str) -> Option<String> {
@@ -223,7 +226,8 @@ impl PGuide for Way {
             }
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
-            _ => false,
+            // A game's own presses: a guess, a new game (`game.rs`).
+            (screen, row) => self.game_act(screen, row),
         }
     }
 

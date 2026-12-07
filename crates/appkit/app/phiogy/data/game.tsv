@@ -1,0 +1,9 @@
+# The games on Phiogy, as data (part/way/game.rs plays them). Higher or
+# Lower deals from one looping deck: a card is a value 1 to 13, shown as
+# the face at that value's place in `hilo.faces`. A new game starts
+# further along the deck, so each game deals a different run. Nothing of
+# the deck or the faces lives in code.
+hilo.deck	7 10 4 11 2 9 6 13 1 8 5 12 3 10 7 2
+hilo.faces	A 2 3 4 5 6 7 8 9 10 J Q K
+# How far along the deck each new game starts, past the last.
+hilo.step	5

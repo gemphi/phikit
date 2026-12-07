@@ -64,6 +64,8 @@ pub const RECORD: &str = include_str!("../data/record.tsv");
 /// flows show (appkit pui/path.rs).
 pub const SCREEN: &str = include_str!("../data/screen.tsv");
 pub const SCREEN_RECORD: &str = include_str!("../data/screen-record.tsv");
+/// The games the path plays (part/way/game.rs): their decks and faces.
+pub const GAME: &str = include_str!("../data/game.tsv");
 /// Where the pictures the site names are on disk.
 pub const ASSET: &str = include_str!("../data/asset.tsv");
 /// The rules of a call.

@@ -61,6 +61,8 @@ nav	Feed	-	feed
 nav	Reels	-	reels
 nav	Hosts	-	hosts
 nav	You	-	profile
+game	Higher or Lower	Guess if the next card is higher or lower	hilo
+game	Tic-tac-toe	Coming soon	soon
 post	Nova Gitt	Spark Show - 2 h	post	initial=N	picture=Picture	text=The stage plan is up in Show and tell.	likes=128	comments=14
 post	Wren Calloway	Lava City - 5 h	post	initial=W	picture=Picture	text=Come for the Spark show, staying for the worlds.	likes=64	comments=9
 comment	Mina Okoro	See you there at five.	-	initial=M

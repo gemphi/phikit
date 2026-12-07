@@ -83,6 +83,7 @@ waiting	ask	middle	text	We let new people in every week. We'll email you when it
 waiting	space2	middle	space	-	-
 waiting	foot	middle	button	Done	welcome
 home	top	start	title	Rooms	-
+home	top	end	small	Games	games
 home	top	end	picture	{me.initial}	profile
 home	search	middle	field	Search	-
 home	rooms	middle	list:room	-	-
@@ -90,6 +91,24 @@ row:room	item	start	mark	#	-
 row:room	item	middle	name	{name}	-
 row:room	item	middle	note	{note}	-
 row:room	item	end	small	Join	room
+games	top	start	back	‹	back
+games	top	middle	title	Games	-
+games	all	middle	list:game	-	-
+row:game	item	start	name	{name}	-
+row:game	item	middle	note	{note}	-
+row:game	item	end	small	Play	{go}
+hilo	top	start	back	‹	back
+hilo	top	middle	title	Higher or Lower	-
+hilo	face	middle	heading	{hilo.card}	-
+hilo	say	middle	text	{hilo.status}	-
+hilo	space	middle	space	-	-
+hilo	higher	middle	button	Higher	-
+hilo	lower	middle	button	Lower	-
+hilo	foot	middle	button	New game	-
+soon	top	start	back	‹	back
+soon	top	middle	title	Coming soon	-
+soon	ask	middle	heading	Not yet	-
+soon	ask	middle	text	This game is on its way. Check back soon.	-
 room	top	start	back	‹	back
 room	top	middle	title	{room.name}	-
 room	top	end	small	Call	call
