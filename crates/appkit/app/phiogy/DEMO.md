@@ -67,7 +67,7 @@ ring and who is in the call, and is mute.
 | camera on, off | works where the PC has one; "The system gave no camera" where not | **broken** | works |
 | share a screen | works, desk only (FLOW 68, 71) | none: a phone shares no screen | watches a desk's screen |
 | mute somebody here, volume | works (FLOW 70) | the menu works; no sound to change | n/a |
-| End | works, the line tells the room | works | works |
+| End | works, the line tells the room; where the stream is narrow the call's buttons fold into lines, so End is never past the call's edge | works | works |
 
 ## The phone's own flows (7 December 2026)
 
@@ -108,13 +108,13 @@ Phiora said. Not tried on the phone: the user installs the package.
   `rtc/scene.rs` share screens through the library's desktop capturer,
   which its build leaves out on Android.
 - The tests: `cargo test -p phiogy --lib -- test::call test::pill
-  test::watch test::peer test::app::on_a_phone` (the call's rules, with
-  the stand-in): 16 pass, 3 fail. `peer::two_windows_join_a_room...`
-  passes alone and fails in the batch (a 4 s wait, the machine at 100%
-  CPU). `pill::step_11...` ("the line let it go" never comes after End)
-  and `call::step_38...` ("Camera on" still drawn after End) fail alone
-  too, and fail the same with this branch's one code change to the call
-  taken out: they are `origin/main`'s, and want a look before the demo,
-  since both are the End step.
+  test::peer test::watch` (the call's rules, with the stand-in): 18
+  pass. `pill::step_11...` and `call::step_38...` failed at the End
+  step because the call's band of seven buttons ran past the call's
+  edge where the stream is narrow, so the press on End fell beside the
+  call; the band now folds into lines, and both pass, alone and in the
+  batch. `peer::two_windows_join_a_room...` passes alone and in the
+  batch on one thread; its 4 s wait can run out on a machine at 100%
+  CPU.
 - Not checked: a call with a phone in the room. The phone was not on
   USB while this was written, and nothing was installed on it.
