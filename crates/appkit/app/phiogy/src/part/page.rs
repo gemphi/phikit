@@ -133,6 +133,10 @@ impl Desk {
         self.now.finding.set(false);
         self.now.pins.set(false);
         *self.now.who.borrow_mut() = None;
+        // A thread open in the room left behind is closed: it belongs to
+        // a message of that room, so it must not stand - with a composer
+        // of its own - beside another room or a plain direct one.
+        *self.now.thread.borrow_mut() = None;
         *self.now.product.borrow_mut() = None;
         if self.waiting(id) > 0 {
             self.kept.put(talk::READ, &self.key(id), json!(true));

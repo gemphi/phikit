@@ -8,6 +8,35 @@ use appkit::theme::PLook;
 use super::tools::typed;
 use super::{DESK, HAND, drawn, part, rect, row, shown, site, staged};
 
+/// How many message composers are drawn: one `send` icon stands at the
+/// foot of each stream's field (`data/act.tsv`, `part/stream/lay.rs`).
+fn composers(stage: &PStage, look: &PLook) -> usize {
+    drawn(stage, look).iter().filter(|mark| matches!(mark, PMark::Icon { name, .. } if name == "send")).count()
+}
+
+#[test]
+fn a_thread_left_open_closes_when_another_room_opens_so_a_dm_has_one_composer() {
+    let (app, mut stage, look) = staged(DESK);
+    let desk = app.desk();
+    assert!(desk.show("lobby"));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    // A room of its own shows the one composer at the stream's foot.
+    assert_eq!(composers(&stage, &look), 1, "the room's own composer");
+    // A thread is opened beside it: it has a second composer, its own
+    // (part/stream/thread.rs).
+    let (_, lobby) = desk.site.plate("lobby").expect("the lobby");
+    *desk.now.thread.borrow_mut() = Some(lobby.message[0].id.clone());
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert_eq!(composers(&stage, &look), 2, "the room's and the open thread's");
+    // Opening another room - here a plain direct one - closes the thread
+    // the room left behind: it never stands beside the new room, so the
+    // direct room shows exactly one composer, not two (desk bug, 7 Dec 2026).
+    assert!(desk.show("lora"));
+    assert!(desk.now.thread.borrow().is_none(), "the thread left behind is closed");
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert_eq!(composers(&stage, &look), 1, "a direct room has one composer");
+}
+
 #[test]
 fn the_site_reads_what_was_said_the_headings_and_the_pages() {
     let site = site();
