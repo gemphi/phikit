@@ -1,11 +1,12 @@
-//! A person's tabs as the kit's form `profile` (data/form.tsv), as
-//! Phiegg's profile has them: what they are (info), what they posted,
+//! A person's sections as the kit's form `profile` (data/form.tsv), as
+//! Phiegg's profile has them: what they are (facts), what they posted,
 //! Phiegg's records that are theirs (their PFTs, the items they own, the
-//! drops of their clubs, their trail of sales), their figures (stats),
-//! their clubs, spaces and links. Which tabs, what each holds and how it
-//! is theirs is `data/profile.tsv`; the grids switch their layout and
-//! filter and order as the kit's do. This file only answers what a list
-//! holds and what a press opens.
+//! drops of their clubs, their trails of sales), their figures (stats),
+//! the hosts they are in, their clubs, spaces and links. Each stands on
+//! a ground of its own under its heading, one under another, never a
+//! tab (the user, 7 December 2026). Which sections, what each holds and
+//! how it is theirs is `data/profile.tsv`. This file only answers what
+//! a list holds and what a press opens.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -22,17 +23,12 @@ use crate::part::tool::grouped;
 /// A row of words, as data/listing.tsv reads it.
 type Row = Vec<String>;
 
-/// The paths the form keeps: the tab on, the filter, the order, and the
-/// one a press on a card is told.
-const TAB: &str = "who/tab";
-const FACET: &str = "who/kind";
-const SORT: &str = "who/sort";
+/// The path the form keeps: the one a press on a card is told.
 const OPEN: &str = "who/open";
-/// What a list's name begins with, and a filter's ends with.
+/// What a list's name begins with.
 const LIST: &str = "who.";
-const FACETS: &str = ".facet";
 
-/// A tab of data/profile.tsv.
+/// A section of data/profile.tsv.
 #[derive(Debug, Clone, Default)]
 struct Tab {
     key: String,
@@ -50,8 +46,8 @@ fn table(word: &str) -> Vec<Vec<&'static str>> {
     data::row(data::PROFILE).into_iter().filter(|row| row.first() == Some(&word)).map(|row| row[1..].to_vec()).collect()
 }
 
-/// The tabs of data/profile.tsv, read once: the form asks for its lists
-/// several times a frame, and reading the table each time made a
+/// The sections of data/profile.tsv, read once: the form asks for its
+/// lists several times a frame, and reading the table each time made a
 /// person's page draw four times as slowly as a room (6 December 2026).
 fn tabs() -> &'static [Tab] {
     static READ: std::sync::OnceLock<Vec<Tab>> = std::sync::OnceLock::new();
@@ -86,12 +82,11 @@ struct Card {
     line: String,
     end: String,
     face: String,
-    facet: String,
     rank: f64,
 }
 
 /// What a person's profile holds, read once for each person shown:
-/// whose, every tab's cards, the facts and the figures.
+/// whose, every section's cards, the facts and the figures.
 #[derive(Default)]
 struct Kept {
     id: String,
@@ -129,13 +124,13 @@ impl Held {
         (kept.facts, kept.stats) = (facts, stats);
     }
 
-    /// A tab's cards.
+    /// A section's cards.
     fn cards(&self, key: &str) -> Vec<Card> {
         self.fresh();
         self.kept.borrow().cards.iter().find(|(name, _)| name == key).map(|(_, cards)| cards.clone()).unwrap_or_default()
     }
 
-    /// How many cards a tab holds, none copied.
+    /// How many cards a section holds, none copied.
     fn count(&self, key: &str) -> usize {
         self.fresh();
         self.kept.borrow().cards.iter().find(|(name, _)| name == key).map_or(0, |(_, cards)| cards.len())
@@ -174,10 +169,20 @@ impl Held {
                         true => facet.clone(),
                         false => found.line.clone(),
                     };
-                    Card { open: format!("rec:{}:{}", tab.kind, found.id), title, picture, line, end: end.split('T').next().unwrap_or_default().to_string(), face: found.face.clone(), rank: found.row.get(&tab.sort).and_then(Value::as_f64).unwrap_or_default(), facet }
+                    Card { open: format!("rec:{}:{}", tab.kind, found.id), title, picture, line, end: end.split('T').next().unwrap_or_default().to_string(), face: found.face.clone(), rank: found.row.get(&tab.sort).and_then(Value::as_f64).unwrap_or_default() }
                 }).collect()
             }
             "club" => one.club.iter().map(|club| Card { open: format!("rec:club:{}", desk.book().key("club", &club.id)), title: club.name.clone(), line: text.get("person.holder").replace("{n}", &grouped(club.holder)), face: face(Some(&club.mark)), rank: club.holder as f64, ..Card::default() }).collect(),
+            // The hosts they are in: a room of the host lists them, or a
+            // space of theirs names it; each a page away.
+            "venue" => desk.site.venue.iter().filter(|venue| one.space.iter().any(|space| *space == venue.id || *space == venue.label) || venue.plate.iter().any(|plate| plate.member.contains(&one.id))).map(|venue| Card {
+                open: format!("place:{}", venue.id),
+                title: venue.label.clone(),
+                line: text.get("person.inside").replace("{n}", &grouped(venue.count)),
+                face: face(venue.mark.as_ref()),
+                rank: venue.count as f64,
+                ..Card::default()
+            }).collect(),
             "space" => one.space.iter().filter_map(|space| desk.site.venue.iter().find(|venue| venue.label == *space)).map(|venue| Card {
                 open: venue.plate.first().map(|plate| format!("room:{}", plate.id)).unwrap_or_default(),
                 title: venue.label.clone(),
@@ -191,7 +196,7 @@ impl Held {
         }
     }
 
-    /// The facts of the info tab: their Phiegg record's fields, else their
+    /// The facts: their Phiegg record's fields, else their
     /// membership's; ids named by what they name.
     fn facts(&self, id: &str) -> Vec<Row> {
         let (book, text) = (self.desk.book(), &self.desk.text);
@@ -215,8 +220,8 @@ impl Held {
         }).collect()
     }
 
-    /// The figures of the stats tab: how much every other tab holds, then
-    /// the sums data/profile.tsv names.
+    /// The figures: how much every other section holds, then the sums
+    /// data/profile.tsv names.
     fn stats(&self, id: &str) -> Vec<Row> {
         let (book, text) = (self.desk.book(), &self.desk.text);
         let every = tabs();
@@ -233,74 +238,22 @@ impl Held {
         row
     }
 
-    /// The tabs that hold something, and the one on.
-    fn shown(&self) -> (Vec<Tab>, String) {
-        let shown: Vec<Tab> = tabs().iter().filter(|tab| match tab.show.as_str() {
-            "info" => !self.kept(false).is_empty(),
-            "stat" => !self.kept(true).is_empty(),
-            _ => self.count(&tab.key) > 0,
-        }).cloned().collect();
-        let kept = self.desk.shelf.get(TAB);
-        let on = shown.iter().find(|tab| tab.key == kept).or(shown.first()).map(|tab| tab.key.clone()).unwrap_or_default();
-        (shown, on)
-    }
-
+    /// A section's rows: the facts, the figures, or its cards as a grid.
     fn rows(&self, name: &str) -> Vec<Row> {
-        let text = &self.desk.text;
-        let Some(name) = name.strip_prefix(LIST) else { return Vec::new() };
-        match name {
-            "tab" => {
-                let (shown, _) = self.shown();
-                shown.iter().map(|tab| {
-                    let word = text.get(&format!("person.{}", tab.key));
-                    let said = match tab.show.as_str() {
-                        "info" | "stat" => word.to_string(),
-                        _ => format!("{word} {}", grouped(self.count(&tab.key) as u64)),
-                    };
-                    vec![tab.key.clone(), said, tab.icon.clone()]
-                }).collect()
-            }
-            "sort" => data::row(data::FILTER).into_iter().filter(|row| row.first() == Some(&"who.sort")).map(|row| row[1..].iter().map(|cell| cell.to_string()).collect()).collect(),
-            _ => {
-                let (key, facet) = match name.strip_suffix(FACETS) {
-                    Some(key) => (key, true),
-                    None => (name, false),
-                };
-                if self.shown().1 != key {
-                    return Vec::new();
-                }
-                let show = tabs().iter().find(|tab| tab.key == key).map(|tab| tab.show.clone()).unwrap_or_default();
-                match (show.as_str(), facet) {
-                    ("info", _) => self.kept(false),
-                    ("stat", _) => self.kept(true),
-                    (_, true) => self.facets(key),
-                    (_, false) => self.grid(key),
-                }
-            }
+        let Some(key) = name.strip_prefix(LIST) else { return Vec::new() };
+        let show = tabs().iter().find(|tab| tab.key == key).map(|tab| tab.show.clone()).unwrap_or_default();
+        match show.as_str() {
+            "info" => self.kept(false),
+            "stat" => self.kept(true),
+            _ => self.grid(key),
         }
     }
 
-    /// A tab's filter: all, then each value its records have, by name.
-    fn facets(&self, key: &str) -> Vec<Row> {
-        let book = self.desk.book();
-        let mut seen: Vec<String> = Vec::new();
-        self.cards(key).into_iter().map(|card| card.facet).filter(|facet| !facet.is_empty()).for_each(|facet| if !seen.contains(&facet) { seen.push(facet) });
-        if seen.len() < 2 {
-            return Vec::new();
-        }
-        let all = vec![String::new(), self.desk.text.get("filter.all").to_string(), "layers".to_string()];
-        std::iter::once(all).chain(seen.into_iter().map(|value| vec![value.clone(), book.named(&value).map(|found| found.name.clone()).unwrap_or(value), String::new()])).collect()
-    }
-
-    /// A tab's cards as the grid's rows, filtered and in the order chosen.
+    /// A section's cards as the grid's rows, the highest first.
     fn grid(&self, key: &str) -> Vec<Row> {
-        let (facet, sort) = (self.desk.shelf.get(FACET), self.desk.shelf.get(SORT));
-        let mut cards: Vec<Card> = self.cards(key).into_iter().filter(|card| facet.is_empty() || card.facet == facet).collect();
-        match sort.as_str() {
-            "name" => cards.sort_by_key(|card| card.title.to_lowercase()),
-            _ => cards.sort_by(|a, b| b.rank.total_cmp(&a.rank).then_with(|| b.end.cmp(&a.end))),
-        }
-        // A card with neither picture nor face wears its tab's icon.
+        let mut cards: Vec<Card> = self.cards(key);
+        cards.sort_by(|a, b| b.rank.total_cmp(&a.rank).then_with(|| b.end.cmp(&a.end)));
+        // A card with neither picture nor face wears its section's icon.
         let icon = tabs().iter().find(|tab| tab.key == key).map(|tab| tab.icon.clone()).unwrap_or_default();
         cards.into_iter().map(|card| {
             let mark = match card.picture.is_empty() && card.face.is_empty() {
@@ -322,6 +275,11 @@ impl Held {
                 desk.open_record(kind, id);
             }
             Some(("room", id)) => _ = desk.show(id),
+            // A host they are in: a page over everything.
+            Some(("place", id)) => {
+                let name = desk.site.venue.iter().find(|venue| venue.id == id).map(|venue| venue.label.clone()).unwrap_or_default();
+                desk.wish.borrow_mut().push(appkit::pui::window::PDeed::Go(appkit::pui::window::PStep::new(super::PLACE, id, &name)));
+            }
             // Another person: as a page, another page on the trail.
             Some(("who", id)) => match &self.page {
                 Some(_) => {
@@ -342,46 +300,35 @@ fn own() -> String {
 
 impl PState for Held {
     fn get(&self, path: &str) -> String {
-        match path {
-            TAB => self.shown().1,
-            _ => self.desk.shelf.get(path),
-        }
+        self.desk.shelf.get(path)
     }
 
     fn set(&self, path: &str, value: &str) {
         match path {
             OPEN => self.open(value),
-            // Another tab begins with no filter.
-            TAB => {
-                self.desk.shelf.set(TAB, value);
-                self.desk.shelf.set(FACET, "");
-            }
             _ => self.desk.shelf.set(path, value),
         }
     }
 }
 
 /// The profile's form and lists, as the kit's tables write them, made
-/// from data/profile.tsv's tabs: its tabs, then a block for each, facts
-/// for info and stats, else a grid with its layout, its filter where its
-/// records have one, and its order. One tab, one row of that table.
+/// from data/profile.tsv's sections: a block for each under no tabs, so
+/// each stands on its own ground under its heading, one under another;
+/// facts for the facts and the stats, a grid for the rest. One section,
+/// one row of that table.
 pub fn tables() -> (String, String) {
-    let mut form = String::from("profile\ttabs\ttab\t-\twho.tab\twho/tab\t-\t-\n");
-    let mut list = String::from("who.tab\twho.tab\t0\t1\t2\nwho.sort\twho.sort\t0\ttext:1\t2\n");
+    let mut form = String::new();
+    let mut list = String::new();
     for tab in tabs() {
         let key = &tab.key;
         match tab.show.as_str() {
             "info" | "stat" => {
-                form += &format!("profile\tfacts\twho.{key}\tperson.{key}\twho.{key}\t-\ttab\t-\n");
+                form += &format!("profile\tfacts\twho.{key}\tperson.{key}\twho.{key}\t-\t-\t-\n");
                 list += &format!("who.{key}\twho.{key}\t0\t1\t-\t-\t-\t-\t-\t-\t-\t2\n");
             }
             _ => {
-                let filter = match tab.show == "kind" && !tab.facet.is_empty() {
-                    true => format!(" drop=filter:who.{key}.facet:who/kind"),
-                    false => String::new(),
-                };
-                form += &format!("profile\tgrid\twho.{key}\tperson.{key}\twho.{key}\twho/open\ttab\tlayout{filter} drop=sort:who.sort:who/sort\n");
-                list += &format!("who.{key}\twho.{key}\t0\t1\t2\t-\t-\t-\t-\t3\t4\t5\t-\t6\nwho.{key}.facet\twho.{key}.facet\t0\t1\t2\n");
+                form += &format!("profile\tgrid\twho.{key}\tperson.{key}\twho.{key}\twho/open\t-\t-\n");
+                list += &format!("who.{key}\twho.{key}\t0\t1\t2\t-\t-\t-\t-\t3\t4\t5\t-\t6\n");
             }
         }
     }
@@ -401,7 +348,7 @@ pub fn form_of(desk: &Desk, page: Option<Rc<RefCell<Option<String>>>>) -> PForm 
     let state: Vec<(String, Rc<dyn PState>)> = vec![("who".to_string(), held), ("ui".to_string(), desk.shelf.clone())];
     let (form, list) = tables();
     let source = Rc::new(PListed::new(&format!("{}{list}", data::LISTING), Rc::new(move |name: &str| rows.rows(name)), desk.text.clone(), state));
-    PForm::new("profile", &format!("{}{form}", data::FORM), source, desk.text.clone(), desk.shade.clone()).bare()
+    PForm::new("profile", &format!("{}{form}", data::FORM), source, desk.text.clone(), desk.shade.clone())
 }
 
 #[cfg(test)]
@@ -427,7 +374,8 @@ mod tests {
         assert_eq!((count("item", "nobody"), count("trail", "nobody")), (0, 0));
         // Every tab the web's profile has: her shots, the hosts she owns or
         // is in, the club she founded.
-        assert!(count("feed", "u_ines") >= 5 && count("host", "u_ines") > 0 && count("founded", "u_ines") > 0, "{} {} {}", count("feed", "u_ines"), count("host", "u_ines"), count("founded", "u_ines"));
+        // (The hosts they are in are the site's, not the book's: `venue`.)
+        assert!(count("feed", "u_ines") >= 5 && count("founded", "u_ines") > 0, "{} {}", count("feed", "u_ines"), count("founded", "u_ines"));
     }
 
     #[test]
@@ -442,9 +390,9 @@ mod tests {
     }
 
     #[test]
-    fn the_profile_s_form_is_made_from_its_tabs_one_row_each() {
+    fn the_profile_s_form_is_made_from_its_sections_one_row_each_under_no_tabs() {
         let (form, list) = super::tables();
         assert!(tabs().iter().all(|tab| form.contains(&format!("\twho.{}\tperson.{}\t", tab.key, tab.key)) && list.contains(&format!("who.{}\twho.{}\t", tab.key, tab.key))));
-        assert!(form.contains("drop=filter:who.feed.facet:who/kind") && !form.contains("drop=filter:who.linked.facet"));
+        assert!(!form.contains("\ttabs\t") && !form.contains("drop=") && form.lines().all(|line| line.ends_with("\t-\t-")), "{form}");
     }
 }

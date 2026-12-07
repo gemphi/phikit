@@ -43,7 +43,7 @@ fn step_24_a_press_on_a_face_puts_that_person_beside_the_room() {
     // Its arrow opens them whole, as a page of the trail over the room;
     // the card goes. The way back is the room again.
     let arrow = drawn(&stage, &look).iter().rev().find_map(|mark| match mark {
-        appkit::pui::core::PMark::Icon { name, rect, .. } if name == "arrow-left" => Some(rect.center()),
+        appkit::pui::core::PMark::Icon { name, rect, .. } if name == "arrow-right" => Some(rect.center()),
         _ => None,
     });
     assert!(stage.send(&PEvent::PointerDown(arrow.expect("the card's arrow"))));
@@ -53,49 +53,52 @@ fn step_24_a_press_on_a_face_puts_that_person_beside_the_room() {
     // The people's place puts them beside the room, as a press on a face
     // there does (part/present.rs).
     *desk.now.who.borrow_mut() = Some("tavi".to_string());
-    // They stand where the people of the room stood, beside the stream.
+    // They stand where the people of the room stood, beside the stream:
+    // a column of three. The head row holds their name and line; the
+    // foot row Follow, Chat and Mute; between them who they are and
+    // their sections, each under its plural heading, never a tab.
     let text = laid(&mut stage, &look, DESK);
     let words = |name: &str| desk.text.get(name).to_string();
     assert!(text.contains(&words("person.title")) && !text.contains(&"On the line".to_string()), "{text:?}");
     assert!(text.contains(&"I will bring both versions.".to_string()));
-    assert!(text.contains(&"tavi · Member · Away".to_string()) && text.contains(&"Member since · Jun 2026".to_string()), "{text:?}");
-    // The tabs (the kit's form, as Phiegg's profile has them) say how
-    // much each holds: who they are linked to, the spaces they are in,
-    // the pictures they posted.
-    let pane = |name: &str, count: usize| format!("{} {count}", words(name));
-    // Their picture is large at the top: the wheel lifts it away over
-    // the tabs first.
+    assert!(text.contains(&"tavi · Member · Away".to_string()), "{text:?}");
+    assert!([words("person.follow"), words("person.message"), words("person.mute")].iter().all(|word| text.contains(word)), "{text:?}");
+    assert!([words("person.info"), words("person.host"), words("person.space"), words("person.shot"), words("person.linked")].iter().all(|word| text.contains(word)), "{text:?}");
+    assert!(text.contains(&words("person.since")) && text.contains(&"Jun 2026".to_string()), "{text:?}");
+    // The sections stand one under another: the wheel brings the lower
+    // ones up. Their pictures open in the viewer, among their own alone.
     let side = rect(&stage, "room");
-    assert!(stage.send(&PEvent::Scroll(PPoint::new(side.origin.x + side.size.width - 40.0, side.center().y), PPoint::new(0.0, -400.0))));
-    laid(&mut stage, &look, DESK);
-    // (A row of tabs shows a few at a time: its arrows bring the rest.)
-    assert!(text.contains(&words("person.info")), "{text:?}");
-    assert!([pane("person.linked", 1), pane("person.space", 1), pane("person.shot", 1)].iter().all(|pane| super::tab_to(&mut stage, &look, "room", pane)));
-    assert!(super::tab_to(&mut stage, &look, "room", &pane("person.space", 1)) && press(&mut stage, &look, &pane("person.space", 1)) && shown(&stage, &look).contains(&"Phiace".to_string()));
-    // Their pictures open in the viewer, among their own alone.
-    assert!(super::tab_to(&mut stage, &look, "room", &pane("person.shot", 1)) && press(&mut stage, &look, &pane("person.shot", 1)));
-    let side = rect(&stage, "room");
-    let shot = drawn(&stage, &look).iter().rev().find_map(|mark| match mark {
-        // Its top, which is in sight under the tabs.
-        PMark::Picture { name, rect, .. } if name == "phiegg:worlds/w_brocade.png" && rect.origin.x > side.origin.x + side.size.width / 2.0 => Some(rect.origin.plus(PPoint::new(16.0, 16.0))),
+    let at = PPoint::new(side.origin.x + side.size.width - 40.0, side.center().y);
+    let picture = |stage: &PStage| drawn(stage, &look).iter().rev().find_map(|mark| match mark {
+        PMark::Picture { name, rect, .. } if name == "phiegg:worlds/w_brocade.png" && rect.origin.x > side.origin.x + side.size.width / 2.0 && side.contains(rect.center()) => Some(rect.center()),
         _ => None,
     });
-    assert!(stage.send(&PEvent::PointerDown(shot.expect("their picture"))));
+    for _ in 0..30 {
+        if picture(&stage).is_some() {
+            break;
+        }
+        stage.send(&PEvent::Scroll(at, PPoint::new(0.0, -200.0)));
+        laid(&mut stage, &look, DESK);
+    }
+    assert!(stage.send(&PEvent::PointerDown(picture(&stage).expect("their picture, scrolled into sight"))));
     assert_eq!((stage.window.modal(), desk.now.album.borrow().len(), desk.view.get()), (Some("view"), 1, Some(0)));
     assert!(stage.send(&PEvent::KeyDown(PEvent::ESCAPE)));
     // Who they are linked to is read when asked; a press opens them.
-    assert!(super::tab_to(&mut stage, &look, "room", &pane("person.linked", 1)) && press(&mut stage, &look, &pane("person.linked", 1)));
-    // Their card is under the tabs: the profile is scrolled to it.
-    let tab = super::written(&stage, &look, &pane("person.linked", 1)).expect("the tab");
-    stage.send(&PEvent::Scroll(tab, PPoint::new(0.0, -100000.0)));
-    let linked = drawn(&stage, &look).iter().find_map(|mark| match mark {
-        PMark::Text { at, text, .. } if text == "Lora Vale" && at.x > side.origin.x + side.size.width / 2.0 => Some(at.plus(PPoint::new(2.0, 2.0))),
+    let linked = |stage: &PStage| drawn(stage, &look).iter().rev().find_map(|mark| match mark {
+        PMark::Text { at, text, .. } if text == "Lora Vale" && at.x > side.origin.x + side.size.width / 2.0 && side.contains(*at) => Some(at.plus(PPoint::new(2.0, 2.0))),
         _ => None,
     });
-    assert!(stage.send(&PEvent::PointerDown(linked.expect("who they are linked to"))));
+    for _ in 0..30 {
+        if linked(&stage).is_some() {
+            break;
+        }
+        stage.send(&PEvent::Scroll(at, PPoint::new(0.0, -200.0)));
+        laid(&mut stage, &look, DESK);
+    }
+    assert!(stage.send(&PEvent::PointerDown(linked(&stage).expect("who they are linked to"))));
     assert_eq!(desk.now.who.borrow().as_deref(), Some("lora"));
-    let text = shown(&stage, &look);
-    assert!(text.contains(&"I run Lora Land and the Spark show.".to_string()) && text.contains(&"Host".to_string()) && text.contains(&pane("person.linked", 2)), "{text:?}");
+    let text = laid(&mut stage, &look, DESK);
+    assert!(text.contains(&"I run Lora Land and the Spark show.".to_string()) && text.contains(&"Host".to_string()), "{text:?}");
     // Widened over the room, to see all of them while talking: what was
     // said gives it its place, and comes back when it is put beside.
     assert!(press(&mut stage, &look, &words("person.wide")) && desk.now.wide.get());

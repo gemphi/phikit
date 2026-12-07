@@ -95,7 +95,7 @@ impl Person {
                 self.desk.shelf.set(crate::part::way::more::WHO, &id);
                 self.desk.wish.borrow_mut().push(crate::part::Way::step(crate::part::way::more::MORE));
             }
-            Some(Act::Back | Act::Wide | Act::Host(..)) | None => {}
+            Some(Act::Back | Act::Wide) | None => {}
         }
         true
     }

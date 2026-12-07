@@ -5,7 +5,11 @@
 //! place to a call this window is in (`call`). A press on a
 //! face puts that person (`person`) in the people's place and, where
 //! the part is narrow, in the room's. A voice room has who is in it
-//! and its way in (`voice`) where another has what was said.
+//! and its way in (`voice`) where another has what was said. A person
+//! comes in sliding from the right, as a drawer does, over the people's
+//! place (the user, 7 December 2026: "if something is opening on the
+//! right, it's a drawer ... it must slide smoothly"), in the time the
+//! theme gives a drawer.
 //!
 //! A page is made of blocks, as the app's own file writes them. A block
 //! that is a room is drawn here; one of a kind this window does not
@@ -16,6 +20,8 @@ use appkit::pui::layout::{GRIP, PSide, PSplit};
 
 mod edge;
 
+use std::cell::Cell;
+
 
 use super::{Calling, DIM, Desk, GAP, LINE, Person, Present, RADIUS, Stream, Voice};
 
@@ -25,6 +31,9 @@ use super::{Calling, DIM, Desk, GAP, LINE, Person, Present, RADIUS, Stream, Voic
 pub const SPLIT: &str = "room.split";
 pub const SIDE: &str = "room.side";
 pub const SHARE: &str = "room.share";
+/// The theme's token for how long a drawer takes to slide all its way,
+/// which a person beside the room takes too.
+pub const SLIDE: &str = "modal.time";
 
 /// A room: its stream and its people.
 pub struct Room {
@@ -45,11 +54,33 @@ pub struct Room {
     /// The edge between the stream and the people's column, which the
     /// pointer drags.
     edge: PSplit,
+    /// Whether a person stood beside the room last frame, and the moment
+    /// they came, from which they slide in.
+    had: Cell<bool>,
+    came: Cell<u128>,
 }
 
 impl Room {
     pub fn new(desk: Desk) -> Room {
-        Room { frame: PRect::default(), stream: Stream::new(desk.clone()), calling: Calling::new(desk.clone()), voice: Voice::new(desk.clone()), present: Present::new(desk.clone()), person: Person::new(desk.clone()), thread: Stream::thread(desk.clone()), pop: Person::pop(desk.clone()), edge: PSplit::new(PSide::End, Room::kept(&desk)), desk }
+        Room { frame: PRect::default(), stream: Stream::new(desk.clone()), calling: Calling::new(desk.clone()), voice: Voice::new(desk.clone()), present: Present::new(desk.clone()), person: Person::new(desk.clone()), thread: Stream::thread(desk.clone()), pop: Person::pop(desk.clone()), edge: PSplit::new(PSide::End, Room::kept(&desk)), had: Cell::default(), came: Cell::default(), desk }
+    }
+
+    /// How far the person has come in: 0 at the right edge, 1 in place,
+    /// eased so the end is soft; 1 once the slide's time has passed.
+    fn slid(&self) -> f32 {
+        let time = self.desk.size(SLIDE).max(1.0);
+        let part = (crate::hour::moment().saturating_sub(self.came.get()) as f32 / time).min(1.0);
+        part * (2.0 - part)
+    }
+
+    /// Draw the person where they stand, slid in from the right of their
+    /// place by what is left of the way, clipped to it.
+    fn person_slid(&self, paint: &mut dyn PPaint, origin: PPoint) {
+        let place = self.person.frame();
+        let by = (1.0 - self.slid()) * place.size.width;
+        paint.clip(PRect { origin: origin.plus(place.origin), size: place.size });
+        show(&self.person, paint, origin.plus(PPoint::new(by, 0.0)));
+        paint.unclip();
     }
 
 
@@ -98,7 +129,7 @@ impl PDraw for Room {
             show(&self.calling, paint, origin);
             return match self.threaded() {
                 true => show(&self.thread, paint, origin),
-                false => show(&self.person, paint, origin),
+                false => self.person_slid(paint, origin),
             };
         }
         // A voice room's column stands on a ground of its own, against
@@ -118,7 +149,13 @@ impl PDraw for Room {
         }
         match (self.threaded(), self.picked()) {
             (true, _) => show(&self.thread, paint, origin),
-            (false, true) => show(&self.person, paint, origin),
+            // The people stay under the person while they slide in.
+            (false, true) => {
+                if self.slid() < 1.0 && self.present.frame().size.height > 0.0 {
+                    show(&self.present, paint, origin);
+                }
+                self.person_slid(paint, origin);
+            }
             // The people where they have a place: none in a narrow room.
             (false, false) if self.present.frame().size.height > 0.0 => show(&self.present, paint, origin),
             (false, false) => {}
@@ -191,8 +228,15 @@ impl PView for Room {
         // A machine that joined Work sync again keeps its new key.
         #[cfg(not(target_family = "wasm"))]
         self.desk.work.tend();
-        // The person beside it moves its tabs' light.
-        self.stream.tick() | self.present.tick() | self.person.tick()
+        // A person who has just come stands at the right edge and slides
+        // in: drawn every frame until they are in place.
+        let picked = self.picked() && !self.threaded();
+        if picked != self.had.get() {
+            self.had.set(picked);
+            self.came.set(crate::hour::moment());
+        }
+        let sliding = picked && self.slid() < 1.0;
+        self.stream.tick() | self.present.tick() | self.person.tick() | sliding
     }
 
     /// Who is on the line, and what Phiora last said of the room.

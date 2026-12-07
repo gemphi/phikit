@@ -1,14 +1,15 @@
 //! A person, beside the room: the one profile the web's room shows on
 //! a press of a face (`profileOf` in
-//! `puikit/app/phi-kit/src/blocks/Room.tsx`). The picture over it,
-//! their face, name, handle, what they are there and whether they are
-//! about; what they say of themself and their tags; what to do (write
-//! to them, follow them, mute them, which keeps what they said out of
-//! the streams); since when they are a member; and under it their tabs
-//! as Phiegg's profile has them, the kit's form `profile`
-//! (`person/held.rs`, `data/profile.tsv`): info, pictures, PFTs, items,
-//! drops, trail, stats, clubs, spaces, links, each a grid with its
-//! layout, filter and order. The way back to who is here is at its head.
+//! `puikit/app/phi-kit/src/blocks/Room.tsx`), laid as the user asked on
+//! 7 December 2026: a column of three. At its top the head row (their
+//! face, their name and line, the marks: the one friendship step and
+//! More), still while the rest scrolls; in its middle who they are and
+//! their sections, each on a ground of its own under its plural name
+//! (Facts, Pictures, Hosts, Spaces, Links and the rest Phiegg's profile
+//! has: `person/held.rs`, `data/profile.tsv`), never tabs; at its foot
+//! the row of what to do: Follow, Chat, Mute. The way back to who is
+//! here is at its head. It comes in sliding, as a drawer does
+//! (`room.rs`).
 //!
 //! Its controls are rows of `data/act.tsv`; its words `person.*` in
 //! `data/text.tsv`.
@@ -16,31 +17,28 @@
 //! As a page of the trail (`Person::paged`, the modal `person`), it is
 //! the person whose id the trail names, not the one beside the room: its
 //! head is appkit's (the way back, the crumbs, Expand at a desk), their
-//! picture runs the whole width a third of the page high, and under what
-//! can be done with them stand their hosts, each a press away (another
-//! page on the trail).
+//! picture runs the whole width a third of the page high, and the same
+//! column stands under it.
 
 mod card;
-mod pop;
 mod held;
+mod pop;
 
 use std::cell::{Cell, RefCell};
 
 use appkit::pui::block::PBand;
-use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
+use appkit::pui::core::light::label;
+use appkit::pui::core::{PDraw, PEvent, PFit, PLight, PPaint, PPoint, PRect, PView};
 use appkit::pui::form::PForm;
-use appkit::pui::layout::section_toned;
+use appkit::pui::layout::{section, section_toned};
 use appkit::pui::state::PState;
 
-use super::{Desk, GAP, Tool, bond};
-use appkit::pui::window::{PDeed, PStep};
+use super::{Desk, GAP, RADIUS, Tool, bond};
 use crate::data;
 use crate::site::Member;
 
-/// The theme's tokens: how large the face is, and how many times as
-/// wide as high the picture over the profile is.
-pub const FACE: &str = "person.face";
-pub const BANNER: &str = "person.banner";
+/// The theme's token: how large the face is in the head row.
+pub const HEAD: &str = "person.head";
 /// The rows of `data/act.tsv` it draws.
 pub const BACK: &str = "back";
 pub const WIDE: &str = "wide";
@@ -61,6 +59,7 @@ pub const HERO: &str = "person.hero";
 enum Act {
     Back,
     Wide,
+    /// The floating card's arrow: them whole, as a page.
     Big,
     Message(String),
     Bond,
@@ -68,8 +67,6 @@ enum Act {
     Mute,
     /// Their more menu, a screen of the path (`way/more.rs`).
     More,
-    /// One of their hosts, by its id and its name: another page.
-    Host(String, String),
 }
 
 /// A person, beside the room.
@@ -79,17 +76,17 @@ pub struct Person {
     tool: Tool,
     origin: Cell<PPoint>,
     spot: RefCell<Vec<(PRect, Act)>>,
-    /// Their tabs, under who they are: where they begin, down the pane,
-    /// and how far who they are is scrolled away over them.
+    /// Their sections, under who they are: where they begin, down the
+    /// pane, and how far who they are is scrolled away over them.
     form: RefCell<PForm>,
     under: Cell<f32>,
     lift: Cell<f32>,
-    /// How far down its head row ends: the way back and Expand stay in
-    /// sight there while who they are scrolls away under it.
+    /// How far down the head ends: the way back, Expand and the head row
+    /// stay in sight there while who they are scrolls away under it.
     fixed: Cell<f32>,
-    /// Whether their face fills the column's width, and where the arrow
-    /// that says so was drawn.
-    big: Cell<bool>,
+    /// Where the foot row begins, down the pane: the sections end there.
+    foot: Cell<f32>,
+    /// Where the floating card's arrow was drawn.
     grow: Cell<PRect>,
     /// Whether it is the card floating over the room (person/pop.rs), and
     /// where it floated when it was drawn last, in the window.
@@ -104,7 +101,7 @@ pub struct Person {
 impl Person {
     pub fn new(desk: Desk) -> Person {
         let form = RefCell::new(held::form(&desk));
-        Person { frame: PRect::default(), desk, tool: Tool::read(data::ACT), origin: Cell::default(), spot: RefCell::default(), form, under: Cell::default(), lift: Cell::default(), fixed: Cell::default(), big: Cell::default(), grow: Cell::default(), pop: false, placed: Cell::default(), paged: false, own: std::rc::Rc::default() }
+        Person { frame: PRect::default(), desk, tool: Tool::read(data::ACT), origin: Cell::default(), spot: RefCell::default(), form, under: Cell::default(), lift: Cell::default(), fixed: Cell::default(), foot: Cell::default(), grow: Cell::default(), pop: false, placed: Cell::default(), paged: false, own: std::rc::Rc::default() }
     }
 
     /// The pages of the trail a person and a host are, for the app.
@@ -128,16 +125,6 @@ impl Person {
         self.desk.person(&id)
     }
 
-    /// The hosts they are in: those with a room that lists them, or
-    /// that a space of theirs names. Each by its id, its name and its
-    /// icon.
-    pub fn hosts(&self, one: &Member) -> Vec<(String, String, String)> {
-        let named = |venue: &crate::site::Venue| one.space.iter().any(|space| *space == venue.id || *space == venue.label);
-        let listed = |venue: &crate::site::Venue| venue.plate.iter().any(|plate| plate.member.contains(&one.id));
-        let venue = self.desk.site.venue.iter().filter(|venue| named(venue) || listed(venue));
-        venue.map(|venue| (venue.id.clone(), venue.label.clone(), self.desk.icon(&venue.icon).to_string())).collect()
-    }
-
     /// The colour their picture has on the whole, for the card's ground:
     /// the picture over the profile, else their face.
     fn tone(&self, paint: &dyn PPaint, one: &Member) -> Option<appkit::pui::core::PColor> {
@@ -149,9 +136,11 @@ impl Person {
     /// What can be done with somebody, in order: write to them; the one
     /// step their standing as a friend allows (ask, take the request back,
     /// accept, part - lit while they are friends or were asked); follow
-    /// them; mute them; and More, their menu. Each a control of `data/act.tsv` as a pill (icon,
-    /// word, whether it is on) and what a press on it does. Nothing for
-    /// the person themself. The profile and its floating card draw these.
+    /// them; mute them; and More, their menu. Each a control of
+    /// `data/act.tsv` as a pill (icon, word, whether it is on) and what a
+    /// press on it does. Nothing for the person themself. The floating
+    /// card draws these in a row; the profile splits them between its
+    /// head (`marks`) and its foot (`foot_deeds`).
     fn deeds<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
         let text = &self.desk.text;
         let other = one.id != self.desk.site.me;
@@ -165,12 +154,52 @@ impl Person {
         ];
         all.into_iter().filter(|_| other).filter_map(|(name, act, on)| self.tool.of(name, on, text).map(|(icon, word)| ((icon, word, on), act))).collect()
     }
+
+    /// The marks, icons alone: the friendship step and More; on the
+    /// floating card the arrow that opens them whole first. Beside the
+    /// room they stand at the end of the way back's row, before Expand;
+    /// as a page and on the card, at the end of the head row.
+    fn marks<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
+        let arrow = Some((("arrow-right", "", false), Act::Big)).filter(|_| self.pop);
+        let icon = self.deeds(one).into_iter().filter(|(_, act)| matches!(act, Act::Bond | Act::More)).map(|((icon, _, on), act)| ((icon, "", on), act));
+        arrow.into_iter().chain(icon).collect()
+    }
+
+    /// The foot's row: Follow, Chat lit as the one that matters, Mute.
+    fn foot_deeds<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
+        let mut deed: Vec<_> = self.deeds(one).into_iter().filter(|(_, act)| matches!(act, Act::Message(_) | Act::Follow | Act::Mute)).collect();
+        deed.sort_by_key(|(_, act)| match act {
+            Act::Follow => 0,
+            Act::Message(_) => 1,
+            _ => 2,
+        });
+        deed.into_iter().map(|((icon, word, on), act)| ((icon, word, on || matches!(act, Act::Message(_))), act)).collect()
+    }
+
+    /// Do what a press on the profile asked.
+    fn act(&self, act: Act, who: &str) {
+        match act {
+            Act::Back => {
+                *self.desk.now.who.borrow_mut() = None;
+                self.desk.now.wide.set(false);
+            }
+            Act::Wide => self.desk.now.wide.set(!self.desk.now.wide.get()),
+            Act::Big => {}
+            Act::Message(room) => _ = self.desk.show(&room),
+            Act::Bond => self.desk.befriend(who),
+            Act::Follow => self.desk.follow(who),
+            Act::Mute => self.desk.mute(who),
+            Act::More => {
+                self.desk.shelf.set(super::way::more::WHO, who);
+                self.desk.wish.borrow_mut().push(super::Way::step(super::way::more::MORE));
+            }
+        }
+    }
 }
 
 impl PDraw for Person {
-    /// The pane is made of the kit's blocks, in sections, each on a
-    /// ground of its own: the way back; who they are; what can be done
-    /// with them; and their tabs, the kit's form, in the room left.
+    /// The column of three: the head, still; who they are and their
+    /// sections, which scroll; the foot, still.
     fn draw(&self, paint: &mut dyn PPaint, origin: PPoint) {
         if self.pop {
             return self.draw_pop(paint, origin);
@@ -181,57 +210,65 @@ impl PDraw for Person {
         let mut spot = Vec::new();
         self.origin.set(origin);
         paint.clip(PRect { origin, size: self.frame.size });
-        let begin = origin.y + gap / 2.0;
+        let mut top = origin.y + gap / 2.0;
         // The way back, and what this is; at the end, widen it over the
         // room to see everything while talking, or put it back beside.
         // As a page, the head row is appkit's: the page's own head.
-        let back: Vec<(&str, &str, bool)> = self.tool.of(BACK, false, text).map(|(icon, _)| (icon, text.get("person.title"), false)).into_iter().filter(|_| !self.paged).collect();
-        spot.extend(back.draw(paint, PPoint::new(left, begin)).into_iter().map(|rect| (rect, Act::Back)));
-        let widened = self.desk.now.wide.get();
-        let widen: Vec<(&str, &str, bool)> = self.tool.of(WIDE, widened, text).map(|(icon, word)| (icon, word, widened)).into_iter().filter(|_| !self.paged).collect();
-        spot.extend(widen.draw_end(paint, PPoint::new(left + wide, begin)).into_iter().map(|rect| (rect, Act::Wide)));
-        // Under the head row, who they are scrolls away first.
+        if !self.paged {
+            let back: Vec<(&str, &str, bool)> = self.tool.of(BACK, false, text).map(|(icon, _)| (icon, text.get("person.title"), false)).into_iter().collect();
+            spot.extend(back.draw(paint, PPoint::new(left, top)).into_iter().map(|rect| (rect, Act::Back)));
+            let widened = self.desk.now.wide.get();
+            let mark = self.marks(&one);
+            let widen: Vec<((&str, &str, bool), Act)> = mark.into_iter().chain(self.tool.of(WIDE, widened, text).map(|(icon, word)| ((icon, word, widened), Act::Wide))).collect();
+            let pill: Vec<(&str, &str, bool)> = widen.iter().map(|(pill, _)| *pill).collect();
+            spot.extend(pill.draw_end(paint, PPoint::new(left + wide, top)).into_iter().zip(widen.into_iter().map(|(_, act)| act)));
+            top += back.high(paint) + gap * 0.75;
+        }
+        // The head row, on a ground of its own; as a page it stands under
+        // their picture, and scrolls with it.
         let fixed = match self.paged {
-            true => begin,
-            false => begin + back.high(paint) + gap * 0.75,
+            true => top,
+            false => {
+                // The section draws the head twice, measuring first: the
+                // marks are those of the drawing that counts, the last.
+                let mark = RefCell::new(Vec::new());
+                let end = section(paint, PPoint::new(left, top), wide, &mut |paint| {
+                    let (end, drawn) = self.head(paint, PPoint::new(left, top), wide, &one, false);
+                    *mark.borrow_mut() = drawn;
+                    end
+                });
+                spot.extend(mark.into_inner());
+                end + gap * 0.75
+            }
         };
         self.fixed.set(fixed - origin.y);
+        // The foot row, still at the bottom.
+        let foot = origin.y + self.frame.size.height - self.foot_high(paint) - gap / 2.0;
+        self.foot.set(foot - origin.y);
         paint.unclip();
-        paint.clip(PRect::new(origin.x, fixed, self.frame.size.width, (self.frame.size.height - (fixed - origin.y)).max(0.0)));
+        paint.clip(PRect::new(origin.x, fixed, self.frame.size.width, (foot - fixed).max(0.0)));
         let from = fixed - self.lift.get();
-        // Who they are, as Phiegg's card has it (person/card.rs).
+        // Who they are, on a ground the colour of their picture.
+        let mut drawn = |paint: &mut dyn PPaint| match self.paged {
+            true => self.card(paint, PPoint::new(left, from), wide, &one),
+            false => self.about(paint, PPoint::new(left, from), wide, &one),
+        };
         let tone = self.tone(paint, &one);
-        let mut top = section_toned(paint, PPoint::new(left, from), wide, tone, &mut |paint| self.card(paint, PPoint::new(left, from), wide, &one)) + gap * 0.75;
-        spot.push((self.grow.get(), Act::Big));
-        // What can be done: write to them, befriend them, follow them,
-        // mute them.
-        let deed = self.deeds(&one);
-        let pill: Vec<(&str, &str, bool)> = deed.iter().map(|(pill, _)| *pill).collect();
-        // As many on a line as the column is wide, the rest under them.
-        let (rect, high) = pill.draw_lines(paint, PPoint::new(left, top), wide);
-        spot.extend(rect.into_iter().zip(deed.into_iter().map(|(_, act)| act)));
-        top += match pill.is_empty() {
-            true => 0.0,
-            false => high + gap / 2.0,
-        };
-        // As a page, their hosts: each a press away, another page.
-        let host: Vec<(String, String, String)> = self.hosts(&one).into_iter().filter(|_| self.paged).collect();
-        let pill: Vec<(&str, &str, bool)> = host.iter().map(|(_, label, icon)| (icon.as_str(), label.as_str(), false)).collect();
-        let (rect, high) = pill.draw_lines(paint, PPoint::new(left, top), wide);
-        spot.extend(rect.into_iter().zip(host.iter().map(|(id, label, _)| Act::Host(id.clone(), label.clone()))));
-        top += match pill.is_empty() {
-            true => 0.0,
-            false => high + gap / 2.0,
-        };
+        let under = section_toned(paint, PPoint::new(left, from), wide, tone, &mut drawn) + gap * 0.75;
         paint.unclip();
-        // Their tabs, the kit's form, in the room under all that; who they
-        // are scrolls away over them first.
-        let under = (top - origin.y).max(self.fixed.get());
+        // Their sections, in the room between; who they are scrolls away
+        // over them first.
+        let under = (under - origin.y).max(self.fixed.get());
         self.under.set(under);
         self.lift.set(self.lift.get().clamp(0.0, (under + self.lift.get() - self.fixed.get()).max(0.0)));
         let mut form = self.form.borrow_mut();
-        form.set_frame(PRect::new(self.frame.origin.x, self.frame.origin.y + under, self.frame.size.width, (self.frame.size.height - under).max(0.0)));
+        form.set_frame(PRect::new(self.frame.origin.x, self.frame.origin.y + under, self.frame.size.width, (self.foot.get() - under).max(0.0)));
+        paint.clip(PRect::new(origin.x, origin.y + under, self.frame.size.width, (self.foot.get() - under).max(0.0)));
         form.draw(paint, PPoint::new(origin.x, origin.y + under));
+        paint.unclip();
+        let radius = paint.size(RADIUS);
+        label(paint, PRect::new(origin.x, foot - gap / 4.0, self.frame.size.width, self.frame.size.height - (foot - origin.y) + gap / 4.0), radius, PLight::Rest, true, "");
+        spot.extend(self.foot(paint, PPoint::new(left, foot), wide, &one));
         *self.spot.borrow_mut() = spot;
     }
 }
@@ -264,13 +301,9 @@ impl PView for Person {
         self.paged
     }
 
-    /// A swipe steps their tabs.
-    fn swipe(&mut self, way: i32) -> bool {
-        self.form.get_mut().swipe(way)
-    }
-
-    /// What lies under who they are is the form's: told it as it stands
-    /// there. A press over it is the profile's own.
+    /// What lies between who they are and the foot is the sections':
+    /// told it as it stands there. A press on the head or the foot is the
+    /// profile's own.
     fn respond(&mut self, event: &PEvent) -> bool {
         // The floating card: a press on it or outside it, and Escape.
         match (self.pop, *event) {
@@ -279,10 +312,10 @@ impl PView for Person {
             (true, _) => return false,
             (false, _) => {}
         }
-        let under = self.under.get();
-        let below = |at: PPoint| (at.y >= under).then(|| at.minus(PPoint::new(0.0, under)));
+        let (under, foot) = (self.under.get(), self.foot.get());
+        let below = |at: PPoint| (at.y >= under && at.y < foot).then(|| at.minus(PPoint::new(0.0, under)));
         // A scroll down lifts who they are away first, then scrolls the
-        // tabs; up, the tabs first, then who they are comes back.
+        // sections; up, the sections first, then who they are comes back.
         if let PEvent::Scroll(at, by) = *event {
             let (lift, most) = (self.lift.get(), (under + self.lift.get() - self.fixed.get()).max(0.0));
             let form = self.form.get_mut();
@@ -299,40 +332,21 @@ impl PView for Person {
                 },
             };
         }
+        if let PEvent::PointerDown(at) = *event {
+            let place = at.plus(self.origin.get());
+            let act = self.spot.borrow().iter().find(|(rect, _)| rect.contains(place)).map(|(_, act)| act.clone());
+            if let Some(act) = act {
+                let who = self.who().map(|one| one.id).unwrap_or_default();
+                self.act(act, &who);
+                return true;
+            }
+        }
         let told = match *event {
             PEvent::PointerDown(at) => below(at).map(PEvent::PointerDown),
             PEvent::PointerMove(at) => below(at).map(PEvent::PointerMove),
             // It has no line to type: keys are the window's (Escape).
             _ => None,
         };
-        if let Some(told) = told {
-            return self.form.get_mut().respond(&told);
-        }
-        match *event {
-            PEvent::PointerDown(at) => {
-                let place = at.plus(self.origin.get());
-                let Some(act) = self.spot.borrow().iter().find(|(rect, _)| rect.contains(place)).map(|(_, act)| act.clone()) else { return false };
-                let who = self.who().map(|one| one.id).unwrap_or_default();
-                match act {
-                    Act::Back => {
-                        *self.desk.now.who.borrow_mut() = None;
-                        self.desk.now.wide.set(false);
-                    }
-                    Act::Wide => self.desk.now.wide.set(!self.desk.now.wide.get()),
-                    Act::Big => self.big.set(!self.big.get()),
-                    Act::Message(room) => _ = self.desk.show(&room),
-                    Act::Bond => self.desk.befriend(&who),
-                    Act::Follow => self.desk.follow(&who),
-                    Act::Mute => self.desk.mute(&who),
-                    Act::More => {
-                        self.desk.shelf.set(super::way::more::WHO, &who);
-                        self.desk.wish.borrow_mut().push(super::Way::step(super::way::more::MORE));
-                    }
-                    Act::Host(id, label) => self.desk.wish.borrow_mut().push(PDeed::Go(PStep::new(PLACE, &id, &label))),
-                }
-                true
-            }
-            _ => false,
-        }
+        told.is_some_and(|told| self.form.get_mut().respond(&told))
     }
 }

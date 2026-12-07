@@ -300,6 +300,8 @@ size	shop.more	8
 # left widens it to the whole column, and back), and how many
 # times as wide as high the picture over their profile is (the web's 3/1).
 size	person.face	128
+# How large their face is in the head row of the profile (the user, 7 December 2026: the head is one row of three places).
+size	person.head	56
 size	person.banner	3
 # As a page, how much of its height their picture takes, the whole width.
 size	person.hero	0.33

@@ -65,9 +65,17 @@ fn step_74_in_a_hand_a_person_is_a_page_over_everything_and_their_host_a_press_a
     assert!(page.rect.contains(body.center()) && page.rect.size.width >= body.size.width, "{page:?} over {body:?}");
     let text = shown(&stage, &look);
     assert!(said(&text, &name), "their name on the page: {text:?}");
-    // Their host, a press away: another page.
-    assert!(said(&text, &label), "their host on the page: {text:?}");
-    let at = super::written(&stage, &look, &label).expect("the host is drawn");
+    // Their host, in their Hosts section, a press away: another page.
+    // The section stands under who they are: the wheel brings it up.
+    let host_at = |stage: &PStage| super::written(stage, &look, &label).filter(|at| body.contains(*at));
+    for _ in 0..30 {
+        if host_at(&stage).is_some() {
+            break;
+        }
+        stage.send(&PEvent::Scroll(body.center(), PPoint::new(0.0, -200.0)));
+        stage.lay(PHONE, PMode::of_width(PHONE.width));
+    }
+    let at = host_at(&stage).expect("the host is drawn on the page");
     press(&mut stage, at);
     assert_eq!(pages(&stage), [format!("person {id}"), format!("place {host}")]);
     // The way back: the person again; the crumbs: the room's space.
