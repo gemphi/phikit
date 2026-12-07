@@ -35,6 +35,9 @@ pub struct Mixer {
     most: usize,
     /// Whether nothing of it is played.
     pub deaf: Arc<AtomicBool>,
+    /// Where what is played is handed to as well, while the call is
+    /// recorded (`tape.rs`).
+    pub tap: super::tape::Tap,
 }
 
 /// One caller's line in the mixer. Let go, it is taken out.
@@ -99,10 +102,13 @@ where
             true => 0.0,
             false => loud,
         };
+        let mut taken = Vec::with_capacity(data.len() / channel);
         for frame in data.chunks_mut(channel) {
-            let sample = T::from_sample_((Mixer::next(&mut line, &each) as f32 * loud) as i16);
-            frame.fill(sample);
+            let mixed = Mixer::next(&mut line, &each);
+            taken.push(mixed);
+            frame.fill(T::from_sample_((mixed as f32 * loud) as i16));
         }
+        super::tape::tap(&mixer.tap, super::tape::Way::Heard, &taken);
     };
     device.build_output_stream(config, wanted, |_| {}, None)
 }

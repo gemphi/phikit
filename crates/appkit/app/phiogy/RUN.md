@@ -199,14 +199,16 @@ The system routes a headset's sound by itself; the permission would
 only let the call name a Bluetooth headset among the microphones
 (Android 12 and later). No permission is asked for sharing a screen,
 since a phone shares none: the library's capturer is a desk's
-(`rtc/scene.rs`). Today the package is built without `rtc`, so a call
-on the phone joins, is seen in the room, and carries no sound or
-picture; `build.ps1 -Rtc` builds the real library in, untried, and
-needs the prebuilt WebRTC for Android (`webrtc-android-arm64-release`,
-the same release as Windows'), which the user decides to download.
-With it `cpal` gives the microphone and the sound out through Oboe;
-the camera is Windows-only (`rtc/camera.rs`), so the phone's call
-would say it has no camera. `DEMO.md` says what a demo can show.
+(`rtc/scene.rs`). A package built without `rtc` joins a call and
+carries no sound or picture; `build.ps1 -Rtc` builds the real library
+in. The library's build fetches the prebuilt WebRTC for Android
+(`webrtc-android-arm64-release`, the same release as Windows') from
+GitHub into the build folder unless `LK_CUSTOM_WEBRTC` names a copy,
+and compiles Oboe with the NDK's compiler. With it `cpal` gives the
+microphone and the sound out through Oboe, and the camera is Android's
+own camera2 (`rtc/lens.rs`, `rtc/camera2.rs`): the front one unless
+another is chosen, at the size nearest `data/peer.tsv`'s, turned as
+the sensor stands. `DEMO.md` says what a demo can show.
 
 ## 4. Discord's pictures and videos
 

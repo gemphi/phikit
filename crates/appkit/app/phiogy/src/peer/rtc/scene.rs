@@ -10,24 +10,45 @@
 //! stream of its own so the other end can tell it from a camera, and a
 //! smaller copy is shown in the window. Nothing is kept.
 
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
+#[cfg(not(target_os = "android"))]
+use std::sync::Mutex;
+#[cfg(not(target_os = "android"))]
 use std::sync::atomic::{AtomicBool, Ordering};
+#[cfg(not(target_os = "android"))]
 use std::time::Duration;
 
+#[cfg(not(target_os = "android"))]
 use libwebrtc::desktop_capturer::{CaptureError, DesktopCaptureSourceType, DesktopCapturer, DesktopCapturerOptions, DesktopFrame};
+#[cfg(not(target_os = "android"))]
 use libwebrtc::native::yuv_helper;
+#[cfg(not(target_os = "android"))]
 use libwebrtc::peer_connection_factory::native::PeerConnectionFactoryExt;
+#[cfg(not(target_os = "android"))]
 use libwebrtc::video_frame::{I420Buffer, VideoBuffer, VideoFrame, VideoRotation};
+#[cfg(not(target_os = "android"))]
 use libwebrtc::video_source::VideoResolution;
+#[cfg(not(target_os = "android"))]
 use libwebrtc::video_source::native::NativeVideoSource;
 use libwebrtc::video_track::RtcVideoTrack;
 
+#[cfg(not(target_os = "android"))]
 use super::ear::bytes;
 use super::link::Kit;
-use super::sent::{Hold, Slot, film};
+#[cfg(not(target_os = "android"))]
+use super::sent::{Slot, film};
+use super::sent::Hold;
+#[cfg(not(target_os = "android"))]
 use crate::board::lock;
 
+/// A phone shares no screen: the library's capturer is a desk's.
+#[cfg(target_os = "android")]
+pub fn open(kit: &Arc<Kit>) -> Result<(Hold, RtcVideoTrack), String> {
+    Err(kit.set.word("none").to_string())
+}
+
 /// A picture of the screen as the library sends it.
+#[cfg(not(target_os = "android"))]
 fn frame(taken: &DesktopFrame) -> Option<I420Buffer> {
     let (width, height) = (u32::try_from(taken.width()).ok()?, u32::try_from(taken.height()).ok()?);
     let mut buffer = I420Buffer::new(width, height);
@@ -39,6 +60,7 @@ fn frame(taken: &DesktopFrame) -> Option<I420Buffer> {
 
 /// The screen's thread: find the screen, say how that went, and take a
 /// picture of it at a time until told to stop.
+#[cfg(not(target_os = "android"))]
 fn take(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, String>>, stop: Arc<AtomicBool>, name: String) {
     let set = &kit.set;
     // What sends pictures is made inside the engine's runtime.
@@ -108,6 +130,7 @@ fn take(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, S
 
 /// Share a screen: what keeps it shared, and its track. `Err` where
 /// the system has no screen to give.
+#[cfg(not(target_os = "android"))]
 pub fn open(kit: &Arc<Kit>) -> Result<(Hold, RtcVideoTrack), String> {
     let set = &kit.set;
     let name = film(set, set.word("film.own"), set.word(Slot::Scene.stream()));

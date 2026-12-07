@@ -52,6 +52,8 @@ pub struct Own {
     /// Whether its camera is on, and whether it shares a screen.
     pub camera: bool,
     pub screen: bool,
+    /// The folder the call is recorded into, while it is.
+    pub record: Option<String>,
     /// Whether it plays nothing of what it hears.
     pub deaf: bool,
     /// How loud its microphone hears it, from nothing to 1.
@@ -143,6 +145,9 @@ pub trait Engine: Send {
 
     /// Share a screen, or stop.
     fn share(&mut self, _on: bool) {}
+
+    /// Record the call into that folder, or stop.
+    fn record(&mut self, _into: Option<std::path::PathBuf>) {}
 
     /// Play nothing of what is heard, or play it again.
     fn deaf(&mut self, _on: bool) {}

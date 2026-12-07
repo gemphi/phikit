@@ -8,30 +8,47 @@
 //! colour, NV12), at the size the camera itself gives. Each picture is
 //! sent, and shown in the window as a mirror shows it. Nothing is kept.
 //!
-//! On a system that is not Windows no camera is opened yet.
+//! On Android the phone's camera is `lens.rs`; on a system that is
+//! neither no camera is opened yet.
 
 /// Open the camera and send its pictures: what keeps it open, and its
 /// track. `Err` with why, where there is none or the system refuses it.
-#[cfg(not(target_os = "windows"))]
+#[cfg(not(any(target_os = "windows", target_os = "android")))]
 pub fn open(_kit: &std::sync::Arc<super::link::Kit>) -> Result<(super::sent::Hold, libwebrtc::video_track::RtcVideoTrack), String> {
     Err(String::new())
 }
 
-/// The names of the system's cameras: none yet where it is not Windows.
-#[cfg(not(target_os = "windows"))]
+/// The names of the system's cameras: none yet where it is neither
+/// Windows nor Android.
+#[cfg(not(any(target_os = "windows", target_os = "android")))]
 pub fn list() -> Vec<String> {
     Vec::new()
 }
 
 #[cfg(target_os = "windows")]
 pub use system::{list, open};
+#[cfg(target_os = "android")]
+pub use super::lens::{list, open};
+
+/// A picture's bytes for the window: as a mirror shows it, four
+/// bytes a point.
+#[cfg(any(target_os = "windows", target_os = "android"))]
+pub(super) fn mirror(light: &[u8], colour: &[u8], (width, height): (u32, u32)) -> Vec<u8> {
+    let mut pixel = vec![0u8; (width * height * 4) as usize];
+    libwebrtc::native::yuv_helper::nv12_to_argb(light, width, colour, width, &mut pixel, width * 4, width as i32, height as i32);
+    for row in pixel.chunks_exact_mut((width * 4) as usize) {
+        let mut point: Vec<[u8; 4]> = row.chunks_exact(4).map(|point| [point[0], point[1], point[2], u8::MAX]).collect();
+        point.reverse();
+        row.copy_from_slice(point.as_flattened());
+    }
+    pixel
+}
 
 #[cfg(target_os = "windows")]
 mod system {
     use std::sync::Arc;
     use std::sync::atomic::{AtomicBool, Ordering};
 
-    use libwebrtc::native::yuv_helper;
     use libwebrtc::peer_connection_factory::native::PeerConnectionFactoryExt;
     use libwebrtc::video_frame::{NV12Buffer, VideoFrame, VideoRotation};
     use libwebrtc::video_source::VideoResolution;
@@ -131,19 +148,6 @@ mod system {
         }
     }
 
-    /// A picture's bytes for the window: as a mirror shows it, four
-    /// bytes a point.
-    fn mirror(light: &[u8], colour: &[u8], (width, height): (u32, u32)) -> Vec<u8> {
-        let mut pixel = vec![0u8; (width * height * 4) as usize];
-        yuv_helper::nv12_to_argb(light, width, colour, width, &mut pixel, width * 4, width as i32, height as i32);
-        for row in pixel.chunks_exact_mut((width * 4) as usize) {
-            let mut point: Vec<[u8; 4]> = row.chunks_exact(4).map(|point| [point[0], point[1], point[2], u8::MAX]).collect();
-            point.reverse();
-            row.copy_from_slice(point.as_flattened());
-        }
-        pixel
-    }
-
     /// The camera's thread: open it, say how that went, and read it
     /// until told to stop. The device is closed before the thread ends.
     fn read(kit: Arc<Kit>, went: std::sync::mpsc::Sender<Result<NativeVideoSource, String>>, stop: Arc<AtomicBool>, name: String) {
@@ -172,7 +176,7 @@ mod system {
                     light.chunks_exact(width as usize).zip(to_light.chunks_mut(stride as usize)).for_each(|(from, to)| to[..from.len()].copy_from_slice(from));
                     colour.chunks_exact(width as usize).zip(to_colour.chunks_mut(stride_colour as usize)).for_each(|(from, to)| to[..from.len()].copy_from_slice(from));
                     source.capture_frame(&VideoFrame { rotation: VideoRotation::VideoRotation0, timestamp_us: 0, buffer });
-                    kit.film.show(&name, width, height, mirror(light, colour, open.size));
+                    kit.film.show(&name, width, height, super::mirror(light, colour, open.size));
                 }
                 drop(open.reader);
                 // The device itself is closed: its light goes out.

@@ -72,6 +72,11 @@ impl PFilm {
         self.held.lock().unwrap_or_else(PoisonError::into_inner).get(name).cloned()
     }
 
+    /// The names of every picture that begins so.
+    pub fn named(&self, begin: &str) -> Vec<String> {
+        self.held.lock().unwrap_or_else(PoisonError::into_inner).keys().filter(|name| name.starts_with(begin)).cloned().collect()
+    }
+
     /// Which frame that name is at, and how wide and high it is.
     pub fn at(&self, name: &str) -> Option<(u64, u32, u32)> {
         self.held.lock().unwrap_or_else(PoisonError::into_inner).get(name).map(|frame| (frame.serial, frame.width, frame.height))

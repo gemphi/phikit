@@ -203,3 +203,42 @@ fn a_picture_of_a_call_is_named_by_whose_it_is_and_its_stream() {
     assert_eq!(crate::peer::film(&table, table.get("film.own"), table.get("scene")), "call/own/screen");
     assert_eq!(crate::peer::shown("live/", "a", "b"), "live/a/b");
 }
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn a_call_is_recorded_into_a_folder_of_its_own_until_it_is_stopped() {
+    use std::rc::Rc;
+
+    use appkit::pui::PApp;
+    use appkit::pui::core::PMode;
+
+    use super::{DESK, press, shown, site};
+    use crate::Phiogy;
+    let board = Phiogy::board();
+    let line = super::exchange::line_on(Arc::clone(&board));
+    let look = Rc::new(Phiogy::look(""));
+    let app = Phiogy::holding(Rc::clone(&look), site(), Arc::clone(&board), Ok(line.at()), None);
+    let mut stage = app.stage();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    let has = |stage: &appkit::pui::window::PStage, text: &str| shown(stage, &look).contains(&text.to_string());
+    assert!(super::tools::tool(&mut stage, &look, "phone"));
+    until("this window is in the call", || app.desk().calling().is_some_and(|seen| seen.joined));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    // Out of a recording the call offers to record; recording, the way
+    // back, and it says where the recording goes: a folder of this
+    // call's own, under the recordings' folder (data/peer.tsv, tape).
+    assert!(has(&stage, "Record the call") && !has(&stage, "Stop recording"));
+    assert!(press(&mut stage, &look, "Record the call"));
+    until("it is recorded", || app.desk().calling().is_some_and(|seen| seen.own.record.is_some()));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(has(&stage, "Stop recording") && !has(&stage, "Record the call"));
+    let into = app.desk().calling().and_then(|seen| seen.own.record).unwrap_or_default();
+    let table = appkit::service::PTable::read(crate::data::PEER);
+    assert!(into.contains(table.get("tape")) && into.contains("Lora"), "{into}");
+    assert!(shown(&stage, &look).join(" ").contains("Recording into"));
+    // Stopped, the call offers to record again.
+    assert!(press(&mut stage, &look, "Stop recording"));
+    until("it is not recorded", || app.desk().calling().is_some_and(|seen| seen.own.record.is_none()));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(has(&stage, "Record the call"));
+}

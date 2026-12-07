@@ -28,6 +28,7 @@ pub(crate) mod search;
 mod social;
 pub mod state;
 pub mod shop;
+mod tape;
 mod status;
 mod store;
 mod stream;

@@ -14,24 +14,28 @@ Android part says what the phone asks the person for.
   call between this window and a Chrome page was measured both ways
   (RUN.md section 2). Without `-Rtc` the window joins and carries
   nothing.
-- **The phone package carries no sound and no picture.** It is built
-  without `rtc` (`android/build.ps1`), so its call uses the stand-in
-  engine: the phone joins, the room on both ends shows it among the
-  callers, and nothing is sent or heard. `build.ps1 -Rtc` builds the
-  real library in, untried: it fetches the prebuilt WebRTC for Android
-  from GitHub, which is the user's decision. Even with it, the phone
-  has no camera path (`rtc/camera.rs` is Windows only) and no screen
-  sharing (the library's capturer is a desk's). Sound through `cpal`
-  and Oboe would be the first thing to try.
-- **The call that carries sound to a phone today is the web Phiogy**
-  at `https://phiegg.com/phiogy/#/<room>` in the phone's browser. Two
-  browsers carried sound both ways, both cameras, mute and a shared
-  screen (22 November 2026). A window here and a page there are in the
-  same call (FLOW.md step 61, seen live 25 November 2026).
+- **The phone package carries sound and its camera** when built with
+  `android/build.ps1 -Rtc` (7 December 2026): the real library on the
+  phone, the microphone and the sound out through `cpal` and Oboe, and
+  the camera through Android's own camera2 (`src/peer/rtc/lens.rs`, the
+  front one unless another is chosen, turned as the sensor stands). A
+  phone shares no screen: the library's capturer is a desk's, and the
+  call says so. Built without `-Rtc` the phone joins and carries
+  nothing, as before.
+- **A call is recorded** from its buttons, on the desk and the phone
+  alike (`src/peer/rtc/tape.rs`): what you say and what you hear as two
+  sound files, and a picture of every tile each second, in a folder of
+  the call's own under your videos folder, `phiogy/recording`. Nothing
+  is kept unless Record is pressed.
+- **The web Phiogy** at `https://phiegg.com/phiogy/#/<room>` in the
+  phone's browser carries a call too: two browsers carried sound both
+  ways, both cameras, mute and a shared screen (22 November 2026), and
+  a window here and a page there are in the same call (FLOW.md step 61,
+  seen live 25 November 2026). It is the fallback if the phone package
+  fails on the day.
 
-So for the demo: the desk window with `-Rtc` and the phone's browser
-on the web Phiogy carry the call. The phone app shows the room, the
-ring and who is in the call, and is mute.
+So for the demo: the desk window with `-Rtc` and the phone package
+with `-Rtc`, both signed in, in one room.
 
 ## Before the demo (the user)
 
@@ -80,19 +84,21 @@ ring and who is in the call, and is mute.
 
 ## What was checked for this page
 
-- The code: `android/build.ps1` builds `phiogy` with no `rtc` feature;
-  `src/run/caller.rs` gives such a build the stand-in engine;
-  `rtc/camera.rs` opens a camera on Windows only; `rtc/gear.rs` and
-  `rtc/scene.rs` share screens through the library's desktop capturer,
-  which its build leaves out on Android.
+- The code, 7 December 2026: `android/build.ps1 -Rtc` type-checks and
+  builds `phiogy` with the `rtc` feature for `aarch64-linux-android`,
+  the library's build having fetched `webrtc-android-arm64-release`
+  once; `rtc/lens.rs` is the camera there, `rtc/scene.rs` and
+  `rtc/gear.rs` say a phone shares no screen. The same code with `rtc`
+  type-checks for Windows.
 - The tests: `cargo test -p phiogy --lib -- test::call test::pill
   test::watch test::peer test::app::on_a_phone` (the call's rules, with
-  the stand-in): 16 pass, 3 fail. `peer::two_windows_join_a_room...`
-  passes alone and fails in the batch (a 4 s wait, the machine at 100%
-  CPU). `pill::step_11...` ("the line let it go" never comes after End)
-  and `call::step_38...` ("Camera on" still drawn after End) fail alone
-  too, and fail the same with this branch's one code change to the call
-  taken out: they are `origin/main`'s, and want a look before the demo,
-  since both are the End step.
-- Not checked: a call with a phone in the room. The phone was not on
-  USB while this was written, and nothing was installed on it.
+  the stand-in): 18 pass, 2 fail. The new
+  `call::a_call_is_recorded_into_a_folder_of_its_own_until_it_is_stopped`
+  passes. `pill::step_11...` ("the line let it go" never comes after
+  End) and `call::step_38...` ("Camera on" still drawn after End) are
+  `origin/main`'s: since 27 November the call's button band overflows
+  the part, so End is drawn where no press lands; a fix that folds the
+  band is in hand in a session of its own.
+- Not checked: sound heard by a person on the phone, the phone's camera
+  seen on the desk, and a recording listened to. These need the user's
+  sign-ins on both ends.

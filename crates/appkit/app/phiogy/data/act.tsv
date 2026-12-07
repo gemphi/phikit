@@ -88,3 +88,5 @@ hear.on	volume-x	call.tile.unhush
 bare	users	call.bare
 # The title's search field: it opens the Search window.
 seek	search	search.open
+record	circle	call.record
+record.on	circle	call.unrecord

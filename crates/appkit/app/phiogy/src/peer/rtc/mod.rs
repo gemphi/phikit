@@ -16,14 +16,19 @@
 //! pictures go to the window's film, under their names.
 
 mod camera;
+#[cfg(target_os = "android")]
+mod camera2;
 mod ear;
 mod gear;
+#[cfg(target_os = "android")]
+mod lens;
 mod link;
 mod mic;
 mod scene;
 mod sent;
 mod set;
 mod speaker;
+mod tape;
 mod tone;
 mod wire;
 
@@ -53,6 +58,9 @@ pub struct State {
     /// What was chosen for this call, and what the system offers
     /// (`gear.rs`).
     pub own: Mutex<Own>,
+    /// Where the microphone's sound is handed to as well, while the
+    /// call is recorded (`tape.rs`).
+    pub tap: tape::Tap,
 }
 
 impl State {
@@ -85,6 +93,8 @@ pub struct Rtc {
     camera: Option<Hold>,
     scene: Option<Hold>,
     speaker: Option<speaker::Speaker>,
+    /// The call recorded, while it is.
+    tape: Option<tape::Tape>,
     /// Dropped last, so everything it runs is over before it goes.
     runtime: Runtime,
 }
@@ -106,7 +116,7 @@ impl Rtc {
         let (voice, sent) = Sent::begin(&factory, &set, rate);
         let name = set.word("engine").to_string();
         let kit = Arc::new(Kit { factory, sent: Mutex::new(sent), voice, set, handle: runtime.handle().clone(), film, mixer, state, link: Mutex::default() });
-        let mut engine = Rtc { kit, name, mic: None, camera: None, scene: None, speaker, runtime };
+        let mut engine = Rtc { kit, name, mic: None, camera: None, scene: None, speaker, tape: None, runtime };
         engine.listen(true);
         Some(engine)
     }
@@ -185,6 +195,14 @@ impl Engine for Rtc {
         self.put(Slot::Scene, track);
     }
 
+    /// Stopped, what was recorded is closed; begun again, into another folder.
+    fn record(&mut self, into: Option<std::path::PathBuf>) {
+        self.tape = None;
+        let begun = into.map(|into| tape::Tape::begin(&self.kit, into));
+        self.kit.state.fault(self.kit.set.word("fault.tape"), begun.as_ref().and_then(|begun| begun.as_ref().err()));
+        self.tape = begun.and_then(Result::ok);
+    }
+
     fn deaf(&mut self, on: bool) {
         self.kit.state.deaf.store(on, Ordering::SeqCst);
         self.kit.mixer.iter().for_each(|mixer| mixer.deaf.store(on, Ordering::SeqCst));
@@ -208,7 +226,8 @@ impl Engine for Rtc {
         let sent = lock(&self.kit.sent);
         let (fault, why) = lock(&state.fault).iter().cloned().unzip();
         let own = lock(&state.own).clone();
-        Own { camera: sent.has(Slot::Picture), screen: sent.has(Slot::Scene), deaf: state.deaf.load(Ordering::SeqCst), level: f32::from_bits(state.level.load(Ordering::Relaxed)), fault, why, ..own }
+        let record = self.tape.as_ref().map(|tape| tape.into.display().to_string());
+        Own { camera: sent.has(Slot::Picture), screen: sent.has(Slot::Scene), record, deaf: state.deaf.load(Ordering::SeqCst), level: f32::from_bits(state.level.load(Ordering::Relaxed)), fault, why, ..own }
     }
 
     fn name(&self) -> &str {

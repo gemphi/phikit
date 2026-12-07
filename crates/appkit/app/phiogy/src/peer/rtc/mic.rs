@@ -88,6 +88,7 @@ async fn feed(kit: Arc<Kit>, mut given: UnboundedReceiver<Vec<i16>>) {
             let data: Vec<i16> = kept.drain(..each).collect();
             top = data.iter().map(|sample| sample.saturating_abs()).fold(top, i16::max);
             count += each;
+            super::tape::tap(&kit.state.tap, super::tape::Way::Said, &data);
             let frame = AudioFrame { data: data.into(), sample_rate: rate, num_channels: 1, samples_per_channel: each as u32 };
             _ = kit.voice.capture_frame(&frame).await;
         }

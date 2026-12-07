@@ -115,18 +115,20 @@ impl Calling {
         let streams = !self.streams().is_empty();
         let watched = one("watching", open, watching).filter(|_| streams).map(|pill| (pill.0, pill.1, pill.2, pill.3, Some(Menu::Watching)));
         let own = &seen.own;
-        [one("hush", seen.quiet, Deed::Hush(!seen.quiet)), arrow("hush"), one("camera", own.camera, Deed::Camera(!own.camera)), arrow("camera"), one("screen", own.screen, Deed::Share(!own.screen)), arrow("screen"), watched, one("end", false, Deed::End)]
+        let taped = own.record.is_some();
+        [one("hush", seen.quiet, Deed::Hush(!seen.quiet)), arrow("hush"), one("camera", own.camera, Deed::Camera(!own.camera)), arrow("camera"), one("screen", own.screen, Deed::Share(!own.screen)), arrow("screen"), watched, one("record", taped, Deed::Record(!taped)), one("end", false, Deed::End)]
             .into_iter()
             .flatten()
             .collect()
     }
 
     /// What the call does with what this window sends; or, first, what
-    /// the system did not give it.
+    /// the system did not give it; or where it is recorded.
     fn said(&self) -> String {
         let fault = self.desk.calling().and_then(|seen| seen.own.fault.first().cloned().zip(seen.own.why.first().cloned()));
         let named = fault.map(|(name, why)| self.desk.text.fill(&format!("call.fault.{name}"), "why", &why)).filter(|said| !said.is_empty());
-        named.unwrap_or_else(|| self.desk.text.get("call.live").to_string())
+        let taped = self.desk.calling().and_then(|seen| seen.own.record).map(|into| self.desk.text.fill("call.recording", "folder", &into));
+        named.or(taped).unwrap_or_else(|| self.desk.text.get("call.live").to_string())
     }
 
     /// Draw the menu open by the control that opened it, inside the call.

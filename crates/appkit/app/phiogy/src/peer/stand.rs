@@ -87,6 +87,11 @@ impl Engine for Stand {
         self.own.screen = on;
     }
 
+    /// The stand-in records nothing: it only says where it would.
+    fn record(&mut self, into: Option<std::path::PathBuf>) {
+        self.own.record = into.map(|into| into.display().to_string());
+    }
+
     fn deaf(&mut self, on: bool) {
         self.own.deaf = on;
     }

@@ -739,3 +739,7 @@ standing.enter	Come in
 standing.again	Look again
 standing.out	Sign out
 standing.wrong	That code is not right, or has run out.
+call.record	Record the call
+call.unrecord	Stop recording
+call.recording	Recording into {folder}: what you say and what you hear, each as a sound file, and a picture of every tile each second.
+call.fault.tape	The recording could not be begun ({why}).

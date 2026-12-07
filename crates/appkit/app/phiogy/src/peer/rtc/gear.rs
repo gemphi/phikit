@@ -7,6 +7,7 @@
 //! camera, the screen shared. Nothing is kept past the call.
 
 use cpal::traits::{DeviceTrait, HostTrait};
+#[cfg(not(target_os = "android"))]
 use libwebrtc::desktop_capturer::{DesktopCaptureSourceType, DesktopCapturer, DesktopCapturerOptions};
 
 use super::{Rtc, Set, speaker};
@@ -22,6 +23,7 @@ pub fn device(list: Option<impl Iterator<Item = cpal::Device>>, name: &str, defa
 
 /// A choice of a screen: whether it is a window, and its number as the
 /// system gives it. `None` for a choice that is no such thing.
+#[cfg(not(target_os = "android"))]
 pub fn screen(set: &Set, chosen: &str) -> Option<(DesktopCaptureSourceType, u64)> {
     let (kind, id) = chosen.split_once(set.word("scene.apart"))?;
     let kind = match kind {
@@ -35,6 +37,7 @@ pub fn screen(set: &Set, chosen: &str) -> Option<(DesktopCaptureSourceType, u64)
 /// The screens, or the windows, the capturer can share: each its
 /// choice and what a person reads, its title or what the peer table
 /// calls one with none.
+#[cfg(not(target_os = "android"))]
 fn shared(set: &Set, kind: DesktopCaptureSourceType, word: &str) -> Vec<(String, String)> {
     let Some(capturer) = DesktopCapturer::new(DesktopCapturerOptions::new(kind)) else { return Vec::new() };
     let list = capturer.get_source_list().into_iter().enumerate();
@@ -61,7 +64,11 @@ pub fn survey(set: &Set) -> Vec<Gear> {
     let mic = named(host.input_devices().ok().map(Iterator::collect));
     let out = named(host.output_devices().ok().map(Iterator::collect));
     let camera = super::camera::list().into_iter().map(|name| (name.clone(), name)).collect();
+    // A phone shares no screen: the library's capturer is a desk's.
+    #[cfg(not(target_os = "android"))]
     let scene = [shared(set, DesktopCaptureSourceType::Screen, "scene.screen"), shared(set, DesktopCaptureSourceType::Window, "scene.window")].concat();
+    #[cfg(target_os = "android")]
+    let scene = Vec::new();
     let system = [("pick.mic", mic), ("pick.speaker", out), ("pick.camera", camera), ("pick.scene", scene)];
     let system = system.into_iter().map(|(row, list)| Gear { row: set.word(row).to_string(), list });
     crate::peer::offered(&["all"]).into_iter().chain(system).collect()

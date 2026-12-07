@@ -105,3 +105,17 @@ fault.scene	scene
 # and the library could make nothing that takes pictures of a screen.
 none	it has none
 scene.none	nothing here can take a picture of a screen
+# The phone's cameras, as a call names them (src/peer/rtc/lens.rs): the
+# one that faces the person, and any other by its number.
+lens.front	Front camera
+lens.back	Camera {n}
+# A call recorded (src/peer/rtc/tape.rs): the folder the recordings go
+# in, under the app's own folder; how a call's own is stamped; what the
+# two sound files are called; and how often a picture of each tile is
+# kept, in milliseconds.
+tape	recording
+tape.stamp	%Y%m%d-%H%M%S
+tape.said	said.wav
+tape.heard	heard.wav
+tape.each	1000
+fault.tape	tape

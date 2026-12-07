@@ -51,6 +51,8 @@ pub enum Deed {
     Hush(bool),
     Camera(bool),
     Share(bool),
+    /// Record the call, or stop.
+    Record(bool),
     End,
 }
 
@@ -128,6 +130,7 @@ impl Calling {
             Deed::Hush(quiet) => desk.hush(quiet),
             Deed::Camera(on) => desk.camera(on),
             Deed::Share(on) => desk.share(on),
+            Deed::Record(on) => desk.record(on),
             Deed::End => desk.leave(),
         }
         if !stays {

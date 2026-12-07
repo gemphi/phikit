@@ -24,6 +24,7 @@ enum Ask {
     Hush(bool),
     Camera(bool),
     Share(bool),
+    Record(Option<std::path::PathBuf>),
     Deaf(bool),
     Choose(String, String),
     Loud(String, f32),
@@ -117,6 +118,11 @@ impl Call {
         _ = self.ask.send(Ask::Share(on));
     }
 
+    /// Record the call into that folder, or stop.
+    pub fn record(&self, into: Option<std::path::PathBuf>) {
+        _ = self.ask.send(Ask::Record(into));
+    }
+
     /// Hear nobody, or hear them again.
     pub fn deaf(&self, on: bool) {
         _ = self.ask.send(Ask::Deaf(on));
@@ -158,6 +164,7 @@ fn run(line: Line, mut engine: Box<dyn Engine>, asked: &Receiver<Ask>, seen: &Mu
                 Ask::Hush(quiet) => out.extend(mesh.hush(quiet, engine.as_mut())),
                 Ask::Camera(on) => engine.camera(on),
                 Ask::Share(on) => engine.share(on),
+                Ask::Record(into) => engine.record(into),
                 Ask::Deaf(on) => engine.deaf(on),
                 Ask::Choose(row, value) => engine.choose(&row, &value),
                 Ask::Loud(far, share) => engine.loud(&far, share),

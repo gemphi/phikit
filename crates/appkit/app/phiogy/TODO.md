@@ -231,14 +231,21 @@ kept in `src/peer/rtc/link.rs`:
   has none)" and goes on (`doc/call-no-camera.png`). It wants a run on
   a machine that has one: that its picture reaches a page at the
   camera's size, that its light goes out when turned off
-- [ ] a call on the phone that carries sound: the package is built
-  without `rtc` (`android/build.ps1 -Rtc` builds it in, untried: it
-  fetches the prebuilt WebRTC for Android, the user's decision). With
-  it `cpal` gives the microphone and the sound out through Oboe; the
-  camera has no Android path (`rtc/camera.rs` is Windows'), and a
-  screen cannot be shared from a phone (the library's capturer is a
-  desk's). The permissions are asked for already (`src/part/join.rs`,
-  `android/AndroidManifest.xml`; DEMO.md says what a demo can show)
+- [x] a call on the phone that carries sound and its camera:
+  `android/build.ps1 -Rtc` builds the real library in (its build
+  fetches the prebuilt WebRTC for Android once), `cpal` gives the
+  microphone and the sound out through Oboe, and the camera is
+  Android's own camera2 (`rtc/lens.rs`, `rtc/camera2.rs`). Built and
+  type-checked for aarch64 (7 December 2026); a call with sound heard
+  by a person on the phone not yet. A screen cannot be shared from a
+  phone (the library's capturer is a desk's), and the call says so
+- [x] a call recorded (`rtc/tape.rs`, `part/tape.rs`; FLOW.md 73):
+  the sound said and heard as two WAV files, a picture of every tile
+  each second. Tested with the stand-in; the files of a real call not
+  yet listened to
+- [ ] a recording as one video file (the two sounds mixed, the
+  pictures as a film): the library has no muxer, so a tool or a crate
+  would be needed; a WAV and PNGs are what there is
 - [x] playing what is heard, on the system's default sound out.
   Measured, not heard by a person: the system's own meter of the sound
   out read 0 before the call and up to 0.09 with the other caller's
