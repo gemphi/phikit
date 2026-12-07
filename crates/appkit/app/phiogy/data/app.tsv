@@ -34,6 +34,16 @@ server.phiora	/api
 server.line	/wrt
 server.site	/phiogy/data/phiogy.json
 server.web	/phiogy/
+# What is shared out of Phiogy (src/part/out.rs: the viewer's Share,
+# Share in a room's More), as the address anyone opens it at, on the
+# app's server: a room, its page in the web Phiogy ({web} is
+# `server.web`, {room} its name); a picture or a file shared in a room,
+# by the key Phiora serves it under ({phiora} is `server.phiora`,
+# {file} where Phiora keeps a file of a room: appkit data/room.tsv
+# `file`, by the room's name on the line and the file's id). A picture
+# of Phiegg's is on the CDN by its key (data/asset.tsv `far`).
+share.room	{web}#/{room}
+share.file	{phiora}{file}
 # On Android the package carries Phiogy's own files (asset/) inside
 # itself, and they are copied out into the app's folder once: the list
 # of them (one path a line, written by android/build.ps1) and

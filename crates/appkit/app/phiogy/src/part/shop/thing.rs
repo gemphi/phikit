@@ -295,7 +295,7 @@ impl Thing {
     fn full(&self) {
         let Some((shop, at)) = self.shown() else { return };
         let one = &shop.product[at];
-        let shot = |(label, key): (String, String)| Shot { key, who: String::new(), by: one.title.clone(), when: label, file: None };
+        let shot = |(label, key): (String, String)| Shot { link: super::super::out::picture(&key), key, who: String::new(), by: one.title.clone(), when: label, file: None };
         let album: Vec<Shot> = match one.view.is_empty() {
             true => vec![shot((String::new(), one.image.clone()))],
             false => one.view.iter().cloned().map(shot).collect(),

@@ -142,7 +142,7 @@ pub struct Viewer {
     /// The picture the rest is true of: another is seen whole first.
     seen: Cell<Option<usize>>,
     large: Cell<bool>,
-    /// Whether where its file is was copied.
+    /// Whether its address was handed to the system to share.
     told: Cell<bool>,
     /// How far the larger picture is moved, and how far it can be.
     shift: Cell<PPoint>,
@@ -184,6 +184,15 @@ impl Viewer {
         self.path().map(|path| path.to_string_lossy().to_string())
     }
 
+    /// What is shared of the picture shown: the address anyone opens it
+    /// at, where it has one (`out.rs`); else where its file is.
+    fn link(&self) -> Option<String> {
+        let list = self.desk.now.album.borrow();
+        let link = list.get(self.desk.view.get()?).map(|shot| shot.link.clone()).filter(|link| !link.is_empty());
+        drop(list);
+        link.or_else(|| self.file())
+    }
+
     fn path(&self) -> Option<PathBuf> {
         let list = self.desk.now.album.borrow();
         let shot = list.get(self.desk.view.get()?)?;
@@ -209,9 +218,9 @@ impl Viewer {
             Act::After => _ = self.step(1),
             Act::Zoom => self.zoom(),
             Act::Share => {
-                let file = self.file();
-                self.told.set(file.is_some());
-                wish(file.map(PDeed::Copy));
+                let link = self.link();
+                self.told.set(link.is_some());
+                wish(link.map(PDeed::Share));
             }
             Act::Save => wish(self.file().map(PDeed::Save)),
             Act::Open => wish(self.file().map(PDeed::Launch)),

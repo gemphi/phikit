@@ -138,8 +138,9 @@ other people, build it for Windows and macOS, and what Discord allows:
   picture whole; the one before and after by an arrow or an arrow key;
   a strip of every picture of the room. The tools (`data/tool.tsv`):
   larger and whole again, which a press on the picture does too, the
-  larger one moved with the wheel; share, which copies where the
-  picture's file is; save, which asks in the system's own dialog where
+  larger one moved with the wheel; share, which hands the address
+  anyone opens the picture at to the system (`src/part/out.rs`: copied,
+  and on a phone the system's own sheet of apps); save, which asks in the system's own dialog where
   a copy is to be kept; open, which opens the file in the system's own
   program for pictures. What a control is called is shown by it while
   the pointer is over it.

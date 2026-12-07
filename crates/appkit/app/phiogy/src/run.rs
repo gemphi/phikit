@@ -57,8 +57,9 @@
 //! gives, it is laid out as a mobile app. `--room lobby` opens it on
 //! that room, `--show venue` on that space, `--pick menu` with the menu
 //! of that row of the bar shown, `--open profile` with that modal open,
-//! `--look dark` in that look, which is not kept, and `--press Calls`
-//! pressed where those words are drawn (run/press.rs). `--forget` opens
+//! `--look dark` in that look, which is not kept, `--press Calls`
+//! pressed where those words are drawn and `--icon more` on the first
+//! icon of that name (run/press.rs). `--forget` opens
 //! it without what was chosen before, and keeps nothing.
 //!
 //! Its hosts and rooms are asked of Phiora first, where

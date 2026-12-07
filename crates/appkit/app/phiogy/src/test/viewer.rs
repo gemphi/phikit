@@ -41,7 +41,7 @@ fn sized(stage: &PStage, look: &PLook) -> Vec<PMark> {
 
 /// Where the icon of that name was drawn last: the viewer's, which is
 /// drawn over everything.
-fn icon(mark: &[PMark], wanted: &str) -> Option<PRect> {
+pub(super) fn icon(mark: &[PMark], wanted: &str) -> Option<PRect> {
     mark.iter().rev().find_map(|mark| match mark {
         PMark::Icon { name, rect, .. } if name == wanted => Some(*rect),
         _ => None,
@@ -139,9 +139,13 @@ fn step_19_share_save_and_open_ask_the_system_for_the_picture_s_own_file() {
     assert!(Path::new(&file).is_file() && !file.contains(".."), "{file}");
     let said = app.desk().text.get("view.shared").to_string();
     assert!(!shown(&stage, &look).contains(&said));
-    // Share copies where it is, and says so by the tool.
+    // Share hands the address anyone opens it at (on the app's server,
+    // by its key: test/viewer_share.rs) to the system, and says so by
+    // the tool.
     assert!(tool(&mut stage, &look, "share-2"));
-    assert_eq!(stage.errand(), [PDeed::Copy(file.clone())]);
+    let link = crate::part::out::picture(KEY);
+    assert!(link.starts_with("https://") && !link.contains(&file), "{link}");
+    assert_eq!(stage.errand(), [PDeed::Share(link)]);
     assert!(shown(&stage, &look).contains(&said));
     // Save asks where a copy is to be kept; open opens it.
     assert!(tool(&mut stage, &look, "download"));
@@ -302,7 +306,8 @@ fn step_58_a_picture_of_the_library_is_looked_at_alone_among_the_place_s_others(
     let album = desk.now.album.borrow().clone();
     assert_eq!(album.iter().map(|shot| shot.by.clone()).collect::<Vec<_>>(), ["a.png", "b.png", "c.png"]);
     assert_eq!(desk.view.get(), Some(1));
-    // Its file is the one on the disk: share copies where it is.
+    // Its file is the one on the disk: share hands where it is, since
+    // nothing serves it (test/viewer_share.rs).
     assert_eq!(album[1].file.as_deref(), Some(at.join("b.png").as_path()));
     assert!(album[1].key.starts_with("file:///"));
 }

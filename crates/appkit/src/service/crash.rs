@@ -79,7 +79,7 @@ impl PCrash {
             PDeed::Back => ("back", ""),
             PDeed::Jump(_) => ("jump", ""),
             PDeed::Crumbs => ("crumbs", ""),
-            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => return,
+            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Share(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => return,
         };
         PCrash::step(word().fill(&format!("deed.{kind}"), "name", name));
     }

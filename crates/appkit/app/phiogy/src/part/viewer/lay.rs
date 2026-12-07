@@ -94,8 +94,8 @@ impl Viewer {
     }
 
     /// What the control under the pointer is called, by it: under one
-    /// in the upper half, over one in the lower. Where the file is was
-    /// copied, the share tool says so until another picture is shown.
+    /// in the upper half, over one in the lower. Once its address was
+    /// shared, the share tool says so until another picture is shown.
     fn word(&self, paint: &mut dyn PPaint, spot: &[Spot], frame: PRect) {
         let told = || spot.iter().find(|spot| spot.act == Act::Share).filter(|_| self.told.get());
         let Some(spot) = self.over.get().and_then(|act| spot.iter().find(|spot| spot.act == act)).or_else(told) else { return };

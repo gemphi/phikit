@@ -19,6 +19,7 @@ mod host;
 mod join;
 pub mod list;
 mod now;
+pub mod out;
 pub mod page;
 mod person;
 mod present;
@@ -248,24 +249,26 @@ impl Desk {
         block.into_iter().filter(|block| (&block.kind, &block.variant) != (&self.site.own.0, &self.site.own.1)).map(|block| block.kind).collect()
     }
 
-    /// The pictures posted with one message.
-    fn posted(&self, one: &Message) -> Vec<Shot> {
+    /// The pictures posted with one message in a room, each with the
+    /// address anyone opens it at (`out.rs`).
+    fn posted(&self, one: &Message, room: &str) -> Vec<Shot> {
         let when = format!("{} {} {}", one.day, self.text.get("between"), one.at);
-        one.image.iter().map(|key| Shot { key: key.clone(), who: one.who.clone(), by: one.by.clone(), when: when.clone(), file: None }).collect()
+        one.image.iter().map(|key| Shot { key: key.clone(), who: one.who.clone(), by: one.by.clone(), when: when.clone(), file: None, link: out::link(one, key, &self.key(room)) }).collect()
     }
 
     /// The pictures posted in the open room, in order.
     pub fn shot(&self) -> Vec<Shot> {
-        self.said().iter().flat_map(|one| self.posted(one)).collect()
+        let room = self.room();
+        self.said().iter().flat_map(|one| self.posted(one, &room)).collect()
     }
 
     /// The pictures somebody posted: in every room the site has, then
     /// those Phiegg keeps of them (their shots), newest first.
     pub fn shot_of(&self, id: &str) -> Vec<Shot> {
-        let said = self.site.venue.iter().flat_map(|venue| &venue.plate).flat_map(|plate| &plate.message).filter(|one| one.who == id);
+        let said = self.site.venue.iter().flat_map(|venue| &venue.plate).flat_map(|plate| plate.message.iter().map(move |one| (one, &plate.id))).filter(|(one, _)| one.who == id);
         let own = self.site.member(id).map(|one| one.picture.clone()).unwrap_or_default();
-        let kept = own.into_iter().map(|key| Shot { key, who: id.to_string(), by: self.site.member(id).map(|one| one.name.clone()).unwrap_or_default(), when: String::new(), file: None });
-        said.flat_map(|one| self.posted(one)).chain(kept).collect()
+        let kept = own.into_iter().map(|key| Shot { link: out::picture(&key), key, who: id.to_string(), by: self.site.member(id).map(|one| one.name.clone()).unwrap_or_default(), when: String::new(), file: None });
+        said.flat_map(|(one, room)| self.posted(one, room)).chain(kept).collect()
     }
 
     /// Open the viewer on one of a list of pictures.

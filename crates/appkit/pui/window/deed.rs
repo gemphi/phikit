@@ -44,6 +44,10 @@ pub enum PDeed {
     /// the two after it are errands: the window cannot do them, the
     /// stage keeps them, and the screen that shows it does them.
     Copy(String),
+    /// Hand that text, the address of what is shared, to the system:
+    /// put it where the system keeps what was copied and, on a phone,
+    /// show the system's own sheet of the apps it can go to. An errand.
+    Share(String),
     /// Type what the system keeps as copied into the field that has the
     /// keys, on one line, as the paste chord does: on a phone, whose
     /// keyboard has no chord, a part offers it as a press. An errand.
@@ -123,7 +127,7 @@ impl PWindow {
                 (self.pick, self.fold, self.drawer) = (row.clone(), false, true);
                 true
             }
-            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Tell(_) | PDeed::Copy(_) | PDeed::Share(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
             PDeed::Hold(from, to) => {
                 let area = self.space.get_mut(self.active).into_iter().flat_map(|space| &mut space.zone).flat_map(|zone| &mut zone.area);
                 let mut held = 0;
@@ -177,7 +181,7 @@ impl PWindow {
             PDeed::Pick(row) => self.pick == *row,
             PDeed::Go(step) => self.trail.top() == Some(step),
             PDeed::Crumbs => self.trail.crumbs(),
-            PDeed::Back | PDeed::Jump(_) | PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
+            PDeed::Back | PDeed::Jump(_) | PDeed::Close | PDeed::Expand | PDeed::Fold | PDeed::Tell(_) | PDeed::Hold(..) | PDeed::Copy(_) | PDeed::Share(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => false,
         }
     }
 }

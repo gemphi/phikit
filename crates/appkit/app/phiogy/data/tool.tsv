@@ -5,10 +5,12 @@
 # top right,
 # from the left in the order of their rows here; a row taken out is a
 # tool not drawn. A row whose name ends in `.on` is the same tool once
-# it is on: the picture larger, the path copied.
+# it is on: the picture larger, the address shared.
 #
-# `zoom` shows the picture larger and whole again. `share` copies where
-# the picture's file is to the system's clipboard. `save` asks, in the
+# `zoom` shows the picture larger and whole again. `share` hands the
+# address anyone opens the picture at (src/part/out.rs: on the app's
+# server; a picture only on this disk, where its file is) to the
+# system: copied, and on a phone the system's own sheet of apps. `save` asks, in the
 # system's own dialog, where a copy is to be kept. `open` opens the
 # file in the system's own program for pictures.
 zoom	zoom-in	view.zoom

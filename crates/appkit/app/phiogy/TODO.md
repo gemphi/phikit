@@ -130,8 +130,11 @@ Built:
 
 Not built, the nearest first:
 
-- [ ] in the viewer: a web address to share (the window knows none the
-  picture is served at; it copies where the file is); moving a strip
+- [x] in the viewer: a web address to share (`src/part/out.rs`, the
+  rows `share.*` of `data/app.tsv`), and a room's from More in its
+  title; on Android the system's sheet of apps (`Share.java`), not yet
+  seen on a phone
+- [ ] in the viewer: moving a strip
   longer than the window by hand; the strip named to what reads a
   window aloud (`view.strip` waits for that)
 - [ ] a face on who is on the line (a caller is a guest there), and in

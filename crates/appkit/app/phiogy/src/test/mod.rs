@@ -57,6 +57,7 @@ mod trail;
 #[cfg(not(target_family = "wasm"))]
 mod tree;
 mod viewer;
+mod viewer_share;
 mod voice;
 mod watch;
 mod way;

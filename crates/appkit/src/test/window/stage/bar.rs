@@ -207,8 +207,9 @@ fn what_only_the_system_can_do_is_kept_for_the_screen_and_taken_once() {
     let wish = PWish::default();
     let mut stage = Barred(Note::new(), wish.clone(), LOOK).stage();
     stage.lay(DESK, PMode::Desktop);
-    // A part wishes for a text to be copied, a file opened and one kept.
-    let asked = [PDeed::Copy("a path".to_string()), PDeed::Launch("one.png".to_string()), PDeed::Save("one.png".to_string()), PDeed::Choose("post".to_string())];
+    // A part wishes for a text to be copied, an address shared, a file
+    // opened and one kept.
+    let asked = [PDeed::Copy("a path".to_string()), PDeed::Share("https://an.address/".to_string()), PDeed::Launch("one.png".to_string()), PDeed::Save("one.png".to_string()), PDeed::Choose("post".to_string())];
     wish.borrow_mut().extend(asked.clone());
     // The window itself can do none of them.
     assert!(asked.iter().all(|deed| !stage.window.apply(deed)));

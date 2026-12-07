@@ -3,6 +3,10 @@
 //! it, keeps it, and the screen does it here after the event that asked.
 //!
 //! * `Copy` puts a text where the system keeps what was copied.
+//! * `Share` puts an address there too and, on a phone, shows the
+//!   system's own sheet of the apps it can go to (`phone::offer`); a
+//!   desk's systems offer the window no such sheet, so there the
+//!   address is copied and that is all.
 //! * `Paste` types what the system keeps as copied into the field that
 //!   has the keys, on one line, as the paste chord does.
 //! * `Launch` opens a file in the system's own program for it.
@@ -42,6 +46,10 @@ pub fn chosen(word: &str, path: &[PathBuf]) -> Vec<String> {
 pub fn run(deed: PDeed, cx: &mut Context<PScreen>) {
     match deed {
         PDeed::Copy(text) => cx.write_to_clipboard(ClipboardItem::new_string(text)),
+        PDeed::Share(address) => {
+            cx.write_to_clipboard(ClipboardItem::new_string(address.clone()));
+            super::phone::offer(&address);
+        }
         PDeed::Paste => {
             let typed = super::key::line(&cx.read_from_clipboard().and_then(|item| item.text()).unwrap_or_default());
             let pasted = cx.spawn(async move |screen, cx| {

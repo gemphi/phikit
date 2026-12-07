@@ -4,9 +4,11 @@
 //! in it. While somebody else is calling there, the two that begin a
 //! call give way to Join, and who is calling is said after the name.
 //!
-//! Where it is narrow, as the web's is on a phone, the tools fold into
-//! More, which floats them as a menu (`PView::float`), and the way to the
-//! room is left out: its name has the room.
+//! More, last of them, floats a menu (`PView::float`) of what is done
+//! with the room itself: Share, which hands the address anyone opens
+//! the room at to the system (`out.rs`). Where the title is narrow, as
+//! the web's is on a phone, the tools fold into that menu too, before
+//! Share, and the way to the room is left out: its name has the room.
 
 use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
 
@@ -36,8 +38,10 @@ pub const SEARCH: &str = "title.search";
 /// And the two that begin a call: without the camera, and with it.
 pub const CALL: &str = "call";
 pub const VIDEO: &str = "video";
-/// The tool the others fold into where the title is narrow.
+/// The tool whose menu holds what is done with the room itself, and
+/// the others where the title is narrow; and, in it, the room shared.
 pub const MORE: &str = "more";
+pub const SHARE: &str = "share";
 /// The most of the title's width its tools take before they fold.
 const FOLD: f32 = 1.0 / 3.0;
 
@@ -80,7 +84,7 @@ impl Title {
     }
 
     /// A press on a tool: the room searched or not, its pins listed or
-    /// not, a call begun.
+    /// not, its address shared, a call begun.
     fn turn(&self, name: &str) {
         let now = &self.desk.now;
         match name {
@@ -88,6 +92,7 @@ impl Title {
             SEEK => self.desk.wish.borrow_mut().push(PDeed::Open(super::SEARCH.to_string())),
             PINS => now.pins.set(!now.pins.get()),
             FAVE => self.desk.star(&self.desk.room(), !self.desk.starred(&self.desk.room())),
+            SHARE => self.desk.wish.borrow_mut().push(PDeed::Share(super::out::room(&self.desk.room()))),
             MORE => self.more.set(!self.more.get()),
             CALL => self.desk.dial(false),
             _ => self.desk.dial(true),
@@ -102,18 +107,19 @@ impl Title {
         // In reading order; a call is begun only where one can be.
         let call = [CALL, VIDEO].into_iter().filter(|_| self.desk.callable());
         let every: Vec<(&'static str, &str, &str, bool)> = call.chain([FIND, PINS, FAVE]).filter_map(|name| self.tool.of(name, self.on(name), text).map(|(icon, word)| (name, icon, word, self.on(name)))).collect();
-        // Where they would take more than their share of the title, they
-        // fold into More.
-        let all: Vec<(&str, &str, bool)> = every.iter().map(|(_, icon, _, on)| (*icon, "", *on)).collect();
+        // More's menu has what is done with the room itself; where the
+        // tools would take more than their share of the title, they
+        // fold into it too, before that.
+        let more = self.tool.of(MORE, self.more.get(), text).map(|(icon, word)| (MORE, icon, word, self.more.get()));
+        let all: Vec<(&str, &str, bool)> = every.iter().chain(&more).map(|(_, icon, _, on)| (*icon, "", *on)).collect();
         let fold = all.span(paint) > (end.x - from) * FOLD;
         *self.folded.borrow_mut() = match fold {
-            true => every.iter().map(|(name, ..)| *name).collect(),
-            false => Vec::new(),
+            true => every.iter().map(|(name, ..)| *name).chain([SHARE]).collect(),
+            false => vec![SHARE],
         };
-        let more = self.tool.of(MORE, self.more.get(), text).map(|(icon, word)| (MORE, icon, word, self.more.get()));
         let list: Vec<(&'static str, &str, &str, bool)> = match fold {
             true => more.into_iter().collect(),
-            false => every,
+            false => every.into_iter().chain(more).collect(),
         };
         // The tools belong together: the kit's group, on one ground.
         let pill: Vec<(&str, &str, bool)> = list.iter().map(|(_, icon, _, on)| (*icon, "", *on)).collect();

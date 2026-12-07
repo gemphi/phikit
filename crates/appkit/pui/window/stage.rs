@@ -313,7 +313,7 @@ impl PStage {
         let done = match deed {
             PDeed::Tell(word) => self.content.iter_mut().any(|(_, view)| view.tell(word)),
             // What only the system can do is kept for the screen.
-            PDeed::Copy(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => {
+            PDeed::Copy(_) | PDeed::Share(_) | PDeed::Paste | PDeed::Launch(_) | PDeed::Save(_) | PDeed::Choose(_) => {
                 self.errand.push(deed.clone());
                 true
             }

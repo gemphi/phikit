@@ -75,6 +75,20 @@ pub fn kept(path: &std::path::Path) {
     let _ = path;
 }
 
+/// Hand a text to another app of the phone, in the system's own share
+/// sheet (`gpui_mobile/src/share.rs`). `false` where there is none to
+/// show: at a desk, and on iOS as yet; the app then offers the text
+/// another way (copies it).
+pub fn offer(text: &str) -> bool {
+    #[cfg(target_os = "android")]
+    return gpui_platform::gpui_mobile::android::app().is_some_and(|app| gpui_platform::gpui_mobile::share::offer(&app, text));
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = text;
+        false
+    }
+}
+
 /// How far down the screen the system keeps for itself, in pixels: an
 /// Android phone's cutout, which the window is laid into
 /// (`gpui_mobile/src/inset.rs`); nothing anywhere else.
