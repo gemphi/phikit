@@ -67,12 +67,12 @@ pub fn storage() -> Option<PathBuf> {
 
 /// Whether the person has let the app read their pictures, videos and music there (`permit.rs`).
 pub fn may_read() -> bool {
-    app().is_some_and(|app| crate::permit::granted(&app))
+    app().is_some_and(|app| crate::permit::storage(&app))
 }
 
 /// Have the system ask them for it, in its own dialog.
 pub fn ask_read() {
-    app().into_iter().for_each(|app| crate::permit::ask(&app));
+    app().into_iter().for_each(|app| crate::permit::ask_storage(&app));
 }
 
 /// What the phone calls itself (`android.os.Build.MODEL`): the name the team's server shows for

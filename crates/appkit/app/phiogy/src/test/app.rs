@@ -190,3 +190,20 @@ fn the_web_s_looks_phiogy_wears_are_the_house_kit_s_never_a_copy() {
         assert_eq!((shade.size("window.sweep"), shade.size("shade.share")), (web.size("window.sweep"), web.size("shade.share")), "{name}");
     }
 }
+
+#[test]
+fn on_a_phone_a_call_asks_only_for_what_the_package_names() {
+    // What a call asks the phone for (data/app.tsv, phone.permit) is by
+    // Android's own names, and the package's manifest names each of
+    // them, or Android would refuse it without asking (gpui_mobile
+    // permit.rs). A desk is asked nothing and says yes.
+    let own = appkit::service::PTable::read(crate::data::APP);
+    let manifest = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/android/AndroidManifest.xml")).unwrap();
+    let names: Vec<&str> = own.get("phone.permit").split_whitespace().collect();
+    assert_eq!(names.len(), 2, "the microphone and the camera");
+    for name in &names {
+        assert!(name.starts_with("android.permission."), "{name}");
+        assert!(manifest.contains(&format!(r#"android:name="{name}""#)), "the manifest does not name {name}");
+    }
+    assert!(appkit::screen::phone::permit(&names));
+}

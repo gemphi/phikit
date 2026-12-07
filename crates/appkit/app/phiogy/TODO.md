@@ -231,6 +231,14 @@ kept in `src/peer/rtc/link.rs`:
   has none)" and goes on (`doc/call-no-camera.png`). It wants a run on
   a machine that has one: that its picture reaches a page at the
   camera's size, that its light goes out when turned off
+- [ ] a call on the phone that carries sound: the package is built
+  without `rtc` (`android/build.ps1 -Rtc` builds it in, untried: it
+  fetches the prebuilt WebRTC for Android, the user's decision). With
+  it `cpal` gives the microphone and the sound out through Oboe; the
+  camera has no Android path (`rtc/camera.rs` is Windows'), and a
+  screen cannot be shared from a phone (the library's capturer is a
+  desk's). The permissions are asked for already (`src/part/join.rs`,
+  `android/AndroidManifest.xml`; DEMO.md says what a demo can show)
 - [x] playing what is heard, on the system's default sound out.
   Measured, not heard by a person: the system's own meter of the sound
   out read 0 before the call and up to 0.09 with the other caller's

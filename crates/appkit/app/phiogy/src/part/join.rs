@@ -12,8 +12,10 @@ use std::cell::RefCell;
 
 use appkit::pui::block::PPill;
 use appkit::pui::core::{PPaint, PPoint, PRect};
+use appkit::service::PTable;
 
 use super::{Desk, GAP};
+use crate::data;
 use crate::peer::{self, Call, Ring, Seen};
 
 
@@ -135,10 +137,14 @@ impl Desk {
         self.camera(video);
     }
 
-    /// Join the open room's call, leaving any other. Where the line is
-    /// not open or refuses, the reason is kept for the room to say.
+    /// Join the open room's call, leaving any other. On a phone the
+    /// call first asks for what it needs: the first time the phone asks
+    /// the person, and this call goes on without; granted, every call
+    /// after has it. Where the line is not open or refuses, the reason
+    /// is kept for the room to say.
     pub fn join(&self) {
         self.leave();
+        self.permit();
         let (Ok(at), Some(name)) = (self.line.as_ref(), peer::name()) else { return };
         let key = self.key(&self.room());
         match Call::start(at, &key, &name, (self.engine)()) {
@@ -149,6 +155,17 @@ impl Desk {
             }
             Err(error) => *self.refused.borrow_mut() = error.to_string(),
         }
+    }
+
+    /// Ask the phone for leave to use what a call needs, the microphone
+    /// and the camera, by Android's names of them (`data/app.tsv`,
+    /// `phone.permit`), both at once so that a camera turned on in the
+    /// call needs no second dialog. A desk needs no leave here: its
+    /// system asks by itself when a device is opened.
+    fn permit(&self) {
+        let own = PTable::read(data::APP);
+        let names: Vec<&str> = own.get("phone.permit").split_whitespace().collect();
+        appkit::screen::phone::permit(&names);
     }
 
     /// Leave the call this window is in: kept as it was, who was in it
