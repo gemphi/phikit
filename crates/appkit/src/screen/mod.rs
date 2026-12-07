@@ -64,6 +64,10 @@ pub struct PScreen {
     keyboard: bool,
     pressed: Option<PPoint>,
     front: bool,
+    /// Whether a caret was drawn last frame: one that newly appears (a
+    /// step of a flow opens on its line) brings the keyboard up by
+    /// itself.
+    caret: bool,
     /// How much of the screen's foot the system had when last drawn (its
     /// bar, or the keyboard), and how many frames are still drawn by
     /// themselves while a keyboard slides in or away.
@@ -207,7 +211,9 @@ impl Render for PScreen {
         self.stage.draw(&mut sheet);
         // A press on the caret's line: within a line's height of it, up or down.
         let on = |caret: crate::pui::core::PRect| self.pressed.is_some_and(|at| (at.y - caret.center().y).abs() <= caret.size.height * 2.0);
-        let (front, want) = (window.is_window_active(), sheet.caret.is_some_and(|caret| self.keyboard || on(caret)));
+        let fresh = sheet.caret.is_some() && !self.caret;
+        self.caret = sheet.caret.is_some();
+        let (front, want) = (window.is_window_active(), sheet.caret.is_some_and(|caret| self.keyboard || on(caret) || fresh));
         if want != self.keyboard || (front && !self.front && want) {
             phone::keyboard(want);
             self.settle = SETTLE;
@@ -310,7 +316,7 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
                     true => {}
                     false => window.activate_window(),
                 }
-                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default() }
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, caret: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default() }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

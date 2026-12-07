@@ -158,13 +158,14 @@ impl PDraw for PPath {
         let mut part = |paint: &mut dyn PPaint, piece: &PPiece| {
             let key = self.key(&piece.key);
             let own = Some(()).filter(|_| piece.kind == PKind::Field).map(|_| kept(&mut field, &key));
-            // The caret is there two beats of every four: it blinks.
-            let on = self.aim.as_deref() == Some(key.as_str()) && (self.pulse.get() / BLINK) % 2 == 0;
+            let on = self.aim.as_deref() == Some(key.as_str());
             let blank = own.as_ref().is_none_or(|field| field.value().is_empty());
             draw::piece(paint, piece, blank);
             if let Some(field) = own {
                 field.set_frame(PRect { origin: PPoint::default(), size: PSize { width: piece.rect.size.width, height: piece.rect.size.height } });
                 field.focused = on;
+                // The caret is in sight two beats of every four: it blinks.
+                field.blink = (self.pulse.get() / BLINK) % 2 == 0;
                 field.draw(paint, piece.rect.origin);
             }
             if !piece.go.is_empty() || matches!(piece.kind, PKind::Radio | PKind::Field) {

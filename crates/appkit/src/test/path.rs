@@ -229,7 +229,8 @@ fn the_box_has_six_flutes_an_edge_each_lit_at_the_edge_and_fading_inward() {
 
 #[test]
 fn the_button_lets_the_keys_go_the_caret_blinks_and_a_hold_on_a_line_floats_copy_and_paste() {
-    let (look, wish) = (PLook::read(LOOK), PWish::default());
+    // The caret is drawn in the accent, which this look must name.
+    let (look, wish) = (PLook::read(&format!("{LOOK}color\tcontrol.accent\t#2f6bff\n")), PWish::default());
     let mut path = PPath::new("screen", "welcome", Rc::new(table()), Rc::new(PPlain), wish.clone()).worded("Take a copy", "Put it in");
     path.set_frame(PHONE);
     assert!(path.visit("signin"));
@@ -240,15 +241,21 @@ fn the_button_lets_the_keys_go_the_caret_blinks_and_a_hold_on_a_line_floats_copy
     };
     // Its line has the keys from the start: a caret, and a beat to blink on.
     assert!(drawn(&path).caret.is_some() && path.beat().is_some());
-    // Two beats on, two beats off: the line above took the first beat.
+    // The caret is always there while the line has the keys (a phone's
+    // keyboard follows it); it blinks by its colour: two beats in sight,
+    // two beats clear. The line above took the first beat.
+    let lit = |sheet: &PSheet| {
+        let caret = sheet.caret.expect("the caret is there");
+        sheet.mark.iter().any(|mark| matches!(mark, PMark::Fill { rect, color, .. } if *rect == caret && color.a > 0.0))
+    };
     let shown: Vec<bool> = (0..4).map(|_| {
         path.beat();
-        drawn(&path).caret.is_some()
+        lit(&drawn(&path))
     }).collect();
     assert_eq!(shown, [false, false, true, true], "the caret blinks on the beat");
-    // A key brings it back at once.
+    // A key brings it back into sight at once.
     "ab".chars().for_each(|key| _ = path.respond(&PEvent::KeyDown(key)));
-    assert!(drawn(&path).caret.is_some());
+    assert!(lit(&drawn(&path)));
     // A hold on the line floats Copy and Paste under it, in the app's words.
     let line = drawn(&path).pressed().into_iter().filter(|rect| rect.size.height == 48.0 && rect.size.width > 200.0).last().expect("the line");
     assert!(path.respond(&PEvent::PointerHold(line.center())));
