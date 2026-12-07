@@ -105,6 +105,13 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
             paint.round(rect, inner, base);
             label(paint, rect, inner, PLight::Rest, true, "");
         }
+        // The choice that is picked: the one blue running to nothing
+        // under it, and its outline.
+        (PGround::Picked, _) => {
+            let (wide, blue) = (paint.size(super::draw::RING), paint.color(super::draw::BLUE));
+            super::shown::ground(paint, rect, line, false);
+            paint.ring(rect, line, wide, blue);
+        }
         (PGround::Row | PGround::Turned | PGround::Item | PGround::Card | PGround::Here | PGround::Within | PGround::Worn, _) => {
             let less = paint.theme().size(LESS).unwrap_or(1.0);
             paint.corner([1.0, 1.0, 1.0, less]);

@@ -121,7 +121,7 @@ fn in_a_hand_she_stays_in_sight_and_the_bar_sits_on_what_holds_the_collection() 
     // The bar: the layout's icon, the tabs with the open one, one icon
     // for everything at its end. It stands still, over the section.
     let icon: Vec<&str> = fixed.iter().filter(|piece| piece.kind == PKind::Icon).map(|piece| piece.key.as_str()).collect();
-    assert_eq!(icon, ["menu/more"], "in a hand one icon holds the layout, the search, the filter and the order");
+    assert_eq!(icon, ["menu/view", "menu/more"], "its three places in a hand too: the layout, the tabs, and one icon for the filter and the order");
     let tab: Vec<(&str, bool)> = fixed.iter().filter(|piece| piece.kind == PKind::Tab).map(|piece| (piece.line[0].as_str(), piece.on)).collect();
     assert_eq!(tab, [("Wish", false), ("Colour", true), ("Shoes", false)], "they go round, the open one in the middle");
     assert!(fixed.iter().filter(|piece| matches!(piece.kind, PKind::Icon | PKind::Tab)).all(|piece| !section.contains(piece.rect.center()) && piece.rect.origin.y + piece.rect.size.height <= section.origin.y), "the bar is on no ground of its own: only the records are");
@@ -204,10 +204,10 @@ fn a_press_picks_keeps_takes_back_opens_a_menu_and_searches() {
     assert!(press(&mut path, &|piece| piece.key == "menu/more"));
     let sheet = now(&path);
     let said = |laid: &PLaid| laid.over.iter().filter(|piece| piece.kind == PKind::Name).map(|piece| piece.line[0].clone()).collect::<Vec<_>>();
-    assert_eq!(said(&sheet), ["Grid", "All", "As made"], "a folded section says what stands picked");
+    assert_eq!(said(&sheet), ["All", "As made"], "a folded section says what stands picked");
     assert!(!sheet.over.iter().any(|piece| matches!(piece.kind, PKind::Radio | PKind::Field)), "nothing is open yet, and the search is the top row's, not the sheet's");
     let rail: Vec<&PPiece> = sheet.over.iter().filter(|piece| piece.kind == PKind::Icon && !piece.line[0].starts_with("chevron")).collect();
-    assert_eq!(rail.iter().map(|piece| piece.line[0].as_str()).collect::<Vec<_>>(), ["grid", "filter", "sort"]);
+    assert_eq!(rail.iter().map(|piece| piece.line[0].as_str()).collect::<Vec<_>>(), ["filter", "sort"]);
     let fold: Vec<&PPiece> = sheet.over.iter().filter(|piece| piece.kind == PKind::Icon && piece.line[0].starts_with("chevron")).collect();
     assert!(rail.iter().zip(&fold).all(|(icon, head)| icon.rect.origin.y == head.rect.origin.y && icon.key == head.key), "each icon is level with the top of the section it opens");
     assert!(rail.windows(2).all(|pair| pair[0].rect.origin.x == pair[1].rect.origin.x && pair[0].rect.origin.y < pair[1].rect.origin.y), "one over another, at the sheet's side");
@@ -219,19 +219,25 @@ fn a_press_picks_keeps_takes_back_opens_a_menu_and_searches() {
     let choice: Vec<(&str, bool)> = open.over.iter().filter(|piece| piece.kind == PKind::Radio).map(|piece| (piece.line[0].as_str(), piece.on)).collect();
     assert_eq!(choice, [("All", true), ("Sneaker", false), ("Heel", false), ("As made", true), ("By name", false)]);
     let radio = open.over.iter().find(|piece| piece.kind == PKind::Radio).expect("a choice");
+    let picked: Vec<PRect> = open.lid.iter().filter(|(kind, _)| *kind == PGround::Picked).map(|(_, rect)| *rect).collect();
+    assert!(picked.len() == 2 && open.over.iter().filter(|piece| piece.kind == PKind::Radio).all(|piece| piece.on == picked.iter().any(|line| line.contains(piece.rect.center()))), "the choice picked is outlined on a ground of its own, and no other is");
     assert!(radio.side == crate::pui::path::PThird::Start && radio.rect.size.width > ground.size.width * 0.6, "each choice a whole line read from its start");
     assert!(press(&mut path, &|piece| piece.kind == PKind::Radio && piece.line[0] == "Heel"));
     assert!(press(&mut path, &|piece| piece.kind == PKind::Radio && piece.line[0] == "By name"));
     assert_eq!(cells(&now(&path)).0, ["Heel 09", "Heel 10"], "filtered and ordered");
-    assert_eq!(said(&now(&path)), ["Grid", "Heel", "By name"], "it stays up, and its heads say the new picks");
+    assert_eq!(said(&now(&path)), ["Heel", "By name"], "it stays up, and its heads say the new picks");
     assert!(path.respond(&PEvent::PointerDown(PPoint::new(195.0, 60.0))) && now(&path).over.is_empty(), "a press beside it puts it away");
-    // The layout is the sheet's first: grouped, the records are lines
-    // under headings that fold.
+    // The sheet opens as it was left. The layout is the bar's own, at
+    // its start: its menu drops under the bar and a choice puts it
+    // away; grouped, the records are lines under headings that fold.
     assert!(press(&mut path, &|piece| piece.key == "menu/more"));
     assert!(now(&path).over.iter().any(|piece| piece.kind == PKind::Radio && piece.line[0] == "Heel"), "the sheet opens as it was left");
-    assert!(press(&mut path, &|piece| piece.key == "open:shoe:view/shown" && piece.line[0] == "grid"));
+    // (The window draws what a press opened before the next press comes.)
+    path.draw(&mut PSheet::new(&look), PPoint::default());
+    assert!(path.respond(&PEvent::PointerDown(PPoint::new(195.0, 60.0))) && now(&path).over.is_empty());
+    assert!(press(&mut path, &|piece| piece.key == "menu/view"));
     assert!(press(&mut path, &|piece| piece.kind == PKind::Radio && piece.line[0] == "Grouped"));
-    assert!(path.respond(&PEvent::PointerDown(PPoint::new(195.0, 60.0))) && keeps.picked("view").as_deref() == Some("Grouped"));
+    assert!(now(&path).over.is_empty() && keeps.picked("view").as_deref() == Some("Grouped"));
     let grouped = now(&path);
     assert!(grouped.piece.iter().any(|piece| piece.kind == PKind::Name && piece.line[0] == "Heel") && cells(&grouped).0 == ["Heel 09", "Heel 10"]);
     assert!(press(&mut path, &|piece| piece.key == "fold:shoe:Heel/shut"));

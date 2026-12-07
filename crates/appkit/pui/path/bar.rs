@@ -72,14 +72,12 @@ impl PLayer<'_> {
             _ => vec![(MORE, MORE, is(MORE) || sifted || ordered)],
         };
         let taken = side * end.len() as f32 + gap / 2.0 * end.len().saturating_sub(1) as f32;
-        // At a desk the layout's icon stands at the bar's start; in a
-        // hand it is the first of the sheet's four (`menu.rs`), and the
-        // tabs have its room.
-        let lead = match self.mode {
-            PMode::Desktop => side + gap,
-            _ => 0.0,
-        };
-        let mut piece: Vec<PPiece> = Some(self.icon(&layout, VIEW, 0.0, is(VIEW))).filter(|_| lead > 0.0).into_iter().collect();
+        // The bar keeps its three places in every mode (the user, 7
+        // December 2026: "the grid icon needs to go back such that we
+        // maintain left, center and end"): the layout's icon at its
+        // start, the collection in its middle, its actions at its end.
+        let lead = side + gap;
+        let mut piece = vec![self.icon(&layout, VIEW, 0.0, is(VIEW))];
         piece.extend(end.iter().enumerate().map(|(at, (name, what, on))| self.icon(name, what, wide - taken + at as f32 * (side + gap / 2.0), *on)));
         let room = PRect::new(lead, 0.0, (wide - lead - taken - gap).max(0.0), side);
         match beside.iter().find_map(|line| line.part.strip_prefix(TABS)) {

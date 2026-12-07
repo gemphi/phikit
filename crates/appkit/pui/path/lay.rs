@@ -64,6 +64,11 @@ pub enum PGround {
     Worn,
     /// What floats over the screen: a menu of a collection's bar.
     Menu,
+    /// The line of a menu's choice that is the one picked: outlined,
+    /// and on a ground the others have not (the user, 7 December 2026:
+    /// "when a radio is selected it gets the outline and a different bg
+    /// to the rest").
+    Picked,
 }
 
 /// A screen as it was laid: its grounds and its parts, the first `fixed`

@@ -6,13 +6,14 @@
 //! In a hand there is one sheet for everything, risen from the foot
 //! (7 December 2026: "make these search, filter and sort their own
 //! primary sidebar ... open and close their secondary content as
-//! accordions"). Its three - the layout, the filter, the order - are
-//! a rail of icons at its side, out of the grounds of what they open,
+//! accordions"). Its two - the filter and the order - are a rail of
+//! icons at its side, out of the grounds of what they open,
 //! each level with the top of its own section ("the icons must be
 //! aligned vertically with the top of their secondary nav and remove
 //! search"). A section's head says what stands picked and folds it,
 //! so many filters and many orders still fit. The search is the top
-//! row's icon. What is open is the collection's own: another kind's sheet
+//! row's icon, and the layout's the bar's own, at its start, with a
+//! menu that drops under the bar as at a desk. What is open is the collection's own: another kind's sheet
 //! opens as that one was left.
 //!
 //! Both float: laid over the screen (`PLaid::lid`, `PLaid::over`), and
@@ -69,7 +70,12 @@ impl PLayer<'_> {
         let (tall, mut at) = (mark + gap, top);
         for (under, name, on) in choice {
             let line = PRect::new(room.origin.x, at, room.size.width, tall);
-            laid.lid.push((ground, line));
+            // The one picked is outlined, on a ground the rest have not.
+            let own = match on {
+                true => PGround::Picked,
+                false => ground,
+            };
+            laid.lid.push((own, line));
             laid.over.push(PPiece { kind: PKind::Radio, rect: PRect::new(line.origin.x + gap * 0.8, line.center().y - mark / 2.0, line.size.width - gap * 1.6, mark), line: vec![name.clone()], go: String::new(), key: format!("{under}/{name}"), side: PThird::Start, on, faint: false, end: true });
             at += tall + gap / 3.0;
         }
@@ -105,14 +111,13 @@ impl PLayer<'_> {
         let (pad, rail) = (gap * 0.75, side + gap / 2.0);
         let whole = PRect::new(tray.origin.x + gap, 0.0, tray.size.width - gap * 2.0, 0.0);
         let room = PRect::new(whole.origin.x + pad + rail + gap / 2.0, 0.0, whole.size.width - pad * 2.0 - rail - gap / 2.0, 0.0);
-        let layout = self.chosen(VIEW).and_then(|view| view.field(super::collection::ICON).map(str::to_string)).unwrap_or_default();
-        let three = [(layout.as_str(), VIEW, self.choice(VIEW)), (FILTER, FILTER, self.sift(shelf)), (SORT, SORT, self.choice(SORT))];
+        let both = [(FILTER, self.sift(shelf)), (SORT, self.choice(SORT))];
         // Laid from nothing down, then stood at the foot once it is known how high it is.
         let (mut own, mut top, mut icon) = (PLaid::default(), 0.0, Vec::new());
-        for (name, what, choice) in three {
+        for (what, choice) in both {
             let under = format!("{OPEN}{}:{what}", shelf.kind);
             let on = self.guide.picked(&under).is_some();
-            icon.push(self.turn(name, format!("{under}/{SHOWN}"), PRect::new(whole.origin.x + pad + gap / 4.0, top + gap / 4.0, side, side), on));
+            icon.push(self.turn(what, format!("{under}/{SHOWN}"), PRect::new(whole.origin.x + pad + gap / 4.0, top + gap / 4.0, side, side), on));
             top = self.section(&under, choice, room, top, &mut own) + gap / 2.0;
         }
         let high = top - gap / 2.0;
