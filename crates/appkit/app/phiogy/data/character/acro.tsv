@@ -1,0 +1,241 @@
+# The Acro Show (script/character/acro.py), after the client's words of 3 December 2026: "64
+# episodes with 16 seasons ... the acro show of the best musician ever and fashion mogul called
+# Epikos, she's a breed of phigal, creates all shows, hosts, celebs etc from her original
+# collection ... trailer, images for each episode". Acro City is Bold City 11, the floating
+# island of the singer's stage. Every season plays in one of the sixteen Bold Cities; every
+# host and star is one of the 32 phigal faces in a look of the collection (role.tsv).
+#
+# show: its key; its title (one case); its kind; the minutes an episode runs.
+show	acro-show	ACRO SHOW	Sky pop saga	44
+# said: the show in a few lines.
+said	Epikos is the best musician who ever lived and the house that dresses the sky. From her stage on the highest platform of Acro City she takes the Acro Show round all sixteen Bold Cities, a season a city, and she makes all of it herself: every look she cuts from her first collection stands up, takes a name and becomes a host, a star, a rival. Sixteen cities, sixty-four nights, one hat.
+#
+# city: where the sixteen cities are told (their names, lands and districts) and where their
+# finished pictures are, from the workspace; the picture of a city that stands behind a stage.
+city	puikit/scripts/media/bold-cities.json	puikit/app/phiegg/public/world	view/front-1280.webp
+#
+# player: one who is in the show - its key; its name; what it is (star, twin, host, celeb,
+# pet); who plays it (a phigal face, or a look of role.tsv: the face that wears it, in its
+# colours; `-` for the lion, who is Phiogy's own); a line on it.
+player	epikos	Epikos	star	phigal-21	The best musician ever and the sky's own fashion house. A breed of phigal; everyone else in the show is cut from her first collection.
+player	sokipe	Sokipe	twin	phigal-21	Her twin in black, who walked out of a mirror on opening night and sings the lines Epikos will not.
+player	jade	Jade	pet	-	The green lion of the couches. Says little. Has seen every show.
+player	maggie	Maggie Aloft	host	look-magenta	The first host she ever made: a magenta jacket that stood up and introduced itself.
+player	luna	Luna Royale	host	look-royal-blue	Floats a little, even indoors.
+player	goldie	Goldie Once	host	look-gold	Keeps the door of every letter gate in Once City.
+player	rusty	Rusty Relic	host	look-rust	Found standing in a doorway of the old city, already announcing.
+player	neon	Neon Violet	host	look-purple	Flickers when she laughs.
+player	tango	Tango Bozo	host	look-burnt-orange	Calls the prices in the square and the acts on the stage.
+player	verda	Verda Vane	host	look-green	Grew out of the green look overnight.
+player	dune	Dune Saffron	host	look-mustard	Arrived down a dune, already hosting.
+player	meadow	Meadow Lark	host	look-emerald	Sings her own introductions.
+player	frost	Frost Lacey	host	look-ivory	Has never once shivered.
+player	skye	Skye Marlin	host	look-cobalt	Hauled up over the rail of a yacht, in cobalt, smiling.
+player	cora	Cora Naim	host	look-coral	Walked out of the surf at Naim and kept walking.
+player	tealie	Tealie Moss	host	look-teal	Surfaces when called.
+player	navy	Navy Loon	host	look-navy	Breathes fine under water and says so often.
+player	ember	Ember Roux	host	look-crimson	Forged, not sewn.
+player	lila	Lila Prism	host	look-lilac	Split out of the light in the crystal caves.
+player	rosa	Rosa Skyline	celeb	look-rose	The island's sweetheart. Never answers a question straight.
+player	slate	Slate Orbit	celeb	look-slate	The star who does not speak on camera.
+player	char	Char Coalson	celeb	look-charcoal	The oldest celebrity alive. Was at the first show ever held.
+player	lemon	Lemon Volt	celeb	look-lemon	The loudest star in Roid City.
+player	blush	Blush Bozette	celeb	look-blush	Has never left the village and is the most famous person in it.
+player	olive	Olive Canopy	celeb	look-olive	Film star of the tree tops, here to settle a quarrel.
+player	sandy	Sandy Mirage	celeb	look-sand	May or may not be there.
+player	minty	Minty Peep	celeb	look-mint	The gossip of the grasslands.
+player	lacewing	Sky Lacewing	celeb	look-sky	Skates in late and takes the whole sofa.
+player	turq	Turq Tide	celeb	look-turquoise	Gives interviews only at high water.
+player	queen	Queen of Naimia	celeb	queen-of-naimia	Takes the red sofa as if it were hers. It is.
+player	coco	Coco Bayou	celeb	look-chocolate	Brings her own chair and sits on the sofa anyway.
+player	peaches	Peaches Reef	celeb	look-peach	Has a pearl and a secret.
+player	cinder	Wine Cinder	celeb	look-wine	Her oldest rival.
+player	quartz	Lavender Quartz	celeb	look-lavender	Reads the future. It is always one more song.
+#
+# way: a player's own colourway of the singer's look (singer.tsv), where she has one.
+way	sokipe	black
+#
+# worn: what of the singer's look takes a host's or a star's own colours - the look's part;
+# which of the two tones of her look in role.tsv (`main`, or its deeper `deep`). The rest
+# stays as the singer's first colourway has it.
+worn	jacket	main
+worn	glove	deep
+worn	heel	deep
+worn	short	deep
+#
+# season: its number; its city (the city's folder name among the pictures); its title, which
+# is the album Epikos makes there; the colour of her own jacket (singer.tsv); its host; its
+# star guest; what happens in it.
+season	1	acro-city	Aloft	pink	maggie	rosa	At home on the floating island Epikos opens the Acro Show, makes her first host out of a magenta jacket, and meets the twin who walks out of her mirror.
+season	2	warp-city	Low Gravity	blue	luna	slate	On the moon-grey craters of Warp City nothing falls when it should, least of all the notes.
+season	3	once-city	Once More	red	goldie	jade	Under the lotus dome of Once City the show plays to keep the candle towers turning, and the lion gives an interview.
+season	4	city-ruins	Relic	bronze	rusty	char	In the weathered stone of the old Bold City she cuts a collection from what was left behind and rebuilds its theatre for one night.
+season	5	roid-city	Neon Wet	green	neon	lemon	Wet roads, bright signs: the Roids jam every screen in Roid City to carry the show, until the grid goes down.
+season	6	bozo-city	Town Square	burgundy	tango	blush	In the village of Bozo City the whole town is the band and the last bus waits for the encore.
+season	7	forest	Evergreen	green	verda	olive	Among the tall trees the jackets are cut like leaves and the wind sings backing vocals.
+season	8	desert	Dune Tune	bronze	dune	sandy	Across the sweeping dunes the stage keeps moving a mile further on.
+season	9	peep-city	Open Field	pink	meadow	minty	No walls, no doors: on the rolling hills of Peep City the runway goes to the horizon.
+season	10	lace-city	Cold Lace	blue	frost	lacewing	In the ice of Lace City you can see every note she sings.
+season	11	skim-city	Skim	red	skye	turq	On the deep blue of Skim City the show drifts out past the last buoy with every ship in the bay behind it.
+season	12	naim-city	Naim	pink	cora	queen	On the shore of Naim City the Queen of Naimia comes to the couch and the court dances round a fire.
+season	13	swamp	Murk and Honey	green	tealie	coco	In the murky water of the Swamp she finds the lowest bass line ever sung and ten thousand small lights.
+season	14	loon-city	Under	blue	navy	peaches	Under the water of Loon City the reef sings back in colour.
+season	15	lava-city	Magma	red	ember	cinder	On the dark rock of Lava City the collection is forged, an old rival returns, and Epikos out-sings a volcano.
+season	16	wand-city	Prism	burgundy	lila	quartz	In the crystal caves of Wand City one note comes back sixteen times, once for every city, and the whole collection stands in one light.
+#
+# part: the four episodes of every season - its number; its key; its name; the district of
+# the city it plays in and the place there (the cities' own data); what it is.
+part	1	drop	The Drop	fashion	runway	She lands in the city, cuts a collection for it and makes its host.
+part	2	set	The Set	entertainment	stage	The concert, with her twin.
+part	3	couch	The Couch	social	plaza	The city's star on the red velvet, the lion on the cushions.
+part	4	encore	The Encore	entertainment	stage	Everyone she made in that city, in one song.
+#
+# on: who is on the stage with Epikos in a part - the part; the kind of player; where she
+# is (x y from the middle of the floor, +y behind Epikos, +x her left); how far she is turned
+# from facing the house; and how she holds herself: `canon` and a count (she strikes the move
+# that many places after the one Epikos strikes, down act.tsv's list), or `rest` and a way of
+# resting (the `rest` moves below).
+on	drop	host	1.50	0.55	-22	canon	11
+on	set	twin	1.50	0.55	-22	canon	5
+on	couch	celeb	0.59	1.86	0	rest	sit
+on	couch	host	0.0	1.86	0	rest	sit-turned
+on	encore	twin	-1.25	0.60	18	canon	5
+on	encore	host	1.25	0.60	-18	canon	11
+on	encore	celeb	2.45	0.15	-30	canon	7
+#
+# bare: what a host or a star goes without, of the singer's look (her hat is Epikos's own;
+# they show their own hair).
+bare	host	hat	ribbon
+bare	celeb	hat	ribbon
+#
+# A way of resting, as act.tsv's moves are written (act.py). sit: on the sofa - her seat
+# measured on the set: the sofa's cushions crown at 0.575 over the floor and begin 1.97 behind
+# the middle; her hip stands 1.089 high and sits a thigh's half thickness over the cushion
+# (0.63: down 0.46), 0.40 behind her feet, so her shin stands upright before the seat.
+lean	sit	0	0.40	-0.46	-9	0	0
+aim	sit	upper_arm_fk.L	0.3	-0.30	-0.90
+aim	sit	forearm_fk.L	-0.3	-0.50	0.81
+aim	sit	upper_arm_fk.R	-0.32	-0.30	-0.90
+aim	sit	forearm_fk.R	0.2	-0.86	-0.46
+turn	sit	head	0	0	-12
+grip	sit	L	0.8
+lean	sit-turned	0	0.40	-0.46	-9	0	0
+aim	sit-turned	upper_arm_fk.L	0.3	-0.30	-0.90
+aim	sit-turned	forearm_fk.L	-0.3	-0.50	0.81
+aim	sit-turned	upper_arm_fk.R	-0.7	0.25	-0.66
+aim	sit-turned	forearm_fk.R	-0.9	0.30	0.30
+turn	sit-turned	head	0	0	12
+grip	sit-turned	L	0.8
+#
+# shot: a picture of the stage - its name; where it is taken from; the middle of what it
+# shows (x y z); how wide it shows there (metres); its lens (millimetres on a 36 mm film).
+shot	wide	0.10	-1	0.14	0.5	0.6	1.15	7.8	30
+shot	close	0.30	-1	0.10	0.6	0.2	1.05	5.4	50
+shot	low	-0.14	-1	-0.09	0.3	0.4	1.30	7.8	28
+shot	left	0.80	-1	0.12	0.0	0.6	1.15	8.6	35
+shot	right	-0.80	-1	0.12	0.4	0.6	1.15	8.6	35
+shot	high	0.06	-1	0.32	0.4	0.5	1.05	8.2	32
+shot	couch	0.35	-1	0.13	0.2	1.0	1.00	6.6	38
+#
+# size: a picture's pixels across and down.
+size	1600	900
+#
+# large: the cities' pictures as the designer rendered them, whole and large - the folder that
+# stands for the cities' own `{DL}` (bold-cities.json: `{DL}/BOLD-CITIES/<folder>`), the folder
+# of a city's renders in its own, and the name its front view goes by. A city without one is
+# shown by its picture of the `city` row.
+large	C:/Users/phiac/Downloads/OLD-IMAGES	RENDERS	*FRONT*.png
+#
+# spot: where the stage stands in a city's picture - the city (`-`: every city without a row
+# of its own); the point of the picture that is set behind the stage (shares across and down,
+# or `centre`: the middle of the city in it); where that point is (x y z, metres from the
+# middle of the floor, +y behind); how wide the whole picture is there (metres). The camera
+# sees the picture as it would a board standing at that point.
+# Acro City: the client's mark of 3 December 2026 on its front view - the purple pad with the
+# small tower and the ring's lit edges under it (the pad's top is at 0.62 down, the tower at
+# 0.26 across). The stage stands before it as one more pad of the ring. In the city's own
+# file this is the pad to take; the file (FLOATING-ISLAND-CITY.blend) is not on this machine.
+spot	acro-city	0.30	0.64	0	36	-0.6	105
+spot	-	centre	centre	0	60	2	180
+#
+# near: a city whose own plucked building (venue.tsv's `city` row) stands by the stage in
+# its season, and the building's root on the stage; in the others it is left out. None now:
+# Roid City's tower (roid-city, venue-city-centre) stood grey before the city's own picture,
+# its designer's pictures not being on this machine.
+#
+# light: how the stage is lit in the plain view - shadows (how strong); the dents of things
+# shaded (cavity: ridge, valley); the picture's smoothing passes.
+light	0.45	1.2	1.0	16
+#
+# tone: how a season's colours are read from its city's picture (plate.py) - the share of the
+# picture's most vivid points whose middle colour is the stage's glow; how light the floor is
+# and how light the night behind is (of 1), both in the picture's own middle hue; the share
+# the glow is lifted toward white.
+tone	0.06	0.60	0.085	0.28
+#
+# sky: the night behind the stage - how many stars; how many beams of light stand behind the
+# stage and how strong (of 1); how strong the glow round bright things is, how far it
+# spreads (a share of the picture's width) and how bright a thing must be to glow (of 1); how
+# dark the picture's corners are drawn (of 1); how soft the night behind is drawn (a share of
+# the picture's width: what is far is out of focus).
+sky	420	7	0.16	0.60	0.012	0.55	0.38	0.0014
+#
+# fact: a line of trivia the guide gives on every episode of a part (`all`: on every episode;
+# `pet`: on a couch episode whose star is the lion), what is in braces filled in from the
+# show.
+fact	drop	{host} is cut from a look of the first collection: {hostlook}. She is played by {hostface}.
+fact	set	Sokipe is Epikos read in a mirror, and wears her look in black. Both are {starface}.
+fact	couch	{celeb} wears the singer's cut in the colours of her own look of the collection: {celeblook}. She is played by {celebface}.
+fact	pet	{celeb} is the lion of the couches: Phiogy's own jade lioness.
+fact	encore	Everyone on the stage is the same cut in her own colours; only Epikos and her twin keep the hat.
+fact	all	The city afloat behind the stage is the designer's own render of {city}, the {land} of the sixteen Bold Cities. The stage's glow ({glow}) is read from it.
+#
+# word: the guide's own words, by key (guide.py).
+word	count	{seasons} seasons, {episodes} episodes, {minutes} minutes each
+word	trailer	trailer
+word	season	season
+word	album	the album she makes there
+word	host	host
+word	celeb	star guest
+word	star	star
+word	twin	twin
+word	pet	lion
+word	scene	in this scene
+word	music	music
+word	trivia	trivia
+word	place	place
+word	played	played by
+word	lion	Phiogy's jade lioness
+word	cast	everyone she made
+word	note	The trailer's sound is a stand-in made in code. The pictures are plain previews of the stage. Each season's city is the designer's own render.
+#
+# face: the face the guide's text is set in, from the workspace (its title's is phi.tsv's `pill`).
+face	puikit/src/tokens/fonts/phi/Phifing/Phifing4-Light.woff2
+#
+# within: a city whose own room the stage stands in (room.py, room.tsv: a round glass room
+# taken out of the designer's city file, with what is seen from it) - the city; the room's
+# file, from the work folder; its collection; where the middle of the room's floor goes from
+# the middle of the stage's (x y z, metres) and how far it is turned. In such a season the
+# stage's own floor and rings are left out (the room has its floor) and no picture is laid
+# behind: what is seen through the glass is the city itself.
+# Then: how much the finished picture is lightened (a room at night is dim in the plain
+# view), and how many times the open stage's stars its night has (seen through glass).
+# Acro City: the glass dome at the island's right hand. Its middle is a tiered fountain with
+# two great statues; the stage stands on the ring of floor between that and the glass, on the
+# city's side (9.8 from the room's middle, 1.3 under the fountain's first step), the lotus
+# dome behind the sofa.
+# (Until the designer's own Blender file came, the room taken from the glTF stood here:
+# singer/city/bc-11/acro-dome-room.blend at 0 -9.8 1.3. The room's own file now has its
+# middle where the stage stands.)
+within	acro-city	singer/city/bc-11/acro-dome-room-own.blend	acro-dome-room	0	0	0	0	1.45	4
+#
+# inside: a shot as it is taken in a city's room (the room is not as deep as the open stage,
+# so the camera stands nearer, on the ring or up on the fountain, with a shorter lens) - the
+# city; the shot; then as a `shot` row.
+inside	acro-city	wide	-0.088	-0.992	0.088	0.3	0.8	1.3	8.2	15
+inside	acro-city	high	0.175	-0.719	0.670	0.2	0.8	0.6	12.3	30
+inside	acro-city	close	0.240	-0.959	0.154	0.5	0.3	1.2	4.8	22
+inside	acro-city	low	-0.336	-0.917	-0.214	0.2	0.4	1.25	6.5	18
+inside	acro-city	left	0.769	-0.633	0.090	0.0	0.6	1.1	7.2	22
+inside	acro-city	right	-0.802	-0.591	0.084	0.4	0.6	1.1	7.75	22
+inside	acro-city	couch	0.294	-0.936	0.187	0.2	1.1	1.0	6.1	22

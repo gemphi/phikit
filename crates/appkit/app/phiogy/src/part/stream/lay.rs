@@ -1,13 +1,14 @@
 //! How the stream is laid out: over it the search field while the room
 //! is searched and its pinned messages when they are asked for; at its
-//! foot what is being answered and the field a message is written in;
-//! between them the messages, scrolled with the wheel.
+//! foot what is being answered and the field a message is written in,
+//! or for a guest the line that says to sign in to write; between them
+//! the messages, scrolled with the wheel.
 
 use appkit::pui::block::{PBand, PTip};
 use appkit::pui::control::{PControl, inside};
 use appkit::pui::core::{PDraw, PLight, PPaint, PPoint, PRect, PView, light, show};
 
-use super::{Act, POST, SEND, Spot, Stream, UNANSWER};
+use super::{Act, POST, SEND, SIGNIN, Spot, Stream, UNANSWER};
 use appkit::pui::layout::PDry;
 use crate::part::{DIM, GAP, ICON, INK, LINE, RADIUS, ROW, fit};
 use crate::site::Message;
@@ -89,6 +90,9 @@ impl Stream {
     /// The foot: what is being answered, and the field with the control
     /// that says what it holds. How high it is.
     fn foot(&self, paint: &mut dyn PPaint, origin: PPoint, all: &[Message], spot: &mut Vec<Spot>) -> f32 {
+        if !self.desk.talks() {
+            return self.ask(paint, origin, spot);
+        }
         let (gap, line, row, icon) = (paint.size(GAP), paint.size(LINE), paint.size(ROW), paint.size(ICON));
         let (dim, ink, text) = (paint.color(DIM), paint.color(INK), &self.desk.text);
         let frame = self.write.frame();
@@ -125,6 +129,24 @@ impl Stream {
             high += line + gap / 2.0;
         }
         high
+    }
+
+    /// A guest's foot: where the field would be, on the same ground, one
+    /// line that says to sign in to write, and at its end the control
+    /// that opens the sign-in. How high it is.
+    fn ask(&self, paint: &mut dyn PPaint, origin: PPoint, spot: &mut Vec<Spot>) -> f32 {
+        let (gap, row, radius, dim, text) = (paint.size(GAP), paint.size(ROW), paint.size(RADIUS), paint.color(DIM), &self.desk.text);
+        let frame = self.write.frame();
+        let label = self.desk.plate(&self.desk.room()).map(|plate| plate.label).unwrap_or_default();
+        let ground = PRect::new(origin.x + frame.origin.x - gap / 4.0, origin.y + frame.origin.y - gap / 4.0, frame.size.width + (row + gap / 2.0) * 2.0 + gap / 2.0, row + gap / 2.0);
+        light::label(paint, ground, radius, PLight::Rest, true, "");
+        let pill: Vec<(&str, &str, bool)> = self.tool.of(SIGNIN, false, text).map(|(icon, word)| (icon, word, false)).into_iter().collect();
+        let under = origin.y + frame.origin.y + (row - pill.high(paint)) / 2.0;
+        let rect = pill.draw_end(paint, PPoint::new(ground.origin.x + ground.size.width - gap / 4.0, under));
+        let room = ground.size.width - pill.span(paint) - gap * 1.5;
+        paint.text(origin.plus(frame.origin).plus(inside(paint, frame.size.height)), &fit(&text.fill("stream.signin", "room", &label), room, paint), dim);
+        spot.extend(rect.into_iter().zip(pill).map(|(rect, (_, word, _))| Spot { rect, act: Act::SignIn, word: word.to_string() }));
+        row + gap
     }
 
     /// Draw the stream with that painter, and keep where things are.

@@ -1,0 +1,40 @@
+# Sixteen cuffs and bracelets (script/character/cuff.py), four collections of four: cuff,
+# bangle and bloom read off the 2018 show's pictures (which, data/character/show.tsv says),
+# and link - the show's forms in the house's own shapes. Looks and metals are lobe.tsv's.
+#
+# measure: the rig's bones (the hand's head is the wrist; the forearm's head says which way
+# the arm runs), each with its side added; how far up from the wrist the first band sits and
+# how much air is between bands. Metres.
+measure	hand	DEF-hand
+measure	forearm	DEF-forearm
+measure	rise	0.016
+measure	between	0.0004
+#
+# on: the part of the character a cuff lies on.
+on	body
+#
+# cuff: name; collection; the wrists it is worn on (left, right, both); its bands from the
+# wrist up, each a ring of one bead (`kind:look:measures`, strand.py), a smooth
+# `bangle:look:radius`, or `charm:look:height:shape` - a plate in a house shape on a thin band.
+cuff	cuff-01	cuff	left	ball:pearl:0.0030 stone:crystal:0.0040 ball:pearl:0.0030 stone:crystal:0.0040 ball:pearl:0.0030
+cuff	cuff-02	cuff	left	stone:crystal:0.0045 stone:crystal:0.0045 stone:crystal:0.0045
+cuff	cuff-03	cuff	both	pave:pave:0.0035 pave:pave:0.0035 pave:pave:0.0035 pave:pave:0.0035
+cuff	cuff-04	cuff	both	bangle:crystal:0.0030 bangle:crystal:0.0030 bangle:crystal:0.0030 bangle:crystal:0.0030
+cuff	cuff-05	bangle	left	bangle:crystal:0.0045 bangle:crystal:0.0030 bangle:crystal:0.0045
+cuff	cuff-06	bangle	left	bangle:champagne:0.0060
+cuff	cuff-07	bangle	left	bangle:crystal:0.0040 bangle:mist:0.0040 bangle:pearl:0.0040 bangle:crystal:0.0040
+cuff	cuff-08	bangle	both	ball:crystal:0.0040 ball:pearl:0.0035 ball:crystal:0.0040
+cuff	cuff-09	bloom	left	ball:pearl:0.0025 bloom:pearl:0.0035:pearl ball:pearl:0.0025
+cuff	cuff-10	bloom	left	bloom:crystal:0.0032:crystal bloom:crystal:0.0032:crystal
+cuff	cuff-11	bloom	left	stone:crystal:0.0030 bloom:pearl:0.0034:crystal stone:crystal:0.0030
+cuff	cuff-12	bloom	both	bloom:crystal:0.0036:pearl ball:crystal:0.0030
+cuff	cuff-13	link	left	pill:gold:0.012:0.0028 pill:gold:0.012:0.0028
+cuff	cuff-14	link	left	bangle:gold:0.0022 charm:gold:0.026:phiogy bangle:gold:0.0022
+cuff	cuff-15	link	left	ball:pearl:0.0030 charm:gold:0.024:egg ball:pearl:0.0030
+cuff	cuff-16	link	both	pill:silver:0.010:0.0022 charm:silver:0.022:bar pill:silver:0.010:0.0022
+cuff	cuff-17	bead	both	ball:black:0.0034 ball:steel:0.0034 ball:black:0.0034
+cuff	cuff-18	bead	left	ball:steel:0.0030 ball:pearl:0.0030 ball:steel:0.0030
+# 6 Dec: the clear cuff and the bracelet of beads still open in show.tsv (00004, 00070,
+# 00118).
+cuff	cuff-19	cuff	both	stone:crystal:0.0045 stone:crystal:0.0045 stone:crystal:0.0045 stone:crystal:0.0045 stone:crystal:0.0045
+cuff	cuff-20	bead	both	ball:pearl:0.0032 ball:crystal:0.0032

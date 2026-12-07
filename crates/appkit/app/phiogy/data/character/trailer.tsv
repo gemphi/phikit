@@ -1,0 +1,52 @@
+# The Acro Show's trailer (script/character/trailer.py), cut on the beat of its own sound
+# (script/character/beat.py). Lines are written in one case, as the house writes.
+#
+# film: its pixels across and down; the frames a second it plays at; the frames a second
+# the stage is pictured at (each pictured frame is held to fill the playing ones).
+film	1280	720	24	12
+#
+# face: the face a kind of line is lettered in (a card's line, the show's title, a small
+# line), from the workspace: the Bold worlds' own display faces. The client: "for all the
+# trailers use exotic fonts". typeface.py makes them ready (it is run by the plain python, which
+# has the font tools): `python typeface.py`.
+face	line	puikit/media/phi-media/fonts/BoldLook-Bold.woff2
+face	title	puikit/media/phi-media/fonts/Boldland-Regular.woff2
+face	small	puikit/media/phi-media/fonts/BoldCube-Regular.woff2
+#
+# tall: a line's height as a share of the film's - a card's line, the title, a small line.
+tall	0.085	0.20	0.036
+#
+# cut: a piece of the trailer, in order - its kind, how many beats it lasts, then by kind:
+#   card   line one; line two; the season whose night it stands in
+#   live   the episode the stage is dressed for; the moves Epikos passes through; the shot
+#          it begins in; the shot it ends in; `names` where the players in the scene are named
+#   flash  the episodes whose finished pictures flash by, each as long as the others
+#   title  the season whose night it stands in; the line under the show's title
+cut	card	4	from acro city	the highest stage in the sky	1
+cut	live	8	s01e1	stand strut point hip	wide	close	-
+cut	card	4	the best musician ever	and the house that dresses the sky	1
+cut	live	8	s10e2	reach leap backbend reach	close	low	-
+cut	card	4	sixteen cities	sixteen seasons	2
+cut	flash	8	s02e1 s03e4 s04e2 s05e4 s06e1 s07e2 s08e4 s09e1 s11e4 s12e2 s13e4 s14e1 s15e2 s16e1 s05e1 s07e4
+cut	card	4	she makes the hosts	she makes the stars	12
+cut	live	8	s12e3	hip sway shoulder hip	couch	couch	names
+cut	live	8	s15e4	reach kick finale leap finale	low	wide	names
+cut	title	8	1	64 episodes. 16 seasons. one hat.
+#
+# The sound is a stand-in made in code, so the trailer has a beat to be cut on; no music of
+# the show exists yet.
+# beat: beats a minute; beats a bar; steps a beat.
+beat	120	4	4
+# key: the note the sound stands on (its number: 45 is the A two octaves under the middle).
+key	45
+# bass: the note of each bar, in half steps over the key, round and round.
+bass	0	0	3	-2
+# lead: the run of notes over the bass's, a step each, round and round (half steps).
+lead	12	19	24	27	24	19	15	19
+# step: a drum - its name; where it strikes in a bar (x), a mark a step.
+step	kick	x...x...x...x...
+step	clap	....x.......x...
+step	hat	..x...x...x...x.
+# loud: the kinds of cut the drums play under; under the others only the bass's chord is held,
+# and a rush of noise rises into the next cut.
+loud	live	flash	title

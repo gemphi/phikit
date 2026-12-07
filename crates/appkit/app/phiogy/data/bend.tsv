@@ -1,0 +1,42 @@
+# Posing a character in the 3D view (src/part/figure/bend.rs): with the
+# viewport's Pose tool on, each joint below has a handle where the figure
+# has it; a press on one takes hold of it and a drag round it turns it
+# about the way the eye looks, the joints under it following and the
+# body and what she wears bending with them (phiusd's skin). Any part
+# can be turned to any way: turn the view, then the joint. The client,
+# 3 December 2026: "change the orientation of every character ... the
+# clothing should follow the shape of the body ... all these fingers,
+# everything can fold". What is turned is kept with the item
+# (`bend/<item>`); the Rest tool puts every joint back.
+#
+# side: the sides a joint named with `{side}` has, as the skeleton
+# writes them.
+side	L	R
+# joint: a joint that has a handle, by its name in the skeleton.
+joint	spine
+joint	spine_002
+joint	spine_004
+joint	spine_005
+joint	shoulder_{side}
+joint	upper_arm_{side}
+joint	forearm_{side}
+joint	hand_{side}
+joint	thumb_01_{side}
+joint	thumb_02_{side}
+joint	thumb_03_{side}
+joint	f_index_01_{side}
+joint	f_index_02_{side}
+joint	f_index_03_{side}
+joint	f_middle_01_{side}
+joint	f_middle_02_{side}
+joint	f_middle_03_{side}
+joint	f_ring_01_{side}
+joint	f_ring_02_{side}
+joint	f_ring_03_{side}
+joint	f_pinky_01_{side}
+joint	f_pinky_02_{side}
+joint	f_pinky_03_{side}
+joint	thigh_{side}
+joint	shin_{side}
+joint	foot_{side}
+joint	toe_{side}

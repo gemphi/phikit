@@ -1,0 +1,446 @@
+# The eighth generation of jewellery built in code, beside the first seven, which are left
+# exactly as they are: the sets. The user, 2 December 2026 - "make the earrings and all the
+# jewel sets with each letter like a chain, big chains, smaller ones, and those around wrist
+# and all". A set is one character, one metal and four pieces that belong together: a necklace
+# of big letter links, the same letter smaller round the wrist, smaller again round the ankle,
+# and the earrings of the fifth generation, whose letters graduate down the fall.
+#
+# Six sets:
+#
+#   nought  the 0, gold wire          eight   the 8, steel, cut from sheet so its two eyes are
+#   ay      the A, silver wire                  the double link
+#   pee     the P, rose wire          phi     PHI standing, cut from sheet, pave
+#   ess     the S, gold wire - the hook of an S-link chain, which the font already draws
+#
+# Every piece is `glyphchain`: the characters are the links, threaded through one another, and
+# there is no chain but the letters. The sizes are the set's: the necklace's links stand about
+# twice the bracelet's and the bracelet's half as much again as the anklet's, so the four read
+# as one thing at four sizes.
+#
+# jewel	name	kind	style	measures
+jewel	nought-set-necklace	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 tall=0.0200 wire=0.0012 sides=6 links=0 bite=0.24 steps=32 look=gold
+jewel	nought-set-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 tall=0.0120 wire=0.0007 sides=6 links=0 bite=0.24 steps=32 look=gold
+jewel	nought-set-anklet	anklet	glyphchain	at=0.30 gap=0.0022 tall=0.0100 wire=0.0006 sides=6 links=0 bite=0.24 steps=32 look=gold
+jewel	ay-set-necklace	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 tall=0.0200 wire=0.0012 sides=6 links=A bite=0.24 steps=32 look=silver
+jewel	ay-set-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 tall=0.0120 wire=0.0007 sides=6 links=A bite=0.24 steps=32 look=silver
+jewel	ay-set-anklet	anklet	glyphchain	at=0.30 gap=0.0022 tall=0.0100 wire=0.0006 sides=6 links=A bite=0.24 steps=32 look=silver
+jewel	pee-set-necklace	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 tall=0.0200 wire=0.0012 sides=6 links=P bite=0.24 steps=32 look=rose
+jewel	pee-set-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 tall=0.0120 wire=0.0007 sides=6 links=P bite=0.24 steps=32 look=rose
+jewel	pee-set-anklet	anklet	glyphchain	at=0.30 gap=0.0022 tall=0.0100 wire=0.0006 sides=6 links=P bite=0.24 steps=32 look=rose
+jewel	ess-set-necklace	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 tall=0.0205 wire=0.0012 sides=6 links=S bite=0.30 steps=32 look=gold
+jewel	ess-set-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 tall=0.0125 wire=0.0008 sides=6 links=S bite=0.30 steps=32 look=gold
+jewel	ess-set-anklet	anklet	glyphchain	at=0.30 gap=0.0022 tall=0.0105 wire=0.0006 sides=6 links=S bite=0.30 steps=32 look=gold
+jewel	eight-set-necklace	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 tall=0.0200 plate=0.0018 links=8 bite=0.24 steps=32 look=steel
+jewel	eight-set-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 tall=0.0120 plate=0.0014 links=8 bite=0.24 steps=32 look=steel
+jewel	eight-set-anklet	anklet	glyphchain	at=0.30 gap=0.0022 tall=0.0100 plate=0.0012 links=8 bite=0.24 steps=32 look=steel
+jewel	phi-set-necklace	necklace	glyphchain	front=1.420 back=1.492 reach=0.20 gap=0.0016 tall=0.0165 plate=0.0016 stand=1 turn=0 lift=0.0070 links=PHI bite=0.24 steps=32 look=pave
+jewel	phi-set-bracelet	bracelet	glyphchain	at=0.72 gap=0.0022 tall=0.0110 plate=0.0013 stand=1 turn=0 lift=0.0048 links=PHI bite=0.24 steps=32 look=pave
+jewel	phi-set-anklet	anklet	glyphchain	at=0.30 gap=0.0022 tall=0.0095 plate=0.0011 stand=1 turn=0 lift=0.0040 links=PHI bite=0.24 steps=32 look=pave
+#
+# Who wears which: one whole set on one figure, so the four pieces can be seen to belong
+# together - the necklace, the bracelet, the anklet and, from the fifth generation of earrings,
+# the pair. phigal-17 to 22, whose necks carry the fourth generation's letters high.
+#
+# worn	character	jewel
+worn	phigal-17	nought-set-necklace
+worn	phigal-17	nought-set-bracelet
+worn	phigal-17	nought-set-anklet
+worn	phigal-18	ay-set-necklace
+worn	phigal-18	ay-set-bracelet
+worn	phigal-18	ay-set-anklet
+worn	phigal-19	pee-set-necklace
+worn	phigal-19	pee-set-bracelet
+worn	phigal-19	pee-set-anklet
+worn	phigal-20	ess-set-necklace
+worn	phigal-20	ess-set-bracelet
+worn	phigal-20	ess-set-anklet
+worn	phigal-21	eight-set-necklace
+worn	phigal-21	eight-set-bracelet
+worn	phigal-21	eight-set-anklet
+worn	phigal-22	phi-set-necklace
+worn	phigal-22	phi-set-bracelet
+worn	phigal-22	phi-set-anklet
+worn	kiro-v9-01	nought-set-necklace
+worn	kiro-v9-01	nought-set-bracelet
+worn	kiro-v9-01	nought-set-anklet
+worn	kiro-v9-02	nought-set-necklace
+worn	kiro-v9-02	nought-set-bracelet
+worn	kiro-v9-02	nought-set-anklet
+worn	kiro-v9-03	ay-set-necklace
+worn	kiro-v9-03	ay-set-bracelet
+worn	kiro-v9-03	ay-set-anklet
+worn	kiro-v9-04	ay-set-necklace
+worn	kiro-v9-04	ay-set-bracelet
+worn	kiro-v9-04	ay-set-anklet
+worn	kiro-v9-05	pee-set-necklace
+worn	kiro-v9-05	pee-set-bracelet
+worn	kiro-v9-05	pee-set-anklet
+worn	kiro-v9-06	pee-set-necklace
+worn	kiro-v9-06	pee-set-bracelet
+worn	kiro-v9-06	pee-set-anklet
+worn	kiro-v9-07	ess-set-necklace
+worn	kiro-v9-07	ess-set-bracelet
+worn	kiro-v9-07	ess-set-anklet
+worn	kiro-v9-08	ess-set-necklace
+worn	kiro-v9-08	ess-set-bracelet
+worn	kiro-v9-08	ess-set-anklet
+worn	kiro-v10-01	eight-set-necklace
+worn	kiro-v10-01	eight-set-bracelet
+worn	kiro-v10-01	eight-set-anklet
+worn	kiro-v10-02	eight-set-necklace
+worn	kiro-v10-02	eight-set-bracelet
+worn	kiro-v10-02	eight-set-anklet
+worn	kiro-v10-03	phi-set-necklace
+worn	kiro-v10-03	phi-set-bracelet
+worn	kiro-v10-03	phi-set-anklet
+worn	kiro-v10-04	phi-set-necklace
+worn	kiro-v10-04	phi-set-bracelet
+worn	kiro-v10-04	phi-set-anklet
+worn	kiro-v10-05	nought-set-necklace
+worn	kiro-v10-05	nought-set-bracelet
+worn	kiro-v10-05	nought-set-anklet
+worn	kiro-v10-06	nought-set-necklace
+worn	kiro-v10-06	nought-set-bracelet
+worn	kiro-v10-06	nought-set-anklet
+worn	kiro-v10-07	ay-set-necklace
+worn	kiro-v10-07	ay-set-bracelet
+worn	kiro-v10-07	ay-set-anklet
+worn	kiro-v10-08	ay-set-necklace
+worn	kiro-v10-08	ay-set-bracelet
+worn	kiro-v10-08	ay-set-anklet
+worn	kiro-v11-01	pee-set-necklace
+worn	kiro-v11-01	pee-set-bracelet
+worn	kiro-v11-01	pee-set-anklet
+worn	kiro-v11-02	pee-set-necklace
+worn	kiro-v11-02	pee-set-bracelet
+worn	kiro-v11-02	pee-set-anklet
+worn	kiro-v11-03	ess-set-necklace
+worn	kiro-v11-03	ess-set-bracelet
+worn	kiro-v11-03	ess-set-anklet
+worn	kiro-v11-04	ess-set-necklace
+worn	kiro-v11-04	ess-set-bracelet
+worn	kiro-v11-04	ess-set-anklet
+worn	kiro-v11-05	eight-set-necklace
+worn	kiro-v11-05	eight-set-bracelet
+worn	kiro-v11-05	eight-set-anklet
+worn	kiro-v11-06	eight-set-necklace
+worn	kiro-v11-06	eight-set-bracelet
+worn	kiro-v11-06	eight-set-anklet
+worn	kiro-v11-07	phi-set-necklace
+worn	kiro-v11-07	phi-set-bracelet
+worn	kiro-v11-07	phi-set-anklet
+worn	kiro-v11-08	phi-set-necklace
+worn	kiro-v11-08	phi-set-bracelet
+worn	kiro-v11-08	phi-set-anklet
+worn	kiro-v12-01	nought-set-necklace
+worn	kiro-v12-01	nought-set-bracelet
+worn	kiro-v12-01	nought-set-anklet
+worn	kiro-v12-02	nought-set-necklace
+worn	kiro-v12-02	nought-set-bracelet
+worn	kiro-v12-02	nought-set-anklet
+worn	kiro-v12-03	ay-set-necklace
+worn	kiro-v12-03	ay-set-bracelet
+worn	kiro-v12-03	ay-set-anklet
+worn	kiro-v12-04	ay-set-necklace
+worn	kiro-v12-04	ay-set-bracelet
+worn	kiro-v12-04	ay-set-anklet
+worn	kiro-v12-05	pee-set-necklace
+worn	kiro-v12-05	pee-set-bracelet
+worn	kiro-v12-05	pee-set-anklet
+worn	kiro-v12-06	pee-set-necklace
+worn	kiro-v12-06	pee-set-bracelet
+worn	kiro-v12-06	pee-set-anklet
+worn	kiro-v12-07	ess-set-necklace
+worn	kiro-v12-07	ess-set-bracelet
+worn	kiro-v12-07	ess-set-anklet
+worn	kiro-v12-08	ess-set-necklace
+worn	kiro-v12-08	ess-set-bracelet
+worn	kiro-v12-08	ess-set-anklet
+worn	kiro-v13-01	eight-set-necklace
+worn	kiro-v13-01	eight-set-bracelet
+worn	kiro-v13-01	eight-set-anklet
+worn	kiro-v13-02	eight-set-necklace
+worn	kiro-v13-02	eight-set-bracelet
+worn	kiro-v13-02	eight-set-anklet
+worn	kiro-v13-03	phi-set-necklace
+worn	kiro-v13-03	phi-set-bracelet
+worn	kiro-v13-03	phi-set-anklet
+worn	kiro-v13-04	phi-set-necklace
+worn	kiro-v13-04	phi-set-bracelet
+worn	kiro-v13-04	phi-set-anklet
+worn	kiro-v13-05	nought-set-necklace
+worn	kiro-v13-05	nought-set-bracelet
+worn	kiro-v13-05	nought-set-anklet
+worn	kiro-v13-06	nought-set-necklace
+worn	kiro-v13-06	nought-set-bracelet
+worn	kiro-v13-06	nought-set-anklet
+worn	kiro-v13-07	ay-set-necklace
+worn	kiro-v13-07	ay-set-bracelet
+worn	kiro-v13-07	ay-set-anklet
+worn	kiro-v13-08	ay-set-necklace
+worn	kiro-v13-08	ay-set-bracelet
+worn	kiro-v13-08	ay-set-anklet
+worn	kiro-v14-01	pee-set-necklace
+worn	kiro-v14-01	pee-set-bracelet
+worn	kiro-v14-01	pee-set-anklet
+worn	kiro-v14-02	pee-set-necklace
+worn	kiro-v14-02	pee-set-bracelet
+worn	kiro-v14-02	pee-set-anklet
+worn	kiro-v14-03	ess-set-necklace
+worn	kiro-v14-03	ess-set-bracelet
+worn	kiro-v14-03	ess-set-anklet
+worn	kiro-v14-04	ess-set-necklace
+worn	kiro-v14-04	ess-set-bracelet
+worn	kiro-v14-04	ess-set-anklet
+worn	kiro-v14-05	eight-set-necklace
+worn	kiro-v14-05	eight-set-bracelet
+worn	kiro-v14-05	eight-set-anklet
+worn	kiro-v14-06	eight-set-necklace
+worn	kiro-v14-06	eight-set-bracelet
+worn	kiro-v14-06	eight-set-anklet
+worn	kiro-v14-07	phi-set-necklace
+worn	kiro-v14-07	phi-set-bracelet
+worn	kiro-v14-07	phi-set-anklet
+worn	kiro-v14-08	phi-set-necklace
+worn	kiro-v14-08	phi-set-bracelet
+worn	kiro-v14-08	phi-set-anklet
+worn	kiro-v15-01	nought-set-necklace
+worn	kiro-v15-01	nought-set-bracelet
+worn	kiro-v15-01	nought-set-anklet
+worn	kiro-v15-02	nought-set-necklace
+worn	kiro-v15-02	nought-set-bracelet
+worn	kiro-v15-02	nought-set-anklet
+worn	kiro-v15-03	ay-set-necklace
+worn	kiro-v15-03	ay-set-bracelet
+worn	kiro-v15-03	ay-set-anklet
+worn	kiro-v15-04	ay-set-necklace
+worn	kiro-v15-04	ay-set-bracelet
+worn	kiro-v15-04	ay-set-anklet
+worn	kiro-v15-05	pee-set-necklace
+worn	kiro-v15-05	pee-set-bracelet
+worn	kiro-v15-05	pee-set-anklet
+worn	kiro-v15-06	pee-set-necklace
+worn	kiro-v15-06	pee-set-bracelet
+worn	kiro-v15-06	pee-set-anklet
+worn	kiro-v15-07	ess-set-necklace
+worn	kiro-v15-07	ess-set-bracelet
+worn	kiro-v15-07	ess-set-anklet
+worn	kiro-v15-08	ess-set-necklace
+worn	kiro-v15-08	ess-set-bracelet
+worn	kiro-v15-08	ess-set-anklet
+worn	kiro-v16-01	eight-set-necklace
+worn	kiro-v16-01	eight-set-bracelet
+worn	kiro-v16-01	eight-set-anklet
+worn	kiro-v16-02	eight-set-necklace
+worn	kiro-v16-02	eight-set-bracelet
+worn	kiro-v16-02	eight-set-anklet
+worn	kiro-v16-03	phi-set-necklace
+worn	kiro-v16-03	phi-set-bracelet
+worn	kiro-v16-03	phi-set-anklet
+worn	kiro-v16-04	phi-set-necklace
+worn	kiro-v16-04	phi-set-bracelet
+worn	kiro-v16-04	phi-set-anklet
+worn	kiro-v16-05	nought-set-necklace
+worn	kiro-v16-05	nought-set-bracelet
+worn	kiro-v16-05	nought-set-anklet
+worn	kiro-v16-06	nought-set-necklace
+worn	kiro-v16-06	nought-set-bracelet
+worn	kiro-v16-06	nought-set-anklet
+worn	kiro-v16-07	ay-set-necklace
+worn	kiro-v16-07	ay-set-bracelet
+worn	kiro-v16-07	ay-set-anklet
+worn	kiro-v16-08	ay-set-necklace
+worn	kiro-v16-08	ay-set-bracelet
+worn	kiro-v16-08	ay-set-anklet
+worn	kiro-v17-01	pee-set-necklace
+worn	kiro-v17-01	pee-set-bracelet
+worn	kiro-v17-01	pee-set-anklet
+worn	kiro-v17-02	pee-set-necklace
+worn	kiro-v17-02	pee-set-bracelet
+worn	kiro-v17-02	pee-set-anklet
+worn	kiro-v17-03	ess-set-necklace
+worn	kiro-v17-03	ess-set-bracelet
+worn	kiro-v17-03	ess-set-anklet
+worn	kiro-v17-04	ess-set-necklace
+worn	kiro-v17-04	ess-set-bracelet
+worn	kiro-v17-04	ess-set-anklet
+worn	kiro-v17-05	eight-set-necklace
+worn	kiro-v17-05	eight-set-bracelet
+worn	kiro-v17-05	eight-set-anklet
+worn	kiro-v17-06	eight-set-necklace
+worn	kiro-v17-06	eight-set-bracelet
+worn	kiro-v17-06	eight-set-anklet
+worn	kiro-v17-07	phi-set-necklace
+worn	kiro-v17-07	phi-set-bracelet
+worn	kiro-v17-07	phi-set-anklet
+worn	kiro-v17-08	phi-set-necklace
+worn	kiro-v17-08	phi-set-bracelet
+worn	kiro-v17-08	phi-set-anklet
+worn	kiro-v18-01	nought-set-necklace
+worn	kiro-v18-01	nought-set-bracelet
+worn	kiro-v18-01	nought-set-anklet
+worn	kiro-v18-02	nought-set-necklace
+worn	kiro-v18-02	nought-set-bracelet
+worn	kiro-v18-02	nought-set-anklet
+worn	kiro-v18-03	ay-set-necklace
+worn	kiro-v18-03	ay-set-bracelet
+worn	kiro-v18-03	ay-set-anklet
+worn	kiro-v18-04	ay-set-necklace
+worn	kiro-v18-04	ay-set-bracelet
+worn	kiro-v18-04	ay-set-anklet
+worn	kiro-v18-05	pee-set-necklace
+worn	kiro-v18-05	pee-set-bracelet
+worn	kiro-v18-05	pee-set-anklet
+worn	kiro-v18-06	pee-set-necklace
+worn	kiro-v18-06	pee-set-bracelet
+worn	kiro-v18-06	pee-set-anklet
+worn	kiro-v18-07	ess-set-necklace
+worn	kiro-v18-07	ess-set-bracelet
+worn	kiro-v18-07	ess-set-anklet
+worn	kiro-v18-08	ess-set-necklace
+worn	kiro-v18-08	ess-set-bracelet
+worn	kiro-v18-08	ess-set-anklet
+worn	kiro-v19-01	eight-set-necklace
+worn	kiro-v19-01	eight-set-bracelet
+worn	kiro-v19-01	eight-set-anklet
+worn	kiro-v19-02	eight-set-necklace
+worn	kiro-v19-02	eight-set-bracelet
+worn	kiro-v19-02	eight-set-anklet
+worn	kiro-v19-03	phi-set-necklace
+worn	kiro-v19-03	phi-set-bracelet
+worn	kiro-v19-03	phi-set-anklet
+worn	kiro-v19-04	phi-set-necklace
+worn	kiro-v19-04	phi-set-bracelet
+worn	kiro-v19-04	phi-set-anklet
+worn	kiro-v19-05	nought-set-necklace
+worn	kiro-v19-05	nought-set-bracelet
+worn	kiro-v19-05	nought-set-anklet
+worn	kiro-v19-06	nought-set-necklace
+worn	kiro-v19-06	nought-set-bracelet
+worn	kiro-v19-06	nought-set-anklet
+worn	kiro-v19-07	ay-set-necklace
+worn	kiro-v19-07	ay-set-bracelet
+worn	kiro-v19-07	ay-set-anklet
+worn	kiro-v19-08	ay-set-necklace
+worn	kiro-v19-08	ay-set-bracelet
+worn	kiro-v19-08	ay-set-anklet
+worn	kiro-v20-01	pee-set-necklace
+worn	kiro-v20-01	pee-set-bracelet
+worn	kiro-v20-01	pee-set-anklet
+worn	kiro-v20-02	pee-set-necklace
+worn	kiro-v20-02	pee-set-bracelet
+worn	kiro-v20-02	pee-set-anklet
+worn	kiro-v20-03	ess-set-necklace
+worn	kiro-v20-03	ess-set-bracelet
+worn	kiro-v20-03	ess-set-anklet
+worn	kiro-v20-04	ess-set-necklace
+worn	kiro-v20-04	ess-set-bracelet
+worn	kiro-v20-04	ess-set-anklet
+worn	kiro-v20-05	eight-set-necklace
+worn	kiro-v20-05	eight-set-bracelet
+worn	kiro-v20-05	eight-set-anklet
+worn	kiro-v20-06	eight-set-necklace
+worn	kiro-v20-06	eight-set-bracelet
+worn	kiro-v20-06	eight-set-anklet
+worn	kiro-v20-07	phi-set-necklace
+worn	kiro-v20-07	phi-set-bracelet
+worn	kiro-v20-07	phi-set-anklet
+worn	kiro-v20-08	phi-set-necklace
+worn	kiro-v20-08	phi-set-bracelet
+worn	kiro-v20-08	phi-set-anklet
+worn	kiro-v21-01	nought-set-necklace
+worn	kiro-v21-01	nought-set-bracelet
+worn	kiro-v21-01	nought-set-anklet
+worn	kiro-v21-02	nought-set-necklace
+worn	kiro-v21-02	nought-set-bracelet
+worn	kiro-v21-02	nought-set-anklet
+worn	kiro-v21-03	ay-set-necklace
+worn	kiro-v21-03	ay-set-bracelet
+worn	kiro-v21-03	ay-set-anklet
+worn	kiro-v21-04	ay-set-necklace
+worn	kiro-v21-04	ay-set-bracelet
+worn	kiro-v21-04	ay-set-anklet
+worn	kiro-v21-05	pee-set-necklace
+worn	kiro-v21-05	pee-set-bracelet
+worn	kiro-v21-05	pee-set-anklet
+worn	kiro-v21-06	pee-set-necklace
+worn	kiro-v21-06	pee-set-bracelet
+worn	kiro-v21-06	pee-set-anklet
+worn	kiro-v21-07	ess-set-necklace
+worn	kiro-v21-07	ess-set-bracelet
+worn	kiro-v21-07	ess-set-anklet
+worn	kiro-v21-08	ess-set-necklace
+worn	kiro-v21-08	ess-set-bracelet
+worn	kiro-v21-08	ess-set-anklet
+worn	kiro-v22-01	eight-set-necklace
+worn	kiro-v22-01	eight-set-bracelet
+worn	kiro-v22-01	eight-set-anklet
+worn	kiro-v22-02	eight-set-necklace
+worn	kiro-v22-02	eight-set-bracelet
+worn	kiro-v22-02	eight-set-anklet
+worn	kiro-v22-03	phi-set-necklace
+worn	kiro-v22-03	phi-set-bracelet
+worn	kiro-v22-03	phi-set-anklet
+worn	kiro-v22-04	phi-set-necklace
+worn	kiro-v22-04	phi-set-bracelet
+worn	kiro-v22-04	phi-set-anklet
+worn	kiro-v22-05	nought-set-necklace
+worn	kiro-v22-05	nought-set-bracelet
+worn	kiro-v22-05	nought-set-anklet
+worn	kiro-v22-06	nought-set-necklace
+worn	kiro-v22-06	nought-set-bracelet
+worn	kiro-v22-06	nought-set-anklet
+worn	kiro-v22-07	ay-set-necklace
+worn	kiro-v22-07	ay-set-bracelet
+worn	kiro-v22-07	ay-set-anklet
+worn	kiro-v22-08	ay-set-necklace
+worn	kiro-v22-08	ay-set-bracelet
+worn	kiro-v22-08	ay-set-anklet
+worn	kiro-v23-01	pee-set-necklace
+worn	kiro-v23-01	pee-set-bracelet
+worn	kiro-v23-01	pee-set-anklet
+worn	kiro-v23-02	pee-set-necklace
+worn	kiro-v23-02	pee-set-bracelet
+worn	kiro-v23-02	pee-set-anklet
+worn	kiro-v23-03	ess-set-necklace
+worn	kiro-v23-03	ess-set-bracelet
+worn	kiro-v23-03	ess-set-anklet
+worn	kiro-v23-04	ess-set-necklace
+worn	kiro-v23-04	ess-set-bracelet
+worn	kiro-v23-04	ess-set-anklet
+worn	kiro-v23-05	eight-set-necklace
+worn	kiro-v23-05	eight-set-bracelet
+worn	kiro-v23-05	eight-set-anklet
+worn	kiro-v23-06	eight-set-necklace
+worn	kiro-v23-06	eight-set-bracelet
+worn	kiro-v23-06	eight-set-anklet
+worn	kiro-v23-07	phi-set-necklace
+worn	kiro-v23-07	phi-set-bracelet
+worn	kiro-v23-07	phi-set-anklet
+worn	kiro-v23-08	phi-set-necklace
+worn	kiro-v23-08	phi-set-bracelet
+worn	kiro-v23-08	phi-set-anklet
+worn	kiro-v24-01	nought-set-necklace
+worn	kiro-v24-01	nought-set-bracelet
+worn	kiro-v24-01	nought-set-anklet
+worn	kiro-v24-02	nought-set-necklace
+worn	kiro-v24-02	nought-set-bracelet
+worn	kiro-v24-02	nought-set-anklet
+worn	kiro-v24-03	ay-set-necklace
+worn	kiro-v24-03	ay-set-bracelet
+worn	kiro-v24-03	ay-set-anklet
+worn	kiro-v24-04	ay-set-necklace
+worn	kiro-v24-04	ay-set-bracelet
+worn	kiro-v24-04	ay-set-anklet
+worn	kiro-v24-05	pee-set-necklace
+worn	kiro-v24-05	pee-set-bracelet
+worn	kiro-v24-05	pee-set-anklet
+worn	kiro-v24-06	pee-set-necklace
+worn	kiro-v24-06	pee-set-bracelet
+worn	kiro-v24-06	pee-set-anklet
+worn	kiro-v24-07	ess-set-necklace
+worn	kiro-v24-07	ess-set-bracelet
+worn	kiro-v24-07	ess-set-anklet
+worn	kiro-v24-08	ess-set-necklace
+worn	kiro-v24-08	ess-set-bracelet
+worn	kiro-v24-08	ess-set-anklet

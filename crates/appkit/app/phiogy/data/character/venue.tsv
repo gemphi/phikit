@@ -1,0 +1,82 @@
+# The stage the singer is pictured on (script/character/venue.py), after the client's pictures
+# and words of 3 December 2026: red velvet and gilt French couches set round her on a round
+# glowing floor, a couch of cushions among them, the lion beside it. The couches are Phiogy's
+# own salon (data/once/salon.tsv -> asset/once), fine-tuned and added to by couch.py
+# (couch.tsv). The city round the stage is to be cut out of the designer's own Bold City 11,
+# Floating Island (Drive: FLOATING-ISLAND-CITY.blend), once that file is on this machine: no
+# city is drawn here.
+#
+# asset: the folder the guests are in, from the app's own folder.
+asset	asset/once
+#
+# seat: a couch of the set - its name; the couch (couch.py: a salon couch's asset, or the
+# couch built there); where it stands (x, y: metres from the middle of the floor, +y behind
+# her; z); how far it is turned (degrees about the upright, against the clock as seen from
+# above: a couch faces the house under nothing, so one at her left takes less than nothing
+# to face the middle).
+seat	sofa	salon-sofa-red	0	2.35	0	0
+seat	chair-near-left	salon-chair-red	2.05	1.75	0	-24
+seat	chair-near-right	salon-chair-red	-2.05	1.75	0	24
+seat	chair-far-left	salon-chair-red	3.25	0.55	0	-58
+seat	chair-far-right	salon-chair-red	-3.25	0.55	0	58
+# The cushion couch stands apart at the stage's edge: the client's stage pictures have two
+# armchairs either side of the sofa and nothing else round her.
+seat	cushion-couch	cushion-couch	-3.3	-1.55	0	78
+#
+# guest: one who is on the stage as it is brought in - its name; its asset; where; turned.
+# The lion is Phiogy's own jade lioness until the designer's maned lion (Drive:
+# CASEY-ANIMAL-POSE-06-LION.blend) is on this machine.
+# (Phiogy's jade lioness stood here until the designer's own lion came: lion-jade at -1.8 1.2, turned 26.)
+#
+# figure: one of the designer's own figures, brought in from its Blender file as it stands
+# there (venue.figured) - its name; the file, from the work folder; its collection there;
+# where the middle of it stands (x y z); how far it is turned from facing the house. The
+# lion and the boy with his arms crossed are the designer's CASEY-ANIMAL-POSE-06-LION.blend
+# (Drive, brought 3 December 2026).
+figure	lion	singer/source/guest/CASEY-ANIMAL-POSE-06-LION.blend	LION-GRP	-2.55	0.35	0	62
+figure	boy	singer/source/guest/CASEY-ANIMAL-POSE-06-LION.blend	MALE-PUP-CHARACTER-01	1.50	2.30	0	-12
+#
+# floor: the round floor - how wide; how thick; its colour; then its glowing rings, each how
+# wide across and its colour.
+floor	8.4	0.08	#7c63c9
+ring	6.6	#86efe6
+ring	6.2	#7c63c9
+#
+# sky: the colour behind the stage (night).
+sky	#15112a
+#
+# cast: who stands on the stage with the singer, a second of her - her name; her colourway
+# (singer.tsv); where she stands (x y from the middle); how far she is turned from facing the
+# house; the move she strikes when no `beside` row says another.
+cast	twin	black	1.55	0.55	-22	hip
+#
+# beside: the move one of the cast strikes while the singer strikes hers - her name; the
+# singer's move; her own.
+beside	twin	stand	hip
+beside	twin	backbend	reach
+beside	twin	leap	sway
+beside	twin	hip	stand
+beside	twin	point	twist
+beside	twin	reach	drop
+beside	twin	crouch	finale
+beside	twin	lunge	shoulder
+beside	twin	sway	point
+beside	twin	twist	hip
+beside	twin	kick	sway
+beside	twin	bow	stand
+beside	twin	strut	point
+beside	twin	shoulder	twist
+beside	twin	drop	reach
+beside	twin	finale	crouch
+#
+# city: what stands round the stage, plucked out of the designer's own city (pluck.py,
+# pluck.tsv) - the file it is kept in, from the work folder; its collection there; where its
+# own middle goes (x y z from the middle of the floor); how far it is turned.
+city	singer/city/bold-city-15-centre.blend	city-centre	0	21	-1.0	0
+#
+# view: a picture of the stage - its name; where it is taken from; the middle of what it
+# shows (x y z); how wide it shows there (metres); its pixels across and down; its lens
+# (millimetres on a 36 mm film; the wider the view, the shorter).
+view	wide	0.10	-1	0.16	0	0.6	1.25	9.6	1640	920	30
+view	close	0.30	-1	0.10	0.55	0.2	1.05	5.2	1640	920	50
+view	city	0.16	-1	0.03	0	10	15.5	70	1640	920	35

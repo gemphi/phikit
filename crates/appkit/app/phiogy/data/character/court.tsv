@@ -1,0 +1,64 @@
+# The court gown (the client's pictures of 5 December 2026: court portraits in a tiara of
+# arches hung with pearls, a festoon necklace of pearl swags and teardrops, pearl drop
+# earrings, a strapless satin gown crossed by a sash). The gown and jewels only - nobody's
+# likeness: she is the singer's own character. Made with the formula: the gown wrapped round
+# her (wrap.py, a bodice and a full skirt that hangs), the sash a wrap over the bodice cut to a
+# band from her left shoulder to her right hip (fringe.py `sash`), the pearls laid on her skin
+# (pearl_strand.py, festoons by `pearl_swag`), the tiara laid over her hair (tiara.py), the
+# earrings turned on the lathe (prop.py); worn by wear.py, in the gold dress study's walk.
+#
+# The gown: a bodice straight across under her arms, a skirt from her waist to the floor,
+# flaring from her waist.
+wrap	bodice	0.004	0.940	1.280
+look	bodice	gown
+wrap	skirt	0.008	0.020	0.950	0.950	0.300
+hang	skirt
+look	skirt	gown
+# The sash: a wrap over the bodice, cut to a band 9 cm wide from her left shoulder (her left
+# is +x) to her right hip, seen before her (fringe.py `sash`: name; from x z; to x z; half).
+wrap	sash	0.014	0.930	1.270
+sash	sash	0.120	1.270	-0.140	0.960	0.045
+look	sash	sash
+# The pearls: a choker close round her neck, and under it a festoon - three swags across her
+# front, a teardrop under each (pearl_swag: count; how deep; how far round, degrees; drop).
+# Both 15 mm lower than first: higher, the skin of her neck turning with her head and shoulders
+# came over the choker (clip.py).
+# Strands lie at their nape height all down her sides (pearl_strand.py), on the foot of her
+# neck: higher, the skin of her neck came over them.
+pearl_strand	choker	1.435	0.020	0.0042	0.0006
+look	choker	pearl
+pearl_strand	festoon	1.428	0.045	0.0036	0.0006
+pearl_swag	festoon	3	0.030	55	0.0065
+look	festoon	pearl
+# The tiara: its band 4.5 cm below the top of her head, 55 degrees round either side of her
+# middle, five arches 3 cm high of small stones, a pearl hanging in each (tiara.py).
+tiara	tiara	0.045	55	5	0.030	0.0028	0.0045
+look	tiara	diamond
+look	tiara-drop	pearl
+# The earrings: a small stone at the lobe, a pearl drop under it (turned on the lathe).
+turn	earring	stud	1.0	0:-0.0105	0.0035:-0.0095	0.0040:-0.0060	0.0035:-0.0025	0:-0.0010
+turn	earring	drop	1.0	0:-0.0300	0.0045:-0.0285	0.0062:-0.0250	0.0065:-0.0215	0.0055:-0.0180	0.0035:-0.0150	0.0015:-0.0125	0:-0.0110
+set	earring	DEF-spine.006	lobe	90
+#
+# who: the character who wears it; instead: the character file's own parts it is worn in
+# place of; shoe: the shoe of heel.tsv she wears (hidden under the gown).
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	ankle-13	heel
+#
+# ivory: the portrait's ivory satin under a deep blue sash, white pearls, bright stones (the
+# satin brighter and warmer than first: #f3ece0 read grey under the light).
+colour	ivory	gown	#fff7ea
+colour	ivory	sash	#1f4fa8
+colour	ivory	pearl	#f2ece1
+colour	ivory	diamond	#e8edf2
+colour	ivory	drop	#f2ece1
+colour	ivory	stud	#e8edf2
+colour	ivory	heel	#e9e1d3
+shine	gown	0.1	0.3
+shine	sash	0.05	0.45
+shine	pearl	0.15	0.22
+shine	drop	0.15	0.22
+shine	diamond	1.0	0.08
+shine	stud	1.0	0.08
+shine	heel	0.5	0.3

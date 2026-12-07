@@ -44,8 +44,13 @@ pub const ACT: &str = include_str!("../data/act.tsv");
 pub const TOOL: &str = include_str!("../data/tool.tsv");
 /// The inks a mark on a picture can be in.
 pub const MARK: &str = include_str!("../data/mark.tsv");
+/// The rig a pose is set over a picture with, and the table a pose is
+/// kept as.
+pub const JOINT: &str = include_str!("../data/joint.tsv");
 /// The 3D view's tools.
 pub const VIEWPORT: &str = include_str!("../data/viewport.tsv");
+/// The joints a figure posed in the 3D view has handles on.
+pub const BEND: &str = include_str!("../data/bend.tsv");
 /// Search, as Phiegg's is: its tabs, what each finds, where Phiegg's
 /// records and what is sought most often are.
 pub const SEARCH: &str = include_str!("../data/search.tsv");

@@ -1,0 +1,18 @@
+# Where each kind of the singer work is kept (script/character/place.py), under the work
+# folder of source.tsv (Downloads/phiber/LS-CHARACTER) - the client, 4 December 2026: "we
+# require you to keep these files on a centralized place in an ordered way, we can't have
+# files in many different places". One root, ordered by kind, then by id (a look's name, a
+# pose's, a scene's, a city's): a script asks for its kind's folder here and names none
+# itself, so a folder is renamed in this table alone.
+#
+# place: a kind; its folder under the work folder; what is kept there, by id.
+place	look	singer/look	pictures	of	a	look	in	its	moves:	<look>/<move>-<view>.png
+place	pose	singer/mark	a	measured	pose:	<pose>.jpg,	<pose>-beside.jpg,	<pose>.tsv
+place	scene	singer/scene	a	staged	scene:	<scene>.jpg,	<scene>.blend,	its	Phiber	pictures
+place	city	singer/city	a	city's	files	and	kept	rooms:	<city>/
+place	prop	singer/prop	things	made	in	sets:	<prop>/
+place	source	singer/source	designers'	files	brought	in:	<whose>/
+place	reference	singer/reference	the	client's	pictures	poses	and	looks	are	made	after
+place	sheet	singer/sheet	contact	sheets	and	grids
+place	show	singer/show	the	Acro	Show:	episodes,	trailer,	guide
+place	check	singer/check	clipping	checks	(clip.py):	<look>-<move>-<view>.png,	<look>-<pose table>.tsv;	round	one	in	round1/

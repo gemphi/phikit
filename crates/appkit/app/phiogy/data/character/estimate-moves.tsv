@@ -1,0 +1,83 @@
+# Moves estimated from the reference pictures (data/character/estimate.tsv) and fitted to the
+# rig by _temp/fit_estimate.py on 3 December 2026. Each is named for its figure; act.moves()
+# reads this table as it reads act.tsv. The angles each was fitted to, and what is left of
+# them, are in _temp/estimate-fits/<figure>-angle.tsv.
+#
+lean	est-front-designs-05-with-characer-and-dress-feedback-0	-0.006	-0.034	-0.272	0.4	-0.0	-0.5
+turn	est-front-designs-05-with-characer-and-dress-feedback-0	hips	0	0	0
+turn	est-front-designs-05-with-characer-and-dress-feedback-0	head	-0.9	-4.8	-0.0
+aim	est-front-designs-05-with-characer-and-dress-feedback-0	upper_arm_fk.L	0.52	-0.41	-0.75
+aim	est-front-designs-05-with-characer-and-dress-feedback-0	forearm_fk.L	0.52	-0.61	-0.59
+aim	est-front-designs-05-with-characer-and-dress-feedback-0	upper_arm_fk.R	-0.52	-0.40	-0.75
+aim	est-front-designs-05-with-characer-and-dress-feedback-0	forearm_fk.R	-0.59	-0.64	-0.49
+step	est-front-designs-05-with-characer-and-dress-feedback-0	L	-0.011	-0.003	0.000	0	0	0
+step	est-front-designs-05-with-characer-and-dress-feedback-0	R	0.011	0.003	0.000	0	0	0
+knee	est-front-designs-05-with-characer-and-dress-feedback-0	L	-0.031	-0.046	0.014
+knee	est-front-designs-05-with-characer-and-dress-feedback-0	R	0.036	-0.019	0.019
+grip	est-front-designs-05-with-characer-and-dress-feedback-0	L	0.8
+face	est-front-designs-05-with-characer-and-dress-feedback-0	21
+lean	est-front-designs-05-with-characer-and-dress-feedback-1	0.015	-0.021	-0.349	2.6	1.8	-0.4
+turn	est-front-designs-05-with-characer-and-dress-feedback-1	hips	0	0	0
+turn	est-front-designs-05-with-characer-and-dress-feedback-1	head	-0.3	0.2	0.0
+aim	est-front-designs-05-with-characer-and-dress-feedback-1	upper_arm_fk.L	0.09	0.04	-1.00
+aim	est-front-designs-05-with-characer-and-dress-feedback-1	forearm_fk.L	0.32	-0.56	-0.77
+aim	est-front-designs-05-with-characer-and-dress-feedback-1	upper_arm_fk.R	-0.07	-0.03	-1.00
+aim	est-front-designs-05-with-characer-and-dress-feedback-1	forearm_fk.R	0.12	-0.53	-0.84
+step	est-front-designs-05-with-characer-and-dress-feedback-1	L	-0.055	-0.071	0.000	0	0	0
+step	est-front-designs-05-with-characer-and-dress-feedback-1	R	0.055	0.071	0.000	0	0	0
+knee	est-front-designs-05-with-characer-and-dress-feedback-1	L	0.309	-0.110	-0.129
+knee	est-front-designs-05-with-characer-and-dress-feedback-1	R	0.436	0.155	-0.109
+grip	est-front-designs-05-with-characer-and-dress-feedback-1	L	0.8
+face	est-front-designs-05-with-characer-and-dress-feedback-1	21
+lean	est-front-designs-05-with-characer-and-dress-feedback-2	-0.010	-0.033	-0.284	0.9	0.2	-0.5
+turn	est-front-designs-05-with-characer-and-dress-feedback-2	hips	0	0	0
+turn	est-front-designs-05-with-characer-and-dress-feedback-2	head	-2.0	-30.7	0.3
+aim	est-front-designs-05-with-characer-and-dress-feedback-2	upper_arm_fk.L	0.60	-0.15	-0.79
+aim	est-front-designs-05-with-characer-and-dress-feedback-2	forearm_fk.L	0.50	-0.66	-0.57
+aim	est-front-designs-05-with-characer-and-dress-feedback-2	upper_arm_fk.R	-0.56	-0.19	-0.81
+aim	est-front-designs-05-with-characer-and-dress-feedback-2	forearm_fk.R	-0.59	-0.57	-0.57
+step	est-front-designs-05-with-characer-and-dress-feedback-2	L	-0.005	-0.012	0.000	0	0	0
+step	est-front-designs-05-with-characer-and-dress-feedback-2	R	0.005	0.012	0.000	0	0	0
+knee	est-front-designs-05-with-characer-and-dress-feedback-2	L	0.003	-0.080	-0.044
+knee	est-front-designs-05-with-characer-and-dress-feedback-2	R	0.093	-0.019	-0.018
+grip	est-front-designs-05-with-characer-and-dress-feedback-2	L	0.8
+face	est-front-designs-05-with-characer-and-dress-feedback-2	21
+lean	est-ls-dress-05-no-poses-02-jpg-0	-0.007	-0.033	-0.304	1.0	0.9	-0.5
+turn	est-ls-dress-05-no-poses-02-jpg-0	hips	0	0	0
+turn	est-ls-dress-05-no-poses-02-jpg-0	head	-0.3	-1.9	0.0
+aim	est-ls-dress-05-no-poses-02-jpg-0	upper_arm_fk.L	0.63	-0.28	-0.72
+aim	est-ls-dress-05-no-poses-02-jpg-0	forearm_fk.L	-0.45	-0.80	-0.40
+aim	est-ls-dress-05-no-poses-02-jpg-0	upper_arm_fk.R	-0.63	-0.33	-0.70
+aim	est-ls-dress-05-no-poses-02-jpg-0	forearm_fk.R	0.45	-0.81	-0.36
+step	est-ls-dress-05-no-poses-02-jpg-0	L	0.107	-0.020	0.000	0	0	0
+step	est-ls-dress-05-no-poses-02-jpg-0	R	-0.107	0.020	0.000	0	0	0
+knee	est-ls-dress-05-no-poses-02-jpg-0	L	0.146	-0.090	-0.085
+knee	est-ls-dress-05-no-poses-02-jpg-0	R	-0.007	-0.011	-0.059
+grip	est-ls-dress-05-no-poses-02-jpg-0	L	0.8
+face	est-ls-dress-05-no-poses-02-jpg-0	21
+lean	est-ls-dress-05-options-0	0.005	-0.027	-0.278	2.3	1.7	-0.4
+turn	est-ls-dress-05-options-0	hips	0	0	0
+turn	est-ls-dress-05-options-0	head	0.3	-1.5	0.0
+aim	est-ls-dress-05-options-0	upper_arm_fk.L	0.15	-0.24	-0.96
+aim	est-ls-dress-05-options-0	forearm_fk.L	0.36	-0.63	-0.69
+aim	est-ls-dress-05-options-0	upper_arm_fk.R	-0.14	0.24	-0.96
+aim	est-ls-dress-05-options-0	forearm_fk.R	0.12	-0.69	-0.71
+step	est-ls-dress-05-options-0	L	-0.004	-0.043	0.000	0	0	0
+step	est-ls-dress-05-options-0	R	0.004	0.043	0.000	0	0	0
+knee	est-ls-dress-05-options-0	L	0.310	-0.108	-0.057
+knee	est-ls-dress-05-options-0	R	0.326	0.081	-0.006
+grip	est-ls-dress-05-options-0	L	0.8
+face	est-ls-dress-05-options-0	21
+lean	est-ls-female-style-dress-look-05-original-with-ref-5	0.008	-0.028	-0.332	2.2	0.9	-0.5
+turn	est-ls-female-style-dress-look-05-original-with-ref-5	hips	0	0	0
+turn	est-ls-female-style-dress-look-05-original-with-ref-5	head	-0.4	1.1	0.0
+aim	est-ls-female-style-dress-look-05-original-with-ref-5	upper_arm_fk.L	0.13	0.03	-0.99
+aim	est-ls-female-style-dress-look-05-original-with-ref-5	forearm_fk.L	0.18	-0.54	-0.82
+aim	est-ls-female-style-dress-look-05-original-with-ref-5	upper_arm_fk.R	-0.16	-0.04	-0.99
+aim	est-ls-female-style-dress-look-05-original-with-ref-5	forearm_fk.R	0.12	-0.58	-0.81
+step	est-ls-female-style-dress-look-05-original-with-ref-5	L	-0.028	-0.040	0.000	0	0	0
+step	est-ls-female-style-dress-look-05-original-with-ref-5	R	0.028	0.040	0.000	0	0	0
+knee	est-ls-female-style-dress-look-05-original-with-ref-5	L	0.229	-0.122	-0.080
+knee	est-ls-female-style-dress-look-05-original-with-ref-5	R	0.300	0.045	-0.042
+grip	est-ls-female-style-dress-look-05-original-with-ref-5	L	0.8
+face	est-ls-female-style-dress-look-05-original-with-ref-5	21

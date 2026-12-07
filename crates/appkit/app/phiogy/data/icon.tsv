@@ -17,10 +17,15 @@ bag	bag
 home	home
 layers	layers
 any	circle
-# What a message is marked with.
+# What a message is marked with. A mark whose name is also another
+# icon's (the web's `spark` is the bar's mark) has a row of its own,
+# `mark.<name>`, so it is drawn as its own mark, never as that icon
+# (`Desk::marked`); one with no row at all is the house's letter it
+# begins with.
 thumb	thumbs-up
 heart	heart
 flame	flame
+mark.spark	sparkles
 # A host's worlds, galleries, stages and quests (puikit: app/phiogy/server.json
 # icon), and search's tabs (data/search.tsv).
 globe	globe

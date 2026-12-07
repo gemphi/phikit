@@ -21,6 +21,8 @@ pub enum Act {
     Send,
     /// Ask for a picture of this disk, to post it.
     Post,
+    /// Open the sign-in: a guest's words would reach nobody.
+    SignIn,
 }
 
 /// A place to press, as it was drawn last: where, what it does, and

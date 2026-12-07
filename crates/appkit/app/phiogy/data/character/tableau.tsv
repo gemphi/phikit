@@ -1,0 +1,192 @@
+# Whole pictures staged after the client's (script/character/tableau.py). The client, 4
+# December 2026: "arrange the lion down like on the reference and complete the first pose now
+# with correct arrange of the lion, the audience and the one in action".
+#
+# tableau: a picture - its name; the move of the one in action (act.tsv); her colourway; the
+# table its stage is written in (as venue.tsv is); the city whose room it stands in (acro.tsv).
+tableau	first	stand	pink	tableau-first	acro-city
+# after: the client's picture it is staged after (in the references' folder, mark.tsv).
+after	first	stage-4-stand-lotus-city.jpg
+#
+# How the first was read off its picture under a grid (hundredths of the frame across, down):
+# she stands 71 of the frame's height tall in hat and heels (1.90 m: the frame shows 2.68 m at
+# her), her feet at 90 down; the ground's far line (where things' feet would end up) lies at
+# 60 down, so the picture is taken from 0.80 m up; a seat's feet at 77 down stand 1.86 as far
+# off as hers, at 72 down 2.05 as far, at 89 down 1.11 as far - and so far across as its
+# hundredths from the middle, of the 4.76 m the frame shows across at her, times that.
+#
+# eye: where a picture is taken from - its name; the way from the middle of what it shows to
+# the camera (x y z); that middle (x y z over the ground); how wide it shows there (metres);
+# its lens (millimetres on a 36 mm film). The hall's clear floor is 7.7 m deep, from 3.5 m
+# before the show's stage to the glass 4.2 m behind it (read off the room: beyond stand its
+# raised middle, 2 to 4 m high): the set fits it taken with an 18, the camera 2.38 m before her.
+eye	first	0	-1	-0.113	0.05	0	1.07	4.76	18
+#
+# room: how far the city's room is moved from where the show's own stage stands in it (x y z,
+# metres), and turned (degrees): she stands 0.82 m nearer the hall's middle than the show's
+# stage, so that her camera and the sofa behind her both stand on the clear floor.
+room	first	0	0.82	0	0
+#
+# hold: one of the designer's own figures held otherwise than its file leaves it - the
+# tableau; the figure (the stage table's `figure` row); a control of its rig; how far it is moved (x y z,
+# metres) and turned (degrees about x, y, z), from where it stands. Written from the rig as
+# it was read (the controls it has, where it stands), not by eye.
+# The lion (a Rigify four-legged rig, all four legs on IK, facing -y in his file): his
+# shoulder joints stand 0.86 up and his hip joints 0.82; lying, his chest is on the ground
+# with them about 0.35 up - his trunk down 0.50; his forelegs (0.85 long: 0.26 above the
+# elbow) lie out before him, paws 0.62 before his shoulders; his hind feet under him,
+# 0.25 before his hip joints; his neck lifted.
+hold	first	lion	torso	0	0	-0.50	0	0	0
+hold	first	lion	front_foot_ik.L	0	-0.62	0	0	0	0
+hold	first	lion	front_foot_ik.R	0	-0.29	0	0	0	0
+hold	first	lion	foot_ik.R	0	-0.39	0	0	0	0
+hold	first	lion	neck	0	0	0	-22	0	0
+hold	first	lion	head	0	0	0	12	0	0
+# The boy (a Rigify rig, legs on IK, arms crossed as the designer left them; he faces 42
+# degrees to his left of -y in his file): his hip joints stand 0.89 up, his thigh is 0.41
+# long and his knee 0.48 up; seated on a seat 0.50 up his hips are 0.59 up and 0.38 behind
+# his feet - his trunk down 0.30 and 0.38 back the way he faces from.
+hold	first	boy	torso	-0.25	0.28	-0.30	0	0	0
+#
+# size: a picture's pixels across and down.
+size	1600	892
+#
+# night: the sky a tableau is kept with for Phiber (shade.py) - the tableau; the sky's colour;
+# how strong its light is (the suns are shade.tsv's).
+night	first	#241a4a	0.7
+# clear: what of a tableau is left out of the scene kept for Phiber - the tableau; then the
+# starts of the names of the things left out. (The hall has glass all round: Phiber showed it
+# as a solid wall, 4 December 2026, the city behind it unseen. Until Phiber shows glass as
+# glass, the kept scene goes without the panes.)
+# (Tried with the glass in on 4 December 2026, 14:30, now that Phiber draws the kept scene
+# with real surfaces - the row as it stood: clear first GLASS Sphere.)
+#
+# wrap: the wrap set (wrapset.tsv, its lilac top over the blue sarong) stood in the Acro City hall,
+# in the pageant stand of vogue.tsv. wears: a tableau; the look table she wears; the table its move is in.
+tableau	wrap	sash	wrap-lilac	tableau-wrap	acro-city
+wears	wrap	wrapset	vogue
+# (taken 2.6 wide at first, the picture cut her head and feet: she is 1.75 in her heels, and a
+# picture 1600 by 892 that is 3.9 wide is 2.17 high)
+# (3.9 wide through a 35 mm lens stood the camera 3.8 m off, outside the hall's glass, which is
+# 3.5 m before the stage: a 24 mm lens stands it 2.6 m off, inside)
+eye	wrap	0.25	-1	-0.05	0	0	0.92	3.9	24
+room	wrap	0	0.82	0	0
+night	wrap	#241a4a	0.7
+# As in the kick-off scene, the hall's glass is left out of the kept scene: Phiber smears what is behind it.
+clear	wrap	GLASS	Sphere
+#
+# More actions staged in the same hall (the client, 6 December 2026: "stage more actions"), each a
+# look in the move its picture gave it, on the stage of tableau-wrap.tsv, taken as `wrap` is.
+# call: the stage look singing, the microphone at her mouth.
+tableau	call	call	tassel	tableau-wrap	acro-city
+wears	call	tassel	vogue
+eye	call	0.25	-1	-0.05	0	0	0.92	3.9	24
+room	call	0	0.82	0	0
+night	call	#241a4a	0.7
+clear	call	GLASS	Sphere
+# bend: the pin-up look bent over her knees.
+tableau	bend	bend	ranch	tableau-wrap	acro-city
+wears	bend	ranch	vogue
+eye	bend	0.25	-1	-0.05	0	0	0.92	3.9	24
+room	bend	0	0.82	0	0
+night	bend	#241a4a	0.7
+clear	bend	GLASS	Sphere
+# walk: the wrap set, green over the rose midi, walking.
+tableau	walk	wand-8	wrap-green-rose	tableau-wrap	acro-city
+wears	walk	wrapset	pose/wand
+eye	walk	0.25	-1	-0.05	0	0	0.92	3.9	24
+room	walk	0	0.82	0	0
+night	walk	#241a4a	0.7
+clear	walk	GLASS	Sphere
+# gown: the wrap set all in blue with sleeves and the long skirt, a hand on her skirt.
+tableau	gown	poise	wrap-blue-gown	tableau-wrap	acro-city
+wears	gown	wrapset	vogue
+eye	gown	0.25	-1	-0.05	0	0	0.92	3.9	24
+room	gown	0	0.82	0	0
+night	gown	#241a4a	0.7
+clear	gown	GLASS	Sphere
+# crown: the pageant look, crowned, stood square.
+tableau	crown	sash	sash	tableau-wrap	acro-city
+wears	crown	sash	vogue
+eye	crown	0.25	-1	-0.05	0	0	0.92	3.9	24
+room	crown	0	0.82	0	0
+night	crown	#241a4a	0.7
+clear	crown	GLASS	Sphere
+#
+# The seated poses (the client, 6 December 2026: "Stage seated poses"), on the stage of tableau-sofa.tsv.
+# sit: the brocade mini sat on the sofa, knees crossed, hands clasped.
+tableau	sit	sit	brocade	tableau-sofa	acro-city
+wears	sit	brocade	vogue
+eye	sit	0.3	-1	0.02	0	0	0.75	3.4	24
+room	sit	0	0.82	0	0
+night	sit	#241a4a	0.7
+clear	sit	GLASS	Sphere
+# perch: the chain-mail kerchief and white mini sat on the sofa, leant on a hand.
+tableau	perch	perch	mesh	tableau-sofa	acro-city
+wears	perch	mesh	vogue
+eye	perch	0.3	-1	0.02	0	0	0.75	3.4	24
+room	perch	0	0.82	0	0
+night	perch	#241a4a	0.7
+clear	perch	GLASS	Sphere
+# The seated tableaux on the comfy pieces (comfy.py, the 6 seats): the same moves and looks as sit and perch,
+# the stage without the red sofa (tableau-six.tsv), and a `couch` row: the kept piece she sits on, and how
+# far its middle stands to her left (0: she sits at its middle; half a seat: on one seat of an even piece),
+# and how far she sinks into its seat cushions (the piece is sized so its seat meets her: measured 6 December
+# 2026, she sat 0.602 over the ground and the kept piece's cushions reached 0.555).
+# The client, 6 December 2026: "test out the new characters on them in the scenes ... the user can change
+# couches to this one".
+tableau	sit-six	sit	brocade	tableau-six	acro-city
+wears	sit-six	brocade	vogue
+couch	sit-six	six-green-85-3	0	0.015
+eye	sit-six	0.3	-1	0.02	0	0	0.62	3.8	24
+room	sit-six	0	0.82	0	0
+night	sit-six	#241a4a	0.7
+clear	sit-six	GLASS	Sphere
+tableau	perch-six	perch	mesh	tableau-six	acro-city
+wears	perch-six	mesh	vogue
+couch	perch-six	six-blue-85-2	0.23	0.015
+eye	perch-six	0.3	-1	0.02	0	0	0.62	3.8	24
+room	perch-six	0	0.82	0	0
+night	perch-six	#241a4a	0.7
+clear	perch-six	GLASS	Sphere
+# The marble lady's recline (vogue.tsv `recline`, reference/statue-recline.jpg) on the daybed of the 6
+# (comfy.py `daybed`): the bed is stood under her, its head to her right; the picture taken from before it.
+tableau	recline	recline	wrap-lilac	tableau-six	acro-city
+wears	recline	wrapset	vogue
+couch	recline	day-blue-85-4	0.61	0.015
+eye	recline	0.15	-1	0.10	0.30	0	0.50	3.6	24
+room	recline	0	0.82	0	0
+night	recline	#241a4a	0.7
+clear	recline	GLASS	Sphere
+#
+# queen: the Lava City queen (the client, 5 December 2026, to the pose session: "where the lava city
+# queen ? scene") - the singer's character in the pose session's court look (court.tsv: ivory gown, blue
+# sash, pearls, tiara), standing as pose/wand's wand-5 stands, where the designer stood a figure in the
+# Lava City: the terrace of room-lava.tsv. Staged by visit.py (python -I visit.py queen [--keep]), which
+# tells the show of that room for the run; `python -I tableau.py queen` alone finds no room of lava-city.
+tableau	queen	wand-5	ivory	tableau-lava	lava-city
+wears	queen	court	pose/wand
+# The picture is taken from where the designer's own camera of this pose stands (`Camera` of the city's
+# file: 0.09 to her right, 2.65 before her, 0.77 over the floor's top, looking 0.01 up - measured in the
+# file and turned into the room's own frame), through a 20 mm lens in place of its 50: the same view,
+# wider, so that its middle (640 pixels square) is what the designer's camera shows. (Through a 24 the
+# frame cut her tiara: she stands 1.97 in heels and tiara, the designer's mannequin 1.65 - the
+# designer's own frame, 1.91 high at her, does not hold her.)
+eye	queen	0	-1	-0.01	-0.093	0	0.795	4.768	20
+# The room stands as it is kept: its middle is the floor's real top under her (the room is kept cast,
+# room-lava.tsv, so room.py reads the floor as it is drawn, not its cage 0.060 under it).
+room	queen	0	0	0	0
+night	queen	#3a1216	0.7
+#
+# crest: the same queen at the same spot, the room turned so that the wall of the building's upper
+# floor stands behind her with its flower crest (the designer's FLOOR-03.047, 4 m high: met 5.6 m from
+# the spot, 251 degrees round from the way the designer's camera looks - measured in the kept room),
+# where the designer's own view has open sky behind her. The platform's rail stands 2.2 to 2.4 m
+# from her on the camera's side, 0.9 high (measured in the kept room): a camera beyond it that looks
+# level has the rail across her gown (the first take, from 4.1 m). So it is taken from 3.65 m, 1.6
+# over the floor, looking down on her middle through a 28 mm lens: her feet show over the rail.
+tableau	crest	wand-5	ivory	tableau-lava	lava-city
+wears	crest	court	pose/wand
+eye	crest	0	-1	0.167	0	0	1.0	4.69	28
+room	crest	0	0	0	-109
+night	crest	#3a1216	0.7

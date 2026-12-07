@@ -1,0 +1,8 @@
+# The stage of the tableau `wrap` (tableau.tsv), written as venue.tsv is: the round floor and its
+# rings in the Acro City hall, the red sofa behind her, nobody else.
+asset	asset/once
+seat	sofa	salon-sofa-red	0.95	2.90	0	0
+floor	9.6	0.08	#7c63c9
+ring	8.2	#f39ad6
+ring	7.4	#7c63c9
+sky	#15112a

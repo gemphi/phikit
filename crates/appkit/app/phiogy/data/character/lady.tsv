@@ -1,0 +1,440 @@
+# Acro Lady, the spirit of love (script/character/lady.py): the lead of the ACRO LADY drama,
+# the ladies' side of the Acro world (acro.tsv tells the Acro Show, wars.tsv the Acro Wars).
+# An actress at the helm of every dimension of fame - gold digger, musician, model - all
+# adventure, curiosity, love and play. Her sixteen looks are the sixteen reference stills of
+# the work folder's acro-lady/reference (vintage French-film styling of the 1950s and 60s,
+# abstracted into the house's own garments: the stills brief the silhouette, the palette, the
+# hair and the hats, never a face). Her face is her own, made of the LS base through the rig
+# as every character is; her signature heel (lady_heel.py) out-heels every heel of the shoe
+# series. This table: her face rows (written as variant.tsv writes a character), her show,
+# her filing, and which look is pictured in which move.
+#
+# Two measures of her body every look table keeps to (measured 7 December 2026, the
+# client's review of the posing cards: every top stepped, every skirt out of shape).
+# A STRAPLESS top - a sheath whose rule leaves out her shoulders - ends at 1.305 or
+# under: over that her skin begins to bend with her shoulders, the sheath leaves those
+# faces out one by one, and its edge runs in steps (its own boundary wandered between
+# 1.311 and 1.360 round her); at 1.305 it is one level line all round. A SLEEVE ends the
+# same way where her forearm takes over (stepped between 0.347 and 0.366 out along her
+# arm, which rests level: shoulder joint 0.142, elbow 0.374), so a sleeved look gives its
+# sheath a `shape` row that ends it on a straight line short of that, and `keep`. And a SKIRT is a
+# wrap cut round her as she RESTS, her feet 22 cm apart: a move that crosses her legs
+# close drags its two sides through each other, so a look in a skirt is pictured on her
+# resting legs (lady-posing.tsv's `rest` leg) or in a move the look's own table proves.
+# A third, of her WAIST (the client, 7 December 2026: clean dresses, not that waist): a
+# skirt is the outline round all of her set off 10 mm and more, a bodice her own skin set
+# off 5, so the skirt's top stood out round the bodice as a shelf - 3 to 8 mm on the plainest
+# gown, 22 where the outline spans the hollows of her back, 24 where the skirt is waved.
+# A skirt that meets a bodice is `sewn` to it (lady_sewn.py): its top lies on her as the
+# bodice does and opens out to its own shape under it. And a top over trousers runs on
+# under their top, or a belt lies over the two: never a strip of her waist bare between.
+#
+# character	key	name	hair	after
+character	acro-lady	Acro Lady	strand	Spirit of love, lead of the ACRO LADY drama; vintage French-film styling abstracted from acro-lady/reference
+set	acro-lady	face.long	0.992
+set	acro-lady	width.1	0.985
+set	acro-lady	width.2	0.985
+set	acro-lady	width.3	0.985
+set	acro-lady	width.4	0.985
+set	acro-lady	width.5	0.985
+set	acro-lady	width.6	0.985
+set	acro-lady	width.7	0.985
+set	acro-lady	chin.width	0.945
+set	acro-lady	jaw.width	0.960
+set	acro-lady	chin.long	1.0
+set	acro-lady	cheek.full	5.5
+set	acro-lady	ear.close	-2.0
+set	acro-lady	eye.size	1.04
+set	acro-lady	lid.top	8.0
+set	acro-lady	lid.low	-4.0
+set	acro-lady	eye.tilt	6.5
+set	acro-lady	eye.high	0.4
+set	acro-lady	lash.long	3.0
+set	acro-lady	lash.curl	16.0
+set	acro-lady	brow.high	-6.0
+set	acro-lady	brow.peak	3.4
+set	acro-lady	brow.thin	0.72
+set	acro-lady	nose.width	0.905
+set	acro-lady	nose.long	0.955
+set	acro-lady	nose.tip	0.80
+set	acro-lady	mouth.width	1.03
+set	acro-lady	mouth.corner	0.5
+set	acro-lady	lip.full	1.32
+set	acro-lady	lip.top.full	1.22
+set	acro-lady	lip.bottom.full	1.40
+set	acro-lady	lip.bow.peak	2.2
+set	acro-lady	lip.bow.dip	1.2
+set	acro-lady	lip.bow.at	7.5
+set	acro-lady	hair.r.swing	10.0
+set	acro-lady	hair.l.swing	-8.0
+set	acro-lady	hair.r.long	1.05
+set	acro-lady	hair.l.long	1.05
+set	acro-lady	hair.side.long	1.12
+set	acro-lady	hair.wave	6.0
+set	acro-lady	hair.wave.freq	11.0
+colour	acro-lady	skin	#f2d7bd
+colour	acro-lady	nose	#f2d7bd
+colour	acro-lady	iris	#6f5b3e
+colour	acro-lady	lip	#c23848
+colour	acro-lady	shadow	#8a8894
+colour	acro-lady	liner	#141116
+colour	acro-lady	blush	#d59086
+colour	acro-lady	contour	#96746c
+colour	acro-lady	highlight	#f5e4da
+colour	acro-lady	hair	#e9c879
+#
+# show: her series - its key; its title (one case); its kind; the minutes an episode runs.
+show	acro-lady	ACRO LADY	Sky drama saga	44
+# said: the series in a few lines.
+said	Acro Lady is the spirit of love: an actress at the helm of every dimension of fame - gold digger, musician, model - all adventure, curiosity, love and play. The topmost model of her age and the queen of the modern silhouette, she wears her own brand, ACRO LADY, and the highest heel of all time. Four seasons, twenty-eight episodes, sixteen looks, sixteen friends, one lady - the drama of a grandmother who was carefree, the love of joy.
+#
+# coming: what the Acro world has beside this series (never confused with it): the Acro
+# Show (acro.tsv), the Acro Wars (wars.tsv), and the Acro Ship, to come; the client's Excel
+# sheet will bring the detail of this drama.
+coming	acro-show	told	acro.tsv
+coming	acro-wars	told	wars.tsv
+coming	acro-ship	soon	the	client's	Excel	sheet	brings	the	detail
+#
+# theme: the series' default look where the series carries one, as the Acro Show carries its
+# stage light in acro.tsv - the mode; whether it is the series' default; pure (the ground
+# worn whole, untinted) or -; its ground; its ink. The ACRO LADY series is PURE LIGHT in
+# light mode by default; dark stays available.
+theme	light	default	pure	#ffffff	#1d1d1b
+theme	dark	kept	-	#100c16	#f4f1f8
+#
+# line: a brand line of the house - its key; its name (one case); its inventor (the
+# phipal's own head, as pal.tsv keeps it) and its muse (a phigal); its dress (a look
+# table); its line in words. The pair of the client's still of 2026-12-06 is abstracted as
+# the house abstracts everyone - no real person's name or face enters the data: the
+# inventor is the house's own, the muse a phigal, the styling carried (his olive tee and
+# dark trousers are the recruit cut; her floral mini the floral).
+line	muse	MUSE	pal:head-02	phigal-17	lady-lily	The inventor and his muse: rockets by day, windows by night. The lily is her dress, and the gold lovers of the crown are their statue.
+#
+# brand: the fashion brand the series wears - its key; its name (one case); its line. The
+# sixteen looks are its first collection; the lady-heel (lady_heel.py) its signature icon.
+brand	acro-lady	ACRO LADY	The brand of her own wears: sixteen looks cut from her life, and the highest heel of all time.
+#
+# player: who is in the series - its key; its name; what it is (star, friend, rival); the
+# look of hers they are cut from (a lady-<look> table; `-` for her and for the rival, who
+# dresses against her); a line on them. A friend a look, as the Acro Show's hosts are cut
+# from the collection (acro.tsv).
+player	lady	Acro Lady	star	-	The spirit of love. Topmost model, queen of the modern silhouette, face and owner of her own brand - until the last reveal.
+player	marina	Marina	friend	lady-sailor	Harbor-born. Taught her the stripes and how to stand in wind.
+player	rodea	Rodea	friend	lady-cowboy	Lost the black hat to her at cards and stayed for the friendship.
+player	fleur	Fleur	friend	lady-floral	The romantic. Grows the flowers she wears.
+player	sunny	Sunny	friend	lady-beach	Knows every dune and the hour the light forgives.
+player	aurelia	Aurelia	friend	lady-venus	The stylist who pours the gold.
+player	embra	Embra	friend	lady-ember	The photographer of the accidental cover. Kept the negative.
+player	pepa	Pepa	friend	lady-recruit	Her drill-sergeant of fittings. Nobody slouches.
+player	willa	Willa	friend	lady-patrol	Walks the brand's floors at night with the wide helmet on.
+player	blanca	Blanca	friend	lady-tunic	The atelier's designer, under the white cap.
+player	roja	Roja	friend	lady-scarlet	The dancer who taught her the ruffle.
+player	perla	Perla	friend	lady-fur	The heiress who lent the rug that became the coat.
+player	noira	Noira	friend	lady-raven	Her dark twin of style; wears the green drops.
+player	tilda	Tilda	friend	lady-teal	The editor. The teal door is hers.
+player	naranja	Naranja	friend	lady-seville	The singer of the Seville quarter.
+player	greta	Greta	friend	lady-tent	Says little, photographs best against stripes.
+player	magda	Magda	friend	lady-towel	Runs the magazine that printed the towel.
+player	madame	Madame Silhouette	rival	-	The old queen of the silhouette. Sends black cards. Knows more than she says.
+#
+# post: a player's position in the ACRO LADY house - the player; the position; what it
+# carries (the roles of the brand, so every friend is somebody in it, not a face alone).
+post	lady	the face and the founder	The brand is her wears; every look is cut from her life.
+post	marina	fit and movement	How a look stands in wind and walks on water.
+post	rodea	the accessories	Hats, bands and beads; everything won at cards.
+post	fleur	prints and flowers	What blooms on the cloth.
+post	sunny	location and light	The hour and the dune a picture forgives.
+post	aurelia	the stylist	Pours the golds; dresses every shoot.
+post	embra	the photographer	Every cover since the accidental one.
+post	pepa	fittings and discipline	The drill of the atelier; nobody slouches.
+post	willa	the house's guard	Walks the floors at night; keeps the drawings.
+post	blanca	the atelier's designer	Cuts the sixteen under the white cap.
+post	roja	movement of the ruffle	The flamenco in every hem.
+post	perla	the patron	Lends what winter obeys.
+post	noira	the dark line	The black of the house; the evening cut.
+post	tilda	the editor	The teal door; what the press is shown.
+post	naranja	the voice	Sings the shows open.
+post	greta	the archive	Keeps every picture against the stripes.
+post	magda	the magazine	Prints the covers, kept the towel.
+#
+# season: its number; its title; how many episodes it has; its twist; what happens in it.
+season	1	The Cover	8	The accidental cover was no accident - Embra kept the negative	From one case to the cover: she arrives in Acro City, a borrowed towel becomes a magazine, and ACRO LADY is born on a napkin.
+season	2	The Silhouette	7	Madame Silhouette is the mentor who taught her to walk	The press crowns her the queen of the modern silhouette, and the old queen answers with a black card.
+season	3	The Collection	7	The stolen heel is answered with a higher one - the lady-heel	The sixteen looks become the first collection, a friend to every look, and the signature heel walks higher than the theft.
+season	4	The Reveal	6	The reveal is the papers: the brand belongs to all sixteen friends	The almost-revealing finale - the art of showing nearly everything and keeping the one secret that matters.
+#
+# episode: its season; its number there; its title; what happens.
+episode	1	1	The Arrival	She lands in Acro City with one case and sixteen ideas.
+episode	1	2	The Towel	A missed call sheet, a borrowed towel, and the accidental cover that makes her.
+episode	1	3	The Sailor	Marina teaches her the harbor's stripes; the first look walks.
+episode	1	4	The Hat	She wins the black hat from Rodea at cards and wears it better.
+episode	1	5	The Agency	Every agency calls at once; she signs with nobody and names herself.
+episode	1	6	The Label	ACRO LADY is registered on a napkin at the Lotus Lounge.
+episode	1	7	The First Show	Eight looks on a pier, the tide for runway lights.
+episode	1	8	The Cover, Again	This time on purpose - and Embra smiles, holding the first one's negative.
+episode	2	1	The Queen of Lines	The press crowns her the silhouette of the age; Madame Silhouette sends a black card.
+episode	2	2	The Measure	Madame challenges her to a cut-off: one bolt of cloth, one night.
+episode	2	3	The Teal Door	Tilda's editing room; a leaked sketch nearly ends the brand.
+episode	2	4	The Flamenco	In the Seville quarter she learns the ruffle from Roja and wins the floor.
+episode	2	5	The Fur	Perla lends the rug that becomes a coat; winter obeys.
+episode	2	6	The Black Card	She walks Madame's own runway in raven black, uninvited.
+episode	2	7	The Mirror	Madame Silhouette is the mentor who once taught her to walk - and knew the towel was no accident.
+episode	3	1	Sixteen of Her	A look for every friend; the atelier hums under Blanca's white cap.
+episode	3	2	The Fitting	Pepa drills the fittings like a parade; nobody slouches.
+episode	3	3	The Stolen Heel	The signature heel's drawings vanish from the atelier.
+episode	3	4	The Copy	A rival house walks a lower copy; she says nothing and smiles.
+episode	3	5	Higher	She answers with the lady-heel: fifty-two degrees, the highest of all time.
+episode	3	6	The Gold	Aurelia pours the venus gold and the ember answers it.
+episode	3	7	The Collection	All sixteen walk at once, each friend in her own look.
+episode	4	1	Almost	The reveal season opens: the art of showing almost everything.
+episode	4	2	The Beach	Sunny's dunes, the sun hat and the gold wrap, one gust from scandal.
+episode	4	3	The Towel, Kept	The magazine wants the towel again, with less towel; she keeps the fold.
+episode	4	4	The Night Before	The rival house promises a reveal of its own: the old negative.
+episode	4	5	The Negative	Embra burns it on the runway lights; what is almost shown stays hers.
+episode	4	6	The Reveal	She reveals the one thing nobody guessed: the brand's papers name all sixteen friends. The spirit of love owns nothing alone.
+#
+# scene: who is in an episode's picture beside Acro Lady (she is always there, at the
+# middle) - the season; the episode; the players, in slot order (`-` alone; `all` every
+# friend of the house).
+scene	1	1	-
+scene	1	2	embra	magda
+scene	1	3	marina
+scene	1	4	rodea
+scene	1	5	tilda	magda
+scene	1	6	blanca	aurelia
+scene	1	7	marina	fleur	sunny
+scene	1	8	embra	magda
+scene	2	1	madame	tilda
+scene	2	2	madame	blanca
+scene	2	3	tilda	willa
+scene	2	4	roja	naranja
+scene	2	5	perla	greta
+scene	2	6	noira	madame
+scene	2	7	madame	embra
+scene	3	1	blanca	pepa
+scene	3	2	pepa	willa
+scene	3	3	willa	pepa
+scene	3	4	noira	tilda
+scene	3	5	aurelia	blanca
+scene	3	6	aurelia	embra
+scene	3	7	all
+scene	4	1	magda	embra
+scene	4	2	sunny	greta
+scene	4	3	magda	perla
+scene	4	4	madame	noira
+scene	4	5	embra	madame
+scene	4	6	all	madame
+#
+# at: where one stands in an episode's picture, by slot, as the Acro Show places its stage
+# (acro.tsv's `on`): the slot (star; 1..3 the scene's players in order; rival, wherever
+# Madame stands); x y from the middle of the floor (+y behind her, +x her left); how far
+# turned from facing the house (degrees); the move held (a move of vogue.tsv). A friend
+# holds her move in her own look of the collection; `all` stands in a half-ring of threes
+# behind these slots. Every slot holds a move stood on resting legs (poise, apose): an
+# episode's look may be a skirt, and vogue.tsv's sash and call bring the feet together,
+# which gashed the skirts down their fronts (7 December 2026; the measures above).
+at	star	0	0	0	poise
+at	1	1.35	0.45	-18	apose
+at	2	-1.35	0.45	18	poise
+at	3	2.45	0.15	-30	apose
+at	rival	-2.45	0.20	30	poise
+# bow: the moves a bow of friends strikes, in turn (lady_episode.py) - resting legs too.
+bow	poise	apose
+#
+# dress: the look an episode's picture wears (everyone on it is cut from the brand, so the
+# whole scene wears the episode's look - Acro Lady in its own colourway, each friend in her
+# own colours of it, as the Acro Show dresses its hosts): the season; the episode; the look.
+dress	1	1	tent
+dress	1	2	towel
+dress	1	3	sailor
+dress	1	4	cowboy
+dress	1	5	tunic
+dress	1	6	teal
+dress	1	7	floral
+dress	1	8	towel
+dress	2	1	venus
+dress	2	2	tunic
+dress	2	3	teal
+dress	2	4	scarlet
+dress	2	5	fur
+dress	2	6	raven
+dress	2	7	raven
+dress	3	1	tunic
+dress	3	2	recruit
+dress	3	3	patrol
+dress	3	4	tent
+dress	3	5	venus
+dress	3	6	ember
+dress	3	7	venus
+dress	4	1	ember
+dress	4	2	beach
+dress	4	3	towel
+dress	4	4	raven
+dress	4	5	scarlet
+dress	4	6	venus
+#
+# face: the phigal face that plays a friend (as acro.tsv's hosts are played), from the
+# character set; Madame Silhouette is played apart from the sixteen.
+face	marina	phigal-01
+face	rodea	phigal-02
+face	fleur	phigal-03
+face	sunny	phigal-04
+face	aurelia	phigal-05
+face	embra	phigal-06
+face	pepa	phigal-07
+face	willa	phigal-08
+face	blanca	phigal-09
+face	roja	phigal-10
+face	perla	phigal-11
+face	noira	phigal-12
+face	tilda	phigal-13
+face	naranja	phigal-14
+face	greta	phigal-15
+face	magda	phigal-16
+face	madame	phigal-32
+#
+# tone: a player's own two colours, worn over the episode's look (the garments take the
+# main, the heel the deep; studs stay pale): the player; main; deep.
+tone	marina	#2b6fae	#235a8e
+tone	rodea	#141317	#101013
+tone	fleur	#c2347c	#a82a6a
+tone	sunny	#e8c23c	#d9b232
+tone	aurelia	#d9a93c	#c9972f
+tone	embra	#b4651f	#8a4512
+tone	pepa	#8a7f5c	#4a4432
+tone	willa	#6e6548	#44402e
+tone	blanca	#f2efe6	#d9d5c8
+tone	roja	#c21f36	#981830
+tone	perla	#f2ede4	#d9d2c4
+tone	noira	#17161b	#101013
+tone	tilda	#1f7a74	#16605b
+tone	naranja	#d97a1f	#a85f12
+tone	greta	#2a2a30	#17171b
+tone	magda	#bfe0c4	#9cc4a2
+tone	madame	#101013	#000000
+#
+# stage: the episode pictures' stage - the picture's pixels; the sheet's ground (the
+# series' pure light). The scenes themselves stand on the singer's own stage (venue.py),
+# lit and backed as the Acro Show's episodes are (episode.py).
+stage	size	1600	900
+stage	ground	#ffffff
+# shot: the Acro Show's shots every scene is taken with (acro.tsv's `shot` rows); the
+# first is the episode's card (<code>.jpg), the rest its own pictures (<code>-<shot>.jpg).
+stage	shot	wide	close	high
+#
+# city: the Bold City a season of hers plays in (the folder names of acro.tsv's cities),
+# laid behind the stage as the Acro Show lays its seasons'.
+city	1	acro-city
+city	2	lace-city
+city	3	once-city
+city	4	naim-city
+#
+# place: her filing (script/character/lady.py files as place.py files the singer's): one root
+# under the work folder, acro-lady, a folder a kind, then by id. No temp or hidden folders.
+place	look	acro-lady/look	pictures	of	a	look	in	its	moves:	<look>/<move>-<view>.png
+place	pose	acro-lady/pose	poses	of	her	own,	measured
+place	picture	acro-lady/picture	her	face,	front	and	three	quarters
+place	sheet	acro-lady/sheet	her	face	sheet	and	the	collection	sheet
+place	item	acro-lady/item	her	signature	heel:	its	file	and	its	colourways
+place	source	acro-lady/source	her	baked	set	file:	acro-lady-set.blend
+place	reference	acro-lady/reference	the	sixteen	stills	her	looks	are	made	after
+place	show	acro-lady/show	the	ACRO	LADY	series'	own	files
+place	city	acro-lady/city	city	things	taken	out	piece	by	piece:	<city>/<piece>.blend
+#
+# runwaylook: the look the fashion show walks in. runway: a city piece (lady-city.tsv's
+# files) set round the stage for the show - its file name; its collection; where it stands
+# from the stage's middle (x y z, metres); its turn.
+runwaylook	venus
+runway	flower-building	FLOWER-BUILDING	-18	30	0	15
+runway	dome-02	DOME-02	16	34	0	-10
+runway	statue-01	Statue-01	-7	16	0	0
+runway	yacht-01	Yacht-01	24	18	0	-30
+runway	fountain-08	Fountain-08	0	22	0	0
+#
+# where: the location an episode's event is held at - the season; the episode; the zone
+# and the place, as lady-city.tsv names Acro City's (every event has its location on the
+# city's map).
+where	1	1	harbor	pier
+where	1	2	fashion	window-front
+where	1	3	harbor	pier
+where	1	4	garden	bower
+where	1	5	fashion	shop-floor
+where	1	6	crown	fountain-ring
+where	1	7	harbor	pier
+where	1	8	fashion	window-front
+where	2	1	crown	fountain-ring
+where	2	2	fashion	shop-floor
+where	2	3	fashion	balcony
+where	2	4	garden	lawn
+where	2	5	ground	outer-rim
+where	2	6	crown	dome-floor
+where	2	7	fashion	shop-floor
+where	3	1	fashion	shop-floor
+where	3	2	fashion	balcony
+where	3	3	fashion	window-front
+where	3	4	way	skyway-stop
+where	3	5	crown	dome-floor
+where	3	6	crown	fountain-ring
+where	3	7	crown	dome-floor
+where	4	1	fashion	window-front
+where	4	2	ground	outer-rim
+where	4	3	fashion	shop-floor
+where	4	4	garden	bower
+where	4	5	harbor	pier
+where	4	6	crown	dome-floor
+place	check	acro-lady/clip	clipping	checks
+place	posing	acro-lady/posing	composed	poses	of	the	posing	system	(lady-posing.tsv)
+#
+# room: a room of the guide page (lady_guide.py) - its picture, from acro-lady/show unless
+# the path steps up; its name; its line. link: a page of its own the guide points to.
+room	first-wide.jpg	The First Scene	The lady in the blue-black inside the flower building, striking the saloon kick measured from the dance frame.
+room	display-front.jpg	The Shop Windows	Her in the MUSE lily at the glass, the window mannequins wearing its four ways, the case heels on their wee tables.
+room	statue-front.jpg	The Gold Lovers	Two of the house poured whole in the brand's gold, facing one another on their plinth in the beauty quarter.
+room	runway-wide.jpg	The Runway	The venus and the house of sixteen taking their bow, the city's own pieces planted round the floor.
+room	../posing/posing.png	The Posing System	A pose is a few variables over the joins; eight composed so far from the eleven measured moves, and any missing pose is one row.
+room	../sheet/collection.png	The Wardrobe	Eighteen looks, each from its still, striking its own measured move where one is measured.
+link	../city/bc-11/index.html	Acro City	Six named zones, eleven event locations, the pieces each in a file of its own - the statue menagerie included.
+#
+# worn: a look pictured (lady.py, through the vogue machinery) - its table; the colourway it
+# is worn in; the table its moves are in; the moves. One look a reference still:
+# 01 sailor, 02 cowboy, 03 floral, 04 beach, 05 venus, 07 ember, 08 recruit, 09 patrol,
+# 10 tunic, 11 scarlet, 12 fur, 13+14 raven, 15 teal, 16 seville, 17 tent, 01-left towel
+# (06 is a video-player frame, not a look).
+# A look in a SKIRT (a wrap in its table) is pictured on her resting legs - the composed
+# poses of lady-posing.tsv, or vogue.tsv's poise and apose: the moves that bring her feet
+# together (sash, call), bend her double or seat her dragged the skirts through
+# themselves (7 December 2026; the measures at the top of this table).
+# EVERY move here is one `lady.py check` passes on its look - clipping caught by measure
+# (lady_check.py), never judged by eye. The vogue table's moves that rest a hand or an arm on
+# her (sash, poise, sit, perch, bend) pressed it into what she wore on the patrol, tent, towel
+# and fur looks, and her own measured kick and walk put a thigh through the saloon's skirt
+# and the sailor's waistband through its skirt: those rows are gone, and each look wears two
+# composed poses measured clean on it (the same day; each of patrol, tent, tunic, fur, floral
+# and towel was checked in all seven composed poses, and two that pass were taken). The
+# cowboy keeps her own measured stand, which passes. A look's first move is its picture on
+# the collection sheet. The three bead moves wait for the silver bead look.
+worn	lady-sailor	sailor	lady-posing	coquette	parade
+worn	lady-cowboy	cowboy	lady-pose	cowboy-stand
+worn	lady-floral	floral	lady-posing	look-back	hands-high
+worn	lady-beach	beach	lady-posing	parade	both-hips
+worn	lady-venus	venus	lady-posing	hands-high	both-hips
+worn	lady-ember	ember	lady-posing	open-arms	coquette
+worn	lady-recruit	recruit	lady-posing	parade	both-hips
+worn	lady-patrol	patrol	lady-posing	coquette	both-hips
+worn	lady-tunic	tunic	lady-posing	preen-hair	open-arms
+worn	lady-scarlet	scarlet	lady-posing	both-hips	look-back
+worn	lady-fur	fur	lady-posing	both-hips	open-arms
+worn	lady-raven	raven	lady-posing	look-back	hands-high
+worn	lady-teal	teal	lady-posing	parade	open-arms
+worn	lady-seville	seville	lady-posing	coquette	look-back
+worn	lady-tent	tent	lady-posing	open-arms	hands-high
+worn	lady-towel	towel	lady-posing	look-back	parade
+# The MUSE line's lily dress (lady-lily.tsv), the seventeenth of her wardrobe.
+worn	lady-lily	lily	lady-posing	both-hips	parade
+# The first scene's blue-black (lady-saloon.tsv), the eighteenth: stood (its dance kick
+# is the first scene's alone: worn here it put her thigh through the skirt).
+worn	lady-saloon	saloon	lady-posing	open-arms
+# sheet: how tall a cell of the collection sheet is (pixels); ground: the sheet's ground
+# (the series is pure light: a white ground, dark ink).
+sheet	520
+ground	255	255	255

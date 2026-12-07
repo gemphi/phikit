@@ -1,0 +1,55 @@
+# The second generation of hair built in code (script/character/hairdo.py), beside the first
+# nine styles, which are left exactly as they are: sixteen woven styles, eight flat and eight
+# long. The user, 4 December 2026: "fully weaved hair in different forms like 16, currently
+# the weaves are too dirty, we need those most African weaves to the hair either flat or with
+# long and make it look super cool".
+#
+# Why these read cleaner than the first generation's braids: the old plait is five-sided round
+# a strand with ten steps to a turn and its path left as the rays found it; at the size a head
+# is seen that is faceted wire and wandering parts. These are eight-sided flat and six-sided
+# long, a tighter turn, paths smoothed and parts laid evenly, ends tapered, no stray hairs and
+# no rainbow palette running through them (the first generation's `braid1`..`braid6`).
+#
+# Flat:
+#   flat-straight     eight straight-back cornrows, short tails
+#   flat-curved       eight curved (banana) rows
+#   flat-zigzag       seven rows with zig-zag parts
+#   flat-fulani       a strong middle braid, side rows sweeping in, a fine hairline braid
+#   flat-herringbone  rows from both sides meeting in a chevron at the back
+#   flat-basket       flat braids laid both ways, the crosswise over the lengthwise
+#   flat-spiral       ten braids winding down and out from the crown
+#   flat-bantu-knots  small coiled knots over the head, each on its own part
+#
+# Long:
+#   long-box-braids   classic box braids, even parts, finished ends
+#   long-knotless     knotless braids, grown in from the root and tapered
+#   long-senegalese   Senegalese twists, two strands wound tight
+#   long-passion      passion twists, loose and rippled, with curled ends
+#   long-locs         locs, one round strand with a little life and a tapered tip
+#   long-faux-locs    faux locs, a core with a fine strand wound round it
+#   long-fulani       Fulani rows with long braids falling behind
+#   long-goddess      fewer, fuller braids with curled ends
+#
+# kind `flat` takes `pattern` (straight, curved, zigzag, herringbone, fulani, basket, spiral),
+# `count`, `plait`, `bend`, `tail`, `fall`; kind `long` takes `style` (box, knotless,
+# senegalese, passion, locs, faux, fulani, goddess), `plait`, `spacing`, `length`, `side`,
+# `back`, `region`; kind `knots` takes `plait`, `count`, `rings`, `outer`, `inner`, `turns`,
+# `rise`. Lengths in metres.
+#
+# hairdo	name	kind	measures
+hairdo	flat-straight	flat	pattern=straight count=8 plait=0.0042 tail=1.45 fall=0.05
+hairdo	flat-curved	flat	pattern=curved count=8 plait=0.0042 bend=0.10 tail=1.45 fall=0.05
+hairdo	flat-zigzag	flat	pattern=zigzag count=7 plait=0.0040 bend=0.055 tail=1.45 fall=0.04
+hairdo	flat-fulani	flat	pattern=fulani count=7 plait=0.0042 bend=0.16 tail=1.45 fall=0.05 front=40 back=6
+hairdo	flat-herringbone	flat	pattern=herringbone count=8 plait=0.0040 tail=1.45 fall=0.04
+hairdo	flat-basket	flat	pattern=basket count=6 plait=0.0036 tail=1.45 fall=0.03 bands=3 first=46 step=24
+hairdo	flat-spiral	flat	pattern=spiral count=10 plait=0.0038 twist=1.1 tail=1.45 fall=0.04
+hairdo	flat-bantu-knots	knots	plait=0.0042 count=6 rings=2 outer=0.018 inner=0.004 turns=2.5 rise=0.020
+hairdo	long-box-braids	long	style=box plait=0.0046 spacing=0.032 length=0.38 side=1.47 back=1.30
+hairdo	long-knotless	long	style=knotless plait=0.0048 spacing=0.034 length=0.44 side=1.45 back=1.28 feed=0.20
+hairdo	long-senegalese	long	style=senegalese plait=0.0042 spacing=0.030 length=0.46 side=1.44 back=1.26
+hairdo	long-passion	long	style=passion plait=0.0055 spacing=0.038 length=0.40 side=1.46 back=1.28
+hairdo	long-locs	long	style=locs plait=0.0052 spacing=0.034 length=0.42 side=1.45 back=1.27
+hairdo	long-faux-locs	long	style=faux plait=0.0060 spacing=0.038 length=0.36 side=1.47 back=1.30
+hairdo	long-fulani	long	style=fulani plait=0.0046 spacing=0.034 length=0.40 side=1.46 back=1.28 count=7 bend=0.16 front=40 back=6
+hairdo	long-goddess	long	style=goddess plait=0.0065 spacing=0.042 length=0.34 side=1.48 back=1.32

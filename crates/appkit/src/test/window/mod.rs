@@ -4,6 +4,7 @@
 mod deed;
 mod frame;
 mod host;
+mod leave;
 mod panel;
 mod part;
 mod place;

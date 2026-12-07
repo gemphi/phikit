@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bold sci-fi merchandise</title>
+<style>
+/* VOICE a proposal for the client: decision first, then the looks, the reasons and the reference
+   IDEA a release board: the 32 looks pinned up by world and quarter, the way a toy maker plans a line
+   PICTURE the lineup: each look drawn as its collar and shoulders in the colours read off Drick's sheet, fox row over pup row, one column a world and a wave
+   COLOUR the house plain blue: ground #e4eeff lit from one side, white cards, ink #0f1a2e, one blue #2f6bff; the suits bring their own colours
+   TYPE Phi-Pill Open Light throughout, sizes for contrast, no capitals runs, no tracking
+   LAYOUT title and figures across the top, the lineup full width beneath, the chosen world's pair below it; phone: 4 columns a year */
+__FONT__
+:root{color-scheme:light;--ground:#e4eeff;--ink:#0f1a2e;--quiet:#5b6b85;--line:#e2e8f2;--blue:#2f6bff;--blue-deep:#1f4fd6;--gap:12px;--card:linear-gradient(100deg,#fff 0%,#f6f9ff 100%);--ground-light:linear-gradient(100deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.45) 30%,rgba(255,255,255,0) 64%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--ground-light),var(--ground);background-attachment:fixed;color:var(--ink);font:300 16px/1.55 "Phi-Pill Open",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:300;line-height:1.08;letter-spacing:0;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
+h3{font-size:24px}
+h4{font-size:22px}
+p{margin:0 0 12px;max-width:70ch}
+strong{font-weight:300;color:var(--blue-deep)}
+a{color:var(--blue-deep);text-underline-offset:3px}
+code{font-family:inherit;background:#fff;border-radius:6px;padding:0 5px;overflow-wrap:anywhere}
+ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+li{margin-bottom:6px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.lede{font-size:19px;line-height:1.45;margin-top:14px;max-width:60ch}
+.small{font-size:14px;color:var(--quiet)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.fg{background:var(--card);border-radius:20px;padding:14px 16px}
+.fg b{display:block;font-weight:300;font-size:clamp(30px,3.6vw,40px);line-height:1;color:var(--blue-deep);white-space:nowrap}
+.fg span{font-size:14px;color:var(--quiet)}
+.panel{background:var(--card);border-radius:28px;padding:clamp(14px,2vw,22px);box-shadow:0 1px 2px rgba(15,26,46,.05)}
+.blk{display:grid;grid-template-columns:3.4em repeat(var(--n),minmax(0,1fr));gap:8px;align-items:center}
+.blk+.blk{margin-top:18px}
+.yr{font-size:15px;color:var(--ink);padding:4px 10px;border-radius:999px;background:linear-gradient(100deg,#eef3ff,#f8faff)}
+.q{font-size:13px;color:var(--quiet);text-align:center;white-space:nowrap;padding:3px 0;border-radius:999px;cursor:pointer}
+.q.on{color:#fff;background:linear-gradient(100deg,var(--blue),var(--blue-deep))}
+.rl{font-size:14px;color:var(--quiet)}
+.cell{appearance:none;border:0;margin:0;padding:6px 4px 4px;border-radius:16px;background:linear-gradient(180deg,#f3f7ff,#fbfcff);cursor:pointer;font:inherit;color:var(--quiet);display:grid;justify-items:center;gap:2px;min-height:44px}
+.cell svg{width:100%;max-width:88px;height:auto;display:block}
+.cell span{font-size:13px}
+.cell:hover{background:linear-gradient(180deg,#e9f0ff,#f6f9ff)}
+.cell.on{background:linear-gradient(180deg,#dfe9ff,#f3f7ff);box-shadow:inset 0 0 0 2px var(--blue);color:var(--ink)}
+.cell:focus-visible,.q:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--quiet)}
+#world{margin-top:var(--gap)}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:12px}
+.sub{color:var(--quiet);margin:4px 0 0}
+.nav{display:flex;gap:8px}
+.btn{appearance:none;border:0;font:inherit;font-size:15px;color:var(--blue-deep);background:linear-gradient(100deg,#fff,#eef3ff);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.btn:hover{background:linear-gradient(100deg,#f4f7ff,#e3ecff)}
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:0 0 var(--gap)}
+.wf div,.card dl div{background:linear-gradient(100deg,#fff,#f8faff);border-radius:16px;padding:10px 14px}
+dt{font-size:13px;color:var(--quiet)}
+dd{margin:2px 0 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.card{background:linear-gradient(160deg,#f3f7ff,#e9f0ff);border-radius:24px;padding:16px}
+.ch{display:grid;grid-template-columns:clamp(96px,22%,150px) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}
+.big svg{width:100%;height:auto;display:block}
+.code{font-size:14px;color:var(--quiet);margin:0 0 4px}
+.tag{color:var(--blue-deep);margin:6px 0 0}
+.card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.card dl div.w{grid-column:1/-1}
+.sws{display:flex;flex-wrap:wrap;gap:6px 14px}
+.sw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px}
+.sw i{width:18px;height:18px;border-radius:7px;box-shadow:inset 0 0 0 1.5px rgba(15,26,46,.55)}
+.flag{margin:10px 0 0;padding:10px 14px;border-radius:16px;background:linear-gradient(100deg,#fff4ea,#fffaf5);color:#8a3a00;max-width:none}
+.links{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-top:22px}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:9px 16px;border-radius:999px;background:linear-gradient(100deg,#fff,#eef3ff);min-height:40px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.two>.panel{height:100%}
+.lad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.lad .th{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
+.lad .th:first-child{margin-top:0;border-top:0;padding-top:0}
+.lad .th b{font-weight:300;color:var(--ink);font-size:16px}
+.lad .nm{font-size:15px;white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:linear-gradient(90deg,#c9d9ff,var(--blue))}
+.trk{background:linear-gradient(90deg,#eef3ff,#f6f9ff);border-radius:999px}
+.pr{font-size:15px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lic{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;font-size:15px;margin-top:10px}
+.lic .hd{font-size:13px;color:var(--quiet)}
+.own{font-size:13px;color:var(--blue-deep);padding:2px 10px;border-radius:999px;background:linear-gradient(100deg,#eef3ff,#f8faff);justify-self:start}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th{font-weight:300;text-align:left;color:var(--quiet);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+details{margin-top:var(--gap)}
+summary{cursor:pointer;font-size:18px;padding:12px 18px;border-radius:999px;background:linear-gradient(100deg,#fff,#eef3ff);list-style-position:inside}
+details[open] summary{margin-bottom:var(--gap)}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.three .panel:last-child{grid-column:1/-1}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.two,.three{grid-template-columns:minmax(0,1fr)}.wf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.card dl{grid-template-columns:minmax(0,1fr)}.lic{grid-template-columns:minmax(0,1fr) auto auto}.lic .bw,.lic .hb{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--quiet);text-align:left;flex:none;max-width:40%}}
+@media(prefers-reduced-motion:no-preference){.cell svg{transition:transform .25s}.cell.on svg{transform:translateY(-3px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sheen" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".64" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>
+
+<section class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Bold Foxes and Bold Pups merchandise</h1>
+<p class="lede">Sell the same 32 looks at every price, the way Star Wars does. License the toys, bricks, collectibles and clothes that need factories. Keep the cards, statues and couture suits in-house. Release one world a quarter for four years.</p>
+<p class="small">A first proposal for the client, 7 Dec 2026. Prices and royalty rates are proposals to set. The catalogue is data in <code>data/character/bold-merch.tsv</code>.</p>
+</div>
+<div class="figs" id="figs"></div>
+</div>
+
+<div class="panel">
+<div id="lineup" aria-label="The 32 looks by world and release wave"></div>
+<div class="legend"><span>Each look is drawn as its collar and shoulders in the suit, trim and light colours read off Drick's sheet.</span><span>Q1 is Bold Day, the line's big opening each year.</span><span>Pick a column to see that world's pair.</span></div>
+</div>
+<div id="world" class="panel" aria-live="polite"></div>
+
+<nav class="links" aria-label="Sections"><a href="#line">Our line</a><a href="#drick">Drick's designs</a><a href="#model">The Star Wars model</a><a href="#ref">Craft, companions, gear</a><a href="#sheets">Every sheet</a></nav>
+</div>
+</section>
+
+<section class="band" id="line">
+<div class="wrap">
+<h2>Our line: 16 of everything, one tier ladder</h2>
+__TWO__
+<div class="two">
+<div class="panel"><h3>Sixteen kinds, entry to couture</h3><p class="small">The five tiers are those of the Acro Wars catalogue. Bars are drawn on a log scale.</p><div class="lad" id="ladder"></div></div>
+<div class="panel"><h3>License what needs factories</h3>__LICENCE__<div class="lic" id="lic"></div></div>
+</div>
+<div class="two" style="margin-top:var(--gap)">
+<div class="panel"><h3>Four waves a year</h3>__RHYTHM__</div>
+<div class="panel"><h3>Size and rules</h3>__SIZE__</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="drick">
+<div class="wrap">
+<h2>The looks are Drick's sci-fi outfit sheets</h2>
+<div class="panel">__SHEETS__</div>
+<details><summary>Where the designs are on the Drive</summary><div class="panel">__DRIVE__</div></details>
+</div>
+</section>
+
+<section class="band" id="model">
+<div class="wrap">
+<h2>Star Wars earns by licensing, not by making</h2>
+<div class="panel">__STARWARS__</div>
+</div>
+</section>
+
+<section class="band" id="ref">
+<div class="wrap">
+<h2>Craft, companions and gear</h2>
+<div class="three">
+<div class="panel"><h3>Craft</h3><div class="scroll"><table class="stack" id="craft"></table></div></div>
+<div class="panel"><h3>Companions</h3><div class="scroll"><table class="stack" id="comp"></table></div></div>
+<div class="panel"><h3>Gear</h3><div class="scroll"><table class="stack" id="gear"></table></div></div>
+</div>
+<details id="sheets"><summary>Every variant and its sheet</summary><div class="panel"><div class="scroll"><table class="stack" id="vt"></table></div></div></details>
+</div>
+</section>
+
+<script>
+{
+const D=__DATA__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=s=>/^#[0-9a-f]{6}$/i.test(s)?s:'#888888';
+const title=k=>k.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+const find=(a,line,key)=>a.find(x=>x.line===line&&x.key===key)||{name:key,what:''};
+const kindName=k=>(D.kind.find(x=>x.key===k)||{name:k}).name;
+const gearName=k=>(D.gear.find(x=>x.key===k)||{name:k}).name;
+const code=v=>(v.line==='fox'?'BF':'BP')+'-'+v.nn;
+const money=p=>{const n=+p;return '$'+(n%1?n.toFixed(2):n.toLocaleString('en-US'))};
+const named=t=>esc(t).replace(/B([FP])-([CK])-([a-z-]+)/g,(m,l,k,key)=>find(k==='C'?D.craft:D.companion,l==='F'?'fox':'pup',key).name);
+const V={fox:D.variant.filter(v=>v.line==='fox'),pup:D.variant.filter(v=>v.line==='pup')};
+const FLAG=Object.fromEntries(D.flag.map(f=>[f.sheet,f.note]));
+
+function shade(c){const n=parseInt(c.slice(1),16);const f=x=>Math.round(x*.62).toString(16).padStart(2,'0');return '#'+f(n>>16)+f(n>>8&255)+f(n&255)}
+function bust(v){
+  const suit=hex(v.suit),trim=v.trim==='-'?shade(suit):hex(v.trim),lit=v.light!=='-',light=lit?hex(v.light):'';
+  const body='M6 92C6 68 20 58 36 55H64C80 58 94 68 94 92Z';
+  return `<svg viewBox="0 0 100 94" aria-hidden="true">
+<path d="${body}" fill="${suit}"/><path d="${body}" fill="url(#sheen)"/>
+<path d="M50 62V92M38 58C30 60 20 66 14 76M62 58C70 60 80 66 86 76" stroke="${trim}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="${body}" fill="none" stroke="#0f1a2e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M35 57V43C35 36 65 36 65 43V57C58 62 42 62 35 57Z" fill="${trim}" stroke="#0f1a2e" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="50" cy="42.5" rx="12" ry="3.6" fill="#0f1a2e" opacity=".7"/>
+${lit?`<circle cx="50" cy="75" r="12" fill="${light}" opacity=".35"/><circle cx="50" cy="75" r="5.5" fill="${light}" stroke="#0f1a2e" stroke-width="1.5"/><circle cx="48.5" cy="73.5" r="2" fill="url(#glow)"/>`:''}
+</svg>`}
+
+const rates=D.licence.filter(l=>l.rate!=='-').map(l=>+l.rate);
+document.getElementById('figs').innerHTML=[
+  [D.variant.length,'looks, 16 a line, each from its own sheet'],
+  [D.wave.length,'worlds, one a quarter for four years'],
+  ['about '+D.sku,'products across the sixteen kinds'],
+  [Math.min(...rates)+'-'+Math.max(...rates)+'%','royalty on the licensees\' wholesale sales'],
+].map(([b,s])=>`<div class="fg"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+let cur=0,shown=0;
+const lineup=document.getElementById('lineup'),world=document.getElementById('world');
+const cols=()=>{const w=lineup.clientWidth;return w>=1100?16:w>=500?8:4};
+function drawLineup(){
+  const n=cols();shown=n;let h='';
+  for(let s=0;s<16;s+=n){
+    h+=`<div class="blk" style="--n:${n}"><span></span>`;
+    for(let y=s;y<s+n;y+=4)h+=`<span class="yr" style="grid-column:span 4">Year ${y/4+1}</span>`;
+    h+='<span></span>';
+    for(let i=s;i<s+n;i++)h+=`<span class="q${i===cur?' on':''}" data-i="${i}">Q${i%4+1}</span>`;
+    for(const [line,label] of [['fox','foxes'],['pup','pups']]){
+      h+=`<span class="rl">${label}</span>`;
+      for(let i=s;i<s+n;i++){const v=V[line][i];h+=`<button class="cell${i===cur?' on':''}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${esc(code(v)+' '+v.name+', '+title(v.world))}">${bust(v)}<span>${esc(v.nn)}</span></button>`}
+    }
+    h+='</div>';
+  }
+  lineup.innerHTML=h;
+}
+function card(v){
+  const cr=find(D.craft,v.line,v.craft),co=find(D.companion,v.line,v.comp),flag=FLAG[v.sheet];
+  const sw=[['suit',v.suit],['trim',v.trim],['light',v.light]].filter(x=>x[1]!=='-').map(([n,c])=>`<span class="sw"><i style="background:${hex(c)}"></i>${n} ${esc(c)}</span>`).join('');
+  return `<article class="card"><div class="ch"><div class="big">${bust(v)}</div><div><p class="code">${code(v)}, ${v.line==='fox'?'Bold Foxes':'Bold Pups'}, ${esc(v.rarity)}</p><h4>${esc(v.name)}</h4><p style="margin:6px 0 0">${esc(v.role)}</p><p class="tag">“${esc(v.tag)}”</p></div></div>
+<dl><div class="w"><dt>Sheet</dt><dd><a href="https://drive.google.com/file/d/${esc(v.id)}/view">${esc(v.sheet)}</a>: ${esc(v.drawn)}</dd></div>
+<div class="w"><dt>Colours</dt><dd class="sws">${sw}</dd></div>
+<div><dt>${v.line==='fox'?'Fur':'Hair'}</dt><dd>${esc(v.fur)}</dd></div>
+<div><dt>Headgear</dt><dd>${esc(v.head)}</dd></div>
+<div class="w"><dt>Gear</dt><dd>${v.gear.split('|').map(gearName).map(esc).join(', ')}</dd></div>
+<div><dt>Craft</dt><dd>${esc(cr.name)}: ${esc(cr.what)}</dd></div>
+<div><dt>Companion</dt><dd>${esc(co.name)}: ${esc(co.what)}</dd></div></dl>
+${flag?`<p class="flag">${esc(flag)}</p>`:''}</article>`;
+}
+function drawWorld(){
+  const w=D.wave[cur];
+  world.innerHTML=`<div class="wh"><div><h3>${esc(title(w.world))}</h3><p class="sub">Wave ${esc(w.n)}, year ${esc(w.when.slice(1,2))} ${esc(w.when.slice(3))}. On shelf ${esc(w.shelf)} days before the season opens.</p></div>
+<div class="nav"><button class="btn" data-go="-1">Previous world</button><button class="btn" data-go="1">Next world</button></div></div>
+<dl class="wf"><div><dt>Ships</dt><dd>${w.kinds.split('|').map(kindName).map(esc).join(', ')}</dd></div><div><dt>Hero</dt><dd>${named(w.hero)}</dd></div><div><dt>Held back</dt><dd>${named(w.held)}</dd></div></dl>
+<div class="pair">${card(V.fox[cur])}${card(V.pup[cur])}</div>`;
+}
+function pick(i){cur=(i+16)%16;drawLineup();drawWorld()}
+lineup.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i)});
+world.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)pick(cur+ +t.dataset.go)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')pick(cur+1);if(e.key==='ArrowLeft')pick(cur-1)});
+const ro=new ResizeObserver(()=>{if(cols()!==shown)drawLineup()});ro.observe(lineup);
+drawLineup();drawWorld();
+
+const span=Math.log(2000/4);
+document.getElementById('ladder').innerHTML=D.tier.map(t=>{
+  const ks=D.kind.filter(k=>k.tier===t.key).sort((a,b)=>a.price-b.price);
+  return `<div class="th"><b>${esc(t.key)}</b><span>$${esc(t.band)}</span></div>`+ks.map(k=>`<span class="nm">${esc(k.name)}</span><div class="trk"><div class="bar" style="width:${Math.max(4,Math.log(k.price/4)/span*100).toFixed(1)}%"></div></div><span class="pr">${money(k.price)}</span>`).join('');
+}).join('');
+
+document.getElementById('lic').innerHTML='<span class="hd">Licence</span><span class="hd hb">Royalty</span><span class="hd"></span><span class="hd">Floor a year</span>'+D.licence.map(l=>l.rate==='-'
+  ?`<span>${esc(l.what)}</span><span class="own bw">own</span><span></span><span class="pr">-</span>`
+  :`<span>${esc(l.what)}</span><div class="trk bw"><div class="bar" style="width:${(l.rate/15*100).toFixed(1)}%"></div></div><span class="pr">${esc(l.rate)}%</span><span class="pr">${money(l.floor)}</span>`).join('');
+
+const table=(id,head,rows)=>{document.getElementById(id).innerHTML='<thead><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.join('')+'</tr>').join('')+'</tbody>'};
+const td=(s,n)=>`<td${n?' class="n"':''}>${esc(s)}</td>`;
+const crew=(line,list)=>list.split('|').map(n=>code({line,nn:n.padStart(2,'0')})).join(', ');
+table('craft',['Craft','Line','What it is','Crew','Build'],D.craft.map(c=>[td(c.name+(c.hero==='yes'?' (flagship)':'')),td(c.line==='fox'?'foxes':'pups'),td(c.what),td(crew(c.line,c.crew)),td(c.pieces+' pieces, '+money(c.price),1)]));
+table('comp',['Companion','Line','What it is','Sort','Plush, lights'],D.companion.map(c=>[td(c.name),td(c.line==='fox'?'foxes':'pups'),td(c.what),td(c.sort),td((c.plush==='yes'?'plush':'-')+', '+(c.lit==='yes'?'lights and sound':'-'))]));
+table('gear',['Gear','What it is','Worn on','Sold as','Tier','Price'],D.gear.map(g=>[td(g.name),td(g.what),td(g.where),td(g.forms.split('|').join(', ')),td(g.tier),td(money(g.price),1)]));
+table('vt',['Variant','Sheet','What is drawn','World'],D.variant.map(v=>[td(code(v)+' '+v.name),`<td><a href="https://drive.google.com/file/d/${esc(v.id)}/view">${esc(v.sheet)}</a></td>`,td(v.drawn),td(title(v.world))]));
+}
+</script>
+</body>
+</html>

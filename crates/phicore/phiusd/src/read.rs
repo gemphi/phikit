@@ -30,6 +30,15 @@ pub fn ints(stage: &Stage, prim: &str, name: &str) -> Vec<i32> {
     }
 }
 
+/// Numbers with a point.
+pub fn floats(stage: &Stage, prim: &str, name: &str) -> Vec<f32> {
+    match value(stage, prim, name) {
+        Some(Value::FloatVec(v)) => v,
+        Some(Value::DoubleVec(v)) => v.into_iter().map(|n| n as f32).collect(),
+        _ => Vec::new(),
+    }
+}
+
 /// Tokens or strings.
 pub fn tokens(stage: &Stage, prim: &str, name: &str) -> Vec<String> {
     match value(stage, prim, name) {

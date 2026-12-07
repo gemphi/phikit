@@ -1,0 +1,1445 @@
+# The phipal (script/character/pal.py): the male counterpart of the phigal characters, made
+# of the designer's own mannequin bodies and heads. The client, 3 December 2026: the file
+# Mannequins.blend in Downloads "has all the characters' bodies we need"; Bata Bing is the
+# phipal, "based on the middle shorter male body and all those 4 heads and glasses".
+# The designer's files are only read.
+#
+# out: the folder of the work folder (source.tsv's `work`) everything here is kept in.
+out	pal
+#
+# file: a designer's file - its key; the place it is in (table.place); its name there.
+# eye: the eye of the LS character, kept as an item of hers (item.py): the file under the
+# work folder, and the object in it. His heads have empty sockets; her eye is set in them.
+file	mannequin	download	Mannequins.blend
+eye	item/eye/eye-01.blend	Eye.L.001
+#
+# kind: the first word of an item's name; the kind it is - the folder it is kept in.
+kind	body	body
+kind	head	head
+kind	nose	nose
+#
+# item: name; file; what it is there (objects, `|` between). Each is kept as the designer
+# made it in `<work>/<out>/item/<kind>/<name>.blend`, its picture beside it.
+# The file holds no rig, no glasses, no hair and no beard. Its four male bodies stand in a
+# row; measured as they stand (metres, ground to the neck's rim, and the rim's width):
+#   body-male-01  Male Body      1.371  0.091   the slim one the two plain heads were made on
+#   body-male-02  Male Body.001  1.552  0.103   tall
+#   body-male-03  Male Body.002  1.342  0.102   the shorter one in the middle, broader: his
+#   body-male-04  Male Body.003  1.582  0.132   tall and heavy
+item	body-male-01	mannequin	Male Body
+item	body-male-02	mannequin	Male Body.001
+item	body-male-03	mannequin	Male Body.002
+item	body-male-04	mannequin	Male Body.003
+item	body-female-01	mannequin	Female Body
+item	body-female-02	mannequin	Female Body.001
+item	body-female-03	mannequin	Female Body.002
+item	body-female-04	mannequin	Female Body.003
+item	body-female-05	mannequin	Female Body.004
+# The heads: the file calls the five with faces `Female Head`; they are one bald head at
+# five stages of its making. The two called `Male Head` are plain eggs with no face.
+#   head-01  eye sockets, lips, ears, and a nose of its own set on it (`nose2`)
+#   head-02  eye sockets, a modelled nose, lips, ears
+#   head-03  eye sockets, lips, ears, no nose
+#   head-04  eye holes, lips, no nose, no ears; it stands inside the first plain head
+#   head-05  as head-04, 17 mm from it at the most
+item	head-01	mannequin	Female Head|nose2
+item	head-02	mannequin	Female Head.001
+item	head-03	mannequin	Female Head.002
+item	head-04	mannequin	Female Head.003
+item	head-05	mannequin	Female Head.004
+item	head-plain-01	mannequin	Male Head
+item	head-plain-02	mannequin	Male Head.001
+item	nose-01	mannequin	nose2
+#
+# who: his key; his name. body: the body he is made on. head: the heads he is shown with,
+# for one to be chosen (the four that differ: head-04 is head-05 again).
+who	bata-bing	Bata Bing
+body	body-male-03
+head	head-01	head-02	head-03	head-05
+#
+# round: the levels a head is rounded (his body's own rounding, so the two rims meet).
+round	1
+# chin: how far in front of the neck's own front edge (metres) a point must lie to be of the
+# chin - the lowest such point is where the neck ends, and a head's neck is drawn out to his
+# body's rim from there down.
+chin	0.01
+#
+# His eyes. A socket is a bowl some 50 mm deep with a hole through its floor. lid: going out
+# from a socket's axis, its edge is where the bowl's wall no longer comes forward faster
+# than this (metres forward a metre across), at least this far (metres) forward of the
+# bowl's floor. ball: the eye's width as a share of the socket's; shrink: what it is made by, again
+# and again, while any of it stands out through his face. recess: how far behind the lids
+# its front lies (metres). iris, pupil, white: its colours.
+lid	1.5	0.02
+ball	0.92
+shrink	0.95
+recess	0.0015
+white	#e9e4dc
+iris	#3a2416
+pupil	#0b0908
+#
+# His glasses: heavy square black frames, made by measure on each head - every measure a
+# share of the distance between his eyes, so they fit whichever head he is given.
+#   bridge   the bridge between the lenses        tall     a lens's height to its width
+#   rim      how wide the frame is round a lens   deep     how deep the frame is, front to back
+#   corner   a lens's corner radius to its height arm      a temple's width; its thickness
+#   nose     the radius, to a lens's height, of its lower corner on the nose's side: the
+#            arch the frame makes over his nose
+#   clear    how far (metres) the frame stays off his face where it first meets it, and a
+#            temple off the side of his head
+#   hinge    how high on the frame a temple starts (0 its middle, 1 its top)
+#   hook     how far a temple goes on behind the ear, as a share of the eyes' distance
+#   ear      how close to a head's widest point (metres) a point is of the ear; and how tall
+#            that part may be for the head to have an ear at all (an earless head's widest
+#            part is its skull, far taller)
+bridge	0.27
+tall	0.80
+rim	0.10
+deep	0.075
+corner	0.24
+nose	0.46
+arm	0.075	0.035
+clear	0.0015
+hinge	0.55
+hook	0.42
+ear	0.012	0.06
+frame	#101012
+lens	#9fb4c4	0.04
+bevel	0.0007
+#
+# view: a picture's name; where it is taken from (x across, -y his front, z up).
+# close: how much wider than his head a close picture is; its pixels across and down.
+# whole: how much taller than him the whole figure's picture is; its pixels.
+view	front	0	-1	0
+view	quarter	0.68	-0.72	0.06
+view	side	1	0	0
+close	1.55	560	560
+whole	1.08	640	960
+#
+# ---- The second round (3 December 2026). The client: "ALL OF THEM ... JUST DO THE 4 HEADS AS
+# IS AND ALSO MAKE ONE OF THEM WITH GLASS ... THIS GLASS FACE SINCE IT FITS IN ALREADY AND
+# THEN DRAW BATA BING'S OUTLINE OF EYES AND ALL AS FLUORESCENT OR NEON LIGHT AS WELL AND THE
+# REAL SKINS LIKE YOU'VE GOT ON PHIGAL ... MAKE THE SHOE 14 HIS AND MAKE HIM BE ON THE HORSE
+# ... GIVE HIM THE SOLDIER LOOK TOO AND GIVE HIM THAT FRENCH LOOK ON THE HORSE". All four
+# heads are kept, as they are; a fifth is the plain head with a glass face.
+#
+# His face by measure (script/character/pal_face.py).
+# mouth: his lips' parting is looked for between these two shares of the way down from his
+#   eyes to his chin. part: how far over and under a place (metres) his face is read to tell
+#   a parting; and how much deeper than those (metres) a parting is.
+# base: his nose's base, a share of the way from his mouth up to his eyes (as measured on
+#   head-02, the one head with a finished nose: 18 mm of 76). proud: how far before its base
+#   (metres) a nose's tip stands, for a head to have a nose at all.
+mouth	0.50	0.75
+part	0.003	0.0012
+base	0.24
+proud	0.004
+# His look, laid over those measures: shares, so it fits whichever head he wears.
+#   moustache  how far past the corners of his mouth it reaches (of his mouth's half width)
+#   sideburn   how far up his ear his beard begins; and, on a head with no ears, how far
+#              down from his eyes to his mouth
+#   cheek      how the upper edge of his beard runs from his mouth's corner to his ear
+#              (1 straight; more: it stays low and climbs late)
+#   corner-high  how high the beard begins beside his moustache (of the height from his
+#              mouth to his nose's base), so the two are one
+#   under      how far up from his chin to his mouth the beard's outline turns under it
+#   inset      how far inside the side of his face the outline runs (of its half width)
+#   jaw        how round his jaw is drawn (2 a circle's; more: fuller and squarer - his is a
+#              round, full face)
+#   hollow     how far the line of his cheek dips between ear and mouth (of the height)
+#   smile      how far his mouth's corners turn (of the height from mouth to nose; under
+#              nothing: down)
+#   iris-wide  an iris's width, of his eye's height
+#   lip        his lips' height over and under the parting, of the way from mouth to eyes
+moustache	2.10
+sideburn	0.55	0.35
+cheek	1.0
+corner-high	0.80
+under	0.10
+inset	0.90
+jaw	3.2
+hollow	0.42
+smile	0.10
+iris-wide	0.80
+lip	0.11	0.12
+#
+# The glass face (script/character/pal_glass.py).
+# glass: the head it is made on; the head whose face it is given (its place on him, and the
+#   measures the lines are drawn from).
+# pane: the glass is as tall as what of the plain head looks ahead within this many degrees;
+#   how far (metres) it stands before the head; its colour and how solid it is; how rough
+#   (of 1); how wide it is, of the head's width at his eyes.
+# tube: a line of light - how thick (metres across); how far before the glass it lies.
+# neon: a line's colour, by its name or its kind (`line`: any other). The glasses take the
+#   pink of the glass face in the client's picture.
+# draw: the lines drawn (pal_face.py's names; a kind draws both sides).
+glass	head-plain-01	head-02
+pane	64	0.0012	#120d1f	0.93	0.08	0.88
+tube	0.0026	0.0016
+neon	line	#39ffd2
+neon	glasses	#ff2fa8
+neon	bridge	#ff2fa8
+neon	rim	#7a5cff
+neon	beard	#39ffd2
+neon	moustache	#39ffd2
+draw	rim	eye	iris	glasses	bridge	nose	mouth	moustache	beard	cheek
+# glow: how the lines shine in a picture - each halo's reach (of the picture's width) and
+#   strength; then how far a line's own middle is lifted toward white.
+glow	0.006	0.9	0.022	0.55	0.06	0.25
+hot	0.55
+#
+# His skin (script/character/pal_skin.py): a phigal skin - one of the tones the 32 phigal
+# faces wear (phigal.tsv's `skin` colours). His skin is a choice, as a phigal's is (the
+# client, 3 December: "he's not black but what the user chooses, like Phigal"): `skin` here
+# is only what he wears when none is chosen; pal_skin.tones() reads every tone from
+# phigal.tsv, and `pal_show.py skin` pictures him in each. The paint is his own: stubble
+# where he wears no beard of hair, his brows, his lips, laid on the measures above.
+#   level     how many times over his skin's faces are halved before painting (a face is
+#             then about 1.5 mm across, the size of a stubble dot)
+#   stubble   its colour; how many of a beard's faces are dots; how far in from its edge
+#             (metres) it thins out
+#   shade     the beard's shadow under the dots: how far the skin is taken toward the dots
+#   lip, brow their colours (the lip: how far from his skin toward this colour)
+#   brow-band a brow's height, of his eye's; how far it reaches past the eye each side
+#   throat    how far under his chin (metres) the stubble goes
+#   reach     how far round toward his ear the stubble grows (1: to the ear's middle)
+#   seed      the dots' own order
+skin	#8a5a36
+level	2
+stubble	#17100c	0.62	0.004
+shade	0.38
+lip-colour	#6e3a30	0.55
+brow-colour	#1a120e
+brow-band	0.26	0.12
+throat	0.002
+reach	0.80
+seed	14
+#
+# The second round's pictures (script/character/pal_show.py): on a dark ground, as the phigal
+# sheets are, so light shows.
+ground	#121116
+ink	#ebebeb
+#
+# His rig (script/character/pal_rig.py): the designer's own, carried onto him by measure.
+# file: the designer's rigged men (eight bodies, each with a rig and clothes).
+# rig: the file; the body there whose rig and weights he takes - the nearest to him in
+#   height (1.657 m with its head; he stands 1.565) and in reach (0.799 m to a fingertip; his
+#   0.787). His own body has none: its points are not in the rigged bodies' order (tried:
+#   128 faces of 9,076 agree), so nothing is taken by number, all by place.
+# arm-at: where along an arm its height and depth are read (of the way to the fingertips).
+# carry: what he wears on his head goes with this bone.
+file	rigged	download	Mannequins-Male-Models-Rigged-Clothing-Final.blend
+rig	rigged	Male-Mannequin-Body-07.001
+arm-at	0.6
+carry	DEF-spine.006
+#
+# pose: a pose's name; what it is. aim: the pose; a bone; where it points (+x his left, -y
+# before him, +z up). The bones not named rest as the designer's rig has them (arms out).
+#   stand  as a soldier stands: arms down, a little off his sides
+#   ride   in the saddle, after the client's two pictures of riders: thighs forward and
+#          apart round the horse, shins down, his left hand on the reins before him, his
+#          right raised and pointing ahead and up
+pose	stand	Standing, arms down
+aim	stand	DEF-upper_arm.L	0.24	0.02	-0.97
+aim	stand	DEF-forearm.L	0.16	-0.14	-0.98
+aim	stand	DEF-upper_arm.R	-0.24	0.02	-0.97
+aim	stand	DEF-forearm.R	-0.16	-0.14	-0.98
+pose	ride	In the saddle, right hand raised
+aim	ride	DEF-thigh.L	0.46	-0.70	-0.55
+aim	ride	DEF-shin.L	0.10	0.20	-0.97
+aim	ride	DEF-thigh.R	-0.46	-0.70	-0.55
+aim	ride	DEF-shin.R	-0.10	0.20	-0.97
+aim	ride	DEF-upper_arm.L	0.22	-0.34	-0.91
+aim	ride	DEF-forearm.L	-0.22	-0.92	0.30
+aim	ride	DEF-upper_arm.R	-0.50	-0.38	0.78
+aim	ride	DEF-forearm.R	-0.20	-0.52	0.83
+# figure: the views a whole figure is pictured from (the `view` rows' names).
+figure	front	quarter	side
+#
+# What he wears (script/character/pal_wear.py). The client: "MAKE THE SHOE 14 HIS ... GIVE HIM
+# THE SOLDIER LOOK TOO AND GIVE HIM THAT FRENCH LOOK ON THE HORSE TOO", with two pictures: a
+# rider in a two-cornered hat, a dark blue coat with gold, pale breeches, white gloves, tall
+# black boots and a red cloak flying, his right hand raised; and a bare-headed rider in
+# steel with a white ruff and a red sash.
+# look: its name; what it is; the poses it is pictured in.
+look	french	The French rider	stand	ride
+look	soldier	The soldier	stand	ride
+#
+# piece: a piece cut from his own skin - the look; its name; how far it stands off him
+#   (metres); its colour; how rough (of 1).
+# cut: what of his skin a piece is - the look; the piece; the bones that move it (`?` any
+#   one letter, `*` any, `[123]` one of); from and to along each bone (0 its near end, 1 its
+#   far). A point is the piece's where those bones together move it more than the rest do.
+# level: a piece's hem - the look; the piece; no lower than this before him; than this behind
+#   him; no higher than this. Heights run from the fork of his legs (0) to his arms (1): his
+#   waist is about 0.40, his knee about -0.62. A coat lower behind than before has tails.
+#   (The first cut went by whichever one bone moved a point most, and its hems came out
+#   ragged and its coat ended in a notch at the fork - the client, 3 December: "the clothing
+#   is breaking". Hems are heights now, and edges follow the bones' own smooth weights.)
+piece	french	breeches	0.003	#e9dfb8	0.8
+piece	french	coat	0.007	#18234a	0.7
+piece	french	sash	0.011	#d6a93a	0.4
+piece	french	cuff	0.010	#a3201c	0.7
+piece	french	collar	0.010	#a3201c	0.7
+piece	french	glove	0.0025	#efe9da	0.8
+cut	french	breeches	DEF-pelvis.*	0	1
+cut	french	breeches	DEF-thigh.*	0	1
+cut	french	breeches	DEF-shin.?	0	0.3
+cut	french	breeches	DEF-spine	0	1
+cut	french	breeches	DEF-spine.001	0	1
+level	french	breeches	-9	-9	0.46
+cut	french	coat	DEF-spine*	0	1
+cut	french	coat	DEF-pelvis.*	0	1
+cut	french	coat	DEF-thigh.*	0	1
+cut	french	coat	DEF-shoulder.*	0	1
+cut	french	coat	DEF-upper_arm.*	0	1
+cut	french	coat	DEF-forearm.?	0	1
+cut	french	coat	DEF-forearm.?.001	0	0.55
+level	french	coat	0.30	-0.34	1.14
+cut	french	sash	DEF-spine*	0	1
+cut	french	sash	DEF-pelvis.*	0	1
+level	french	sash	0.29	0.29	0.42
+cut	french	cuff	DEF-forearm.?.001	0.5	0.93
+cut	french	collar	DEF-spine*	0	1
+cut	french	collar	DEF-shoulder.*	0	1
+level	french	collar	1.10	1.10	1.20
+cut	french	glove	DEF-hand.*	0	1
+cut	french	glove	DEF-palm.*	0	1
+cut	french	glove	DEF-f_*	0	1
+cut	french	glove	DEF-thumb.*	0	1
+cut	french	glove	DEF-forearm.?.001	0.9	1
+piece	soldier	breeches	0.003	#3a2320	0.8
+piece	soldier	arm	0.007	#8f96a0	0.22
+piece	soldier	tasset	0.010	#8f96a0	0.22
+piece	soldier	cuirass	0.012	#9aa1ab	0.2
+piece	soldier	sash	0.015	#a31d22	0.7
+piece	soldier	gauntlet	0.004	#6f757e	0.25
+piece	soldier	gorget	0.013	#9aa1ab	0.2
+cut	soldier	breeches	DEF-pelvis.*	0	1
+cut	soldier	breeches	DEF-thigh.*	0	1
+cut	soldier	breeches	DEF-shin.?	0	0.3
+cut	soldier	breeches	DEF-spine	0	1
+cut	soldier	breeches	DEF-spine.001	0	1
+level	soldier	breeches	-9	-9	0.40
+cut	soldier	arm	DEF-upper_arm.*	0	1
+cut	soldier	arm	DEF-forearm.?	0	1
+cut	soldier	arm	DEF-forearm.?.001	0	0.93
+cut	soldier	tasset	DEF-pelvis.*	0	1
+cut	soldier	tasset	DEF-thigh.*	0	1
+cut	soldier	tasset	DEF-spine*	0	1
+level	soldier	tasset	-0.36	-0.36	0.34
+cut	soldier	cuirass	DEF-spine*	0	1
+cut	soldier	cuirass	DEF-pelvis.*	0	1
+cut	soldier	cuirass	DEF-shoulder.*	0	1
+level	soldier	cuirass	0.28	0.28	1.14
+cut	soldier	sash	DEF-spine*	0	1
+cut	soldier	sash	DEF-pelvis.*	0	1
+level	soldier	sash	0.27	0.27	0.40
+cut	soldier	gorget	DEF-spine*	0	1
+cut	soldier	gorget	DEF-shoulder.*	0	1
+level	soldier	gorget	1.06	1.06	1.17
+cut	soldier	gauntlet	DEF-hand.*	0	1
+cut	soldier	gauntlet	DEF-palm.*	0	1
+cut	soldier	gauntlet	DEF-f_*	0	1
+cut	soldier	gauntlet	DEF-thumb.*	0	1
+cut	soldier	gauntlet	DEF-forearm.?.001	0.85	1
+# band: a piece made of plates - the look; the piece; the axis of him at rest the plates run
+#   along (z up his trunk and legs, x out along his arms); how far apart they lap (metres);
+#   how wide the dark line of a lap is; its colour.
+band	soldier	tasset	z	0.052	0.006	#4f555e
+band	soldier	arm	x	0.062	0.006	#4f555e
+band	soldier	gauntlet	x	0.021	0.003	#3f444c
+band	soldier	cuirass	z	0.118	0.005	#5a6069
+#
+# built: what is made by measure on him and hung on a bone - the look; the kind; its measures.
+#   hat    how long it is point to point (of his head's width at its band); how tall its
+#          flaps are (of his skull's height over the band); how far over his brow its band
+#          sits (of his eye's height); how far its flaps lean in (of their height); how far
+#          its points hang (of the flaps' height); its ease (metres); its colour; its braid's
+#   cloak  how long (of his height to the neck); how far it spreads as it leaves him; the
+#          wind across (+ his left) and behind him; how far its end is lifted (1: level);
+#          its folds across; how deep they are (metres); its colour; its lining's (- none)
+#   ruff   how far out it stands (metres); its pleats; how tall they are; its colour
+built	french	hat	2.05	2.0	0.6	0.52	0.34	0.006	#0e0e12	#d6a93a
+built	french	cloak	0.66	0.16	0.42	0.55	0.30	4	0.075	#b5261e	-
+built	soldier	ruff	0.075	22	0.035	#f2efe6
+# button: the look; rows down his coat; how far each side of his middle (metres); a
+#   button's half width; how far before his skin it lies; the height of the lowest row (as a
+#   `level` is told: over his sash, on the coat); its colour.
+# epaulette: the look; its half widths across, along and up (metres); its colour.
+button	french	5	0.045	0.008	0.011	0.50	#d6a93a
+epaulette	french	0.058	0.046	0.016	#d6a93a
+epaulette	soldier	0.082	0.074	0.048	#9aa1ab
+# boot: the look; the designer's shoe - shoe 14, its high boot (kept by item.py under the
+#   work folder); the leather's thickness (metres); how high on his shin its top comes (1: to
+#   his knee's joint); the room inside its leg for what he wears in it (metres: his breeches
+#   and a little air); its colour; how rough.
+boot	french	item/high-boot/high-14.blend	0.006	1.0	0.006	#0d0d10	0.3
+boot	soldier	item/high-boot/high-14.blend	0.006	1.0	0.006	#0d0d10	0.3
+#
+# His beard (script/character/pal_beard.py). The client, 3 December: "his beard must be
+# shaped and thick enough and perhaps use different beards". A beard is hair now: cut from
+# the skin of his face and stood off it, thin at its edge and thick at his chin.
+# style: a beard's name; how far past his mouth's corners its moustache reaches (of his
+#   mouth's half width; 0: no moustache); how far round toward his ear it grows (0 the
+#   middle of his face, 1 his ear); how its upper edge runs over his cheek (1 straight from
+#   beside the moustache to the ear; more: low and climbing late - a boxed beard; less: high
+#   on the cheek); how far up his ear it goes; how far under his chin (metres); how thick at
+#   its edge and at his chin (metres; neither: stubble, painted); how many of its faces are
+#   dots where it is stubble.
+# wears: the beard he wears. hair: its colour.
+# strand: his beard's strands - how far apart (metres); how far a strand's hollow goes into
+#   the beard's thickness (of 1); how much lighter every other face of it is (of 1).
+# eyelid: his lids - how far over straight ahead the upper one opens and how far under it
+#   the lower (degrees round the ball); how far off the ball they stand (of its radius).
+style	stubble	2.10	0.80	1.0	0.55	0.002	0	0	0.62
+style	full	2.10	0.88	0.8	0.80	0.012	0.004	0.013	0
+style	boxed	2.10	0.86	2.6	0.40	0.006	0.004	0.010	0
+style	goatee	1.90	0.36	1.0	0	0.006	0.004	0.012	0
+style	long	2.10	0.88	0.8	0.80	0.020	0.006	0.034	0
+style	curtain	0	0.88	1.6	0.80	0.010	0.005	0.014	0
+style	moustache	2.70	0	1.0	0	0	0.005	0.005	0
+# (The client, later the same day: "I don't like the thick beard you've given me ... forget
+# about the beard". He wears his stubble again; the styles stay for the cast.)
+wears	stubble
+hair	#17100c
+# (Larger waves and a solid body, the client, 4 December: "increase the waves to the hair, and
+#  the beard must have the same hair effect - not tiny hair with too much gaps".)
+strand	0.009	0.40	0.12
+eyelid	8	17	0.03
+#
+# His ears (script/character/pal_ear.py). The client, 3 December: "give Bata Bing the same
+# ears as phigal" - the two are a pair. ear-of: her body as item.py keeps it, under the work
+# folder; the object there. ear-head: how far down from a crown (metres) a head is looked
+# through for its ears (not its shoulders). ear-root: how far inside the skull's side an
+# ear's root is taken with it; how far round the ear its box is grown (metres).
+ear-of	item/body/body-01.blend	Full-body .001
+ear-head	0.26
+ear-root	0.004	0.006
+#
+# ---- The cast's wardrobe (the client, 3 December: "we need as many characters as the
+# phigals ... and apparel like we did for phigal ... find cooler stances with the princes
+# too"). Three more looks are made from nothing, as the two above are; every other look is
+# one of the five in other colours:
+# like: a look; the look it is made as. tint: the look; a piece (or a built thing's kind);
+#   its colour there. drop: the look; what of the other look it goes without (pieces, built
+#   kinds, `button`, `epaulette`, `boot`). A row of its own for a piece (a `level`, a `cut`)
+#   stands in place of the other look's rows for that piece.
+#
+# greatcoat: a long coat to the shin, buttoned, belted, over trousers and low shoes (shoe
+#   14's heel, its low one).
+piece	greatcoat	trousers	0.003	#2b2b30	0.8
+piece	greatcoat	coat	0.009	#1b2233	0.75
+piece	greatcoat	collar	0.012	#1b2233	0.75
+piece	greatcoat	belt	0.012	#101014	0.5
+cut	greatcoat	trousers	DEF-pelvis.*	0	1
+cut	greatcoat	trousers	DEF-thigh.*	0	1
+cut	greatcoat	trousers	DEF-shin.?	0	1
+cut	greatcoat	trousers	DEF-shin.?.001	0	0.8
+cut	greatcoat	trousers	DEF-spine	0	1
+cut	greatcoat	trousers	DEF-spine.001	0	1
+level	greatcoat	trousers	-9	-9	0.46
+cut	greatcoat	coat	DEF-spine*	0	1
+cut	greatcoat	coat	DEF-pelvis.*	0	1
+cut	greatcoat	coat	DEF-thigh.*	0	1
+cut	greatcoat	coat	DEF-shoulder.*	0	1
+cut	greatcoat	coat	DEF-upper_arm.*	0	1
+cut	greatcoat	coat	DEF-forearm.?	0	1
+cut	greatcoat	coat	DEF-forearm.?.001	0	0.75
+level	greatcoat	coat	0.10	-0.58	1.16
+cut	greatcoat	collar	DEF-spine*	0	1
+cut	greatcoat	collar	DEF-shoulder.*	0	1
+level	greatcoat	collar	1.10	1.10	1.22
+cut	greatcoat	belt	DEF-spine*	0	1
+cut	greatcoat	belt	DEF-pelvis.*	0	1
+level	greatcoat	belt	0.30	0.30	0.38
+button	greatcoat	4	0.05	0.009	0.013	0.48	#c9a23a
+# (No look has a skirt: the client, 3 December - "he doesn't wear skirts". A coat is cut
+#  away before him and has tails behind, as the French rider's has.)
+# skirt: a coat's skirt, one piece round both legs - the look; where it begins and where its
+#   hem is (heights as a `level`'s); how far it widens to its hem (of its width at the top);
+#   how far off him it stands at the top (metres).
+boot	greatcoat	item/heel/heel-14.blend	0.005	0.30	0.004	#0d0d10	0.3
+#
+# suit: a striped suit - a jacket to the hip, its sleeves, long trousers, a white collar and
+#   cuffs, low shoes. Its stripes are plates' laps drawn thin and light (a `band`): across
+#   him on the jacket and trousers, up him on the sleeves, so they run down his body and
+#   along his arms.
+piece	suit	trousers	0.004	#2456c8	0.7
+piece	suit	jacket	0.008	#2456c8	0.7
+piece	suit	sleeve	0.008	#2456c8	0.7
+piece	suit	shirt	0.011	#f4f4f6	0.8
+piece	suit	shirt-cuff	0.006	#f4f4f6	0.8
+cut	suit	trousers	DEF-pelvis.*	0	1
+cut	suit	trousers	DEF-thigh.*	0	1
+cut	suit	trousers	DEF-shin.?	0	1
+cut	suit	trousers	DEF-shin.?.001	0	0.8
+cut	suit	trousers	DEF-spine	0	1
+cut	suit	trousers	DEF-spine.001	0	1
+level	suit	trousers	-9	-9	0.46
+cut	suit	jacket	DEF-spine*	0	1
+cut	suit	jacket	DEF-pelvis.*	0	1
+cut	suit	jacket	DEF-thigh.*	0	1
+cut	suit	jacket	DEF-shoulder.*	0	1
+level	suit	jacket	0.03	-0.10	1.14
+cut	suit	sleeve	DEF-upper_arm.*	0	1
+cut	suit	sleeve	DEF-forearm.?	0	1
+cut	suit	sleeve	DEF-forearm.?.001	0	0.8
+cut	suit	shirt	DEF-spine*	0	1
+cut	suit	shirt	DEF-shoulder.*	0	1
+level	suit	shirt	1.10	1.10	1.20
+cut	suit	shirt-cuff	DEF-forearm.?.001	0.72	0.92
+band	suit	trousers	x	0.016	0.004	#9db8ff
+band	suit	jacket	x	0.016	0.004	#9db8ff
+band	suit	sleeve	z	0.016	0.004	#9db8ff
+button	suit	3	0.004	0.009	0.011	0.06	#e9e9ee
+boot	suit	item/heel/heel-14.blend	0.005	0.30	0.004	#0d0d10	0.3
+#
+# deck: a man of a ship's deck - bare to the waist, loose trousers to the shin, a red sash,
+#   bound wrists, sea boots (shoe 14's high boot).
+piece	deck	trousers	0.004	#cdbf9a	0.85
+piece	deck	sash	0.012	#a31d22	0.7
+piece	deck	wrist	0.006	#5a4632	0.8
+cut	deck	trousers	DEF-pelvis.*	0	1
+cut	deck	trousers	DEF-thigh.*	0	1
+cut	deck	trousers	DEF-shin.?	0	0.9
+cut	deck	trousers	DEF-spine	0	1
+cut	deck	trousers	DEF-spine.001	0	1
+level	deck	trousers	-9	-9	0.40
+cut	deck	sash	DEF-spine*	0	1
+cut	deck	sash	DEF-pelvis.*	0	1
+level	deck	sash	0.30	0.30	0.44
+cut	deck	wrist	DEF-forearm.?.001	0.55	0.95
+boot	deck	item/high-boot/high-14.blend	0.006	1.0	0.006	#2a1c12	0.5
+#
+# The looks made as another, in their own colours.
+like	regent	french
+tint	regent	coat	#f2efe6
+tint	regent	cuff	#18234a
+tint	regent	collar	#18234a
+tint	regent	sash	#b5261e
+drop	regent	cloak
+like	king	french
+tint	king	coat	#7fb6e8
+tint	king	breeches	#f6f3ea
+tint	king	cloak	#f2efe6
+drop	king	hat
+like	footman	french
+tint	footman	coat	#a3201c
+tint	footman	cuff	#d6a93a
+tint	footman	collar	#d6a93a
+tint	footman	sash	#f2efe6
+drop	footman	hat	cloak	epaulette
+like	equerry	french
+tint	equerry	coat	#1d4a3a
+tint	equerry	cuff	#d6a93a
+tint	equerry	collar	#d6a93a
+drop	equerry	cloak
+like	colonel-rider	french
+tint	colonel-rider	coat	#7a1420
+tint	colonel-rider	breeches	#18234a
+tint	colonel-rider	cuff	#18234a
+tint	colonel-rider	collar	#18234a
+tint	colonel-rider	cloak	#18234a
+like	gravitas	soldier
+tint	gravitas	cuirass	#2a2c33
+tint	gravitas	arm	#2a2c33
+tint	gravitas	tasset	#2a2c33
+tint	gravitas	gorget	#2a2c33
+tint	gravitas	gauntlet	#17181c
+tint	gravitas	sash	#5b2a86
+like	knight	soldier
+tint	knight	cuirass	#c9a23a
+tint	knight	arm	#c9a23a
+tint	knight	tasset	#c9a23a
+tint	knight	gorget	#c9a23a
+tint	knight	sash	#18234a
+like	captain	greatcoat
+like	mate	greatcoat
+tint	mate	coat	#23364f
+tint	mate	collar	#23364f
+like	carpenter	greatcoat
+tint	carpenter	coat	#6b4a2a
+tint	carpenter	collar	#6b4a2a
+drop	carpenter	button
+like	cook	greatcoat
+tint	cook	coat	#efe9da
+tint	cook	collar	#efe9da
+tint	cook	belt	#efe9da
+drop	cook	button
+like	traveller	greatcoat
+tint	traveller	coat	#6a2a8c
+tint	traveller	collar	#6a2a8c
+tint	traveller	belt	#d6a93a
+drop	traveller	button
+like	valet	greatcoat
+tint	valet	coat	#0e0e12
+tint	valet	collar	#f4f4f6
+tint	valet	trousers	#5c5f66
+like	ambassador	greatcoat
+tint	ambassador	coat	#3a3d45
+tint	ambassador	collar	#f4f4f6
+tint	ambassador	trousers	#8a8d94
+like	regalia	suit
+like	mod	suit
+tint	mod	trousers	#e3742a
+tint	mod	jacket	#e3742a
+tint	mod	sleeve	#e3742a
+like	clerk	suit
+tint	clerk	trousers	#6f757e
+tint	clerk	jacket	#6f757e
+tint	clerk	sleeve	#6f757e
+like	pilot	suit
+tint	pilot	trousers	#1d6f68
+tint	pilot	jacket	#1d6f68
+tint	pilot	sleeve	#1d6f68
+like	poet	suit
+tint	poet	trousers	#c2187a
+tint	poet	jacket	#c2187a
+tint	poet	sleeve	#c2187a
+like	harpooner	deck
+like	lookout	deck
+tint	lookout	trousers	#2f4f6f
+tint	lookout	sash	#e3ae22
+like	cabin	deck
+tint	cabin	trousers	#8a8d94
+tint	cabin	sash	#18234a
+#
+# More stances (as `pose` and `aim` above), the princes' among them.
+#   coat    his right hand tucked into his coat, his left behind him
+#   akimbo  hands on his hips
+#   salute  his right hand at his brow
+#   behind  hands clasped behind his back
+#   point   his right arm out before him, pointing; his left hand on his hip
+#   dance   knees bent, one leg out, fists up - after the client's picture of the dancer
+pose	coat	Right hand in his coat
+aim	coat	DEF-upper_arm.R	-0.15	-0.25	-0.95
+aim	coat	DEF-forearm.R	0.75	-0.45	0.48
+aim	coat	DEF-upper_arm.L	0.20	0.15	-0.97
+aim	coat	DEF-forearm.L	0.05	0.25	-0.97
+pose	akimbo	Hands on his hips
+aim	akimbo	DEF-upper_arm.L	0.62	0.25	-0.74
+aim	akimbo	DEF-forearm.L	-0.72	-0.30	-0.62
+aim	akimbo	DEF-upper_arm.R	-0.62	0.25	-0.74
+aim	akimbo	DEF-forearm.R	0.72	-0.30	-0.62
+pose	salute	Right hand at his brow
+aim	salute	DEF-upper_arm.R	-0.85	-0.25	-0.05
+aim	salute	DEF-forearm.R	0.55	-0.25	0.80
+aim	salute	DEF-upper_arm.L	0.20	0.02	-0.98
+aim	salute	DEF-forearm.L	0.12	-0.10	-0.99
+pose	behind	Hands behind his back
+aim	behind	DEF-upper_arm.L	0.15	0.30	-0.94
+aim	behind	DEF-forearm.L	-0.45	0.45	-0.77
+aim	behind	DEF-upper_arm.R	-0.15	0.30	-0.94
+aim	behind	DEF-forearm.R	0.45	0.45	-0.77
+pose	point	Pointing ahead
+aim	point	DEF-upper_arm.R	-0.45	-0.75	0.48
+aim	point	DEF-forearm.R	-0.35	-0.85	0.40
+aim	point	DEF-upper_arm.L	0.62	0.25	-0.74
+aim	point	DEF-forearm.L	-0.72	-0.30	-0.62
+pose	dance	Dancing
+aim	dance	DEF-thigh.L	0.30	-0.35	-0.89
+aim	dance	DEF-shin.L	0.05	0.35	-0.93
+aim	dance	DEF-thigh.R	-0.42	-0.10	-0.90
+aim	dance	DEF-shin.R	-0.05	0.25	-0.97
+aim	dance	DEF-upper_arm.L	0.55	-0.35	-0.76
+aim	dance	DEF-forearm.L	0.10	-0.85	0.50
+aim	dance	DEF-upper_arm.R	-0.50	0.10	-0.86
+aim	dance	DEF-forearm.R	-0.30	-0.80	0.50
+#
+# ---- The client, 3 December (later): "he's not always having a bald head ... neatly cut hair
+# ... he doesn't wear skirts, he doesn't wear dresses. He wears a lot of beautiful stuff. So
+# think of like Louis Vuitton, but in the 1780s in France ... all of them need to have
+# different heads depending on ranking. They need to have badges. They need to have horses
+# ... bring the hair of [the dancer in the blue striped suit] to [Bata Bing] ... we're mixing
+# and matching. No one has a fixed form in this world."
+#
+# His hair (script/character/pal_hair.py).
+# hairdo: a cut's name; how far up from his brow to his crown its hairline lies before him;
+#   how far under his ears it goes at his nape (metres); how thick at its edge and on top
+#   (metres; neither: bald); how much higher it stands before him (a quiff, metres); how far
+#   it leans to one side of a parting (of 1).
+#   bald   none          crop   neatly cut, short all over
+#   side   parted and swept to one side, full before him: the cut of the dancer in the
+#          client's picture, as a cut - no one's head is copied
+#   full   longer, brushed back
+# hair-of: the cut he wears when none is chosen.
+hairdo	bald	0	0	0	0	0	0
+hairdo	crop	0.42	0.012	0.003	0.008	0	0
+hairdo	side	0.36	0.016	0.004	0.016	0.016	0.45
+hairdo	full	0.36	0.024	0.005	0.022	0.008	0.15
+hair-of	side
+#
+# habit: French court dress of the 1780s, as a luxury house would cut it now - no skirts, no
+#   dresses: a velvet coat cut away before him with long tails behind, turned-back cuffs and
+#   a standing collar; a brocade waistcoat showing down his front; silk breeches to the knee;
+#   white stockings; lace at his wrists and throat; a ribbon of rank round his waist; gold
+#   buttons down the coat's edges; low buckled shoes (shoe 14's low heel); a badge of his rank
+#   on his chest. The house's own colours and marks only: no other house's pattern is drawn.
+# panel: a piece that is only the front of him - the look; the piece; how far each side of
+#   his middle it reaches (metres). Thicker than the coat, it shows through the coat's front
+#   as a waistcoat does through an open coat.
+# badge: the look; how many stars (his rank); a star's half width (metres); how far apart;
+#   how high on his chest (as a `level` is told); how far to his left of his middle the
+#   bar's middle lies; how far before his skin; the stars' colour. The badge is a dark bar
+#   with the stars in a row on it, so it reads as a decoration, not more buttons.
+piece	habit	breeches	0.003	#efe6cf	0.55
+piece	habit	stocking	0.002	#f6f3ea	0.7
+piece	habit	coat	0.007	#1f3a5f	0.8
+piece	habit	waistcoat	0.010	#d9b44a	0.45
+piece	habit	turnback	0.012	#d9b44a	0.45
+piece	habit	collar	0.011	#1f3a5f	0.8
+piece	habit	lace	0.008	#f6f3ea	0.9
+piece	habit	ribbon	0.013	#7a1420	0.5
+cut	habit	breeches	DEF-pelvis.*	0	1
+cut	habit	breeches	DEF-thigh.*	0	1
+cut	habit	breeches	DEF-shin.?	0	0.22
+cut	habit	breeches	DEF-spine	0	1
+cut	habit	breeches	DEF-spine.001	0	1
+level	habit	breeches	-9	-9	0.46
+cut	habit	stocking	DEF-shin.?	0.15	1
+cut	habit	stocking	DEF-shin.?.001	0	1
+cut	habit	coat	DEF-spine*	0	1
+cut	habit	coat	DEF-pelvis.*	0	1
+cut	habit	coat	DEF-thigh.*	0	1
+cut	habit	coat	DEF-shoulder.*	0	1
+cut	habit	coat	DEF-upper_arm.*	0	1
+cut	habit	coat	DEF-forearm.?	0	1
+cut	habit	coat	DEF-forearm.?.001	0	0.6
+level	habit	coat	0.12	-0.70	1.14
+cut	habit	waistcoat	DEF-spine*	0	1
+cut	habit	waistcoat	DEF-pelvis.*	0	1
+level	habit	waistcoat	0.14	0.14	1.06
+panel	habit	waistcoat	0.085
+cut	habit	turnback	DEF-forearm.?.001	0.18	0.6
+cut	habit	collar	DEF-spine*	0	1
+cut	habit	collar	DEF-shoulder.*	0	1
+level	habit	collar	1.10	1.10	1.19
+cut	habit	lace	DEF-forearm.?.001	0.6	0.92
+cut	habit	ribbon	DEF-spine*	0	1
+cut	habit	ribbon	DEF-pelvis.*	0	1
+level	habit	ribbon	0.30	0.30	0.37
+panel	habit	ribbon	0.085
+built	habit	ruff	0.03	14	0.022	#f6f3ea
+button	habit	7	0.098	0.006	0.010	0.16	#d9b44a
+badge	habit	3	0.013	0.032	0.80	0.125	0.011	#f0d27a
+boot	habit	item/heel/heel-14.blend	0.005	0.30	0.004	#0d0d10	0.3
+look	habit	The 1780s habit	coat	dance
+#
+# The ranks of Acro Wars (phipal.tsv): each a colourway of the habit, with its own stars.
+# A marshal has the two-cornered hat, a cloak and epaulettes; a general, epaulettes; a
+# private (the glass-faced troop) no star.
+like	marshal	habit
+built	marshal	hat	2.05	2.0	0.6	0.52	0.34	0.022	#0e0e12	#d6a93a
+built	marshal	cloak	1.0	0.45	0.45	0.65	1.25	3	0.18	#c4321e	-
+# (The marshal's cloak lifts at its end on the wind, wide and rippling, as the painting's billows -
+#   it streamed back flat as a flag, 6 Dec.)
+epaulette	marshal	0.058	0.046	0.016	#d6a93a
+badge	marshal	4	0.013	0.032	0.80	0.125	0.011	#f0d27a
+# The marshal as the trailer's reference painting dresses him (the client, 6 Dec: "add gloves,
+#   shoes, uniform ... you've left out a lot of details"): white gauntlet gloves up the forearm,
+#   a gold sash at the waist, a white waistcoat, buff breeches, the collar gold with embroidery.
+piece	marshal	glove	0.0028	#f4f0e6	0.75
+cut	marshal	glove	DEF-hand.*	0	1
+cut	marshal	glove	DEF-palm.*	0	1
+cut	marshal	glove	DEF-f_*	0	1
+cut	marshal	glove	DEF-thumb.*	0	1
+cut	marshal	glove	DEF-forearm.?.001	0.45	1
+piece	marshal	sash	0.012	#d6a93a	0.35
+cut	marshal	sash	DEF-spine*	0	1
+cut	marshal	sash	DEF-pelvis.*	0	1
+level	marshal	sash	0.29	0.29	0.42
+tint	marshal	waistcoat	#f4f0e6
+tint	marshal	breeches	#dcbc7c
+tint	marshal	collar	#c9a24a
+like	marshal-black	marshal
+tint	marshal-black	coat	#17181c
+tint	marshal-black	collar	#17181c
+tint	marshal-black	waistcoat	#5b2a86
+tint	marshal-black	ribbon	#5b2a86
+tint	marshal-black	cloak	#2a2c33
+like	general	habit
+tint	general	coat	#7a1420
+tint	general	collar	#7a1420
+tint	general	ribbon	#1f3a5f
+epaulette	general	0.058	0.046	0.016	#d6a93a
+like	colonel	habit
+tint	colonel	coat	#1d4a3a
+tint	colonel	collar	#1d4a3a
+like	captain	habit
+tint	captain	coat	#5b2a86
+tint	captain	collar	#5b2a86
+badge	captain	2	0.013	0.032	0.80	0.125	0.011	#f0d27a
+like	lieutenant	habit
+tint	lieutenant	coat	#c2187a
+tint	lieutenant	collar	#c2187a
+tint	lieutenant	waistcoat	#f6f3ea
+badge	lieutenant	2	0.013	0.032	0.80	0.125	0.011	#f0d27a
+like	sergeant	habit
+tint	sergeant	coat	#c9601c
+tint	sergeant	collar	#c9601c
+tint	sergeant	waistcoat	#efe6cf
+badge	sergeant	1	0.013	0.032	0.80	0.125	0.011	#f0d27a
+like	corporal	habit
+tint	corporal	coat	#1d6f68
+tint	corporal	collar	#1d6f68
+tint	corporal	waistcoat	#efe6cf
+badge	corporal	1	0.013	0.032	0.80	0.125	0.011	#f0d27a
+like	private	habit
+tint	private	coat	#e3ae22
+tint	private	collar	#e3ae22
+tint	private	waistcoat	#1f3a5f
+tint	private	turnback	#1f3a5f
+drop	private	badge
+#
+# More stances for the army (the client: cooler stances, 3 December).
+#   march   on the march: left leg forward, right arm swinging
+#   charge  leaning into a lunge, right arm thrust ahead
+#   hail    both arms raised
+pose	march	Marching
+aim	march	DEF-thigh.L	0.06	-0.52	-0.85
+aim	march	DEF-shin.L	0.04	0.18	-0.98
+aim	march	DEF-thigh.R	-0.06	0.34	-0.94
+aim	march	DEF-shin.R	-0.04	0.06	-1.0
+aim	march	DEF-upper_arm.R	-0.18	-0.55	-0.82
+aim	march	DEF-forearm.R	-0.10	-0.75	-0.30
+aim	march	DEF-upper_arm.L	0.20	0.42	-0.89
+aim	march	DEF-forearm.L	0.12	0.30	-0.94
+pose	charge	Charging
+aim	charge	DEF-spine.002	0	-0.26	0.97
+aim	charge	DEF-thigh.L	0.14	-0.72	-0.68
+aim	charge	DEF-shin.L	0.05	0.28	-0.96
+aim	charge	DEF-thigh.R	-0.14	0.40	-0.90
+aim	charge	DEF-shin.R	-0.05	-0.18	-0.98
+aim	charge	DEF-upper_arm.R	-0.24	-0.88	0.40
+aim	charge	DEF-forearm.R	-0.15	-0.92	0.36
+aim	charge	DEF-upper_arm.L	0.30	0.46	-0.84
+aim	charge	DEF-forearm.L	0.20	0.52	-0.83
+pose	hail	Both arms raised
+aim	hail	DEF-upper_arm.L	0.56	-0.14	0.82
+aim	hail	DEF-forearm.L	0.38	-0.20	0.90
+aim	hail	DEF-upper_arm.R	-0.56	-0.14	0.82
+aim	hail	DEF-forearm.R	-0.38	-0.20	0.90
+#
+# A second colourway within each rank (two of its four men wear it): the same coat, its
+# waistcoat and ribbon turned about, so no two men of a rank match.
+like	marshal-b	marshal
+tint	marshal-b	waistcoat	#f2efe6
+tint	marshal-b	ribbon	#1f3a5f
+like	general-b	general
+tint	general-b	waistcoat	#1f3a5f
+tint	general-b	ribbon	#d9b44a
+like	colonel-b	colonel
+tint	colonel-b	waistcoat	#efe6cf
+tint	colonel-b	ribbon	#d6a93a
+like	captain-b	captain
+tint	captain-b	waistcoat	#f6f3ea
+tint	captain-b	ribbon	#1d4a3a
+like	lieutenant-b	lieutenant
+tint	lieutenant-b	waistcoat	#d9b44a
+tint	lieutenant-b	ribbon	#18234a
+like	sergeant-b	sergeant
+tint	sergeant-b	waistcoat	#18234a
+tint	sergeant-b	ribbon	#efe6cf
+like	corporal-b	corporal
+tint	corporal-b	waistcoat	#d9b44a
+tint	corporal-b	ribbon	#0e0e12
+#
+# ---- Haug (the client, 3 December, with three stills of a man in a dark jacket and an
+# open white shirt, dark tousled hair, chin on his fist, and laughing with his arm round a
+# fair-haired woman in a crystal-studded top): "add this guy and make 16 beards that are not
+# so big but like Mr Bold, around the mouth, in those shapes for Phiegg font shapes, called
+# Haug Fella ... Haug and one of the ladies". Only the look is taken from the stills - a
+# cut, a jacket, the poses - never a likeness: his face is one of the designer's heads.
+# ("Mr Bold" was not found in the workspace by that name.)
+#
+# fella: a beard cut in a letter of the Phiegg font (Phi-Pill Open, phi.tsv's `pill`) - its
+#   name; the font; the letter; how far the letter is turned (degrees: 180 stands it on its
+#   head); how much wider than the letter it is drawn; how thick it stands (metres). The
+#   letter is laid on the front of his face, its top at his nose's base and its foot under
+#   his chin, so it frames his mouth; its hole, where it has one, is where his mouth shows.
+#   The sixteen together are the Haug Fella beards. The letters' outlines are written to
+#   pal-glyph.tsv by `python pal_glyph.py`.
+# fella-box: how far over his nose's base the letter's top lies, and how far under his
+#   chin its foot (metres).
+fella	ring	pill	O	0	1.00	0.004
+fella	round	pill	o	0	0.85	0.004
+fella	oval	pill	0	0	1.10	0.004
+fella	tailed	pill	Q	0	1.00	0.004
+fella	cup	pill	U	0	1.10	0.004
+fella	bowl	pill	u	0	0.90	0.004
+fella	horseshoe	pill	U	180	1.15	0.004
+fella	arch	pill	n	0	1.10	0.004
+fella	chevron	pill	V	0	1.00	0.004
+fella	wedge	pill	v	0	0.85	0.004
+fella	fork	pill	Y	0	1.10	0.004
+fella	branch	pill	y	0	1.00	0.004
+fella	anchor	pill	T	0	1.20	0.004
+fella	dot	pill	I	0	1.00	0.004
+fella	cross	pill	X	0	0.95	0.004
+fella	crown	pill	W	0	0.80	0.004
+fella-box	0.002	0.006
+# fella-bold: how far out from the letter's outline its beard grows (metres): the font's light
+#   strokes alone came out as a wire round his mouth (Haug, 4 Dec).
+fella-bold	0.005
+# fella-fit: a letter with a hole (the O of the ring) is fitted to his mouth - how wide a gap its
+#   hole leaves round his lips, and how far under his nose's base its top stays (metres). (The
+#   client, 4 Dec: "like the O of the phi fonts ... stretch it to cover the mouth with a little
+#   gap ... below the nose and the lower lip".)
+fella-fit	0.006	0.003
+#
+# hairdo (as above): `tousle` - dark, longer, pushed back and falling forward a little, from
+# the stills.
+hairdo	tousle	0.30	0.030	0.006	0.026	0.012	0.30
+#
+# evening: Haug's look from the stills - a dark single-breasted jacket over an open white
+# shirt, dark trousers, low shoes. Made as the suit, its stripes the cloth's own colour.
+like	evening	suit
+tint	evening	trousers	#1b1d2a
+tint	evening	jacket	#1b1d2a
+tint	evening	sleeve	#1b1d2a
+band	evening	trousers	x	0.016	0.004	#1b1d2a
+band	evening	jacket	x	0.016	0.004	#1b1d2a
+band	evening	sleeve	z	0.016	0.004	#1b1d2a
+# (4 Dec, "fix all the looks": the jacket was closed to the neck and jacket and trousers read
+#  as one dark onesie, the shirt a sliver. Until then his shirt was only a front panel:
+#  level	evening	shirt	0.78	0.78	1.20
+#  panel	evening	shirt	0.058
+#  Now the jacket is open in a V to its button, with satin lapels, its edge bound; the shirt's
+#  front fills the V and its collar stands round his neck, as the suit's does; the jacket a
+#  shade lighter than the trousers.)
+# vee: a piece's V before him - the look; the piece; the V's half width at its top (metres);
+#   its top and its foot (shares from the fork of his legs to his arms); its reach: 0 the
+#   piece is open there, below 0 it is only there, above 0 it is a band so far outside the
+#   V's edges (a lapel).
+vee	evening	jacket	0.075	0.97	0.50	0
+piece	evening	lapel	0.012	#0e0f16	0.15
+cut	evening	lapel	DEF-spine*	0	1
+cut	evening	lapel	DEF-shoulder.*	0	1
+# (its inner edge 4 mm inside the jacket's V, covering the jacket's own edge: on the same line
+#  the two edges sawtoothed, 4 Dec)
+vee	evening	lapel	0.071	0.97	0.50	0.024	0.074	0.035
+piece	evening	shirt-front	0.005	#f4f4f6	0.8
+cut	evening	shirt-front	DEF-spine*	0	1
+cut	evening	shirt-front	DEF-shoulder.*	0	1
+vee	evening	shirt-front	0.085	1.05	0.46	-1
+# (its top: where his collar band begins - without one the V ran on up over his face, 4 Dec)
+level	evening	shirt-front	-9	-9	1.10
+# ---- The approved spec (fashion-spec.tsv `evening`, 4 Dec): a slim single-breasted dinner jacket in
+# midnight wool, one satin button at his natural waist, peak lapels faced in satin widening from 2 cm
+# at the button to 7 cm at the top and rising 3.5 cm to their points, a real upper collar of the
+# wool round his neck, jetted hip pockets, a satin stripe down each trouser leg; the open white
+# shirt with only a narrow standing collar at his neck; patent shoes.
+# (vee, as above, two cells more: the reach at the top, and how far its outer corner rises - a
+#  peak lapel. stripe: a piece that is a band so wide (half, metres) down the outer side of each
+#  leg.)
+piece	evening	jacket-collar	0.010	#1b1d2a	0.8
+cut	evening	jacket-collar	DEF-spine*	0	1
+cut	evening	jacket-collar	DEF-shoulder.*	0	1
+level	evening	jacket-collar	0.97	0.97	1.14
+vee	evening	jacket-collar	0.075	0.97	0.50	0
+# (a narrow standing collar: the neck's first bone, to a little past halfway - up his whole neck it
+#  read as a polo neck, 4 Dec)
+cut	evening	shirt	DEF-spine.004	0	0.6
+level	evening	shirt	1.10	1.10	9
+piece	evening	jet	0.010	#0e0f16	0.4
+cut	evening	jet	DEF-spine*	0	1
+cut	evening	jet	DEF-pelvis.*	0	1
+level	evening	jet	0.24	0.24	0.262
+panel	evening	jet	0.075	0.165
+piece	evening	stripe	0.006	#0e0f16	0.15
+cut	evening	stripe	DEF-thigh.*	0	1
+cut	evening	stripe	DEF-shin.?	0	1
+cut	evening	stripe	DEF-shin.?.001	0	0.8
+stripe	evening	stripe	0.010
+button	evening	1	0	0.010	0.014	0.50	#0e0f16
+boot	evening	item/heel/heel-14.blend	0.005	0.30	0.004	#0a0a0c	0.08
+# (its edge was bound in grey till 4 Dec: the spec asks a clean wool edge)
+#
+# embrace-hand: his arm round her, by measure (pal_prince.embraced): the bone of hers his hand
+#   lies behind; how far behind it and how far over it (metres); how far off her skin it
+#   stays; and which way his elbow bends - behind her, and down (shares). (4 Dec: in the
+#   stance's own angles his hand went through her; on her shoulder, his fingers through her
+#   neck - round the back of her waist they lie along her back.)
+embrace-hand	DEF-spine.002	0.12	0.0	0.04	1.0	0.8
+# prince-shot: the pair's pictures from five ways, in place of partner.tsv's own front one (the
+#   client, 4 Dec: "this pose needs a total of 5 perspectives"), in partner.tsv's shot form: a
+#   name; where it is taken from; the middle of what it shows (x y z); how wide (metres); the
+#   lens. prince-keep: partner.tsv's shots kept besides (its close half picture).
+prince-shot	pair	0.04	-1	0.04	0	0	0.95	2.3	60
+prince-shot	quarter-left	-0.75	-0.66	0.05	0	0	0.95	2.3	60
+prince-shot	quarter-right	0.75	-0.66	0.05	0	0	0.95	2.3	60
+prince-shot	side	-1	0.02	0.05	0	0	0.95	2.3	60
+prince-shot	back	-0.04	1	0.05	0	0	0.95	2.3	60
+prince-keep	half
+# His stances from the stills.
+#   embrace  his right arm round the shoulders of someone at his right, his left hand on her
+#            waist before him, his head back, laughing
+#   chin     leaning on his right forearm, his chin on his fist
+pose	embrace	Arm round her
+aim	embrace	DEF-upper_arm.R	-0.80	0.12	0.38
+aim	embrace	DEF-forearm.R	-0.45	-0.85	-0.25
+aim	embrace	DEF-upper_arm.L	-0.10	-0.55	-0.83
+aim	embrace	DEF-forearm.L	-0.80	-0.55	0.10
+aim	embrace	DEF-spine.006	0.05	0.25	0.97
+pose	chin	Chin on his fist
+aim	chin	DEF-upper_arm.R	-0.15	-0.75	-0.30
+aim	chin	DEF-forearm.R	0.12	-0.10	0.98
+aim	chin	DEF-upper_arm.L	0.20	-0.60	-0.77
+aim	chin	DEF-forearm.L	-0.70	-0.30	0.20
+aim	chin	DEF-spine.002	0	-0.20	0.98
+#
+# ---- The client, 4 December: "replace all the big beards ... [with] Brazilian soccer
+# players' haircuts, and also use those two birds meeting half as the moustache - we need 16
+# types of moustache, 16 types of [chin beard] like two p's mirrored together, and from the
+# font we can determine the overall shapes of these; and now allow this guy to have long
+# hair too, he can have any, and increase the waves". The cuts are kinds a footballer
+# might wear, as kinds - no one's head is copied.
+#
+# pair: a beard made of a shape and its mirror meeting in his middle - its name; its kind
+#   (moustache: over his lip; chin: under it); the shape (a mark or a letter of
+#   phi-outline.tsv - `bird` is the Phiegg bird, `egg` its egg - or of pal-glyph.tsv); which
+#   way each half faces (in: the shape's right toward his middle; out); the gap between the
+#   halves (metres); how tall a half is (metres); how far each half is tilted, its outer end
+#   up (degrees); how far up it is lifted (metres); how thick it stands (metres).
+pair	birds	moustache	bird	in	0.002	0.012	0	0	0.004
+pair	birds-up	moustache	bird	in	0.002	0.012	18	0	0.004
+pair	birds-down	moustache	bird	in	0.002	0.012	-14	-0.001	0.004
+pair	birds-back	moustache	bird	out	0.002	0.012	0	0	0.004
+pair	birds-fine	moustache	bird	in	0.002	0.008	6	0	0.003
+pair	birds-full	moustache	bird	in	0.001	0.016	0	0	0.005
+pair	birds-high	moustache	bird	in	0.002	0.011	8	0.003	0.004
+pair	birds-apart	moustache	bird	in	0.010	0.010	4	0	0.004
+pair	eggs	moustache	egg	in	0.002	0.010	0	0	0.004
+pair	pill-e	moustache	pill-e	in	0.002	0.012	0	0	0.004
+pair	soft-e	moustache	soft-e	in	0.002	0.012	10	0	0.004
+pair	bold-o	moustache	bold-o	in	0.000	0.010	0	0	0.004
+pair	phifing-y	moustache	phifing-y	in	0.002	0.013	-10	0	0.004
+pair	hard-g	moustache	hard-g	in	0.002	0.012	12	0	0.004
+pair	phiber-h	moustache	phiber-h	out	0.002	0.011	0	0	0.004
+pair	pill-p	moustache	pill-p	in	0.002	0.012	-8	0	0.004
+pair	pill-pq	chin	pill-p	in	0.000	0.032	0	0	0.005
+pair	pill-qp	chin	pill-p	out	0.002	0.032	0	0	0.005
+pair	bold-pq	chin	bold-p	in	0.000	0.030	0	0	0.005
+pair	bold-qp	chin	bold-p	out	0.002	0.030	0	0	0.005
+pair	phifing-pq	chin	phifing-p	in	0.000	0.030	0	0	0.005
+pair	phifing-qp	chin	phifing-p	out	0.002	0.030	0	0	0.005
+pair	soft-pq	chin	soft-p	in	0.000	0.032	0	0	0.005
+pair	soft-qp	chin	soft-p	out	0.002	0.032	0	0	0.005
+pair	hard-pq	chin	hard-p	in	0.000	0.032	0	0	0.005
+pair	hard-qp	chin	hard-p	out	0.002	0.032	0	0	0.005
+pair	phiber-pq	chin	phiber-p	in	0.000	0.032	0	0	0.005
+pair	phiber-qp	chin	phiber-p	out	0.002	0.032	0	0	0.005
+pair	pill-gg	chin	pill-g	in	0.000	0.034	0	0.002	0.005
+pair	pill-yy	chin	pill-y	in	0.000	0.034	0	0.002	0.005
+pair	soft-pq-tilt	chin	soft-p	in	0.000	0.030	12	0	0.005
+pair	bold-pq-low	chin	bold-p	in	0.000	0.026	0	-0.004	0.005
+#
+# hairdo (as above, more measures): ... how far it falls below his ears (metres: long hair);
+#   how deep its waves as it falls (of its width); how high its curls stand (metres); how
+#   close its sides are cut (a fade: 1 to his skin); a strip down the middle only (its half
+#   width, metres; nothing: all of it).
+# curl-size: how far apart a curl's knots are (metres). fall-from: how far round from before
+#   him long hair begins to hang (degrees). fall-wave: how many waves down its length.
+curl-size	0.010
+fall-from	70
+fall-wave	2.5
+hairdo	curls	0.40	0.010	0.004	0.020	0.004	0	0	0	0.010	0	0
+hairdo	fade-curls	0.40	0.002	0.002	0.024	0.006	0	0	0	0.010	0.92	0
+hairdo	high-top	0.40	0.002	0.002	0.045	0.010	0	0	0	0.004	0.92	0
+hairdo	afro	0.30	0.010	0.020	0.055	0.004	0	0	0	0.012	0	0
+hairdo	hawk	0.40	0.002	0.002	0.030	0.010	0	0	0	0.004	0	0.026
+hairdo	long	0.32	0.030	0.008	0.022	0.010	0.10	0.16	0.06	0	0	0
+hairdo	locks	0.32	0.030	0.008	0.020	0.006	0	0.22	0.10	0.004	0	0
+hairdo	mane	0.30	0.030	0.010	0.030	0.010	0.05	0.11	0.14	0.008	0	0
+#
+# Long hair hangs in locks (4 December: the one sheet it hung in read as flat slabs).
+# lock: a cut that falls; how many locks round him; how broad each lies (of its share of
+#   the round: over 1 they overlap into one body of hair); how deep for its breadth (of 1:
+#   1 round, less flat); how far it narrows to its tip (of 1); how far it springs out from
+#   him as it falls (metres, at its tip); how far along it a curl takes to turn once (metres;
+#   a turn every 3 cm read as a zigzag, 4 Dec).
+# lock-lie: how far over the hairline a lock starts, under the cap (metres); how far it
+#   rests off his skin beyond its own depth (metres); the shell a lock is given inside it
+#   (of the cap's: whole tubes need none); points along a lock; points round it.
+lock	long	40	2.2	0.45	0.55	0.010	0
+lock	locks	40	0.9	1.0	0.30	0.012	0.07
+lock	mane	30	2.0	0.6	0.45	0.030	0.09
+lock-lie	0.025	0.002	0.05	48	10
+#
+# ---- The client, 4 December (morning's list): "16 types of heads, 16 types of uniforms ...
+# 16 types of everything until we have 64 ... this boot has three types - the ankle boot,
+# the high boot, and the heel ... create one more so there are four: cut that shoe midway
+# between the ankle boot and the high boot ... make sure they are not always black ... make
+# sure we also have the army heads ... ensure a high quality silhouette"; and "yes, I like
+# the idea of the outside underpants".
+#
+# smooth: how many times every picture's edges are sampled (Workbench: OFF, FXAA, 5, 8, 11,
+#   16, 32) - a clean outline.
+smooth	16
+#
+# The outside underpants: briefs worn over the breeches, as the first French rider had his
+# gold sash - in gold, under the coat behind and showing where it is cut away before him.
+piece	habit	briefs	0.006	#d9b44a	0.4
+cut	habit	briefs	DEF-pelvis.*	0	1
+cut	habit	briefs	DEF-thigh.*	0	1
+cut	habit	briefs	DEF-spine	0	1
+level	habit	briefs	-0.14	-0.18	0.08
+#
+# Boot 14 in all four heights, and in colours, by rank: the heel (below the ankle), the
+# ankle boot, the mid boot (the high boot cut at 0.384 m as the designer's boot stands -
+# midway between the ankle boot's top, 0.307, and the high boot's, 0.460), the high boot
+# (drawn to his knee). A `boot` row's last cell, where it has one, is that cut.
+boot	marshal	item/high-boot/high-14.blend	0.006	1.0	0.006	#0d0d10	0.3
+tint	marshal-b	boot	#4a1414
+boot	general	item/high-boot/high-14.blend	0.006	1.0	0.006	#3b2416	0.3
+boot	general-b	item/high-boot/high-14.blend	0.006	0	0.006	#0d0d10	0.3	seam-3
+boot	colonel	item/high-boot/high-14.blend	0.006	0	0.006	#5a3a22	0.3	seam-3
+tint	colonel-b	boot	#0d0d10
+boot	colonel-b	item/high-boot/high-14.blend	0.006	0	0.006	#0d0d10	0.3	seam-2
+boot	captain	item/high-boot/high-14.blend	0.006	0	0.006	#0d0d10	0.3	seam-2
+boot	captain-b	item/ankle-boot/ankle-14.blend	0.006	0	0.006	#b08a5a	0.3
+boot	lieutenant	item/ankle-boot/ankle-14.blend	0.006	0	0.006	#efe9da	0.3
+tint	lieutenant-b	boot	#1f3a5f
+boot	sergeant	item/high-boot/high-14.blend	0.006	0	0.006	#0d0d10	0.3	seam-1
+boot	sergeant-b	item/high-boot/high-14.blend	0.006	0	0.006	#7a1420	0.3	seam-1
+tint	corporal-b	boot	#b08a5a
+boot	private	item/heel/heel-14.blend	0.005	0.30	0.004	#b08a2a	0.3
+tint	marshal-b	briefs	#f2efe6
+tint	general-b	briefs	#1f3a5f
+tint	colonel-b	briefs	#efe6cf
+tint	captain-b	briefs	#1d4a3a
+tint	lieutenant-b	briefs	#18234a
+tint	sergeant-b	briefs	#efe6cf
+tint	corporal-b	briefs	#0e0e12
+tint	private	briefs	#1f3a5f
+#
+# The army's heads: headgear by rank (built by measure on his head, pal_wear.py) - the
+# marshal's two-cornered hat, and:
+#   helmet   a steel helmet - over his brow (of his eye's height); ease (metres); how high
+#            its dome rises (of his skull over the band); its brim (metres); its colour
+#   shako    a tall hat with a peak and a plume - over; ease; how tall (metres); how much it
+#            widens to its top (of its band); its peak (metres); how far it tips forward
+#            (degrees); its colour; its trim's; its plume's (- none). A kepi is a low shako,
+#            tipped more, with no plume.
+#   beret    over; ease; how far it is pulled to his left (metres); its colour
+#   busby    over; ease; how tall; its colour
+#   crested  over; ease; its dome; its crest's height (metres); its colour; its crest's
+# A rank's second colourway wears another (`drop` the first, its own row).
+built	general	shako	0.4	0.004	0.17	0.06	0.04	4	#17181c	#d6a93a	#f2efe6
+drop	general-b	shako
+built	general-b	crested	0.5	0.004	1.05	0.05	#c9a23a	#a3201c
+built	colonel	crested	0.5	0.004	1.05	0.05	#c9a23a	#a3201c
+drop	colonel-b	crested
+built	colonel-b	busby	0.4	0.006	0.20	#17110d
+built	captain	shako	0.4	0.004	0.07	-0.05	0.035	10	#5b2a86	#d6a93a	-
+drop	captain-b	shako
+built	captain-b	beret	0.4	0.004	0.03	#5b2a86
+built	lieutenant	beret	0.4	0.004	0.03	#7a1420
+drop	lieutenant-b	beret
+built	lieutenant-b	shako	0.4	0.004	0.07	-0.05	0.035	10	#18234a	#d9b44a	-
+built	sergeant	helmet	0.5	0.004	1.05	0.035	#4b5320
+drop	sergeant-b	helmet
+built	sergeant-b	shako	0.4	0.004	0.07	-0.05	0.035	10	#c9601c	#efe6cf	-
+built	corporal	helmet	0.5	0.004	1.05	0.035	#6f757e
+drop	corporal-b	helmet
+built	corporal-b	beret	0.4	0.004	0.03	#1d6f68
+#
+# ---- The client, 4 December: "ensure that your uniforms aren't so poor quality - we need all
+# the variants of each item". A uniform's pieces now have their edges bound and its coat its
+# lapels.
+# trim: a piece's edges bound in a colour - the look; the piece; its colour; how wide (metres,
+#   inside its outline all round: it was so many rings of faces, ragged, until 4 December).
+#   Its cut edge takes the same colour.
+# edge-ramp: how far along a bone a piece's edge across a limb runs from none of it to all
+#   (metres): a piece ends on a smooth line through his skin's faces, not along them.
+edge-ramp	0.02
+# edge-snap: where a piece's edge passes within this share of a skin edge of a point, it passes
+#   through the point; and how short an edge left by the cut is dissolved (metres).
+edge-snap	0.15	0.00005
+# panel (as above, two measures): a front panel between so far and so far each side of his
+#   middle - a lapel lies off his middle, beside the waistcoat.
+# revers: the habit's lapels, turned back from the coat's front over his chest.
+piece	habit	revers	0.010	#f2efe6	0.5
+cut	habit	revers	DEF-spine*	0	1
+cut	habit	revers	DEF-shoulder.*	0	1
+level	habit	revers	0.55	0.55	1.10
+panel	habit	revers	0.085	0.122
+trim	habit	coat	#d9b44a	0.006
+trim	habit	collar	#d9b44a	0.006
+trim	habit	revers	#d9b44a	0.006
+trim	habit	turnback	#f2efe6	0.004
+trim	habit	waistcoat	#b08a2a	0.004
+trim	habit	briefs	#f2efe6	0.004
+trim	habit	ribbon	#d9b44a	0.004
+tint	general	revers	#f2efe6
+tint	colonel	revers	#d9b44a
+tint	captain	revers	#f6f3ea
+tint	lieutenant	revers	#18234a
+tint	sergeant	revers	#efe6cf
+tint	corporal	revers	#d9b44a
+tint	private	revers	#1f3a5f
+tint	marshal-black	revers	#5b2a86
+#
+# ---- The horse (script/character/pal_ride.py): the client's own, Casey's posed horse, put in
+# Downloads on 4 December for the trailer - "bring in that horse and the guy on the horse
+# running". Only what its rig moves is brought in (the file also holds a rider of its own).
+# horse: where its file is; its name there; its rig.
+# horse-tone: a look of the horse and its colour in the plain picture (`-`: any other).
+# saddle-between: the stretch of its length (from its head, of 1) its back's dip is looked
+#   for in - between its withers and its croup.
+# seat: how far over its back his fork sits (metres: a saddle's height); how far before his
+#   hip his knee comes; how far his knee stands out from its barrel; how far back his foot is
+#   from his knee; how far under his hip his knee is; and his foot under his knee.
+# cloth: the saddle cloth - how far each side of its spine; how far before and behind his
+#   seat; how far off its back (metres).
+# ride-view: where the trailer's shot is taken from (x across, -y before the horse, z up).
+# ride-size: its pixels.
+horse	download	CASEY-ANIMAL-POSE-15-HORSE-MOCHA.blend	horse_rig
+horse-tone	-	#6e4a2e
+horse-tone	Skin	#6e4a2e
+horse-tone	Hair_Front	#2a1c14
+horse-tone	HOOVES	#1c1612
+horse-tone	Gum	#8a4a4a
+horse-tone	Teeth	#ece6d8
+horse-tone	TONGUE	#a0525a
+horse-tone	Material	#111111
+saddle-between	0.30	0.62
+seat	0.06	0.10	0.07	0.08	0.30	0.40
+# (cloth, a fifth cell: how far down the horse's sides it reaches at most, metres)
+cloth	0.32	0.30	0.30	0.008	0.30
+ride-view	0.85	-0.55	0.18
+ride-size	1600	1000
+#
+# The horse trailer (script/character/pal_trailer.py): a phipal galloping by, the eye running
+# beside them (asked 4 December: "a horse-running trailer").
+# trailer: frames a second; seconds; frames a stride (the horse's own poses of going blended
+#   round once); its speed (metres a second); the picture's width and height.
+# trailer-view: the way the eye looks at them from (it runs beside them).
+# trailer-ground: the ground's colour; the posts' beyond it; how far apart they stand, how
+#   thick and how tall (metres).
+# (its speed matches the hooves: a hoof down sweeps about 0.8 m back in 0.175 s; at 9 m/s they slid, 4 Dec)
+trailer	24	4	12	5	1280	720
+trailer-view	1.0	-0.2	0.10
+trailer-ground	#5d4f3c	#2f261d	2.5	0.10	1.1
+# The gallop (pal_trailer.galloped): the horse's file holds one standing pose - its four frames
+# differ only in the head (measured 4 December) - so its legs are driven by their FK bones. A
+# bone turns about its own X, across the horse: below 0 forward. A transverse gallop.
+# gallop-leg: a leg, by its FK switch bone (set to FK); its share of the stride after the first
+#   leg strikes; how much of the stride its hoof is down; how soon once lifted it comes forward
+#   (below 1 sooner: a hind leg that came forward late stretched out flat behind, 4 Dec).
+gallop-leg	thigh_parent.L	0.00	0.35	0.5
+gallop-leg	thigh_parent.R	0.12	0.35	0.5
+gallop-leg	upper_arm_parent.L	0.42	0.35	0.8
+gallop-leg	upper_arm_parent.R	0.55	0.35	0.8
+# gallop-bone: a bone of a leg; the leg; whether it swings (back while the hoof is down, forward
+#   while lifted) or folds (as the hoof is lifted); how far (degrees).
+gallop-bone	thigh_fk.L	thigh_parent.L	swing	26
+gallop-bone	lower_leg_fk.L	thigh_parent.L	fold	15
+gallop-bone	hind_foot_fk.L	thigh_parent.L	fold	-75
+gallop-bone	r_toe_fk.L	thigh_parent.L	fold	45
+gallop-bone	upper_arm_fk.L	upper_arm_parent.L	swing	34
+gallop-bone	forearm_fk.L	upper_arm_parent.L	fold	-20
+gallop-bone	forefoot_fk.L	upper_arm_parent.L	fold	85
+gallop-bone	f_toe_fk.L	upper_arm_parent.L	fold	40
+gallop-bone	thigh_fk.R	thigh_parent.R	swing	26
+gallop-bone	lower_leg_fk.R	thigh_parent.R	fold	15
+gallop-bone	hind_foot_fk.R	thigh_parent.R	fold	-75
+gallop-bone	r_toe_fk.R	thigh_parent.R	fold	45
+gallop-bone	upper_arm_fk.R	upper_arm_parent.R	swing	34
+gallop-bone	forearm_fk.R	upper_arm_parent.R	fold	-20
+gallop-bone	forefoot_fk.R	upper_arm_parent.R	fold	85
+gallop-bone	f_toe_fk.R	upper_arm_parent.R	fold	40
+# gallop-body: how far the body rocks and the neck nods (degrees), and the body rises (metres).
+gallop-body	4	8	0.05
+# clamp: how far a piece of clothing's thickening may push a point, as a share of the
+# edges round it - even thickness at a hem's sharp corner otherwise throws points metres
+# out (Haug's jacket, 4 Dec: spikes 32 m long).
+clamp	1.0
+# spike: how far past its own shape (metres, besides four times its thickness) a thickened piece
+#   may reach before it is thickened plainly instead (pal_wear.held_in).
+spike	0.02
+# seam: a boot's own markings (pal_wear.seams) - the slice of its height read (metres), how
+# much fuller than the slices round it a marking is, how far round to look, the lowest a
+# marking may be and how far under the boot's top the last may be. A boot row's cut cell
+# `seam-N` cuts it on its Nth marking up, `seam-keep` over it so the piping stays as its top.
+# The client, 4 Dec: "this shoe to be cut off on those markings to make a total of needed
+# counts" - shoe 14's high boot has three (13 cm the ankle, 24 cm mid-shin, 39 cm the foot of
+# its top band), so with its heel and ankle boot shoe 14 comes in six heights: heel, seam-1,
+# ankle, seam-2, seam-3, high.
+seam	0.004	1.8	0.03	0.08	0.02
+seam-keep	0.006
+#
+# ---- The main Acro Wars trailer (script/character/pal_rear.py; the client, 4 Dec: a painting of a
+# general on a rearing horse in a mountain pass is "the main trailer, Acro Wars, to be done now
+# first" - its look only: the pose, the light, the composition).
+# rear: how far the horse rears (degrees, its body pitched up about its hind hooves - measured
+#   on the painting: its belly rises about 28 degrees from the stifle to the girth - its back is hidden
+#   under the rider and the cloth; its neck stands near upright on its own (`rear-way` neck and head);
+#   45 stood the horse near upright, 19 laid it out as a leap); frames to
+#   rise; frames held at the top.
+rear	44	36	24
+# rear-way: a leg bone (FK) and the way it points in the full rear, measured joint by joint on the
+#   reference painting (the client, 6 Dec: "measure how joints of a horse bend, joints vs joints";
+#   "blur the image to see the boundaries better"): the painting blurred and its colours pooled so
+#   each leg stands as one shape, its joints placed on those outlines (work folder's
+#   pal/rear/painting-joints.png); degrees from straight down, toward the horse's head (below 0
+#   toward its tail), in the picture as it stands; its near legs (.L, toward the eye) and far ones.
+#   The near foreleg bends hard at the elbow - the upper arm near straight down, the forearm out
+#   level - and again at the knee, its cannon hanging; the far one reaches forward; the hind legs
+#   crouch, the gaskin back to the hock, the cannon forward to the hoof. (Placed by eye on the
+#   unblurred painting first, the elbow sat on the forearm and the forearm read 65.)
+# (This horse's foreleg bones are named a joint off a horse's own: its `upper_arm` is the forearm
+#   (elbow to knee), its `forearm` the cannon, its `forefoot` the pastern, its `f_toe` the hoof -
+#   standing, they lean 12, 7, 45, 53 degrees as a horse's forearm, cannon, pastern and hoof do; its
+#   upper arm proper lies in the body. The painting's joints, set one joint off, never folded the
+#   knee, 6 Dec; set on these, the forearm runs out to a high knee and the cannon hangs, as it has
+#   them. Chosen from twelve unrendered tries, 7 Dec: the painting's own measures, tilt 44.)
+rear-way	upper_arm_fk.L	98
+rear-way	forearm_fk.L	12
+rear-way	forefoot_fk.L	21
+rear-way	f_toe_fk.L	25
+rear-way	upper_arm_fk.R	73
+rear-way	forearm_fk.R	52
+rear-way	forefoot_fk.R	10
+rear-way	f_toe_fk.R	15
+rear-way	thigh_fk.L	34
+rear-way	lower_leg_fk.L	-46
+rear-way	hind_foot_fk.L	49
+rear-way	r_toe_fk.L	50
+rear-way	thigh_fk.R	30
+rear-way	lower_leg_fk.R	-42
+rear-way	hind_foot_fk.R	45
+rear-way	r_toe_fk.R	50
+# The neck and head (their controls), measured on the painting too: the neck near upright, the
+#   head forward and a little down.
+rear-way	neck	160
+rear-way	head	105
+# The tail (its controls, from its root), measured on the blurred painting: down off the croup,
+#   then swept back behind it, falling and curling out over the ground (the 'down behind' of four
+#   unrendered tries, 7 Dec: swept forward, it lay along the ground under the belly in a crescent).
+rear-way	tail.001	-20
+rear-way	tail.002	-30
+rear-way	tail.003	-45
+rear-way	tail.004	-65
+rear-way	tail.005	-85
+# rear-follow: bones (a name part) that reach their rear way by this share of the rise, not at its
+#   top - the tail swings back at once and flows behind through the rest. (Turned by the rise's own
+#   share, a half rear's tail stood halfway between the designer's standing curl and the rear's,
+#   an S under the horse, 7 Dec.)
+rear-follow	tail.	0.5
+# rear-aim: the rider's bones turned toward world ways in the rise (+x his left, -y before him, +z
+#   up): his body leaning into it, his right arm raised onward.
+rear-aim	DEF-spine.001	0	-0.35	1
+rear-aim	DEF-spine.002	0	-0.30	1
+rear-aim	DEF-spine.003	0	-0.25	1
+rear-aim	DEF-upper_arm.R	-0.25	-0.45	0.86
+rear-aim	DEF-forearm.R	-0.15	-0.55	0.82
+# rear-coat: the horse's coat in the hero shot (pal-horse.tsv; the painting's horse is dapple grey
+#   with dark legs). rear-tack: the tack's cloth colour (pal_tack.py, the other session's tack,
+#   called) and what of it is left off (a name part; the painting's horse wears no leg boots).
+rear-coat	dapple-grey
+rear-tack	#7a1420	-boot-	-rein-
+# rear-rein: the reins drawn here instead of the tack's (its three straight pieces, made once as the
+#   horse stood): from each bit ring to the rider's left hand, sagging by this share of the way
+#   between, drawn through this many points, made again for every pose so they keep to the hand.
+rear-rein	0.10	24
+# rear-head: the tack that rides the horse's head (a name part), and the bone it hangs on - the
+#   bridle was hung on the body and stayed behind when the head was raised (6 Dec).
+rear-head	DEF-head	tack-crown	tack-browband	tack-cheek	tack-nose	tack-bit
+# rear-lay: the tack that lies on the horse (a name part) and how far off its skin: the cloth and
+#   its stars are laid on the horse as it rears (its haunch moves under them; they stood off it);
+#   the girth and the saddle's flaps too (measured 7 Dec: the girth 11-21 cm off the belly, a bar in the air
+#   on a rear; the flaps up to 11 cm off the barrel).
+rear-lay	0.012	tack-cloth	tack-star	tack-girth	tack-flap
+# rear-upright: a rider who has no lean of her own (the Acro Lady) is turned back against the
+#   horse's rise about her seat, by this share of it (over 1: she leans into it), else she lies back
+#   with the horse (6 Dec: she lay back in its neck).
+rear-upright	1.15
+# rear-saddle: how high a rider with no seat of her own (the Acro Lady) has her fork (the heads of her
+#   thighs) over the saddle's seat at its deepest - set on the horse's back before the saddle was
+#   made, she sat 17 cm before its seat, on the withers (7 Dec, measured). She turns about that point.
+rear-saddle	0.09
+# rear-stirrup: each stirrup hung again in every pose (the tack's stood out in the air on a rear):
+#   the rider's bone under whose head (the ball of the foot) its iron hangs, and how far under it
+#   its tread lies (metres).
+rear-stirrup	DEF-toe	0.015
+# rear-view: the way the eye looks from (low, on the horse's near side, a little before it);
+#   its lens; how much room round them. rear-size: pixels across and down, frames a second.
+rear-view	0.85	-0.45	-0.06	55	1.25
+rear-size	1080	1350	24
+# rear-ground: the slope's colour and how steeply it rises behind him (degrees) - where no
+#   `rear-world` stands behind him (with one, he stands on its own ground).
+# rear-sky: the sky's colour at the top and at the foot of the picture.
+rear-ground	#8a8378	12
+rear-sky	#4f5866	#c8ccd2
+# rear-world: the world behind the slope (pal-world.tsv; the client, 5 Dec: the shot after the
+#   reference - a storm over a snowy mountain pass). Its sky stands in for rear-sky.
+rear-world	storm-pass
+# rear-drape: how far off the horse's skin what he wears lies where it would fall inside it (metres).
+rear-drape	0.008
+# rear-shadow: the shadow he casts on the pass, round his hind hooves - how far each side, before
+#   them and behind them (metres).
+rear-shadow	0.45	0.55	0.45
+#
+# ---- The Acro Show ride (script/character/pal_show_ride.py; the client's reference, 4 Dec: a girl in
+# folk costume on a rearing palomino, its tack dressed in flowers - the look only). The horse rears
+# as the Acro Wars trailer rears it (`rear` rows); she rides in pal-show-move.tsv's `ride`.
+# show-coat: the palomino's looks. show-cloth: its saddle cloth's colour. show-seat: how far over
+#   its back her seat lies (metres). show-flower: the petals' four colours, the hearts' colour, a
+#   flower's size (metres) and how far apart along the mane. show-view: the eye's way, lens, room.
+#   show-sky: the green ground behind, at the top and at the foot.
+show-coat	palomino
+show-cloth	#6b3fa0
+show-seat	0.07
+# (show-flower, an eighth cell: how deep the garland's ring reaches down from the neck's crest)
+show-flower	#f7f4ee	#f28cb8	#f5d04a	#7cc4f2	#c8d84a	0.022	0.07	0.30
+show-view	0.9	-0.42	0.05	55	1.3
+# show-hide: the things of her own look put away for the folk costume (by the starts of their
+#   names). show-head: her head's and hair's things, which the hat sits on (by their keys).
+show-hide	sheath-
+show-hide	stud-
+show-hide	partner-necklace
+show-hide	lady-coat
+show-head	skin
+show-head	strand
+show-head	tail
+show-sky	#12301e	#3a7449
+#
+# ---- The lady on the throne (script/character/pal_throne.py; the client's Thorne attire sheet, 4 Dec -
+# the look only): a carved throne made to her measure as she sits.
+# throne-look: the wood's, the cushion's and the gilding's colours.
+# throne-seat: how deep the seat reaches before her hips... its depth, its thickness, how far
+#   before her hips its front is (metres). throne-back: how tall the back stands over the seat,
+#   its crest, a finial's size. throne-arm: how far under her forearm its arm's top lies (half a
+#   forearm; each arm is made under her forearm as she sits, 5 Dec), how wide, a post's half width. throne-room: room round her in the picture. throne-count: how many of
+#   the look roles make her wardrobe.
+throne-look	#3b2a1e	#d9cdb5	#c9a24a
+throne-seat	0.50	0.08	0.30
+throne-back	0.95	0.14	0.05
+throne-arm	0.035	0.09	0.035
+throne-room	1.15
+# throne-view: the eye before her as the drawing has it (the way to it x y z, her left +x, before
+#   her -y), its lens, the picture's size, the room round her (her height to the picture's,
+#   so her world shows round her). throne-world: a look of the wardrobe and the world
+#   (pal-world.tsv) it is pictured in - sixteen different pictures (the client, 5 Dec).
+throne-view	0.12	-1	0.04	35	900	1200	1.8
+# throne-near: the ground behind her shoes, near (top and foot colours), to judge them by.
+throne-near	#e9e4dc	#c9c2b8
+throne-world	look-royal-blue	blue-v
+throne-world	look-purple	pink-valley
+throne-world	look-green	green-roll
+throne-world	look-rust	desert
+throne-world	look-mustard	city-ruins
+throne-world	look-crimson	lava-city
+throne-world	look-magenta	once-city
+throne-world	look-teal	dusk-ring
+throne-world	look-burnt-orange	acro-city
+throne-world	look-cobalt	blue-0
+throne-world	look-lilac	wand-city
+throne-world	look-emerald	green-o
+throne-world	look-coral	pink-u
+throne-world	look-navy	lace-city
+throne-world	look-gold	dusk-q
+throne-world	look-ivory	green-u
+throne-count	16

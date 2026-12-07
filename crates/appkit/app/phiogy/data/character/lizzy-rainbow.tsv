@@ -1,0 +1,70 @@
+# The Lizzy Show: the rainbow bandage dress (the client's runway pictures and recording of 5
+# December 2026: a short, tight dress in chevron bands of colour, black at its hem and top,
+# crossed black straps to a halter at her neck). The clothes only - Lizzy is our own character.
+# Made with the formula: the dress a shell of her skin to her hips (sheath.py) cut level at
+# its top (fringe.py `trim`) over a tube wrapped round her thighs (wrap.py), both parted into
+# the same bands (stripe.py); the straps shells over her
+# shoulders cut to bands from the dress's top corners across to the other side of her neck
+# (fringe.py `sash`), the skin under them kept drawn (`keep`).
+#
+# The dress: a shell of her skin from her hips up, cut level at its top; below her hips a
+# tube wrapped round both thighs (a shell over each leg read as shorts), the two in the same
+# bands from its hem up (stripe: bands 44 mm, their edges 0.4 lower at her middle for each
+# metre out - the chevron - twelve bands from 0.780 up, each band's look below).
+sheath	dress	0.003	1.000	1.300	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	dress	1.295
+wrap	skirt	0.004	0.780	1.010
+stripe	dress	0.044	0.40	12	0.780
+stripe	skirt	0.044	0.40	12	0.780
+look	dress-0	edge
+look	dress-1	magenta
+look	dress-2	yellow
+look	dress-3	orange
+look	dress-4	red
+look	dress-5	pink
+look	dress-6	violet
+look	dress-7	blue
+look	dress-8	cyan
+look	dress-9	lemon
+look	dress-10	royal
+look	dress-11	edge
+look	skirt-0	edge
+look	skirt-1	magenta
+look	skirt-2	yellow
+look	skirt-3	orange
+look	skirt-4	red
+look	skirt-5	pink
+look	skirt-6	violet
+look	skirt-7	blue
+look	skirt-8	cyan
+look	skirt-9	lemon
+look	skirt-10	royal
+look	skirt-11	edge
+# The straps: from each top corner of the dress, across her front to the other side of her neck.
+sheath	strap-l	0.004	1.250	1.480	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+sash	strap-l	0.085	1.290	-0.040	1.470	0.012
+keep	strap-l
+look	strap-l	edge
+sheath	strap-r	0.004	1.250	1.480	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+sash	strap-r	-0.085	1.290	0.040	1.470	0.012
+keep	strap-r
+look	strap-r	edge
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	ankle-13	heel
+#
+# rainbow: the runway dress's bands.
+colour	rainbow	edge	#141416
+colour	rainbow	magenta	#c2187a
+colour	rainbow	yellow	#f2c418
+colour	rainbow	orange	#ee7a12
+colour	rainbow	red	#d61f2c
+colour	rainbow	pink	#ee4c8a
+colour	rainbow	violet	#6a3aa8
+colour	rainbow	blue	#1f6fd0
+colour	rainbow	cyan	#20b4d8
+colour	rainbow	lemon	#f4e04a
+colour	rainbow	royal	#2a3fb0
+colour	rainbow	heel	#141416
+shine	heel	0.5	0.3

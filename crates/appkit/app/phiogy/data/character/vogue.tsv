@@ -1,0 +1,193 @@
+# The moves of the client's fashion pictures of 4 December 2026 ("next poses and dresses to
+# add in"), written as act.tsv writes a move (script/character/act.py strikes them): all ways
+# in her own space as she stands at rest, +x her left, -y before her, +z up. The pictures are
+# in the shared reference folder (mark.tsv's `folder`) as vogue-*.jpg; call, bend, sit and
+# sash are measured joint by joint on a grid there (mark.tsv, mark.py); poise and perch are
+# read by eye, their picture showing the dolls only from the neck to the knee.
+#
+#   hold   move  none                 a move in which her hand holds nothing: no microphone
+#                                     is shown (as the poses of pose/*.tsv say it).
+#   touch  move  side [side]        an arm the picture has resting on her (a hand at her mouth,
+#                                     on her knee, on her skirt): it is left where the move has
+#                                     it, not swung clear of what she wears (clear.py).
+#   seat   move  wide  deep  out  colour   a move she sits in: a plain block stood under her (its
+#                                     width, its depth, and how far its front edge stands
+#                                     before her hips; metres), its top where she sits.
+#
+# Her legs are longer than a real person's: a fit by place lowers her hips to bring hip and
+# ankle to their marks, and bends knees the picture has straight (toward the camera, where
+# the picture does not show it). call and sash have their hips raised again to where her
+# knees are all but straight (read off her rig a centimetre at a time, 4 December 2026).
+# call: the stage picture - the microphone at her mouth, her free arm thrust out beside her
+# with the hand spread, one leg planted before the other.
+lean	call	-0.031	0.068	-0.020	-4.0	-0.0	6.0
+turn	call	head	37.5	-20.7	-56.9
+turn	call	hand_fk.L	1.3	4.5	2.9
+turn	call	hand_fk.R	-3.3	5.5	5.9
+aim	call	upper_arm_fk.L	-0.17	-0.73	-0.66
+aim	call	forearm_fk.L	-0.76	-0.41	0.50
+aim	call	upper_arm_fk.R	-0.67	-0.66	-0.33
+aim	call	forearm_fk.R	-0.58	-0.76	-0.28
+step	call	R	0.045	-0.084	0.000	0	0	0
+step	call	L	0.115	0.084	0.000	0	0	-20
+knee	call	L	-0.640	0.362	-0.140
+knee	call	R	-0.157	0.342	-0.806
+grip	call	L	0.8
+touch	call	L
+#
+# bend: the pin-up - bent far forward from her hips over straight legs, her hands on her
+# knees, her face turned out over her shoulder.
+lean	bend	0.008	0.298	0.057	73.7	1.4	-0.5
+turn	bend	neck	-20	-25	0
+turn	bend	head	-25	-45	0
+turn	bend	hand_fk.L	32.3	2.7	-2.6
+turn	bend	hand_fk.R	25.7	-1.4	-0.6
+aim	bend	upper_arm_fk.L	-0.09	0.55	-0.83
+aim	bend	forearm_fk.L	-0.46	0.47	-0.76
+aim	bend	upper_arm_fk.R	0.10	0.57	-0.82
+aim	bend	forearm_fk.R	-0.01	0.42	-0.91
+step	bend	L	-0.004	0.003	0.000	0	0	0
+step	bend	R	0.004	-0.003	0.000	0	0	0
+knee	bend	L	0.028	0.331	0.230
+knee	bend	R	0.046	0.397	0.135
+hold	bend	none
+touch	bend	L	R
+#
+# sit: the sofa picture - sat upright, her knees crossed and slanted to one side, her hands
+# clasped on her knee.
+lean	sit	-0.018	0.045	-0.452	-6.0	2.6	-0.2
+turn	sit	head	10.4	-25.1	-15.7
+turn	sit	hand_fk.L	-5.6	6.0	-5.2
+turn	sit	hand_fk.R	1.6	-3.8	0.2
+aim	sit	upper_arm_fk.R	-0.10	-0.10	-0.99
+aim	sit	forearm_fk.R	0.74	-0.43	-0.51
+aim	sit	upper_arm_fk.L	0.19	-0.10	-0.98
+aim	sit	forearm_fk.L	-0.33	-0.85	-0.42
+step	sit	R	0.025	-0.509	0.100	0	0	0
+step	sit	L	-0.245	-0.411	0.000	0	0	0
+knee	sit	R	0.361	-0.010	-0.082
+knee	sit	L	-0.143	0.017	0.098
+hold	sit	none
+touch	sit	L	R
+seat	sit	1.10	0.60	0.42	#8c8c8e
+#
+# sash: the pageant picture - stood square to the house, her weight on one leg, the other
+# set out to her side, both arms down, her hands by her thighs.
+lean	sash	-0.033	-0.044	-0.012	-0.6	1.1	-0.2
+turn	sash	head	6.1	-0.8	-2.4
+turn	sash	hand_fk.L	1.8	-7.7	-0.2
+turn	sash	hand_fk.R	3.2	-1.4	-1.3
+aim	sash	upper_arm_fk.R	-0.24	-0.08	-0.97
+aim	sash	forearm_fk.R	-0.14	-0.57	-0.81
+aim	sash	upper_arm_fk.L	0.10	-0.11	-0.99
+aim	sash	forearm_fk.L	0.01	0.42	-0.91
+step	sash	L	0.068	-0.069	0.000	0	0	-25
+step	sash	R	0.032	0.029	0.000	0	0	5
+knee	sash	L	-0.164	-0.044	-0.105
+knee	sash	R	0.040	-0.003	0.007
+hold	sash	none
+touch	sash	L	R
+#
+# poise: the standing doll - upright, a hand laid on the front of her skirt, her other arm
+# hanging out from her side.
+lean	poise	0.01	0	0	0	0	0
+turn	poise	head	0	0	-8
+aim	poise	upper_arm_fk.R	-0.40	0.05	-0.91
+aim	poise	forearm_fk.R	-0.50	-0.05	-0.86
+aim	poise	upper_arm_fk.L	0.35	0.10	-0.93
+aim	poise	forearm_fk.L	-0.45	-0.55	-0.70
+hold	poise	none
+touch	poise	L
+#
+# perch: the seated doll - sat on the edge of a block, leant on a hand set down on it beside
+# her, her other arm hanging.
+lean	perch	0.03	0	-0.42	-6	6	0
+turn	perch	head	0	0	-6
+aim	perch	upper_arm_fk.L	0.45	0.15	-0.88
+aim	perch	forearm_fk.L	0.50	0.10	-0.86
+aim	perch	upper_arm_fk.R	-0.10	-0.20	-0.97
+aim	perch	forearm_fk.R	0.12	-0.80	-0.59
+step	perch	R	0.045	-0.40	0.02	0	0	0
+step	perch	L	-0.045	-0.38	0.02	0	0	0
+knee	perch	R	0.06	0	0
+knee	perch	L	-0.06	0	0
+hold	perch	none
+touch	perch	L	R
+seat	perch	1.00	0.60	0.30	#e9e6e1
+# apose: stood square, her arms held out from her sides - the wrap set's first picture.
+aim	apose	upper_arm_fk.L	0.57	0	-0.82
+aim	apose	forearm_fk.L	0.57	0	-0.82
+aim	apose	upper_arm_fk.R	-0.57	0	-0.82
+aim	apose	forearm_fk.R	-0.57	0	-0.82
+hold	apose	none
+#
+# face: on a stage, how far she is turned from facing the house (as act.tsv has it): the bend is
+# a pose seen from her side.
+face	bend	-80
+#
+#
+# worn: a look pictured (script/character/vogue.py) - its table; the colourway it is worn in;
+# the table its moves are in; the moves.
+worn	tassel	tassel	vogue	call
+worn	ranch	ranch	vogue	bend
+worn	mesh	mesh	vogue	poise	perch
+worn	sash	sash	vogue	sash
+worn	brocade	brocade	vogue	sit
+worn	pearl	pearl	vogue	poise
+worn	spark	spark	vogue	sash
+worn	trench	trench	pose/wand	wand-8
+worn	camo	camo	pose/wand	wand-8
+# A colourway of `*`: every colourway of the look, in one run.
+worn	wrapset	*	vogue	apose
+# sheet: how tall a row of the sheet of all of them is (pixels); ground: the sheet's ground.
+sheet	520
+ground	236	236	236
+# recline: after the client's marble statue of 6 December 2026 (reference/statue-recline.jpg: "put the girls
+# on this"): she lies on her right hip along a daybed, her head toward her right, raised on her right
+# elbow with that hand at her head, her left hand on her thigh, her legs out along the seat, her head
+# turned to look along them. First written from the statue's angles read under a grid, then mended
+# by mark.py (mark.tsv's `recline`). Her hips lie 0.36 over the ground - the daybed's own height: at 0.57
+# the bed had to be made 1.66 its size to reach her (measured in the first staging) - and her right
+# elbow is raised to rest on the top of the bed's 6.
+lean	recline	0.05	-0.03	-0.59	0	-58	0
+turn	recline	chest	0	42	0
+turn	recline	neck	0	10	25
+turn	recline	head	0	15	72
+turn	recline	hand_fk.L	2.6	8.3	3.3
+turn	recline	hand_fk.R	10.9	21.3	-5.0
+aim	recline	upper_arm_fk.R	-0.95	-0.18	0.22
+aim	recline	forearm_fk.R	0.80	0.25	0.50
+aim	recline	upper_arm_fk.L	0.78	-0.03	-0.62
+aim	recline	forearm_fk.L	0.88	-0.10	-0.45
+step	recline	R	0.95	0.00	0.24	90	-90	0
+step	recline	L	0.98	-0.06	0.31	90	-90	0
+hold	recline	none
+touch	recline	L	R
+seat	recline	1.90	0.70	0.35	#8c8c8e
+# The sixteen towels (towel.tsv), every colourway pictured standing.
+worn	towel	*	vogue	poise
+# adore, kiss: the two ladies of the client's gilt clock (reference/statue-gilt-clock.jpg; group.tsv). adore:
+# she sits as in perch - a hand on the seat behind her, a hand on her knee - leaning back a little, her head
+# turned up toward her right. kiss: she stands behind the other, bent over her from the hips, her head down,
+# her left hand reaching down before her.
+lean	adore	0.03	0	-0.42	-10	6	0
+turn	adore	head	-18	0	-15
+aim	adore	upper_arm_fk.L	0.45	0.15	-0.88
+aim	adore	forearm_fk.L	0.5	0.1	-0.86
+aim	adore	upper_arm_fk.R	-0.1	-0.2	-0.97
+aim	adore	forearm_fk.R	0.12	-0.8	-0.59
+step	adore	R	0.045	-0.4	0.02	0	0	0
+step	adore	L	-0.045	-0.38	0.02	0	0	0
+knee	adore	R	0.06	0	0
+knee	adore	L	-0.06	0	0
+hold	adore	none
+touch	adore	L	R
+seat	adore	1.00	0.60	0.30	#e9e6e1
+lean	kiss	0	0.08	-0.06	40	0	0
+turn	kiss	chest	12	0	0
+turn	kiss	head	20	0	12
+aim	kiss	upper_arm_fk.L	0.35	-0.6	-0.72
+aim	kiss	forearm_fk.L	0.2	-0.55	-0.81
+aim	kiss	upper_arm_fk.R	-0.25	0.2	-0.95
+aim	kiss	forearm_fk.R	-0.2	-0.1	-0.97
+hold	kiss	none

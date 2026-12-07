@@ -1,0 +1,28 @@
+# The Lizzy Show: the long dark coat (the client's runway pictures of 5 December 2026,
+# runway-coat-sunglasses.webp: a long chocolate-brown coat worn open over black, a roll neck
+# high under the chin, dark legs). The garments only - our own character, no likeness.
+# Made with the formula: the roll-neck top a shell of her skin up to under her chin (sheath.py);
+# the coat a thick shell of her skin with its sleeves to the wrist, opened before her, its skirts
+# a hung wrap to below the knee, slit behind; the tights a fine shell of her legs.
+sheath	top	0.003	0.880	1.540	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+look	top	knit
+sheath	coat	0.020	0.950	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	coat	0.950	1.440	0.080	0.060
+look	coat	coat
+wrap	hem	0.030	0.300	0.990	0.990	0.350
+hang	hem
+slit	hem	0.000	0.990	0.120
+look	hem	coat
+sheath	tights	0.0015	0.130	0.900	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+look	tights	tights
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	high-13	heel
+colour	cocoa	coat	#3b281d
+colour	cocoa	knit	#121214
+colour	cocoa	tights	#1c1517
+colour	cocoa	heel	#141214
+shine	coat	0.0	0.55
+shine	knit	0.0	0.8
+shine	tights	0.2	0.35
+shine	heel	0.5	0.3

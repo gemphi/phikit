@@ -1,0 +1,40 @@
+# The purple ornate mini and its cropped jacket, of the client's sheet vogue-spark-display.jpg
+# (4 December 2026, "Lora's Spark ornate series"): a strapless purple mini dress with a
+# sweetheart neck and a flared skirt, a cropped long-sleeved jacket worn open over it, edged
+# in pink at its opening, hem and cuffs, a chain belt at her waist. Written as singer.tsv is,
+# worn by vogue.py. Not made: the ornate pink linework on the dress and jacket (the plain
+# view shows one colour a look), the bags, the straw hat, the slides.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	bodice	0.004	1.100	1.330	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+open	bodice	1.285	1.330	0.004	0.045
+trim	bodice	1.322
+sheath	brief	0.003	0.880	1.010	any
+wrap	skirt	0.007	0.770	1.120	0.980	0.220
+hang	skirt
+sheath	jacket	0.009	1.185	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	jacket	1.185	1.470	0.050	0.062
+layer	braid	jacket	0.004	edge	0.022
+layer	hem	jacket	0.004	under	1.210
+layer	cuff	jacket	0.004	beyond	0.545
+sheath	belt	0.008	1.122	1.150	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+keep	belt
+stud	belt	0.0240	0.0170	dome	round
+shoe	heel-13	heel
+look	bodice	dress
+look	skirt	dress
+look	brief	dress
+look	jacket	jacket
+look	braid	trim
+look	hem	trim
+look	cuff	trim
+look	belt	belt
+shine	dress	0.2	0.35
+shine	jacket	0.2	0.35
+shine	stud	0.9	0.25
+colour	spark	dress	#7b3fc4
+colour	spark	jacket	#8a52d2
+colour	spark	trim	#e23fb5
+colour	spark	belt	#2a1a3a
+colour	spark	stud	#e23fb5
+colour	spark	heel	#17171b

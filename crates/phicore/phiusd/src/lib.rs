@@ -7,6 +7,7 @@
 pub mod draw;
 pub mod mem;
 mod read;
+pub mod skin;
 pub mod usdz;
 mod xform;
 
@@ -15,14 +16,16 @@ use std::path::Path;
 use openusd::Stage;
 use openusd::ar::{DefaultResolver, Resolver};
 use openusd::sdf::Value;
-use phiecs::comp::Matrix;
+pub use phiecs::comp::Matrix;
 
-use read::{ints, points, text, tokens};
+use read::{floats, ints, points, text, tokens};
+pub use skin::{Skin, rotation};
 pub use xform::world;
 
 /// A mesh: its prim's path, where it stands in the layer's world, its
 /// points, its triangles (three indices each into the points), and its
-/// colour where the layer gives one (`primvars:displayColor`, the first).
+/// colour where the layer gives one (`primvars:displayColor`, the first);
+/// and, for one bound to a skeleton, what binds its points to its joints.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Mesh {
     pub path: String,
@@ -30,6 +33,7 @@ pub struct Mesh {
     pub point: Vec<[f32; 3]>,
     pub index: Vec<u32>,
     pub colour: Option<[f32; 3]>,
+    pub skin: Option<Skin>,
 }
 
 impl Mesh {
@@ -40,12 +44,20 @@ impl Mesh {
 }
 
 /// A skeleton: its joints' names (the last step of each joint's path)
-/// and where each stands in the layer's world at rest.
+/// and where each stands in the layer's world at rest; and, to pose it
+/// (`skin.rs`): each joint's whole path, the joint above it, where it
+/// rests in that joint's frame, where the skeleton itself stands, and
+/// where each joint stood when meshes were bound to it.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Skeleton {
     pub path: String,
     pub joint: Vec<String>,
     pub world: Vec<Matrix>,
+    pub full: Vec<String>,
+    pub parent: Vec<Option<usize>>,
+    pub rest: Vec<Matrix>,
+    pub root: Matrix,
+    pub bind: Vec<Matrix>,
 }
 
 impl Skeleton {
@@ -106,13 +118,15 @@ pub fn read_with(resolver: &impl Resolver, root: &str) -> Scene {
             false => {
                 let index = triangulate(&ints(&stage, &prim, "faceVertexCounts"), &ints(&stage, &prim, "faceVertexIndices"));
                 let colour = points(&stage, &prim, "primvars:displayColor").first().copied();
-                scene.mesh.push(Mesh { world: world(&stage, &prim), path: prim, point, index, colour });
+                let skin = bound(&stage, &prim, point.len());
+                scene.mesh.push(Mesh { world: world(&stage, &prim), path: prim, point, index, colour, skin });
             }
             true => {
                 let joint = tokens(&stage, &prim, "joints");
                 let rest = read::matrices(&stage, &prim, "restTransforms");
+                let bind = read::matrices(&stage, &prim, "bindTransforms");
                 if !joint.is_empty() && joint.len() == rest.len() {
-                    scene.skeleton.push(skeleton(&stage, prim, joint, rest));
+                    scene.skeleton.push(skeleton(&stage, prim, joint, rest, bind));
                 }
             }
         }
@@ -120,15 +134,36 @@ pub fn read_with(resolver: &impl Resolver, root: &str) -> Scene {
     scene
 }
 
-/// The prims at the root of the file itself, as it alone writes them;
-/// none where it cannot be read on its own.
+/// The prims at the root of the file itself, as it alone writes them,
+/// and the roots of every layer one of its prims references (openusd 0.3
+/// puts a referenced layer's roots at the stage's root, not under the prim
+/// that references it: a character's body and clothing, each a file her
+/// skeleton's root refers to); none where it cannot be read on its own.
 fn own_roots(resolver: &impl Resolver, root: &str) -> Option<Vec<String>> {
     let resolved = resolver.resolve(root)?;
     let data = openusd::layer::open_layer(resolver, &resolved).ok()?;
-    match data.get(&openusd::sdf::Path::abs_root(), "primChildren").ok()?.as_ref() {
-        Value::TokenVec(own) => Some(own.clone()),
-        _ => None,
+    let children = |data: &openusd::sdf::LayerData, at: &str| -> Vec<String> {
+        let Ok(path) = openusd::sdf::Path::new(at) else { return Vec::new() };
+        match data.get(&path, "primChildren").ok().as_deref() {
+            Some(Value::TokenVec(own)) => own.clone(),
+            _ => Vec::new(),
+        }
+    };
+    let mut out = children(&data, "/");
+    let mut walk: Vec<String> = out.iter().map(|name| format!("/{name}")).collect();
+    while let Some(at) = walk.pop() {
+        let referred = openusd::sdf::Path::new(&at).ok().and_then(|path| match data.get(&path, "references").ok().as_deref() {
+            Some(Value::ReferenceListOp(list)) => Some(list.iter().map(|one| one.asset_path.clone()).collect::<Vec<_>>()),
+            _ => None,
+        });
+        for asset in referred.unwrap_or_default().iter().filter(|asset| !asset.is_empty()) {
+            let identifier = resolver.create_identifier(asset, Some(&resolved));
+            let layer = resolver.resolve(&identifier).and_then(|found| openusd::layer::open_layer(resolver, &found).ok());
+            out.extend(layer.map(|layer| children(&layer, "/")).unwrap_or_default());
+        }
+        walk.extend(children(&data, &at).into_iter().map(|child| format!("{at}/{child}")));
     }
+    Some(out)
 }
 
 /// `Stage::builder().resolver(...)` takes its resolver by value, but
@@ -168,16 +203,33 @@ fn path_hidden(stage: &Stage, prim: &str) -> bool {
 }
 
 /// A skeleton's joints in the layer's world: each joint's rest is
-/// relative to the joint its path names before it.
-fn skeleton(stage: &Stage, path: String, joint: Vec<String>, rest: Vec<Matrix>) -> Skeleton {
+/// relative to the joint its path names before it. Where it was bound is
+/// in the skeleton's own space (the rest's world where the file gives no
+/// bind).
+fn skeleton(stage: &Stage, path: String, joint: Vec<String>, rest: Vec<Matrix>, bind: Vec<Matrix>) -> Skeleton {
     let root = world(stage, &path);
+    let parent: Vec<Option<usize>> = joint.iter().map(|name| name.rsplit_once('/').and_then(|(above, _)| joint.iter().position(|j| j == above))).collect();
     let mut placed: Vec<Matrix> = Vec::with_capacity(joint.len());
-    for (i, name) in joint.iter().enumerate() {
-        let parent = name.rsplit_once('/').and_then(|(above, _)| joint.iter().position(|j| j == above)).and_then(|p| placed.get(p).copied()).unwrap_or(root);
-        placed.push(parent.then(&rest[i]));
+    for (i, above) in parent.iter().enumerate() {
+        let from = above.and_then(|p| placed.get(p).copied()).unwrap_or(root);
+        placed.push(from.then(&rest[i]));
     }
+    let bind = match bind.len() == joint.len() {
+        true => bind.iter().map(|b| root.then(b)).collect(),
+        false => placed.clone(),
+    };
     let short = joint.iter().map(|j| j.rsplit('/').next().unwrap_or(j).to_string()).collect();
-    Skeleton { path, joint: short, world: placed }
+    Skeleton { path, joint: short, world: placed, full: joint, parent, rest, root, bind }
+}
+
+/// What binds a mesh's points to joints, where it is bound: so many joints
+/// a point (`elementSize`), their numbers and their weights.
+fn bound(stage: &Stage, prim: &str, points: usize) -> Option<Skin> {
+    let joint = tokens(stage, prim, "skel:joints");
+    let index: Vec<u32> = ints(stage, prim, "primvars:skel:jointIndices").into_iter().map(|i| i.max(0) as u32).collect();
+    let weight = floats(stage, prim, "primvars:skel:jointWeights");
+    let per = index.len().checked_div(points).unwrap_or(0);
+    (!joint.is_empty() && per > 0 && index.len() == weight.len()).then_some(Skin { joint, index, weight, per })
 }
 
 /// USD's faces (each a count of corners) as triangles, fanned from

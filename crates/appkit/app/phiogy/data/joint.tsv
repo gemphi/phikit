@@ -1,0 +1,127 @@
+# The viewer's Pose pen (src/part/viewer/pose.rs): a character's rig laid
+# over a picture, each joint a handle a person drags to where the picture
+# has it, so a pose is set over a reference by hand (the user, 3 December
+# 2026: "pose a character to match an existing one that is overlaid").
+#
+# figure: the character whose rig it is: a file of asset/, read for its
+# skeleton at rest (y up, as script/character/usd.py writes them).
+figure	character/ls-base-01.usda
+# stand: how much of the picture's height the figure has when it is
+# first brought in, at rest in the picture's middle.
+stand	0.8
+# joint: a joint a person sets, named as script/character/mark.py names
+# it, in the order data/character/mark.tsv lists them; then where it is
+# on the rig: a joint of the skeleton, or between two of them (a second
+# joint, and how far toward it). The head is the middle of the head,
+# between the ears.
+joint	head	ear_L	ear_R	0.5
+joint	neck	spine_004
+joint	shoulder.R	upper_arm_R
+joint	elbow.R	forearm_R
+joint	wrist.R	hand_R
+joint	shoulder.L	upper_arm_L
+joint	elbow.L	forearm_L
+joint	wrist.L	hand_L
+joint	hip.R	thigh_R
+joint	hip.L	thigh_L
+joint	knee.R	shin_R
+joint	ankle.R	foot_R
+joint	knee.L	shin_L
+joint	ankle.L	foot_L
+# The tip of her nose, which says the way her face looks (`front:` the one
+# of the joints whose names hold the word that stands farthest before her,
+# as mark.py finds it), and each hand's knuckle, the head of the middle
+# finger's first bone, which says how her hand is folded.
+joint	nose	front:nose
+joint	knuckle.R	f_middle_01_R
+joint	knuckle.L	f_middle_01_L
+# bone: a line drawn between two joints.
+bone	head	neck
+bone	neck	shoulder.L
+bone	neck	shoulder.R
+bone	hip.L	hip.R
+bone	shoulder.L	hip.L
+bone	shoulder.R	hip.R
+bone	shoulder.L	elbow.L
+bone	elbow.L	wrist.L
+bone	shoulder.R	elbow.R
+bone	elbow.R	wrist.R
+bone	hip.L	knee.L
+bone	knee.L	ankle.L
+bone	hip.R	knee.R
+bone	knee.R	ankle.R
+bone	head	nose
+bone	wrist.R	knuckle.R
+bone	wrist.L	knuckle.L
+# from: where a picture can have been taken from, which a person
+# chooses under the picture: its name; the way from her to the eye, in
+# her own space (+x her left, -y before her, +z up) - a first reading,
+# which script/character/mark.py turns as far as 60 degrees either way
+# to where the marks fit; the row of data/text.tsv that names it; and
+# how she is brought in for it: `facing` the eye, her left at the
+# picture's right, or `turned` from it, her left at the picture's left.
+# From a side she is brought in as from the front, each joint apart, so
+# every one can be taken hold of. The first is a pose's until another is
+# chosen.
+from	front	0	-1	0.05	view.pose.front	facing
+from	left	1	-0.12	0.05	view.pose.left	facing
+from	right	-1	-0.12	0.05	view.pose.right	facing
+from	back	0	1	0.05	view.pose.back	turned
+# deep: a joint that can be set nearer the eye, or farther from it, than
+# the joint it hangs from (the wheel over it, or a press that does not
+# move it): which way its limb points, which a flat picture does not
+# say. How far follows from how short the limb is drawn.
+deep	elbow.R
+deep	wrist.R
+deep	elbow.L
+deep	wrist.L
+deep	knee.R
+deep	ankle.R
+deep	knee.L
+deep	ankle.L
+# depth: what a joint set nearer, then one set farther, is called in a
+# pose's table, and the row of data/text.tsv that says it in the window.
+depth	near	view.pose.near
+depth	far	view.pose.far
+# seed: how far, at the least, script/character/pose.py points a limb
+# toward the eye or from it before the move is mended, where a joint is
+# set nearer or farther and the move does not point it so already: of an
+# arm's way (a share of the whole way), a knee's pole and a foot's place
+# (metres).
+seed	aim	0.7
+seed	knee	0.5
+seed	step	0.25
+#
+# A pose that is kept is also written as a table of its own, which the
+# Blender scripts read (src/part/viewer/row.rs, script/character/pose.py).
+#
+# keep: the folder the tables go in, from this crate's own (in the
+# person's Phiogy folder where the crate is not on the disk), and what
+# the scripts call a table in it.
+keep	data/character/pose	pose
+# note: a line at the table's head.
+note	A pose set by hand over its picture in Phiogy (the viewer's Pose pen), written as
+note	data/character/mark.tsv writes one: the picture, what the pose is of, where the picture
+note	was taken from (as chosen in the window, a first reading: mark.py turns it about her to
+note	where the marks fit best), and a mark a joint, in hundredths of the picture across and
+note	down. deep: a joint set nearer the eye (near) or farther from it (far) than the joint it
+note	hangs from; pose.py points the limb that way before the move is mended. Under them its
+note	move, written as data/character/act.tsv writes one: at rest until
+note	`python -I script/character/pose.py {pose} --mend 6` brings it to the marks.
+note	Kept again in Phiogy, the picture, the view, the marks and the depths are written anew;
+note	the rest stays.
+# row: a row the table has, written anew each time the pose is kept.
+# first: a row written only while the table has none that begins so, so
+# what a person or the script put there since stays. `{pose}` is the
+# pose's name (its picture's), `{file}` where the picture is, `{table}`
+# what the scripts call this table, `{view}` the way the picture was
+# taken from; a row with `{joint}` is written for every joint, `{across}`
+# and `{down}` where it is; one with `{deep}` only for a joint set nearer
+# or farther, `{deep}` saying which.
+row	folder	.
+row	picture	{pose}	{file}	0	0	1	1
+first	of	{pose}	{table}	{pose}	shod	pink	ground
+row	view	{pose}	{view}
+row	mark	{pose}	{joint}	{across}	{down}
+row	deep	{pose}	{joint}	{deep}
+first	lean	{pose}	0	0	0	0	0	0

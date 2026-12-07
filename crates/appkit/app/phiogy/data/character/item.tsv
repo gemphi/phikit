@@ -1,0 +1,128 @@
+# Every item of the designer's files, each kept in a file of its own under its kind
+# (script/character/item.py): `<work>/<out>/<kind>/<name>.blend`, a picture beside it, and one
+# list of them all, `<work>/<out>/item-list.tsv`. The designer's files are only read. The
+# shoes of heel.tsv's `heel` rows (the polished file's fifteen) are items too, under the same
+# names; the files themselves are heel.tsv's `file` rows.
+#
+# out: the folder of the work folder the items are kept in.
+out	item
+#
+# rig: a file whose pieces are weighted to the character's own rig; that rig, as the file
+# names it. In an item's file it stands at rest where our character's stands (the origin, no
+# action), and a piece that is weighted to its bones but bound to nothing is bound to it.
+rig	rigged	rig..002
+#
+# kind: the first word of an item's name; the kind it is, which is the folder it is kept in.
+kind	heel	heel
+kind	ankle	ankle-boot
+kind	high	high-boot
+kind	sandal	sandal
+kind	mule	mule
+kind	sneaker	sneaker
+kind	lace	lace
+kind	sole	sole
+kind	chip	chip
+kind	logo	logo
+kind	stitch	stitch
+kind	body	body
+kind	eye	eye
+kind	brow	brow
+kind	lash	lash
+kind	nose	nose
+kind	mole	mole
+kind	mouth	mouth
+kind	hair	hair
+kind	bow	bow
+kind	pearl	earring
+kind	rig	rig
+kind	stage	stage
+kind	character	character
+kind	lobe	earring
+kind	rope	necklace
+kind	cuff	cuff
+kind	crown	tiara
+kind	pin	brooch
+#
+# made: a table of ours whose jewels are items too (item_made.py), under their own names:
+# an earring made on its own, the rest made for the character as it stands.
+made	lobe
+made	rope
+made	cuff
+made	crown
+made	pin
+#
+# item: name; file; what it is there - collections, or `object:` and an object's name, `|`
+# between, as the file names them (spaces at their ends dropped). What is named is shown in
+# its own file even where the designer's file hides it (a spare lace, the sandal); what lies
+# inside it keeps its own showing.
+#
+# The shoes, each on both feet. The numbers are the designer's own (`Heel 04-M` is 04); the
+# kind is what the shoe is, as its picture shows it: the designer calls a mule, two ankle
+# boots and a sandal all `Heel`. `Heel_grp`, hidden in the file, is the sandal of
+# High_Heel_11.blend.
+# The seven that are not sneakers carry the numbers of the PR heels (Drive: PR-HEELS,
+# PR-HEEL-01 to -18), which the client said not to touch (2026-12-03): they are kept here as
+# the items they are, and worn by no one (heel.tsv).
+item	mule-01	rigged	Heel-01-S-Grp
+item	ankle-04	rigged	Heel 04-M
+item	ankle-17	rigged	Heel 17.001
+item	sandal-50	rigged	Heel 50.001
+item	high-02	rigged	Heel-Boot-02
+item	high-03	rigged	Boot-Heel-03
+item	sandal-11	rigged	Heel_grp
+item	sneaker-01	rigged	Whims_01_GRP
+item	sneaker-02	rigged	Whims-02_GRP
+item	sneaker-03	rigged	Whims-03_GRP
+item	sneaker-04	rigged	Whims_04_GRP
+#
+# The parts of the sneakers that stand on their own: each lace a sneaker can take, its sole,
+# its chip, its logo, its stitching. The number is the sneaker's.
+item	lace-01-braided-leather	rigged	object:Braided_Leather_GEO
+item	lace-01-braided-rope	rigged	object:Braided_Rope_Laces_GEO
+item	lace-01-rope	rigged	object:Rope_Laces_GEO|object:Rope_Laces_GEO.001
+item	lace-01-flat	rigged	object:Whims_01_Sneaker_Flat_Laces_GEO
+item	lace-01-cube	rigged	Cube_Laces
+item	lace-01-round	rigged	Round_Laces
+item	lace-04-braided-leather	rigged	object:Braided_Leather_Laces_GEO.001
+item	lace-04-braided-rope	rigged	object:Braided_Rope_Laces_GEO.003
+item	lace-04-twined	rigged	object:Twined_Laces_GEO.001
+item	lace-04-round	rigged	Cube_Laces_GRP.002
+item	lace-04-flat	rigged	Flat_Standard_Laces_GRP.001
+item	lace-04-link	rigged	Laces_Links_GRP.003
+item	sole-01	rigged	Sole_GRP
+item	sole-04	rigged	Sole_GRP.003
+item	chip-04	rigged	Chip_Notify_Grp.003
+item	logo-04	rigged	Sneaker_Logo_GRP.001
+item	stitch-04	rigged	Stitches_GRP.003
+#
+# The character the shoes are shown on, part by part, and whole.
+item	body-01	rigged	object:Full-body .001
+item	eye-01	rigged	object:Eye.L.001|object:Eye.R.001
+item	brow-01	rigged	object:Eyebrows.001
+item	lash-01	rigged	object:Eyelashes.001
+item	nose-01	rigged	object:Nose.002
+item	mole-01	rigged	object:Mole.001
+item	mouth-01	rigged	Mouth-Grp.001
+item	hair-01-face	rigged	object:Face-Hair.001
+item	hair-01-strand	rigged	object:Hair-Strands.001
+item	hair-01-base	rigged	object:Hair-base.001
+item	hair-01-frame	rigged	object:Hair-framing-face..001
+item	hair-01-ponytail	rigged	object:Pony-Tail.001
+item	bow-01	rigged	object:Bow.002
+item	pearl-01	rigged	Earrings-Grp.001
+item	rig-01	rigged	Rig-Grp.004
+item	rig-01-meta	rigged	Metarig-Grp.001
+item	character-01	rigged	Female-Character 01
+#
+# What the file is pictured with.
+item	stage-01-camera	rigged	ortho_cam_grp
+item	stage-01-turn	rigged	turn_cam+light_grp
+item	stage-01-light	rigged	lighting_grp
+#
+# view: where an item's picture is taken from (x across, y along, -y its front; z up).
+# side: pixels a side. room: the share of the picture left clear round the item. fine: the
+# most points a piece is rounded to for its picture (its own rounding, levels dropped to fit).
+view	0.72	-0.62	0.32
+side	640
+room	0.12
+fine	2000000

@@ -30,13 +30,28 @@ pub struct Sheet {
 const APART: char = '|';
 
 /// A place as it is kept: its two shares.
-fn place(point: PPoint) -> String {
+pub(super) fn place(point: PPoint) -> String {
     format!("{:.4},{:.4}", point.x, point.y)
 }
 
-fn read(word: &str) -> Option<PPoint> {
+pub(super) fn read(word: &str) -> Option<PPoint> {
     let (x, y) = word.split_once(',')?;
     Some(PPoint::new(x.parse().ok()?, y.parse().ok()?))
+}
+
+/// A line through places in the window, as round dots along it as thick
+/// as `thick`.
+pub(super) fn line(paint: &mut dyn PPaint, place: &[PPoint], thick: f32, colour: PColor) {
+    let dot = |paint: &mut dyn PPaint, p: PPoint| paint.round(PRect::new(p.x - thick / 2.0, p.y - thick / 2.0, thick, thick), thick / 2.0, colour);
+    place.first().into_iter().for_each(|p| dot(paint, *p));
+    for pair in place.windows(2) {
+        let (a, b) = (pair[0], pair[1]);
+        let steps = ((b.x - a.x).hypot(b.y - a.y) / (thick / 3.0)).ceil().max(1.0) as usize;
+        (1..=steps).for_each(|step| {
+            let t = step as f32 / steps as f32;
+            dot(paint, PPoint::new(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
+        });
+    }
 }
 
 /// The inks, as colours, in their order.
@@ -108,19 +123,7 @@ impl Sheet {
         let at = |p: PPoint| PPoint::new(shown.origin.x + p.x * shown.size.width, shown.origin.y + p.y * shown.size.height);
         for mark in &self.done {
             match mark {
-                Mark::Line { ink, point } => {
-                    let place: Vec<PPoint> = point.iter().map(|p| at(*p)).collect();
-                    let dot = |paint: &mut dyn PPaint, p: PPoint| paint.round(PRect::new(p.x - thick / 2.0, p.y - thick / 2.0, thick, thick), thick / 2.0, colour(ink));
-                    place.first().into_iter().for_each(|p| dot(paint, *p));
-                    for pair in place.windows(2) {
-                        let (a, b) = (pair[0], pair[1]);
-                        let steps = ((b.x - a.x).hypot(b.y - a.y) / (thick / 3.0)).ceil().max(1.0) as usize;
-                        (1..=steps).for_each(|step| {
-                            let t = step as f32 / steps as f32;
-                            dot(paint, PPoint::new(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
-                        });
-                    }
-                }
+                Mark::Line { ink, point } => line(paint, &point.iter().map(|p| at(*p)).collect::<Vec<_>>(), thick, colour(ink)),
                 Mark::Word { ink, at: place, text } => paint.text(at(*place), text, colour(ink)),
             }
         }

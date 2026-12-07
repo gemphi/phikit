@@ -10,9 +10,9 @@ import bpy
 import brow
 import earring
 import face
+import glove
 import hairdo
 import hat
-import heel
 import jewel
 import lash
 import morph
@@ -22,7 +22,9 @@ import table
 import usd
 
 
-KIRO = ('kiro', 'kiro-v2', 'kiro-v3', 'kiro-v4', 'kiro-v5', 'kiro-v6', 'kiro-v7', 'kiro-v8')
+KIRO = ('kiro', 'kiro-v2', 'kiro-v3', 'kiro-v4', 'kiro-v5', 'kiro-v6', 'kiro-v7', 'kiro-v8',
+       'kiro-v9', 'kiro-v10', 'kiro-v11', 'kiro-v12', 'kiro-v13', 'kiro-v14', 'kiro-v15', 'kiro-v16',
+       'kiro-v17', 'kiro-v18', 'kiro-v19', 'kiro-v20', 'kiro-v21', 'kiro-v22', 'kiro-v23', 'kiro-v24')
 
 
 def read():
@@ -33,13 +35,15 @@ def read():
         rows = rows + table.rows('base')  # the 16 base faces (script/character bases)
     if (table.DATA / 'phigal.tsv').exists():
         rows = rows + table.rows('phigal')  # the 32 phigal faces (script/character phigal)
+    if (table.DATA / 'phigal-v2.tsv').exists():
+        rows = rows + table.rows('phigal-v2')  # the second generation: phigal-21 blonde
     for name in KIRO:
         if (table.DATA / ('%s.tsv' % name)).exists():
             rows = rows + table.rows(name)  # the 64 kiro faces, 8 a file (doc/kiro-characters.md)
     people = [dict(zip(('key', 'name', 'hair', 'after'), row)) for row in table.of(rows, 'character')]
     pairs, brows, lashes = earring.worn(), brow.worn('brow'), brow.worn('lash')
     pieces, kinds = jewel.worn(), {name: kind for name, kind, _, _ in jewel.generations()}
-    heels, hats = heel.worn(), hat.worn()
+    hats, gloves = hat.worn(), glove.worn()
     for person in people:
         person['set'] = {control: float(value) for who, control, value in table.of(rows, 'set') if who == person['key']}
         person['colour'] = {look: colour for who, look, colour in table.of(rows, 'colour') if who == person['key']}
@@ -52,6 +56,8 @@ def read():
         person['hat2'] = hats.get(person['key'])
         person['hat'] = not person['hat2'] and any(row[0] == person['key'] for row in table.of(rows, 'hat'))
         person['earring'] = pairs.get(person['key'])
+        # Its glove, built in code (data/character/glove.tsv), where it wears one.
+        person['glove'] = gloves.get(person['key'])
         # Its brows and lashes, built in code, where brow.tsv and lash.tsv name them; the
         # brows wear the hair's colour unless the character names a `brow` colour.
         person['brow'], person['lash'] = brows.get(person['key']), lashes.get(person['key'])
@@ -59,8 +65,6 @@ def read():
         # those does not wear the file's own.
         person['jewels'] = pieces.get(person['key'], [])
         person['necklace'] = any(kinds[name] == 'necklace' for name in person['jewels'])
-        # Its own heel, built in code (heel.tsv), where it wears one in place of the file's shoe.
-        person['heel'] = heels.get(person['key'])
         if 'hair' in person['colour']:
             person['colour'].setdefault('brow', person['colour']['hair'])
         person['embroidery'] = [row[1:] for row in table.of(rows, 'embroidery') if row[0] == person['key']]
@@ -82,7 +86,8 @@ def dressed(person, wear):
     if person.get('necklace'):
         out = [one for one in out if one != ('clothing', 'necklace')]
     out += [('jewel', 'jewel-%s' % name) for name in person.get('jewels', [])]
-    return out + ([('clothing', 'hat-v2-%s' % person['hat2'])] if person.get('hat2') else [])
+    out += [('clothing', 'hat-v2-%s' % person['hat2'])] if person.get('hat2') else []
+    return out + ([('clothing', 'glove-%s' % person['glove'])] if person.get('glove') else [])
 
 
 def faced(person, own, built):
@@ -170,6 +175,10 @@ def make(*only):
     built = brow.build(bpy.context.scene) + lash.build(bpy.context.scene, rig)
     # The necklaces, bracelets and anklets built in code, every generation of them
     # (data/character/jewel.tsv and jewel-v2, jewel-v3), shared files.
+    # The clear gloves built in code (data/character/glove.tsv), shared files.
+    for one in glove.build(bpy.context.scene, rig):
+        source['part'].append(one)
+        thing[one['key']] = bpy.data.objects[one['key']]
     for one in jewel.build(bpy.context.scene, rig):
         source['part'].append(one)
         thing[one['key']] = bpy.data.objects[one['key']]

@@ -1,0 +1,79 @@
+# Sixteen microphones (script/character/mike.py), after the client's words of 4 December 2026:
+# "create 16 microphones ... high end Dior Chanel and all quality effects". Four silhouettes,
+# each in four finishes; every one is turned about its upright as her own microphone is
+# (prop.py), with rings and crystals set on it. No likeness of any maker's piece: the shapes
+# are the show's own.
+#
+# shape: a part of a silhouette - the silhouette; the part; the look it takes (body, trim,
+# grille); its outline from the foot up, each point how far from the upright : how high
+# (metres). A hand closes round 0.035 across.
+# classic: a tapered handle, one collar, a ball grille.
+shape	classic	handle	body	0:0	0.0125:0	0.0140:0.004	0.0170:0.148	0.0185:0.154
+shape	classic	collar	trim	0.0185:0.154	0.0215:0.156	0.0215:0.164	0.0180:0.166
+shape	classic	grille	grille	0.0180:0.166	0.0240:0.172	0.0285:0.188	0.0290:0.198	0.0262:0.212	0.0170:0.224	0:0.228
+# wand: long and slim, a foot cap, two fine collars, a small capsule grille.
+shape	wand	cap	trim	0:0	0.0120:0	0.0128:0.003	0.0128:0.012	0.0110:0.014
+shape	wand	handle	body	0.0110:0.014	0.0118:0.016	0.0130:0.176	0.0138:0.180
+shape	wand	collar	trim	0.0138:0.180	0.0160:0.182	0.0160:0.186	0.0142:0.188	0.0160:0.190	0.0160:0.194	0.0140:0.196
+shape	wand	grille	grille	0.0140:0.196	0.0175:0.202	0.0185:0.214	0.0185:0.234	0.0160:0.246	0:0.252
+# deco: a stepped foot, a waisted handle, three rings, a tall banded pill of a grille.
+shape	deco	foot	trim	0:0	0.0190:0	0.0190:0.004	0.0160:0.006	0.0160:0.010	0.0135:0.012
+shape	deco	handle	body	0.0135:0.012	0.0120:0.060	0.0125:0.110	0.0160:0.138
+shape	deco	ring	trim	0.0160:0.138	0.0195:0.140	0.0195:0.144	0.0170:0.146	0.0195:0.148	0.0195:0.152	0.0170:0.154	0.0195:0.156	0.0195:0.160	0.0170:0.162
+shape	deco	grille	grille	0.0170:0.162	0.0230:0.168	0.0245:0.180	0.0245:0.224	0.0220:0.238	0.0120:0.248	0:0.250
+shape	deco	band	trim	0.0248:0.198	0.0262:0.199	0.0262:0.205	0.0248:0.206
+# couture: a flared foot, a handle drawn in at the waist, a wide collar, a broad low grille.
+shape	couture	handle	body	0:0	0.0200:0	0.0205:0.003	0.0150:0.030	0.0128:0.090	0.0150:0.140	0.0200:0.158
+shape	couture	collar	trim	0.0200:0.158	0.0250:0.160	0.0262:0.165	0.0250:0.170	0.0205:0.172
+shape	couture	grille	grille	0.0205:0.172	0.0290:0.180	0.0325:0.194	0.0320:0.206	0.0270:0.218	0.0150:0.226	0:0.228
+#
+# finish: a look of a finish - the finish; the look; its colour; how like metal it is; how
+# rough (of 1).
+finish	gold	body	#d8b257	1.0	0.22
+finish	gold	trim	#f1d58a	1.0	0.15
+finish	gold	grille	#b8923c	1.0	0.35
+finish	noir	body	#101013	0.0	0.12
+finish	noir	trim	#e3c06a	1.0	0.18
+finish	noir	grille	#cfa94f	1.0	0.32
+finish	pearl	body	#f3ede2	0.0	0.18
+finish	pearl	trim	#e2a58c	1.0	0.18
+finish	pearl	grille	#d99880	1.0	0.32
+finish	pave	body	#c9ced8	1.0	0.25
+finish	pave	trim	#eef1f6	1.0	0.12
+finish	pave	grille	#aab0bc	1.0	0.35
+finish	pave	gem	#f6f8fd	0.0	0.04
+finish	noir	gem	#f6f8fd	0.0	0.04
+finish	pearl	gem	#f6f8fd	0.0	0.04
+finish	gold	gem	#f6f8fd	0.0	0.04
+#
+# gem: crystals a finish sets on a look - the finish; the look they are set on; between what
+# shares of that part's height; how far apart up it and round it (metres); a crystal's width.
+# pave: the whole handle paved; noir and pearl: one row round the collar; gold: none.
+gem	pave	body	0.06	0.96	0.0062	0.0062	0.0052
+gem	noir	trim	0.50	0.50	0.0060	0.0058	0.0046
+gem	pearl	trim	0.50	0.50	0.0060	0.0058	0.0046
+#
+# mike: one of the sixteen - its name; its silhouette; its finish.
+mike	classic-gold	classic	gold
+mike	classic-noir	classic	noir
+mike	classic-pearl	classic	pearl
+mike	classic-pave	classic	pave
+mike	wand-gold	wand	gold
+mike	wand-noir	wand	noir
+mike	wand-pearl	wand	pearl
+mike	wand-pave	wand	pave
+mike	deco-gold	deco	gold
+mike	deco-noir	deco	noir
+mike	deco-pearl	deco	pearl
+mike	deco-pave	deco	pave
+mike	couture-gold	couture	gold
+mike	couture-noir	couture	noir
+mike	couture-pearl	couture	pearl
+mike	couture-pave	couture	pave
+#
+# sheet: how the sixteen are set out for their picture - how many a row; how far apart
+# (metres); how far each row behind stands back, and up (on steps); the steps' colour.
+sheet	4	0.125	0.090	0.225	#4a1228
+# eye: the sheet's picture - the way from its middle to the camera (x y z); its middle (x y
+# z); how wide it shows there (metres); its lens; its pixels across and down.
+eye	0.10	-1	0.16	0.188	0.135	0.42	1.42	70	1600	1200

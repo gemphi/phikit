@@ -188,6 +188,15 @@ view.keep	Save
 view.kept	Saved
 view.sketch	Sketch
 view.text	Text
+view.pose	Pose
+view.pose.from	Where the picture was taken from
+view.pose.front	Front
+view.pose.left	Her left
+view.pose.right	Her right
+view.pose.back	Back
+view.pose.near	nearer
+view.pose.far	farther
+view.pose.deep	{joint} - {depth}
 view.prev	Previous
 view.next	Next
 view.zoom	Zoom in
@@ -206,6 +215,7 @@ stream.none	Nothing was said here yet.
 stream.today	Today
 stream.hour	%H:%M
 stream.write	Message {room}
+stream.signin	Sign in to write in {room}.
 stream.thread	Answer {thread}
 stream.close	Close the thread
 stream.answer	Replying to {name}
@@ -473,6 +483,8 @@ viewport.four	Four views
 viewport.wire	Wireframe
 viewport.save	Save as USDZ
 viewport.picture	Save as a picture
+viewport.bend	Pose
+viewport.rest	Rest
 variant.of	{name}, {number} of {count}
 view3d.main	Perspective
 view3d.top	Top
@@ -535,6 +547,7 @@ kind.sound	Sound
 kind.profile	Profile
 kind.club	Club
 item.head	Inspector
+wear.head	Showroom
 item.back	Back to the library
 item.set	Make a set of it
 item.about	About

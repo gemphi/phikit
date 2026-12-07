@@ -1,0 +1,62 @@
+# The third generation of hair built in code (script/character/hairdo.py), beside the first
+# nine styles and the second generation's sixteen weaves, which are left exactly as they are.
+# These are the loose, "Western" styles the collection asks for: smooth shells, gathered hair
+# let fall, round curl and a bald scalp. The second generation's names took a `v2-` prefix;
+# these take `v3-` (GENERATIONS gets ('hairdo-v3', 'v3-') in script/character/hairdo.py), so
+# the new styles stand beside the old ones and can be compared with them. Every style still
+# stands on a copy of the scalp cap (`tail_base`) and is grown over it the way shell()/ball()
+# grow hair, so it fits the head and follows the brows; a hair-mass shell is emitted under it.
+#
+# shell:  one smooth shell grown out of the cap (loose_shell), no weave and no gather
+#   crop        a short, close crop all round
+#   side-part   a smooth chin-length shell with a side parting
+#   bob-bangs   a classic chin bob with a straight fringe
+#   bob         the same bob parted in the middle, no fringe
+#   lob         a longer bob falling to the shoulder
+#   pixie       a very short pixie, swept to one side
+# loose:  hair gathered and let fall, or hung as a curtain (loose_strands)
+#   bun         a low bun wound flat at the nape
+#   top-knot    a knot wound standing on the crown
+#   double-buns two buns, one each side of the crown
+#   high-pony   a single high ponytail falling behind
+#   low-pony    a single low ponytail gathered at the nape
+#   pigtails    two tails, one each side
+#   straight-long  a straight curtain falling from the whole scalp
+#   wavy-long      the same curtain with a loose wave along it
+# curl:   round curl volume grown with lump()/ball() (no weave)
+#   afro        a full round halo of curls
+#   curly-out   a looser cloud of curls standing further out
+# bald:   the bare scalp, no hair built over the cap
+#
+# measures by kind (lengths in metres, angles in degrees, shares are fractions):
+#   shell takes `thick` (the shell's fullest push off the cap), `length` (how far it falls past
+#     the hairline), `coverage` (the polar reach of the shell over the head), `part` (none,
+#     middle or side) and `fringe` (a front bang's drop, 0 for none);
+#   loose takes `fall` (gather, tied at a point, or curtain, hung from the whole scalp), `up`
+#     and `back` (the way to the gather point from the head's middle, as coil's are), `spread`
+#     (how far paired gathers sit to the side), `tails` (how many gathers, 0 for a curtain),
+#     `knot` (bun wound flat, top wound standing, or none to let it fall), `radius` and `turns`
+#     (a wound knot's size and winding), `length` (a falling tail or curtain's drop), `bundle`
+#     (a falling lock's radius) and `wave` (a loose ripple along the fall, 0 straight);
+#   curl takes `thick`, `curl` (a coil's height), `freq` (how close the coils are, a radian a
+#     metre), `radius` (the curl cloud's reach) and `lift` (how far it stands off the scalp);
+#   bald takes no measures.
+#
+# hairdo	name	kind	measures
+hairdo	crop	shell	thick=0.012 length=0.02 coverage=120 part=none fringe=0.0
+hairdo	side-part	shell	thick=0.016 length=0.10 coverage=132 part=side fringe=0.0
+hairdo	bob-bangs	shell	thick=0.018 length=0.16 coverage=140 part=none fringe=0.07
+hairdo	bob	shell	thick=0.018 length=0.16 coverage=140 part=middle fringe=0.0
+hairdo	lob	shell	thick=0.018 length=0.24 coverage=146 part=side fringe=0.0
+hairdo	pixie	shell	thick=0.010 length=0.01 coverage=116 part=side fringe=0.02
+hairdo	bun	loose	fall=gather up=0.55 back=1.0 tails=1 knot=bun radius=0.050 turns=2.0
+hairdo	top-knot	loose	fall=gather up=1.0 back=0.3 tails=1 knot=top radius=0.035 turns=2.5
+hairdo	double-buns	loose	fall=gather up=0.9 back=0.35 spread=0.55 tails=2 knot=bun radius=0.040 turns=2.0
+hairdo	high-pony	loose	fall=gather up=0.95 back=0.3 tails=1 knot=none length=0.42 bundle=0.030 wave=0.10
+hairdo	low-pony	loose	fall=gather up=0.45 back=1.0 tails=1 knot=none length=0.46 bundle=0.032 wave=0.08
+hairdo	pigtails	loose	fall=gather up=0.6 back=0.2 spread=0.6 tails=2 knot=none length=0.34 bundle=0.022 wave=0.10
+hairdo	straight-long	loose	fall=curtain tails=0 knot=none length=0.50 bundle=0.004 wave=0.0
+hairdo	wavy-long	loose	fall=curtain tails=0 knot=none length=0.48 bundle=0.004 wave=0.40
+hairdo	afro	curl	thick=0.060 curl=0.0110 freq=150 radius=0.140 lift=0.020
+hairdo	curly-out	curl	thick=0.045 curl=0.0130 freq=120 radius=0.120 lift=0.030
+hairdo	bald	bald	-

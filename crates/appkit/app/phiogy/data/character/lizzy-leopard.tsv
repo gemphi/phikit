@@ -1,0 +1,33 @@
+# The Lizzy Show: the leopard scarf (the client's pictures of 5 December 2026,
+# runway-sunglasses-leopard-scarf.webp: a long black coat, a leopard-spotted silk scarf wound
+# high round the neck). The garments only - our own character, no likeness.
+# Made with the formula: a fine black top under; the coat a thick shell of her skin with its
+# sleeves, opened before her, its skirts a hung wrap; the scarf a soft thick shell of her neck
+# and the top of her chest (a snood), tan, set with small dark spots (stud.py domes).
+sheath	top	0.003	0.880	1.380	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+look	top	coat
+sheath	coat	0.020	0.950	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	coat	0.950	1.440	0.080	0.060
+look	coat	coat
+wrap	hem	0.030	0.320	0.990	0.990	0.350
+hang	hem
+slit	hem	0.000	0.990	0.120
+look	hem	coat
+sheath	scarf	0.024	1.380	1.560	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+look	scarf	scarf
+stud	scarf	0.022	0.0075	dome	round	spot
+sheath	tights	0.0015	0.130	0.900	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+look	tights	tights
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	high-13	heel
+colour	leopard	coat	#0f0f11
+colour	leopard	scarf	#b98a4e
+colour	leopard	spot	#2a1a10
+colour	leopard	tights	#16131a
+colour	leopard	heel	#0f0f11
+shine	coat	0.0	0.5
+shine	scarf	0.0	0.45
+shine	spot	0.0	0.5
+shine	tights	0.2	0.35
+shine	heel	0.5	0.3

@@ -1,0 +1,69 @@
+# The room a scene stands in in the Lava City (script/character/room.py --table room-lava),
+# written as room.tsv is. The client, 5 December 2026, to the pose session: "where the lava
+# city queen ? scene" - there was none. The city is the designer's own Bold City 9 (Lava
+# City, land Lava Scene); the place is where the designer stood a figure in it: the file's
+# collection `POSE 03`, on an upper terrace of the building BUILDING-FLOWER-23, with its own
+# cameras 1.3 to 2.7 m off. Nothing of the city is drawn anew or changed: the terrace and
+# what is seen from it are taken out as they are. Measured in the file on 6 December 2026
+# (read only, nothing saved).
+#
+# from: the city's file, from the work folder (read where the designer's file lies: it is not
+# copied, 340 MB; 50 of its 178 pictures are packed in it, the others are not on this machine).
+from	../../OLD-IMAGES/LAVA-CITY-WITH-POSE 03.blend
+# room: where the place's middle is in the city (x y: where the designer's figure stands -
+# its rigs `metarig.008` and `rig.001` at 15.72 27.05); how far round the middle everything
+# is taken whole (metres: the flying cars parked 12 m off on the same terrace are not seen
+# from the designer's cameras and stay behind - each is 2.4 million faces as rendered); then,
+# as room.tsv, how far round it small things are left behind and how small (none here: what
+# is left is named in `behind`, so the terrace's own pots and plants 3 m off are taken).
+room	15.72	27.05	10	0	0
+# level: an open place - no glass stands round it. The height its floor is at: the designer's
+# rigs stand at 8.29, the boots' soles at 8.29 (the terrace's floor there, FLOOR-02.003, is a
+# cage at 8.242 made 0.060 thick upward: its top is at 8.302, the designer's figure 12 mm in it).
+level	8.29
+# behind: what of the designer's stays in the city whatever its size - the collection of the
+# posed figure with all it wears and carries (277 things: the mannequin, dress, boots, three
+# bags, hat, its cameras); and one flying car the designer has hidden in the view (its eye is
+# shut, though renders are left on) that stands over the very spot, the figure inside it.
+behind	POSE 03	flying car_09_(Phantom Black)_geo_grp.014
+# stand: the scene stands at the place's middle itself.
+stand	0
+# far: what of the rest of the city is taken to be seen from the terrace - everything at
+# least so many metres across; and nothing wider than the second measure (the river of lava
+# is 392 across, the mountain islands 365).
+far	9	420
+# faces: what the room has behind where a figure stands (x y): a point the way the designer's
+# own camera of this pose looks (`Camera` of POSE CAMERAS, at 14.04 29.10 9.07, looking
+# 0.66 -0.75 0.01 through a 50 mm lens: a hundred metres on from the figure).
+faces	81.7	-48.0
+# fine: how finely what is taken is rounded (levels of the designer's own rounding kept):
+# within the reach the room is taken whole, and beyond it. As the designer renders it the
+# place and what is seen from it come to twelve million faces - Blender held 12 GB of this
+# machine's 32 for one plain look on 6 December 2026 and was stopped; the Acro City room is
+# 3.9 million. One level everywhere is 2.26 million (two near and none beyond: 3.4 million,
+# 2.4 of them one flying car that hovers 10 m over the terrace, and the far buildings stand
+# as bare cages; one beyond with two near: 4.2 million).
+fine	1	1
+# kept: how what is taken is kept - `cast`: each thing worked out once in the city's own file
+# (its rounding, thickness and mirrors, and the bends that 29 curves, 43 lattices and 97
+# shrinkwraps elsewhere in the city give some) and kept as a plain mesh; and every copy of a
+# collection made real, each mesh of it a thing of its own sharing the cast mesh. Two reasons,
+# both measured on 6 December 2026. Kept with their workings, a scene that brings the room in
+# holds 2.3 GB once it is worked out and 8.3 GB at the height of one plain render - a staging
+# run was stopped at 7.8 GB. And this city's buildings are a wedge that is itself part of the
+# scene plus copies of that wedge round the building: room.py takes the wedge's own things out
+# of their collection into the room's, so the copies came out empty - the wavy rail and the
+# spike fence behind the designer's figure were missing from the first three cuts (seen on the
+# grid against the designer's own figure, singer/sheet/queen-beside-grid.jpg). Cast: 732
+# meshes, 2.4 million faces, standing as 3,143 things (9 million faces drawn).
+kept	cast
+# plain: how a look of the designer's whose colour is worked out by nodes is shown in the
+# plain view - `mean`: the mean of the colours its workings mix (palette.py). The city's reds
+# are mixed through pattern pictures that are not on this machine, or ramped over a noise;
+# left alone, the plain view shows what the designer's viewport had: pale blue and grey walls.
+plain	mean
+# look: as room.tsv - the looks of things that came without any. The designer's file has its
+# own looks; `rest` is the dark red of its rock for what has none.
+look	rest	#7a1f2a	1
+# to: the files the room is kept in, from the work folder; the name of its collection.
+to	singer/city/bc-09/lava-terrace-room.blend	singer/city/bc-09/lava-terrace-room.usdc	lava-terrace-room

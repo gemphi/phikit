@@ -1,0 +1,105 @@
+# The LS fashion house's third shoe line (ls-fashion.tsv has what the house's lines share).
+# The client, 8 December 2026, with a shoe sheet of sixteen (sheet16: a scalloped green and cream
+# ankle boot, ribbon-tied wedge flats, ankle-strap platform pumps on stilettos and a block heel, a
+# two-tone slingback, a toe-post wedge) and a show's laced thigh boot (show): a complete line of
+# its own. Its boots and booties are this line, made from the designer's heel 14 - boot 14's
+# ankle bootie, the same sole unit and side detail (item/heel/heel-14.blend, only read). Its pumps
+# and flats are the line Treize. Cut and colour only: no house's logo, name or print is copied.
+#
+# line: its key; its name; what it is. build: how its shoes are shaped (boot: ls_shoe_shape.py).
+# boot: what the line's boot is called.
+line	talon	Talon	the third shoe line: heel 14, boot 14's ankle bootie, in eight forms after the shoe sheet
+build	boot
+boot	heel 14
+# source: the item the boot is (item.py finds its file); its three pieces by the designer's names.
+source	heel-14
+piece	upper	Heel 14 Body
+piece	sole	Heel.003
+piece	detail	Side detail 01.003
+# out: the work folder's folder the line's pictures, workbooks and index go into, a folder a shoe.
+out	ls-fashion/talon
+#
+# shoe: its key; its file (an item, under its kind's folder); the kind; its house name; what it
+#   is; who wears it; the references it is made after (`|` between).
+shoe	bas	ls-bas-h14	ankle-boot	Talon Bas	low shoe boot in ivory, black cap toe, a walking block heel	ladies|armies	sheet16
+shoe	dentelle	ls-dentelle-h14	ankle-boot	Talon Dentelle	the sheet's ankle boot: olive, ivory scalloped edge and cap, black block heel	ladies	sheet16
+shoe	noir	ls-noir-h14	ankle-boot	Talon Noir	black bootie, pointed toe, slim stiletto heel	ladies	sheet16
+shoe	rose	ls-rose-h14	ankle-boot	Talon Rose	rose bootie with a black cap toe on a slim heel	ladies	sheet16
+shoe	orange	ls-orange-h14	ankle-boot	Talon Orange	orange bootie, black cap toe, a high block heel	ladies	sheet16
+shoe	blanc	ls-blanc-h14	ankle-boot	Talon Blanc	ivory bootie, black cap toe, pointed, slim heel	ladies	sheet16
+shoe	mollet	ls-mollet-h14	mid-boot	Talon Mollet	mid-calf boot in cognac, stacked heel	ladies|armies	sheet16
+shoe	genou	ls-genou-h14	high-boot	Talon Genou	knee boot in berry with an ivory edge, the top cut front up, block heel	ladies	show|sheet16
+#
+# How each form is made from heel 14 (script/character/ls_shoe_shape.py). The bootie is a tube of
+# 12 rings of 38 points with no seams: ring 0 its top at 0.176 m, rings 1-3 at 0.166, 0.154 and
+# 0.140 m, ring 4 at 0.124 m; rings 5-11 are the foot. Heights are metres above the ground.
+#
+# rise: a shoe; rings set to a new height (ring:metres, at the ring's middle). Rings between two
+#   set rings keep their share of the way between them; ring 4 and the foot stay unless set.
+rise	bas	0:0.140
+rise	mollet	0:0.300	1:0.285	2:0.255
+rise	genou	0:0.420	1:0.400	2:0.355	3:0.250
+# top: a shoe; how much of the designer's top line's dip it keeps (1 all, 0 a straight top); how
+#   far its top tilts, back up (degrees; less than 0: the front up, the cavalier cut).
+top	bas	0.50	0
+top	dentelle	1.00	0
+top	noir	1.00	0
+top	rose	1.00	0
+top	orange	1.00	0
+top	blanc	1.00	0
+top	mollet	1.00	0
+top	genou	1.00	-5
+# girth: a shoe; the shaft's width as a share of the designer's, by height (metres:share). The
+#   bootie is narrow at its top (0.25 m round), so a calf is let out.
+girth	mollet	0.17:1.00	0.30:1.25
+girth	genou	0.17:1.00	0.30:1.30	0.42:1.30
+# trim: a shoe; the top's edge (rings 0 to 1) in a colour.
+trim	dentelle	ivory
+trim	genou	ivory
+# toe: a shoe; how far its toe is drawn out (metres); how much narrower it ends (a share).
+toe	noir	0.022	0.50
+toe	rose	0.018	0.45
+toe	blanc	0.020	0.45
+# cap: a shoe; how far back from the toe its cap reaches (a share of the shoe's length); colour.
+cap	bas	0.30	black
+cap	dentelle	0.32	ivory
+cap	rose	0.30	black
+cap	orange	0.30	black
+cap	blanc	0.30	black
+# heel: a shoe; its height (metres, at the back where heel meets upper; the designer's is
+#   0.045); its form (block, stacked: in stripes of two colours, slim: a post); its foot's width
+#   and depth (a share of its top's); how far back its foot stands (metres); its colour; its
+#   stripes' colour (`-` none).
+heel	bas	0.035	block	1.00	1.00	0	black	-
+heel	dentelle	0.050	block	0.95	0.90	0	black	-
+heel	noir	0.090	slim	0.20	0.22	0.012	black	-
+heel	rose	0.080	slim	0.22	0.24	0.010	black	-
+heel	orange	0.070	block	0.80	0.75	0.002	black	-
+heel	blanc	0.085	slim	0.20	0.22	0.012	black	-
+heel	mollet	0.055	stacked	0.92	0.88	0	cognac	charcoal
+heel	genou	0.065	block	0.88	0.82	0.002	black	-
+# body: a shoe; the colour of its upper and the colour of its sole.
+body	bas	ivory	black
+body	dentelle	olive	black
+body	noir	black	black
+body	rose	rose	black
+body	orange	orange	black
+body	blanc	ivory	black
+body	mollet	cognac	charcoal
+body	genou	berry	black
+# colourway: a shoe; a second colouring for the other wearers (upper, sole, bands, heel).
+colourway	bas	armies	black	black	black	black
+colourway	mollet	armies	black	black	black	black
+#
+# ring: heel 14's upper by its rings (counted from its top) - the shaft's last ring (the rings
+# under it are the foot); the top band's last ring; the top's trimmed edge's last ring.
+# pitch instep: the bootie's own instep (it overrides the house's, read before it). Its whole shaft
+# is under the house's 0.15 m, so on a high heel the upright shaft kinked back over the heel; here
+# the shaft follows the turned foot and comes upright by 0.25 m.
+pitch	instep	0.10	0.25
+ring	shaft	4
+ring	top	1
+ring	trim	1
+# shape tilt: the share of the top's tilt each top ring takes, from the top down - its share of
+# the way from ring 4 (0.124 m) to the top (0.176 m).
+shape	tilt	1.00	0.81	0.57	0.31

@@ -1,0 +1,139 @@
+# The cars, finished (script/character/car.py; the client, 6 December 2026: "the cars and all
+# to be done and completed, must be cleaner"). The designer's flying car, cut out of the city
+# file (lady-city.tsv), is dressed again in the house finishes (finish.tsv); the grand tourer,
+# the glow kart and the shard are made here, each a hull lofted through its stations, so its
+# skin runs round and unbroken like the Phi font's own strokes. Kept under the prop folder's
+# `car/<car>/` (place.tsv): <car>.blend and its pictures.
+#
+# car: its key; its name; where it comes from (a .blend under the work folder, or `made`); which
+# way its nose points (degrees round from +x); what it is, in a line.
+car	flying-car	Flying Car	acro-lady/city/bc-11/flying-car.blend	-90	the designer's flying car of Acro City, in deep teal with its filigree mouth
+car	grand-tourer	Grand Tourer	made	0	a long-bonnet coupe in olive, its glass roof louvred, round lamps behind
+car	glow-kart	Glow Kart	made	0	the Bold Pups' four-seat hover kart that races the wet neon roads
+car	shard	Shard	made	0	the crystal-hulled racer of the lava city, its core glowing through
+#
+# dress: a designer's car - which finish takes each of its materials, by how the material's
+# name begins (the first that fits).
+dress	flying-car	mat_metal_Phantom Black_paint	teal-paint
+dress	flying-car	mat_panel_Phantom Black_lining	gun-metal
+dress	flying-car	mat_panel_phantom red_lining	gun-metal
+dress	flying-car	mat_panel_grill	filigree
+dress	flying-car	mat_panel_lining	chrome
+dress	flying-car	mat_metal_phantom red_paint	dark-metal
+dress	flying-car	mat_metal_paint	dark-metal
+dress	flying-car	mat_chrome	chrome
+dress	flying-car	mat_mirror	chrome
+dress	flying-car	mat_handle	chrome
+dress	flying-car	Emblem_Metal	chrome
+dress	flying-car	mat_Emblem_Metal	chrome
+dress	flying-car	Emblem_Plastic	smoke-glass
+dress	flying-car	mat_glass	glass
+dress	flying-car	mat_headlight	lens
+dress	flying-car	mat_taillight	tail
+dress	flying-car	mat_under_lights	glow
+dress	flying-car	mat_leather	cream-hide
+dress	flying-car	mat_rubber	rubber
+dress	flying-car	Tyres	rubber
+dress	flying-car	Side_Lining	gun-metal
+dress	flying-car	Red_Metal	caliper
+dress	flying-car	Wipers	dark-metal
+dress	flying-car	Back_Axle	dark-metal
+dress	flying-car	Center_Axle	dark-metal
+dress	flying-car	mat_licence	dark-metal
+# hide: a designer's object that is left out of the finished car, by how its name begins - the
+# house's emblems (no marks on a finished piece).
+hide	flying-car	emblem_
+#
+# hull: a made car's lofted part - the car; the part; its finish; how many times it is smoothed;
+# whether it is cut open where its wheels turn (arch) or not (whole).
+hull	grand-tourer	body	olive-paint	2	arch
+hull	grand-tourer	cabin	tinted-glass	2	whole
+hull	glow-kart	tub	night-paint	2	whole
+hull	glow-kart	skirt	gun-metal	2	whole
+hull	shard	hull	crystal	0	whole
+hull	shard	core	ember-glow	1	whole
+hull	shard	keel	gun-metal	1	whole
+# station: a cross-section of a part along the car (metres; x forward, from the car's middle) -
+# its half-width, the height of its floor, of its widest line and of its crown, and how square
+# it is (2 a round, more a squarer pill, 1 a diamond).
+station	grand-tourer	body	-2.30	0.58	0.42	0.66	0.82	2.6
+station	grand-tourer	body	-2.18	0.84	0.30	0.64	0.94	2.8
+station	grand-tourer	body	-1.85	0.97	0.22	0.62	1.02	3.0
+station	grand-tourer	body	-1.45	1.00	0.20	0.60	1.06	3.0
+station	grand-tourer	body	-1.05	0.96	0.20	0.60	1.03	3.0
+station	grand-tourer	body	-0.55	0.92	0.20	0.60	0.98	3.0
+station	grand-tourer	body	0.00	0.91	0.20	0.60	0.94	3.0
+station	grand-tourer	body	0.55	0.91	0.21	0.60	0.92	3.0
+station	grand-tourer	body	1.05	0.92	0.22	0.60	0.92	3.0
+station	grand-tourer	body	1.45	0.94	0.23	0.59	0.92	3.0
+station	grand-tourer	body	1.85	0.87	0.26	0.55	0.84	2.8
+station	grand-tourer	body	2.15	0.68	0.30	0.50	0.72	2.6
+station	grand-tourer	body	2.34	0.36	0.36	0.48	0.60	2.2
+station	grand-tourer	cabin	-1.60	0.30	0.86	0.92	0.98	2.4
+station	grand-tourer	cabin	-1.15	0.58	0.86	0.94	1.18	2.4
+station	grand-tourer	cabin	-0.60	0.70	0.86	0.94	1.32	2.4
+station	grand-tourer	cabin	-0.05	0.72	0.86	0.94	1.34	2.4
+station	grand-tourer	cabin	0.35	0.66	0.84	0.92	1.20	2.4
+station	grand-tourer	cabin	0.75	0.46	0.82	0.88	0.94	2.4
+station	glow-kart	tub	-1.30	0.55	0.30	0.44	0.50	2.6
+station	glow-kart	tub	-1.05	0.78	0.26	0.46	0.52	3.2
+station	glow-kart	tub	-0.40	0.82	0.25	0.46	0.51	3.4
+station	glow-kart	tub	0.40	0.82	0.25	0.46	0.51	3.4
+station	glow-kart	tub	1.00	0.74	0.27	0.42	0.49	3.0
+station	glow-kart	tub	1.35	0.40	0.31	0.40	0.45	2.4
+station	glow-kart	skirt	-1.20	0.70	0.18	0.24	0.30	3.0
+station	glow-kart	skirt	0.00	0.88	0.16	0.24	0.30	3.4
+station	glow-kart	skirt	1.20	0.64	0.20	0.26	0.32	3.0
+station	shard	hull	-1.90	0.10	0.48	0.52	0.58	2.0
+station	shard	hull	-1.40	0.62	0.34	0.50	0.86	2.0
+station	shard	hull	-0.50	0.80	0.30	0.48	1.02	2.0
+station	shard	hull	0.40	0.70	0.30	0.46	0.92	2.0
+station	shard	hull	1.30	0.40	0.34	0.44	0.66	2.0
+station	shard	hull	2.10	0.06	0.42	0.44	0.46	2.0
+station	shard	core	-1.20	0.20	0.50	0.58	0.66	2.0
+station	shard	core	-0.40	0.34	0.46	0.58	0.78	2.0
+station	shard	core	0.60	0.22	0.48	0.56	0.66	2.0
+station	shard	keel	-1.50	0.20	0.16	0.24	0.34	2.0
+station	shard	keel	0.00	0.32	0.12	0.22	0.34	2.0
+station	shard	keel	1.50	0.16	0.18	0.26	0.36	2.0
+#
+# wheel: a made car's wheels, a pair across - where (x, half the track, the axle's height), how
+# large (radius and width), how many spokes, the rim's finish, the tyre's, the caliper's.
+wheel	grand-tourer	-1.45	0.86	0.35	0.35	0.30	10	dark-metal	rubber	caliper
+wheel	grand-tourer	1.45	0.84	0.35	0.35	0.28	10	dark-metal	rubber	caliper
+# arch: how much larger than its wheel the cut in the body is, and how far in from the side.
+arch	grand-tourer	0.07	0.55
+# pad: a hover car's lifting pads, a pair across - where, how wide, how deep, its glow.
+pad	glow-kart	-0.85	0.62	0.20	0.26	0.08	glow
+pad	glow-kart	0.85	0.62	0.20	0.26	0.08	glow
+pad	shard	-1.10	0.45	0.18	0.22	0.06	ember-glow
+pad	shard	1.10	0.36	0.22	0.18	0.06	ember-glow
+# lamp: a round lamp, a pair across - where (x, across, height), its radius, how far it faces
+# out (forward 1, back -1), its finish.
+lamp	grand-tourer	-2.31	0.40	0.68	0.070	-1	tail
+lamp	grand-tourer	-2.335	0.22	0.68	0.060	-1	tail
+lamp	grand-tourer	2.22	0.42	0.55	0.080	1	lens
+lamp	glow-kart	1.30	0.30	0.42	0.060	1	glow
+lamp	glow-kart	-1.28	0.42	0.46	0.050	-1	rose-glow
+lamp	shard	2.02	0.06	0.44	0.040	1	ember-glow
+# louvre: slats over a glass part - the car, the part, from where to where along it, how many,
+# how thick, their finish.
+louvre	grand-tourer	cabin	-1.20	-0.25	14	0.011	olive-paint
+# trim: a glowing line round a part at its widest - the car, the part, how thick, its finish.
+trim	glow-kart	tub	0.020	glow
+trim	glow-kart	skirt	0.016	rose-glow
+# seat: a made car's seats, a pair across - where (x, across, its seat's height), how large
+# (long, wide, back high), its finish.
+seat	glow-kart	-0.45	0.36	0.56	0.50	0.48	0.42	cream-hide
+seat	glow-kart	0.35	0.36	0.56	0.50	0.48	0.42	cream-hide
+# fin: a flat blade - the car, where its root is (x, across, height), how long, high, thick,
+# how far it leans back and splays out (degrees), its finish; a pair across where `across` is not 0.
+fin	shard	-1.50	0.00	0.70	0.70	0.50	0.020	40	0	crystal
+fin	shard	-1.20	0.58	0.48	0.60	0.30	0.020	60	25	crystal
+#
+# picture: the views every car is pictured from (studio.py) - the view's name, the way the camera
+# looks from (x forward, y, z, from the car's middle), its lens (mm).
+picture	front	1.00	-0.78	0.32	50
+picture	side	0.00	-1.00	0.10	50
+picture	rear	-0.95	-0.70	0.36	50
+picture	top	0.10	-0.18	1.00	50

@@ -1,0 +1,91 @@
+# The merchandise book (script/character/merch_book.py): every item of every Acro line in one
+# Excel workbook, each with direct links to where it lives - its picture or render, its Blender
+# file, its scene or world picture, its page - and to the table row it comes from. The client,
+# 6 December 2026: "I want to see Excel directly links to all the merchandise of Acro Wars, Acro
+# Shop, Acro Show and more". Read from the tables and the work folder each time it is made; a
+# link is written only to a file that is there, a missing one is marked, never invented.
+# Read only: it changes no table and no picture of anyone's.
+#
+# out: the workbook, from the workspace (the folder phikit sits in).
+out	acro-merchandise.xlsx
+#
+# line: a sheet - its key; its tab name; what it holds; the tables it is read from (`|`).
+line	wars	Acro Wars	The war of the bridges: every merchandise item of the sixteen army groups (each kind of pal-merch.tsv that suits a group), then the ornaments sold as jewellery.	pal-merch.tsv|pal-army.tsv|pal-stock.tsv
+line	show	Acro Show	The show: the sixteen wardrobe looks on their chairs, the sixteen seasons of the competition, the phigal outfits of the runway, the client's shoes and every wearable item (shoes and jewels).	pal-chair.tsv|pal-round.tsv|acro.tsv|attire.tsv|pal-shoe.tsv|item-list.tsv
+line	shop	Acro Shop	The shop in Bold City 11's flower building: the ACRO LADY looks and her heel in each colourway, the shop-window displays and the gold lovers, the goods on the shop floor, and Lizzy's corner-shop statues.	lady.tsv|lady-*.tsv|lady-display.tsv|lady-city.tsv|lizzy-shop.tsv
+line	bold	Bold Foxes and Pups	The sci-fi line: every item of each kind of bold-merch.tsv, of each variant, craft, companion or gear it is made of. Proposals: nothing rendered yet; each links to its world.	bold-merch.tsv|pal-world.tsv
+line	collection	Collections	The client's singer collections (the Princess, Wand City, beads and corset, drape and the rounded hats, the Lizzy Show): each look in its colourway.	collection.tsv
+#
+# column: a line sheet's header; its width. The same on every line sheet.
+column	No	5
+column	Code	18
+column	Item	40
+column	Line	14
+column	Kind	18
+column	Character / look	26
+column	Tier	11
+column	Price (US$)	11
+column	Status	14
+column	Source table row	44
+column	Picture	34
+column	Blender file	34
+column	Scene / world	34
+column	Page	26
+column	Links found	11
+#
+# summary: the front sheet's headers; their widths.
+summary	Line	22	What it holds	90	Items	8	With a picture	14	With a Blender file	17	Missing links	14	Source tables	50
+#
+# status: the words of the Status column when a table gives none - by whether its picture is there.
+status	rendered	Rendered
+status	unrendered	Not rendered
+status	proposed	Proposed
+# missing: how a link that points at no file is written (then the path it looked for).
+missing	missing:
+# none: a link an item has no place for.
+none	-
+#
+# page: a line's own page, on the work folder, linked on every row of that line.
+page	show	singer/show/index.html
+page	shop	acro-lady/show/index.html
+page	collection	singer/show/index.html
+# shop-page: the shop's city map, linked from the shop's goods.
+shop-page	acro-lady/city/bc-11/index.html
+# shop-city: where the shop's goods are kept, one <piece>.blend and <piece>.png each.
+shop-city	acro-lady/city
+# lady-look: where an ACRO LADY look's pictures are; lady-heel: her heel's file and colourways.
+lady-look	acro-lady/look
+lady-heel	acro-lady/item/lady-heel	lady-heel.blend
+# display: the shop-window pictures (mannequins, then the gold lovers statue) and the lovers' own.
+display	mannequin	acro-lady/show/display-front.jpg	acro-lady/show/display-window.jpg
+display	statue	acro-lady/show/statue-front.jpg	acro-lady/look/lovers
+# lizzy: Lizzy's corner-shop scene; the folder a singer look's pictures are in (by colourway).
+lizzy	singer/scene/lizzy-shop	singer/look
+# army: an army group's picture and file (<group>.png, .blend); its rearing-horse heroes; the worlds.
+army	pal/army	pal/scenes/army-rear	pal/world
+# throne: the wardrobe's pictures (<look>.png) and its chairs; the competition's brackets.
+throne	pal/throne	pal/chair	pal/round
+# runway: the phigal outfits' runway pictures (<look>/<look>-<move>.png).
+runway	runway
+# item: the work folder's item list and where its files are.
+item	item/item-list.tsv	item
+# doc: a line's write-up in the repository (from the phiogy app folder).
+doc	bold	doc/bold-merch.md
+#
+# item-kind: the kinds of the work folder's item/item-list.tsv sold in the Acro Show (the others
+# are body parts, rigs and stages).
+item-kind	ankle-boot	bow	brooch	cuff	earring	heel	high-boot	lace	mule	necklace	sandal	sneaker	tiara
+# shop-kind: the kinds of lady-city.tsv's pieces that are goods on the shop floor.
+shop-kind	bag	heel	glasses	hat	wear
+# lady-skip: lady-*.tsv tables that are not looks.
+lady-skip	city	display	pose	posing
+#
+# key: the Key sheet - a term; what it means.
+key	Picture	The item's own picture or render on disk (file:/// link). For an army item, its group's picture; for a look, its first picture.
+key	Blender file	The .blend the item is made in, where one is kept.
+key	Scene / world	The scene it stars in or the world it belongs to: an army group's rearing-horse hero, a season's bracket, a variant's world.
+key	Page	A page of the line's on the work folder (the Acro Show's, the ACRO LADY series', the city map). No item carries a Phiegg CDN key yet (phiegg.com/cdn/<key>): when one does, it goes here.
+key	missing:	The link was looked for and the file is not on disk: the path it should be at follows. Nothing is invented.
+key	-	The item has no such place (for example a proposal not yet modelled).
+key	Links found	Links that point at a file, of those the item should have.
+key	Prices	First proposals in US dollars, from the tables, for the client to set.

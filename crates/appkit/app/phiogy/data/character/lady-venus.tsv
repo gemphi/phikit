@@ -1,0 +1,31 @@
+# ACRO LADY look 05, after acro-lady-ref-05: Venus in the gold - the frame is one wall of
+# golden fire, so the look is molten gold: a strapless corset, a floor-sweeping gold gown,
+# fine sparkle studs, everything polished metal. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+# Its foot is 1.060, 3 to 4 cm under the skirt's top: ending at 1.090 it crossed her navel
+# there, and its rim showed over the skirt as a light tick at her middle (7 December 2026).
+sheath	corset	0.006	1.060	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.062	any
+wrap	gown	0.012	0.300	1.100	0.950	0.22
+hang	gown
+# Sewn to the corset at her waist: its top lies on her as the corset does, and opens out to its own
+# shape 70 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	gown	corset	0.070
+stud	corset	0.022	0.0045	pyramid	front	spark
+look	corset	corset
+look	brief	brief
+look	gown	gown
+shine	corset	0.9	0.2
+shine	gown	0.85	0.25
+shine	spark	1.0	0.15
+shine	heel	0.9	0.2
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	corset	gown	brief	heel
+colour	venus	corset	#d9a93c
+colour	venus	gown	#c9972f
+colour	venus	brief	#c9972f
+colour	venus	spark	#f2d678
+colour	venus	heel	#d9a93c

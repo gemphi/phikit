@@ -1,0 +1,26 @@
+# The Lizzy Show: the geometric waistcoat (the client's pictures of 5 December 2026,
+# runway-geometric-jacket.webp: a white blouse with full long sleeves under a fitted waistcoat
+# worked in black-and-white geometric bands). The garments only - our own character.
+# Made with the formula: the blouse a shell of her skin with its sleeves (sheath.py); the
+# waistcoat a thicker shell over it without sleeves, parted into narrow chevron bands of black
+# and white (stripe.py: each band's edge dipping to a V before her); a slim black skirt, hung.
+sheath	blouse	0.003	0.900	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+look	blouse	blouse
+sheath	waistcoat	0.008	0.950	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+stripe	waistcoat	0.045	0.35	2	0.950
+look	waistcoat-0	ink
+look	waistcoat-1	chalk
+wrap	skirt	0.006	0.420	0.990
+hang	skirt
+look	skirt	ink
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+colour	chevron	blouse	#f3f1ec
+colour	chevron	ink	#111113
+colour	chevron	chalk	#f6f5f1
+colour	chevron	heel	#111113
+shine	blouse	0.0	0.6
+shine	ink	0.0	0.5
+shine	chalk	0.0	0.5
+shine	heel	0.5	0.3

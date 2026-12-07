@@ -1,0 +1,39 @@
+# The Lizzy Show: the fur coat (the client's recording and pictures of 5 December 2026: a long,
+# full camel fur coat swinging open as she walks, over a nude bodysuit belted at her waist, tall
+# slouched boots). The clothes only - Lizzy is our own character.
+# Made with the formula: the bodysuit a shell of her skin (sheath.py); the belt a narrow band
+# of it at her waist, under the coat; the coat's shoulders and sleeves a thick shell of her skin
+# open down its front (`open`), below her waist a long skirt of it wrapped round her and flaring
+# (wrap.py, hung), slit open before her.
+#
+sheath	body	0.003	0.880	1.380	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+look	body	nude
+# The belt a shell of her skin (a wrap stood off her belly, straight across, and the coat
+# came through it: clip.py, 6 December 2026).
+sheath	belt	0.006	1.100	1.135	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+look	belt	belt
+sheath	coat	0.022	0.950	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	coat	0.950	1.440	0.080	0.060
+look	coat	fur
+# Its skirt further out than the thick shell above it (30 mm, the shell came through it).
+wrap	hem	0.040	0.280	0.990	0.990	0.350
+hang	hem
+slit	hem	0.000	0.990	0.120
+look	hem	fur
+# pile: the fur's tufts (pile.py: how deep about the surface, how wide a tuft).
+pile	coat	0.010	0.012
+pile	hem	0.014	0.015
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	high-13	heel
+#
+# mink: a camel fur, a nude bodysuit, a brown belt and boots.
+colour	mink	fur	#b8966f
+colour	mink	nude	#d8b59a
+colour	mink	belt	#5a4030
+colour	mink	heel	#8a5a34
+shine	fur	0.0	0.9
+shine	nude	0.1	0.4
+shine	belt	0.2	0.35
+shine	heel	0.3	0.35

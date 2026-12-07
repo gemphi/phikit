@@ -1,17 +1,20 @@
 //! The viewer's pens: what a press on the picture does with one, the
 //! marks of the picture shown (read from what was kept the first time it
 //! is shown), where a place in the window lies on the whole picture, and
-//! the keys given to words being set.
+//! the keys given to words being set. The third pen sets a pose over the
+//! picture (`pose.rs`).
 
 use appkit::pui::core::{PEvent, PPoint};
 
 use super::{Mark, Sheet, Viewer};
 
-/// What a press on the picture does: sketch a line, or set words.
+/// What a press on the picture does: sketch a line, set words, or take
+/// hold of a joint of the pose set over it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Pen {
     Sketch,
     Text,
+    Pose,
 }
 
 impl Viewer {

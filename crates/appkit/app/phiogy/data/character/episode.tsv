@@ -1,0 +1,70 @@
+# The 64 episodes of the Acro Show (script/character/acro.py; the show itself is acro.tsv):
+# four a season, one for each part of a season (drop, set, couch, encore).
+#
+# episode: its season; its part (1 to 4); its title; the song Epikos sings in it (a track of
+# the season's album); the move she strikes in its picture (act.tsv); the shot it is
+# pictured in (acro.tsv); what happens.
+episode	1	1	The First Stitch	Aloft	strut	wide	Epikos lands her stage on the highest platform of Acro City and sews a magenta jacket that stands up and introduces itself as Maggie Aloft, her first host.
+episode	1	2	Mirror, Sing	Two of Me	leap	close	Opening night. A second voice answers from the dark, and Sokipe, her twin in black, walks out of the mirror.
+episode	1	3	Red Velvet Questions	Skyline Rosa	hip	couch	Rosa Skyline, the island's sweetheart, takes the red sofa, Jade takes the cushions, and nobody answers a question straight.
+episode	1	4	Hold the Island Up	Higher Than the Bridges	finale	low	The bridges sway on the last chorus and the whole cast holds one note until the island steadies.
+episode	2	1	Moon Boots	Low Gravity	point	wide	She drops a collection that only works at a sixth of the weight. Luna Royale steps out of the royal blue look and floats.
+episode	2	2	Crater Echo	Echo Me Back	reach	close	The concert stage is a crater and every note comes back a beat late, so Sokipe sings the echo.
+episode	2	3	The Quiet One	Slate	shoulder	couch	Slate Orbit, the star who never speaks on camera, speaks on the couch.
+episode	2	4	Dark Side Encore	Earthrise	leap	low	They play the far side, where no one can watch, and the whole city watches anyway.
+episode	3	1	Gate Crashers	Once More	strut	right	A runway through the letter gates of Once City. Goldie Once is cast in gold and takes the door.
+episode	3	2	Lotus Lounge Live	Glass Petals	backbend	close	A set under the lotus dome with the lights failing, as the old stories say they should.
+episode	3	3	The Lion Talks	Jade	crouch	couch	The star guest is Jade the lion, who gives the first interview of a long life.
+episode	3	4	Candle Towers	Keep It Lit	reach	high	An encore to keep the candle towers turning.
+episode	4	1	Dust Couture	Relic	hip	wide	She cuts a collection from what the old Bold City left behind. Rusty Relic is found standing in a doorway, in rust.
+episode	4	2	Sing to the Stones	Standing Stones	lunge	left	A concert for a city that is not there any more, and the stones hum along.
+episode	4	3	Char	Coal to Diamond	stand	couch	Char Coalson, the oldest celebrity alive, remembers the first show ever held here.
+episode	4	4	Raise the Roof Again	Brick by Brick	kick	low	The cast rebuilds the old theatre for one night.
+episode	5	1	Rain Check	Neon Wet	shoulder	wide	A runway on a wet road under the signs. Neon Violet flickers on in purple.
+episode	5	2	Signal Jam	Static Love	twist	close	The Roids jam every screen in the city to carry the concert.
+episode	5	3	Lemon Volt Unplugged	Volt	sway	couch	The loudest star in Roid City does the couch with no power at all.
+episode	5	4	Blackout Ballad	Lights Out, Sing On	drop	high	The grid goes down mid-song and the studs on her jacket are the only lights left.
+episode	6	1	Market Day	Town Square	strut	right	The collection is sold from a barrow in the square. Tango Bozo calls the prices in burnt orange.
+episode	6	2	The Bandstand	Everybody In	kick	wide	The whole village is the band.
+episode	6	3	Blush	Shy Song	bow	couch	Blush Bozette has never left the village and is the most famous person in it.
+episode	6	4	Last Bus Home	Sing Me to the Stop	finale	low	The encore runs long and the last bus waits.
+episode	7	1	Leaf Cut	Evergreen	reach	wide	Jackets cut like leaves. Verda Vane grows out of the green look overnight.
+episode	7	2	Canopy Choir	Tall Trees Sing	leap	close	A concert in the tree tops, with the wind on backing vocals.
+episode	7	3	Olive Branch	Peace Offering	hip	couch	Olive Canopy comes to settle an old quarrel on air.
+episode	7	4	Sunny Scapes	Morning in the Leaves	backbend	high	They sing the sun up.
+episode	8	1	Saffron	Dune Tune	point	wide	A runway down a dune. Dune Saffron arrives in mustard, already hosting.
+episode	8	2	Mirage Tour	Heat Shimmer	sway	left	The concert stage keeps moving a mile further on.
+episode	8	3	Sandy	Seen You Somewhere	shoulder	couch	Sandy Mirage may or may not be on the couch.
+episode	8	4	Night Falls Fast	Cold Sand	lunge	low	An encore in the hour when the desert turns blue.
+episode	9	1	Wide Open	Open Field	strut	wide	No walls, no doors, one runway to the horizon. Meadow Lark sings her own introduction.
+episode	9	2	Rolling Hills	Roll With Me	kick	close	A concert that moves from hill to hill.
+episode	9	3	Minty Fresh	Peep	twist	couch	Minty Peep, the gossip of the grasslands, tells everything.
+episode	9	4	Kite Night	String and Sky	reach	high	Every kite in the city carries a light.
+episode	10	1	Ice Cut	Cold Lace	stand	wide	Lace made of frost. Frost Lacey steps out in ivory and does not shiver.
+episode	10	2	Breath Shows	See My Breath	backbend	close	It is so cold you can see every note.
+episode	10	3	Lacewing	Thin Ice	hip	couch	Sky Lacewing skates in late and takes the whole sofa.
+episode	10	4	Thaw	Melt for Me	drop	low	The encore is so warm the stage begins to melt.
+episode	11	1	Deck Walk	Skim	shoulder	right	A runway on a yacht's deck. Skye Marlin is hauled up over the rail in cobalt.
+episode	11	2	Open Sea	No Shore	leap	wide	The concert drifts out past the last buoy.
+episode	11	3	Tide Talk	Turquoise	sway	couch	Turq Tide only gives interviews at high water.
+episode	11	4	Regatta	Sails Up	finale	high	Every ship in the bay joins the last song.
+episode	12	1	Shoreline	Naim	hip	wide	Heels and studs on the sand. Cora Naim walks out of the surf in coral.
+episode	12	2	Low Tide Set	Shells	crouch	close	She sings to the shells and they keep the tune.
+episode	12	3	Her Majesty	Crown of Roses	bow	couch	The Queen of Naimia takes the red sofa as if it were hers. It is.
+episode	12	4	Bonfire	Burn Slow	kick	low	The court dances round the fire.
+episode	13	1	Wader Chic	Murk and Honey	lunge	wide	A collection you can wade in. Tealie Moss surfaces in teal.
+episode	13	2	Frog Chorus	Deep Green Bass	twist	left	The lowest bass line ever sung.
+episode	13	3	Coco	Sweet Dark	stand	couch	Coco Bayou brings her own chair and sits on the sofa anyway.
+episode	13	4	Fireflies	Small Lights	reach	high	Ten thousand lights and one song.
+episode	14	1	Dive Wear	Under	point	wide	A runway under the water. Navy Loon breathes fine.
+episode	14	2	Reef Radio	Coral Calling	sway	close	The reef sings back in colour.
+episode	14	3	Peaches	Sweet Water	shoulder	couch	Peaches Reef has a pearl and a secret.
+episode	14	4	Surface	Come Up for Air	leap	low	The encore breaks the surface.
+episode	15	1	Hot Drop	Magma	strut	wide	The collection is forged, not sewn. Ember Roux cools into crimson.
+episode	15	2	Vent	Let It Out	kick	close	A concert on a smoking vent, with the Roids on drums.
+episode	15	3	Cinder	Old Flame	crouch	couch	Wine Cinder, her oldest rival, takes the couch.
+episode	15	4	Eruption	Louder Than the Mountain	backbend	low	She out-sings a volcano.
+episode	16	1	Cut Glass	Prism	stand	wide	Every stud a crystal. Lila Prism splits out of the light in lilac.
+episode	16	2	Cave Tone	Sixteen Echoes	twist	close	One note, sixteen echoes, one for every city.
+episode	16	3	Quartz	Clear	bow	couch	Lavender Quartz reads the future, and it is one more song.
+episode	16	4	The Whole Collection	All of Us	finale	high	Every host and every star she ever made stand in one light, and Epikos takes off the hat.

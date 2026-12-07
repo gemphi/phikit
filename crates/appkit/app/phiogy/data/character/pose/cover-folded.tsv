@@ -1,0 +1,28 @@
+# A pose set by hand over its picture (as Phiogy's Pose pen writes one), from the client's
+# pictures of 4 December 2026: the picture, what the pose is of (the move and its table),
+# where the picture was taken from, and a mark a joint it shows, in hundredths of the whole
+# picture across and down (read off a grid of hundredths). A picture that shows only part of
+# her marks only that part; the mending leaves the rest as it is (pose.py, partial).
+folder	.
+picture	cover-folded	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/cover-folded.webp	0	0	1	1
+of	cover-folded	pose/cover	cover	bare	red	air
+view	cover-folded	0.7	-0.7	0.05
+mark	cover-folded	head	54.50	19.00
+mark	cover-folded	nose	51.50	25.00
+mark	cover-folded	neck	55.50	37.00
+mark	cover-folded	shoulder.L	57.50	41.00
+mark	cover-folded	elbow.L	55.00	82.00
+mark	cover-folded	wrist.L	50.50	78.00
+mark	cover-folded	knuckle.L	48.50	76.00
+mark	cover-folded	elbow.R	44.50	82.00
+mark	cover-folded	wrist.R	50.00	86.00
+mark	cover-folded	knuckle.R	52.50	86.50
+# The cover is seen three quarters to her right: the view held between 25 and 55 degrees round
+# her (measured freely, her folded arms are as well read from the front, her face then off by 89).
+sweep	cover-folded	25	55	5
+# Her forearms fold across her front (deep: the joint, near or far from the eye than the one
+# above it). The cover sees her from her left: her left wrist, crossing to her right, is
+# farther than its elbow; her right wrist, crossing toward her left, nearer. Without them the
+# mending turned her left forearm out to her side.
+deep	cover-folded	wrist.L	far
+deep	cover-folded	wrist.R	near

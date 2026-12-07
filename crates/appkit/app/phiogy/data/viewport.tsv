@@ -12,3 +12,7 @@ four	layout-grid	viewport.four
 wire	box	viewport.wire
 save	download	viewport.save
 picture	image	viewport.picture
+# `bend` poses a character: a handle on each joint, turned by a drag round it
+# (data/bend.tsv); `rest` puts every joint of it back.
+bend	hand	viewport.bend
+rest	undo	viewport.rest

@@ -1,0 +1,59 @@
+# The safeguards a look and a move pass before anything is pictured (script/character/guard.py;
+# the client, 4 December 2026: "have a grid that you use to get any issues and safeguards to see
+# if this layer is this low it can have this and that"). Each is a fault that was met in a
+# picture and is now caught in the tables instead. The grid: a row a table, a column a
+# safeguard, a cell `ok` or how many issues; under it every issue in words.
+#
+# height: a height on her as she stands at rest (metres; singer.tsv's own figures).
+height	crotch	0.903
+# top: a shoe's top as she stands in it (metres, as singer.py reads it off the fitted shoe).
+top	ankle-13	0.198
+top	heel-13	0.120
+top	heel-14	0.169
+top	high-11	0.430
+#
+# rule: a safeguard; its figure (- for none); what it asks, as it is told when it fails.
+#   brief   a wrap ending above the figure, or slit open above her crotch, needs a shell over
+#           her crotch under it.
+#   hem     a wrap's foot stays at least the figure above her shoe's top.
+#   stack   two shells one over the other on the same part of her lie at least the figure apart.
+#   keep    a shell cut to an outline keeps her skin drawn under it.
+#   sleeve  what she wears on her arms alone, or round a wrist, is named in the sleeve row.
+#   look    every garment has a look, every look a colour in the first colourway.
+#   tail    under a hat her ponytail is left off.
+#   hips    a move she stands in keeps her hips within the figure of their rest height.
+rule	brief	0.700	a	skirt	this	short,	or	slit	open	over	her	crotch,	has	nothing	under	it:	add	a	shell	over	her	crotch
+rule	hem	0.000	a	skirt's	foot	is	under	her	shoe's	top:	it	is	drawn	in	round	her	ankles
+rule	stack	0.002	two	shells	one	over	the	other	lie	closer	than	2	mm:	they	show	through	each	other
+rule	keep	-	a	shell	cut	to	an	outline	has	no	keep	row:	her	skin	is	left	undrawn	where	the	shell	no	longer	is
+rule	sleeve	-	worn	on	her	arm	alone,	or	round	her	wrist,	and	not	in	the	sleeve	row:	the	arm	is	swung	clear	of	it
+rule	look	-	a	garment	without	a	look,	or	a	look	without	a	colour	in	the	first	colourway
+rule	tail	-	a	hat	is	worn	over	her	ponytail:	add	tail	to	the	instead	row
+rule	hips	-0.060	her	hips	are	lowered	in	a	move	she	stands	in:	her	knees	bend	toward	the	camera	where	a	front	picture	hides	it
+#
+# arm: the bones (the starts of their names) of an arm above the hand: a shell worn `with`
+# only these is worn on her arm alone.
+arm	DEF-upper_arm	DEF-forearm
+# held: props set in a hand that are held, not worn round the wrist.
+held	mike	mike-right
+#
+# low: a move that is meant low (a table; the move): the hips safeguard leaves it be.
+low	act	crouch
+low	act	backbend
+low	act	lunge
+low	act	leap
+#
+# check: what the grid covers - `look` and a look table, `move` and a move table.
+check	look	tassel
+check	look	ranch
+check	look	mesh
+check	look	sash
+check	look	brocade
+check	look	pearl
+check	look	spark
+check	look	trench
+check	look	camo
+check	look	singer
+check	look	wrapset
+check	move	vogue
+check	move	act

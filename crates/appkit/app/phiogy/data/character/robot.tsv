@@ -1,0 +1,169 @@
+# The robots (script/character/robot.py): the designer's base mannequins, eight women and
+# eight men, each in one of the house's eight colours (lady-colour.tsv, the CW colour sheet's
+# own), standing as that sheet stands them - and each with a glass face: the front of the
+# head itself in one colour of glass, seamless with it, and on it a face in the body's own
+# colour (the client, 7 December 2026: "the light digital face, neon ... just an outline of
+# light"; "the glass is seamless with the face ... I put a single colour and use the body
+# colour as the colour of the eyes"). The designer's file is only read.
+#
+# Where they are read from and kept: place <where> <file>, out <folder under the work folder>.
+file	download	Mannequins-BaseModels 2.0.blend
+out	robot
+#
+# A kind's figures: the designer's thing for each number (%02d), and the sheet's title.
+kind	female	Female-Mannequin-Body-%02d	F MANNEQUINS
+kind	male	Male-Mannequin-Body-%02d	M MANNEQUINS
+#
+# Which figure wears which colour, in the colour sheet's order: figure <number> <colour>.
+figure	1	phantom-gold
+figure	2	piggy-bank
+figure	3	sunrise
+figure	4	tornado-ice
+figure	5	phantom-red
+figure	6	phantom-sunset
+figure	7	phantom-black
+figure	8	grape
+# The figure a kind's face options are shown on (the one the client drew on).
+pick	3
+#
+# A colour's glass: one colour, taken from that colour's own ring on the sheet (the Sunrise
+# glass is the pink the client drew on the blue figure). What is drawn on it is the body's colour.
+# face	colour	glass
+face	phantom-gold	#2a1c0c
+face	piggy-bank	#830536
+face	sunrise	#e0409a
+face	tornado-ice	#5d2365
+face	phantom-red	#b01414
+face	phantom-sunset	#c0321e
+face	phantom-black	#121214
+face	grape	#6a3fa0
+#
+# How they stand: each arm lowered so many degrees from level (the sheet's stance).
+arm	62
+# Their skin: rounded at least so many times, as rough as this (of 1).
+round	1
+skin	0.55
+#
+# The face box: where what is drawn is not concerned, only where the head's front is. Its
+# front is the furthest forward the head reaches; its chin the lowest place within `chin`
+# metres of that, its top the highest within `top`.
+box	0.012	0.034
+#
+# The pane (the client's sketches and words, 7 December 2026: "I followed the edge of the face
+# ... like a fingernail"; "the same shape as the outer face ... the gaps between the glass and
+# the face must be consistent to the top"; "a geometric egg shell facing down, neatly along the
+# face"; "at the bottom there's too much gap, it must go lower, the same shape as the chin";
+# "Why not measure my shape?" So the glass IS the client's shape, measured off the egg sketch
+# row by row (its front view: the head 50 pixels wide, 70 high from crown to the foot of the
+# chin): `egg` is the pink's width at each share of the way down it, of its widest - 46 of the
+# head's 50 pixels; it starts 2 pixels under the crown and runs down to the very foot of the
+# chin. It is the head's own front inside that line, `stand` off the skin - seamless: no edge,
+# no border - as `rough` as this (of 1). (Two shapes of my own making were tried and were
+# wrong: an oval over the face, and an egg of two half ovals, which on the men's wider heads
+# shrank to a narrow oval and everywhere stopped short of the chin.)
+# pane	stand	rough
+pane	0.0004	0.06
+# The glass in a lit view (EEVEE, Cycles): how much of the light goes through it (of 1), how
+# it bends light (glass: 1.45), how much of a clear coat lies on it (of 1). Its colour is its
+# `face` row's; its roughness the pane's. (Left out at first: every look kept its shader's own
+# first figures, so the file opened with solid grey faces - "there is some bugs in your
+# scripts", 7 December 2026.)
+# Three tenths of the light through: with all of it through, the body under the glass
+# coloured it - the pink glass on the blue figure came out purple, not the one colour the
+# client put there; at 0.3 it is that colour, glossy, the head just seen in it.
+# glass	through	bend	coat
+glass	0.3	1.45	0.25
+# A line of light in a lit view: how strongly it gives its colour off.
+shine	6.0
+# Where the egg lies on a head: its top this share of the head's height (crown to the foot of
+# the chin) under the crown; its foot this share over the foot of the chin; its widest this
+# share of the head's width; and nothing of it behind one flat cut down through the head,
+# this share of the head's depth behind its front - the straight line the glass ends on in
+# both sketches seen from the side (0.30 and 0.325 of the head's depth, measured). Ended
+# instead a set gap inside the head's outline, its side came out jagged: where the head
+# turns away, half a millimetre across is a millimetre and more of depth.
+# (The client, on the pictures: "the sides must be straight, not bent at the top" - so the egg
+# is as wide as the head, and its sides are the flat cut's own line all the way up, 0.28 of
+# the head's depth back, which leaves the gap the client passed as right.)
+# (And: "the chin is wrong, we overshot it down" - its foot keeps the sides' gap over the
+# foot of the chin, 0.03 of the head's height, where 0.005 let it wrap under her chin.)
+# (At the head's full width the egg left the cut's line late and at a corner; at 0.95 it
+# eases out of it some 70% down, as the sketch's side does.)
+fit	0.03	0.03	0.95	0.28
+# The egg, as a curve: its widest line this share down it; over that line its side is rounded
+# to this power, under it to this (2 is an oval's; more is blunter, less more pointed). These
+# three are fitted to the sketch's own widths, read row by row - of its widest, at each share
+# down it: 0.04 0.52, 0.09 0.74, 0.15 0.85, 0.21 0.91, 0.27 0.98, 0.30 to 0.50 1.00,
+# 0.58 0.95, 0.64 0.91, 0.70 0.86, 0.76 0.78, 0.81 0.70, 0.87 0.59, 0.93 0.43, 0.96 0.30 -
+# and agree with them within 0.03. (Laid on a head straight from those rows, the pixels' own
+# unevenness showed as waves in the glass's side, where a head turns away.)
+# ("The chin in pink must be rounded ... no sharp": the sketch's own power under the widest
+# line, 1.9, ends in a point; 2, an oval's, ends round and keeps the sketch's taper. 2.8 was
+# tried and was wrong - "overshooting, missing the shapes": it squared the whole foot off.)
+egg	0.40	2.5	2.0
+# Her chin's foot, seen from the front: where the skin of her face's middle line turns to
+# look down more than this (of 1); it is looked for as far as this (metres) under where her
+# chin leaves her face's front.
+jaw	0.5	0.07
+#
+# The lines of light: tubes `thick` across, `lift` off the pane; each line smoothed through
+# so many points a span. What is filled lies `lift` off the pane too.
+tube	0.0032	0.0008
+smooth	8
+#
+# The face options: a figure's glass with something drawn on it in the body's colour, or
+# nothing (the first is the one every figure is pictured in). option <key> <name>
+option	glass	Glass
+option	eyes	Eyes
+option	sketch	Sketch
+option	outline	Outline
+option	visor	Visor
+option	dots	Dots
+option	rings	Rings
+option	scan	Scan
+# What an option draws, in the pane's own measure: across from -1 to 1 (her left is +), up
+# from -1 (its foot) to 1 (its top). A `fill` is a shape of the body's colour, as the eyes of
+# the client's sketch are; a `line` is a line of light, and glows.
+# draw <option> <who: both, female, male> <fill|line> <name> <closed|open> <mirrored|once> u:v ...
+draw	eyes	both	fill	eye	closed	mirrored	0.66:0.09	0.45:0.18	0.26:0.12	0.20:0.06	0.42:0.00	0.59:0.03
+draw	sketch	both	fill	eye	closed	mirrored	0.66:0.09	0.45:0.18	0.26:0.12	0.20:0.06	0.42:0.00	0.59:0.03
+draw	sketch	both	line	lash	open	mirrored	0.20:0.17	0.45:0.27	0.72:0.17
+draw	sketch	both	fill	nose	closed	once	0.0:-0.06	0.13:-0.30	0.0:-0.33	-0.13:-0.30
+draw	sketch	both	fill	lip	closed	once	-0.27:-0.53	-0.10:-0.48	0.0:-0.50	0.10:-0.48	0.27:-0.53	0.10:-0.61	0.0:-0.62	-0.10:-0.61
+draw	outline	both	line	eye	closed	mirrored	0.66:0.09	0.45:0.18	0.26:0.12	0.20:0.06	0.42:0.00	0.59:0.03
+draw	outline	both	line	iris	closed	mirrored	0.50:0.09	0.44:0.14	0.38:0.09	0.44:0.04
+draw	outline	female	line	wing	open	mirrored	0.66:0.09	0.72:0.13	0.78:0.19
+draw	outline	female	line	brow	open	mirrored	0.20:0.25	0.44:0.32	0.74:0.24
+draw	outline	male	line	brow	open	mirrored	0.18:0.26	0.46:0.29	0.74:0.25
+draw	outline	both	line	nose	open	once	0.03:0.0	0.05:-0.18	0.10:-0.28	0.0:-0.33	-0.10:-0.28
+draw	outline	female	line	lip	closed	once	-0.27:-0.53	-0.10:-0.48	0.0:-0.50	0.10:-0.48	0.27:-0.53	0.10:-0.61	0.0:-0.62	-0.10:-0.61
+draw	outline	female	line	smile	open	once	-0.27:-0.53	0.0:-0.545	0.27:-0.53
+draw	outline	male	line	lip	closed	once	-0.25:-0.53	0.0:-0.50	0.25:-0.53	0.0:-0.58
+draw	visor	both	fill	band	closed	once	-0.70:0.20	0.0:0.22	0.70:0.20	0.80:0.09	0.70:-0.02	0.0:-0.04	-0.70:-0.02	-0.80:0.09
+draw	dots	both	fill	eye	closed	mirrored	0.54:0.09	0.42:0.17	0.30:0.09	0.42:0.01
+draw	dots	both	line	mouth	open	once	-0.15:-0.52	0.15:-0.52
+draw	rings	both	line	eye	closed	mirrored	0.62:0.09	0.42:0.23	0.22:0.09	0.42:-0.05
+draw	rings	both	line	smile	open	once	-0.26:-0.46	0.0:-0.57	0.26:-0.46
+draw	scan	both	line	one	open	once	-0.62:0.44	0.62:0.44
+draw	scan	both	line	two	open	once	-0.80:0.22	0.80:0.22
+draw	scan	both	line	three	open	once	-0.84:0.0	0.84:0.0
+draw	scan	both	line	four	open	once	-0.74:-0.22	0.74:-0.22
+draw	scan	both	line	five	open	once	-0.52:-0.44	0.52:-0.44
+#
+# The glow: the lights pictured alone, blurred and laid over as light is added - each pair a
+# blur (metres, on her) and how strong; `hot` how white a line's own core burns.
+glow	0.005	0.95	0.02	0.6	0.06	0.32
+hot	0.3
+#
+# The pictures: view <name> <seen from x:y:z> <pixels wide> <high> <metres it takes in> <what
+# it is aimed at: body, or head - her face's middle>; `lit` how many stops brighter than the
+# studio leaves her (the colour sheet's figures are as light as their colours); `apart` how
+# far from one another they stand in robot.blend; the ground and the ink of the sheets.
+view	front	0:-1:0	520	1040	2.08	body
+view	side	1:0:0	520	1040	2.08	body
+view	face	0:-1:0	520	520	0.40	head
+view	profile	1:0:0	520	520	0.40	head
+lit	0.6
+apart	1.04
+ground	#161616
+ink	#f2f2f2

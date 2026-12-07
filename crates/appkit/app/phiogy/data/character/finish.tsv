@@ -1,0 +1,42 @@
+# The house finishes (script/character/finish.py): every surface of the cars and the decor
+# pieces is one of these, and none is a flat fill - each runs from its deep colour, where a
+# surface turns away, to its light one, where it faces the eye (the client, 6 December 2026:
+# "the cars and all to be done and completed, must be cleaner"; after the gilt clock, the
+# daylily, the olive grand tourer, the marble chaise and the designer's teal car).
+#
+# finish: its key; its way (paint, metal, glass, crystal, lamp, rubber, hide, filigree, marble, petal);
+# its deep colour; its light colour; how rough (0 a mirror); and for a lamp or a crystal how bright, for a
+# filigree how many times its pattern repeats across a metre, for a petal its throat colour.
+finish	teal-paint	paint	#06191c	#2f7078	0.16
+finish	olive-paint	paint	#151b0a	#5f6e30	0.20
+finish	night-paint	paint	#0c0c16	#33335a	0.18
+finish	chrome	metal	#5a6066	#f4f6f8	0.06
+finish	dark-metal	metal	#0c0e10	#4a5258	0.24
+finish	gun-metal	metal	#121416	#6a7076	0.30
+finish	caliper	paint	#4a060a	#d8323a	0.30
+finish	glass	glass	#0e1a1c	#9fc4c8	0.02
+finish	tinted-glass	paint	#030405	#24343a	0.02
+finish	smoke-glass	glass	#06090a	#4a5a5e	0.03
+finish	lens	lamp	#d8e0b8	#fbfbe8	3.0
+finish	tail	lamp	#6a0408	#ff4a3a	6.0
+finish	glow	lamp	#1a8aa8	#8af6ff	12.0
+finish	rose-glow	lamp	#a82a68	#ff9ad0	10.0
+finish	ember-glow	lamp	#a84a0a	#ffc86a	14.0
+finish	rubber	rubber	#0a0a0a	#2e2e30	0.62
+finish	hide	hide	#2a160c	#8a5634	0.42
+finish	cream-hide	hide	#8a7a62	#efe4d0	0.40
+finish	filigree	filigree	#050607	#eef0f2	6
+finish	gilt-filigree	filigree	#3a2606	#f6d27a	3
+finish	crystal	crystal	#7a3a0a	#ffd8a0	0.25
+finish	gilt	metal	#5a3a08	#f6d27a	0.20
+finish	black-stone	marble	#030304	#202026	0.12
+finish	marble	marble	#b8b2a8	#fdfbf6	0.24
+finish	daylily	petal	#4a0428	#c83a8a	#f6eaa0
+finish	leaf	petal	#0e2a08	#5f9a2e	#a8d060
+finish	celadon	paint	#3e4c36	#a8b894	0.35
+finish	soil	rubber	#120c08	#4a3424	0.90
+finish	clock-face	paint	#c8c4b8	#fbfaf6	0.10
+finish	ground	paint	#b8b6b2	#f4f3f0	0.50
+# pattern: the picture a filigree is cut from - the banquette's damask scroll (banquette_art.py),
+# under the prop folder (place.tsv).
+pattern	banquette	art	damask.png

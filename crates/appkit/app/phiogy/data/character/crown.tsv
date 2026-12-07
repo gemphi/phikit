@@ -1,0 +1,21 @@
+# The tiaras (script/character/crown.py). crown-01 is the Queen of Naimia's: read off the
+# picture the client sent of a sapphire tiara - blue stones framed in clear ones, rising to
+# the middle.
+#
+# measure: the rig's bone the head is on, and how far along it the head's middle is; how many
+# degrees the tiara leans forward from upright; how many degrees above the line from ear to
+# ear its band starts on each side.
+measure	head	DEF-spine.006
+measure	middle	0.50
+measure	lean	18
+measure	foot	30
+#
+# on: the parts of the character a tiara lies on, where the character shows them.
+on	skin	strand_front	strand_1	strand_2	strand_3	strand_4	tail_base	tail
+#
+# crown: name; collection. band: the tiara; its beads (strand.py's kinds).
+# peak: the tiara; how many stand on the band; over what share of it; their parts, as an
+# earring's, from the band up - `|` between ones taken turn about.
+crown	crown-01	naimia
+band	crown-01	stone:crystal:0.0022
+peak	crown-01	7	0.66	halo:crystal:0.0030:8:0.0012:crystal | halo:sapphire:0.0042:9:0.0015:crystal | frame:sapphire:0.013:0.010:12:0.0017:crystal halo:sapphire:0.0040:8:0.0014:crystal | frame:sapphire:0.016:0.012:12:0.0019:crystal halo:sapphire:0.0050:9:0.0016:crystal round:crystal:0.0030 | frame:sapphire:0.013:0.010:12:0.0017:crystal halo:sapphire:0.0040:8:0.0014:crystal | halo:sapphire:0.0042:9:0.0015:crystal | halo:crystal:0.0030:8:0.0012:crystal

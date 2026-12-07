@@ -1,0 +1,34 @@
+# The dolls' look of the client's picture vogue-doll-halter.jpg (4 December 2026): a kerchief
+# top of chain mail - a diamond of silver discs hung from a cord round her neck, its side
+# corners at her sides, its lower point at her navel, her back bare - over a short white
+# skirt. Written as singer.tsv is, worn by vogue.py; the diamond is cut by cutout.py (`shape`:
+# an outline's corners, across:high, on her front).
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	halter	0.004	1.060	1.445	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+keep	halter
+bare	halter	1.060
+shape	halter	front	0:1.440	0.165:1.262	0:1.070	-0.165:1.262
+# The cord: a thin ring round the foot of her neck.
+sheath	cord	0.003	1.452	1.464	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+keep	cord
+# The discs.
+stud	halter	0.0165	0.0150	dome	front
+# A brief under the skirt, in its white: sat down, the skirt rides up.
+sheath	brief	0.003	0.880	1.010	any
+wrap	skirt	0.006	0.800	1.030
+hang	skirt
+shoe	heel-14	heel
+look	halter	halter
+look	cord	cord
+look	skirt	skirt
+look	brief	skirt
+shine	stud	1.0	0.2
+shine	halter	0.8	0.3
+shine	cord	1.0	0.2
+shine	heel	0.0	0.6
+colour	mesh	halter	#b4b7be
+colour	mesh	stud	#e3e5ea
+colour	mesh	cord	#d8dadf
+colour	mesh	skirt	#ffffff
+colour	mesh	heel	#ffffff

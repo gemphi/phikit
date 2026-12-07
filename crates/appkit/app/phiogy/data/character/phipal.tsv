@@ -1,0 +1,111 @@
+# The phipals (script/character/phipal.py): as many as the phigals, 32, and the army of Acro
+# Wars - 64 since 4 December ("16 types of everything until we have 64": eight ranks of
+# eight, sixteen uniforms, sixteen kinds of head and hat). The client, 3 December 2026: "we need to have an equal number of all these characters
+# that will participate in Acro Wars. All of them need to have different heads depending on
+# ranking. They need to have badges. They need to have horses ... we're mixing and matching.
+# No one has a fixed form in this world." Eight ranks of four. A rank has its own head and
+# hair, its own coat (a colourway of the 1780s habit, pal.tsv's `habit`) and its own number of
+# stars; a man of it has his own body, skin, glasses, face hair, stance and waistcoat (two of
+# a rank wear the rank's second colourway, `<rank>-b`), so no two men of a rank match.
+#   rank        head      hair (the rank's first)   stars  coat
+#   marshal     head-02   side   4      midnight blue, with the hat, the cloak and epaulettes
+#   general     head-02   full   3      crimson, with epaulettes
+#   colonel     head-01   side   3      forest green
+#   captain     head-01   crop   2      purple
+#   lieutenant  head-03   full   2      magenta
+#   sergeant    head-03   crop   1      burnt orange
+#   corporal    head-01   crop   1      teal (head-05 shows its eyes poorly: the corporals
+#               wear head-01 until it is mended)
+#   private     the glass face    0     mustard - the glass-faced troop
+# The horses are the designer's (Drive: CASEY-ANIMAL-POSE-15-HORSE-*.blend), not on this
+# machine: nobody is mounted yet. The first cast of four companies (wars, sea, space, court)
+# is kept in `_temp/phipal-first-pass.tsv`.
+# Face hair and hair (the client, 4 December): no big beards - a man wears stubble, one of the
+# sixteen moustaches of two Phiegg birds or two mirrored letters, or one of the sixteen chin
+# beards of two mirrored p's (pal.tsv's `pair` rows); and any cut, long ones among them -
+# "he can have any". A rank keeps its own head; its hair is each man's own.
+# Every row is this session's proposal; a row is the place to change a man.
+#
+# phipal: his key; his name; his rank; his body (pal.tsv's items); his head; his skin (the
+# number of a phigal tone, 1 the lightest of 8); his face hair (pal.tsv's styles); glasses
+# (yes, no); his look; his stance; his hair (pal.tsv's cuts); a line on him.
+phipal	bata-bing	Bata Bing	marshal	body-male-03	head-02	6	stubble	yes	marshal	coat	side	The phipal. Kept the island's wardrobe, was handed the war, and cut the army's coats himself.
+phipal	gravitas	Marshal Gravitas	marshal	body-male-04	head-02	2	birds-down	no	marshal-black	akimbo	long	Leads the Grounders. Cuts the bridge and waits.
+phipal	aurel	Marshal Aurel	marshal	body-male-02	head-02	4	birds-up	no	marshal-b	charge	mane	Holds the western bridges. Has never once looked down.
+phipal	okoro	Marshal Okoro	marshal	body-male-01	head-02	8	bold-pq	yes	marshal	behind	side	The oldest of them. Remembers when there were thirty-two bridges.
+phipal	brandt	General Brandt	general	body-male-02	head-02	1	birds-fine	yes	general	salute	full	Has a salute for every hour of the day.
+phipal	halloran	General Halloran	general	body-male-04	head-02	5	pill-pq	no	general-b	march	locks	Wins by arriving first and looking as if he had always been there.
+phipal	vandersee	General Vandersee	general	body-male-03	head-02	3	birds	no	general	coat	full	Keeps a map of every crossing, each one visit out of date.
+phipal	kofi	General Kofi	general	body-male-04	head-02	7	soft-qp	no	general-b	hail	afro	Carries the army's bridge on his own back, in pieces.
+phipal	calder	Colonel Calder	colonel	body-male-02	head-01	2	eggs	no	colonel	behind	side	The one officer who says no to a marshal.
+phipal	reyes	Colonel Reyes	colonel	body-male-03	head-01	6	birds-high	no	colonel-b	point	long	Sees the far side first, every time.
+phipal	ashdown	Colonel Ashdown	colonel	body-male-01	head-01	1	stubble	yes	colonel	march	fade-curls	Has the right order, and knows which pocket the wrong one is in.
+phipal	abara	Colonel Abara	colonel	body-male-04	head-01	8	phifing-pq	no	colonel-b	salute	high-top	Preaches to the enemy across the gap. They listen.
+phipal	maddox	Captain Maddox	captain	body-male-02	head-01	4	hard-pq	yes	captain	charge	curls	Rides by confidence. The horse has stopped arguing.
+phipal	jolly	Captain Jolly	captain	body-male-03	head-01	5	birds-full	no	captain-b	akimbo	crop	Laughs at the weather. The weather has noticed.
+phipal	tumble	Captain Tumble	captain	body-male-01	head-01	3	pill-e	no	captain	march	fade-curls	Went out to complain about a bridge and was given a company.
+phipal	fenn	Captain Fenn	captain	body-male-04	head-01	7	phiber-qp	yes	captain-b	behind	mane	Mends crossings by listening to them.
+phipal	roux	Lieutenant Roux	lieutenant	body-male-04	head-03	5	soft-e	no	lieutenant	coat	long	Recites at the outposts. The watches pass faster for it.
+phipal	wren	Lieutenant Wren	lieutenant	body-male-01	head-03	4	stubble	yes	lieutenant-b	stand	full	Signed on to see the sixteen cities and writes all of it down.
+phipal	orme	Lieutenant Orme	lieutenant	body-male-02	head-03	1	birds-apart	no	lieutenant	salute	hawk	Smooths it over. There is always an it.
+phipal	kaito	Lieutenant Kaito	lieutenant	body-male-03	head-03	7	pill-gg	no	lieutenant-b	charge	locks	Never misses a crossing, and signs his name with a drawing of the sky.
+phipal	brightwater	Sergeant Brightwater	sergeant	body-male-01	head-03	3	phifing-y	no	sergeant	point	crop	Sounds the crossing. Has one tune.
+phipal	passage	Sergeant Passage	sergeant	body-male-04	head-03	8	bold-qp	no	sergeant-b	akimbo	afro	Has a price for every bridge that is not there, and waives it.
+phipal	pettifer	Sergeant Pettifer	sergeant	body-male-02	head-03	2	hard-g	yes	sergeant	behind	side	Arranges everything and is surprised by nothing.
+phipal	quill	Sergeant Quill	sergeant	body-male-03	head-03	6	pill-yy	no	sergeant-b	hail	high-top	Counts the boots Bata used to count.
+phipal	lantern	Corporal Lantern	corporal	body-male-01	head-01	5	stubble	no	corporal	dance	curls	Small, quick, and has been further over the edge than anyone.
+phipal	anton	Corporal Anton	corporal	body-male-02	head-01	4	birds-back	no	corporal-b	march	hawk	Opens the gate a moment too soon, always.
+phipal	milo	Corporal Milo	corporal	body-male-03	head-01	3	stubble	no	corporal	salute	fade-curls	Sixteen, and the only one the horses listen to.
+phipal	dagoo	Corporal Dagoo	corporal	body-male-04	head-01	8	phiber-pq	no	corporal-b	hail	afro	Stands the longest watch and wishes the view were smaller.
+phipal	lamp	The Lamp	private	body-male-03	head-glass	6	stubble	no	private	point	bald	The first of the troop: Bata Bing's own face, drawn in light, so his army can find him in the dark.
+phipal	watch	Watch	private	body-male-02	head-glass	1	stubble	no	private	stand	bald	Keeps the night watch, and its opinions to itself.
+phipal	wick	Wick	private	body-male-01	head-glass	4	stubble	no	private	march	bald	Runs ahead of the column and comes back to say it is fine.
+phipal	ember	Ember	private	body-male-04	head-glass	8	stubble	no	private	charge	bald	The last light across every bridge.
+phipal	ostrander	Marshal Ostrander	marshal	body-male-04	head-02	3	birds-full	no	marshal-b	hail	long	Commands from the front and arrives before his orders.
+phipal	belle-rive	Marshal Belle-Rive	marshal	body-male-02	head-02	1	pill-e	yes	marshal	point	side	Has crossed every bridge twice, the second time to fetch his hat.
+phipal	amadi	Marshal Amadi	marshal	body-male-03	head-02	7	bold-pq	no	marshal-b	march	mane	Sings the army across the gaps.
+phipal	quint	Marshal Quint	marshal	body-male-01	head-02	5	birds-up	yes	marshal-black	charge	high-top	Gravitas's second, who keeps changing his mind.
+phipal	fairweather	General Fairweather	general	body-male-01	head-02	2	birds	yes	general	behind	crop	Plans every crossing for the sun and gets the rain.
+phipal	lisle	General Lisle	general	body-male-03	head-02	4	hard-pq	no	general-b	salute	fade-curls	Salutes the horses too.
+phipal	adebayo	General Adebayo	general	body-male-02	head-02	8	stubble	no	general	akimbo	afro	Holds a bridge by standing on it.
+phipal	marten	General Marten	general	body-male-04	head-02	6	birds-down	yes	general-b	coat	long	Reads the war like a book, and skips to the end.
+phipal	dunmore	Colonel Dunmore	colonel	body-male-01	head-01	3	soft-e	no	colonel	stand	crop	Counts the bridges at night to be sure.
+phipal	ochre	Colonel Ochre	colonel	body-male-04	head-01	7	phifing-qp	yes	colonel-b	hail	locks	Paints the far side before he crosses to it.
+phipal	sable	Colonel Sable	colonel	body-male-02	head-01	5	stubble	no	colonel	charge	side	Rides in black and leaves in gold.
+phipal	kestrel	Colonel Kestrel	colonel	body-male-03	head-01	2	birds-fine	no	colonel-b	point	curls	Sees the gap before anyone has cut it.
+phipal	rook	Captain Rook	captain	body-male-04	head-01	6	pill-qp	no	captain	salute	crop	Moves sideways, always, and gets there.
+phipal	wilde	Captain Wilde	captain	body-male-01	head-01	1	birds-apart	yes	captain-b	dance	mane	Dances at every crossing, before and after.
+phipal	nkosi	Captain Nkosi	captain	body-male-03	head-01	8	stubble	no	captain	march	fade-curls	Marches in time with a tune nobody else can hear.
+phipal	pell	Captain Pell	captain	body-male-02	head-01	3	eggs	no	captain-b	chin	long	Thinks before every crossing, sometimes for a week.
+phipal	garnet	Lieutenant Garnet	lieutenant	body-male-03	head-03	4	soft-pq	no	lieutenant	akimbo	curls	The army's best shot at a bridge nobody believes in.
+phipal	bram	Lieutenant Bram	lieutenant	body-male-02	head-03	2	birds-back	yes	lieutenant-b	behind	side	Keeps the maps and loses the compasses.
+phipal	oduya	Lieutenant Oduya	lieutenant	body-male-04	head-03	7	stubble	no	lieutenant	march	afro	Hears a crossing creak a mile off.
+phipal	sorrel	Lieutenant Sorrel	lieutenant	body-male-01	head-03	6	pill-p	no	lieutenant-b	hail	hawk	Waves at the enemy. Some wave back.
+phipal	flint	Sergeant Flint	sergeant	body-male-04	head-03	2	bold-o	no	sergeant	stand	crop	Strikes sparks off every rail he leans on.
+phipal	hobb	Sergeant Hobb	sergeant	body-male-01	head-03	5	stubble	no	sergeant-b	charge	curls	First across, last to say so.
+phipal	kettle	Sergeant Kettle	sergeant	body-male-03	head-03	8	pill-gg	yes	sergeant	chin	high-top	Makes the tea on the far side.
+phipal	pike	Sergeant Pike	sergeant	body-male-02	head-03	4	birds-high	no	sergeant-b	salute	fade-curls	Stands so straight the bridges copy him.
+phipal	finch	Corporal Finch	corporal	body-male-02	head-01	1	stubble	no	corporal	point	side	Whistles the way across.
+phipal	bello	Corporal Bello	corporal	body-male-04	head-01	7	soft-qp	no	corporal-b	dance	locks	Dances on the rope while the others hold it.
+phipal	wisp	Corporal Wisp	corporal	body-male-01	head-01	2	stubble	no	corporal	march	curls	Light enough to cross on the guide rope alone.
+phipal	rudd	Corporal Rudd	corporal	body-male-03	head-01	6	hard-qp	yes	corporal-b	behind	crop	Carries the spare planks and every rumour.
+phipal	spark	Spark	private	body-male-02	head-glass	3	stubble	no	private	hail	bald	The brightest of the troop, and knows it.
+phipal	glow	Glow	private	body-male-04	head-glass	7	stubble	no	private	stand	bald	Stays lit when the others dim.
+phipal	flicker	Flicker	private	body-male-01	head-glass	2	stubble	no	private	dance	bald	Never quite on, never quite off.
+phipal	beacon	Beacon	private	body-male-03	head-glass	5	stubble	no	private	point	bald	Stands at the far end of every bridge until the army is over.
+#
+# guest: a man who is not of the army (as a `phipal` row). Haug - after the client's stills,
+# the look only; his lady is a phigal, made by the singer session.
+guest	haug	Haug	guest	body-male-02	head-02	4	ring	no	evening	embrace	tousle	Laughs with his head back and his arm round whoever is nearest. Wears the first of the Haug Fella beards.
+# Elon: "our Elon", the client's name for the dancer in the blue striped suit of their
+# picture - the suit (pal.tsv's `regalia`), the dance and the side-parted cut; no likeness.
+guest	elon	Elon	guest	body-male-02	head-01	2	stubble	no	regalia	dance	side	Dances through the theatre's whole company in a blue striped suit.
+#
+# view: where a phipal is pictured from (pal.tsv's `view` names). size: a picture's pixels
+# across and down. across: how many stand in a row of the sheet. halved: how often a
+# phipal's skin's faces are halved (pal.tsv halves Bata Bing's twice for his close pictures;
+# twice since 4 December - "a high quality silhouette").
+view	quarter
+size	720	1080
+across	8
+halved	2

@@ -1,0 +1,145 @@
+# The LS fashion house (script/character/ls_shoe*.py): what all its shoe lines share - its
+# colours, its pictures, its last, how a shoe is shaped, checked and measured, what it is made
+# of, its sizes and its recipe. Each line has a table of its own, ls-fashion-<line>.tsv: the
+# designer's boot it is made from and its forms. Every form is the designer's own boot with its
+# points moved to the drawn shape: nothing is cut off and nothing is built new. The client's
+# drawings and references give cut and craft only: no house's logo, monogram, name or print is
+# copied.
+#
+# house: the house's name; how it signs its goods.
+house	LS fashion house	LS
+# range: the house's lines, in order (each a table, ls-fashion-<line>.tsv).
+range	quatorze	cinq	talon	treize	ballerine
+#
+# colour: the house's colours - a name; its hex; how it is shown (gloss: 0 matt to 1 polished;
+# metal: 0 or 1; clear: 0 solid to 1 see-through); what it is.
+colour	rose	#e0218a	0.6	0	0	the house pink of the drawings (119, 124, 135)
+colour	berry	#8a1450	0.6	0	0	rose's dark, for caps and stacking
+colour	navy	#121a3f	0.6	0	0	the night blue of the knee boot's drawing (124)
+colour	black	#0d0d10	0.85	0	0	polished calf, the armies' boot (118)
+colour	ivory	#efe6d2	0.4	0	0	trims, caps and pipings
+colour	olive	#55702e	0.4	0	0	the ankle boot of the shoe range (123)
+colour	saffron	#e3a41c	0.5	0	0	the yellow of the outfit check (135)
+colour	gold	#c9a23a	0.9	1	0	metal: straps and the over-knee heel
+colour	clear	#dde6ee	0.95	0	0.45	clear vinyl (136)
+colour	charcoal	#2a2a2e	0.5	0	0	black's stacking tone
+colour	cognac	#7a4a26	0.5	0	0	stacked leather, the heel's second tone
+colour	sand	#cfae86	0.4	0	0	the tan of the shoe sheet's wedge
+colour	orange	#e8871e	0.5	0	0	the orange of the shoe sheet's pumps and flats
+# view: a picture's name; the way the camera looks from (x across, y toward the heel, z up).
+view	side	-1	0	0
+view	three-quarter	-0.70	-0.62	0.34
+# picture: its side in pixels; the room round the shoe (a share); the sheet's metres a row.
+picture	1200	0.10	0.80
+# camera: how far it stands from the shoe (metres). key: the colour a see-through material is
+# pictured in once more (linear red, green, blue, alpha), and how far (summed 0-255 channels) a
+# pixel moves with it to be that material's - where it shows the ground through.
+camera	5.0
+key	1	0	1	1	60
+# font: the house's type (under appkit), for the pictures' captions.
+font	asset/font/PhiPillOpen-Light.otf
+# ground: the pictures' ground, a gradient from the first colour (middle) to the second (edges).
+ground	#1b2452	#0a0e22
+#
+# The last both lines stand on: boot 14 and ankle boot 14 share the designer's sole unit and side
+# detail (to 0.8 mm), so the foot is turned for a heel the same way for every form.
+# The pitch: how the foot is turned for a heel. The ball of the foot (where the sole meets the
+# ground at its front: metres along the shoe, toe less than 0); the instep, between which
+# heights (metres) the turned foot gives way to the shaft standing straight; where the toe
+# begins to be drawn out (metres along); the turn's ease (metres either side of the ball).
+pitch	ball	-0.100
+pitch	instep	0.050	0.150
+pitch	toe	-0.120
+pitch	ease	0.010	0.040
+pitch	pin	-0.035	-0.010
+# last tip: where along the last its toe is (metres); every boot is set toe to heel so its sole's tip
+# is there (the designers placed theirs up to 1.2 cm apart).
+last	tip	-0.1850
+# ring tread: the sole unit's first ring under its rim (where a stacked heel's stripes start).
+ring	tread	3
+# shape: how the points are moved - the least a ring stands over the one under it in every
+# column (metres); the least share of its wave a squeezed ring keeps; the share of the top's
+# tilt each top ring takes, from the top down; how far up the back the heel's top is looked for
+# (metres); how far back from the tip the toe's middle is read (metres); the toe's narrowing and
+# drawing out, as powers of the way to its tip; the heel block: the share of the heel's height
+# under which the sole is the block, and under which its foot is read.
+shape	gap	0.0015
+shape	squeeze	0.15
+shape	seat	0.025
+shape	tip	0.030
+shape	toe	1.2	2.0
+shape	block	0.60	0.20
+# post: a heel form; how it keeps to its foot's width up its height (1: a straight taper; more:
+# slim until near its top, as a stiletto).
+post	block	1.0
+post	stacked	1.0
+post	slim	4.0
+# seam: how sharp the finished surface keeps the edge between two parts of the upper (0: smoothed
+# like the rest; 1: kept on its line, as a stitched seam). Smoothing a fan of faces would draw the
+# cap's edge off its line into teeth.
+seam	cap	1.0
+# check: what a made shoe must meet, or it is not saved - how far its heel may miss the table's
+# (metres); how far under the ground its finished surface may reach (metres).
+check	heel	0.0005
+check	ground	0.0002
+# (and how sharply the upper may turn back down a column before it counts as a fold: a cosine;
+# how many times the heel's turn is set again to meet its height before the shoe is given up).
+check	fold	-0.5
+check	tries	6
+# gauge: where a shoe is measured (metres) - half the thickness of a slice a girth is read
+# round; the lowest shaft height read; the step up the shaft; the height that parts the ankle
+# (under it) from the calf (over it); how far under the top the top's girth is read.
+gauge	slab	0.004
+gauge	low	0.10
+gauge	step	0.01
+gauge	split	0.20
+gauge	under	0.01
+# shine: a metal's shine in the Workbench pictures, a share (whole metal reflects the studio's
+# dark there; the material's own node keeps it whole metal).
+shine	metal	0.35
+#
+# What each part is made of (the workbook's materials): a part; its material.
+make	upper	full-grain calf, 1.4 mm, lined in kid
+make	clear	clear PVC, 0.6 mm, piped in calf
+make	band	calf band over a 2 mm cord
+make	metal	brass strap band, gilded
+make	trim	scalloped calf trim, edge-painted
+make	cap	calf toe cap, stitched over the vamp
+make	sole	leather sole with a rubber top piece
+make	stacked	stacked leather heel, in layers of two tones
+make	block	covered block heel on a beech core
+make	platform	platform of cork, covered in calf
+make	slim	metal heel post on a steel shank, gilded or covered to the heel's colour
+#
+# model: the EU size the 3D shoe is (its sole, 0.246 m: one last for the whole line).
+model	37
+# size: who wears it; the first and last EU size, graded from the model's.
+size	ladies	35	42
+size	armies	39	47
+# grade: a measure; how much it grows a size (metres).
+grade	length	0.00667
+grade	girth	0.0050
+grade	shaft	0.0030
+#
+# step: the recipe, in order - a step's key (a key of the rows above it follows, or `always`);
+#   its words, with {names} the shoe's own measures put in.
+step	always	Bring in {boot} ({source}): {pieces}, only read; the designer's file is never saved.
+step	rise	Set the shaft's height: move the upper's rings so its top stands at {top} m (from the designer's {source_top} m), each ring between keeping its share of the way.
+step	top	Shape the top line: keep {scallop} of the scalloped top's depth and set it {tilt}.
+step	girth	Widen the shaft by height: {girth}.
+step	band	Raise the seams as bands: {bands}.
+step	trim	Paint the scalloped top edge {trim}.
+step	toe	Draw the toe out {extend} m and narrow it to {narrow} of its width.
+step	heel	Turn the foot about the ball for a {heel} m heel ({form}); the shaft stands straight and the heel block stretches to the ground.
+step	cap	Paint the toe cap {cap}, {reach} of the shoe's length back from the toe.
+step	platform	Set the forefoot platform's top at {platform} m (from the designer's {source_platform} m) and the seat at {heel} m (from {source_heel} m): what is under each is drawn to it, what is over it moves with it, and the back moves along the last so the foot bed keeps its length; the heel block keeps its foot on the ground ({form}).
+step	always	Colour the upper {upper} and the sole {sole}; keep the designer's Subdivision.
+step	always	Measure it (heel, shaft, girths, length) and picture it from the side and three-quarter.
+# craft: the workshop's making, in order (for every shoe; {names} as above).
+craft	Last: choose the house last at EU {size}, with the toe {toe_shape} and a {heel} m heel pitch.
+craft	Pattern: take the upper's pattern from its top line at {top} m, top girth {top_girth} m.
+craft	Cut: cut the upper in {upper_make}{cap_cut}.
+craft	Close: close the upper on its seams{band_close}.
+craft	Last and sole: last the upper, then attach the {sole_make}.
+craft	Heel: build the {heel_make}, {heel} m high.
+craft	Finish: edge-paint, polish and pair; check against the picture.

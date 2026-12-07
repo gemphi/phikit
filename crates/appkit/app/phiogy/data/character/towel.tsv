@@ -1,0 +1,204 @@
+# The towels (the client, 6 December 2026, with two drawings - reference/towel-sketch-short.jpg and
+# towel-sketch-long.jpg: "we need the towels, 16 of them ... many different sizes, we've got the shorter
+# towel"): a cloth wrapped round her hips and tied in a knot at her left hip, its folds drawn to the knot,
+# its front parting under the knot. Four lengths - `mini` is the short sarong of wrapset.tsv, as the client
+# passed it; `knee`, `calf` and `ankle` are drawn after the long drawing - each in four colours: sixteen
+# colourways, towel-01 to towel-16, a colourway leaving the other three lengths out. The three long ones lie
+# close to her and do not flare: cloth that stands off her hangs from her hips alone (wrap.py), and as she lay
+# down a flared long towel stayed pointing down from her hips, into the bed (seen 6 December 2026). Written as singer.tsv
+# is; worn with a plain band over her chest and a brief. troupe.tsv gives each girl her person and shoe.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	band	0.0015	1.105	1.32	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	band	1.305
+keep	band
+sheath	brief	0.002	0.88	1.01	any
+# mini: the short sarong, row for row as wrapset.tsv has it.
+wrap	mini	0.014	0.680	1.055	1.000	0.150
+hang	mini
+shape	mini	front	-0.600:0.700	-0.186:0.740	0.030:0.810	0.100:0.890	0.115:0.955	0.130:1.000	0.600:1.000	0.600:1.300	-0.600:1.300
+shape	mini	back	-0.600:0.620	0.600:0.980	0.600:1.300	-0.600:1.300
+scallop	mini	front	-0.600:0.700	-0.186:0.740	0.030:0.810	0.100:0.890	0.115:0.955	0.130:1.000	0.600:1.000	0.008	0.022
+scallop	mini	back	-0.600:0.620	0.600:0.980	0.008	0.022
+gather	mini	0.130:1.005	11	0.008	0.500
+# knee: to 0.50 over the ground; its front parts from 0.80 up, under the knot.
+wrap	knee	0.0165	0.500	1.055
+hang	knee
+shape	knee	front	-0.600:0.470	-0.070:0.470	0.030:0.800	0.100:0.900	0.130:1.000	0.600:1.000	0.600:1.300	-0.600:1.300
+shape	knee	front	0.030:0.800	0.150:0.470	0.600:0.470	0.600:1.000	0.130:1.000	0.100:0.900
+gather	knee	0.130:1.005	11	0.008	0.5
+# calf: to 0.30 over the ground; its front parts from 0.68 up, under the knot.
+wrap	calf	0.019	0.300	1.055
+hang	calf
+shape	calf	front	-0.600:0.270	-0.090:0.270	0.030:0.680	0.100:0.900	0.130:1.000	0.600:1.000	0.600:1.300	-0.600:1.300
+shape	calf	front	0.030:0.680	0.165:0.270	0.600:0.270	0.600:1.000	0.130:1.000	0.100:0.900
+gather	calf	0.130:1.005	11	0.008	0.5
+# ankle: to 0.13 over the ground (over her shoe's top: guard.py's hem); its front parts from 0.57 up, under the knot.
+wrap	ankle	0.0215	0.130	1.055
+hang	ankle
+shape	ankle	front	-0.600:0.100	-0.100:0.100	0.030:0.570	0.100:0.900	0.130:1.000	0.600:1.000	0.600:1.300	-0.600:1.300
+shape	ankle	front	0.030:0.570	0.180:0.100	0.600:0.100	0.600:1.000	0.130:1.000	0.100:0.900
+gather	ankle	0.130:1.005	11	0.008	0.5
+# knot: where the cloth is tied, at her left hip: a ball, and its ends hanging (the long one after the long drawing).
+turn	knot	knot	0.9	0:-0.030	0.019:-0.024	0.030:0	0.019:0.024	0:0.030
+turn	knot	knot	1.6	0:-0.100	0.012:-0.090	0.016:-0.045	0.008:-0.010	0:0
+turn	knot	knot	2.2	0:-0.230	0.012:-0.215	0.018:-0.100	0.008:-0.015	0:0
+set	knot	DEF-spine	front	0.14	1.005	0.01
+shoe	heel-13	heel
+look	band	band
+look	brief	brief
+look	mini	mini
+look	knee	knee
+look	calf	calf
+look	ankle	ankle
+shine	band	0.35	0.3
+shine	mini	0.35	0.3
+shine	knee	0.35	0.3
+shine	calf	0.35	0.3
+shine	ankle	0.35	0.3
+shine	knot	0.35	0.3
+shine	heel	0.3	0.3
+# towel-01: mini, white.
+colour	towel-01	band	#f4f1ea
+colour	towel-01	brief	#f4f1ea
+colour	towel-01	mini	#f4f1ea
+colour	towel-01	knee	-
+colour	towel-01	calf	-
+colour	towel-01	ankle	-
+colour	towel-01	knot	#f4f1ea
+colour	towel-01	heel	#d9b85a
+# towel-02: mini, gold.
+colour	towel-02	band	#d9b85a
+colour	towel-02	brief	#d9b85a
+colour	towel-02	mini	#d9b85a
+colour	towel-02	knee	-
+colour	towel-02	calf	-
+colour	towel-02	ankle	-
+colour	towel-02	knot	#d9b85a
+colour	towel-02	heel	#f4f1ea
+# towel-03: mini, lilac.
+colour	towel-03	band	#c9b3e6
+colour	towel-03	brief	#c9b3e6
+colour	towel-03	mini	#c9b3e6
+colour	towel-03	knee	-
+colour	towel-03	calf	-
+colour	towel-03	ankle	-
+colour	towel-03	knot	#c9b3e6
+colour	towel-03	heel	#5a5fe8
+# towel-04: mini, green.
+colour	towel-04	band	#2f8a57
+colour	towel-04	brief	#2f8a57
+colour	towel-04	mini	#2f8a57
+colour	towel-04	knee	-
+colour	towel-04	calf	-
+colour	towel-04	ankle	-
+colour	towel-04	knot	#2f8a57
+colour	towel-04	heel	#f1ece2
+# towel-05: knee, white.
+colour	towel-05	band	#f4f1ea
+colour	towel-05	brief	#f4f1ea
+colour	towel-05	mini	-
+colour	towel-05	knee	#f4f1ea
+colour	towel-05	calf	-
+colour	towel-05	ankle	-
+colour	towel-05	knot	#f4f1ea
+colour	towel-05	heel	#d9b85a
+# towel-06: knee, gold.
+colour	towel-06	band	#d9b85a
+colour	towel-06	brief	#d9b85a
+colour	towel-06	mini	-
+colour	towel-06	knee	#d9b85a
+colour	towel-06	calf	-
+colour	towel-06	ankle	-
+colour	towel-06	knot	#d9b85a
+colour	towel-06	heel	#f4f1ea
+# towel-07: knee, lilac.
+colour	towel-07	band	#c9b3e6
+colour	towel-07	brief	#c9b3e6
+colour	towel-07	mini	-
+colour	towel-07	knee	#c9b3e6
+colour	towel-07	calf	-
+colour	towel-07	ankle	-
+colour	towel-07	knot	#c9b3e6
+colour	towel-07	heel	#5a5fe8
+# towel-08: knee, green.
+colour	towel-08	band	#2f8a57
+colour	towel-08	brief	#2f8a57
+colour	towel-08	mini	-
+colour	towel-08	knee	#2f8a57
+colour	towel-08	calf	-
+colour	towel-08	ankle	-
+colour	towel-08	knot	#2f8a57
+colour	towel-08	heel	#f1ece2
+# towel-09: calf, white.
+colour	towel-09	band	#f4f1ea
+colour	towel-09	brief	#f4f1ea
+colour	towel-09	mini	-
+colour	towel-09	knee	-
+colour	towel-09	calf	#f4f1ea
+colour	towel-09	ankle	-
+colour	towel-09	knot	#f4f1ea
+colour	towel-09	heel	#d9b85a
+# towel-10: calf, gold.
+colour	towel-10	band	#d9b85a
+colour	towel-10	brief	#d9b85a
+colour	towel-10	mini	-
+colour	towel-10	knee	-
+colour	towel-10	calf	#d9b85a
+colour	towel-10	ankle	-
+colour	towel-10	knot	#d9b85a
+colour	towel-10	heel	#f4f1ea
+# towel-11: calf, lilac.
+colour	towel-11	band	#c9b3e6
+colour	towel-11	brief	#c9b3e6
+colour	towel-11	mini	-
+colour	towel-11	knee	-
+colour	towel-11	calf	#c9b3e6
+colour	towel-11	ankle	-
+colour	towel-11	knot	#c9b3e6
+colour	towel-11	heel	#5a5fe8
+# towel-12: calf, green.
+colour	towel-12	band	#2f8a57
+colour	towel-12	brief	#2f8a57
+colour	towel-12	mini	-
+colour	towel-12	knee	-
+colour	towel-12	calf	#2f8a57
+colour	towel-12	ankle	-
+colour	towel-12	knot	#2f8a57
+colour	towel-12	heel	#f1ece2
+# towel-13: ankle, white.
+colour	towel-13	band	#f4f1ea
+colour	towel-13	brief	#f4f1ea
+colour	towel-13	mini	-
+colour	towel-13	knee	-
+colour	towel-13	calf	-
+colour	towel-13	ankle	#f4f1ea
+colour	towel-13	knot	#f4f1ea
+colour	towel-13	heel	#d9b85a
+# towel-14: ankle, gold.
+colour	towel-14	band	#d9b85a
+colour	towel-14	brief	#d9b85a
+colour	towel-14	mini	-
+colour	towel-14	knee	-
+colour	towel-14	calf	-
+colour	towel-14	ankle	#d9b85a
+colour	towel-14	knot	#d9b85a
+colour	towel-14	heel	#f4f1ea
+# towel-15: ankle, lilac.
+colour	towel-15	band	#c9b3e6
+colour	towel-15	brief	#c9b3e6
+colour	towel-15	mini	-
+colour	towel-15	knee	-
+colour	towel-15	calf	-
+colour	towel-15	ankle	#c9b3e6
+colour	towel-15	knot	#c9b3e6
+colour	towel-15	heel	#5a5fe8
+# towel-16: ankle, green.
+colour	towel-16	band	#2f8a57
+colour	towel-16	brief	#2f8a57
+colour	towel-16	mini	-
+colour	towel-16	knee	-
+colour	towel-16	calf	-
+colour	towel-16	ankle	#2f8a57
+colour	towel-16	knot	#2f8a57
+colour	towel-16	heel	#f1ece2

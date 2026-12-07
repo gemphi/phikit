@@ -1,0 +1,41 @@
+# The metallic gold trench of the client's sheet vogue-couture-walk.jpg (4 December 2026,
+# model 1): a belted trench coat in polished gold with wide notched lapels, open below its
+# belt down to her calves, over dark sheer tights, short black gloves, black ankle boots,
+# gold hoops. Written as singer.tsv is, worn by vogue.py: the coat's top is a shell with
+# lapels, its skirts a wrap slit open before her. Not made: the necklaces and cuffs, the bag,
+# the rolled sleeves' folds.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	coat	0.010	1.090	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	coat	1.160	1.470	0.004	0.075
+layer	lapel	coat	0.006	edge	0.085
+notch	lapel	coat	1.380	0.038	0.016
+layer	tie	coat	0.005	under	1.150
+# Under the open coat: a black brief over her tights.
+sheath	brief	0.004	0.880	1.090	any
+wrap	tail	0.012	0.330	1.100	0.950	0.160
+hang	tail
+slit	tail	0	0.980	0.110
+sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+sheath	tight	0.0015	0.13	0.93	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+ring	hoop	hoop	0.030	0.0020
+set	hoop	DEF-spine.006	lobe	30
+shoe	ankle-13	heel
+look	coat	coat
+look	lapel	coat
+look	tie	tie
+look	tail	coat
+look	brief	glove
+look	glove	glove
+look	tight	tight
+shine	coat	0.75	0.28
+shine	tie	0.75	0.28
+shine	glove	0.25	0.28
+shine	hoop	1.0	0.2
+shine	heel	0.3	0.25
+colour	trench	coat	#c9a24a
+colour	trench	tie	#a8842f
+colour	trench	glove	#141416
+colour	trench	tight	#4a3830
+colour	trench	hoop	#e0b84e
+colour	trench	heel	#101013

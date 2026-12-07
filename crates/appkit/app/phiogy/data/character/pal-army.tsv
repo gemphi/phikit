@@ -1,0 +1,213 @@
+# The sixteen groups of the Acro Wars army (the client, 5 Dec: "16 groups of army and every
+# merchandise item, like the Star Wars idea of making cash, with high-end 1600s to 1800s French
+# and British fashion and ornaments, each with many attributes"). Eight French and eight British
+# in look, from the musketeers of 1622 to the guards and rifles of 1815. Each is an Acro regiment
+# of its own: the historic one it is after gives only the cut, the colours' idea and the kind of
+# ornament - no real badge, order, crest or motto is copied; banners are drawn on Phi letters.
+#
+# group: its number; its key; its Acro name; what it is after (the cut only); its look (French
+#   or British); the years its look comes from (first, last); its arm; mounted (yes/no); its part
+#   in Acro Wars; its motto (its own).
+# colour: a group; its coat, its facings (collar, cuffs, lapels), its lace (gold, silver or a
+#   colour), its waistcoat, its breeches (#hex).
+# dress: a group; its headgear; the cut of its coat; its footwear; what it carries (a display
+#   prop, blunt); its banner (a Phi letter of pal-glyph.tsv and what is on it).
+# ornament: a group and the ornaments its dress wears (pal-merch.tsv's `ornament` rows), most
+#   telling first.
+# rank: a group and its four ranks' own titles - its commander, its officer, its junior officer
+#   or sergeant, its trooper.
+# horse: a mounted group; its horses' coat and the colour of its saddle cloth and its trim.
+# line: a group; its tag line (merchandise), its hero piece (the first thing sold of it).
+# member: a group and the four men of the 64 (phipal.tsv) in it - one of each pair of ranks:
+#   marshal or general, colonel or captain, lieutenant or sergeant, corporal or private.
+group	1	azure-musketeers	The Azure Musketeers	the King's Musketeers' cassock and plumed hat	French	1622	1670	household guard, foot and horse	yes	The Marshal's own household: duellists, couriers and the guard of the Acro court.	One blade, one blue
+group	2	crimson-cavaliers	The Crimson Cavaliers	the Royalist cavalier's lace collar, sash and buff coat	British	1642	1651	horse	yes	The first to ride for the floating island; dash before discipline.	Lace at the throat
+group	3	iron-lobsters	The Iron Lobsters	the Ironside cuirassier's lobster-tail helmet and breastplate	British	1643	1660	heavy horse	yes	The wall of iron the Crimson Cavaliers break upon - and then ride beside.	Shut the visor
+group	4	lily-gendarmes	The Lily Gendarmes	the Gendarmerie de France: scarlet, gold lace and the cuirass worn under the coat	French	1667	1750	heavy horse	yes	The oldest horse of the Acro crown: they charge only when the Marshal raises the baton.	Last to turn
+group	5	blue-sentries	The Blue Sentries	the Gardes Francaises: blue coat, red facings, silver-laced tricorne, white gaiters	French	1700	1789	foot guard	no	They hold the gates of every Bold City the army passes through.	The gate stays shut
+group	6	scarlet-foot	The Scarlet Foot	the Foot Guards: red coat, blue facings, gold lace, the grenadier mitre cap	British	1700	1790	foot guard	no	The line that never breaks; their grenadiers lead every assault.	Shoulder to shoulder
+group	7	thistle-highlanders	The Thistle Highlanders	the Highland regiments: short red jacket, belted plaid, feather bonnet, sporran	British	1740	1815	light foot	no	Pipers and hill runners: first over the green hills of Peep City.	Over the hill
+group	8	sky-hussars	The Sky Hussars	the French hussar's sky-blue dolman, fur-edged pelisse and mirliton cap	French	1720	1790	light horse	yes	Scouts and raiders: they find the enemy and are gone before he looks up.	Gone by morning
+group	9	bearskin-grenadiers	The Bearskin Grenadiers	the Guard grenadiers: tall bearskin with cords and plume, blue coat with white lapels	French	1800	1815	guard foot and horse	yes	The old guard of the Acro army: the last reserve, sent in only to win.	We are the last word
+group	10	emerald-chasseurs	The Emerald Chasseurs	the Guard chasseur's green dolman, scarlet pelisse and fur colpack	French	1800	1815	guard light horse	yes	The Marshal's escort on campaign: always within a sabre's length of him.	Within reach
+group	11	red-lancers	The Red Lancers	the Guard lancer's red kurtka with plastron, square-topped czapka and pennoned lance	French	1810	1815	lancers	yes	The longest reach in the army: their pennons are the first colour the enemy sees.	First colour
+group	12	brass-carabiniers	The Brass Carabiniers	the carabinier's white coat, brass cuirass and crested helmet	French	1810	1815	heavy horse	yes	The shining wall: the sun on their brass ends battles before they begin.	Shine first
+group	13	household-horse	The Household Horse	the Life Guards: red coat, blue facings, gold lace, cuirass and crested helmet	British	1660	1815	household cavalry	yes	The crown's own horse: they ride at the head of every parade of the Acro Show.	Ride at the head
+group	14	tarleton-dragoons	The Tarleton Dragoons	the light dragoons and horse artillery: braided blue jacket and crested Tarleton helmet	British	1784	1812	light horse and guns	yes	Gallopers and gunners: they bring the guns wherever the line is thinnest.	Where it is thinnest
+group	15	green-rifles	The Green Rifles	the rifle regiments: dark green jacket, black facings and buttons, stovepipe shako	British	1800	1815	rifles	no	Skirmishers in the trees of the Evergreen: they hit what they aim at.	Seen last
+group	16	admiralty-blues	The Admiralty Blues	the sea officer's dark blue coat, white facings, gold lace and bicorne	British	1748	1812	sky fleet	no	The officers of the sky fleet that carries the army between the floating islands.	Wind and gold
+colour	azure-musketeers	#2f5fb3	#c8202e	silver	#c9a86a	#2e2e3a
+dress	azure-musketeers	wide-brimmed felt hat, ostrich plume	sleeveless cassock with a cross on chest and back, over a doublet	bucket-top boots with spur leathers	rapier and musket	Phi O ringing a cross
+ornament	azure-musketeers	cross|baldric|lace-collar|plume|sword-knot|spurs
+rank	azure-musketeers	Captain-Lieutenant	Cornet	Brigadier	Musketeer
+horse	azure-musketeers	grey	#2f5fb3	silver
+line	azure-musketeers	Blue cassocks, quick blades.	collector
+member	azure-musketeers	bata-bing	calder	roux	lantern
+colour	crimson-cavaliers	#c8a06a	#b22a2a	white	#e8dcc4	#5a2a3a
+dress	crimson-cavaliers	cavalier hat swept up on one side, long plume	buff leather coat with a falling lace collar and a silk sash	bucket-top boots	broadsword and a brace of pistols	Phi Y over a crown
+ornament	crimson-cavaliers	lace-collar|sash|baldric|plume|gauntlet
+rank	crimson-cavaliers	Colonel of Horse	Captain	Quartermaster	Trooper
+horse	crimson-cavaliers	chestnut	#b22a2a	white
+line	crimson-cavaliers	Lace at the throat, steel at the hip.	mounted
+member	crimson-cavaliers	gravitas	reyes	wren	anton
+colour	iron-lobsters	#b8935a	#7a2a2a	steel	#8a6a44	#3a3030
+dress	iron-lobsters	lobster-tail pot helmet with a barred visor	buff coat under a back-and-breast plate	heavy jackboots	broadsword and carbine	Phi T on an iron field
+ornament	iron-lobsters	gorget|sash|gauntlet|spurs
+rank	iron-lobsters	Colonel	Major	Corporal of Horse	Cuirassier
+horse	iron-lobsters	black	#3a3030	steel
+line	iron-lobsters	Shut the visor. Hold the line.	headgear
+member	iron-lobsters	aurel	ashdown	orme	milo
+colour	lily-gendarmes	#b51f2e	#1f2f6a	gold	#b51f2e	#b51f2e
+dress	lily-gendarmes	gold-laced tricorne	skirted scarlet coat laid with gold, a cuirass beneath	jackboots	straight sword	Phi W of three lilies
+ornament	lily-gendarmes	gold-lace|gorget|sash|sword-knot|cockade
+rank	lily-gendarmes	Captain-Commander	Ensign	Marechal des Logis	Gendarme
+horse	lily-gendarmes	bay	#b51f2e	gold
+line	lily-gendarmes	Scarlet and gold, last to turn.	mounted
+member	lily-gendarmes	okoro	abara	kaito	dagoo
+colour	blue-sentries	#23366e	#b0202a	silver	#b0202a	#f0ece2
+dress	blue-sentries	silver-laced tricorne with a white cockade	long coat with deep cuffs and turnbacks	buckled shoes under white gaiters	musket with bayonet	Phi I as a gate tower
+ornament	blue-sentries	cockade|gorget|gilt-button|sword-knot
+rank	blue-sentries	Colonel	Captain	Sergeant	Fusilier
+line	blue-sentries	The gate stays shut.	figure
+member	blue-sentries	brandt	maddox	brightwater	lamp
+colour	scarlet-foot	#c0202a	#1f2f6a	gold	#c0202a	#1f2f6a
+dress	scarlet-foot	embroidered grenadier mitre cap (officers a gold-laced tricorne)	long coat with blue lapels and lace loops	buckled shoes under white gaiters	musket with bayonet	Phi U as a crowned cup
+ornament	scarlet-foot	gorget|sash|gilt-button|gold-lace|shoulder-plate
+rank	scarlet-foot	Colonel	Captain	Sergeant	Grenadier
+line	scarlet-foot	Shoulder to shoulder, scarlet to the end.	collector
+member	scarlet-foot	halloran	jolly	passage	watch
+colour	thistle-highlanders	#b8202a	#e8d27a	white	#f0ece2	#1f3a2a
+dress	thistle-highlanders	feathered bonnet with a diced band	short jacket over a belted plaid of an Acro sett	buckled brogues and red-and-white diced hose	broadsword with a basket hilt, and bagpipes	Phi V as a thistle
+ornament	thistle-highlanders	sporran|brooch|shoulder-plate|gilt-button
+rank	thistle-highlanders	Colonel	Captain	Pipe Major	Highlander
+line	thistle-highlanders	Over the hill, pipes first.	apparel
+member	thistle-highlanders	vandersee	tumble	pettifer	wick
+colour	sky-hussars	#6aa6dc	#c8202e	white	#6aa6dc	#c8202e
+dress	sky-hussars	mirliton cap with a wound flame	braided dolman under a fur-edged pelisse	hussar boots with a heart-cut top and tassel	curved sabre and sabretache	Phi n as a crescent
+ornament	sky-hussars	frogging|sabretache|barrel-sash|plume
+rank	sky-hussars	Mestre de Camp	Captain	Marechal des Logis	Hussar
+horse	sky-hussars	bay	#6aa6dc	white
+line	sky-hussars	Here at dusk, gone by morning.	mounted
+member	sky-hussars	kofi	fenn	quill	ember
+colour	bearskin-grenadiers	#1f2f6a	#f4f0e6	gold	#f4f0e6	#f4f0e6
+dress	bearskin-grenadiers	tall bearskin with gold cords and a red plume	long coat with white lapels and red turnbacks	knee boots (foot: black gaiters)	musket with bayonet (horse: straight sword)	Phi Q as an eagle-less wreath
+ornament	bearskin-grenadiers	epaulette|cords|plume|gilt-button|order-star
+rank	bearskin-grenadiers	General of the Guard	Chef d'Escadron	Sergeant-Major	Grenadier
+horse	bearskin-grenadiers	black	#1f2f6a	gold
+line	bearskin-grenadiers	The last word in every battle.	statue
+member	bearskin-grenadiers	ostrander	dunmore	garnet	finch
+colour	emerald-chasseurs	#1f6a3a	#c8202e	gold	#c8202e	#c8202e
+dress	emerald-chasseurs	fur colpack with a green-and-red plume	green dolman with red pelisse slung	hussar boots	curved sabre and sabretache	Phi y as a hunting horn
+ornament	emerald-chasseurs	frogging|sabretache|barrel-sash|aiguillette|order-star
+rank	emerald-chasseurs	Colonel-Major	Captain	Brigadier	Chasseur
+horse	emerald-chasseurs	bay	#1f6a3a	gold
+line	emerald-chasseurs	Always within a sabre's reach.	mounted
+member	emerald-chasseurs	belle-rive	ochre	bram	bello
+colour	red-lancers	#c8202e	#1f2f6a	gold	#1f2f6a	#1f2f6a
+dress	red-lancers	square-topped czapka with a white plume	red kurtka with a blue plastron	riding boots under overalls	lance with a red-and-white pennon	Phi X of two lances
+ornament	red-lancers	epaulette|aiguillette|cords|plume
+rank	red-lancers	Colonel	Captain	Marechal des Logis	Lancer
+horse	red-lancers	grey	#c8202e	gold
+line	red-lancers	The first colour the enemy sees.	mounted
+member	red-lancers	amadi	sable	oduya	wisp
+colour	brass-carabiniers	#f4f0e6	#6aa6dc	gold	#f4f0e6	#f4f0e6
+dress	brass-carabiniers	brass helmet with a red crest	white coat under a brass cuirass	heavy jackboots	straight sword and carbine	Phi 0 as a sun
+ornament	brass-carabiniers	epaulette|gilt-button|shoulder-plate|order-star
+rank	brass-carabiniers	Colonel	Captain	Brigadier	Carabinier
+horse	brass-carabiniers	bay	#f4f0e6	gold
+line	brass-carabiniers	Shine first. Win before the charge.	headgear
+member	brass-carabiniers	quint	kestrel	sorrel	rudd
+colour	household-horse	#c0202a	#1f2f6a	gold	#f4f0e6	#f4f0e6
+dress	household-horse	crested steel helmet with a black horsehair crest	short red coat laid with gold, blue facings, a cuirass	jackboots	straight sword	Phi o as a crown
+ornament	household-horse	aiguillette|gold-lace|gauntlet|shoulder-plate|order-star
+rank	household-horse	Gold Stick	Captain	Corporal-Major	Trooper
+horse	household-horse	black	#1f2f6a	gold
+line	household-horse	Ride at the head.	statue
+member	household-horse	fairweather	rook	flint	spark
+colour	tarleton-dragoons	#1f2f6a	#c8202e	white	#1f2f6a	#f4f0e6
+dress	tarleton-dragoons	Tarleton helmet with a bearskin crest	short braided jacket	hussar boots	light cavalry sabre (gunners: a rammer)	Phi u as a gun wheel
+ornament	tarleton-dragoons	frogging|barrel-sash|shoulder-plate|spurs
+rank	tarleton-dragoons	Lieutenant-Colonel	Captain	Sergeant	Dragoon
+horse	tarleton-dragoons	chestnut	#1f2f6a	white
+line	tarleton-dragoons	Where the line is thinnest.	mounted
+member	tarleton-dragoons	lisle	wilde	hobb	glow
+colour	green-rifles	#1f3a2a	#141414	black	#1f3a2a	#1f3a2a
+dress	green-rifles	stovepipe shako with a green tuft	short dark green jacket with black buttons	short gaiters over shoes	rifle with a sword bayonet	Phi I as a bugle
+ornament	green-rifles	shoulder-plate|cords|gilt-button
+rank	green-rifles	Colonel	Captain	Chosen Man	Rifleman
+line	green-rifles	Seen last.	figure
+member	green-rifles	adebayo	nkosi	kettle	flicker
+colour	admiralty-blues	#1b2340	#f4f0e6	gold	#f4f0e6	#f4f0e6
+dress	admiralty-blues	bicorne worn athwart, gold loop and cockade	dark blue coat with white lapels and gold lace	buckled shoes with white stockings	sea officer sword and telescope	Phi W as waves
+ornament	admiralty-blues	epaulette|gold-lace|gilt-button|order-star|sword-knot
+rank	admiralty-blues	Commodore	Post-Captain	Midshipman	Able Seaman
+line	admiralty-blues	Wind and gold, island to island.	couture
+member	admiralty-blues	marten	pell	pike	beacon
+# ground: a group and the world (pal-world.tsv) it is pictured and sold on (its playset).
+ground	azure-musketeers	acro-city
+ground	crimson-cavaliers	green-roll
+ground	iron-lobsters	city-ruins
+ground	lily-gendarmes	once-city
+ground	blue-sentries	blue-v
+ground	scarlet-foot	bozo-city
+ground	thistle-highlanders	peep-city
+ground	sky-hussars	desert
+ground	bearskin-grenadiers	lace-city
+ground	emerald-chasseurs	forest
+ground	red-lancers	lava-city
+ground	brass-carabiniers	wand-city
+ground	household-horse	dusk-ring
+ground	tarleton-dragoons	warp-city
+ground	green-rifles	swamp
+ground	admiralty-blues	skim-city
+# ---- The groups' dress (pal_army.py makes each group a look of pal.tsv's from these rows):
+# wear: a group; the look of pal.tsv its dress is made as; the look whose boots it wears; what of
+#   that look it goes without (`|` between: pieces, built kinds, badge, epaulette); its headgear
+#   (a kind of pal.tsv's `built` rows) and that headgear's measures, as those rows have them
+#   (a fur cap sits low, at his brow: over 0.1 - at 0.4 his hair showed under it, 5 Dec).
+# paint: a look of pal.tsv; one of its pieces; the group's colour it is worn in (coat, facing,
+#   lace, waistcoat, breeches: the `colour` rows).
+# lace: a lace's name (the `colour` rows) and its colour.
+# shoulder: an epaulette's half widths across, along and up (metres) - worn by a group whose
+#   ornaments have one, in its lace's colour.
+wear	azure-musketeers	french	french	cloak|epaulette	hat	2.05	2.0	0.6	0.52	0.34	0.022	#1c1c24	#c8ccd2
+wear	crimson-cavaliers	french	french	cloak|epaulette	hat	2.05	2.0	0.6	0.52	0.34	0.022	#2a1c14	#f2efe6
+wear	iron-lobsters	soldier	soldier	ruff	helmet	0.5	0.004	1.05	0.035	#8f96a0
+wear	lily-gendarmes	french	french	cloak	hat	2.05	2.0	0.6	0.52	0.34	0.022	#141418	#d6a93a
+wear	blue-sentries	habit	habit	badge|briefs	hat	2.05	2.0	0.6	0.52	0.34	0.022	#141418	#c8ccd2
+wear	scarlet-foot	habit	habit	badge|briefs	shako	0.4	0.004	0.22	-0.25	0.0	0	#1f2f6a	#d6a93a	-
+wear	thistle-highlanders	habit	habit	badge|briefs|stocking	beret	0.4	0.004	0.03	#141a30
+wear	sky-hussars	habit	french	badge|briefs|stocking	busby	0.1	0.006	0.22	#17181c
+wear	bearskin-grenadiers	habit	french	badge|briefs|stocking	busby	0.1	0.006	0.32	#141210
+wear	emerald-chasseurs	habit	french	badge|briefs|stocking	busby	0.1	0.006	0.18	#3a2a1c
+wear	red-lancers	habit	french	badge|briefs|stocking	shako	0.4	0.004	0.16	0.25	0.04	4	#c8202e	#d6a93a	#f2efe6
+wear	brass-carabiniers	soldier	soldier	ruff	crested	0.5	0.004	1.05	0.06	#c9a23a	#c8202e
+wear	household-horse	soldier	soldier	ruff	crested	0.5	0.004	1.05	0.06	#9aa1ab	#141418
+wear	tarleton-dragoons	habit	french	badge|briefs|stocking	crested	0.5	0.004	1.0	0.05	#141418	#141418
+wear	green-rifles	habit	habit	badge|briefs	shako	0.4	0.004	0.18	0.0	0.04	4	#141414	#141414	#2f6a3a
+wear	admiralty-blues	habit	habit	badge|briefs	hat	2.05	2.0	0.6	0.52	0.34	0.022	#141418	#d6a93a
+paint	habit	coat	coat
+paint	habit	collar	facing
+paint	habit	turnback	facing
+paint	habit	revers	facing
+paint	habit	waistcoat	waistcoat
+paint	habit	breeches	breeches
+paint	habit	ribbon	facing
+paint	habit	lace	lace
+paint	french	coat	coat
+paint	french	cuff	facing
+paint	french	collar	facing
+paint	french	sash	facing
+paint	french	breeches	breeches
+paint	soldier	cuirass	lace
+paint	soldier	tasset	lace
+paint	soldier	gorget	lace
+paint	soldier	arm	coat
+paint	soldier	sash	facing
+paint	soldier	breeches	breeches
+lace	gold	#d6a93a
+lace	silver	#c8ccd2
+lace	white	#f2efe6
+lace	steel	#8f96a0
+lace	black	#17181c
+shoulder	0.058	0.046	0.016

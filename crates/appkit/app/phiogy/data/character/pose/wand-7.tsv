@@ -1,0 +1,28 @@
+# A pose read by eye off the client's drawing as the chat showed it (4 December 2026; the
+# drawing's file is not on this machine): the picture is a stand-in canvas of the figure's panel
+# with the marks drawn on it, so the overlay (agree.py) shows ours against what was read. The
+# marks are hundredths of the panel across and down. Its move is mended in pose/wand.tsv.
+# the sketch, back: standing, her arms down (seen from behind: her left at the left)
+folder	.
+picture	wand-7	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/wand-7.png	0	0	1	1
+of	wand-7	pose/wand	wand-7	shod	wand	ground
+view	wand-7	0	1	0.05
+# A drawing is a fashion figure, longer in the leg than she is: mended by its parts' angles,
+# not by where its joints lie (by place, her knees bend to make up the length).
+by	wand-7	angle
+# The drawing faces us (or turns its back): the view held within 10 degrees of it.
+sweep	wand-7	-10	10	5
+mark	wand-7	head	48.0	9.0
+mark	wand-7	neck	48.0	15.0
+mark	wand-7	shoulder.L	32.0	19.0
+mark	wand-7	shoulder.R	64.0	19.0
+mark	wand-7	elbow.L	25.0	33.0
+mark	wand-7	wrist.L	20.0	46.0
+mark	wand-7	elbow.R	71.0	33.0
+mark	wand-7	wrist.R	76.0	46.0
+mark	wand-7	hip.L	40.0	45.0
+mark	wand-7	hip.R	58.0	45.0
+mark	wand-7	knee.L	40.0	66.0
+mark	wand-7	ankle.L	42.0	90.0
+mark	wand-7	knee.R	58.0	66.0
+mark	wand-7	ankle.R	60.0	90.0

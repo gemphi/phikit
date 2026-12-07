@@ -1,0 +1,66 @@
+# The Lizzy Show's corner shop (script/character/lizzy_shop.py and lizzy_statue.py), after the
+# client's words of 6 December 2026: "assume you're in this building" - the designer's flower
+# building of Bold City 11 (acro-lady/city/bc-11, the city's own piece, only read) - its
+# surface is the shop's inside, the displays' and the couch's; "this lady owns this corner
+# shop, she greets the audience, and she will have statues around with her fashion". The
+# banquette (banquette.tsv) stands in its ground floor - a round room some 24 to 29 m across,
+# its floor at 0 and its ceiling 3.54 m up (measured from within) - her statues round it, each
+# in one of her looks, on a rounded plinth. Metres; the building's middle at the origin, the
+# audience toward -y.
+#
+# building: the building - its file, from the work folder; its collection there.
+building	acro-lady/city/bc-11/flower-building.blend	FLOWER-BUILDING
+# couch: where the banquette's middle stands in the room (x y) and how far it is turned.
+couch	0.00	2.00	0
+# surface: the building's own surface, which the plinths (displays) wear as the couch does -
+# the file, from the work folder; its material.
+surface	acro-lady/city/bc-11/flower-building.blend	Volcanic-rock.003
+#
+# statue: one of her statues - the look she is cast in; the pose table and move she stands in
+# (a move the look's clipping check has passed); the way round the room she stands (degrees,
+# 0 toward the audience, + toward her left as she faces out); how far from the middle. Round
+# the back and the sides only, so the audience sees the couch between them.
+statue	lizzy-rainbow	pose/wand	wand-8	60	9.0
+statue	lizzy-column	pose/wand	wand-5	80	9.0
+statue	lizzy-red	pose/wand	wand-8	100	9.0
+statue	lizzy-polka	pose/wand	wand-5	120	9.0
+statue	lizzy-studded	pose/wand	wand-8	140	9.0
+statue	lizzy-fur	pose/wand	wand-5	160	9.0
+statue	lizzy-military	pose/wand	wand-8	200	9.0
+statue	lizzy-slip	pose/wand	wand-5	220	9.0
+statue	lizzy-sequin	pose/wand	wand-8	240	9.0
+statue	lizzy-swim	pose/wand	wand-5	260	9.0
+statue	lizzy-gala	pose/wand	wand-8	280	9.0
+statue	court	pose/wand	wand-5	300	9.0
+# art: the designer's own pieces in the shop, each on a plinth - the file, from the work folder;
+# the things of it to bring (by name); where (x y); turned. Casey's deer statue (Downloads,
+# 6 December 2026: Deer_Statue ANTLERS POSE.blend, brought into singer/source/guest), a pair
+# of them flanking the front of the room, turned in a little toward her.
+art	singer/source/guest/Deer_Statue ANTLERS POSE.blend	BODY,ANTLERS	-4.80	-2.50	-20
+art	singer/source/guest/Deer_Statue ANTLERS POSE.blend	BODY,ANTLERS	4.80	-2.50	20
+# pour: what a statue is cast in - its colour; how metal; how rough.
+pour	#8a5a3c	0.90	0.35
+# plinth: a statue's plinth, its section turned round (how far out : how high : how round that
+# corner is), rounded like the couch.
+plinth	0.00:0.00	0.55:0.00:0.08	0.55:0.60:0.16	0.00:0.60
+#
+# light: a light under the ceiling - x y z; its power (W); its size (m); its colour.
+light	0.00	2.00	3.00	3600	2.5	#fff1e6
+light	-5.00	-3.00	3.00	2000	2.0	#fff1e6
+light	5.00	-3.00	3.00	2000	2.0	#fff1e6
+light	-7.00	5.00	3.00	2000	2.0	#f6e8ff
+light	7.00	5.00	3.00	2000	2.0	#f6e8ff
+light	0.00	9.00	3.00	2000	2.0	#f6e8ff
+light	0.00	-7.00	3.00	2800	3.0	#fff1e6
+#
+# render: the engine the shop is pictured in, and its samples - Eevee, which works out the
+# designer's own surfaces (the building's rock, the trees' colours) as they were made; sky:
+# the light filling the room besides the lights, its colour and strength.
+render	BLENDER_EEVEE	64
+sky	#3a2c46	1.2
+# wide: the shop as the audience sees it - the eye; what it looks at; lens (mm).
+wide	0.00	-9.50	1.65	0.00	2.00	1.30	24
+# shot: each of her moves, the eye from her resting joint (x y z) as sofa_scene had it, the
+# height it looks at, lens (mm). The routine (pose/sofa-dance: `order` and `rest`) says
+# which moves and where she meets the couch.
+shot	0.60	-6.40	1.30	0.95	32

@@ -1,0 +1,8 @@
+# The stage of the seated tableaux on the comfy pieces (tableau.tsv: sit-six, perch-six), written as
+# venue.tsv is: the floor and its rings only - the piece she sits on is stood under her by the tableau's own
+# `couch` row (tableau.py, comfy.under_her).
+asset	asset/once
+floor	9.6	0.08	#7c63c9
+ring	8.2	#f39ad6
+ring	7.4	#7c63c9
+sky	#15112a

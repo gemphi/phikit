@@ -137,9 +137,11 @@ impl Platform for MobilePlatform {
         Task::ready(Ok(()))
     }
 
+    /// A phone has no disk to look through: the host shows the system's
+    /// picker, and the file chosen is answered by the path of its copy.
     fn prompt_for_paths(&self, _options: PathPromptOptions) -> oneshot::Receiver<Result<Option<Vec<PathBuf>>>> {
         let (sender, receiver) = oneshot::channel();
-        _ = sender.send(Ok(None));
+        self.host.choose(sender);
         receiver
     }
 

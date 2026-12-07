@@ -1,14 +1,16 @@
 //! The viewer's foot, as Google Photos has it under a picture: the inks
 //! a mark can be in, a dot each, the one in hand ringed; under them the
-//! pens, Sketch and Text, each round with its words under it, the one in
-//! hand on; and at the bottom the strip of every picture it was opened
+//! pens, Sketch, Text and Pose, each round with its words under it, the one in
+//! hand on, and with the pose pen in hand, at their row's end, where the
+//! picture was taken from; and at the bottom the strip of every picture it was opened
 //! among, the one shown marked and kept in sight.
 
+use appkit::pui::block::PBand;
 use appkit::pui::core::{PFit, PPaint, PPoint, PRect};
 
 use super::mark::inks;
 use crate::part::Shot;
-use super::{Act, CONTROL, DOT, MARK, Pen, SKETCH, Spot, TEXT, THUMB, TOOL, Viewer};
+use super::{Act, CONTROL, DOT, FROM, MARK, POSE, Pen, SKETCH, Spot, TEXT, THUMB, TOOL, Viewer};
 use crate::part::{GAP, INK, LINE, RADIUS};
 
 impl Viewer {
@@ -42,7 +44,7 @@ impl Viewer {
         }
         // The pens, each its words under it.
         let top = room.origin.y + dot + gap / 2.0;
-        let pen = [(SKETCH, Pen::Sketch), (TEXT, Pen::Text)];
+        let pen = [(SKETCH, Pen::Sketch), (TEXT, Pen::Text), (POSE, Pen::Pose)];
         let across = pen.len() as f32 * (control + gap) - gap;
         for (index, (name, pen)) in pen.into_iter().enumerate() {
             let rect = PRect::new(middle - across / 2.0 + index as f32 * (control + gap), top, control, control);
@@ -52,8 +54,29 @@ impl Viewer {
             paint.text(PPoint::new(rect.center().x - wide / 2.0, rect.origin.y + control), &one.word, ink);
             spot.push(Spot { rect: PRect::new(rect.origin.x, rect.origin.y, control, control + line), ..one });
         }
+        // With the pose pen, where the picture was taken from, at the
+        // row's end, where there is room for it beside the pens.
+        let beside = middle + across / 2.0 + gap;
+        spot.extend(self.views(paint, PRect::new(beside, top, room.origin.x + room.size.width - beside, control)));
         spot.extend(self.strip(paint, list, now, room));
         spot
+    }
+
+    /// The rig's views as pills on one ground at the end of a room, the
+    /// one the pose's picture was taken from on: where a press on each
+    /// chooses it. None without the pose pen, or where they do not fit.
+    fn views(&self, paint: &mut dyn PPaint, room: PRect) -> Vec<Spot> {
+        if !self.posing() {
+            return Vec::new();
+        }
+        let (text, on) = (&self.desk.text, self.pose().now.from);
+        let pill: Vec<(&str, &str, bool)> = self.rig().view.iter().enumerate().map(|(index, view)| ("", text.get(&view.word), index == on)).collect();
+        let (wide, high) = (pill.span(paint), pill.high(paint));
+        if pill.is_empty() || wide > room.size.width {
+            return Vec::new();
+        }
+        let rect = pill.draw(paint, PPoint::new(room.origin.x + room.size.width - wide, room.origin.y + (room.size.height - high) / 2.0));
+        rect.into_iter().enumerate().map(|(index, rect)| Spot { rect, act: Act::From(index), word: text.get(FROM).to_string() }).collect()
     }
 
     /// The strip: every picture, the one shown marked and, where they do

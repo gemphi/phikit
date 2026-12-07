@@ -1,0 +1,38 @@
+# The Lizzy Show: the opening dance dress (the client's stills of 5 December 2026, the round white
+# banquette, sofa-pose-sit.jpg and sofa-pose-kneel.jpg: a short black strapless dress, its
+# bodice cut low in a sweetheart notch, its skirt hanging in a deep black fringe that swings as
+# she dances; long black gloves; sheer stockings; black heels). The clothes only - Lizzy is our
+# own character, the dance our own.
+# Made with the formula: the bodice a shell of her skin cut level at the bust with a notch at its
+# middle (fringe.py `trim`, `vee`); the skirt a short wrap round her hips (wrap.py, hung), below
+# its top hanging in strands of uneven length (fringe.py `fringe`); the gloves shells of her
+# hands and forearms; the stockings a thin shell of her legs (sheath.py).
+#
+sheath	bodice	0.003	0.900	1.300	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	bodice	1.295
+vee	bodice	1.255	1.300	0.004	0.030
+look	bodice	dress
+wrap	skirt	0.006	0.700	1.000
+hang	skirt
+fringe	skirt	0.900	0.012	0.004	0.090	0.200
+look	skirt	dress
+# Opera gloves: her hands and forearms to the elbow.
+sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+look	glove	glove
+# Stockings: her legs from her feet to the top of her thighs, under the skirt.
+sheath	stocking	0.0015	0.13	0.86	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+look	stocking	stocking
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+#
+# noir: black satin, black satin gloves, a warm sheer stocking, black heels.
+colour	noir	dress	#0f0f12
+colour	noir	glove	#0c0c0f
+colour	noir	stocking	#b48a6a
+colour	noir	heel	#0e0e10
+shine	dress	0.3	0.3
+shine	glove	0.2	0.3
+shine	stocking	0.1	0.35
+shine	heel	0.5	0.25

@@ -1,0 +1,27 @@
+# The Lizzy Show: the camel coat and dark legs (the client's pictures of 5 December 2026,
+# runway-dark-legs.webp: long legs in dark sheer tights stepping out under a short camel coat).
+# The garments only - our own character, no likeness.
+# Made with the formula: a short black dress, a shell of her skin (sheath.py); the coat a thick
+# shell with its sleeves, opened before her, its skirts a short hung wrap; the tights a fine
+# shell of her legs.
+sheath	dress	0.003	0.700	1.460	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+look	dress	dress
+sheath	coat	0.020	0.950	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	coat	0.950	1.440	0.080	0.060
+look	coat	camel
+wrap	hem	0.030	0.600	0.990	0.990	0.350
+hang	hem
+look	hem	camel
+sheath	tights	0.0015	0.130	0.900	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+look	tights	tights
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+colour	camel	camel	#b88a5a
+colour	camel	dress	#111113
+colour	camel	tights	#1a1416
+colour	camel	heel	#111113
+shine	camel	0.0	0.55
+shine	dress	0.1	0.4
+shine	tights	0.2	0.35
+shine	heel	0.5	0.3

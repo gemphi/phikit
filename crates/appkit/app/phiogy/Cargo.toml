@@ -31,6 +31,9 @@ phiecs = { path = "../../../phicore/phiecs" }
 # What a page posts to the line and what the line tells it; and the web
 # Phiogy's own files, which name its hosts and its rooms.
 serde_json.workspace = true
+# How long a press on a message is held (a phone's long press): a clock
+# that also runs in a browser. The crate appkit already builds.
+web-time.workspace = true
 # Phiora's keys: a record's id there is the md5 of its kind and its
 # Phiegg id (`person:u_noor`), so a person is found by either. The
 # crate the lockfile already holds, so nothing is fetched.

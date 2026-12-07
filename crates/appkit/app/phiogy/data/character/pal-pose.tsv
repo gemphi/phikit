@@ -1,0 +1,21 @@
+# The sixteen show poses (script/character/pal_poses.py; the client's pictures of 4 Dec - the
+# look only): her number; the pose's name; the table its move is in and the move; the way she
+# is seen from (x y z: +x her left, -y before her); how her whole figure is turned (degrees about
+# x, y, z: lying, upside down - a root bone turned against her foot controls tore her, 4 Dec);
+# the picture it is after.
+pose	1	walk-wave	pal-show-move	walk-wave	0	-1	0.05	0	0	0	fashion poses, pose 1
+pose	2	clasp	pal-show-move	clasp	0.3	-1	0.05	0	0	0	fashion poses, pose 2
+pose	3	back-view	pal-show-move	strut	0	1	0.05	0	0	0	fashion poses, pose 3 (walking away)
+pose	4	lean-over	pal-show-move	lean-over	0.9	-0.6	0.1	0	0	0	the chaise still
+pose	5	cancan	pal-show-move	cancan	0.2	-1	0.05	0	0	0	the blue can-can still
+pose	6	lie-side	pal-show-move	lie-side	0	-1	0.25	0	-88	0	the snow picture
+pose	7	sailor	pal-show-move	sailor	0.3	-1	0.05	0	0	0	the sailor dress
+pose	8	hip-hold	pal-show-move	hip-hold	0	-1	0.05	0	0	0	the western shirt dress
+pose	9	stride	pal-show-move	stride	1	-0.2	0.05	0	0	0	the polka-dot walk
+pose	10	gloves	pal-show-move	gloves	0.4	-1	0.05	0	0	0	the saloon still
+pose	11	strut	pal-show-move	strut	0	-1	0.05	0	0	0	dress 49, pose 1
+pose	12	pivot	pal-show-move	pivot	0.6	-0.8	0.05	0	0	0	dress 49, pose 2
+pose	13	stance	pal-show-move	stance	0.3	-1	0.05	0	0	0	dress 49, pose 3
+pose	14	backbend	act	backbend	0.8	-0.6	0.05	0	0	0	the singer's backbend on the stage
+pose	15	handstand	pal-show-move	handstand	0	-1	0.1	0	180	0	the one-arm handstand
+pose	16	airborne	act	leap	0.4	-1	0.05	0	0	0	the airborne jump

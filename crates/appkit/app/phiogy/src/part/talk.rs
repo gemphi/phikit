@@ -6,13 +6,15 @@
 //! and pin is Phiora's, shared by them and the web's pages alike
 //! (`kept/room.rs`); what the person adds is kept in their own
 //! documents (`kept.rs`) as well, under the room's name on the line
-//! (`app/room`), so it shows at once and without Phiora.
+//! (`app/room`), so it shows at once and without Phiora. A guest Phiora
+//! knows by no name writes, marks and pins nothing: nobody would ever
+//! see it, so the room asks them to sign in (`Desk::talks`).
 
 use serde_json::{Value, json};
 
 use appkit::service::PTable;
 
-use super::Desk;
+use super::{ANY, Desk};
 use crate::data;
 use crate::hour;
 use crate::site::{Message, spoken};
@@ -24,12 +26,22 @@ pub const PIN: &str = "pin";
 pub const READ: &str = "read";
 pub const FOLLOW: &str = "follow";
 pub const QUIET: &str = "quiet";
+/// How a mark's own row of `data/icon.tsv` begins, and the house's
+/// letters as marks (`appkit/asset/icon-letter.tsv`).
+pub const MARKED: &str = "mark.";
+pub const LETTER: &str = "letter-";
 
 /// A mark on a message as it reads now: its icon, how many gave it,
 /// the person among them, and whether the person did.
 pub type Given = (String, u64, bool);
 
 impl Desk {
+    /// Whether what the person writes, marks and pins in a room reaches
+    /// its people: not for a guest Phiora knows by no name.
+    pub fn talks(&self) -> bool {
+        !self.kept.unheard()
+    }
+
     /// Where the open room's own writing, marks and pins are kept.
     pub fn store(&self) -> String {
         self.key(&self.room())
@@ -102,7 +114,11 @@ impl Desk {
     }
 
     /// Say something in the open room: words, a picture, or both.
+    /// `false` for a guest, whose words would reach nobody.
     fn say(&self, words: &str, picture: Option<String>) -> bool {
+        if !self.talks() {
+            return false;
+        }
         let key = PTable::read(data::SITE);
         let answer = std::mem::take(&mut *self.now.answer.borrow_mut());
         let mut one = json!({
@@ -116,8 +132,7 @@ impl Desk {
             one[key.get("reply")] = json!(answer);
         }
         picture.into_iter().for_each(|picture| one[key.get("image")] = json!([picture]));
-        // What was said in words is said in the room on Phiora too, so its people read it; a guest says nothing there
-        // and it stays with them.
+        // What was said in words is said in the room on Phiora too, so its people read it.
         if !words.is_empty() {
             let id = one[key.get("id")].as_str().unwrap_or_default().to_string();
             self.kept.say(&self.store(), &id, words, one[key.get("reply")].as_str().unwrap_or_default());
@@ -137,6 +152,9 @@ impl Desk {
 
     /// Pin a message, or unpin it, for everyone in the room.
     pub fn pin(&self, one: &Message) {
+        if !self.talks() {
+            return;
+        }
         let on = !self.pinned(one);
         self.kept.put(PIN, &format!("{}/{}", self.store(), one.id), json!(on));
         self.kept.pin(&self.store(), &one.id, on);
@@ -149,10 +167,34 @@ impl Desk {
 
     /// Give a message a mark, or take it back.
     pub fn give(&self, id: &str, icon: &str) {
+        if !self.talks() {
+            return;
+        }
         let on = !self.gave(id, icon);
         self.kept.put(MARK, &format!("{}/{id}/{icon}", self.store()), json!(on));
         // And on Phiora, so the others in the room count it.
         self.kept.give(&self.store(), id, icon, on);
+    }
+
+    /// Whether the person said a message: as the site names them, or as
+    /// Phiora knows them once signed in. Theirs stand at the right.
+    pub fn mine(&self, one: &Message) -> bool {
+        let me = self.kept.me();
+        let known = me[self.kept.word("me.id")].as_str().filter(|id| !id.is_empty() && !self.kept.guest());
+        one.who == self.site.me || known.is_some_and(|id| id == one.who)
+    }
+
+    /// The icon a mark is drawn with: its own row of `data/icon.tsv`
+    /// (`mark.<name>`), else the shared icon of that name, else the
+    /// house's letter it begins with. Never a stand-in that reads as
+    /// nothing (a spark was the bar's mark).
+    pub fn marked(&self, name: &str) -> String {
+        let letter = || format!("{LETTER}{}", name.chars().next().filter(char::is_ascii_alphanumeric).map_or_else(|| ANY.to_string(), |first| first.to_ascii_lowercase().to_string()));
+        match (self.icon.get(&format!("{MARKED}{name}")), self.icon.get(name)) {
+            ("", "") => letter(),
+            ("", shared) => shared.to_string(),
+            (own, _) => own.to_string(),
+        }
     }
 
     /// The mark a like is.

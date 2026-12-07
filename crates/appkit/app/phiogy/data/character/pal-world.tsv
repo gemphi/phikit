@@ -1,0 +1,183 @@
+# The Acro worlds (script/character/pal_world.py; the client's pictures of 4-5 Dec - soft
+# layered hills in green, violet, blue and pink under a two-colour sky, the look only): 32
+# grounds to stand the show on, each a mesh made of the parts below, pictured from its stage
+# (a beauty picture) and from above (its map). The first sixteen are the lands of the sixteen
+# seasons (acro.tsv); the second sixteen the open hills of the client's four pictures, their
+# ridges and valleys run along the Phi letters (pal-glyph.tsv).
+#
+# world: its key; its title; its season (acro.tsv's number, `-` none); the sky at the top and
+#   at the foot; the ground's colour in shade and in the sun; how far off (metres) the air has
+#   taken half its colour; how wide the flat stage at its middle is (metres).
+# The parts of a world (metres; a wave's length is how far it runs before it repeats):
+# swell: rolling hills - how high, its length across and along, where it starts (radians).
+# range: a mountain range across the view - how far off, how high, how deep, how wavy.
+# ring: a ring wall (a crater's rim; under 0 high: a ring ditch) - its middle x y, its
+#   radius, how wide, how high.
+# mesa: a hill with a flat top - its middle x y, its radius, how high, how steep (2 soft,
+#   8 a cliff).
+# ripple: dunes - how high, their length, which way they run (degrees).
+# valley: the land rising both sides of the view - how high, how wide the floor.
+# peak: pointed hills (crystal, rock) - how high, how far apart, how sharp.
+# course: a ridge (under 0: a valley) along a Phi letter's outline - the letter (pal-glyph.tsv's
+#   shape), its middle x y, how tall the letter is laid, how high, how wide, how far it is
+#   turned (degrees).
+# water: a sea, lake or swamp at a level - the level, its colour; a lake held in a ring: its
+#   middle x y and radius.
+# tint: the ground in its own colour between two heights (snow, lava, sand).
+#
+# sun: the way the light comes from (x y z), and how strongly a slope to or from it is lit or
+#   shaded (level ground is half lit). view: the eye - how far behind the stage and how
+#   high, where it looks (along, high), its lens, the picture's size. map: the map - how far it
+#   reaches each way from the stage, its points across, its picture's side. grid: the ground's
+#   points across and along, how wide it is at the eye, how much wider than the eye sees it
+#   reaches, and how far along.
+sun	-0.45	-0.35	0.82	3.5
+view	70	9	220	14	32	1600	900
+map	420	260	1200
+grid	320	320	60	1.3	1500
+world	acro-city	Aloft - the floating island	1	#7c8cf2	#f2a6c8	#5a7a3a	#c7e07a	700	30
+mesa	acro-city	0	120	260	18	6
+swell	acro-city	4	90	70	0.4
+water	acro-city	-2	#8fa4e8
+range	acro-city	900	60	120	0.4
+world	warp-city	Low Gravity - the moon-grey craters	2	#2a2f58	#7d84b8	#4a4f60	#c8ccd8	900	25
+ring	warp-city	-120	260	90	18	14
+ring	warp-city	160	480	140	24	22
+ring	warp-city	-300	700	60	12	9
+ring	warp-city	60	140	40	8	5
+swell	warp-city	3	140	110	1.1
+range	warp-city	1100	80	160	0.5
+world	once-city	Once More - the lotus dome	3	#5a2a6a	#f08a6a	#6a2a2a	#f0a070	800	30
+ring	once-city	0	320	70	14	10
+ring	once-city	0	320	120	14	6
+mesa	once-city	0	320	40	24	3
+swell	once-city	6	120	90	0.9
+range	once-city	1000	90	140	0.6
+world	city-ruins	Relic - the weathered stone	4	#6a6aa0	#e0b890	#6a5238	#e0c090	800	30
+mesa	city-ruins	-180	300	80	22	8
+mesa	city-ruins	200	420	110	30	8
+mesa	city-ruins	20	640	60	40	8
+swell	city-ruins	5	110	80	2.0
+range	city-ruins	1100	70	150	0.3
+world	roid-city	Neon Wet - the wet roads	5	#141838	#3a8a7a	#123020	#5ae0a0	600	40
+swell	roid-city	2	60	50	0.2
+water	roid-city	0.6	#1a4a5a
+range	roid-city	700	40	90	0.8
+range	roid-city	1100	90	120	0.4
+world	bozo-city	Town Square - the village	6	#6a4fa8	#f0a0a0	#5a2a3a	#e08aa0	900	40
+swell	bozo-city	10	160	120	0.6
+swell	bozo-city	5	70	60	2.2
+range	bozo-city	900	70	140	0.5
+world	forest	Evergreen - the tall trees	7	#3a6ad0	#a0d0b0	#143a1c	#5aa04a	800	30
+peak	forest	4	9	3
+swell	forest	14	180	140	1.3
+range	forest	800	110	160	0.7
+world	desert	Dune Tune - the sweeping dunes	8	#e08a4a	#f8d8a0	#a0643a	#f8d090	1100	30
+ripple	desert	9	140	25
+ripple	desert	3	45	-40
+swell	desert	6	300	260	0.5
+range	desert	1200	50	200	0.2
+world	peep-city	Open Field - the rolling hills	9	#4a5cf0	#9b78ec	#1d4a1e	#b4cf4e	1000	30
+swell	peep-city	16	220	170	0.3
+swell	peep-city	9	120	90	1.7
+swell	peep-city	4	60	50	2.9
+range	peep-city	1100	60	200	0.4
+world	lace-city	Cold Lace - the ice	10	#6a8ae0	#e0f0ff	#7a90c0	#ffffff	900	30
+peak	lace-city	30	120	2
+swell	lace-city	6	140	110	0.8
+range	lace-city	900	140	120	0.9
+tint	lace-city	60	400	#f4f8ff
+world	skim-city	Skim - the deep blue bay	11	#2a4ac0	#80b0f0	#2a5a3a	#a0c870	1200	30
+mesa	skim-city	-260	380	70	16	4
+mesa	skim-city	300	620	90	22	4
+mesa	skim-city	0	120	60	4	3
+water	skim-city	2	#1a3a9a
+range	skim-city	1300	50	200	0.4
+world	naim-city	Naim - the shore	12	#7a5ac8	#f8a0b8	#8a6a40	#f0d0a0	900	30
+valley	naim-city	40	120
+swell	naim-city	6	160	120	1.4
+water	naim-city	1.5	#3a6ab0
+range	naim-city	1000	80	160	0.6
+world	swamp	Murk and Honey - the swamp	13	#2a3a30	#a0a060	#1a2a18	#6a7a30	500	30
+swell	swamp	3	50	40	0.5
+swell	swamp	2	23	19	1.9
+water	swamp	1.4	#3a4a20
+range	swamp	700	50	100	0.8
+world	loon-city	Under - the reef under the water	14	#0a2a5a	#2a8ab0	#0a3a4a	#40c0b0	350	30
+peak	loon-city	6	26	2
+swell	loon-city	10	110	90	0.7
+range	loon-city	500	60	90	0.5
+world	lava-city	Magma - the dark rock	15	#1a0a10	#c04020	#1a1418	#5a4a50	700	30
+peak	lava-city	12	60	3
+swell	lava-city	8	130	100	2.4
+range	lava-city	900	160	140	0.8
+tint	lava-city	-10	1.2	#ff5a1a
+world	wand-city	Prism - the crystal caves	16	#3a1a6a	#e0a0f0	#4a3a8a	#e0d0ff	800	30
+peak	wand-city	40	90	5
+ring	wand-city	0	380	160	30	30
+range	wand-city	900	180	140	0.9
+world	dusk-ring	Dusk ring - violet ranges, a ring lake	-	#8f86d8	#c79ad6	#1e4a30	#3a7a40	600	30
+ring	dusk-ring	140	260	110	22	9
+water	dusk-ring	1.2	#2a5a5a	140	260	104
+range	dusk-ring	500	90	110	0.6
+range	dusk-ring	800	140	140	0.5
+range	dusk-ring	1200	180	160	0.4
+world	blue-v	Blue valley - two slopes meeting	-	#4f5fd6	#8a72d8	#2a3a8a	#5a70d0	700	30
+valley	blue-v	120	60
+range	blue-v	1100	160	200	0.3
+world	pink-valley	Pink valley - dusk between the hills	-	#6e4fc8	#d9609e	#1e3a30	#4a5aa0	600	30
+valley	pink-valley	90	90
+swell	pink-valley	10	200	160	1.2
+range	pink-valley	900	120	160	0.6
+range	pink-valley	1300	200	160	0.4
+world	green-roll	Green rolls - bright hills under a blue sky	-	#4a5cf0	#9b78ec	#1d4a1e	#b4cf4e	900	30
+swell	green-roll	24	240	180	0.3
+swell	green-roll	10	110	80	1.7
+range	green-roll	700	60	120	0.5
+world	green-o	Green O - a ring ridge round the stage	-	#4a5cf0	#9b78ec	#1d4a1e	#b4cf4e	900	30
+course	green-o	pill-O	0	330	360	22	26	0
+swell	green-o	6	140	110	0.9
+world	green-u	Green U - a valley shaped like a U	-	#4a5cf0	#9b78ec	#1d4a1e	#b4cf4e	900	30
+swell	green-u	18	200	160	0.4
+course	green-u	pill-U	0	360	420	-16	40	0
+world	green-y	Green Y - a forked ridge	-	#4a5cf0	#9b78ec	#1d4a1e	#b4cf4e	900	30
+course	green-y	pill-Y	0	380	420	30	30	0
+swell	green-y	5	120	90	2.1
+world	dusk-q	Dusk Q - a ring with a tail	-	#8f86d8	#c79ad6	#1e4a30	#3a7a40	600	30
+course	dusk-q	pill-Q	0	360	380	24	26	0
+range	dusk-q	900	140	140	0.5
+world	dusk-w	Dusk W - four peaks in a row	-	#8f86d8	#c79ad6	#1e4a30	#3a7a40	600	30
+course	dusk-w	pill-W	0	420	420	40	34	0
+range	dusk-w	1100	170	160	0.4
+world	dusk-o	Dusk o - a crater lake	-	#8f86d8	#c79ad6	#1e4a30	#3a7a40	600	30
+course	dusk-o	pill-o	80	300	300	18	22	0
+water	dusk-o	1.0	#2a5a5a	80	300	110
+range	dusk-o	900	140	140	0.6
+world	blue-v-letter	Blue V - a valley shaped like a V	-	#4f5fd6	#8a72d8	#2a3a8a	#5a70d0	700	30
+course	blue-v-letter	pill-V	0	420	500	-30	50	0
+swell	blue-v-letter	20	260	200	0.5
+range	blue-v-letter	1100	160	200	0.3
+world	blue-t	Blue T - a ridge and its crossbar	-	#4f5fd6	#8a72d8	#2a3a8a	#5a70d0	700	30
+course	blue-t	pill-T	0	400	440	34	30	0
+range	blue-t	1100	160	200	0.4
+world	blue-0	Blue 0 - an oval wall	-	#4f5fd6	#8a72d8	#2a3a8a	#5a70d0	700	30
+course	blue-0	pill-0	0	360	420	26	24	0
+range	blue-0	1100	160	200	0.3
+world	pink-u	Pink u - a cup of hills	-	#6e4fc8	#d9609e	#1e3a30	#4a5aa0	600	30
+course	pink-u	pill-u	0	340	360	28	30	0
+range	pink-u	1000	160	160	0.5
+world	pink-y	Pink y - a ridge with a long tail	-	#6e4fc8	#d9609e	#1e3a30	#4a5aa0	600	30
+course	pink-y	pill-y	0	400	460	30	28	0
+range	pink-y	1100	190	160	0.4
+world	pink-turned	Pink horseshoe - a turned U	-	#6e4fc8	#d9609e	#1e3a30	#4a5aa0	600	30
+course	pink-turned	pill-U	0	360	400	30	30	180
+swell	pink-turned	8	160	130	2.3
+#
+# The Acro Wars trailer's pass (pal.tsv's `rear-world`; the client's reference painting of 4 Dec,
+# its look only): a storm over a snowy mountain pass, the land rising both sides.
+world	storm-pass	Storm Pass - the trailer's mountain pass	-	#3a4252	#d4d2cc	#5e5a54	#ece8e0	600	20
+valley	storm-pass	70	50
+range	storm-pass	900	240	130	0.9
+peak	storm-pass	45	150	2.5
+swell	storm-pass	5	90	70	0.3
+tint	storm-pass	28	500	#f2f2ee

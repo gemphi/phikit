@@ -1,0 +1,15 @@
+# A pose set by hand over its picture (as Phiogy's Pose pen writes one), from the client's
+# pictures of 4 December 2026: the picture, what the pose is of (the move and its table),
+# where the picture was taken from, and a mark a joint it shows, in hundredths of the whole
+# picture across and down (read off a grid of hundredths). A picture that shows only part of
+# her marks only that part; the mending leaves the rest as it is (pose.py, partial).
+folder	.
+picture	showgirl-hip-close	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/showgirl-hip-close.png	0	0	1	1
+of	showgirl-hip-close	pose/showgirl	showgirl	shod	silver	ground
+view	showgirl-hip-close	0	-1	0.05
+mark	showgirl-hip-close	wrist.R	25.50	22.00
+mark	showgirl-hip-close	knuckle.R	24.50	40.00
+mark	showgirl-hip-close	wrist.L	75.50	32.00
+mark	showgirl-hip-close	knuckle.L	77.00	52.00
+mark	showgirl-hip-close	hip.R	34.00	38.00
+mark	showgirl-hip-close	hip.L	51.00	38.00

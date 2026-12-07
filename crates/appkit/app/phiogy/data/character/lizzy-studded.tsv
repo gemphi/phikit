@@ -1,0 +1,37 @@
+# The Lizzy Show: the pearl-embroidered leather jacket (the client's runway pictures of 5
+# December 2026: a short black leather jacket worked all over in pearls and crystals, a high
+# collar turned up, worn over black leather leggings and a gold chain belt). The clothes only,
+# no house's marks - Lizzy is our own character.
+# Made with the formula: the jacket a shell of her skin with its sleeves (sheath.py), padded at
+# the shoulders, its pearls domed studs set close all round it (stud.py), the cuffs a layer
+# studded closer; the leggings a shell of her legs; the belt strung round her hips
+# (pearl_strand.py).
+#
+sheath	jacket	0.010	1.080	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+pad	jacket	0.014	0.165	1.415	0.085
+look	jacket	leather
+# Pearls bigger and closer than first (4 mm read as faint dots, not embroidery).
+stud	jacket	0.012	0.0055	dome	round
+layer	cuff	jacket	0.004	beyond	0.545
+look	cuff	leather
+stud	cuff	0.009	0.0050	dome	round
+sheath	legging	0.004	0.130	1.090	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+look	legging	legging
+pearl_strand	belt	1.040	0.030	0.0080	0.0010
+look	belt	chain
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	high-13	heel
+#
+# night: black leather, pearl and crystal, gold.
+colour	night	leather	#121214
+colour	night	stud	#efe9de
+colour	night	legging	#18181b
+colour	night	chain	#d4af37
+colour	night	heel	#121214
+shine	leather	0.25	0.25
+shine	legging	0.3	0.2
+shine	stud	0.6	0.15
+shine	chain	1.0	0.2
+shine	heel	0.5	0.3

@@ -1,0 +1,56 @@
+# The pageant look of the client's picture vogue-pageant-stand.jpg (4 December 2026): a white
+# sleeveless tailored vest with notched lapels, white trousers cropped at the ankle, a pale
+# blue sash from her right shoulder to her left hip, a jewelled crown, gold sandals. Written
+# as singer.tsv is, worn by vogue.py; the sash is a shell over the vest cut to a band by
+# cutout.py (`shape ... both`: the outline goes through her, before and behind). Not made:
+# the vest's gold buttons and pocket flaps, the sash's lettering.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	vest	0.013	0.985	1.445	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+trim	vest	1.440
+# The armholes cut straight (cutout.py): the vest kept between her shoulder joints above her armpits.
+keep	vest
+# The vest reaches her hips, as the picture's does, over the top of her trousers.
+shape	vest	both	-0.400:1.000	0.400:1.000	0.400:1.325	0.140:1.325	0.140:1.500	-0.140:1.500	-0.140:1.325	-0.400:1.325
+open	vest	1.215	1.445	0.004	0.065
+# The V cut again straight-edged (fringe.py `vee`): the shell's own opening came out torn.
+vee	vest	1.215	1.440	0.008	0.069
+layer	lapel	vest	0.005	edge	0.060
+notch	lapel	vest	1.360	0.030	0.013
+# The trousers: a shell a centimetre off her legs (slim trousers, not a second skin).
+sheath	trouser	0.010	0.195	1.062	any
+# Their hems cut level above her ankles (cutout.py), her skin kept drawn inside them.
+keep	trouser
+shape	trouser	both	-0.600:0.215	0.600:0.215	0.600:1.200	-0.600:1.200
+sheath	sash	0.022	0.980	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+keep	sash
+shape	sash	both	-0.150:1.470	-0.080:1.470	0.215:0.980	0.145:0.980
+# The crown, after the picture: a jewelled band on top of her head, and standing on it a
+# wall that flares and rises in points, the point before her the tallest (prop.py `peak`:
+# the prop; the part; above what height; how many points round; the share of its height
+# left between two points; how much taller the front point stands).
+turn	crown	band	1.0	0.0640:0	0.0665:0.003	0.0665:0.013	0.0640:0.016
+turn	crown	crown	1.0	0.0640:0.014	0.0720:0.055	0.0850:0.105
+peak	crown	crown	0.014	10	0.30	0.35
+set	crown	DEF-spine.006	crown	0.035	-6
+stud	crown	0.0160	0.0080	dome	round
+ring	hoop	hoop	0.012	0.0016
+set	hoop	DEF-spine.006	lobe	30
+shoe	heel-14	heel
+look	vest	vest
+look	lapel	vest
+look	trouser	vest
+look	sash	sash
+shine	crown	0.6	0.25
+shine	band	0.8	0.2
+shine	stud	0.6	0.2
+shine	hoop	1.0	0.2
+shine	heel	1.0	0.25
+shine	sash	0.2	0.3
+colour	sash	vest	#ffffff
+colour	sash	sash	#9fc7e8
+colour	sash	crown	#3f6fd0
+colour	sash	band	#9fc7e8
+colour	sash	stud	#eef2fa
+colour	sash	hoop	#e0b84e
+colour	sash	heel	#d9b14c

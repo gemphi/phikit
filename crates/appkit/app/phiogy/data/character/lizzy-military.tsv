@@ -1,0 +1,39 @@
+# The Lizzy Show: the leather military suit (the client's runway recording of 5 December 2026: a
+# fitted dark leather jacket with strong shoulders and a gold-studded hem,
+# leather leggings into tall boots, leather gloves, a small round hat). The clothes only, no
+# house's marks - Lizzy is our own character.
+# Made with the formula: the jacket a shell of her skin with its sleeves (sheath.py), padded at
+# the shoulders, a band at its hem studded in gold (a row of buttons down her front has no
+# stud row yet: `ridge` runs down a sleeve); the leggings and gloves shells of her; the hat turned on the lathe.
+#
+sheath	jacket	0.010	0.990	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+pad	jacket	0.018	0.165	1.415	0.090
+look	jacket	leather
+layer	band	jacket	0.004	under	1.040
+look	band	braid
+stud	band	0.010	0.0045	dome	round
+sheath	legging	0.004	0.130	1.000	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+# Black leggings under the brown jacket (all in the one leather it read as a catsuit).
+look	legging	legging
+sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+look	glove	leather
+# The hat: a small round crown with a short brim, set a little back on her head.
+turn	hat	hat	1.10	0.112:-0.002	0.114:0.002	0.100:0.006	0.096:0.020	0.094:0.060	0.085:0.085	0.060:0.100	0:0.105
+set	hat	DEF-spine.006	crown	0.050	-10
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	high-13	heel
+#
+# tobacco: dark brown leather, gold braid and buttons, a black hat.
+colour	tobacco	leather	#2e211a
+colour	tobacco	braid	#2e211a
+colour	tobacco	legging	#111113
+colour	tobacco	stud	#d4af37
+colour	tobacco	hat	#141416
+colour	tobacco	heel	#1d1612
+shine	leather	0.25	0.25
+shine	legging	0.3	0.2
+shine	stud	1.0	0.2
+shine	hat	0.0	0.6
+shine	heel	0.5	0.3

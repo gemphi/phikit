@@ -1,0 +1,36 @@
+# The Lizzy Chiz collection's cuffs and bracelets (read by script/character/chiz_items.py
+# through script/character/cuff.py, exactly as data/character/cuff.tsv is read). Same columns
+# and grammar as cuff.tsv: `measure` rows say which bones the wrist and forearm are and how the
+# bands sit, an `on` row the part a cuff lies on, and a `cuff` row names a cuff, its collection,
+# the wrists it is worn on, and its bands from the wrist up. This table adds nothing to cuff.py
+# or strand.py: every band kind below (bangle, pave, stone, ball) is one they already make, and
+# every look is the collection's own (data/character/lobe-chiz.tsv).
+#
+# measure: the rig's bones (the hand's head is the wrist; the forearm's head says which way the
+# arm runs), each with its side added; how far up from the wrist the first band sits and how
+# much air is between bands. Metres - the house measures cuff.tsv uses, carried here so the
+# table reads on its own.
+measure	hand	DEF-hand
+measure	forearm	DEF-forearm
+measure	rise	0.016
+measure	between	0.0004
+#
+# on: the part of the character a cuff lies on.
+on	body
+#
+# cuff: name; collection; the wrists it is worn on (left, right, both); its bands from the
+# wrist up, each a ring of one bead (`kind:look:measures`, strand.py), a smooth
+# `bangle:look:radius`, or `charm:look:height:shape`.
+#
+# 1 a crystal wavy cuff: clear bangles stacked wide and narrow turn about, so the stack waves.
+cuff	cuff-chiz-01	wavy	left	bangle:crystal:0.0045 bangle:crystal:0.0028 bangle:crystal:0.0045 bangle:crystal:0.0028 bangle:crystal:0.0045
+# 2 an ornate crystal cuff: crystal set all over, turn about with a rim of cut crystal stones.
+cuff	cuff-chiz-02	ornate	left	pave:crystal:0.0034 stone:crystal:0.0046 pave:crystal:0.0034 stone:crystal:0.0046 pave:crystal:0.0034
+# 3 stacked wavy cuffs, coral: coral bangles wide and narrow turn about, worn on both wrists.
+cuff	cuff-chiz-03	stack	both	bangle:coral:0.0044 bangle:coral:0.0028 bangle:coral:0.0044 bangle:coral:0.0028
+# 4 stacked wavy cuffs, silver: the same stack in silver, worn on both wrists.
+cuff	cuff-chiz-04	stack	both	bangle:silver:0.0044 bangle:silver:0.0028 bangle:silver:0.0044 bangle:silver:0.0028
+# 5 a rose wrist cuff: a rose bead each side of a cut rose stone.
+cuff	cuff-chiz-05	wrist	left	ball:rose:0.0034 stone:rose:0.0046 ball:rose:0.0034
+# 6 an amber resin bangle: one broad smooth bangle of amber resin.
+cuff	cuff-chiz-06	bangle	left	bangle:amber-resin:0.0060

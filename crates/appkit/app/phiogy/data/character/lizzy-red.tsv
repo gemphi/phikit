@@ -1,0 +1,50 @@
+# The Lizzy Show: the red leather suit (the client's runway pictures of 5 December 2026: a red
+# leather jacket worn open over a white top, its edges trimmed in gold chain, a short red
+# leather skirt, a rope of big pearls and a longer one to her waist, a gold chain belt at her
+# hips). The clothes only, no house's marks - Lizzy is our own character.
+# Made with the formula: the top and the jacket shells of her skin (sheath.py), the jacket open
+# down its front and its edge trimmed (a `layer` studded in gold); the skirt wrapped round her
+# (wrap.py); the pearls and the chain belt strung round her (pearl_strand.py).
+#
+sheath	top	0.003	1.080	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+look	top	white
+sheath	jacket	0.009	1.000	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	jacket	1.000	1.440	0.080	0.075
+layer	trim	jacket	0.004	edge	0.012
+layer	cuff	jacket	0.004	beyond	0.545
+stud	trim	0.008	0.0042	dome	front
+stud	cuff	0.010	0.0042	dome	round
+look	jacket	leather
+look	trim	leather
+look	cuff	leather
+# The skirt's top under the jacket's hem (the jacket is a shell, the skirt a wrap: worn the
+# other way about, outer.py would read the jacket through the skirt).
+wrap	skirt	0.006	0.700	0.990
+look	skirt	leather
+# The pearls: big ones close round her neck, and a longer rope falling to her waist.
+# Strands lie at their nape height all down her sides (pearl_strand.py), on the foot of her
+# neck: higher, the skin of her neck came over them.
+pearl_strand	pearls	1.435	0.045	0.0075	0.0010
+look	pearls	pearl
+pearl_strand	rope	1.430	0.300	0.0045	0.0010
+look	rope	pearl
+# The chain belt: gold links round her hips, lower before her.
+pearl_strand	belt	1.035	0.030	0.0055	0.0004
+look	belt	chain
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	ankle-13	heel
+#
+# red: glossy red leather, a white top, white pearls, gold.
+colour	red	leather	#b3121b
+colour	red	white	#f4f1ec
+colour	red	pearl	#f2ece1
+colour	red	chain	#d4af37
+colour	red	stud	#d4af37
+colour	red	heel	#1a1a1d
+shine	leather	0.25	0.25
+shine	pearl	0.15	0.22
+shine	chain	1.0	0.2
+shine	stud	1.0	0.2
+shine	heel	0.5	0.3

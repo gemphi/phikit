@@ -1,0 +1,29 @@
+# The cover: the magazine cover of the client's pictures (4 December 2026) - seated, turned
+# three quarters to her right, her arms folded across her waist (her right forearm under,
+# its fingers out along her left side; her left hand over it), her head tipped, looking at
+# us. Mended over cover-folded (pose.py). Her legs are under the dress and stay as they are.
+# Then her elbows eased out from her sides and her forearms brought a little forward, so her
+# arms fold over the bodice and not through it (the client, 6 December 2026: "the hands are
+# still sinking" - clip.py had let an arm through her own side off).
+hold	cover	none
+# Her forearms folded across her waist, each toward her other side (the cover; the mending, seen
+# from three quarters, had them both pointing out - the same lines in the picture, mirrored in depth).
+lean	cover	0.000	0.000	0.000	-8.5	2.1	-0.6
+turn	cover	hand_fk.L	2.7	9.1	51.7
+turn	cover	hand_fk.R	3.0	0.3	11.2
+turn	cover	head	15.5	-5.0	47.0
+aim	cover	upper_arm_fk.L	0.22	-0.47	-0.85
+aim	cover	upper_arm_fk.R	-0.22	-0.74	-0.64
+# Her elbows 20 degrees further forward (clip.py: with them at her sides her folded forearms
+# went through her, out of sight in the bodice and the beaded top); the fold kept, its forearms
+# a little down and forward, across her waist as the picture has them (under her bust they still
+# sank into the bodice).
+# Her left forearm lower still (clip.py: it pressed up into the beaded top's cup).
+aim	cover	forearm_fk.L	-0.88	-0.38	-0.28
+aim	cover	forearm_fk.R	0.93	-0.25	-0.26
+step	cover	L	0.000	0.000	0.000	0	0	0
+step	cover	R	0.000	0.000	0.000	0	0	0
+knee	cover	L	0.000	0.000	0.000
+knee	cover	R	0.000	0.000	0.000
+grip	cover	L	0.3
+grip	cover	R	0.1

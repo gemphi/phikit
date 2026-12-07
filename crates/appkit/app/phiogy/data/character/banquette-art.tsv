@@ -1,0 +1,77 @@
+# The banquette's art, drawn first (script/character/banquette_art.py; the client, 6 December
+# 2026: "add these patterns, draw them first, all of them"): the quilting of the client's
+# mattress photographs (a diamond grid of stitched lines with tufted buttons, raised damask
+# scrolls over it - its woven brand name left out), the looping ribbon held in the client's
+# hand, and the soft rolling hills of the green-hills picture for the walls. Each is a picture
+# of its own in the prop folder's `banquette/art/`, square tiles that repeat edge to edge, and
+# a sheet of them all for approval.
+#
+# size: how many pixels a tile is across; fine: how many times finer each is drawn, then
+# brought down (soft edges).
+size	1024
+fine	3
+#
+# cloth: the ground the stitching is on, and the stitching's own colour; stitch: how wide a
+# stitched line is (pixels) and how far apart the two lines of a double stitch run.
+cloth	#efe9e1	#9a918a
+stitch	3	9
+# diamond: the quilted grid - how many diamonds across a tile; inner: a diamond stitched within
+# each, so large a share of it; tuft: a button every so many crossings, how wide, its colour.
+diamond	16
+inner	0.55
+tuft	4	18	#fbf7f1
+#
+# damask: the scroll, drawn on the right of its middle and mirrored (its curves: each a cubic
+# from its start, through two pulls, to its end - across from the middle line out and down the
+# whole tile, 0 to 1); curl: a volute where a scroll ends - its middle, its outer radius (share
+# of the tile's height), how many turns, which way (1 with the clock).
+damask	spine	0.02	0.10	0.10	0.30	0.02	0.50	0.06	0.70
+damask	scroll	0.05	0.55	0.55	0.76	0.86	0.45	0.60	0.25
+damask	crest	0.05	0.25	0.25	0.04	0.55	0.04	0.70	0.14
+damask	leaf	0.05	0.80	0.35	0.98	0.75	0.95	0.90	0.76
+damask	bud	0.15	0.45	0.35	0.37	0.42	0.55	0.29	0.58
+damask	fleur	0.00	0.02	0.08	0.10	0.12	0.02	0.05	0.00
+damask	frond	0.30	0.70	0.45	0.62	0.55	0.68	0.52	0.80
+curl	0.55	0.32	0.070	1.25	1
+curl	0.72	0.20	0.050	1.20	-1
+curl	0.86	0.79	0.050	1.20	1
+curl	0.30	0.53	0.035	1.00	-1
+curl	0.20	0.92	0.040	1.10	-1
+curl	0.92	0.08	0.040	1.10	1
+damask	tail	0.05	0.88	0.15	0.97	0.25	0.96	0.20	0.92
+damask	horn	0.70	0.14	0.85	0.05	0.98	0.02	0.92	0.08
+# lobe: an acanthus leaf along the scrolls - where its base is, how long (share of the tile's
+# height), which way it points (degrees, 0 to the right, with the clock), how broad.
+lobe	0.40	0.70	0.16	-35	0.035
+lobe	0.62	0.62	0.14	-80	0.030
+lobe	0.30	0.12	0.13	-150	0.030
+lobe	0.48	0.08	0.12	-20	0.028
+lobe	0.70	0.88	0.15	-10	0.032
+lobe	0.12	0.36	0.12	-60	0.028
+lobe	0.80	0.40	0.12	20	0.028
+lobe	0.45	0.88	0.10	-150	0.025
+lobe	0.08	0.62	0.10	30	0.024
+#
+# ribbon: the looping ribbon - its band's curves in turn (as the damask's, across and down its
+# tile), each with how wide the band is at its start and at its end (share of the tile);
+# band: its colour and its edges' colour.
+ribbon	0.35	0.90	0.05	0.85	0.00	0.35	0.30	0.20	0.050	0.055
+ribbon	0.30	0.20	0.50	0.08	0.62	0.34	0.55	0.50	0.055	0.050
+ribbon	0.55	0.50	0.50	0.70	0.42	0.96	0.30	0.88	0.050	0.050
+ribbon	0.30	0.88	0.50	0.70	0.70	0.30	0.85	0.12	0.050	0.045
+ribbon	0.85	0.12	0.97	0.02	1.00	0.30	0.80	0.45	0.045	0.030
+ribbon	0.80	0.45	0.70	0.50	0.60	0.52	0.50	0.55	0.030	0.012
+band	#5f7f74	#2f453e
+#
+# hills: the wall's soft hills, back to front - each ridge's colour at its crest and at its
+# foot, how high its middle stands (share of the picture, from the top), how far it swells,
+# how many swells across, where they start; sky: the sky's colour at the top and at the hills.
+# light: how much a hill's side turned to the light (up to the left) is lit, and the far side
+# shaded - a share of its colour.
+light	0.35
+sky	#5a5cf2	#8a7cf0
+hill	#c98a5c	#3f6a2a	0.40	0.12	0.9	0.10
+hill	#2f6a1c	#1f4a14	0.38	0.14	1.1	0.55
+hill	#9ab04e	#2f6a22	0.52	0.12	1.4	0.20
+hill	#86a446	#245a1e	0.66	0.10	1.8	0.70
+hill	#6a9a40	#183e16	0.82	0.08	2.2	0.35

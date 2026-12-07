@@ -1,0 +1,359 @@
+# Kiro characters 65-72 of 96, written by script/character/cast.py from named traits: each its face
+# shape, eyes, brows, nose and lips turned into the face controls, a small variation of its
+# own on top, its skin and make-up, and its hair (one of hairdo.tsv's, or the file's own).
+#
+# character	key	name	hair	after
+character	kiro-v9-01	Kiro 65	v2-flat-straight	Reference 65: oval, almond, straight, button, full; next 32 references, v2-flat-straight
+character	kiro-v9-02	Kiro 66	v2-flat-curved	Reference 66: round, almond, straight, button, full; next 32 references, v2-flat-curved
+character	kiro-v9-03	Kiro 67	v2-flat-zigzag	Reference 67: heart, round-eyed, straight, button, full; next 32 references, v2-flat-zigzag
+character	kiro-v9-04	Kiro 68	v2-flat-fulani	Reference 68: square, round-eyed, arched, button, full; next 32 references, v2-flat-fulani
+character	kiro-v9-05	Kiro 69	v2-flat-herringbone	Reference 69: long, monolid, arched, button, full; next 32 references, v2-flat-herringbone
+character	kiro-v9-06	Kiro 70	v2-flat-basket	Reference 70: diamond, monolid, arched, straight-nose, full; next 32 references, v2-flat-basket
+character	kiro-v9-07	Kiro 71	v2-flat-spiral	Reference 71: oval, hooded, bold, straight-nose, full; next 32 references, v2-flat-spiral
+character	kiro-v9-08	Kiro 72	v2-flat-bantu-knots	Reference 72: round, hooded, bold, straight-nose, thin; next 32 references, v2-flat-bantu-knots
+#
+# hat	character
+hat	kiro-v9-01
+#
+# --- KIRO-V9-01: Kiro 65 - Reference 65, oval almond straight button full ---
+set	kiro-v9-01	face.long	1.04
+set	kiro-v9-01	jaw.width	0.91
+set	kiro-v9-01	chin.width	0.945
+set	kiro-v9-01	chin.long	-0.442
+set	kiro-v9-01	cheek.width	0.979
+set	kiro-v9-01	cheek.full	4.893
+set	kiro-v9-01	ear.close	-3.409
+set	kiro-v9-01	eye.size	0.926
+set	kiro-v9-01	lid.top	7.323
+set	kiro-v9-01	lid.low	-4.548
+set	kiro-v9-01	eye.tilt	-5.12
+set	kiro-v9-01	eye.apart	0.609
+set	kiro-v9-01	brow.high	-4.688
+set	kiro-v9-01	brow.thin	0.485
+set	kiro-v9-01	brow.tilt	-5.035
+set	kiro-v9-01	nose.width	0.772
+set	kiro-v9-01	nose.long	0.852
+set	kiro-v9-01	nose.tip	0.732
+set	kiro-v9-01	mouth.width	0.949
+set	kiro-v9-01	lip.full	1.407
+set	kiro-v9-01	lip.bow	0.14
+set	kiro-v9-01	mouth.corner	0.281
+set	kiro-v9-01	lip.bow.peak	0.992
+set	kiro-v9-01	lip.bow.dip	0.512
+set	kiro-v9-01	lip.bow.at	10.264
+set	kiro-v9-01	lip.top.full	1.094
+set	kiro-v9-01	lip.bottom.full	1.456
+#
+# --- KIRO-V9-02: Kiro 66 - Reference 66, round almond straight button full ---
+set	kiro-v9-02	face.long	0.939
+set	kiro-v9-02	jaw.width	0.961
+set	kiro-v9-02	chin.width	0.968
+set	kiro-v9-02	chin.long	1.486
+set	kiro-v9-02	cheek.width	0.986
+set	kiro-v9-02	cheek.full	6.973
+set	kiro-v9-02	ear.close	-3.235
+set	kiro-v9-02	eye.size	0.925
+set	kiro-v9-02	lid.top	6.868
+set	kiro-v9-02	lid.low	-4.945
+set	kiro-v9-02	eye.tilt	-5.126
+set	kiro-v9-02	eye.apart	0.594
+set	kiro-v9-02	brow.high	-4.736
+set	kiro-v9-02	brow.thin	0.49
+set	kiro-v9-02	brow.tilt	-5.252
+set	kiro-v9-02	nose.width	0.772
+set	kiro-v9-02	nose.long	0.847
+set	kiro-v9-02	nose.tip	0.708
+set	kiro-v9-02	mouth.width	0.957
+set	kiro-v9-02	lip.full	1.398
+set	kiro-v9-02	lip.bow	-0.28
+set	kiro-v9-02	mouth.corner	0.211
+set	kiro-v9-02	lip.bow.peak	0.994
+set	kiro-v9-02	lip.bow.dip	0.493
+set	kiro-v9-02	lip.bow.at	10.273
+set	kiro-v9-02	lip.top.full	1.078
+set	kiro-v9-02	lip.bottom.full	1.464
+#
+# --- KIRO-V9-03: Kiro 67 - Reference 67, heart round-eyed straight button full ---
+set	kiro-v9-03	face.long	1.004
+set	kiro-v9-03	jaw.width	0.869
+set	kiro-v9-03	chin.width	0.878
+set	kiro-v9-03	chin.long	1.521
+set	kiro-v9-03	cheek.width	0.996
+set	kiro-v9-03	cheek.full	4.884
+set	kiro-v9-03	ear.close	-2.77
+set	kiro-v9-03	eye.size	1.007
+set	kiro-v9-03	lid.top	4.293
+set	kiro-v9-03	lid.low	-3.3
+set	kiro-v9-03	eye.tilt	-1.975
+set	kiro-v9-03	eye.apart	0.608
+set	kiro-v9-03	brow.high	-4.848
+set	kiro-v9-03	brow.thin	0.492
+set	kiro-v9-03	brow.tilt	-4.848
+set	kiro-v9-03	nose.width	0.77
+set	kiro-v9-03	nose.long	0.838
+set	kiro-v9-03	nose.tip	0.728
+set	kiro-v9-03	mouth.width	0.951
+set	kiro-v9-03	lip.full	1.408
+set	kiro-v9-03	lip.bow	-0.737
+set	kiro-v9-03	mouth.corner	0.934
+set	kiro-v9-03	lip.bow.peak	1.007
+set	kiro-v9-03	lip.bow.dip	0.508
+set	kiro-v9-03	lip.bow.at	10.393
+set	kiro-v9-03	lip.top.full	1.075
+set	kiro-v9-03	lip.bottom.full	1.457
+set	kiro-v9-03	eye.open	1.099
+#
+# --- KIRO-V9-04: Kiro 68 - Reference 68, square round-eyed arched button full ---
+set	kiro-v9-04	face.long	0.998
+set	kiro-v9-04	jaw.width	1.013
+set	kiro-v9-04	chin.width	1.02
+set	kiro-v9-04	chin.long	-0.834
+set	kiro-v9-04	cheek.width	0.993
+set	kiro-v9-04	cheek.full	4.414
+set	kiro-v9-04	ear.close	-2.872
+set	kiro-v9-04	eye.size	0.988
+set	kiro-v9-04	lid.top	4.156
+set	kiro-v9-04	lid.low	-3.488
+set	kiro-v9-04	eye.tilt	-1.539
+set	kiro-v9-04	eye.apart	0.605
+set	kiro-v9-04	brow.high	-7.606
+set	kiro-v9-04	brow.thin	0.68
+set	kiro-v9-04	brow.tilt	1.619
+set	kiro-v9-04	nose.width	0.784
+set	kiro-v9-04	nose.long	0.856
+set	kiro-v9-04	nose.tip	0.72
+set	kiro-v9-04	mouth.width	0.938
+set	kiro-v9-04	lip.full	1.402
+set	kiro-v9-04	lip.bow	-0.489
+set	kiro-v9-04	mouth.corner	0.513
+set	kiro-v9-04	lip.bow.peak	1.008
+set	kiro-v9-04	lip.bow.dip	0.508
+set	kiro-v9-04	lip.bow.at	10.363
+set	kiro-v9-04	lip.top.full	1.074
+set	kiro-v9-04	lip.bottom.full	1.452
+set	kiro-v9-04	chin.out	1.195
+set	kiro-v9-04	eye.open	1.085
+#
+# --- KIRO-V9-05: Kiro 69 - Reference 69, long monolid arched button full ---
+set	kiro-v9-05	face.long	1.081
+set	kiro-v9-05	jaw.width	0.912
+set	kiro-v9-05	chin.width	0.924
+set	kiro-v9-05	chin.long	-2.725
+set	kiro-v9-05	cheek.width	0.975
+set	kiro-v9-05	cheek.full	4.672
+set	kiro-v9-05	ear.close	-3.55
+set	kiro-v9-05	eye.size	0.851
+set	kiro-v9-05	lid.top	13.246
+set	kiro-v9-05	lid.low	-10.58
+set	kiro-v9-05	eye.tilt	-2.053
+set	kiro-v9-05	eye.apart	0.604
+set	kiro-v9-05	brow.high	-8.074
+set	kiro-v9-05	brow.thin	0.679
+set	kiro-v9-05	brow.tilt	1.441
+set	kiro-v9-05	nose.width	0.786
+set	kiro-v9-05	nose.long	0.841
+set	kiro-v9-05	nose.tip	0.71
+set	kiro-v9-05	mouth.width	0.965
+set	kiro-v9-05	lip.full	1.401
+set	kiro-v9-05	lip.bow	-0.713
+set	kiro-v9-05	mouth.corner	0.823
+set	kiro-v9-05	lip.bow.peak	1.005
+set	kiro-v9-05	lip.bow.dip	0.493
+set	kiro-v9-05	lip.bow.at	9.811
+set	kiro-v9-05	lip.top.full	1.091
+set	kiro-v9-05	lip.bottom.full	1.464
+set	kiro-v9-05	eye.high	0.801
+#
+# --- KIRO-V9-06: Kiro 70 - Reference 70, diamond monolid arched straight-nose full ---
+set	kiro-v9-06	face.long	1.008
+set	kiro-v9-06	jaw.width	0.88
+set	kiro-v9-06	chin.width	0.897
+set	kiro-v9-06	chin.long	1.013
+set	kiro-v9-06	cheek.width	1.028
+set	kiro-v9-06	cheek.full	6.945
+set	kiro-v9-06	ear.close	-2.673
+set	kiro-v9-06	eye.size	0.862
+set	kiro-v9-06	lid.top	13.117
+set	kiro-v9-06	lid.low	-11.354
+set	kiro-v9-06	eye.tilt	-2.1
+set	kiro-v9-06	eye.apart	0.602
+set	kiro-v9-06	brow.high	-7.508
+set	kiro-v9-06	brow.thin	0.693
+set	kiro-v9-06	brow.tilt	1.502
+set	kiro-v9-06	nose.width	0.855
+set	kiro-v9-06	nose.long	0.975
+set	kiro-v9-06	nose.tip	0.849
+set	kiro-v9-06	mouth.width	0.953
+set	kiro-v9-06	lip.full	1.404
+set	kiro-v9-06	lip.bow	0.352
+set	kiro-v9-06	mouth.corner	0.547
+set	kiro-v9-06	lip.bow.peak	1.013
+set	kiro-v9-06	lip.bow.dip	0.496
+set	kiro-v9-06	lip.bow.at	10.298
+set	kiro-v9-06	lip.top.full	1.086
+set	kiro-v9-06	lip.bottom.full	1.45
+set	kiro-v9-06	eye.high	0.802
+#
+# --- KIRO-V9-07: Kiro 71 - Reference 71, oval hooded bold straight-nose full ---
+set	kiro-v9-07	face.long	1.021
+set	kiro-v9-07	jaw.width	0.916
+set	kiro-v9-07	chin.width	0.931
+set	kiro-v9-07	chin.long	-1.349
+set	kiro-v9-07	cheek.width	0.965
+set	kiro-v9-07	cheek.full	4.611
+set	kiro-v9-07	ear.close	-3.583
+set	kiro-v9-07	eye.size	0.896
+set	kiro-v9-07	lid.top	10.368
+set	kiro-v9-07	lid.low	-6.21
+set	kiro-v9-07	eye.tilt	-3.163
+set	kiro-v9-07	eye.apart	0.59
+set	kiro-v9-07	brow.high	-7.132
+set	kiro-v9-07	brow.thin	0.814
+set	kiro-v9-07	brow.tilt	0.57
+set	kiro-v9-07	nose.width	0.851
+set	kiro-v9-07	nose.long	0.978
+set	kiro-v9-07	nose.tip	0.828
+set	kiro-v9-07	mouth.width	0.953
+set	kiro-v9-07	lip.full	1.41
+set	kiro-v9-07	lip.bow	-0.736
+set	kiro-v9-07	mouth.corner	0.411
+set	kiro-v9-07	lip.bow.peak	1.007
+set	kiro-v9-07	lip.bow.dip	0.504
+set	kiro-v9-07	lip.bow.at	10.435
+set	kiro-v9-07	lip.top.full	1.094
+set	kiro-v9-07	lip.bottom.full	1.458
+#
+# --- KIRO-V9-08: Kiro 72 - Reference 72, round hooded bold straight-nose thin ---
+set	kiro-v9-08	face.long	0.946
+set	kiro-v9-08	jaw.width	0.969
+set	kiro-v9-08	chin.width	0.994
+set	kiro-v9-08	chin.long	1.497
+set	kiro-v9-08	cheek.width	0.989
+set	kiro-v9-08	cheek.full	6.324
+set	kiro-v9-08	ear.close	-2.665
+set	kiro-v9-08	eye.size	0.898
+set	kiro-v9-08	lid.top	9.517
+set	kiro-v9-08	lid.low	-6.46
+set	kiro-v9-08	eye.tilt	-2.845
+set	kiro-v9-08	eye.apart	0.6
+set	kiro-v9-08	brow.high	-6.597
+set	kiro-v9-08	brow.thin	0.803
+set	kiro-v9-08	brow.tilt	-0.142
+set	kiro-v9-08	nose.width	0.85
+set	kiro-v9-08	nose.long	0.971
+set	kiro-v9-08	nose.tip	0.848
+set	kiro-v9-08	mouth.width	0.954
+set	kiro-v9-08	lip.full	0.992
+set	kiro-v9-08	lip.bow	-1.002
+set	kiro-v9-08	mouth.corner	0.285
+set	kiro-v9-08	lip.bow.peak	0.994
+set	kiro-v9-08	lip.bow.dip	0.493
+set	kiro-v9-08	lip.bow.at	8.735
+set	kiro-v9-08	lip.top.full	0.91
+set	kiro-v9-08	lip.bottom.full	1.047
+#
+# Colours: skin and make-up from the skin and the lips, the eyes, the hair, and the braids
+#
+# KIRO-V9-01: Kiro 65
+colour	kiro-v9-01	skin	#5e3a28
+colour	kiro-v9-01	nose	#5e3a28
+colour	kiro-v9-01	lip	#5a2a2a
+colour	kiro-v9-01	shadow	#3a2c25
+colour	kiro-v9-01	liner	#0e0a08
+colour	kiro-v9-01	blush	#5c3329
+colour	kiro-v9-01	contour	#4b2c1e
+colour	kiro-v9-01	highlight	#8e715f
+colour	kiro-v9-01	pearl	#ac7c85
+colour	kiro-v9-01	iris	#1a1210
+colour	kiro-v9-01	hair	#0c0a08
+#
+# KIRO-V9-02: Kiro 66
+colour	kiro-v9-02	skin	#8a5a3c
+colour	kiro-v9-02	nose	#8a5a3c
+colour	kiro-v9-02	lip	#5a2a2a
+colour	kiro-v9-02	shadow	#564337
+colour	kiro-v9-02	liner	#130d0a
+colour	kiro-v9-02	blush	#744434
+colour	kiro-v9-02	contour	#6e442c
+colour	kiro-v9-02	highlight	#ad876d
+colour	kiro-v9-02	pearl	#ac7c85
+colour	kiro-v9-02	iris	#1a1210
+colour	kiro-v9-02	hair	#0c0a08
+#
+# KIRO-V9-03: Kiro 67
+colour	kiro-v9-03	skin	#b07a52
+colour	kiro-v9-03	nose	#b07a52
+colour	kiro-v9-03	lip	#5a2a2a
+colour	kiro-v9-03	shadow	#6f594a
+colour	kiro-v9-03	liner	#17100c
+colour	kiro-v9-03	blush	#895640
+colour	kiro-v9-03	contour	#8d5d3d
+colour	kiro-v9-03	highlight	#c89d7d
+colour	kiro-v9-03	pearl	#ac7c85
+colour	kiro-v9-03	iris	#2a1a12
+colour	kiro-v9-03	hair	#0c0a08
+#
+# KIRO-V9-04: Kiro 68
+colour	kiro-v9-04	skin	#e0bc98
+colour	kiro-v9-04	nose	#e0bc98
+colour	kiro-v9-04	lip	#8a4a48
+colour	kiro-v9-04	shadow	#968779
+colour	kiro-v9-04	liner	#1b1713
+colour	kiro-v9-04	blush	#b98974
+colour	kiro-v9-04	contour	#b38f70
+colour	kiro-v9-04	highlight	#e9ccae
+colour	kiro-v9-04	pearl	#c28b93
+colour	kiro-v9-04	iris	#2a1a12
+colour	kiro-v9-04	hair	#0c0a08
+#
+# KIRO-V9-05: Kiro 69
+colour	kiro-v9-05	skin	#f4dcc8
+colour	kiro-v9-05	nose	#f4dcc8
+colour	kiro-v9-05	lip	#8a4a48
+colour	kiro-v9-05	shadow	#a89f97
+colour	kiro-v9-05	liner	#1d1a18
+colour	kiro-v9-05	blush	#c49a8e
+colour	kiro-v9-05	contour	#c3a794
+colour	kiro-v9-05	highlight	#f7e2cf
+colour	kiro-v9-05	pearl	#c28b93
+colour	kiro-v9-05	iris	#3a2818
+colour	kiro-v9-05	hair	#1b1613
+#
+# KIRO-V9-06: Kiro 70
+colour	kiro-v9-06	skin	#a06c4a
+colour	kiro-v9-06	nose	#a06c4a
+colour	kiro-v9-06	lip	#8a4a48
+colour	kiro-v9-06	shadow	#645042
+colour	kiro-v9-06	liner	#150f0b
+colour	kiro-v9-06	blush	#965d49
+colour	kiro-v9-06	contour	#805237
+colour	kiro-v9-06	highlight	#bc9477
+colour	kiro-v9-06	pearl	#c28b93
+colour	kiro-v9-06	iris	#3a2818
+colour	kiro-v9-06	hair	#1b1613
+#
+# KIRO-V9-07: Kiro 71
+colour	kiro-v9-07	skin	#7a4a32
+colour	kiro-v9-07	nose	#7a4a32
+colour	kiro-v9-07	lip	#c48888
+colour	kiro-v9-07	shadow	#4b382e
+colour	kiro-v9-07	liner	#110b09
+colour	kiro-v9-07	blush	#9b6659
+colour	kiro-v9-07	contour	#623825
+colour	kiro-v9-07	highlight	#a27c66
+colour	kiro-v9-07	pearl	#dca7b0
+colour	kiro-v9-07	iris	#4a6a78
+colour	kiro-v9-07	hair	#1b1613
+#
+# KIRO-V9-08: Kiro 72
+colour	kiro-v9-08	skin	#dcb898
+colour	kiro-v9-08	nose	#dcb898
+colour	kiro-v9-08	lip	#c48888
+colour	kiro-v9-08	shadow	#938578
+colour	kiro-v9-08	liner	#1b1613
+colour	kiro-v9-08	blush	#d1a291
+colour	kiro-v9-08	contour	#b08c70
+colour	kiro-v9-08	highlight	#e6c9ae
+colour	kiro-v9-08	pearl	#dca7b0
+colour	kiro-v9-08	iris	#4a6a78
+colour	kiro-v9-08	hair	#1b1613

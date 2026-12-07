@@ -13,7 +13,10 @@
 //!   where the app has a menu; its lift presses nothing more;
 //! * a second finger makes the two a pinch: gpui's `PinchEvent`, by how
 //!   far apart they grow or close, at the middle of the two. What one
-//!   finger began ends there, and nothing more is done until both lift.
+//!   finger began ends there, and nothing more is done until both lift;
+//! * the last finger off the glass takes the pointer with it: the pointer
+//!   leaves the window, as a desk's does, so what lit under it (a
+//!   control's name shown over it) goes out instead of staying lit.
 //!
 //! Time is handed in (`now`), so a desk tries all of it (test/touch.rs);
 //! `step` is called each frame for what goes on with no finger moving.
@@ -21,7 +24,7 @@
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
-use gpui::{Modifiers, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, PinchEvent, Pixels, PlatformInput, Point, ScrollDelta, ScrollWheelEvent, TouchPhase, px};
+use gpui::{Modifiers, MouseButton, MouseDownEvent, MouseExitEvent, MouseMoveEvent, MouseUpEvent, PinchEvent, Pixels, PlatformInput, Point, ScrollDelta, ScrollWheelEvent, TouchPhase, px};
 
 use crate::coast::{Coast, RECENT, Trail};
 
@@ -101,6 +104,11 @@ fn press(at: Point<Pixels>, button: MouseButton) -> Vec<PlatformInput> {
     ]
 }
 
+/// The pointer leaves the window from where the finger lifted.
+fn leave(at: Point<Pixels>) -> PlatformInput {
+    PlatformInput::MouseExited(MouseExitEvent { position: at, pressed_button: None, modifiers: Modifiers::default() })
+}
+
 fn pinch(pair: &Pair, delta: f32, phase: TouchPhase) -> PlatformInput {
     let middle = Point { x: (pair.one.1.x + pair.two.1.x) / 2.0, y: (pair.one.1.y + pair.two.1.y) / 2.0 };
     PlatformInput::Pinch(PinchEvent { position: middle, delta, modifiers: Modifiers::default(), phase })
@@ -119,8 +127,9 @@ impl Touch {
 
     /// What a finger did at `now`, as the pointer's events, in the window's points.
     pub fn feel(&mut self, id: u64, phase: Phase, at: Point<Pixels>, now: Instant) -> Vec<PlatformInput> {
+        let was = self.down();
         let hand = std::mem::take(&mut self.hand);
-        let (hand, said) = match (phase, hand) {
+        let (hand, mut said) = match (phase, hand) {
             (Phase::Down, Hand::Off) => {
                 // A finger on a coasting list stops it, as on a phone.
                 let mut said: Vec<PlatformInput> = self.coast.take().map(|coast| wheel(coast.at, Point::default(), TouchPhase::Ended)).into_iter().collect();
@@ -176,6 +185,7 @@ impl Touch {
             (_, hand) => (hand, Vec::new()),
         };
         self.hand = hand;
+        said.extend((was && !self.down()).then(|| leave(at)));
         said
     }
 

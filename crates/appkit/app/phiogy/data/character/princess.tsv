@@ -1,0 +1,75 @@
+# The Princess of Naimia: a stand-alone character, after the client's picture of 4 December 2026
+# (a painted face, three quarters to her left): high, thick, sharply arched black brows; large
+# almond eyes tilted up, drawn out in black winged liner; full red lips, the lower the
+# fuller; a fine narrow nose; coral blush high on her cheeks; porcelain skin; black hair; a
+# gold ornament at her parting (not made yet). Written as phigal.tsv writes a face (make.py
+# reads it; script/character/princess.py shapes and pictures her without touching the shared
+# files). Her shape began from phigal-21's, the nearest of the 32 in brow, eye and lip.
+# Second pass, against her first picture: eyes larger and tilted up more, brows higher, thicker and
+# sharper, a shorter nose, a fuller lower face, a wider mouth; warmer skin, a stronger blush.
+# Third pass, against her second picture: her lids opened (they were heavy, half over her eyes:
+# lid.top 12 is a hooded lid, 4 an open one), her nose long and fine again (the picture's is
+# long, not short), her lips less swollen, her jaw narrower; her picture taken brighter (`light`:
+# its exposure, for her portrait alone - the shared light read her pale skin as grey).
+#
+# Fourth pass: the nose's tip finer and less out from her face (it came out round); her skin
+# warmer (#f2cfb4 came out a cool beige beside the picture's peach).
+#
+# light	character	exposure
+#
+# character	key	name	hair	after
+# set	character	control	value
+# colour	character	look	colour
+character	princess-of-naimia	Princess of Naimia	tail	The client's picture of 4 December 2026; shape from phigal-21's
+set	princess-of-naimia	face.long	1.040
+set	princess-of-naimia	chin.long	-1.000
+set	princess-of-naimia	width.1	1.120
+set	princess-of-naimia	width.2	1.120
+set	princess-of-naimia	width.3	1.120
+set	princess-of-naimia	width.4	1.100
+set	princess-of-naimia	width.5	1.110
+set	princess-of-naimia	width.6	1.080
+set	princess-of-naimia	width.7	1.020
+set	princess-of-naimia	lash.long	2.000
+set	princess-of-naimia	lash.curl	12.000
+set	princess-of-naimia	eye.size	1.040
+set	princess-of-naimia	lid.top	4.000
+set	princess-of-naimia	lid.low	-3.000
+set	princess-of-naimia	eye.tilt	-8.000
+set	princess-of-naimia	lip.full	1.100
+set	princess-of-naimia	lip.bow.peak	1.600
+set	princess-of-naimia	lip.bow.dip	1.000
+set	princess-of-naimia	lip.bow.at	8.000
+set	princess-of-naimia	lip.top.full	1.000
+set	princess-of-naimia	lip.bottom.full	1.250
+set	princess-of-naimia	mouth.width	1.000
+set	princess-of-naimia	cheek.width	0.970
+set	princess-of-naimia	cheek.full	5.000
+set	princess-of-naimia	ear.close	-3.000
+set	princess-of-naimia	brow.peak	5.000
+set	princess-of-naimia	brow.high	-1.000
+set	princess-of-naimia	brow.thin	1.400
+set	princess-of-naimia	nose.width	0.760
+set	princess-of-naimia	nose.long	1.080
+set	princess-of-naimia	nose.out	1.050
+set	princess-of-naimia	nose.tip	0.750
+set	princess-of-naimia	hair.r.swing	0.000
+set	princess-of-naimia	hair.l.swing	0.000
+set	princess-of-naimia	hair.r.long	1.000
+set	princess-of-naimia	hair.l.long	1.000
+set	princess-of-naimia	hair.side.long	1.000
+set	princess-of-naimia	hair.wave	1.000
+set	princess-of-naimia	hair.wave.freq	22.000
+set	princess-of-naimia	eye.open	1.150
+colour	princess-of-naimia	nose	#f0c29f
+colour	princess-of-naimia	skin	#f0c29f
+colour	princess-of-naimia	iris	#1e1612
+colour	princess-of-naimia	lip	#c8102e
+colour	princess-of-naimia	shadow	#3a2c30
+colour	princess-of-naimia	liner	#070506
+colour	princess-of-naimia	blush	#e8553f
+colour	princess-of-naimia	contour	#b9846e
+colour	princess-of-naimia	highlight	#fff5ee
+colour	princess-of-naimia	hair	#120e10
+colour	princess-of-naimia	brow	#0c0a0b
+light	princess-of-naimia	0.700

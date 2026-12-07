@@ -1,0 +1,8 @@
+# The Lizzy Chiz collar brooch (script/character/pin.py, read by chiz_items.py). pin-chiz-01
+# is the square blue crystal collar brooch of the catalogue: a square blue stone framed all
+# round with small clear ones, pinned at the collar a little to the character's left.
+#
+# pin: name; collection. piece: the brooch; how far from the middle it is pinned (metres, to
+# the character's left) and how far under the neck's foot; its parts, as an earring's.
+pin	pin-chiz-01	chiz
+piece	pin-chiz-01	0.030	0.070	frame:sapphire:0.026:0.026:20:0.0017:crystal

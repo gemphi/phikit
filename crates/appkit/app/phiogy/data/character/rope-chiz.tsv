@@ -1,0 +1,59 @@
+# The Lizzy Chiz collection's necklaces (read by script/character/chiz_items.py through
+# script/character/rope.py, exactly as data/character/rope.tsv is read). Same columns and
+# grammar as rope.tsv: `measure`/`on`/`own` say how a necklace lies on the character, a `rope`
+# row names a necklace and its collection, `strand` rows are its runs of beads and `hang` rows
+# what hangs from its longest strand. This table adds nothing to rope.py or strand.py: every
+# bead kind below (ball, bloom) is one strand.py already strings, and every hung part (round,
+# tear) is one lobe.py already makes. Looks are the collection's own (data/character/lobe-chiz.tsv).
+#
+# measure: the rig's bone the neck's line is (its head the neck's foot); how far above the
+# neck's foot a strand lies round the back and sides of the neck (metres); how many degrees
+# from straight ahead, each side, it leaves that round to hang down the front; how far above
+# the neck's foot and below a necklace's lowest bead the body's front is read (metres).
+measure	neck	DEF-spine.004
+measure	lift	0.030
+measure	spread	50
+measure	above	0.050
+measure	below	0.120
+#
+# on: the parts of the character a necklace lies on, where the character shows them.
+on	skin	body	dress	dress_top	jacket	belt
+#
+# own: the character file's own necklace, which gives way to the one a character wears.
+own	necklace
+#
+# rope: name; collection.
+# strand: the necklace; how far down the front it hangs from the neck's foot (metres); its
+# beads, turn about, each `kind:look:measures` (strand.py: ball, pave, pill, stone, bloom, gap).
+# hang: the necklace; how many hang from its longest strand; over what share of its front
+# (0: the middle only); their parts, as an earring's - `|` between ones taken turn about.
+#
+# 1 a pearl-and-magenta choker: one close strand, a pearl and a neon-magenta bead turn about.
+rope	rope-chiz-01	choker
+strand	rope-chiz-01	0.030	ball:pearl:0.0042 ball:neon-magenta:0.0042
+# 2 layered glass pearl strands: four pearl strands falling one under the next.
+rope	rope-chiz-02	layer
+strand	rope-chiz-02	0.120	ball:pearl:0.0042
+strand	rope-chiz-02	0.180	ball:pearl:0.0042
+strand	rope-chiz-02	0.240	ball:pearl:0.0042
+strand	rope-chiz-02	0.300	ball:pearl:0.0042
+# 3 a pearl-and-crystal collar: three graduated strands, a pearl and a crystal bead turn about.
+rope	rope-chiz-03	bib
+strand	rope-chiz-03	0.050	ball:pearl:0.0045 ball:crystal:0.0045
+strand	rope-chiz-03	0.085	ball:pearl:0.0040 ball:crystal:0.0040
+strand	rope-chiz-03	0.120	ball:pearl:0.0038 ball:crystal:0.0038
+# 4 a chunky crystal-ball collar with a pink stone drop: two close strands of large crystal
+# balls, a single rose stone and a rose teardrop hung at the middle. The teardrop is sized so
+# its sharp top point is a solid tip (its apex faces clear the clean-solid area floor) rather
+# than a sub-micron sliver the clean check reads as a zero-area face (task 7.3).
+rope	rope-chiz-04	bib
+strand	rope-chiz-04	0.055	ball:crystal:0.0075
+strand	rope-chiz-04	0.090	ball:crystal:0.0060
+hang	rope-chiz-04	1	0	round:rose:0.0075 tear:rose:0.030:0.020
+# 5 a green patterned V-neckpiece: a patterned strand of green blooms and beads, a V of
+# graduated teal teardrops hung across the front (the middle longest). Each teardrop is sized
+# so its sharp top point is a solid tip (its apex faces clear the clean-solid area floor) and
+# not a sub-micron sliver the clean check reads as a zero-area face (task 7.3).
+rope	rope-chiz-05	bib
+strand	rope-chiz-05	0.055	bloom:lagoon:0.0032:icy-teal ball:teal:0.0032 ball:teal:0.0032
+hang	rope-chiz-05	5	0.8	tear:teal:0.028:0.016 | tear:teal:0.034:0.018 | tear:teal:0.042:0.022 | tear:teal:0.034:0.018 | tear:teal:0.028:0.016

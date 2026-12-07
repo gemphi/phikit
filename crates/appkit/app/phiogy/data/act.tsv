@@ -41,6 +41,9 @@ out	x	shop.remove
 shut	x	account.close
 # At the stream's foot, before sending: post a picture from this disk.
 post	image-plus	room.post
+# At the stream's foot for a guest, in place of the field: open the
+# sign-in.
+signin	log-in	account.signIn
 # On a person: mute them, and unmute.
 quiet	bell-off	person.mute
 quiet.on	bell-off	person.unmute

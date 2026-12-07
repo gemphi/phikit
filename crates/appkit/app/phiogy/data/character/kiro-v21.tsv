@@ -1,0 +1,363 @@
+# Kiro characters 161-168 of 192, written by script/character/cast.py from named traits: each its face
+# shape, eyes, brows, nose and lips turned into the face controls, a small variation of its
+# own on top, its skin and make-up, and its hair (one of hairdo.tsv's, or the file's own).
+#
+# character	key	name	hair	after
+character	kiro-v21-01	Kiro 161	v2-flat-straight	Reference 161: oval, close-set, straight, roman, wide-mouth; next 32 references, v2-flat-straight
+character	kiro-v21-02	Kiro 162	v2-flat-curved	Reference 162: round, close-set, straight, roman, wide-mouth; next 32 references, v2-flat-curved
+character	kiro-v21-03	Kiro 163	v2-flat-zigzag	Reference 163: heart, almond, straight, roman, petite; next 32 references, v2-flat-zigzag
+character	kiro-v21-04	Kiro 164	v2-flat-fulani	Reference 164: square, almond, arched, roman, petite; next 32 references, v2-flat-fulani
+character	kiro-v21-05	Kiro 165	v2-flat-herringbone	Reference 165: long, round-eyed, arched, button, petite; next 32 references, v2-flat-herringbone
+character	kiro-v21-06	Kiro 166	v2-flat-basket	Reference 166: diamond, round-eyed, arched, button, petite; next 32 references, v2-flat-basket
+character	kiro-v21-07	Kiro 167	v2-flat-spiral	Reference 167: oval, monolid, bold, button, petite; next 32 references, v2-flat-spiral
+character	kiro-v21-08	Kiro 168	v2-flat-bantu-knots	Reference 168: round, monolid, bold, button, petite; next 32 references, v2-flat-bantu-knots
+#
+# hat	character
+hat	kiro-v21-01
+#
+# --- KIRO-V21-01: Kiro 161 - Reference 161, oval close-set straight roman wide-mouth ---
+set	kiro-v21-01	face.long	1.015
+set	kiro-v21-01	jaw.width	0.92
+set	kiro-v21-01	chin.width	0.949
+set	kiro-v21-01	chin.long	-1.074
+set	kiro-v21-01	cheek.width	0.979
+set	kiro-v21-01	cheek.full	5.08
+set	kiro-v21-01	ear.close	-3.485
+set	kiro-v21-01	eye.size	0.935
+set	kiro-v21-01	lid.top	5.686
+set	kiro-v21-01	lid.low	-4.084
+set	kiro-v21-01	eye.tilt	-3.494
+set	kiro-v21-01	eye.apart	0.148
+set	kiro-v21-01	brow.high	-5.26
+set	kiro-v21-01	brow.thin	0.495
+set	kiro-v21-01	brow.tilt	-5.039
+set	kiro-v21-01	nose.width	0.931
+set	kiro-v21-01	nose.long	1.058
+set	kiro-v21-01	nose.tip	0.949
+set	kiro-v21-01	mouth.width	1.052
+set	kiro-v21-01	lip.full	1.146
+set	kiro-v21-01	lip.bow	-0.196
+set	kiro-v21-01	mouth.corner	0.824
+set	kiro-v21-01	lip.bow.peak	1.013
+set	kiro-v21-01	lip.bow.dip	0.491
+set	kiro-v21-01	lip.bow.at	8.727
+set	kiro-v21-01	lip.top.full	0.989
+set	kiro-v21-01	lip.bottom.full	1.186
+set	kiro-v21-01	nose.out	3.323
+#
+# --- KIRO-V21-02: Kiro 162 - Reference 162, round close-set straight roman wide-mouth ---
+set	kiro-v21-02	face.long	0.952
+set	kiro-v21-02	jaw.width	0.956
+set	kiro-v21-02	chin.width	0.994
+set	kiro-v21-02	chin.long	1.486
+set	kiro-v21-02	cheek.width	0.968
+set	kiro-v21-02	cheek.full	6.239
+set	kiro-v21-02	ear.close	-3.063
+set	kiro-v21-02	eye.size	0.943
+set	kiro-v21-02	lid.top	5.475
+set	kiro-v21-02	lid.low	-4.458
+set	kiro-v21-02	eye.tilt	-4.281
+set	kiro-v21-02	eye.apart	0.146
+set	kiro-v21-02	brow.high	-5.56
+set	kiro-v21-02	brow.thin	0.485
+set	kiro-v21-02	brow.tilt	-5.508
+set	kiro-v21-02	nose.width	0.934
+set	kiro-v21-02	nose.long	1.055
+set	kiro-v21-02	nose.tip	0.93
+set	kiro-v21-02	mouth.width	1.048
+set	kiro-v21-02	lip.full	1.16
+set	kiro-v21-02	lip.bow	0.005
+set	kiro-v21-02	mouth.corner	0.254
+set	kiro-v21-02	lip.bow.peak	0.999
+set	kiro-v21-02	lip.bow.dip	0.512
+set	kiro-v21-02	lip.bow.at	8.294
+set	kiro-v21-02	lip.top.full	1.014
+set	kiro-v21-02	lip.bottom.full	1.21
+set	kiro-v21-02	nose.out	2.479
+#
+# --- KIRO-V21-03: Kiro 163 - Reference 163, heart almond straight roman petite ---
+set	kiro-v21-03	face.long	0.994
+set	kiro-v21-03	jaw.width	0.857
+set	kiro-v21-03	chin.width	0.884
+set	kiro-v21-03	chin.long	2.171
+set	kiro-v21-03	cheek.width	1.013
+set	kiro-v21-03	cheek.full	4.612
+set	kiro-v21-03	ear.close	-3.598
+set	kiro-v21-03	eye.size	0.932
+set	kiro-v21-03	lid.top	6.605
+set	kiro-v21-03	lid.low	-4.565
+set	kiro-v21-03	eye.tilt	-4.486
+set	kiro-v21-03	eye.apart	0.603
+set	kiro-v21-03	brow.high	-4.885
+set	kiro-v21-03	brow.thin	0.507
+set	kiro-v21-03	brow.tilt	-4.646
+set	kiro-v21-03	nose.width	0.911
+set	kiro-v21-03	nose.long	1.052
+set	kiro-v21-03	nose.tip	0.931
+set	kiro-v21-03	mouth.width	0.866
+set	kiro-v21-03	lip.full	1.065
+set	kiro-v21-03	lip.bow	-0.848
+set	kiro-v21-03	mouth.corner	0.91
+set	kiro-v21-03	lip.bow.peak	0.986
+set	kiro-v21-03	lip.bow.dip	0.495
+set	kiro-v21-03	lip.bow.at	8.82
+set	kiro-v21-03	lip.top.full	0.989
+set	kiro-v21-03	lip.bottom.full	1.199
+set	kiro-v21-03	nose.out	3.348
+#
+# --- KIRO-V21-04: Kiro 164 - Reference 164, square almond arched roman petite ---
+set	kiro-v21-04	face.long	0.988
+set	kiro-v21-04	jaw.width	1.024
+set	kiro-v21-04	chin.width	1.022
+set	kiro-v21-04	chin.long	-1.154
+set	kiro-v21-04	cheek.width	0.983
+set	kiro-v21-04	cheek.full	4.67
+set	kiro-v21-04	ear.close	-3.157
+set	kiro-v21-04	eye.size	0.931
+set	kiro-v21-04	lid.top	7.135
+set	kiro-v21-04	lid.low	-4.923
+set	kiro-v21-04	eye.tilt	-5.185
+set	kiro-v21-04	eye.apart	0.61
+set	kiro-v21-04	brow.high	-7.662
+set	kiro-v21-04	brow.thin	0.68
+set	kiro-v21-04	brow.tilt	2.031
+set	kiro-v21-04	nose.width	0.913
+set	kiro-v21-04	nose.long	1.046
+set	kiro-v21-04	nose.tip	0.931
+set	kiro-v21-04	mouth.width	0.871
+set	kiro-v21-04	lip.full	1.055
+set	kiro-v21-04	lip.bow	0.103
+set	kiro-v21-04	mouth.corner	0.415
+set	kiro-v21-04	lip.bow.peak	0.994
+set	kiro-v21-04	lip.bow.dip	0.506
+set	kiro-v21-04	lip.bow.at	8.38
+set	kiro-v21-04	lip.top.full	0.997
+set	kiro-v21-04	lip.bottom.full	1.215
+set	kiro-v21-04	chin.out	1.193
+set	kiro-v21-04	nose.out	3.014
+#
+# --- KIRO-V21-05: Kiro 165 - Reference 165, long round-eyed arched button petite ---
+set	kiro-v21-05	face.long	1.065
+set	kiro-v21-05	jaw.width	0.902
+set	kiro-v21-05	chin.width	0.925
+set	kiro-v21-05	chin.long	-2.383
+set	kiro-v21-05	cheek.width	0.973
+set	kiro-v21-05	cheek.full	5.021
+set	kiro-v21-05	ear.close	-2.967
+set	kiro-v21-05	eye.size	1.013
+set	kiro-v21-05	lid.top	3.67
+set	kiro-v21-05	lid.low	-2.899
+set	kiro-v21-05	eye.tilt	-1.498
+set	kiro-v21-05	eye.apart	0.594
+set	kiro-v21-05	brow.high	-7.414
+set	kiro-v21-05	brow.thin	0.667
+set	kiro-v21-05	brow.tilt	1.793
+set	kiro-v21-05	nose.width	0.77
+set	kiro-v21-05	nose.long	0.86
+set	kiro-v21-05	nose.tip	0.71
+set	kiro-v21-05	mouth.width	0.856
+set	kiro-v21-05	lip.full	1.036
+set	kiro-v21-05	lip.bow	0.133
+set	kiro-v21-05	mouth.corner	0.778
+set	kiro-v21-05	lip.bow.peak	1.001
+set	kiro-v21-05	lip.bow.dip	0.499
+set	kiro-v21-05	lip.bow.at	8.198
+set	kiro-v21-05	lip.top.full	0.992
+set	kiro-v21-05	lip.bottom.full	1.194
+set	kiro-v21-05	eye.open	1.106
+#
+# --- KIRO-V21-06: Kiro 166 - Reference 166, diamond round-eyed arched button petite ---
+set	kiro-v21-06	face.long	1.01
+set	kiro-v21-06	jaw.width	0.889
+set	kiro-v21-06	chin.width	0.898
+set	kiro-v21-06	chin.long	0.989
+set	kiro-v21-06	cheek.width	1.026
+set	kiro-v21-06	cheek.full	6.707
+set	kiro-v21-06	ear.close	-2.997
+set	kiro-v21-06	eye.size	0.989
+set	kiro-v21-06	lid.top	3.661
+set	kiro-v21-06	lid.low	-2.688
+set	kiro-v21-06	eye.tilt	-2.282
+set	kiro-v21-06	eye.apart	0.604
+set	kiro-v21-06	brow.high	-8.047
+set	kiro-v21-06	brow.thin	0.694
+set	kiro-v21-06	brow.tilt	1.584
+set	kiro-v21-06	nose.width	0.792
+set	kiro-v21-06	nose.long	0.857
+set	kiro-v21-06	nose.tip	0.735
+set	kiro-v21-06	mouth.width	0.849
+set	kiro-v21-06	lip.full	1.036
+set	kiro-v21-06	lip.bow	-0.017
+set	kiro-v21-06	mouth.corner	0.152
+set	kiro-v21-06	lip.bow.peak	0.996
+set	kiro-v21-06	lip.bow.dip	0.503
+set	kiro-v21-06	lip.bow.at	8.065
+set	kiro-v21-06	lip.top.full	1.004
+set	kiro-v21-06	lip.bottom.full	1.204
+set	kiro-v21-06	eye.open	1.105
+#
+# --- KIRO-V21-07: Kiro 167 - Reference 167, oval monolid bold button petite ---
+set	kiro-v21-07	face.long	1.035
+set	kiro-v21-07	jaw.width	0.93
+set	kiro-v21-07	chin.width	0.936
+set	kiro-v21-07	chin.long	-0.45
+set	kiro-v21-07	cheek.width	0.99
+set	kiro-v21-07	cheek.full	5.441
+set	kiro-v21-07	ear.close	-2.688
+set	kiro-v21-07	eye.size	0.873
+set	kiro-v21-07	lid.top	13.52
+set	kiro-v21-07	lid.low	-11.312
+set	kiro-v21-07	eye.tilt	-1.898
+set	kiro-v21-07	eye.apart	0.599
+set	kiro-v21-07	brow.high	-7.526
+set	kiro-v21-07	brow.thin	0.806
+set	kiro-v21-07	brow.tilt	-0.268
+set	kiro-v21-07	nose.width	0.771
+set	kiro-v21-07	nose.long	0.859
+set	kiro-v21-07	nose.tip	0.723
+set	kiro-v21-07	mouth.width	0.86
+set	kiro-v21-07	lip.full	1.057
+set	kiro-v21-07	lip.bow	-0.505
+set	kiro-v21-07	mouth.corner	0.864
+set	kiro-v21-07	lip.bow.peak	1
+set	kiro-v21-07	lip.bow.dip	0.51
+set	kiro-v21-07	lip.bow.at	8.904
+set	kiro-v21-07	lip.top.full	0.992
+set	kiro-v21-07	lip.bottom.full	1.189
+set	kiro-v21-07	eye.high	0.81
+#
+# --- KIRO-V21-08: Kiro 168 - Reference 168, round monolid bold button petite ---
+set	kiro-v21-08	face.long	0.96
+set	kiro-v21-08	jaw.width	0.949
+set	kiro-v21-08	chin.width	0.966
+set	kiro-v21-08	chin.long	1.491
+set	kiro-v21-08	cheek.width	0.985
+set	kiro-v21-08	cheek.full	6.865
+set	kiro-v21-08	ear.close	-2.669
+set	kiro-v21-08	eye.size	0.858
+set	kiro-v21-08	lid.top	13.27
+set	kiro-v21-08	lid.low	-11.528
+set	kiro-v21-08	eye.tilt	-1.553
+set	kiro-v21-08	eye.apart	0.601
+set	kiro-v21-08	brow.high	-6.599
+set	kiro-v21-08	brow.thin	0.812
+set	kiro-v21-08	brow.tilt	-0.374
+set	kiro-v21-08	nose.width	0.785
+set	kiro-v21-08	nose.long	0.857
+set	kiro-v21-08	nose.tip	0.718
+set	kiro-v21-08	mouth.width	0.849
+set	kiro-v21-08	lip.full	1.054
+set	kiro-v21-08	lip.bow	-0.267
+set	kiro-v21-08	mouth.corner	0.415
+set	kiro-v21-08	lip.bow.peak	1.007
+set	kiro-v21-08	lip.bow.dip	0.488
+set	kiro-v21-08	lip.bow.at	8.624
+set	kiro-v21-08	lip.top.full	1.009
+set	kiro-v21-08	lip.bottom.full	1.185
+set	kiro-v21-08	eye.high	0.802
+#
+# Colours: skin and make-up from the skin and the lips, the eyes, the hair, and the braids
+#
+# KIRO-V21-01: Kiro 161
+colour	kiro-v21-01	skin	#5e3a28
+colour	kiro-v21-01	nose	#5e3a28
+colour	kiro-v21-01	lip	#5a2a2a
+colour	kiro-v21-01	shadow	#3a2c25
+colour	kiro-v21-01	liner	#0e0a08
+colour	kiro-v21-01	blush	#5c3329
+colour	kiro-v21-01	contour	#4b2c1e
+colour	kiro-v21-01	highlight	#8e715f
+colour	kiro-v21-01	pearl	#ac7c85
+colour	kiro-v21-01	iris	#1a1210
+colour	kiro-v21-01	hair	#0c0a08
+#
+# KIRO-V21-02: Kiro 162
+colour	kiro-v21-02	skin	#8a5a3c
+colour	kiro-v21-02	nose	#8a5a3c
+colour	kiro-v21-02	lip	#5a2a2a
+colour	kiro-v21-02	shadow	#564337
+colour	kiro-v21-02	liner	#130d0a
+colour	kiro-v21-02	blush	#744434
+colour	kiro-v21-02	contour	#6e442c
+colour	kiro-v21-02	highlight	#ad876d
+colour	kiro-v21-02	pearl	#ac7c85
+colour	kiro-v21-02	iris	#1a1210
+colour	kiro-v21-02	hair	#0c0a08
+#
+# KIRO-V21-03: Kiro 163
+colour	kiro-v21-03	skin	#b07a52
+colour	kiro-v21-03	nose	#b07a52
+colour	kiro-v21-03	lip	#5a2a2a
+colour	kiro-v21-03	shadow	#6f594a
+colour	kiro-v21-03	liner	#17100c
+colour	kiro-v21-03	blush	#895640
+colour	kiro-v21-03	contour	#8d5d3d
+colour	kiro-v21-03	highlight	#c89d7d
+colour	kiro-v21-03	pearl	#ac7c85
+colour	kiro-v21-03	iris	#2a1a12
+colour	kiro-v21-03	hair	#0c0a08
+#
+# KIRO-V21-04: Kiro 164
+colour	kiro-v21-04	skin	#e0bc98
+colour	kiro-v21-04	nose	#e0bc98
+colour	kiro-v21-04	lip	#8a4a48
+colour	kiro-v21-04	shadow	#968779
+colour	kiro-v21-04	liner	#1b1713
+colour	kiro-v21-04	blush	#b98974
+colour	kiro-v21-04	contour	#b38f70
+colour	kiro-v21-04	highlight	#e9ccae
+colour	kiro-v21-04	pearl	#c28b93
+colour	kiro-v21-04	iris	#2a1a12
+colour	kiro-v21-04	hair	#0c0a08
+#
+# KIRO-V21-05: Kiro 165
+colour	kiro-v21-05	skin	#f4dcc8
+colour	kiro-v21-05	nose	#f4dcc8
+colour	kiro-v21-05	lip	#8a4a48
+colour	kiro-v21-05	shadow	#a89f97
+colour	kiro-v21-05	liner	#1d1a18
+colour	kiro-v21-05	blush	#c49a8e
+colour	kiro-v21-05	contour	#c3a794
+colour	kiro-v21-05	highlight	#f7e2cf
+colour	kiro-v21-05	pearl	#c28b93
+colour	kiro-v21-05	iris	#3a2818
+colour	kiro-v21-05	hair	#1b1613
+#
+# KIRO-V21-06: Kiro 166
+colour	kiro-v21-06	skin	#a06c4a
+colour	kiro-v21-06	nose	#a06c4a
+colour	kiro-v21-06	lip	#8a4a48
+colour	kiro-v21-06	shadow	#645042
+colour	kiro-v21-06	liner	#150f0b
+colour	kiro-v21-06	blush	#965d49
+colour	kiro-v21-06	contour	#805237
+colour	kiro-v21-06	highlight	#bc9477
+colour	kiro-v21-06	pearl	#c28b93
+colour	kiro-v21-06	iris	#3a2818
+colour	kiro-v21-06	hair	#1b1613
+#
+# KIRO-V21-07: Kiro 167
+colour	kiro-v21-07	skin	#7a4a32
+colour	kiro-v21-07	nose	#7a4a32
+colour	kiro-v21-07	lip	#c48888
+colour	kiro-v21-07	shadow	#4b382e
+colour	kiro-v21-07	liner	#110b09
+colour	kiro-v21-07	blush	#9b6659
+colour	kiro-v21-07	contour	#623825
+colour	kiro-v21-07	highlight	#a27c66
+colour	kiro-v21-07	pearl	#dca7b0
+colour	kiro-v21-07	iris	#4a6a78
+colour	kiro-v21-07	hair	#1b1613
+#
+# KIRO-V21-08: Kiro 168
+colour	kiro-v21-08	skin	#dcb898
+colour	kiro-v21-08	nose	#dcb898
+colour	kiro-v21-08	lip	#c48888
+colour	kiro-v21-08	shadow	#938578
+colour	kiro-v21-08	liner	#1b1613
+colour	kiro-v21-08	blush	#d1a291
+colour	kiro-v21-08	contour	#b08c70
+colour	kiro-v21-08	highlight	#e6c9ae
+colour	kiro-v21-08	pearl	#dca7b0
+colour	kiro-v21-08	iris	#4a6a78
+colour	kiro-v21-08	hair	#1b1613

@@ -1,0 +1,125 @@
+# The chairs of the Acro Show (script/character/pal_chair.py; the client's pictures of 5 Dec, the
+# look only: the soft layered hills of the worlds, a quilted mattress cover - its diamond
+# tufting and its scrolled damask, a cushion-cut and a pear-cut stone, a gallery's round
+# plinths; and, later that day, origami and the shapes of the Phi font). Sixteen shapes - eight
+# quilted, eight folded as paper is and cut to a Phi letter (pal-glyph.tsv) - each made to her
+# measure as she sits; sixteen options - a look of the wardrobe on its own shape, its cloth in
+# the colours of the world it is pictured in (pal.tsv's `throne-world`).
+#
+# shape: its name; its back's outline and three measures of it (below); its face - `quilt`
+#   (tufted between buttons) or a `fold` below; its base (legs, block, plinth, or `fold`: the
+#   plinth's drum pleated as paper is); how tall its back stands over the seat, how thick (metres); the stone on its crest
+#   (a `cut` below, `-` none) and its size (metres across); the stones on its arms' fronts (`-`
+#   none) and their size.
+# The outlines (u across -1..1, v up 0..1):
+#   hill: rolling hills along its top - how many, how high (a share of the back), where the
+#     sides end and the hills begin.
+#   wing: a wing chair - how square (2 round, 8 square), how far its wings reach out, how high
+#     they are widest.
+#   cushion: a cushion-cut stone's outline - how square; its two other cells unused (0).
+#   pear: a pear-cut stone, its point up - how full its round foot, how sharp its point; unused.
+#   fan: a scalloped fan - its scallops, how deep each, where the sides end.
+#   scroll: a crest that dips between two rounded ears - how high the ears, how deep the dip,
+#     how round the ears.
+#   mesa: steps like a flat-topped hill's - how many, how far each steps in, how high the first.
+#   halo: a ring - how square (2 round); the metal ring standing proud round it, its radius
+#     (metres); unused.
+#   letter: a Phi letter's outline and its counters (pal-glyph.tsv's shape); unused; unused.
+shape	hill	hill	3	0.22	0.66	quilt	legs	1.00	0.11	pear	0.07	pear	0.045
+shape	wing	wing	3	0.32	0.72	quilt	block	1.05	0.14	cushion	0.06	-	0
+shape	cushion	cushion	4.5	0	0	quilt	plinth	0.90	0.12	cushion	0.09	cushion	0.05
+shape	pear	pear	1.15	1.7	0	quilt	plinth	1.05	0.11	pear	0.08	pear	0.05
+shape	fan	fan	5	0.13	0.55	quilt	legs	0.95	0.10	cushion	0.06	-	0
+shape	scroll	scroll	0.10	0.06	0.6	quilt	legs	1.00	0.11	-	0	cushion	0.045
+shape	mesa	mesa	3	0.16	0.40	quilt	block	0.95	0.13	cushion	0.07	-	0
+shape	halo	halo	2	0.028	0	quilt	plinth	0.95	0.10	pear	0.07	cushion	0.045
+shape	crane	letter	pill-V	0	0	miura	fold	1.05	0.10	-	0	pear	0.045
+shape	horseshoe	letter	pill-U	0	0	pleat	legs	1.00	0.11	-	0	cushion	0.045
+shape	arch	letter	pill-n	0	0	radial	fold	1.00	0.11	cushion	0.06	-	0
+shape	window	letter	pill-O	0	0	kite	plinth	1.00	0.11	cushion	0.07	cushion	0.045
+shape	fork	letter	pill-Y	0	0	miura	legs	1.05	0.10	-	0	pear	0.045
+shape	tee	letter	pill-T	0	0	kite	block	0.95	0.11	-	0	pear	0.045
+shape	wave	letter	pill-W	0	0	pleat	fold	0.95	0.10	-	0	cushion	0.045
+shape	cross	letter	pill-X	0	0	quilt	plinth	1.00	0.11	-	0	pear	0.045
+#
+# fold: a face folded as paper is (origami) - its pattern; how far apart its folds run across
+#   and up (metres; radial: how many pleats, unused); how far a fold stands out (metres); a
+#   last measure (miura: how far the folds zigzag, a share of their spacing; radial: where its
+#   middle is, a share of the back's height).
+#   pleat: straight pleats up the back, as a paper fan's. miura: pleats that zigzag (the Miura
+#   fold). kite: a field of low pyramids (a crane's folded base). radial: pleats round a middle.
+fold	pleat	0.075	0	0.034	0
+fold	miura	0.085	0.13	0.034	0.35
+fold	kite	0.11	0.11	0.038	0
+fold	radial	14	0	0.036	0.30
+# pleat: the folded plinth (base `fold`) - how many pleats round it, how deep (a share of its
+#   width).
+pleat	14	0.10
+#
+# option: a look of the wardrobe and the shape it sits on; the cord (the piping round the back,
+#   its scrolls), the buttons, the frame (legs, posts, the plinth's foot), the metal (prongs,
+#   the plinth's band) and the stones' colours.
+option	look-royal-blue	cushion	#e8d9a8	#f4ecd8	#141420	#c9a24a	#eef4ff
+option	look-purple	pear	#f2d7e6	#f6e8f0	#1c1424	#c9cbd2	#f4ecff
+option	look-green	hill	#e8e0b0	#f4f0d8	#1a2414	#c9a24a	#f4fff0
+option	look-rust	scroll	#f6e0b8	#fbf0dc	#2a1a10	#c9a24a	#fff4e6
+option	look-mustard	mesa	#f0e0b0	#f8f0d0	#2a2018	#b08a3a	#fffbe8
+option	look-crimson	wing	#f0c0b0	#f8e0d8	#1a0a0c	#c9a24a	#fff0f0
+option	look-magenta	fan	#f6c8e0	#fbe4f0	#1e0e18	#c9cbd2	#fff0fa
+option	look-teal	halo	#d0f0e8	#e8f8f4	#0e1e1a	#c9cbd2	#f0fffc
+option	look-burnt-orange	crane	#f6d0a8	#fbe8d4	#241408	#b08a3a	#fff4e8
+option	look-cobalt	window	#d8e0ff	#ecf0ff	#0c1028	#c9cbd2	#eef4ff
+option	look-lilac	arch	#ecdcff	#f6eeff	#1a1428	#c9cbd2	#f8f0ff
+option	look-emerald	fork	#d8f0c8	#ecf8e4	#0e1a0c	#c9a24a	#f0fff0
+option	look-coral	horseshoe	#ffd8c8	#fff0e8	#24100c	#c9a24a	#fff4f0
+option	look-navy	tee	#e0e4f4	#f0f2fa	#0a0c1c	#c9cbd2	#f4f6ff
+option	look-gold	wave	#f6e6b0	#fbf4dc	#201808	#c9a24a	#fffbe8
+option	look-ivory	cross	#f4efe4	#fbf8f2	#1a1814	#c9a24a	#ffffff
+#
+# quilt: the cloth's tufting - how far apart the buttons are across (metres; the rows are as
+#   far apart times the second cell, a diamond), how far the cloth swells between them, a
+#   button's radius, how far in from the outline the last row keeps (metres).
+quilt	0.13	0.8	0.022	0.009	0.04
+# cloth: how far apart the points a face is drawn through stand (metres), how far in from its
+#   outline it has risen to its full swell or fold (metres), the colour steps of its gradient (its world's layers: the sky's foot at the top, the ground in
+#   the sun, the ground in shade at its foot, the steps rolling as the hills' strata do), how
+#   far each step is paled towards the mattress's cream so the chair stands out of its world (a
+#   share), the cream, how high the strata roll (a share of the back) and how many across it.
+cloth	0.014	0.05	16	0.35	#f4efe4	0.07	2.5
+# cord: the piping's radius; the scrolls' cord radius (metres).
+cord	0.009	0.005
+# scroll: the scrolled damask on a shape's back, as on the mattress cover - a scroll is a coil
+#   that springs from a stem: its shape; where its coil's middle is (u, v); how big the coil
+#   (metres); how many turns; which way it winds (1 or -1); how long its stem runs off, and
+#   which way (degrees, 0 across to her left, 90 up). Each is drawn on both sides (mirrored)
+#   where u is not 0.
+scroll	scroll	0.62	0.86	0.07	1.6	1	0.20	200
+scroll	scroll	0.30	0.40	0.05	1.4	-1	0.16	60
+scroll	hill	0.55	0.45	0.05	1.5	1	0.16	120
+scroll	wing	0.42	0.70	0.05	1.5	1	0.18	240
+scroll	fan	0.30	0.30	0.04	1.4	-1	0.14	80
+scroll	cushion	0.50	0.20	0.05	1.5	1	0.15	110
+scroll	pear	0.28	0.24	0.045	1.4	1	0.14	100
+scroll	mesa	0.55	0.28	0.045	1.4	-1	0.15	70
+scroll	halo	0.45	0.50	0.05	1.5	1	0.15	260
+#
+# cut: a stone - its girdle (cushion: a rounded square, how square; pear: a drop, how sharp),
+#   its table (a share of its width), how high its crown and how deep its pavilion (shares of
+#   its width), its prongs.
+cut	cushion	3.2	0.55	0.18	0.45	8
+cut	pear	1.7	0.50	0.16	0.42	9
+#
+# arm: a chair's arm - how far its roll is thick (metres), how far its post is thick.
+arm	0.055	0.028
+# seat: how far the seat reaches before her hips and behind her back (metres), how thick its
+#   cushion, how far it swells; how square (a plinth's seat is round).
+seat	0.32	0.06	0.10	0.03	4
+# plinth: the gallery's round plinth - its foot's height and how much wider it is (a share),
+#   its band's height, its drum's width (a share of the seat's).
+plinth	0.05	1.12	0.025	0.92
+# leg: a turned leg - its radius at the floor, at its waist, at its ball, at the top (metres).
+leg	0.022	0.016	0.03	0.024
+# stand: the measure a chair is made to when no lady sits on it (its own pictures) - the seat's
+#   height, how far behind her hips her back is, how wide her hips (half), each forearm (elbow
+#   and wrist, x y z in the chair's frame).
+stand	0.50	0.13	0.19	0.24	0.05	0.66	0.26	-0.22	0.64

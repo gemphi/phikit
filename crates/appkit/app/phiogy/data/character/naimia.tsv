@@ -1,0 +1,16 @@
+# The Princess of Naimia, whole (script/character/naimia.py): her face is princess.tsv's and
+# her file princess.py's (both only read); this dresses her whole figure and pictures her, as
+# Acro Lady is dressed and pictured (the same shells, wraps, sewn waists and safeguards), and
+# files what it makes under the work folder's princess, a folder a kind.
+#
+# Where things of hers are kept: place <kind> <folder under the work folder> <what>.
+place	look	princess/look	pictures of a look in its moves: <look>/<move>-<view>.png
+place	sheet	princess/sheet	her face sheet and her look sheets
+place	check	princess/clip	clipping checks
+#
+# Which look is pictured in which moves: worn <look table> <colourway> <move table> <move ...>.
+worn	naimia-gown	rose	lady-posing	parade	open-arms
+#
+# Her sheet: a figure so many pixels high, on this ground.
+sheet	820
+ground	255	255	255

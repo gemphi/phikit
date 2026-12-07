@@ -1,0 +1,215 @@
+# Ninety-six earrings (script/character/lobe.py), twenty-four collections of four: sixteen
+# each read off one thing in the pictures and sketches the client sent; four (clear,
+# chandelier, fringe, pendant) of sixteen earrings each read off one picture of the 2018 show -
+# which picture, data/character/show.tsv says; and four (phiogy, phiegg, letter, bar) that
+# set the show's forms in the house's own shapes - Phiogy's p, Phiegg's egg and bird, the bar
+# icon, letters of the Phi fonts (data/character/phi.tsv). With the sixteen necklaces of
+# rope.tsv and the sixteen cuffs of cuff.tsv: 128 jewels in 32 collections of four. And one
+# collection more, naimia - the Queen of Naimia's set: lobe-97, rope-17, crown-01, pin-01.
+# And the eight earrings of the outdoor-runway sketches that had been left out (runway: the
+# gold chandelier, the rust button and ball, the amber drops, the crimson drops; variant: the
+# magenta cluster, the magenta ball, the teal ball, the clear chandelier).
+#   bow     the campaign picture (Desktop, 1920_FASHION_18S...): a black ribbon bow on the
+#           lobe, a pearl under it, a large clear drop under that;
+#   cluster the runway picture with the clear hat: a square blue stone on the lobe and, under
+#           it, a blue pear ringed with small blue stones, each in a silver rim;
+#   line    the Queen's pictures (OLD-IMAGES, queen-elizabeth-jewelry-lede): a line of small
+#           clear stones ending in a larger one, and a pearl ringed with small stones;
+#   link    the runway picture with the long necklaces: square blue stones in silver frames
+#           hung one from the next, and pearls running from blue-grey to white;
+#   pave    the runway picture with the clear hat: its necklace of balls set all over with
+#           small stones, the largest in front;
+#   frame   the Queen's necklace: an oblong blue stone framed all round with small clear ones;
+#   flower  the Queen's brooches: petals of cut stones round a pearl or a stone;
+#   tassel  the runway picture with the long necklaces: its strands of small blue beads;
+#   loop    the runway study's "drop earrings" (and the teal pair on the dressed figure): a
+#           ball on the lobe and a large hollow drop under it;
+#   orb     the outdoor looks, rust-orange: a round button on the lobe and a great ball, or
+#           balls growing, under it;
+#   crescent  the outdoor looks, green: a gold chandelier - a crescent hung with drops;
+#   bunch   the outdoor looks, crimson: red stones in a bunch that widens and narrows;
+#   plate   the gold dress study's "flat teardrop earrings": a ball and a flat pale-gold drop;
+#   hoop    the waterfall show's gold trench: wide hoops set round with pearls;
+#   star    the waterfall show's pink overlay: red stars;
+#   lace    the waterfall show's draped gold: gold open work in a drop.
+# These are this table's own; they use none of earring.tsv or jewel.tsv.
+#
+# look: name; red green blue (linear); how metal; how rough; glass (1: light passes through);
+# how much of it shows in a character's picture, which has no glass (1: all)
+look	silver	0.80	0.80	0.82	1	0.22	0	1
+look	black	0.012	0.012	0.014	0	0.55	0	1
+look	pearl	0.86	0.82	0.74	0	0.20	0	1
+look	mist	0.42	0.52	0.68	0	0.20	0	1
+look	crystal	1.00	1.00	1.00	0	0.02	1	0.35
+look	sapphire	0.04	0.13	0.72	0	0.03	1	0.80
+look	pave	0.90	0.91	0.94	1	0.10	0	1
+look	gold	0.78	0.44	0.07	1	0.24	0	1
+look	champagne	0.86	0.64	0.34	1	0.30	0	1
+look	amber	0.45	0.05	0.001	0	0.22	0	1
+look	red	0.28	0.002	0.006	0	0.18	0	1
+look	ruby	0.62	0.02	0.05	0	0.03	1	0.80
+look	teal	0.03	0.48	0.50	0	0.03	1	0.75
+look	rose	0.78	0.16	0.36	0	0.35	0	1
+look	orchid	0.60	0.02	0.35	0	0.03	1	0.85
+look	berry	0.50	0.03	0.30	1	0.12	0	1
+look	lagoon	0.02	0.33	0.36	0	0.20	0	1
+look	steel	0.30	0.31	0.34	1	0.30	0	1
+#
+# metal: a collection; the look its links, rims and caps are of (silver where none is named)
+metal	orb	gold
+metal	crescent	gold
+metal	bunch	gold
+metal	plate	gold
+metal	hoop	gold
+metal	star	gold
+metal	lace	gold
+metal	phiogy	gold
+metal	phiegg	gold
+metal	letter	gold
+metal	mark	gold
+metal	link	gold
+metal	runway	gold
+metal	chain	gold
+#
+# lobe: name; family; its parts from the lobe down, each `kind:look:measures` (metres), hung
+# one from the next by a small silver link:
+#   bow:look:width                         a ribbon bow
+#   ball:look:radius                       a pearl or bead
+#   tear:look:length:width                 a smooth drop, its point up
+#   round:look:radius                      a cut round stone in a rim
+#   square:look:side                       a cut square stone in a frame
+#   pear:look:length:width                 a cut pear, its point up, in a rim
+#   ring:look:length:width:count:small     a cut pear ringed with `count` small round stones
+#   halo:look:radius:count:small:look      a pearl (or a cut stone) ringed with small stones
+#   line:look:count:radius                 small round stones one under the other
+#   pave:look:radius                       a ball set all over with small stones
+#   frame:look:length:width:count:small:look   a cut oblong framed with small round stones
+#   flower:look:radius:count:petal:look    a pearl (or a cut stone) with petals of cut pears
+#   tassel:look:count:length:radius        strands of small beads under a bar, the middle longest
+#   disc:look:radius                       a round button
+#   plate:look:length:width                a flat smooth drop, its point up
+#   loop:look:length:width:wire[:look]     a hollow drop of thick wire (a flat drop inside it)
+#   hoop:look:radius:wire:count:small:look a hoop, face on, set round with `count` beads
+#   star:look:radius:points                a star, a point up
+#   crescent:look:radius:count:small:look  a crescent hung with `count` smooth drops
+#   bunch:look:rows:length                 cut pears in rows of one, two ... `rows` and back
+#   lace:look:length:width:count           open work in a drop: two wires and `count` rings between
+#   cut:look:height:shape[:turn]           a plate cut to a house shape of phi-outline.tsv (turned so many degrees)
+#   wire:look:height:shape[:turn]          that shape in open work, a wire along its edges
+lobe	lobe-01	bow	bow:black:0.034 ball:pearl:0.0055 tear:crystal:0.040:0.020
+lobe	lobe-02	bow	bow:black:0.034 ball:pearl:0.0055 tear:sapphire:0.040:0.020
+lobe	lobe-03	bow	bow:black:0.030 ball:pearl:0.0078
+lobe	lobe-04	bow	bow:black:0.026 ball:pearl:0.0040 ball:pearl:0.0050 ball:pearl:0.0062
+lobe	lobe-05	cluster	square:sapphire:0.013 ring:sapphire:0.024:0.017:10:0.0036
+lobe	lobe-06	cluster	square:crystal:0.012 ring:crystal:0.022:0.016:10:0.0033
+lobe	lobe-07	cluster	round:sapphire:0.0055 halo:sapphire:0.0078:10:0.0028:sapphire
+lobe	lobe-08	cluster	halo:sapphire:0.0050:8:0.0021:crystal
+lobe	lobe-09	line	round:crystal:0.0034 line:crystal:5:0.0024 pear:crystal:0.014:0.010
+lobe	lobe-10	line	round:crystal:0.0034 line:crystal:5:0.0024 pear:sapphire:0.014:0.010
+lobe	lobe-11	line	round:crystal:0.0034 line:crystal:4:0.0024 ball:pearl:0.0058
+lobe	lobe-12	line	halo:pearl:0.0054:12:0.0017:crystal
+lobe	lobe-13	link	square:sapphire:0.010 square:sapphire:0.010 square:sapphire:0.010
+lobe	lobe-14	link	square:sapphire:0.011 square:sapphire:0.011 ball:pearl:0.0058
+lobe	lobe-15	link	round:crystal:0.0030 ball:mist:0.0034 ball:mist:0.0042 ball:pearl:0.0050 ball:pearl:0.0058 ball:pearl:0.0066
+lobe	lobe-16	link	round:crystal:0.0040 tear:crystal:0.034:0.017
+lobe	lobe-17	pave	round:crystal:0.0030 pave:pave:0.0078
+lobe	lobe-18	pave	round:crystal:0.0030 pave:pave:0.0048 pave:pave:0.0062 pave:pave:0.0078
+lobe	lobe-19	pave	pave:pave:0.0060 tear:crystal:0.030:0.016
+lobe	lobe-20	pave	round:crystal:0.0030 pave:pave:0.0085 ball:pearl:0.0045
+lobe	lobe-21	frame	frame:sapphire:0.014:0.011:12:0.0019:crystal
+lobe	lobe-22	frame	round:crystal:0.0034 frame:sapphire:0.016:0.012:14:0.0019:crystal
+lobe	lobe-23	frame	frame:sapphire:0.011:0.009:10:0.0018:crystal pear:sapphire:0.014:0.010
+lobe	lobe-24	frame	frame:crystal:0.014:0.011:12:0.0019:sapphire
+lobe	lobe-25	flower	flower:pearl:0.0045:6:0.0075:crystal
+lobe	lobe-26	flower	flower:sapphire:0.0040:6:0.0070:sapphire
+lobe	lobe-27	flower	flower:pearl:0.0040:5:0.0065:crystal ball:pearl:0.0055
+lobe	lobe-28	flower	flower:crystal:0.0035:8:0.0060:sapphire tear:sapphire:0.026:0.014
+lobe	lobe-29	tassel	round:crystal:0.0034 tassel:mist:5:0.040:0.0017
+lobe	lobe-30	tassel	square:sapphire:0.010 tassel:pearl:5:0.036:0.0017
+lobe	lobe-31	tassel	pave:pave:0.0060 tassel:sapphire:7:0.034:0.0014
+lobe	lobe-32	tassel	bow:black:0.026 tassel:pearl:3:0.030:0.0021
+lobe	lobe-33	loop	ball:pearl:0.0055 loop:crystal:0.046:0.028:0.0024
+lobe	lobe-34	loop	ball:teal:0.0050 loop:black:0.040:0.026:0.0016:teal
+lobe	lobe-35	loop	round:crystal:0.0038 loop:silver:0.050:0.030:0.0011
+lobe	lobe-36	loop	ball:black:0.0050 loop:crystal:0.034:0.023:0.0026 ball:pearl:0.0050
+lobe	lobe-37	orb	disc:amber:0.0090 ball:amber:0.0145
+lobe	lobe-38	orb	disc:amber:0.0070 ball:amber:0.0055 ball:amber:0.0075 ball:amber:0.0100
+lobe	lobe-39	orb	disc:red:0.0080 ball:red:0.0125
+lobe	lobe-40	orb	disc:gold:0.0075 ball:amber:0.0115 ball:gold:0.0040
+lobe	lobe-41	crescent	disc:gold:0.0055 crescent:gold:0.014:5:0.0030:gold
+lobe	lobe-42	crescent	round:ruby:0.0042 crescent:gold:0.013:5:0.0030:ruby
+lobe	lobe-43	crescent	disc:gold:0.0045 crescent:gold:0.008:3:0.0022:pearl crescent:gold:0.011:5:0.0022:pearl
+lobe	lobe-44	crescent	square:teal:0.0085 crescent:gold:0.014:7:0.0023:teal
+lobe	lobe-45	bunch	round:ruby:0.0045 bunch:ruby:3:0.0075
+lobe	lobe-46	bunch	round:ruby:0.0040 bunch:ruby:2:0.0080 pear:ruby:0.016:0.011
+lobe	lobe-47	bunch	round:crystal:0.0040 bunch:crystal:3:0.0070
+lobe	lobe-48	bunch	round:teal:0.0040 bunch:teal:3:0.0065 ball:pearl:0.0050
+lobe	lobe-49	plate	ball:champagne:0.0045 plate:champagne:0.038:0.020
+lobe	lobe-50	plate	ball:pearl:0.0045 plate:pearl:0.034:0.019
+lobe	lobe-51	plate	ball:gold:0.0040 plate:gold:0.022:0.012 plate:gold:0.032:0.017
+lobe	lobe-52	plate	disc:black:0.0060 plate:champagne:0.040:0.022
+lobe	lobe-53	hoop	hoop:gold:0.020:0.0016:12:0.0026:pearl
+lobe	lobe-54	hoop	hoop:gold:0.024:0.0022:0:0
+lobe	lobe-55	hoop	ball:pearl:0.0045 hoop:gold:0.016:0.0014:8:0.0030:crystal
+lobe	lobe-56	hoop	hoop:gold:0.011:0.0014:0:0 hoop:gold:0.018:0.0016:10:0.0025:pearl
+lobe	lobe-57	star	ball:red:0.0042 star:red:0.016:5
+lobe	lobe-58	star	star:red:0.008:5 star:red:0.012:5 star:red:0.016:5
+lobe	lobe-59	star	round:crystal:0.0036 star:gold:0.015:5
+lobe	lobe-60	star	star:red:0.011:5 tassel:red:3:0.026:0.0018
+lobe	lobe-61	lace	disc:gold:0.0042 lace:gold:0.036:0.022:9
+lobe	lobe-62	lace	round:ruby:0.0040 lace:gold:0.030:0.019:8 ball:ruby:0.0045
+lobe	lobe-63	lace	lace:gold:0.022:0.015:7 lace:gold:0.032:0.021:9
+lobe	lobe-64	lace	disc:gold:0.0042 lace:gold:0.034:0.022:9 tear:teal:0.020:0.011
+lobe	lobe-65	clear	pave:pave:0.0055 pear:crystal:0.042:0.024
+lobe	lobe-66	clear	ball:pearl:0.0060 tear:crystal:0.048:0.020
+lobe	lobe-67	clear	ball:pearl:0.0060 plate:crystal:0.040:0.024
+lobe	lobe-68	clear	round:crystal:0.0045 round:crystal:0.0035 tear:crystal:0.050:0.026
+lobe	lobe-69	chandelier	round:crystal:0.0045 crescent:silver:0.017:7:0.0027:crystal
+lobe	lobe-70	chandelier	round:crystal:0.0040 hoop:silver:0.017:0.0012:14:0.0022:crystal tear:crystal:0.018:0.009
+lobe	lobe-71	chandelier	ball:pearl:0.0060 hoop:silver:0.017:0.0013:14:0.0022:crystal
+lobe	lobe-72	chandelier	ball:pearl:0.0055 hoop:silver:0.012:0.0012:0:0 ball:pearl:0.0070
+lobe	lobe-73	fringe	disc:black:0.0055 tassel:black:7:0.050:0.0013
+lobe	lobe-74	fringe	square:crystal:0.0090 tassel:crystal:5:0.040:0.0017
+lobe	lobe-75	fringe	round:crystal:0.0040 line:crystal:6:0.0026 tassel:crystal:3:0.020:0.0016
+lobe	lobe-76	fringe	round:crystal:0.0050 bunch:crystal:3:0.0085
+lobe	lobe-77	pendant	ball:silver:0.0065 ball:crystal:0.0040 tear:crystal:0.032:0.019
+lobe	lobe-78	pendant	ball:pearl:0.0065 round:crystal:0.0032 tear:pearl:0.030:0.017
+lobe	lobe-79	pendant	flower:crystal:0.0040:6:0.0070:crystal tear:crystal:0.028:0.015
+lobe	lobe-80	pendant	disc:black:0.0050 lace:black:0.032:0.026:9
+lobe	lobe-81	phiogy	disc:gold:0.0050 cut:gold:0.034:phiogy
+lobe	lobe-82	phiogy	cut:gold:0.024:phiogy tassel:gold:5:0.030:0.0014
+lobe	lobe-83	phiogy	ball:pearl:0.0050 wire:gold:0.040:phiogy
+lobe	lobe-84	phiogy	cut:black:0.020:phiogy hoop:gold:0.014:0.0013:10:0.0022:pearl
+lobe	lobe-85	phiegg	ball:pearl:0.0045 cut:gold:0.026:egg:30
+lobe	lobe-86	phiegg	cut:gold:0.014:bird crescent:gold:0.013:5:0.0028:pearl
+lobe	lobe-87	phiegg	round:crystal:0.0040 wire:gold:0.022:egg ball:pearl:0.0060
+lobe	lobe-88	phiegg	cut:gold:0.024:egg:30 tear:crystal:0.026:0.014
+lobe	lobe-89	letter	cut:gold:0.017:pill-p cut:gold:0.017:pill-h cut:gold:0.017:pill-i
+lobe	lobe-90	letter	round:crystal:0.0040 wire:gold:0.030:pill-o ball:pearl:0.0055
+lobe	lobe-91	letter	disc:black:0.0050 cut:black:0.036:bold-g
+lobe	lobe-92	letter	cut:gold:0.015:soft-e cut:gold:0.015:soft-g cut:gold:0.015:soft-g
+lobe	lobe-93	bar	disc:silver:0.0045 cut:silver:0.034:bar
+lobe	lobe-94	bar	cut:silver:0.022:bar tassel:crystal:5:0.034:0.0015
+lobe	lobe-95	bar	round:sapphire:0.0040 cut:silver:0.026:hard-o pear:sapphire:0.014:0.010
+lobe	lobe-96	bar	wire:silver:0.018:phiber-o wire:silver:0.026:phiber-o bunch:crystal:2:0.0070
+lobe	lobe-97	naimia	round:crystal:0.0034 line:crystal:4:0.0022 frame:sapphire:0.010:0.008:10:0.0015:crystal
+lobe	lobe-98	runway	disc:gold:0.0060 crescent:gold:0.010:5:0.0026:gold tassel:gold:5:0.022:0.0013
+lobe	lobe-99	runway	disc:amber:0.0110 ball:amber:0.0150
+lobe	lobe-100	runway	ball:amber:0.0048 bunch:amber:2:0.0100 pear:amber:0.018:0.012
+lobe	lobe-101	runway	round:ruby:0.0050 bunch:ruby:3:0.0080 pear:ruby:0.016:0.011
+lobe	lobe-102	variant	round:orchid:0.0048 bunch:orchid:4:0.0078
+lobe	lobe-103	variant	ball:berry:0.0050 pave:berry:0.0130
+lobe	lobe-104	variant	disc:lagoon:0.0095 ball:lagoon:0.0135
+lobe	lobe-105	variant	round:crystal:0.0040 crescent:silver:0.011:5:0.0026:crystal tassel:crystal:3:0.024:0.0015
+#
+# The picture of each: pixels a side, rays a pixel, lens (millimetres).
+side	720
+sample	128
+lens	85
+#
+# On a character: the parts of the character file's own earring that say where an ear is
+# pierced (its pin's top) and which way an earring faces there (its ring's flat way), and the
+# skin the ears are of. Who wears which, data/character/match.tsv says.
+ear	pin	earring_pin
+ear	ring	earring_loop
+ear	skin	skin

@@ -2,11 +2,14 @@
 //! once it is put away, a tool told as a word, and what a press, a key,
 //! the pointer and the wheel do: with a pen, a press on the picture
 //! begins a mark, a line follows the pointer while it is held, and words
-//! being set have the keys.
+//! being set have the keys; with the pose pen a press takes hold of the
+//! joint under it, which follows the pointer while it is held, a press
+//! that does not move it turns its depth on, and the wheel over it sets
+//! it nearer or farther.
 
 use appkit::pui::core::{PEvent, PPoint, PRect, PView};
 
-use super::{Act, Mark, Pen, Viewer};
+use super::{Act, Grip, Mark, Pen, Viewer};
 
 impl PView for Viewer {
     /// Where a press on it does something.
@@ -61,10 +64,14 @@ impl PView for Viewer {
                 }
                 true
             }
-            PEvent::PointerUp(_) => self.drawing.replace(false),
+            // A joint in hand follows it too, and is let go with the press.
+            PEvent::PointerMove(at) if self.grip.get() != Grip::Free => self.drag(at.plus(self.origin.get())),
+            PEvent::PointerUp(at) => self.drawing.replace(false) | self.let_go(at.plus(self.origin.get())),
+            // The wheel over a joint sets it nearer the eye or farther.
+            PEvent::Scroll(at, by) if self.sink(at.plus(self.origin.get()), by.y) => true,
             // The window is drawn again when the pointer comes over
             // another control, or leaves one.
-            PEvent::PointerMove(at) => self.over.replace(under(at)) != under(at),
+            PEvent::PointerMove(at) => (self.over.replace(under(at)) != under(at)) | self.point(at.plus(self.origin.get())),
             // The wheel moves a picture shown larger, as far as it goes.
             PEvent::Scroll(_, by) if self.large.get() => {
                 let (now, most) = (self.shift.get(), self.reach.get());
@@ -74,6 +81,11 @@ impl PView for Viewer {
             PEvent::PointerDown(at) => {
                 let place = at.plus(self.origin.get());
                 self.writing.set(false);
+                // With the pose pen, a press on a joint takes hold of it,
+                // one at the picture's very edge too.
+                if under(at).is_none() && self.grab(place) {
+                    return true;
+                }
                 match (under(at), self.shown.get().contains(place), self.pen.get()) {
                     (Some(act), ..) => self.act(act),
                     // With a pen, a press on the picture begins a mark.
@@ -85,6 +97,8 @@ impl PView for Viewer {
                         self.marks().add(Mark::Word { ink: self.ink.get(), at: self.share(place), text: String::new() });
                         self.writing.set(true);
                     }
+                    // The pose pen on the picture, on no joint: nothing.
+                    (None, true, Some(Pen::Pose)) => {}
                     (None, true, None) => self.zoom(),
                     // A press beside the picture puts the viewer away.
                     (None, false, _) => self.act(Act::Close),

@@ -29,6 +29,18 @@ impl PView for PForm {
         self.source.beat()
     }
 
+    /// A swipe steps its first tabs to the next or the one before, as a
+    /// phone's tabs slide (the user, 6 December 2026: "on mobile we use
+    /// tabs most of the time and slide left and right"). Not past the
+    /// last or before the first: the swipe is then the page's.
+    fn swipe(&mut self, way: i32) -> bool {
+        let Some(tabs) = self.of("tabs").next().map(|tabs| (tabs.list.clone(), tabs.path.clone())) else { return false };
+        let (choice, now) = (self.source.list(&tabs.0), self.source.get(&tabs.1));
+        let at = choice.iter().position(|c| c.value == now).unwrap_or_default() as i32;
+        let next = usize::try_from(at + way).ok().and_then(|index| choice.get(index));
+        next.inspect(|next| self.source.set(&tabs.1, &next.value)).is_some()
+    }
+
     /// A press keeps the value of what it pressed at its block's path;
     /// the wheel scrolls it.
     fn respond(&mut self, event: &PEvent) -> bool {

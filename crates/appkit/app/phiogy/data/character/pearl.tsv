@@ -1,0 +1,38 @@
+# The pearl look of the client's picture vogue-pearl-bib.jpg (4 December 2026): all in black
+# - a long-sleeved top to the neck and a long skirt - under a bib of pearl strings hung from a
+# pearl collar, a belt of pearl rows, a black disc of a hat tilted on her head, big black
+# earrings. Written as singer.tsv is, worn by vogue.py: the bib is a shell hung in strands
+# (fringe.py) and beaded close with round domes (stud.py), so each strand is a string of
+# pearls. Not made: the pearl drops under the bib and the earrings' drops, the wrap over her
+# arms.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	gown	0.004	1.100	1.455	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+wrap	skirt	0.008	0.210	1.120	0.900	0.100
+hang	skirt
+sheath	bib	0.012	1.130	1.445	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+keep	bib
+fringe	bib	1.425	0.014	0.024	0.260	0.290
+stud	bib	0.0155	0.0140	dome	round
+sheath	belt	0.010	1.085	1.112	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+keep	belt
+stud	belt	0.0155	0.0140	dome	round
+# The hat: a flat disc with a low crown, worn tilted back.
+turn	hat	hat	1.0	0.150:0	0.152:0.004	0.140:0.012	0.090:0.018	0.085:0.038	0.070:0.050	0:0.054
+set	hat	DEF-spine.006	crown	0.028	-24
+ring	hoop	hoop	0.022	0.0060
+set	hoop	DEF-spine.006	lobe	30
+shoe	ankle-13	heel
+look	gown	black
+look	skirt	black
+look	bib	black
+look	belt	black
+shine	stud	0.25	0.22
+shine	black	0.1	0.6
+shine	hat	0.3	0.2
+shine	hoop	0.3	0.2
+colour	pearl	black	#121214
+colour	pearl	stud	#f1ece2
+colour	pearl	hat	#0f0f11
+colour	pearl	hoop	#17171a
+colour	pearl	heel	#101013

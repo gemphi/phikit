@@ -1,0 +1,91 @@
+# The stage look of the client's picture vogue-stage-call.jpg (4 December 2026): a black bra
+# top with big white dots and thin straps, a puffed ruffle round each upper arm off the
+# shoulder, a high black brief under a short bright wrap skirt tied at her hip, its hem hung
+# with tassels, fishnet tights, stacked bangles on both wrists, hoops, grey lace-up ankle
+# boots, the microphone. Written as singer.tsv is (its rows are explained there, fringe.py's
+# and wrap.py's in those files) and worn by vogue.py. What the plain view cannot show: the
+# skirt's print (one colour here), the ruffle's gathers, the boots' laces.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	top	0.004	1.195	1.335	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+open	top	1.262	1.335	0.004	0.070
+trim	top	1.330
+sheath	strap	0.004	1.320	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.085	0.007
+keep	strap
+# The dots: white domes, wide apart.
+stud	top	0.030	0.017	dome	front
+# The ruffle: a thick band round the lower half of each upper arm.
+sheath	puff	0.012	-	-	with	DEF-upper_arm.L.001	DEF-upper_arm.R.001
+# sleeve: what she wears on her arms themselves: no reason to swing an arm clear (vogue.py).
+sleeve	puff	bangle	bangle-right
+sheath	brief	0.004	0.868	1.090	any
+sheath	tight	0.0015	0.13	0.93	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+net	tight	0.0022	aslant
+# The skirt: wrapped low on her hips, open where it ties at her right, its hem in tassels.
+wrap	skirt	0.008	0.846	1.060
+hang	skirt
+slit	skirt	-0.070	1.020	0.060
+# The print: three bands of colour aslant over the skirt, each a wrap a little further out,
+# cut to its band (cutout.py). The tassels: the same wrap again, kept below the hem and hung
+# in strands.
+wrap	stripe-a	0.0100	0.846	1.060
+hang	stripe-a
+slit	stripe-a	-0.070	1.020	0.060
+shape	stripe-a	both	-0.300:1.050	0.300:0.990	0.300:0.960	-0.300:1.020
+wrap	stripe-b	0.0120	0.846	1.060
+hang	stripe-b
+slit	stripe-b	-0.070	1.020	0.060
+shape	stripe-b	both	-0.300:0.990	0.300:0.930	0.300:0.900	-0.300:0.960
+wrap	stripe-c	0.0140	0.846	1.060
+hang	stripe-c
+slit	stripe-c	-0.070	1.020	0.060
+shape	stripe-c	both	-0.300:0.930	0.300:0.870	0.300:0.850	-0.300:0.910
+wrap	tassel	0.008	0.790	1.060
+hang	tassel
+slit	tassel	-0.070	1.020	0.060
+fringe	tassel	0.846	0.014	0.026	0.030	0.052
+shape	tassel	both	-0.600:0.700	0.600:0.700	0.600:0.850	-0.600:0.850
+# The bangles: a stack on each wrist, one band a wrist.
+turn	bangle	bangle	0.85	0.0320:0	0.0360:0.006	0.0360:0.068	0.0320:0.074
+set	bangle	DEF-hand.L	grip	0	-0.080	0	-90	0	0
+turn	bangle-right	bangle	0.85	0.0320:0	0.0360:0.006	0.0360:0.068	0.0320:0.074
+set	bangle-right	DEF-hand.R	grip	0	-0.080	0	-90	0	0
+ring	hoop	hoop	0.032	0.0018
+set	hoop	DEF-spine.006	lobe	30
+turn	mike	mike	1	0:0	0.014:0	0.0175:0.150	0.013:0.160
+turn	mike	grille	1	0.013:0.158	0.022:0.164	0.028:0.180	0.029:0.192	0.026:0.206	0.016:0.218	0:0.222
+turn	mike-right	mike	1	0:0	0.014:0	0.0175:0.150	0.013:0.160
+turn	mike-right	grille	1	0.013:0.158	0.022:0.164	0.028:0.180	0.029:0.192	0.026:0.206	0.016:0.218	0:0.222
+set	mike	DEF-hand.L	grip	0.020	0.108	-0.120	0	0	-90
+set	mike-right	DEF-hand.R	grip	-0.020	0.108	-0.120	0	0	90
+shoe	ankle-13	heel
+look	top	top
+look	strap	top
+look	puff	puff
+look	brief	brief
+look	tight	tight
+look	skirt	skirt
+look	stripe-a	purple
+look	stripe-b	green
+look	stripe-c	red
+look	tassel	tassel
+shine	stud	0.0	0.5
+shine	bangle	0.3	0.3
+shine	hoop	1.0	0.2
+shine	heel	0.0	0.8
+colour	tassel	top	#151517
+colour	tassel	stud	#f2f0ea
+colour	tassel	puff	#1c1c20
+colour	tassel	brief	#111113
+colour	tassel	tight	#2b211e
+colour	tassel	skirt	#f2c21b
+colour	tassel	purple	#7a3fb0
+colour	tassel	green	#3fae5a
+colour	tassel	red	#e2452a
+colour	tassel	tassel	#2fa9a2
+colour	tassel	bangle	#2fa9a2
+colour	tassel	hoop	#e0b84e
+colour	tassel	heel	#5b5e63
+colour	tassel	mike	#1b1b1f
+colour	tassel	grille	#8d9096

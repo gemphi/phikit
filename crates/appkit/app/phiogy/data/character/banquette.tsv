@@ -1,0 +1,58 @@
+# The round banquette set (the client's pictures of 5 December 2026, the opening of the Lizzy
+# Show: a round white banquette seating all round a drum planter of arching green leaves, a tall
+# white cone in its middle with pale plumes fountaining out of it, a curtain of narrow stripes
+# behind, a pale carpet; 6 December: softened and rounded like the Phi font, bigger, its front
+# in round panels with dips between, in the flower building's surface, the designer's trees in
+# it - and the shag step beside it left out, "the stairs are not making sense next to it").
+# The set only - built by script/character/banquette.py, kept as its own file for a scene to
+# stand in; the curtain, wall and floor are its room, left out when it stands in a building.
+# Metres; the banquette's middle at the origin, its front toward -y.
+#
+# seat: the seat's section, from her floor up and round (how far out : how high : how round
+# that corner is, metres), turned all round the middle. The client, 6 December 2026: the top
+# softened, running on into the foot as one surface, rounded like the Phi font - its front
+# corners each a quarter round nearly half its height, so the front is the font's pill end.
+seat	1.15:0.00	1.75:0.00:0.21	1.75:0.45:0.21	1.15:0.45
+# panel: its front worked in round panels, side by side all round, the dips between them (the
+# client, 6 December 2026: "it must be having those dips, and big") - how many; how deep a dip;
+# from what reach out (the panels swell from there to the front); each panel's face a round
+# swell, as the Phi font's pill ends are drawn, never a sharp crease.
+panel	32	0.07	1.40
+# planter: the drum at the middle that is the banquette's back, its section from the seat up,
+# its lip rounded as the seat is; seam: so many dark upright seams round it, each this share of
+# the way between two.
+planter	0.00:0.45	1.15:0.45:0.05	1.23:0.74:0.30	1.19:1.03:0.10	1.09:1.03:0.03	1.09:1.00	0.00:1.00
+seam	16	0.09
+# surface: a designer's own surface the couch wears in place of a plain colour - the file, from
+# the work folder; its material; the parts that wear it. The client, 6 December 2026: the couch
+# top and foot take the flower building's surface (Bold City 11, the lady's corner shop).
+surface	acro-lady/city/bc-11/flower-building.blend	Volcanic-rock.003	seat	planter
+# grow: the designer's trees and plants, from Bold City 11's own pieces - which collection
+# (the couch, or the room round it); the piece's file, from the work folder; its collection
+# there; how many, set evenly round a ring of this radius about the middle x y; standing this
+# high (the planter's soil is 1.02); how tall each stands; turned (degrees). A tree in the
+# planter's middle, tulips round it, a potted tree by the wall.
+grow	BANQUETTE	acro-lady/city/bc-11/tree-02.blend	Tree_02	1	0.00	0.00	0.00	1.02	2.35	20
+grow	BANQUETTE	acro-lady/city/bc-11/plant-11.blend	Plant_11	9	0.80	0.00	0.00	1.02	0.85	0
+grow	BANQUETTE-ROOM	acro-lady/city/bc-11/plant-24.blend	PLANT-24	1	0.00	3.30	1.30	0.00	2.90	-30
+# backdrop: a curtain behind - its radius round the middle; from and to which way (degrees,
+# 0 toward her front); how high; the width of a pale stripe and of a dark one.
+backdrop	4.20	170	300	4.60	0.120	0.050
+# wall: a plain wall going on from the curtain - its radius; from and to which way; how high.
+wall	4.20	60	170	4.60
+# floor: a disc this wide (radius).
+floor	9.00
+# eye: where the picture is taken from; look: what it looks at; lens (mm).
+eye	0.00	-7.80	1.60
+look	0.00	0.00	1.10
+lens	28
+#
+# colour: a part of the set; its colour.
+colour	seat	#f2eee8
+colour	planter	#f4f1ec
+colour	seam	#4a4442
+colour	soil	#5a4a3a
+colour	stripe	#e9ddd0
+colour	stripe-dark	#9a7f78
+colour	floor	#d6c4b8
+colour	wall	#d9c2b6

@@ -1,0 +1,86 @@
+# The stage's couches (script/character/couch.py), after the client's words of 3 December
+# 2026: "make another couch that's about sitting cushions and raise the base of the couches
+# and make them have those dips". Phiogy's own salon couches (asset/once/salon-*.usda, made by
+# script/salon.py) are fine-tuned as they are brought in - nothing of theirs is rewritten - and
+# one couch more is built here, after the designer's own red sofa
+# (Downloads/OLD-IMAGES/LS-POSE-02-COUCH-PERSPECTIVE-02.png): a pleated skirt to the floor, a
+# deep seat, rolled arms, and loose cushions set on their corners along its back.
+#
+# Lengths in metres; a couch faces -y, its back at +y, its foot on the floor at z 0.
+#
+# asset: the folder the salon's couches are in, from the app's own folder.
+asset	asset/once
+#
+# raise: a salon couch's base stood higher - the part that is its legs; how high they stand as
+# made; how much higher they are made (everything they carry rises with them).
+raise	leg	0.30	0.12
+#
+# dip: a part's velvet buttoned in dips - the part; the part its buttons are; how far the
+# velvet swells out between them; how wide a dip is (from a button out to the full swell); how
+# far in from the velvet's edge the swell begins; the size its face is divided to.
+dip	velvet	button	0.034	0.085	0.045	0.014
+#
+# crown: a seat cushion swelled to sit on - the part; how far its middle rises; its middle's
+# dip, how deep and how wide; the size its top is divided to.
+crown	seat	0.05	0.02	0.075	0.02
+#
+# look: a colour the built couch wears.
+# salon: a salon couch's own looks lifted for the stage, after the client's stage pictures
+# (bright crimson velvet, bright gilt) - `velvet` or `gilt`; its colour; how like metal; how
+# rough.
+salon	velvet	#9a1228	0.0	0.5
+salon	gilt	#e2b85a	1.0	0.3
+look	red	#9a1228
+look	wine	#5a0a1c
+look	rose	#d0608f
+look	gold	#d8b35c
+#
+# The couch built here, part by part. A part's place is its middle (x y z); it is turned about
+# its own upright first (`spin`), then leant back about x (`lean`), then turned about the
+# couch's upright (`turn`), all in degrees.
+#
+# skirt: the pleated base - couch; look; how wide, deep, tall; how far apart its pleats; how
+# deep a pleat folds.
+skirt	cushion-couch	red	2.30	0.96	0.40	0.115	0.032
+#
+# pillow: a cushion - couch; its name; its look; its trim's look (`-`: none); how wide, deep,
+# thick; its dips across and deep, and how deep each is; its place; spin, lean, turn.
+pillow	cushion-couch	seat	red	-	1.60	0.90	0.24	4	2	0.03	0	-0.03	0.50	0	0	0
+pillow	cushion-couch	back	red	-	1.60	0.50	0.22	5	1	0.03	0	0.37	0.84	0	78	0
+pillow	cushion-couch	loose-1	rose	gold	0.44	0.44	0.15	1	1	0.02	-0.57	0.13	0.90	45	66	0
+pillow	cushion-couch	loose-2	red	gold	0.44	0.44	0.15	1	1	0.02	-0.19	0.10	0.90	45	64	0
+pillow	cushion-couch	loose-3	rose	gold	0.44	0.44	0.15	1	1	0.02	0.19	0.13	0.90	45	66	0
+pillow	cushion-couch	loose-4	red	gold	0.44	0.44	0.15	1	1	0.02	0.57	0.10	0.90	45	64	0
+#
+# roll: a rolled arm or bolster, lying along the couch's depth before it is turned - couch;
+# its name; its look; its ends' look; how long; how thick (its radius); its place; turn.
+roll	cushion-couch	arm-left	red	gold	0.98	0.19	0.96	0	0.59	0
+roll	cushion-couch	arm-right	red	gold	0.98	0.19	-0.96	0	0.59	0
+#
+# suite: the sixteen couches (the client, 4 December 2026: "create 16 couches and high end
+# Dior Chanel and all quality effects") - a couch's name; the salon couch whose form it
+# has; its velvet's colour; its frame's. Four forms (sofa, armchair, chaise, meridienne),
+# each in four dresses: ruby and gilt (the stage pictures'), black and gold, ivory and gold,
+# blush and rose gold. A stage table seats one by its name (venue.tsv's `seat` rows).
+suite	ruby-sofa	salon-sofa-red	#9a1228	#e2b85a
+suite	ruby-chair	salon-chair-red	#9a1228	#e2b85a
+suite	ruby-chaise	salon-chaise-red	#9a1228	#e2b85a
+suite	ruby-meridienne	salon-meridienne-rose	#9a1228	#e2b85a
+suite	noir-sofa	salon-sofa-red	#17171c	#e0bd68
+suite	noir-chair	salon-chair-red	#17171c	#e0bd68
+suite	noir-chaise	salon-chaise-red	#17171c	#e0bd68
+suite	noir-meridienne	salon-meridienne-rose	#17171c	#e0bd68
+suite	ivory-sofa	salon-sofa-red	#efe5d2	#d9b45c
+suite	ivory-chair	salon-chair-red	#efe5d2	#d9b45c
+suite	ivory-chaise	salon-chaise-red	#efe5d2	#d9b45c
+suite	ivory-meridienne	salon-meridienne-rose	#efe5d2	#d9b45c
+suite	blush-sofa	salon-sofa-red	#e7a3b9	#e2a58c
+suite	blush-chair	salon-chair-red	#e7a3b9	#e2a58c
+suite	blush-chaise	salon-chaise-red	#e7a3b9	#e2a58c
+suite	blush-meridienne	salon-meridienne-rose	#e7a3b9	#e2a58c
+# sheet: how the suite is set out for its picture (suite.py) - how many a row; how far apart
+# across; how far each row behind stands back, and up (on steps); the steps' colour.
+sheet	4	2.9	2.2	1.25	#b9aa98
+# eye: the suite's picture - the way from its middle to the camera (x y z); its middle (x y
+# z); how wide it shows there (metres); its lens; its pixels across and down.
+eye	0.10	-1	0.22	4.35	3.3	2.45	12.6	60	1600	1200

@@ -1,0 +1,82 @@
+# The LS fashion house's fifth shoe line (ls-fashion.tsv has what the house's lines share).
+# The client, 8 December 2026, with the shoe sheet of sixteen (sheet16): its ribbon-tied ballet
+# flats on a brown stacked sole (pink, ivory, black, orange) and its pointed yellow flat - "only
+# made by cutting". Each is the designer's heel 14, boot 14's ankle bootie (item/heel/heel-14.blend,
+# only read), cut: the rings of its upper over the opening are left off (ls_shoe_shape.py cut),
+# the rest of its points moved. Its sole unit is the stacked one the sheet's flats stand on. The
+# ribbons are not made: they would be new pieces.
+#
+# line: its key; its name; what it is. build: how its shoes are shaped (boot: ls_shoe_shape.py).
+# boot: what the line's shoe is called.
+line	ballerine	Ballerine	the fifth shoe line: flats cut from heel 14, after the shoe sheet's
+build	boot
+boot	heel 14, cut
+# source: the item the shoe is cut from (item.py finds its file); its three pieces by the designer's names.
+source	heel-14
+piece	upper	Heel 14 Body
+piece	sole	Heel.003
+piece	detail	Side detail 01.003
+# out: the work folder's folder the line's pictures, workbooks and index go into, a folder a shoe.
+out	ls-fashion/ballerine
+#
+# shoe: its key; its file (an item, under its kind's folder); the kind; its house name; what it
+#   is; who wears it; the references it is made after (`|` between).
+shoe	rose	ls-rose-b14	flat	Ballerine Rose	rose ballet flat on a brown stacked sole	ladies	sheet16
+shoe	ivoire	ls-ivoire-b14	flat	Ballerine Ivoire	ivory ballet flat on a brown stacked sole	ladies	sheet16
+shoe	nuit	ls-nuit-b14	flat	Ballerine Nuit	black ballet flat on a brown stacked sole	ladies	sheet16
+shoe	soleil	ls-soleil-b14	flat	Ballerine Soleil	orange ballet flat on a brown stacked sole	ladies	sheet16
+shoe	pointu	ls-pointu-b14	flat	Ballerine Pointu	pointed saffron flat on a black sole	ladies	sheet16
+shoe	bicolore	ls-bicolore-b14	flat	Ballerine Bicolore	ivory flat with a black cap toe	ladies	sheet16
+shoe	cerise	ls-cerise-b14	heel	Ballerine Cerise	berry pump on a slim kitten heel, pointed	ladies	sheet16
+shoe	mocassin	ls-mocassin-b14	flat	Ballerine Mocassin	cognac loafer, cut higher over the instep, low stacked heel	ladies|armies	sheet16
+#
+# cut: a shoe; the ring of heel 14's upper its opening is (the rings over it are left off). Heel
+#   14's upper is 12 rings: ring 7 runs from 0.095 m at the back to a throat at y -0.118 at the
+#   front - a ballet flat's opening; ring 6, from 0.109 m to y -0.092, a loafer's, higher over
+#   the instep. The ring rows under them count the cut upper's rings, its opening ring 0.
+cut	rose	7
+cut	ivoire	7
+cut	nuit	7
+cut	soleil	7
+cut	pointu	7
+cut	bicolore	7
+cut	cerise	7
+cut	mocassin	6
+# toe: a shoe; how far its toe is drawn out (metres); how much narrower it ends (a share).
+toe	pointu	0.024	0.55
+toe	cerise	0.016	0.45
+# cap: a shoe; how far back from the toe its cap reaches (a share of the shoe's length); colour.
+cap	bicolore	0.28	black
+# heel: a shoe; its height (metres, at the back where heel meets upper; the designer's is
+#   0.045); its form (block, stacked: in stripes of two colours, slim: a post); its foot's width
+#   and depth (a share of its top's); how far back its foot stands (metres); its colour; its
+#   stripes' colour (`-` none).
+heel	rose	0.020	stacked	1.00	1.00	0	cognac	charcoal
+heel	ivoire	0.020	stacked	1.00	1.00	0	cognac	charcoal
+heel	nuit	0.020	stacked	1.00	1.00	0	cognac	charcoal
+heel	soleil	0.020	stacked	1.00	1.00	0	cognac	charcoal
+heel	pointu	0.020	block	1.00	1.00	0	black	-
+heel	bicolore	0.020	block	1.00	1.00	0	black	-
+heel	cerise	0.045	slim	0.30	0.32	0.006	black	-
+heel	mocassin	0.030	stacked	1.00	1.00	0	cognac	charcoal
+# body: a shoe; the colour of its upper and the colour of its sole.
+body	rose	rose	cognac
+body	ivoire	ivory	cognac
+body	nuit	black	cognac
+body	soleil	orange	cognac
+body	pointu	saffron	black
+body	bicolore	ivory	black
+body	cerise	berry	black
+body	mocassin	cognac	charcoal
+# colourway: a shoe; a second colouring for the other wearers (upper, sole, bands, heel).
+colourway	mocassin	armies	black	black	black	black
+#
+# ring: the cut upper by its rings (counted from its opening) - it has no shaft: its opening is
+# ring 0 and the foot is the rings under it.
+ring	shaft	0
+ring	top	0
+ring	trim	0
+# shape tilt: the share of the top's tilt the opening takes.
+shape	tilt	1.00
+# pitch instep: heel 14's own instep, as the line Talon has it (read after the house's).
+pitch	instep	0.10	0.25

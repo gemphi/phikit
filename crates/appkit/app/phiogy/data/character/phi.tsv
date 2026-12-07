@@ -1,0 +1,20 @@
+# The house's own shapes a jewel can be cut from (script/character/phi_outline.py): a font or a
+# mark; its name here; its file, from the workspace's top folder.
+source	font	pill	phikit/crates/appkit/asset/font/PhiPillOpen-Light.otf
+source	font	bold	puikit/src/tokens/fonts/phi/Phi-Pill/PhiPill-Bold.woff2
+source	font	phifing	puikit/src/tokens/fonts/phi/Phifing/Phifing-SemiBold.woff2
+source	font	soft	puikit/src/tokens/fonts/phi/Phi-Soft/PhiSoft-SemiBold.woff2
+source	font	hard	puikit/src/tokens/fonts/phi/Phi-Hard/PhiHard-SemiBold.woff2
+source	font	phiber	puikit/src/tokens/fonts/phi/Phiber/Phiber-SemiBold.woff2
+source	mark	phiogy	phikit/crates/appkit/app/phiogy/asset/icon/phiogy.svg
+source	mark	egg	puikit/app/phiegg/public/logo/phiegg-oval-bird-revised.svg
+source	mark	bird	puikit/app/phiegg/public/logo/phiegg-bird-revised-alone.svg
+source	mark	bar	puikit/app/phiegg/public/logo/phiegg-icon-flat.svg
+#
+# letter: a font; the letters of it that are read off.
+letter	pill	phiegoy
+letter	bold	phiegoy
+letter	phifing	phiegoy
+letter	soft	phiegoy
+letter	hard	phiegoy
+letter	phiber	phiegoy

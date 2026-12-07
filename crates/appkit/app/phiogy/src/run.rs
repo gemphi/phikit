@@ -73,6 +73,7 @@ mod make;
 mod own;
 mod press;
 mod read;
+mod walk;
 
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
@@ -302,6 +303,8 @@ pub fn run(word: &[String]) {
     stage.lay(size, PMode::of_width(size.width));
     given(word, "--type").iter().flat_map(|text| text.chars()).for_each(|key| _ = stage.send(&appkit::pui::core::PEvent::KeyDown(key)));
     let pressed = press::press(&mut stage, word);
+    // Then through the trail, a step a word (`run/walk.rs`).
+    walk::walk(&mut stage, app.desk(), word);
     // The wheel turned over the modal that is open, or where `--press`
     // pressed last, or over the middle of the window: what is far down a
     // drawer or a column is brought into sight.

@@ -53,6 +53,14 @@ pub struct PPanel {
     /// The two buttons at the right of its head.
     pub expand: PRect,
     pub close: PRect,
+    /// A page's way back, at the start of its head; nowhere on a modal.
+    pub back: PRect,
+    /// A sheet's grab line, in the middle of its head: a press on it, or
+    /// a pull up from the head, makes the sheet as large as the window.
+    pub grab: PRect,
+    /// Whether it is a page of the trail: a press on its title shows the
+    /// crumbs, and one beside it goes back to the space.
+    pub page: bool,
     /// Whether it is as large as the window.
     pub wide: bool,
     /// Whether it has no head: its body is all of it.
@@ -66,7 +74,7 @@ impl PPanel {
     /// The same panel `by` lower: one laid in the room a caption leaves.
     pub fn lower(self, by: f32) -> PPanel {
         let down = |rect: PRect| rect.moved(PPoint::new(0.0, by));
-        PPanel { whole: down(self.whole), rect: down(self.rect), body: down(self.body), expand: down(self.expand), close: down(self.close), ..self }
+        PPanel { whole: down(self.whole), rect: down(self.rect), body: down(self.body), expand: down(self.expand), close: down(self.close), back: down(self.back), grab: down(self.grab), ..self }
     }
 
     /// The same panel docked beside the page, when `docked` and it is
@@ -79,7 +87,7 @@ impl PPanel {
     /// and its two buttons are nowhere.
     pub fn bared(self, bare: bool) -> PPanel {
         match bare {
-            true => PPanel { body: self.rect, expand: PRect::default(), close: PRect::default(), bare, ..self },
+            true => PPanel { body: self.rect, expand: PRect::default(), close: PRect::default(), back: PRect::default(), grab: PRect::default(), bare, ..self },
             false => self,
         }
     }
@@ -104,7 +112,7 @@ impl PPanel {
         let side = side.min(room).min(high);
         let rect = match (wide, shape) {
             (true, _) | (false, PShape::Whole) => whole,
-            (false, PShape::Square) => PRect::new((size.width - side) / 2.0, (size.height - side) / 2.0, side, side),
+            (false, PShape::Square | PShape::Page) => PRect::new((size.width - side) / 2.0, (size.height - side) / 2.0, side, side),
             (false, PShape::Drawer) => PRect::new(size.width - margin - across(DRAWER), margin, across(DRAWER), high),
             (false, PShape::Sheet) => {
                 let tall = (size.height * theme.size(SHEET).unwrap_or(0.5)).min(high);
@@ -119,18 +127,53 @@ impl PPanel {
         let tools = tools.unwrap_or_default();
         let button = |nth: f32| PRect::new(tools.origin.x + nth * head, tools.origin.y, head, head);
         let body = PRect::new(rect.origin.x, rect.origin.y + head, rect.size.width, rect.size.height - head);
-        PPanel { whole, rect, body, expand: button(0.0), close: button(1.0), wide, bare: false, docked: false }
+        // A sheet's grab line stands in the middle of its head.
+        let [_, grab, _] = crate::pui::layout::places(bar, crate::pui::layout::PRun::Across, [None, Some(PSize { width: head * 2.0, height: head }), None], 0.0);
+        let grab = grab.filter(|_| shape == PShape::Sheet).unwrap_or_default();
+        let panel = PPanel { whole, rect, body, expand: button(0.0), close: button(1.0), back: PRect::default(), grab, wide, bare: false, docked: false, page: false };
+        match shape {
+            PShape::Page => panel.paged(hand),
+            _ => panel,
+        }
+    }
+
+    /// The same panel as a page of the trail: the way back at the start
+    /// of its head. In a hand a page is as large as it goes already, so
+    /// it has no Expand and no close: the way back is the way out.
+    pub fn paged(self, hand: bool) -> PPanel {
+        let head = self.close.size.height;
+        let back = PRect::new(self.rect.origin.x, self.rect.origin.y, head, head);
+        match hand {
+            true => PPanel { back, expand: PRect::default(), close: PRect::default(), page: true, ..self },
+            false => PPanel { back, page: true, ..self },
+        }
+    }
+
+    /// Its head: the row its title and buttons stand in; nothing for a
+    /// bare panel.
+    pub fn head(&self) -> PRect {
+        let high = match self.bare {
+            true => 0.0,
+            false => self.body.origin.y - self.rect.origin.y,
+        };
+        PRect::new(self.rect.origin.x, self.rect.origin.y, self.rect.size.width, high)
     }
 
     /// What a press at `at` does. `None` for a press on the panel that is
     /// on neither button: it is the content's; and for one beside a
     /// docked panel, which is the page's.
     pub fn deed(&self, at: PPoint) -> Option<PDeed> {
-        match (self.close.contains(at), self.expand.contains(at), self.rect.contains(at)) {
-            (true, _, _) => Some(PDeed::Close),
-            (false, true, _) => Some(PDeed::Expand),
-            (false, false, true) => None,
-            (false, false, false) => (!self.docked).then_some(PDeed::Close),
+        // A page's way out is to the space; on its head, the title shows the crumbs.
+        let (out, title) = match self.page {
+            true => (PDeed::Jump(0), Some(PDeed::Crumbs).filter(|_| self.head().contains(at))),
+            false => (PDeed::Close, None),
+        };
+        match (self.close.contains(at), self.expand.contains(at) || self.grab.contains(at), self.back.contains(at), self.rect.contains(at)) {
+            (true, ..) => Some(out),
+            (false, true, ..) => Some(PDeed::Expand),
+            (false, false, true, _) => Some(PDeed::Back),
+            (false, false, false, true) => title,
+            (false, false, false, false) => (!self.docked).then_some(out),
         }
     }
 
@@ -150,8 +193,13 @@ impl PPanel {
             true => PPoint::new((self.whole.origin.x + self.whole.size.width - self.rect.origin.x) * left, 0.0),
             false => PPoint::new(0.0, (self.whole.origin.y + self.whole.size.height - self.rect.origin.y) * left),
         };
+        (self.moved(by), by)
+    }
+
+    /// The same panel moved by that much: a page as it slides.
+    pub fn moved(self, by: PPoint) -> PPanel {
         let moved = |rect: PRect| rect.moved(by);
-        (PPanel { rect: moved(self.rect), body: moved(self.body), expand: moved(self.expand), close: moved(self.close), ..self }, by)
+        PPanel { rect: moved(self.rect), body: moved(self.body), expand: moved(self.expand), close: moved(self.close), back: moved(self.back), grab: moved(self.grab), ..self }
     }
 
     /// Draw the veil, the panel, and its title and its buttons where it
@@ -188,9 +236,29 @@ impl PPanel {
             return;
         }
         // Its head stands on a ground of its own, against the panel's.
-        label(paint, PRect::new(self.rect.origin.x, self.rect.origin.y, self.rect.size.width, head), round, PLight::Soft, true, "");
-        paint.text(self.rect.origin.plus(PPoint::new(gap, (head - line) / 2.0)), title, ink);
-        paint.icon("maximize", self.expand.inset((head - icon) / 2.0), ink);
-        paint.icon("x", self.close.inset((head - icon) / 2.0), ink);
+        let bar = PRect::new(self.rect.origin.x, self.rect.origin.y, self.rect.size.width, head);
+        label(paint, bar, round, PLight::Soft, true, "");
+        // A page's title stands in the middle of its head, the way back
+        // at its start: three places. A modal's stands at the start.
+        let title = crate::pui::block::PText::fit(title, (self.rect.size.width - head * 4.0).max(0.0), &*paint);
+        let wide = paint.measure(&title);
+        let middle = crate::pui::layout::places(bar, crate::pui::layout::PRun::Across, [None, Some(PSize { width: wide, height: line }), None], gap)[1];
+        let at = match (self.page, middle) {
+            (true, Some(middle)) => middle.origin,
+            _ => self.rect.origin.plus(PPoint::new(gap, (head - line) / 2.0)),
+        };
+        paint.text(at, &title, ink);
+        // Every button on a ground of its own.
+        let shown = |rect: &PRect| rect.size.width > 0.0;
+        for (name, rect) in [("arrow-left", self.back), ("maximize", self.expand), ("x", self.close)].into_iter().filter(|(_, rect)| shown(rect)) {
+            label(paint, rect.inset(gap / 4.0), (head - gap / 2.0) / 2.0, PLight::Rest, false, "");
+            paint.icon(name, rect.inset((head - icon) / 2.0), ink);
+        }
+        // The grab line: a short pill, lit, in the middle of a sheet's head.
+        if shown(&self.grab) {
+            let thick = (gap / 3.0).max(3.0);
+            let pill = PRect::new(self.grab.center().x - head / 2.0, self.grab.origin.y + gap / 2.0, head, thick);
+            label(paint, pill, thick / 2.0, PLight::Strong, false, "");
+        }
     }
 }

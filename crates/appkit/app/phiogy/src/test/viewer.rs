@@ -17,11 +17,11 @@ use crate::hosted::Hosted;
 
 /// How large a picture is, for a sheet that is told; and the second
 /// picture posted in the small site's lobby.
-const NATURAL: PSize = PSize { width: 640.0, height: 360.0 };
-const KEY: &str = "phiegg:worlds/w_carousel.png";
+pub(super) const NATURAL: PSize = PSize { width: 640.0, height: 360.0 };
+pub(super) const KEY: &str = "phiegg:worlds/w_carousel.png";
 
 /// The viewer open on a picture of the lobby, in a window of that size.
-fn opened(size: PSize, number: usize) -> (Phiogy, PStage, std::rc::Rc<PLook>) {
+pub(super) fn opened(size: PSize, number: usize) -> (Phiogy, PStage, std::rc::Rc<PLook>) {
     let (app, mut stage, look) = staged(size);
     assert!(app.desk().show("lobby"));
     *app.desk().now.album.borrow_mut() = app.desk().shot();
@@ -32,7 +32,7 @@ fn opened(size: PSize, number: usize) -> (Phiogy, PStage, std::rc::Rc<PLook>) {
 }
 
 /// Everything drawn, on a sheet that knows how large the pictures are.
-fn sized(stage: &PStage, look: &PLook) -> Vec<PMark> {
+pub(super) fn sized(stage: &PStage, look: &PLook) -> Vec<PMark> {
     let known = |_: &str| Some(NATURAL);
     let mut sheet = PSheet::new(look).sized(&known);
     stage.draw(&mut sheet);
@@ -50,7 +50,7 @@ fn icon(mark: &[PMark], wanted: &str) -> Option<PRect> {
 
 /// The picture looked at: where it is drawn and how it lies. It is
 /// drawn after the room's own, and is no picture of the strip.
-fn looked(stage: &PStage, look: &PLook) -> (PRect, PFit) {
+pub(super) fn looked(stage: &PStage, look: &PLook) -> (PRect, PFit) {
     let thumb = look.size("view.thumb").unwrap_or_default();
     let one = |mark: PMark| match mark {
         PMark::Picture { name, rect, fit, .. } if name == KEY && rect.size.width > thumb => Some((rect, fit)),
@@ -60,7 +60,7 @@ fn looked(stage: &PStage, look: &PLook) -> (PRect, PFit) {
 }
 
 /// A press on the viewer's control with that icon.
-fn tool(stage: &mut PStage, look: &PLook, name: &str) -> bool {
+pub(super) fn tool(stage: &mut PStage, look: &PLook, name: &str) -> bool {
     let at = icon(&sized(stage, look), name).unwrap_or_else(|| panic!("the control {name}")).center();
     stage.send(&PEvent::PointerDown(at))
 }

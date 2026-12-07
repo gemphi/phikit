@@ -1,0 +1,259 @@
+# The client's pictures measured (script/character/mark.py): the joints of each figure marked
+# on a grid laid over it, to hold our own figure against - the client (3 December 2026):
+# "most poses aren't perfect overall ... see or measure in grids to be perfect with the
+# references". mark.py strikes the move, sets our joints over the marks by size and place
+# alone, and says how far each is out and how each limb must turn.
+#
+# folder: where the pictures are.
+folder	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference
+#
+# picture: a pose; its picture; the part of it the figure is in (left top right bottom, as
+# shares of the picture) - the marks are hundredths of that part, across and down.
+# of: a pose; the table its move is in; the move; `shod` (in her heels) or `bare`; the
+# colourway she is pictured in beside the picture; `ground` where her feet stand on the
+# ground (they are then moved across the picture only), `air` where she is off it.
+# view: a pose; where the picture is taken from, in her own space (+x her left, -y before
+# her, +z up) - a first reading; mark.py turns it about her to where the marks fit best.
+# mark: a pose; a joint; across; down. A wrist is where the hand begins (the first reading of
+# 3 December had the hands' middles for wrists; the client: "the hand is basically in different
+# squares"); `knuckle`: the middle finger's root; `mikefoot` and `miketip`: the two ends of the
+# microphone in that hand; `head`: the middle of her skull; `nose`: the tip of her nose, which
+# tells the way her face looks - read off close-ups of the picture under a grid of single hundredths.
+picture	stand	stage-4-stand-lotus-city.jpg	0.38	0.17	0.66	0.99
+of	stand	act	stand	shod	pink	ground
+view	stand	-0.5	-0.87	0.10
+mark	stand	head	54.5	10.8
+mark	stand	nose	60.0	12.6
+mark	stand	neck	50	18
+mark	stand	shoulder.R	38	19
+mark	stand	elbow.R	27	32
+mark	stand	wrist.R	21.0	44.2
+mark	stand	knuckle.R	15.5	45.6
+mark	stand	shoulder.L	64	20
+mark	stand	elbow.L	74	31
+mark	stand	wrist.L	72.3	20.8
+mark	stand	knuckle.L	71.5	15.3
+mark	stand	mikefoot.L	79.7	19.5
+mark	stand	miketip.L	64.0	15.8
+mark	stand	hip.R	37	46
+mark	stand	hip.L	53	46
+mark	stand	knee.R	38	63
+mark	stand	ankle.R	27	81
+mark	stand	knee.L	72	62
+mark	stand	ankle.L	63	79
+picture	backbend	stage-5-backbend-lotus-dome.jpg	0.38	0.30	0.72	0.98
+of	backbend	act	backbend	shod	pink	ground
+view	backbend	1	-0.15	0.08
+mark	backbend	head	58.5	22.5
+mark	backbend	nose	56.6	18.4
+mark	backbend	neck	51	27
+mark	backbend	shoulder.L	52	31
+mark	backbend	elbow.L	55	46
+mark	backbend	wrist.L	57.2	55.9
+mark	backbend	knuckle.L	61.5	57.5
+mark	backbend	shoulder.R	46	27
+mark	backbend	elbow.R	34	19
+mark	backbend	wrist.R	47.3	13.9
+mark	backbend	knuckle.R	50.6	11.3
+mark	backbend	mikefoot.R	45.2	7.5
+mark	backbend	miketip.R	52.8	18.2
+mark	backbend	hip.L	30	45
+mark	backbend	hip.R	28	44
+mark	backbend	knee.L	36	67
+mark	backbend	ankle.L	52	76
+mark	backbend	knee.R	9	59
+mark	backbend	ankle.R	18	76
+picture	leap	stage-1-leap-tower-city.jpg	0.50	0.10	0.78	0.72
+of	leap	act	leap	shod	pink	air
+view	leap	0.2	-1	-0.02
+mark	leap	head	52	24
+mark	leap	neck	56	30
+mark	leap	shoulder.R	45	33
+mark	leap	elbow.R	30	43
+mark	leap	wrist.R	17	48
+mark	leap	shoulder.L	66	30
+mark	leap	elbow.L	79	27
+mark	leap	wrist.L	68	22
+mark	leap	hip.R	50	60
+mark	leap	hip.L	63	56
+mark	leap	knee.R	46	72
+mark	leap	ankle.R	31	66
+mark	leap	knee.L	88	68
+mark	leap	ankle.L	71	79
+picture	knock	singer-black-drawing.jpg	0.20	0.02	0.72	0.96
+of	knock	drawn	knock	shod	black	ground
+view	knock	-0.55	-0.83	0.05
+mark	knock	head	57	12
+mark	knock	neck	60	19
+mark	knock	shoulder.R	38	20
+mark	knock	elbow.R	40	38
+mark	knock	wrist.R	46	49
+mark	knock	shoulder.L	75	24
+mark	knock	elbow.L	82	36
+mark	knock	wrist.L	72	20
+mark	knock	hip.R	50	49
+mark	knock	hip.L	72	48
+mark	knock	knee.R	61	71
+mark	knock	ankle.R	33	84
+mark	knock	knee.L	92	67
+mark	knock	ankle.L	62	88
+picture	tie	ballet-dolls.jpg	0.56	0.06	0.84	0.88
+of	tie	tie	tie-other	bare	pink	ground
+view	tie	-0.75	-0.65	0.35
+mark	tie	head	47	17
+mark	tie	neck	40	27
+mark	tie	shoulder.R	18	30
+mark	tie	elbow.R	10	44
+mark	tie	wrist.R	30	46
+mark	tie	shoulder.L	57	32
+mark	tie	elbow.L	78	45
+mark	tie	wrist.L	74	68
+mark	tie	hip.R	27	55
+mark	tie	hip.L	48	53
+mark	tie	knee.R	42	42
+mark	tie	ankle.R	66	82
+mark	tie	knee.L	37	58
+mark	tie	ankle.L	33	86
+#
+# part: a body part whose angle is read in the picture and in ours (the client, 3 December
+# 2026: "ensure these poses are replicated by figuring out the angles of each body part") -
+# its name; the joint it runs from; the joint it runs to (a joint named without its side is
+# the middle of the two). Its angle is how far it is turned from hanging straight down in the
+# picture, toward the picture's right (degrees: 90 points right, 180 or -180 straight up);
+# its length there, against its true length, says how far it leans toward or away from us.
+part	head	neck	head
+part	face	head	nose
+part	trunk	hip	neck
+part	shoulders	shoulder.R	shoulder.L
+part	hips	hip.R	hip.L
+part	upper arm L	shoulder.L	elbow.L
+part	forearm L	elbow.L	wrist.L
+part	upper arm R	shoulder.R	elbow.R
+part	forearm R	elbow.R	wrist.R
+part	thigh L	hip.L	knee.L
+part	shin L	knee.L	ankle.L
+part	thigh R	hip.R	knee.R
+part	shin R	knee.R	ankle.R
+part	hand L	wrist.L	knuckle.L
+part	hand R	wrist.R	knuckle.R
+part	mike L	mikefoot.L	miketip.L
+part	mike R	mikefoot.R	miketip.R
+#
+# by: how a pose is mended (mark.py) - by `angle`: each leg's parts turned to the picture's
+# angles and her trunk turned about its own length; without a row, by place: hips, feet and
+# knees moved by what they are out of their marks. The client, 3 December 2026: "ensure these
+# poses are replicated by figuring out the angles each body part".
+by	stand	angle
+by	backbend	angle
+by	bend	angle
+# roll: the parts whose lines across her tell how far her trunk is turned about its length.
+roll	shoulders	hips
+#
+# The fashion pictures of 4 December 2026 (the client: "next poses and dresses to add in"),
+# their moves in vogue.tsv. Marked under a grid of hundredths with lines every five
+# (scratchpad vogue/grid.py): the stage call (taken from under the stage), the pin-up bend
+# (from her left side), the sofa sit, the pageant stand. Neither the bend nor the sit shows a
+# microphone; the call's is hidden in her hand and is not marked.
+picture	call	vogue-stage-call.jpg	0.20	0.05	0.80	0.97
+of	call	vogue	call	shod	pink	ground
+view	call	-0.2	-1	-0.3
+mark	call	head	42	8
+mark	call	nose	41	10.5
+mark	call	neck	48	17
+mark	call	shoulder.R	31	21
+mark	call	elbow.R	20	22
+mark	call	wrist.R	13	22
+mark	call	knuckle.R	9	19
+mark	call	shoulder.L	62	21
+mark	call	elbow.L	68	27
+mark	call	wrist.L	49	16.5
+mark	call	knuckle.L	44	13.5
+mark	call	hip.R	40	44
+mark	call	hip.L	58	43
+mark	call	knee.R	45	67
+mark	call	ankle.R	55	88
+mark	call	knee.L	56	66
+mark	call	ankle.L	80	87
+picture	bend	vogue-pinup-bend.jpg	0.08	0.01	0.95	0.99
+of	bend	vogue	bend	shod	pink	ground
+view	bend	1	-0.2	0.05
+mark	bend	head	23	13
+mark	bend	nose	17.5	17.5
+mark	bend	neck	30	23
+mark	bend	shoulder.L	34	29
+mark	bend	elbow.L	46	42
+mark	bend	wrist.L	56	54.5
+mark	bend	knuckle.L	62	57
+mark	bend	shoulder.R	31	27
+mark	bend	elbow.R	45	41
+mark	bend	wrist.R	55	56.5
+mark	bend	knuckle.R	60	60
+mark	bend	hip.L	82	37
+mark	bend	hip.R	80	36
+mark	bend	knee.L	67	58
+mark	bend	ankle.L	63	91
+mark	bend	knee.R	65	59
+mark	bend	ankle.R	59	92
+picture	sit	vogue-sofa-sit.jpg	0.28	0.10	0.78	0.96
+of	sit	vogue	sit	shod	pink	ground
+view	sit	0.15	-1	0.1
+mark	sit	head	40	7
+mark	sit	nose	37	10
+mark	sit	neck	48	20
+mark	sit	shoulder.R	18	24
+mark	sit	elbow.R	13	43
+mark	sit	wrist.R	52	54
+mark	sit	knuckle.R	62	56
+mark	sit	shoulder.L	78	24
+mark	sit	elbow.L	88	44
+mark	sit	wrist.L	72	54
+mark	sit	knuckle.L	64	56
+mark	sit	hip.R	28	56
+mark	sit	hip.L	60	54
+mark	sit	knee.R	70	62
+mark	sit	ankle.R	33	94
+mark	sit	knee.L	56	66
+mark	sit	ankle.L	22	95
+picture	sash	vogue-pageant-stand.jpg	0.27	0.08	0.72	0.95
+of	sash	vogue	sash	shod	pink	ground
+view	sash	0	-1	0.1
+mark	sash	head	50	9.5
+mark	sash	nose	50	12
+mark	sash	neck	50	18
+mark	sash	shoulder.R	30	21
+mark	sash	elbow.R	19	37
+mark	sash	wrist.R	15	50
+mark	sash	knuckle.R	16	55
+mark	sash	shoulder.L	68	21
+mark	sash	elbow.L	73	37
+mark	sash	wrist.L	72	50
+mark	sash	knuckle.L	72	55
+mark	sash	hip.R	36	50
+mark	sash	hip.L	60	50
+mark	sash	knee.R	36	67
+mark	sash	ankle.R	41	85
+mark	sash	knee.L	65	68
+mark	sash	ankle.L	80	91
+# The marble statue of 6 December 2026 (the client: "put the girls on this"), its move `recline` in
+# vogue.tsv. Marked under a grid of hundredths (scratchpad vogue/grid-recline.jpg): she lies along the
+# daybed, seen from before it; her right leg lies under her left and its knee and ankle are judged.
+picture	recline	statue-recline.jpg	0.03	0.36	0.87	0.88
+of	recline	vogue	recline	shod	pink	air
+view	recline	0	-1	0.05
+mark	recline	head	28	22
+mark	recline	nose	33	31
+mark	recline	neck	28	39
+mark	recline	shoulder.R	18	41
+mark	recline	elbow.R	7	41
+mark	recline	wrist.R	14.5	31
+mark	recline	knuckle.R	22	28
+mark	recline	shoulder.L	36	43
+mark	recline	elbow.L	46	57
+mark	recline	wrist.L	54	63
+mark	recline	knuckle.L	57	67
+mark	recline	hip.R	36	79
+mark	recline	hip.L	40	72
+mark	recline	knee.R	62	84
+mark	recline	knee.L	60	76
+mark	recline	ankle.R	84	87
+mark	recline	ankle.L	87	85

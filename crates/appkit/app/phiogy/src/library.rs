@@ -8,6 +8,7 @@
 //! table of `data/`.
 
 mod attribute;
+mod bend;
 mod couch;
 pub mod item;
 mod material;
@@ -28,6 +29,7 @@ use appkit::service::PTable;
 use appkit::theme::PTheme;
 
 pub use attribute::{Attribute, paint};
+pub use bend::Bend;
 pub use couch::{Couch, Couches, Variant};
 pub use item::Item;
 pub use model::{Model, Part};
@@ -56,6 +58,8 @@ pub struct Library {
     /// What the person chose: their sets.
     choice: Rc<Choice>,
     model: RefCell<HashMap<PathBuf, Rc<Model>>>,
+    /// Each model's parts as its pose bent them last, and that pose.
+    bent: RefCell<HashMap<PathBuf, (String, Rc<Vec<Vec<[[f32; 3]; 3]>>>)>>,
     listed: RefCell<HashMap<Asked, Rc<Vec<Item>>>>,
     shot: RefCell<HashSet<String>>,
     /// The kit's materials, a part of a model may wear one.
@@ -77,7 +81,7 @@ impl Library {
     pub fn at(place: Vec<Place>, choice: Rc<Choice>) -> Library {
         let kind = data::row(data::KIND).into_iter().map(|cell| cell.into_iter().map(str::to_string).collect()).collect();
         let (set, own) = (PTable::read(data::MODEL), PTable::read(data::SHELF));
-        Library { place, shelf: Shelf::default(), kind, set, own, film: PFilm::default(), choice, model: RefCell::default(), listed: RefCell::default(), shot: RefCell::default(), material: material::read(), couch: couch::Reading::default() }
+        Library { place, shelf: Shelf::default(), kind, set, own, film: PFilm::default(), choice, model: RefCell::default(), bent: RefCell::default(), listed: RefCell::default(), shot: RefCell::default(), material: material::read(), couch: couch::Reading::default() }
     }
 
     /// Where the library opens: Phiogy's own shapes.
@@ -185,11 +189,17 @@ impl Library {
     /// The same in a variant of its couch, by its number: what that
     /// variant's tile shows.
     pub fn dressed_as(&self, item: &Item, attribute: &Attribute, number: usize) -> Vec<PPiece> {
-        self.model(&item.path).dressed(|part| {
+        let mut piece = self.model(&item.path).dressed(|part| {
             let couch = self.dress(item, part, number).and_then(|(_, colour)| colour);
             let colour = attribute.colour(&item.key, part).or_else(|| item.variant.get(part).and_then(|key| paint(key))).or(couch);
             (colour, self.worn_as(item, part, attribute, number))
-        })
+        });
+        // A posed figure: each part as its pose bends it, body and clothing alike.
+        for (one, triangle) in piece.iter_mut().zip(self.bent(item).iter().flat_map(|bent| bent.iter())) {
+            let flat = PPiece::flat(triangle.clone(), one.colour);
+            (one.triangle, one.normal) = (flat.triangle, flat.normal);
+        }
+        piece
     }
 
     /// The light a model is shown in, as its finish has it.

@@ -1,0 +1,19 @@
+# The poses of the client's drawings (script/character/singer.py `--pose drawn`), written as
+# act.tsv's moves are (act.py), apart from her sixteen moves.
+#
+# knock: the drawing of 3 December 2026 (the singer all in black) - her knees bent and
+# knocked together over feet set apart, her hips sat back a little, a hand flat on her
+# thigh, the microphone at her mouth in her left hand, her head tipped to it.
+lean	knock	0.071	-0.012	-0.387	6.4	-1.8	0.3
+turn	knock	chest	-5	0	12
+turn	knock	head	4	-9	-12
+aim	knock	upper_arm_fk.L	-0.03	-0.67	-0.75
+aim	knock	forearm_fk.L	-0.17	0.28	0.95
+aim	knock	upper_arm_fk.R	0.03	-0.06	-1.00
+aim	knock	forearm_fk.R	-0.11	-0.78	-0.62
+step	knock	R	-0.013	-0.080	0.000	0	0	-14
+step	knock	L	-0.007	0.100	0.000	0	0	14
+knee	knock	R	-0.272	0.130	-1.469
+knee	knock	L	0.216	-0.207	1.792
+grip	knock	L	0.7
+face	knock	24

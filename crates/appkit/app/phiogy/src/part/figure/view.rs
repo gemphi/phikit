@@ -68,7 +68,8 @@ impl Figure {
         let theme = self.desk.shade.as_ref();
         let roomy = theme.size(ROOM).unwrap_or(1.0);
         let parts = library.model(&item.path).part.len();
-        let mark = format!("{}|{}|{:?}", item.key, dress.mark(&item.key, parts), picked);
+        let pose = self.desk.choice.get(&format!("bend/{}", item.key));
+        let mark = format!("{}|{}|{:?}|{pose}", item.key, dress.mark(&item.key, parts), picked);
         // The main view: as the hand turned it, from the way a ball chose.
         let aspect = main.size.width / main.size.height.max(1.0);
         let first = match self.way.get() {
@@ -108,11 +109,14 @@ impl Figure {
         let side = paint.size(BALL);
         let corner = PRect::new(main.origin.x + main.size.width - side - gap, main.origin.y + main.size.height - side - gap, side, side);
         *self.ball.borrow_mut() = ball(paint, corner, &camera);
+        // A figure posed: a handle on each joint, over the main view.
+        self.handles(paint, item, main, &camera);
         let row = data::row(data::VIEWPORT);
         let pill: Vec<(&str, &str, bool)> = row.iter().filter_map(|cell| {
             let on = match *cell.first()? {
                 "four" => four,
                 "wire" => wired,
+                "bend" => self.bending(),
                 _ => false,
             };
             Some((*cell.get(1)?, "", on))

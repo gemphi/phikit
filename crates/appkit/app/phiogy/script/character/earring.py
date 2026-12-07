@@ -58,7 +58,7 @@ LOOK = {'gold': ((0.80, 0.474, 0.081), 1.0, 0.28, 1.0), 'silver': ((0.86, 0.86, 
 # and the third (`earring-v3.tsv`, the pairs the kit's own font is the shape of).
 # and the fourth (`earring-v4.tsv`, the chandeliers read off the spring 2018 detail sheets).
 GENERATIONS = (('earring', ''), ('earring-v2', 'v2-'), ('earring-v3', 'v3-'),
-               ('earring-v4', 'v4-'))
+               ('earring-v4', 'v4-'), ('earring-v5', 'v5-'))
 
 # What a pair says is read letter for letter, never as a number: `char=0` is the nought of the
 # font, and read as a number it would come out 0.0 and the hoop would be cut from a full stop.
@@ -717,7 +717,12 @@ def glyphchain(pair, m, metal):
     d = top * 1.1
     for k in range(count):
         char = chars[k % len(chars)]
-        loops, wide, high = glyph.sized(char, tall, steps)
+        # Each link a little smaller than the one above it where `taper` says so: a chain that
+        # graduates, as the sets' earrings do (the necklace is big, the wrist is small, and the
+        # earring goes from one to the other down its own fall). Nothing where it is unsaid, so
+        # every pair already built stays exactly as it is.
+        here = tall * (1 - m.get('taper', 0.0) * k / max(1, count - 1))
+        loops, wide, high = glyph.sized(char, here, steps)
         if not loops:
             continue
         roll = (k % 2) * turn

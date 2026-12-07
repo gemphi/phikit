@@ -1,0 +1,33 @@
+# The phipal's ladies' look (script/character/pal_lady.py): the client's 4 Dec sketch - a
+# long open coat in a pink camouflage print, its sleeves full and gathered at the wrist, its
+# tails falling open in front past the knee, worn over her own top - built the way the
+# client's runway picture of the same day layers a skirt: tiers stepping down one over the
+# next, each finished at its hem with a band that catches the light, the whole shorter in
+# front and longer behind. The look only, from both pictures; nothing of them copied.
+#
+# print: the coat's three pinks (darkest first) and the size of a patch, metres.
+print	#b8339f	#e070d4	#f4b6ee	0.075
+# print-cut: where the print's swell changes pink (between the darkest and the middle, the
+#   middle and the lightest); the cloth is cut along those lines, smoothly.
+print-cut	-0.6	0.5
+# band: the tiers' hem band - its colour, how metallic, how much of a tier's depth it takes.
+band	#f3e6f1	0.6	0.16
+# ease: how far off her skin the coat's top stands (metres); the sleeves' fullness at their
+# fullest and at the wrist; the front's opening either side of her middle.
+# (4 Dec: her own top stands up to 2 cm off her skin, studs and all, 14 cm either side of her
+#  middle - the coat stands over it and opens wide enough to show it.)
+ease	0.022
+sleeve	0.032	0.006
+open	0.10
+# tier: how many, how far each laps over the next (a share of a tier), how far the hem
+# flares out from her hips by the hem (a share of her hips' half width), how much each tier
+# kicks out at its own hem (metres), the hem's waves (how many round, how deep).
+tier	5	0.35	0.55	0.018	9	0.012
+# hem: where the tails end, as shares of the way from her hips to her ankle - before her
+# and behind her; how wide the front stays open at the hem (degrees either side).
+hem	0.62	0.92	34
+# thick: the cloth's thickness, metres.
+thick	0.003
+# grid: how fine the tiers are made - points round, points down a tier - and how many times
+#   each face of the top is cut across, so the print's patches come out round (4 Dec: stepped).
+grid	288	45	3

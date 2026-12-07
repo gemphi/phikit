@@ -1,0 +1,27 @@
+# The troupe (script/character/troupe.py; the client, 6 December 2026: "put the girls on this ... use 8 girls
+# with different faces and colors ... the towels ... apply different shoes ... the statues with breasts and
+# like the golden one"): eight girls, each a person of the character file with her own face and skin, in a
+# towel of towel.tsv and a shoe of heel.tsv, pictured in a tableau of tableau.tsv - as she is, and cast as a
+# statue in each pour.
+# look: the look table the girls wear. tableau: the tableau of tableau.tsv each is pictured in.
+look	towel
+tableau	recline
+# girl: her name; her person (make.py's key: phigal-01 to 08 run from the lightest skin to the darkest, the
+# face from the original shape to the S shape); her towel (a colourway of the look); her shoe. Lying down they
+# wear the short and the knee-length towels: a longer one tears below her knees where her legs lie one over the
+# other (seen 6 December 2026) - the long ones are pictured standing (vogue.tsv's `worn towel` row).
+girl	one	phigal-01	towel-05	heel-09
+girl	two	phigal-02	towel-02	heel-10
+girl	three	phigal-03	towel-07	ankle-10
+girl	four	phigal-04	towel-04	heel-12
+girl	five	phigal-05	towel-01	ankle-13
+girl	six	phigal-06	towel-06	heel-14
+girl	seven	phigal-07	towel-03	heel-11
+girl	eight	phigal-08	towel-08	heel-13
+# pour: a statue's cast - its name; its colour; how like metal; how rough.
+pour	marble	#efeae0	0.0	0.35
+pour	gold	#d4a73a	1.0	0.28
+# bare: the looks a statue is cast without (the marble lady is draped in her cloth alone).
+bare	band
+# sheet: how wide a picture is on the sheet of all of them (pixels).
+sheet	800

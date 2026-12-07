@@ -1,0 +1,184 @@
+# The wrap set of the client's pictures of 4 December 2026 (reference/wrapset-*.jpg: "this has
+# 8 variants like this"): a halter wrap top in a deep V over a sarong tied at her hip, and
+# what the drawings put with it - crossed straps over her chest, a strapless bodice under the
+# top, bell sleeves, a flowered midi skirt under the sarong, a long flared skirt slit before
+# her. One table: every piece is made once, and a variant is a colourway that gives a piece
+# its colour or leaves it out (`-`), so all eight are the same pieces. Written as singer.tsv
+# is; worn by vogue.py (cutout.py cuts the sarong's slanting hem and the crossed straps).
+# Not made: the folds of the drape. The second generation (wrapset-v2.tsv): the same pieces in
+# the square-toe heel-13 of square-toe.tsv; the first generation's heel-13 is untouched.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+# The halter top: a shell in a deep V, its back bare, straps over her shoulders.
+sheath	halter	0.004	1.105	1.340	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+open	halter	1.170	1.340	0.004	0.061
+vee	halter	1.170	1.340	0.010	0.069
+trim	halter	1.335
+bare	halter	1.180
+keep	halter
+# Its hem cut level (cutout.py): the shell's own lower edge came out stepped.
+# ... and its upper edge cut clean, sloping from under her arms up to the straps.
+shape	halter	both	-0.400:1.113	0.400:1.113	0.400:1.270	0.150:1.285	0.073:1.345	-0.073:1.345	-0.150:1.285	-0.400:1.270
+# ... and in scallops (cutout.py `scallop`: the line of the hem; how deep; how wide a scallop).
+scallop	halter	both	-0.300:1.113	0.300:1.113	0.012	0.035
+sheath	strap	0.004	1.325	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.065	0.008
+keep	strap
+# The strapless bodice under the top, straight across her bust.
+sheath	bodice	0.0015	1.105	1.320	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	bodice	1.305
+keep	bodice
+# The crossed straps: two bands from each shoulder across her chest to the other side.
+sheath	cross	0.0065	1.250	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+bare	cross	1.250
+keep	cross
+shape	cross	front	-0.073:1.445	-0.057:1.445	0.068:1.265	0.052:1.265
+shape	cross	front	0.073:1.445	0.057:1.445	-0.068:1.265	-0.052:1.265
+# The bell sleeves: a shell down each arm, standing off the more the nearer her wrist.
+sheath	sleeve	0.004	-	-	with	DEF-upper_arm	DEF-forearm
+pad	sleeve	0.050	0.600	1.391	0.280
+keep	sleeve
+sleeve	sleeve
+# Under everything, a brief.
+sheath	brief	0.002	0.880	1.010	any
+# The sarong: wrapped low on her hips, its hem slanting up to where it ties at her left hip.
+# Read off the picture (reference/wrapset-lilac-sarong.jpg, 900 pixels a metre): its top at
+# 1.055, flaring a little below her hips; before her its hem hangs lowest at her right thigh
+# (0.74) and curves up to the knot on the front of her left hip (1.00); behind her it slants
+# less, so a flap of it hangs beside her left thigh; the cloth is gathered to the knot.
+# The client, 5 December 2026, on this sarong beside the picture: "Yes, it is right".
+wrap	sarong	0.014	0.680	1.055	1.000	0.150
+hang	sarong
+shape	sarong	front	-0.600:0.700	-0.186:0.740	0.030:0.810	0.100:0.890	0.115:0.955	0.130:1.000	0.600:1.000	0.600:1.300	-0.600:1.300
+shape	sarong	back	-0.600:0.620	0.600:0.980	0.600:1.300	-0.600:1.300
+# Its slanting hem in small scallops (the picot edge).
+# (its line runs level past the knot, as the outline does: left to run on as steeply as its last
+# stretch, it cut the band at her left hip away)
+scallop	sarong	front	-0.600:0.700	-0.186:0.740	0.030:0.810	0.100:0.890	0.115:0.955	0.130:1.000	0.600:1.000	0.008	0.022
+scallop	sarong	back	-0.600:0.620	0.600:0.980	0.008	0.022
+gather	sarong	0.130:1.005	11	0.008	0.500
+# The knot where it ties at her left hip and the tie's end hanging from it: a prop set on her
+# side (prop.py `side`: the height; 1 her left; how far off her skin; how far before her middle).
+turn	knot	sarong	0.9	0:-0.030	0.019:-0.024	0.030:0	0.019:0.024	0:0.030
+turn	knot	sarong	1.6	0:-0.100	0.012:-0.090	0.016:-0.045	0.008:-0.010	0:0
+turn	knot	sarong	2.2	0:-0.070	0.010:-0.062	0.014:-0.032	0.007:-0.008	0:0
+# Under one grid framed to the sarong (0 to 100 across it), the picture's knot is at 87 across,
+# 13 down, where the hem meets the band; ours stood at 97, on the edge of her hip (the client,
+# 5 December 2026: "the ball on the knot must come a little back to the left ... always use
+# the grids"). It is set on her front at that place (prop.py `front`: across; height; off her skin).
+# (set on her front at 0.128 it read 84 across and lay sunk in the cloth; at 0.140 there is no
+# skin of hers at that height - her hip ends near 0.125 - so the place the picture has, 87, is
+# her hip's own edge there: it is set on her side at that height, a little before her middle)
+# (on her side at that height it read 93: 87 is on the front of her hip, just inside its edge)
+# Read again under the grid it stands at 86 to 87 across, 13 down; the client: "Yes, it is right".
+set	knot	DEF-spine	front	0.140	1.005	0.010
+# The midi skirt under it, to below her knee, flowered.
+wrap	midi	0.004	0.450	1.060
+hang	midi
+# Its flowers: five petals round a middle (stud.py `flower`).
+stud	midi	0.085	0.045	flower	round
+# The long flared skirt: close to her knee, flaring to the floor, slit before her.
+wrap	gown	0.0065	0.125	1.060	0.420	0.300
+hang	gown
+slit	gown	0.030	0.860	0.090
+# The layered pearls of the gold study: a shell on her chest cut to three strings, each a V
+# from the foot of her neck, beaded with pearls of their own look; and teardrop earrings.
+sheath	necklace	0.009	1.300	1.450	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+bare	necklace	1.300
+keep	necklace
+shape	necklace	front	-0.062:1.440	0:1.390	0.062:1.440	0.050:1.440	0:1.404	-0.050:1.440
+shape	necklace	front	-0.066:1.440	0:1.355	0.066:1.440	0.054:1.440	0:1.369	-0.054:1.440
+shape	necklace	front	-0.070:1.440	0:1.320	0.070:1.440	0.058:1.440	0:1.334	-0.058:1.440
+stud	necklace	0.0105	0.0095	dome	front	pearl
+turn	drop	pearl	0.45	0:-0.044	0.0070:-0.040	0.0100:-0.030	0.0040:-0.008	0:0
+set	drop	DEF-spine.006	lobe	0
+ring	hoop	hoop	0.018	0.0016
+set	hoop	DEF-spine.006	lobe	30
+shoe	heel-13-square	heel
+look	halter	top
+look	strap	top
+look	bodice	bodice
+look	cross	cross
+look	sleeve	sleeve
+look	brief	brief
+look	sarong	sarong
+look	midi	midi
+look	gown	gown
+look	necklace	pearl
+shine	top	0.35	0.3
+shine	cross	0.35	0.3
+shine	bodice	0.35	0.3
+shine	sleeve	0.2	0.35
+shine	sarong	0.35	0.3
+shine	gown	0.35	0.3
+shine	midi	0.1	0.5
+shine	stud	0.0	0.6
+shine	hoop	1.0	0.2
+shine	heel	0.3	0.3
+shine	pearl	0.25	0.22
+# The eight variants (the client, 4 December 2026, on their sheet: "Yes, these eight").
+# 1 the lilac top over the blue sarong.
+colour	wrap-lilac-square	top	#c9b3e6
+colour	wrap-lilac-square	cross	-
+colour	wrap-lilac-square	bodice	-
+colour	wrap-lilac-square	sleeve	-
+colour	wrap-lilac-square	brief	#5a5fe8
+colour	wrap-lilac-square	sarong	#5a5fe8
+colour	wrap-lilac-square	midi	-
+colour	wrap-lilac-square	stud	-
+colour	wrap-lilac-square	gown	-
+colour	wrap-lilac-square	hoop	#d9b14c
+colour	wrap-lilac-square	pearl	-
+colour	wrap-lilac-square	heel	#c9b3e6
+# 2 the gold draped dress: top, sarong and long skirt in one gold.
+colour	wrap-gold-square	top	#d9b85a
+colour	wrap-gold-square	brief	#d9b85a
+colour	wrap-gold-square	sarong	#d9b85a
+colour	wrap-gold-square	gown	#d9b85a
+colour	wrap-gold-square	heel	#cdb168
+colour	wrap-gold-square	pearl	#f1ece2
+colour	wrap-gold-square	hoop	-
+# 3 the green sketch: crossed straps, the short sarong.
+colour	wrap-green-square	top	#2f8a57
+colour	wrap-green-square	cross	#2f8a57
+colour	wrap-green-square	brief	#2f8a57
+colour	wrap-green-square	sarong	#2f8a57
+colour	wrap-green-square	heel	#2f8a57
+# 4 green over the rose flowered midi.
+colour	wrap-green-rose-square	top	#2f8a57
+colour	wrap-green-rose-square	cross	#2f8a57
+colour	wrap-green-rose-square	brief	#2f8a57
+colour	wrap-green-rose-square	sarong	#2f8a57
+colour	wrap-green-rose-square	midi	#e58fb0
+colour	wrap-green-rose-square	stud	#f6d3df
+colour	wrap-green-rose-square	heel	#d77fa6
+# 5 blue over the rose flowered midi.
+colour	wrap-blue-rose-square	top	#4a4fe0
+colour	wrap-blue-rose-square	brief	#4a4fe0
+colour	wrap-blue-rose-square	sarong	#4a4fe0
+colour	wrap-blue-rose-square	midi	#e58fb0
+colour	wrap-blue-rose-square	stud	#f6d3df
+colour	wrap-blue-rose-square	heel	#d77fa6
+# 6 green with ivory bell sleeves and the long ivory skirt.
+colour	wrap-green-gown-square	top	#2f8a57
+colour	wrap-green-gown-square	cross	#2f8a57
+colour	wrap-green-gown-square	sleeve	#f1ece2
+colour	wrap-green-gown-square	brief	#2f8a57
+colour	wrap-green-gown-square	sarong	#2f8a57
+colour	wrap-green-gown-square	gown	#f1ece2
+colour	wrap-green-gown-square	heel	#f1ece2
+# 7 all blue, with bell sleeves and the long skirt.
+colour	wrap-blue-gown-square	top	#4a4fe0
+colour	wrap-blue-gown-square	sleeve	#4a4fe0
+colour	wrap-blue-gown-square	brief	#4a4fe0
+colour	wrap-blue-gown-square	sarong	#4a4fe0
+colour	wrap-blue-gown-square	gown	#4a4fe0
+colour	wrap-blue-gown-square	heel	#4a4fe0
+# 8 the evening one: the strapless bodice under crossed straps, the long skirt, in lilac.
+colour	wrap-lilac-gown-square	top	-
+colour	wrap-lilac-gown-square	cross	#c9b3e6
+colour	wrap-lilac-gown-square	bodice	#c9b3e6
+colour	wrap-lilac-gown-square	brief	#c9b3e6
+colour	wrap-lilac-gown-square	sarong	-
+colour	wrap-lilac-gown-square	gown	#c9b3e6
+colour	wrap-lilac-gown-square	heel	#c9b3e6

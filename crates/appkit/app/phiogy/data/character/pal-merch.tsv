@@ -1,0 +1,54 @@
+# Acro Wars merchandise (the client, 5 Dec: "every merchandise item, like the Star Wars idea of
+# making cash, with high-end 1600s to 1800s French and British fashion and ornaments, each with
+# many attributes"). A thing is sold of every group of pal-army.tsv in each kind below that suits
+# it: the workbook (pal_stock.py) lists every item - its code, the group's colours, ornaments,
+# tag line and price. Prices are a first proposal, in US dollars, for the client to set.
+#
+# tier: its name; its price band (US$); what it is for.
+# kind: its code; its name; what it is; its size or scale; its materials; its finish; its
+#   edition (open, a number made, or made to order); its tier; its price (US$); the age it is
+#   for; its packaging; its wave (1 first to market); who it is made of (all, mounted, foot).
+# ornament: its key; its name; what it was; the years it was worn; how the French wore it; how
+#   the British wore it; where on the dress; what it is made of as jewellery; the forms it is
+#   sold in (`|` between); its tier; its price (US$).
+tier	entry	5-30	pocket money: cards, small figures, tees - the way into the world
+tier	core	30-60	the line every fan collects, group by group
+tier	premium	60-150	gifts and sets: mounted figures, ornament jewellery, medals, playsets
+tier	collector	150-900	numbered pieces for adult collectors: 1:6 figures, statues, replicas
+tier	couture	900+	made to measure: the uniforms as real tailoring, the ornaments in precious metal
+kind	figure	Action figure	the man in his group's dress, five points of movement, his carried prop	9.5 cm (3.75 in)	ABS and PVC	painted	open	entry	14.99	4+	window card with the group's banner letter	1	all
+kind	deluxe	Deluxe figure	a cloth coat over a jointed body, die-cast ornaments, a second head	1:12 (15 cm)	PVC, woven cloth, die-cast zinc	painted, tailored	open	core	34.99	8+	window box	1	all
+kind	mounted	Mounted set	the deluxe figure on his group's horse in full tack - saddle cloth, bridle, holsters	1:12	PVC, cloth, leather-look straps, die-cast	painted, flocked mane	open	premium	89.99	8+	window box	2	mounted
+kind	collector	Collector figure	a tailored wool-blend uniform with real lace, metal ornaments, three heads (commander, officer, trooper)	1:6 (30 cm)	PVC, wool blend, metallic braid, die-cast	hand-painted, hand-tailored	1622	collector	249	15+	book box with a certificate	2	all
+kind	statue	Statue	the group's commander at full height on a base of his banner's Phi letter	1:4 (45 cm)	polystone, die-cast, cloth	hand-painted	384	collector	799	15+	wooden crate	3	all
+kind	headgear	Headgear replica	the group's hat, cap or helmet at full size, with its plume, cords and plate	life size	felt, fur fabric, brass, horsehair	hand-finished	1000	collector	349	14+	hat box	3	all
+kind	ornament	Ornament jewellery set	the group's ornaments (pal-army.tsv) as a brooch, a pendant and cufflinks	jewellery	gilt brass, enamel, cubic zirconia	polished, enamelled	open	premium	129	14+	leather jewellery case	2	all
+kind	medal	Medal and order set	three of the Acro orders (original designs) on silk ribbons, with miniatures	full and miniature	die-struck brass, enamel, silk	gilt, enamelled	1815	premium	79	14+	velvet case	2	all
+kind	prop	Display prop	the group's carried piece at full size, blunt, for display only	life size	resin, brass, hardwood	aged finish	500	collector	299	18+	display case	3	all
+kind	banner	Banner	the group's standard: its Phi letter and emblem, fringed	90 x 120 cm	silk, gold fringe, embroidery	embroidered	open	core	59	all	tube	2	all
+kind	apparel	Apparel	tees, hoodies and caps after the uniform: its colours, its lace as print	S to XXL	cotton, fleece	screen print, embroidery	open	entry	29	all	swing tag	1	all
+kind	cards	Card pack	eight cards of the group, the commander in foil	63 x 88 mm	card, foil	printed, foil	open	entry	4.99	6+	foil pack	1	all
+kind	playset	Playset	the group's ground (its world in pal-world.tsv) as a diorama for the 1:12 figures	1:12	plastic, printed board	printed	open	premium	119	8+	window box	4	all
+kind	couture	Heritage coat	the group's coat made to measure as real tailoring, bullion lace and gilt buttons	made to measure	wool broadcloth, silk lining, bullion, gilt	hand-tailored	made to order	couture	2400	adult	garment bag	4	all
+ornament	aiguillette	Aiguillette	plaited cords looped from the shoulder, ending in metal tags	1650-1815	staff and guard cavalry, right shoulder	staff and household cavalry, right shoulder	shoulder to chest	gilt cord, gilt brass tags	brooch|lapel chain|bag charm	premium	95
+ornament	baldric	Baldric	a wide sword belt over one shoulder, embroidered	1600-1690	the musketeers' and officers' sword belt	the cavaliers' sword belt	shoulder to hip	embroidered leather, gilt buckle	belt|guitar strap|bag strap	premium	120
+ornament	barrel-sash	Barrel sash	a waist sash of cords gathered by barrel knots	1700-1815	the hussars' and chasseurs' sash	the light dragoons' sash	waist	silk cord, gilt barrels	belt|bracelet|key fob	core	45
+ornament	brooch	Plaid brooch	a round brooch pinning the plaid at the shoulder	1700-1815	-	the Highlanders' plaid brooch	shoulder	sterling silver, a set stone	brooch|kilt pin	premium	110
+ornament	cockade	Cockade	a pleated rosette on the hat	1700-1815	white, then the tricolour of the Acro court	black, on the hat	hat	pleated silk, gilt loop	pin|hair clip|shoe clip	entry	19
+ornament	cords	Cap cords	braided cords and flounders hung on the bearskin, shako or czapka	1790-1815	on the grenadiers' bearskins and lancers' caps	on the rifles' and dragoons' caps	headgear and chest	gilt or coloured cord, tassels	necklace|bag charm|key fob	core	39
+ornament	cross	Cassock cross	the cross on the musketeer's cassock, flames at its angles	1622-1700	the musketeers' cassock, front and back	-	chest and back	silver, enamel	pendant|brooch|cufflinks	premium	89
+ornament	epaulette	Epaulette	a shoulder board with a bullion fringe, its rank in its fringe	1760-1815	officers and guard grenadiers	officers and sea officers	shoulder	gilt bullion, gilt brass crescent	brooch|earrings|shoulder piece	premium	120
+ornament	frogging	Frogging	rows of braid across the chest ending in loops and toggles	1700-1815	the hussars' dolman and pelisse	the light dragoons' and gunners' jacket	chest	gilt braid, toggles	cufflinks|closures|choker	core	49
+ornament	gauntlet	Gauntlet	a riding glove with a deep flared cuff	1640-1815	heavy cavalry	cavaliers, ironsides and household cavalry	hands	soft leather, embroidered cuff	gloves	premium	140
+ornament	gilt-button	Gilt buttons	the coat's buttons, its emblem struck on each	1650-1815	every coat of the line and the guard	every coat; the rifles' black	coat	gilt brass, black horn	cufflinks|button set|earrings	entry	25
+ornament	gold-lace	Gold lace	woven gold braid laid along the coat's edges, cuffs and hat	1660-1815	gendarmes and guard officers	foot guards, household cavalry, sea officers	coat edges and hat	woven metallic braid	trim by the metre|bracelet|hat band	core	35
+ornament	gorget	Gorget	a crescent of metal at the throat, the last of armour, the mark of an officer on duty	1650-1815	officers of foot, on a ribbon	officers of foot, on a ribbon	throat	gilt brass, enamelled emblem	pendant|choker|brooch	premium	99
+ornament	lace-collar	Falling lace collar	a wide collar of lace lying over the shoulders	1620-1660	the musketeers' collar	the cavaliers' collar	neck and shoulders	cotton lace	collar|cuffs	core	55
+ornament	order-star	Order star	the breast star of an order of knighthood (the Acro orders, original designs)	1690-1815	senior officers of the guard	senior officers and admirals	left breast	gilt silver, enamel, cut stones	brooch|pendant	collector	260
+ornament	plume	Plume	ostrich or cock feathers on the hat or cap	1620-1815	musketeers, hussars, guard	cavaliers, guards	hat	ostrich feather, gilt holder	hat pin|hair piece	core	45
+ornament	sabretache	Sabretache	a flat pouch hung from the sword belt, its face embroidered	1720-1815	the hussars' and chasseurs' pouch	the light dragoons' pouch	left hip	embroidered leather, gilt emblem	bag|wallet|phone case	premium	150
+ornament	sash	Officer sash	a silk sash worn at the waist or over the shoulder, its colour the side's	1640-1815	white, then the Acro court's colour	crimson	waist or shoulder	silk, bullion tassels	scarf|belt	core	59
+ornament	shoulder-plate	Shoulder-belt plate	the plate on the cross belt over the chest, the regiment's emblem on it	1750-1815	guard and line	line and rifles	chest	gilt brass, silver mounts	belt buckle|pendant|money clip	core	49
+ornament	sporran	Sporran	the purse worn at the front of the kilt	1700-1815	-	the Highlanders' purse	front of the kilt	leather, horsehair, silver cantle	bag|purse	premium	140
+ornament	spurs	Spurs	the rider's spurs, with their leathers	1600-1815	every horseman	every horseman	heels	steel, gilt, leather	boot jewellery|key fob	core	45
+ornament	sword-knot	Sword knot	a tasselled strap looped round the sword hilt and the wrist	1650-1815	officers: gold for rank	officers: crimson and gold	sword hilt	gilt cord, bullion tassel	bag charm|key fob|tassel earrings	entry	29

@@ -1,0 +1,5 @@
+# The stage of the tableau `queen` (tableau.tsv), written as venue.tsv is: nothing but the
+# place itself - the Lava City terrace has its own floor (room-lava.tsv), so there is no
+# `floor` row, no rings and no seat.
+asset	asset/once
+sky	#120407

@@ -28,11 +28,29 @@ STEP = 0.003
 SPAN, DEPTH, THREAD, PERIOD, ALONG, AROUND = 0.62, 0.36, 0.28, 3.6, 10, 5
 
 
+# The hair's generations: the first table, and the second (the sixteen woven styles). A
+# generation is added, never replaced, so the old styles stand beside the new ones and can be
+# compared with them. The second's names take a `v2-` prefix.
+GENERATIONS = (('hairdo', ''), ('hairdo-v2', 'v2-'), ('hairdo-v3', 'v3-'))
+
+
 def styles():
-    """The table's styles: name, kind and measures."""
+    """Every generation's styles: name, kind and measures. A measure is a number where it can
+    be (the first generation's are all numbers) and a word where it cannot (`pattern`, `style`)."""
     out = []
-    for name, kind, made in table.of(table.rows('hairdo'), 'hairdo'):
-        out.append((name, kind, {} if made.strip() == '-' else {k: float(v) for k, v in (one.split('=') for one in made.split())}))
+    for which, prefix in GENERATIONS:
+        if not (table.DATA / ('%s.tsv' % which)).exists():
+            continue
+        for name, kind, made in table.of(table.rows(which), 'hairdo'):
+            values = {}
+            if made.strip() != '-':
+                for one in made.split():
+                    k, v = one.split('=')
+                    try:
+                        values[k] = float(v)
+                    except ValueError:
+                        values[k] = v
+            out.append((prefix + name, kind, values))
     return out
 
 
@@ -130,23 +148,24 @@ def thin(s, taper):
     return 1.0
 
 
-def tube(centre, radius):
-    """A tube round a line of points, each its own radius, closed at both ends."""
+def tube(centre, radius, around=AROUND):
+    """A tube round a line of points, each its own radius, closed at both ends, `around` sides
+    round it (the first generation's five unless a cleaner weave asks for more)."""
     n, verts, faces, last = len(centre), [], [], None
     for i in range(n):
         t = (centre[min(i + 1, n - 1)] - centre[max(i - 1, 0)]).normalized()
         u = t.orthogonal() if last is None else last - t * last.dot(t)
         u = (u if u.length > 1e-9 else t.orthogonal()).normalized()
         v, last = t.cross(u), u
-        verts.extend(centre[i] + (u * math.cos(a) + v * math.sin(a)) * radius[i] for a in (2 * math.pi * j / AROUND for j in range(AROUND)))
+        verts.extend(centre[i] + (u * math.cos(a) + v * math.sin(a)) * radius[i] for a in (2 * math.pi * j / around for j in range(around)))
     for i in range(n - 1):
-        for j in range(AROUND):
-            a, b = i * AROUND + j, i * AROUND + (j + 1) % AROUND
-            faces.append((a, b, b + AROUND, a + AROUND))
+        for j in range(around):
+            a, b = i * around + j, i * around + (j + 1) % around
+            faces.append((a, b, b + around, a + around))
     verts.extend([centre[0], centre[-1]])
     first, end = len(verts) - 2, len(verts) - 1
-    faces.extend((first, (j + 1) % AROUND, j) for j in range(AROUND))
-    faces.extend((end, (n - 1) * AROUND + j, (n - 1) * AROUND + (j + 1) % AROUND) for j in range(AROUND))
+    faces.extend((first, (j + 1) % around, j) for j in range(around))
+    faces.extend((end, (n - 1) * around + j, (n - 1) * around + (j + 1) % around) for j in range(around))
     return verts, faces
 
 
@@ -353,6 +372,557 @@ def puffs(cap, m):
     return out
 
 
+# --- The second generation: sixteen woven styles, flat and long (hairdo-v2.tsv) ---
+# The first generation's plaits are coarse: five sides round a strand, ten steps to a turn of
+# it, and paths left as the rays found them. At the size a head is seen that reads as dirty -
+# faceted wire and wandering parts. These are made the other way: eight sides round a flat
+# braid, six round a long one, a tighter turn, paths smoothed and parts laid evenly, ends
+# tapered, and no stray hairs. The old styles keep their own `plait` untouched.
+CSPAN, CDEPTH, CTHREAD, CPERIOD, CALONG, CAROUND = 0.55, 0.30, 0.32, 3.4, 8, 6
+FLAT_AROUND = 8
+
+
+def cthin(s, taper, feed=0.0):
+    """How full a woven strand is a share `s` along it: `feed` grows it in from the root, as a
+    knotless braid is made, and `taper` thins its start and end."""
+    start, end = taper
+    full = 1.0
+    if feed and s < feed:
+        full *= 0.55 + 0.45 * s / feed
+    if start and s < start:
+        full *= 0.55 + 0.45 * s / start
+    if end and s > 1 - end:
+        full *= 0.55 + 0.45 * (1 - s) / end
+    return full
+
+
+def clean_plait(path, radius, face, start=0, taper=(0.0, 0.1), strands=3, twist=False,
+                feed=0.0, wave=0.0, around=CAROUND):
+    """A woven strand along `path`, made cleanly: a tight, round plait of `strands` (three
+    over and under, or two twisted), its face turned to `face(point)`, `feed` growing it in
+    from the root and `taper` thinning its ends. `wave` lays a loose ripple along it, for the
+    softer twists. Every strand wears the hair's own look: the six braid looks are the first
+    generation's palette, and a natural weave has no rainbow running through it."""
+    path = even(smooth(path, 3), radius * CPERIOD / CALONG)
+    n = len(path)
+    if n < 4:
+        return []
+    tangent = [(path[min(i + 1, n - 1)] - path[max(i - 1, 0)]).normalized() for i in range(n)]
+    depth, last = [], None
+    for p, t in zip(path, tangent):
+        b = face(p)
+        b = b - t * b.dot(t)
+        b = b if b.length > 1e-9 else (last if last is not None else t.orthogonal())
+        b = b.normalized() if last is None else (b.normalized() + last * 2.0)
+        b = (b - t * b.dot(t)).normalized()
+        depth.append(b)
+        last = b
+    side = [t.cross(b) for t, b in zip(tangent, depth)]
+    full = [cthin(i / (n - 1), taper, feed) for i in range(n)]
+    out = []
+    for k in range(strands):
+        if twist:
+            phase = math.pi * k
+            centre = [path[i] + (side[i] * math.cos(2 * math.pi * i / CALONG + phase)
+                                 + depth[i] * math.sin(2 * math.pi * i / CALONG + phase))
+                      * 0.55 * radius * full[i] for i in range(n)]
+        else:
+            phase = 2 * math.pi * k / strands
+            turn = [2 * math.pi * i / CALONG + phase for i in range(n)]
+            centre = [path[i] + side[i] * (CSPAN * radius * full[i] * math.sin(turn[i]))
+                      + depth[i] * (CDEPTH * radius * full[i] * math.sin(2 * turn[i]))
+                      for i in range(n)]
+        if wave:
+            centre = [centre[i] + side[i] * (wave * radius * math.sin(2 * math.pi * i / (CALONG * 1.5)))
+                      for i in range(n)]
+        out.append((tube(centre, [CTHREAD * radius * f for f in full], around), 0))
+    return out
+
+
+def loc(path, radius, look=0, ripple=0.05, wrap=False):
+    """A loc along `path`: one round strand with a little life in its surface (`ripple`), a
+    tapered tip, and - for a faux loc - a fine strand wound round the outside of it."""
+    path = even(smooth(path, 3), radius * 0.9)
+    n = len(path)
+    if n < 4:
+        return []
+    full = [cthin(i / (n - 1), (0.04, 0.28)) for i in range(n)]
+    core = [radius * (1 + ripple * math.sin(i * 1.7)) * full[i] for i in range(n)]
+    out = [(tube(path, core, CAROUND), look)]
+    out.append((ball(path[-1], max(core[-1] * 0.9, radius * 0.15), 0.0, 1.0, rows=10, cols=16), look))
+    if wrap:
+        tangent = [(path[min(i + 1, n - 1)] - path[max(i - 1, 0)]).normalized() for i in range(n)]
+        last = None
+        side, depth = [], []
+        for t in tangent:
+            b = t.orthogonal() if last is None else last - t * last.dot(t)
+            b = (b if b.length > 1e-9 else t.orthogonal()).normalized()
+            depth.append(b)
+            side.append(t.cross(b))
+            last = b
+        helix = [path[i] + (side[i] * math.cos(2 * math.pi * i / 3.0)
+                            + depth[i] * math.sin(2 * math.pi * i / 3.0)) * radius * 0.82 * full[i]
+                 for i in range(n)]
+        out.append((tube(helix, [radius * 0.16 * f for f in full], CAROUND), look))
+    return out
+
+
+def cap_line(cap, side, bend, pattern, lift, steps=100):
+    """A line over the cap from the front hairline to the nape, `side` across it, bent by
+    `pattern`: straight, curved, zigzag, diagonal or herringbone. The longest run of it that
+    lies on the hair."""
+    hits = []
+    for i in range(steps + 1):
+        s = i / steps
+        b = math.radians(-85 + 245 * s)
+        if pattern == 'curved':
+            off = bend * math.sin(math.pi * s)
+        elif pattern == 'zigzag':
+            off = bend * (2 * abs(2 * ((s * 4) % 1) - 1) - 1)
+        elif pattern == 'diagonal':
+            off = bend * (s - 0.5)
+        elif pattern == 'herringbone':
+            off = -side * 0.75 * s
+        else:
+            off = 0.0
+        hit = scalp(cap, Vector((side + off, math.sin(b), math.cos(b))), lift)
+        hits.append(hit[0] if hit is not None else None)
+    runs, run = [], []
+    for hit in hits + [None]:
+        if hit is None:
+            if run:
+                runs.append(run)
+            run = []
+        else:
+            run.append(hit)
+    return max(runs, key=len) if runs else []
+
+
+def ring_path(cap, polar, lift, steps=240):
+    """A circle round the head at one height, the longest run of it that lies on the hair."""
+    hits = []
+    for j in range(steps + 1):
+        a = 2 * math.pi * j / steps
+        hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a),
+                                 math.cos(polar))), lift)
+        hits.append(hit[0] if hit is not None else None)
+    runs, run = [], []
+    for hit in hits + [None]:
+        if hit is None:
+            if run:
+                runs.append(run)
+            run = []
+        else:
+            run.append(hit)
+    return max(runs, key=len) if runs else []
+
+
+def flat_rows(cap, surfaces, m, pattern='straight'):
+    """Flat cornrows from the hairline to the nape, side by side, each with a short tail or
+    none. The parts are laid evenly, so the rows read as rows and not as a tangle."""
+    plait_r, count = m['plait'], int(m.get('count', 8))
+    out = []
+    for i in range(count):
+        side = math.tan(math.radians(-58 + 116 * i / max(1, count - 1)))
+        path = cap_line(cap, side, m.get('bend', 0.10), pattern, plait_r * 0.9)
+        if len(path) < 6:
+            continue
+        fall = hang(path[-1], path[-1] - path[-2], [cap] + surfaces, plait_r,
+                    lambda p: m.get('tail', 1.45), m.get('fall', 0.05))
+        out.extend(clean_plait(path + fall[1:], plait_r, head_out,
+                               taper=(0.12, 0.08), around=FLAT_AROUND))
+    return out
+
+
+def clean_crown(cap, m):
+    """One flat braid round the head behind the hairline, its ends meeting behind."""
+    plait_r, path = m['plait'], []
+    for j in range(241):
+        a = math.pi + 2 * math.pi * j / 240
+        e = math.radians(m.get('front', 48) - (m.get('front', 48) - m.get('back', 0)) * (1 - math.cos(a)) / 2)
+        hit = scalp(cap, Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))), plait_r * 0.9)
+        if hit is not None:
+            path.append(hit[0])
+    return clean_plait(path, plait_r, head_out, taper=(0.04, 0.04), around=FLAT_AROUND)
+
+
+def flat_fulani(cap, surfaces, m):
+    """Fulani rows: a strong middle braid from the forehead to the nape, side rows sweeping
+    in to it, and a fine braid round the hairline."""
+    out = flat_rows(cap, surfaces, dict(m, count=3, plait=m['plait'] * 1.15), 'straight')
+    out += flat_rows(cap, surfaces, dict(m, count=int(m.get('count', 7)) - 3,
+                                         bend=m.get('bend', 0.16)), 'curved')
+    out += clean_crown(cap, dict(m, plait=m['plait'] * 0.72, front=m.get('front', 40),
+                                 back=m.get('back', 6)))
+    return out
+
+
+def flat_basket(cap, surfaces, m):
+    """A basket weave: flat braids laid both ways over the head, the crosswise ones riding
+    over the lengthwise ones, so the weave is real and not drawn on the cap."""
+    plait_r = m['plait']
+    out = flat_rows(cap, surfaces, m, 'straight')
+    for band in range(int(m.get('bands', 3))):
+        polar = math.radians(m.get('first', 46) + band * m.get('step', 24))
+        path = ring_path(cap, polar, plait_r * 1.5)
+        if len(path) > 6:
+            out.extend(clean_plait(path, plait_r, head_out, taper=(0.06, 0.06),
+                                   around=FLAT_AROUND))
+    return out
+
+
+def flat_spiral(cap, surfaces, m):
+    """A spiral: braids starting at the crown and winding down and out, evenly spaced, the
+    part between them a spiral too."""
+    plait_r, arms = m['plait'], int(m.get('count', 10))
+    out = []
+    for k in range(arms):
+        path = []
+        for i in range(101):
+            s = i / 100
+            a = 2 * math.pi * k / arms + m.get('twist', 1.1) * s
+            polar = math.radians(12 + 158 * s)
+            hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a),
+                                     math.cos(polar))), plait_r * 0.9)
+            if hit is not None:
+                path.append(hit[0])
+        if len(path) > 6:
+            out.extend(clean_plait(path, plait_r, head_out, taper=(0.10, 0.10),
+                                   around=FLAT_AROUND))
+    return out
+
+
+def coil_at(cap, p, n, plait_r, outer, inner, turns, rise):
+    """A small braid coiled where it is gathered: a Bantu knot, standing `rise` off the head."""
+    u = n.orthogonal().normalized()
+    v = n.cross(u)
+    path = []
+    for i in range(int(turns * 60) + 1):
+        s = i / (turns * 60)
+        a, r = 2 * math.pi * turns * s, outer + (inner - outer) * s
+        flat = p + (u * math.cos(a) + v * math.sin(a)) * r
+        floor, _, _, _ = cap.ray_cast(flat + n * 0.1, -n, 0.2)
+        base = floor if floor is not None else p - n * plait_r
+        path.append(base + n * (plait_r * 0.85 + rise * s))
+    return clean_plait(path, plait_r, lambda q: n, taper=(0.08, 0.12), around=FLAT_AROUND)
+
+
+def bantu(cap, surfaces, m):
+    """Bantu knots: rows of small coiled knots over the head, each on its own part."""
+    plait_r, out = m['plait'], []
+    rings = int(m.get('rings', 2))
+    for ring in range(rings):
+        count = int(m.get('count', 6)) + ring * 4
+        for k in range(count):
+            a = 2 * math.pi * k / count + ring * 0.3
+            polar = math.radians(32 + ring * 28)
+            hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a),
+                                     math.cos(polar))), plait_r)
+            if hit is not None:
+                out.extend(coil_at(cap, hit[0], hit[1], plait_r, m.get('outer', 0.018),
+                                   m.get('inner', 0.004), m.get('turns', 2.5),
+                                   m.get('rise', 0.020)))
+    return out
+
+
+def roots_for(cap, spacing, region, lift):
+    """Even roots over the cap, as many as `spacing` allows, in the region a style asks for."""
+    count = int(4 * math.pi * 0.105 ** 2 / spacing ** 2)
+    golden, root = math.pi * (3 - math.sqrt(5)), []
+    for i in range(count):
+        z = 1 - 2 * (i + 0.5) / count
+        r = math.sqrt(1 - z * z)
+        d = Vector((r * math.cos(i * golden), r * math.sin(i * golden), z))
+        if region == 'crown' and z < 0.25:
+            continue
+        if region == 'back' and d.y < 0.10:
+            continue
+        if region == 'edges' and z > 0.5:
+            continue
+        hit = scalp(cap, d, lift)
+        if hit is not None:
+            root.append(hit)
+    return root
+
+
+def long_style(cap, surfaces, m):
+    """Long woven hair: box braids, knotless braids, Senegalese and passion twists, locs,
+    faux locs, Fulani braids and goddess braids. Each root is placed evenly, swept back and
+    let fall, and every length is finished rather than cut off."""
+    style = m.get('style', 'box')
+    plait_r, spacing, length = m['plait'], m.get('spacing', 0.034), m['length']
+    if style == 'fulani':
+        out = flat_fulani(cap, surfaces, m)
+        out += long_style(cap, surfaces, dict(m, style='box', region='back',
+                                              spacing=m.get('back_spacing', 0.034),
+                                              length=m.get('back_length', length),
+                                              side=m.get('side', 1.46), back=1.28))
+        return out
+    root = roots_for(cap, spacing, m.get('region', 'all'), plait_r)
+    if not root:
+        return []
+    low, high = min(p.z for p, _ in root), max(p.z for p, _ in root)
+    floor = lambda p: m.get('back', 1.30) if p.y > 0.035 else m.get('side', 1.47)
+    out = []
+    for i, (p, n) in enumerate(root):
+        sweep = Vector((0.0, 1.0, -0.5))
+        along = sweep - n * sweep.dot(n)
+        heading = along.normalized() if along.length > 1e-6 else Vector((0.0, 0.0, -1.0))
+        gap = plait_r * (1.0 + 0.9 * (p.z - low) / max(high - low, 1e-6))
+        path = hang(p, heading, [cap] + surfaces, gap, floor, length)
+        if style == 'knotless':
+            out.extend(clean_plait(path, plait_r, head_out, feed=m.get('feed', 0.20),
+                                   taper=(0.0, 0.18)))
+        elif style == 'senegalese':
+            out.extend(clean_plait(path, plait_r, head_out, strands=2, twist=True,
+                                   taper=(0.10, 0.16)))
+        elif style == 'passion':
+            out.extend(clean_plait(path, plait_r, head_out, strands=2, twist=True,
+                                   wave=0.5, taper=(0.08, 0.20)))
+            out.append((ball(path[-1], plait_r * 1.15, plait_r * 0.25, 240, rows=12, cols=20), 0))
+        elif style == 'locs':
+            out.extend(loc(path, plait_r * 1.1, ripple=0.05))
+        elif style == 'faux':
+            out.extend(loc(path, plait_r * 1.2, ripple=0.03, wrap=True))
+        elif style == 'goddess':
+            out.extend(clean_plait(path, plait_r, head_out, wave=0.35, taper=(0.06, 0.22)))
+            out.append((ball(path[-1], plait_r * 1.25, plait_r * 0.35, 220, rows=12, cols=20), 0))
+        else:
+            out.extend(clean_plait(path, plait_r, head_out, taper=(0.08, 0.14)))
+    return out
+
+
+def flat(cap, surfaces, m):
+    """One of the flat weaves, by its `pattern`."""
+    pattern = m.get('pattern', 'straight')
+    if pattern == 'fulani':
+        return flat_fulani(cap, surfaces, m)
+    if pattern == 'basket':
+        return flat_basket(cap, surfaces, m)
+    if pattern == 'spiral':
+        return flat_spiral(cap, surfaces, m)
+    return flat_rows(cap, surfaces, m, pattern)
+
+
+# --- The third generation: the loose, "Western" styles (hairdo-v3.tsv) ---
+# The first two generations are woven (plaits, twists, locs, knots). These are the loose
+# styles the collection also asks for: a smooth shell grown out of the cap (crops and bobs),
+# hair gathered and let fall (buns, knots, ponytails, pigtails, curtains) and round curl
+# (afro, curly-out), beside a bald scalp. Nothing new is invented here: the smooth shell is
+# `shell()` with no curl (as `hair_mass` grows), the falls are `hang()`/`even()`/`smooth()`/
+# `tube` (as the braids fall), the winding is `tube` on a spiral (as `coil`/`coil_at` wind),
+# and the curl is `ball()`/`lump()` (as the puffs are). The v3 `build()` branch lays a smooth
+# `hair_mass` shell under every one of these but the bald scalp, so the style reads as hair on
+# a head. The names take a `v3-` prefix (GENERATIONS), so they stand beside the old ones.
+
+
+def _waved(path, amp):
+    """A path with a loose ripple laid along it, side to side, for the softer falls; `amp` is
+    the ripple's reach in metres (0 leaves the path straight)."""
+    n = len(path)
+    if amp <= 0.0 or n < 4:
+        return path
+    tangent = [(path[min(i + 1, n - 1)] - path[max(i - 1, 0)]).normalized() for i in range(n)]
+    side, last = [], None
+    for t in tangent:
+        b = t.orthogonal() if last is None else last - t * last.dot(t)
+        b = (b if b.length > 1e-9 else t.orthogonal()).normalized()
+        side.append(b)
+        last = b
+    return [path[i] + side[i] * (amp * math.sin(2 * math.pi * i / 9.0)) for i in range(n)]
+
+
+def _fall_locks(cap, surfaces, roots, length, bundle, wave):
+    """A bundle of round locks let fall from each root (point, normal), each hung down past the
+    face and let drop `length`, rippled by `wave`, made as a smooth round strand (`loc`, which
+    is `tube`/`even`/`smooth` with a tapered tip). Reuses `hang` for the fall."""
+    out, r = [], max(bundle, 0.004)
+    for p, n in roots:
+        floor = p.z - length
+        path = hang(p, Vector((0.0, 0.5, -1.0)).normalized(), [cap] + list(surfaces), r,
+                    lambda q, floor=floor: floor, length)
+        out.extend(loc(_waved(path, wave * 0.035), r, ripple=0.03))
+    return out
+
+
+def _coil_tube(cap, p, n, radius, turns, knot, bundle):
+    """Hair wound where it is gathered into a knot: a smooth tube wound on a spiral, lying flat
+    against the head (`knot` bun) or standing up off the crown (`knot` top). Reuses `tube` on a
+    spiral path, as `coil`/`coil_at` wind a braid, but round and smooth for a loose knot."""
+    u = n.orthogonal().normalized()
+    v = n.cross(u)
+    rise = radius * (1.6 if knot == 'top' else 0.25)
+    steps = int(max(1.0, turns) * 72) + 1
+    path = []
+    for i in range(steps):
+        s = i / (steps - 1)
+        a, r = 2 * math.pi * turns * s, radius * (1.0 - 0.7 * s)
+        flat = p + (u * math.cos(a) + v * math.sin(a)) * r
+        floor, _, _, _ = cap.ray_cast(flat + n * 0.1, -n, 0.3)
+        base = floor if (floor is not None and knot != 'top') else p
+        path.append(base + n * (bundle * 0.9 + rise * s))
+    path = even(smooth(path, 3), bundle * 0.9)
+    n2 = len(path)
+    if n2 < 4:
+        return []
+    full = [cthin(i / (n2 - 1), (0.06, 0.12)) for i in range(n2)]
+    return [(tube(path, [bundle * f for f in full], CAROUND), 0)]
+
+
+def sealed(dome):
+    """A v3-only helper: take the open dome `shell()` grows (a cap of faces over the upper head,
+    its hairline rim a free boundary and, where the cap's rays miss, a few stray points left on
+    their own) and return it closed - every boundary loop filled so no edge is left with one
+    face, and every loose point dropped. Only `loose_shell` calls this; the shared `shell()` is
+    untouched (it is still the open shell the first-generation `puff` wears). Reuses `bmesh` the
+    way `gathered`/`parting` do, on raw points and faces, so it needs no scene object.
+
+        boundary  the hairline rim (and any ray-miss hole) is filled with a face, closing it
+        loose     a point on no face is deleted, so none is left stray
+
+    Returns `(verts, faces)` in `shell()`'s own form, for `gathered` to wear."""
+    verts, faces = dome
+    held = bmesh.new()
+    made = [held.verts.new(tuple(v)) for v in verts]
+    held.verts.ensure_lookup_table()
+    for f in faces:
+        try:
+            held.faces.new([made[i] for i in f])
+        except ValueError:
+            pass  # a face repeating a point or already made - skip it, as validate() would
+    held.verts.ensure_lookup_table()
+    stray = [v for v in held.verts if not v.link_faces]
+    if stray:
+        bmesh.ops.delete(held, geom=stray, context='VERTS')
+    held.edges.ensure_lookup_table()
+    rim = [e for e in held.edges if e.is_boundary]
+    if rim:
+        bmesh.ops.holes_fill(held, edges=rim, sides=0)
+    bmesh.ops.recalc_face_normals(held, faces=held.faces)
+    held.verts.ensure_lookup_table()
+    at = {v: i for i, v in enumerate(held.verts)}
+    out_verts = [v.co.copy() for v in held.verts]
+    out_faces = [tuple(at[v] for v in f.verts) for f in held.faces]
+    held.free()
+    return out_verts, out_faces
+
+
+def loose_shell(cap, m):
+    """One smooth shell grown out of the cap for the loose crops and bobs (crop, side-part,
+    bob with and without bangs, lob, pixie): the cap pushed out `thick` at its fullest over a
+    polar reach of `coverage` degrees, smooth (no curl, as `hair_mass` grows), then - where it
+    is long enough - let fall past the hairline by `length` as a ring of round locks (`loc`
+    over `hang`), parted none/middle/side (a gap kept clear at the parting) and dropped a
+    `fringe` bang at the front. For a bald scalp this is never called (the build branch emits
+    only the bare cap). Returns the chunks `gathered` wears, each in the hair's own look."""
+    thick = m.get('thick', 0.014)
+    coverage = m.get('coverage', 130.0)
+    length = m.get('length', 0.0)
+    part = m.get('part', 'none')
+    fringe = m.get('fringe', 0.0)
+    out = [(sealed(shell(cap, thick, 0.0, 1.0, top=coverage)), 0)]
+    bundle = max(thick, 0.006)
+    front = -math.pi / 2.0
+    part_at = {'middle': front, 'side': front + math.radians(35.0)}.get(part)
+    polar = math.radians(min(coverage, 150.0))
+    if length > 0.03:
+        roots = []
+        for k in range(24):
+            a = -math.pi + 2 * math.pi * k / 24
+            if part_at is not None and abs(((a - part_at + math.pi) % (2 * math.pi)) - math.pi) < math.radians(12.0):
+                continue
+            hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
+            if hit is not None:
+                roots.append(hit)
+        out.extend(_fall_locks(cap, [], roots, length, bundle, 0.0))
+    if fringe > 0.03:
+        roots = []
+        for k in range(7):
+            a = front + math.radians(-30.0 + 10.0 * k)
+            hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
+            if hit is not None:
+                roots.append(hit)
+        out.extend(_fall_locks(cap, [], roots, fringe, bundle * 0.8, 0.0))
+    return out
+
+
+def loose_strands(cap, surfaces, m):
+    """Gathered hair let fall: buns and top-knots wound where they gather, high/low ponytails
+    and pigtails falling from a gather point, and straight/wavy curtains hung from the whole
+    scalp. `fall` is `gather` (tied at a point) or `curtain` (hung all round); `up`/`back` give
+    the way to the gather point from the head's middle (as `coil`'s do), `spread` sets paired
+    gathers to the side, `tails` how many (0 for a curtain), `knot` winds a `bun` (flat) or
+    `top` (standing) or lets it fall (`none`), `radius`/`turns` size a wound knot, `length` is
+    a fall's drop, `bundle` a lock's radius and `wave` a loose ripple along it. Reuses
+    `hang`/`even`/`smooth`/`tube` for the falls and the winding. Returns the chunks `gathered`
+    wears, each in the hair's own look."""
+    fall = m.get('fall', 'gather')
+    length = m.get('length', 0.40)
+    wave = m.get('wave', 0.0)
+    if fall == 'curtain':
+        bundle = max(m.get('bundle', 0.004), 0.004)
+        roots = []
+        for polar_deg in (70.0, 100.0, 130.0):
+            polar = math.radians(polar_deg)
+            for k in range(20):
+                a = -math.pi + 2 * math.pi * k / 20
+                hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
+                if hit is not None:
+                    roots.append(hit)
+        return _fall_locks(cap, surfaces, roots, length, bundle, wave)
+    knot = m.get('knot', 'none')
+    up, back = m.get('up', 0.8), m.get('back', 0.5)
+    spread = m.get('spread', 0.0)
+    radius, turns = m.get('radius', 0.04), m.get('turns', 2.0)
+    bundle = m.get('bundle', radius * 0.2 if knot in ('bun', 'top') else 0.02)
+    tails = int(m.get('tails', 1))
+    sides = [0.0] if tails <= 1 else [-1.0, 1.0]
+    out = []
+    for sgn in sides:
+        d = Vector((sgn * spread, back, up))
+        if d.length < 1e-6:
+            d = Vector((0.0, back, up + 0.1))
+        hit = scalp(cap, d, max(bundle, 0.004))
+        if hit is None:
+            continue
+        p, n = hit
+        if knot in ('bun', 'top'):
+            out.extend(_coil_tube(cap, p, n, radius, turns, knot, max(bundle, 0.004)))
+        else:
+            u = n.orthogonal().normalized()
+            v = n.cross(u)
+            roots = [(p + (u * math.cos(2 * math.pi * k / 8) + v * math.sin(2 * math.pi * k / 8)) * max(bundle, 0.004) * 1.5, n)
+                     for k in range(8)]
+            out.extend(_fall_locks(cap, surfaces, roots, length, max(bundle, 0.004), wave))
+    return out
+
+
+def curl_volume(cap, m):
+    """Round curl grown over the head (afro, curly-out): a halo of curl puffs laid over the
+    upper scalp, each a `ball()` of curls (its surface raised by `lump()`), lifted `lift` off
+    the scalp and pushed out `thick`, its coils `curl` high and `freq` close, the cloud
+    reaching `radius`. Reuses `ball`/`lump`, as the first generation's puffs do. Returns the
+    chunks `gathered` wears, each in the hair's own look."""
+    thick = m.get('thick', 0.05)
+    curl, freq = m.get('curl', 0.011), m.get('freq', 150.0)
+    radius, lift = m.get('radius', 0.13), m.get('lift', 0.02)
+    puff_r = max(radius * 0.5, 0.02)
+    dirs = [Vector((0.0, 0.0, 1.0))]
+    for count, polar_deg in ((8, 52.0), (10, 92.0)):
+        polar = math.radians(polar_deg)
+        for k in range(count):
+            a = 2 * math.pi * k / count
+            dirs.append(Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))))
+    out = []
+    for d in dirs:
+        hit = scalp(cap, d)
+        if hit is None:
+            continue
+        p, n = hit
+        out.append((ball(p + n * (lift + thick), puff_r, curl, freq, rows=20, cols=40), 0))
+    return out
+
+
 def gathered(name, chunks, looks, scene):
     """The chunks as one object: its points, its faces, each face the look it wears, every
     face turned out (an open shell, which has no inside to say, away from the head)."""
@@ -481,7 +1051,15 @@ def build(scene):
         key = name.replace('-', '_')
         made = {'cap': lambda: [], 'puff': lambda: [(shell(cap, m['thick'], m['curl'], m['freq']), 0)], 'balls': lambda: puffs(cap, m),
                 'coil': lambda: coil(cap, m), 'braids': lambda: braids(cap, surfaces, m), 'rows': lambda: rows(cap, surfaces, m),
-                'crown': lambda: crown(cap, m)}[kind]()
+                'crown': lambda: crown(cap, m), 'flat': lambda: flat(cap, surfaces, m),
+                'long': lambda: long_style(cap, surfaces, m), 'knots': lambda: bantu(cap, surfaces, m),
+                # The third generation's loose styles: a smooth `hair_mass` shell under every
+                # one but the bald scalp, plus the style's own geometry (smooth shell, gathered
+                # fall or round curl). The v1/v2 branches above are untouched.
+                'shell': lambda: [(hair_mass(cap, m.get('thick', 0.012)), 0)] + loose_shell(cap, m),
+                'loose': lambda: [(hair_mass(cap, 0.010), 0)] + loose_strands(cap, surfaces, m),
+                'curl': lambda: [(hair_mass(cap, m.get('thick', 0.05) * 0.35), 0)] + curl_volume(cap, m),
+                'bald': lambda: []}[kind]()
         copy = base.copy()
         copy.data = base.data.copy()
         copy.name = '%s_cap' % key
@@ -492,3 +1070,199 @@ def build(scene):
             parts.append({'folder': 'hair', 'file': name, 'key': thing.name, 'level': '0', 'object': thing.name})
         print('hairdo %-12s %-6s %7d points %7d faces' % (name, kind, sum(len(t.data.vertices) for t in things), sum(len(t.data.polygons) for t in things)))
     return parts
+
+
+def braid_over(under, d):
+    """The braid's outer radius over direction `d` from the head centre, or None if no braid
+    sits over it. Cast radially - the way the Property-2 checker reads the braids, so the two
+    agree on where a braid is - but multi-sampled over a small cone (the centre ray and four
+    a touch to each side), because a thin flat row the centre ray would graze straight past is
+    caught by a neighbour ray; the lowest hit across the cone is taken, so the shell is held
+    under the nearest braid surface. The ray starts well outside the head and the first (outer)
+    hit is read, exactly as the checker reads it."""
+    u = d.orthogonal().normalized()
+    v = d.cross(u).normalized()
+    best = None
+    eps = 0.012
+    for sx, sy in ((0.0, 0.0), (eps, 0.0), (-eps, 0.0), (0.0, eps), (0.0, -eps)):
+        dd = (d + u * sx + v * sy).normalized()
+        found = under.ray_cast(CENTRE + dd * 0.5, -dd, 0.5)[0]
+        if found is not None:
+            r = (found - CENTRE).length
+            if best is None or r < best:
+                best = r
+    return best
+
+
+def braid_ceiling(dirs, under, grip=9):
+    """For each cell direction of the shell grid, the braid's outer radius over it (by
+    `braid_over`, radial and cone-sampled so a thin row is caught and read as the checker reads
+    it), then a min-filter over a `grip`-cell window (wrapping round in the azimuth, clamped in
+    the polar) so a cell in the gap between two cornrows borrows the lower of its neighbours'
+    roots and the facets round a root never interpolate up through it. Returns `(raw, ceil)`:
+    `raw[i][j]` is the braid radius right over the cell (None where the radial ray sees no
+    braid - a gap, or a length fallen off the dome), used to decide where the shell may reach
+    past the cap edge to cover a root; `ceil[i][j]` is that field min-filtered, the ceiling the
+    shell is held under. Both are None where no braid sits over the cell (or, for `ceil`, any
+    neighbour), so the shell there keeps its full reach."""
+    R, C = len(dirs), len(dirs[0])
+    raw = [[braid_over(under, dirs[i][j]) for j in range(C)] for i in range(R)]
+    mid = [[None] * C for _ in range(R)]
+    for i in range(R):
+        line = raw[i]
+        for j in range(C):
+            lo = None
+            for b in range(j - grip, j + grip + 1):
+                t = line[b % C]
+                if t is not None and (lo is None or t < lo):
+                    lo = t
+            mid[i][j] = lo
+    ceil = [[None] * C for _ in range(R)]
+    for j in range(C):
+        for i in range(R):
+            lo = None
+            for a in range(max(0, i - grip), min(R, i + grip + 1)):
+                t = mid[a][j]
+                if t is not None and (lo is None or t < lo):
+                    lo = t
+            ceil[i][j] = lo
+    return raw, ceil
+
+
+def hair_mass(cap, thick, rows=150, cols=360, top=128.0, under=None, clear=0.0004):
+    """A filled hair-colour shell grown out of the cap to lie under a weave, so the braids
+    read as hair on a head and not as wires in air (the client, the weave-hair fix). It is
+    grown the way `shell` grows curls - the cap pushed out `thick` at its fullest, fuller on
+    top and behind so it rounds out - but smooth: no curl, no `lump`, so its outward faces
+    sit cleanly between the scalp cap and the braid roots. Its edge dies at the hairline with
+    a firm fade (`reach` counts each cell's steps from off the hair, `ease` draws the push in
+    to nothing over the last 4 cm), so the mass never shows below the braids' roots.
+
+    Where the braids hug the head (the flat cornrows), a uniform reach stands proud of the
+    thin, head-hugging roots; so when `under` (a BVH of the weave's braids) is given, the
+    shell is held under a ceiling read from the braids by `braid_ceiling`: each point is
+    pulled radially in to its cell's braid root, kept `clear` below it and never inside the
+    scalp cap, so it fills flush between the rows without rising above them. A cell with no
+    braid over it or its neighbours (the dome under a long style's fallen braids) keeps its
+    full reach. The geometry is returned as (verts, faces); worn in the hair's own look
+    (look 0 of `looks()`), as `shell` is in `build`.
+
+    The scalp cap (`tail_base`) ends in a ragged, cell-quantised edge, and a braid root is
+    often laid a hair past it; so where the cap's own grid stops short of a root, a radial ray
+    would slip through the gap and read bare dome under the root. To close that, the grid is
+    grown up to `DILATE` cells past the cap edge, but only into cells a braid actually sits
+    over (by `raw`), so the shell reaches flush under every root without ever skirting out over
+    the bare forehead; and the faces are closed with a triangle wherever three of a quad's four
+    corners are present, so the ragged edge stays watertight."""
+    DILATE = 4
+    LIFT = 0.00015  # a hair's lift off the cap, so a flat facet between two cap-resting cells
+    #                 cannot chord a third of a millimetre inside the curved cap (`inside_cap`)
+    dirs = [[Vector((math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)))
+             for ph in (2 * math.pi * j / cols for j in range(cols))]
+            for th in (math.radians(top) * i / rows for i in range(1, rows + 1))]
+    grid = [[scalp(cap, dirs[i][j]) for j in range(cols)] for i in range(rows)]
+    far = reach(grid)
+    cell = 0.1 * math.radians(top) / rows
+    raw, ceil = braid_ceiling(dirs, under) if under is not None else (None, None)
+
+    def grown(p, n, steps, top_r):
+        """One shell point, placed radially out from the head centre along the cell's own
+        direction - so the whole shell is star-shaped about the centre and every direction the
+        checker samples is met by exactly one shell facet (no radial ray slips through a fold,
+        which was the `bare_dome` miss, and a flat facet between neighbours no longer dips a
+        third of a millimetre inside the cap, which was the `inside_cap` break). The radius is
+        the cap pushed out `thick` at its fullest (fuller on top and behind), faded to nothing
+        at the hairline (`ease` over the last 4 cm by each cell's `steps` from off the hair).
+        Where a braid sits over the cell (`top_r`), the radius is held `clear` under the braid's
+        own radius, but never pulled inside the scalp cap, so the shell fills flush between the
+        rows without rising above them."""
+        d = p - CENTRE
+        cap_r = d.length
+        if cap_r < 1e-9:
+            return p
+        d = d / cap_r
+        w = ease(0.0, 0.04, steps * cell)
+        r = cap_r + max(LIFT, w * (thick * (0.6 + 0.55 * max(n.z, 0.0) + 0.25 * max(n.y, 0.0))))
+        if top_r is not None:
+            # hold the shell under the braid root (so the braid rides on top), but never let it
+            # sink inside the scalp cap (so no `inside_cap` break).
+            r = min(r, max(cap_r, top_r - clear))
+        return CENTRE + d * r
+
+    # Every cell that gets a shell point: its cap point, outward normal, fade steps and ceiling.
+    # The real cap hits first, then (only where a braid sits over them) a few cells grown past
+    # the cap edge, their cap radius carried out from the nearest real cell.
+    spot = {}
+    for i in range(rows):
+        for j in range(cols):
+            hit = grid[i][j]
+            if hit is not None:
+                spot[i, j] = (hit[0], hit[1], far[i][j], None if ceil is None else ceil[i][j])
+    if raw is not None:
+        from collections import deque
+        fill = [[None] * cols for _ in range(rows)]
+        dist = [[0] * cols for _ in range(rows)]
+        queue = deque()
+        for i in range(rows):
+            for j in range(cols):
+                if grid[i][j] is not None:
+                    fill[i][j] = (grid[i][j][0] - CENTRE).length
+                    queue.append((i, j))
+        while queue:
+            i, j = queue.popleft()
+            if dist[i][j] >= DILATE:
+                continue
+            for a, b in ((i - 1, j), (i + 1, j), (i, (j - 1) % cols), (i, (j + 1) % cols)):
+                if 0 <= a < rows and fill[a][b] is None:
+                    fill[a][b] = fill[i][j]
+                    dist[a][b] = dist[i][j] + 1
+                    queue.append((a, b))
+        for i in range(rows):
+            for j in range(cols):
+                if (i, j) in spot or grid[i][j] is not None:
+                    continue
+                if raw[i][j] is None or fill[i][j] is None or dist[i][j] > DILATE:
+                    continue  # no root over this cell, or too far past the cap edge
+                d = dirs[i][j].normalized()
+                spot[i, j] = (CENTRE + d * fill[i][j], d, 0, ceil[i][j])
+
+    pole = scalp(cap, Vector((0.0, 0.0, 1.0)))
+    if raw is None:
+        pole_top = None
+    else:
+        # cap the crown point under the lowest braid read near it (the first row's ceiling and
+        # a ray straight up), so the fan faces round the pole never interpolate up through a
+        # thin crown braid the straight-up ray alone would graze past.
+        seen = [ceil[0][j] for j in range(cols) if ceil[0][j] is not None]
+        direct = braid_over(under, Vector((0.0, 0.0, 1.0)))
+        if direct is not None:
+            seen.append(direct)
+        pole_top = min(seen) if seen else None
+    POLE = 'pole'
+    # Lay the faces out as cell keys first, so only the cells a face actually uses get a vertex
+    # (a cell cut off at the ragged edge is dropped, never left as a loose point).
+    keyed = []
+    for j in range(cols):
+        if (0, j) in spot and (0, (j + 1) % cols) in spot:
+            keyed.append((POLE, (0, j), (0, (j + 1) % cols)))
+    for i in range(rows - 1):
+        for j in range(cols):
+            corner = [(i, j), (i + 1, j), (i + 1, (j + 1) % cols), (i, (j + 1) % cols)]
+            here = [c for c in corner if c in spot]
+            if len(here) == 4:
+                keyed.append(tuple(corner))
+            elif len(here) == 3:
+                keyed.append(tuple(here))  # close the ragged edge watertight
+    used = set()
+    for key in keyed:
+        used.update(key)
+    verts, at = [], {}
+    if POLE in used:
+        at[POLE] = len(verts)
+        verts.append(grown(pole[0], pole[1], rows, pole_top))
+    for key, (p, n, steps, top_r) in spot.items():
+        if key in used:
+            at[key] = len(verts)
+            verts.append(grown(p, n, steps, top_r))
+    faces = [tuple(at[k] for k in key) for key in keyed]
+    return verts, faces

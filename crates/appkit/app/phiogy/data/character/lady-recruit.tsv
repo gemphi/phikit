@@ -1,0 +1,41 @@
+# ACRO LADY look 07, after acro-lady-ref-08: the recruit - the military tee tucked under a
+# webbing belt, a khaki skirt, and the black domed helmet. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	tee	0.006	1.070	1.430	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+# A tee's short sleeves end on one straight line across each arm, 0.250 out from her
+# middle: left to its rule the sheath ran on to her elbows and ended there in steps
+# (7 December 2026; lady.tsv's measures).
+shape	tee	both	-0.250:0.500	0.250:0.500	0.250:1.900	-0.250:1.900
+keep	tee
+# The webbing is a shell of its own, its foot cut level by its outline: laid on the tee
+# (`layer ... under`) it ended on the tee's own foot, whose rim wavers, and came out ragged
+# along its lower edge (7 December 2026; the tunic's band was mended the same way).
+sheath	webbing	0.012	1.055	1.105	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+shape	webbing	both	-0.500:1.070	0.500:1.070	0.500:1.900	-0.500:1.900
+keep	webbing
+sheath	brief	0.004	0.880	1.072	any
+wrap	skirt	0.010	0.600	1.090	0.980	0.06
+hang	skirt
+# Sewn to the tee at her waist: its top lies on her as the tee does, and opens out to its own
+# shape 70 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	skirt	tee	0.070
+turn	helmet	helmet	1.15	0.105:0	0.108:0.012	0.102:0.030	0.085:0.075	0.055:0.098	0:0.106
+set	helmet	DEF-spine.006	crown	0.020	-3
+look	tee	tee
+look	webbing	webbing
+look	brief	brief
+look	skirt	skirt
+shine	helmet	0.5	0.3
+shine	webbing	0.1	0.5
+shine	heel	0.3	0.35
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	tee	webbing	skirt	brief
+colour	recruit	tee	#8a7f5c
+colour	recruit	webbing	#4a4432
+colour	recruit	skirt	#7a7050
+colour	recruit	brief	#7a7050
+colour	recruit	helmet	#23241f
+colour	recruit	heel	#23241f

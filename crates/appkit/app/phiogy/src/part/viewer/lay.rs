@@ -9,14 +9,15 @@
 //! edges.
 
 use appkit::pui::block::{PPill, PTip};
-use appkit::pui::core::{PDraw, PFit, PLight, PPaint, PPoint, PRect, haze, light};
+use appkit::pui::core::{PColor, PDraw, PFit, PLight, PPaint, PPoint, PRect, haze, light};
 
-use super::{AFTER, Act, BEFORE, CLOSE, CONTROL, FACE, KEEP, LARGE, PEN, SPLIT, Spot, TOOL, VEIL, Viewer};
+use super::mark::inks;
+use super::{AFTER, Act, BEFORE, CLOSE, CONTROL, FACE, JOINT, KEEP, LARGE, PEN, SPLIT, Spot, TOOL, VEIL, Viewer};
 use crate::part::{DIM, GAP, INK, LINE, RADIUS};
 
 /// The theme's token for the window's own ground, and whether the
 /// picture's haze lies under it.
-const GROUND: &str = "window.fill";
+pub(super) const GROUND: &str = "window.fill";
 const HAZE: &str = "view.haze";
 
 impl Viewer {
@@ -61,6 +62,8 @@ impl Viewer {
     fn picture(&self, paint: &mut dyn PPaint, key: &str, room: PRect) {
         let radius = paint.size(RADIUS);
         let natural = paint.natural(key).filter(|size| size.width > 0.0 && size.height > 0.0);
+        // Its shape, once known, is known until another picture is shown.
+        natural.into_iter().for_each(|size| self.tall.set(Some(size.height / size.width)));
         match (natural, self.large.get()) {
             (Some(natural), true) => {
                 let wide = room.size.width * paint.size(LARGE).max(1.0);
@@ -75,10 +78,11 @@ impl Viewer {
                 paint.picture(key, whole, radius, PFit::Cover);
                 let pen = paint.size(PEN);
                 self.marks().draw(paint, whole, pen);
-                paint.unclip();
                 self.reach.set(most);
                 self.shift.set(shift);
                 self.whole.set(whole);
+                self.posed(paint);
+                paint.unclip();
                 self.shown.set(PRect::new(room.origin.x, top.max(room.origin.y), room.size.width, high.min(room.size.height)));
             }
             (natural, _) => {
@@ -89,8 +93,25 @@ impl Viewer {
                 self.marks().draw(paint, shown, pen);
                 self.shown.set(shown);
                 self.whole.set(shown);
+                self.posed(paint);
             }
         }
+    }
+
+    /// With the pose pen in hand, the pose over the whole picture, in the
+    /// ink in hand, the joint under the pointer named.
+    fn posed(&self, paint: &mut dyn PPaint) {
+        if !self.posing() {
+            return;
+        }
+        let colour = inks().get(self.ink.get()).copied().unwrap_or_default();
+        // Round it, whichever of the look's ink and ground is farther
+        // from the ink in hand, so it shows on any picture.
+        let light = |colour: PColor| colour.r + colour.g + colour.b;
+        let far = |one: &PColor| (light(*one) - light(colour)).abs();
+        let edge = [paint.color(INK), paint.color(GROUND)].into_iter().max_by(|a, b| far(a).total_cmp(&far(b))).unwrap_or_default();
+        let (thick, side, named) = (paint.size(PEN) / 2.0, JOINT.map(|token| paint.size(token)), self.named());
+        self.pose().draw(paint, self.rig(), self.whole.get(), thick, side, (colour, edge), named);
     }
 
     /// What the control under the pointer is called, by it: under one
@@ -109,7 +130,10 @@ impl Viewer {
         let (control, tool, gap, radius) = (paint.size(CONTROL), paint.size(TOOL), paint.size(GAP), paint.size(RADIUS));
         let pad = (control - tool) / 2.0;
         let mut spot = Vec::new();
-        let kept = self.marks().kept;
+        let kept = match self.posing() {
+            true => self.pose().kept,
+            false => self.marks().kept,
+        };
         let (icon, word) = self.tool.of(KEEP, kept, &self.desk.text).unwrap_or_default();
         let pill = (icon, word, !kept);
         let size = pill.size(paint);
@@ -143,6 +167,7 @@ impl PDraw for Viewer {
             self.large.set(false);
             self.told.set(false);
             self.shift.set(PPoint::default());
+            self.tall.set(None);
         }
         let (size, frame) = (self.frame.size, PRect { origin, size: self.frame.size });
         self.haze(paint, key, frame);

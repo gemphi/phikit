@@ -1,0 +1,88 @@
+# Acro Wars (script/character/wars.py), after the client's words of 3 December 2026: "ACRO
+# WARS, ACRO SHOW ... CREATE THE TRAILER NEW WORDS AND FONTS FOR IT ... GIVE HIM THE SOLDIER
+# LOOK TOO AND GIVE HIM THAT FRENCH LOOK ON THE HORSE". Its hero is Bata Bing, the phipal
+# (pal.tsv). It plays in the same sky as the Acro Show (acro.tsv, another session's): Acro
+# City is the floating island, and the other fifteen Bold Cities lie under and round it. The
+# story is this session's own reading of the client's few words - every row here is a
+# proposal to be changed, none is the client's.
+#
+# show: its key; its title (one case); its kind; the minutes a part runs.
+show	acro-wars	ACRO WARS	Sky war saga	44
+# said: the story in a few lines.
+said	Acro City floats because sixteen bridges hold it up. When the Grounders cut them one by one to bring every city down to earth, the island has one horse left and one man nobody thought to send: Bata Bing, the phipal, keeper of the island's wardrobe, who has never sat a horse. In the Acro Wars nobody fires a shot. A city belongs to whoever can cross to it - by rope, by bridge, by leap - and a crossing held for one night is a city won. He is given the last horse, a museum's armour, a marshal's coat two sizes too grand and a glass face that lights up so his own side can find him in the dark. Sixteen cities, sixteen crossings, one way down that he will not take.
+# rule: how the war is fought, a line each.
+rule	No shot is fired. A city is taken by crossing to it and held by staying the night.
+rule	A bridge cut can be remade only from the far side.
+rule	Whoever touches the ground yields. The Grounders call that coming home.
+rule	The glass face must stay lit. An army follows a light it can see.
+#
+# player: one who is in it - its key; its name; what it is; who plays it (a head or look of
+# pal.tsv, `-` where nobody is made yet); a line on it.
+player	bata	Bata Bing	hero	head-02	The phipal. Kept the island's wardrobe, mended its uniforms, and is handed the war because he was the only one in the room who knew where the boots were.
+player	lamp	The Lamp	face	head-glass	His glass face: the plain helmet of the island's guard with his own eyes, glasses and beard drawn on it in light. He wears it at night and into every crossing.
+player	recruit	Bata the recruit	look	soldier	As he rides out: steel and a ruff borrowed from the island's museum, a red sash to be seen by.
+player	marshal	Marshal Bing	look	french	As he comes back: the two-cornered hat, the blue coat with gold, the red cloak. He says the coat is on loan.
+player	mocha	Mocha	horse	-	The last horse on the island. Will jump anything and stand for nothing. The designer's own horse (Drive: CASEY-ANIMAL-POSE-15-HORSE-MOCHA.blend), not on this machine yet.
+player	gravitas	Marshal Gravitas	rival	-	Leads the Grounders from the craters of Warp City. Has never lost a crossing, because he has never made one: he cuts the bridge and waits.
+player	lollipop	Lollipop	horse	-	Gravitas's parade horse, who would rather be Mocha's friend.
+#
+# front: a campaign - its number; its city (the city's folder name among the pictures, as
+# acro.tsv has them); its name; the crossing it turns on; what happens.
+front	1	acro-city	The First Cut	the east bridge	The east bridge falls at dawn. Bata Bing, sent to count the island's boots, is the last man on the far side of it, with a horse.
+front	2	warp-city	Low Ground	a leap across a crater	In Warp City a jump carries six times as far, and so does a fall. He meets Gravitas, who offers him the ground. He declines from mid-air.
+front	3	once-city	The Letter Gates	sixteen gates in one night	Every gate of Once City opens for one letter. He has to spell his way through before the candle towers go out.
+front	4	city-ruins	What Was Left	a bridge of rubble	The old Bold City was the first to come down. Its people build him a bridge out of what fell.
+front	5	roid-city	Wet Road	a road with no grip	Rain, signs, and a road Mocha will not trot on. The Roids light the way with every screen in the city.
+front	6	bozo-city	Market Day	the square at noon	The village will not take sides until the market is over. He holds a crossing with a barrow and a queue.
+front	7	forest	High Road	the tree tops	No bridge is left, so the road goes through the canopy. A horse learns to walk on branches.
+front	8	desert	The Moving Bridge	a dune that will not stay	The crossing is a dune, and it is a mile further on every morning.
+front	9	peep-city	Open Ground	nowhere to hide	Rolling hills, no walls. He is seen from everywhere, so he lights the Lamp and lets them look.
+front	10	lace-city	Thin Ice	a frozen river	The river holds a horse or a marshal, not both. Somebody has to walk.
+front	11	skim-city	Deck to Deck	a line of yachts	A bridge of boats across the bay, each skipper with a price.
+front	12	naim-city	The Queen's Leave	a causeway at low tide	The Queen of Naimia opens the causeway for six hours and not a minute more.
+front	13	swamp	Deep Bass	stepping lights	The only firm ground in the Swamp glows. It is also alive.
+front	14	loon-city	Under	a bridge under water	Loon City's bridge was never cut: it was only ever under the water. He rides it holding his breath and his hat.
+front	15	lava-city	The Forge	a bridge cast overnight	Lava City pours him a bridge. It will be cool enough to cross at dawn, if dawn comes first.
+front	16	wand-city	Sixteen Lights	the last bridge home	In the crystal caves the Lamp is answered sixteen times, once from every city, and the island is held up by all of them at once.
+#
+# part: the four parts of every campaign - its number; its key; its name; what it is.
+part	1	march	The March	He rides in. What the city is, and what was cut.
+part	2	parley	The Parley	He asks the city for a way across. It always costs something.
+part	3	crossing	The Crossing	The crossing itself.
+part	4	night	The Night	Holding it until morning, the Lamp lit.
+#
+# ---- The trailer.
+# face: the lettering - the title's face and the words' (each a file of the house's, from
+#   the workspace's top folder); how thick a letter's line of light is (of a letter's
+#   height); the title's colour; the words' colour. The client, 3 December: "for all the
+#   trailers use exotic fonts". The title is Graphigem, a Bold world's own display face the
+#   Acro Show's trailer does not use (it has BoldLook, Boldland and BoldCube); the words are
+#   Chatty Whims (Loras Spark was tried: its capital I is drawn like a 1, and SIXTEEN CITIES
+#   read wrong). The letters are drawn as their own outlines in light, as his glass face is:
+#   no letter is filled.
+# glow: each halo's reach (of the card's width) and strength; how far a line's middle is
+#   lifted toward white.
+# size: a card's pixels across and down. night: the ground a card is on (the ground his
+#   pictures are taken on, pal.tsv's, so a picture has no edge); how dark the picture beside
+#   the words is made (of 1).
+face	puikit/media/phi-media/fonts/Graphigem-Regular.woff2	puikit/src/tokens/fonts/phi/Chatty-Whims/ChattyWhims-Bold.woff2	0.035	#ff2fa8	#39ffd2
+glow	0.004	0.9	0.016	0.6	0.05	0.3	0.6
+size	1600	900
+night	#121116	0.35
+#
+# card: a card of the trailer, in order - its kind (word: a line of words; title: the title;
+# name: his name over what he is); how tall its letters are (of the card's height); the
+# picture under it (a file of the pal folder's `whole` or `face` pictures, `-` none); where
+# the picture's middle is set across the card (0 left, 1 right); its words (`|` a new line).
+card	word	0.085	-	0.5	HIGH OVER SIXTEEN CITIES|ONE ISLAND STILL FLOATS
+card	word	0.085	-	0.5	SIXTEEN BRIDGES HOLD IT UP
+card	word	0.11	-	0.5	THEY CUT THE FIRST AT DAWN
+card	word	0.075	whole/bata-bing-head-02-soldier-stand-front.png	0.74	THE ISLAND HAD ONE HORSE LEFT|AND ONE MAN NOBODY THOUGHT TO SEND
+card	word	0.075	face/bata-bing-head-02-quarter.png	0.26	HE KEPT THE WARDROBE|HE HAD NEVER SAT A HORSE
+card	word	0.085	face/bata-bing-head-glass-front.png	0.74	THEY GAVE HIM A FACE|HIS ARMY COULD FIND IN THE DARK
+card	word	0.085	-	0.5	NOBODY FIRES A SHOT|A CITY FALLS TO WHOEVER CAN CROSS TO IT
+card	word	0.075	whole/bata-bing-head-02-french-ride-quarter.png	0.27	SIXTEEN CITIES|SIXTEEN CROSSINGS
+card	word	0.10	whole/bata-bing-head-glass-french-stand-front.png	0.74	ONE WAY DOWN|HE WILL NOT TAKE IT
+card	name	0.12	whole/bata-bing-head-02-french-stand-quarter.png	0.24	BATA BING|THE PHIPAL
+card	title	0.24	-	0.5	ACRO|WARS
+card	word	0.07	-	0.5	HOLD THE SKY

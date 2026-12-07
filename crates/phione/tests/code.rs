@@ -14,9 +14,9 @@ use serde_json::Value;
 /// Phione sending through the fake on `port`, with `code` rows before the shipped code table.
 fn door(port: u16, code: &str) -> Door {
     let given = |name: &str| match name {
-        "PHIONE_MAIL_USER" => Some(USER.to_string()),
-        "PHIONE_MAIL_PASS" => Some(PASS.to_string()),
-        "PHIONE_KEY" => Some(WORD.to_string()),
+        "PHI_MAIL_USER" => Some(USER.to_string()),
+        "PHI_MAIL_PASS" => Some(PASS.to_string()),
+        "PHI_MAIL_KEY" => Some(WORD.to_string()),
         _ => None,
     };
     let mail = format!("host\t127.0.0.1\nport\t{port}\nsecurity\tnone\nwait\t5");

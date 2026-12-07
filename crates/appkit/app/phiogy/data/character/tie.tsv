@@ -1,0 +1,31 @@
+# The ways a ballet doll holds herself (script/character/doll.py; the dolls are doll.tsv),
+# written as act.tsv's moves are (act.py reads them), in a table of their own: the look's
+# own table has `turn` rows of another kind (a prop turned on a lathe).
+#
+# tie: seated on her stool (its top 0.50: her hip, 1.089 standing, sits 0.09 over it: down
+# 0.50) 0.40 behind her feet, her knees held together before her, bent forward over them,
+# one foot set out and the hand of the other side reaching down to its ankle, the other hand
+# on her knee, her eyes on the slipper.
+# Both are as the porcelain doll of the client's picture sits, measured on a grid (mark.tsv).
+lean	tie	0.171	0.306	-0.647	15.1	-8	1.7
+turn	tie	chest	14	0	0
+turn	tie	head	14	0	-10
+aim	tie	upper_arm_fk.R	-0.7	-0.12	-0.70
+aim	tie	forearm_fk.R	0.03	-0.34	-0.94
+aim	tie	upper_arm_fk.L	0.12	-0.77	-0.62
+aim	tie	forearm_fk.L	-0.75	-0.65	0.16
+step	tie	L	-0.235	-0.061	0.000	0	0	0
+step	tie	R	0.235	-0.099	0.000	0	0	0
+knee	tie	R	-0.019	0.257	0.610
+knee	tie	L	1.413	1.507	4.587
+lean	tie-other	-0.171	0.306	-0.647	15.1	8.0	-1.7
+turn	tie-other	chest	14	0	0
+turn	tie-other	head	14	0	10
+aim	tie-other	upper_arm_fk.L	0.70	-0.12	-0.70
+aim	tie-other	forearm_fk.L	-0.03	-0.34	-0.94
+aim	tie-other	upper_arm_fk.R	-0.12	-0.77	-0.62
+aim	tie-other	forearm_fk.R	0.75	-0.65	0.16
+step	tie-other	R	0.235	-0.061	0.000	0	0	0
+step	tie-other	L	-0.235	-0.099	0.000	0	0	0
+knee	tie-other	L	0.019	0.257	0.610
+knee	tie-other	R	-1.413	1.507	4.587

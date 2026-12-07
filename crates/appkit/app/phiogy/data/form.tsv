@@ -51,6 +51,16 @@ item	facts	attribute	item.attribute	attribute	-	-	fold
 item	text	comment	item.comment	comment	-	-	fold
 item	field	say	-	say	note/{ui/item}	-	-
 
+# The showroom beside its 3D view (part/mod.rs Desk::open_showroom): what
+# is in the scene, a part picked there the same as a press on the model;
+# its colour, from the kit's swatches, and its material, from the kit's
+# balls. No tree of folders, no sliders, no finish: those are the
+# library's own inspector (above), not a showroom's.
+wear	head	-	wear.head	-	-	-	-
+wear	tree	scene	item.scene	scene	ui/part	-	fold
+wear	swatch	paint	item.paint	paint	look/{ui/item}/{ui/part}	-	-
+wear	small	material	item.material	material	look/{ui/item}/{ui/part}/material	-	fold
+
 # A person's profile under who they are (part/person/held.rs): its tabs,
 # then each tab's block, shown while its tab is on: the facts of info and
 # stats, and the rest as grids that switch their layout, with a filter

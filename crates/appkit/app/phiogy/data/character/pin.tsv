@@ -1,0 +1,7 @@
+# The brooches (script/character/pin.py). pin-01 is the Queen of Naimia's: a pink ribbon bow
+# and, under it, a small oval picture framed in clear stones, on her left.
+#
+# pin: name; collection. piece: the brooch; how far from the middle it is pinned (metres, to
+# the character's left) and how far under the neck's foot; its parts, as an earring's.
+pin	pin-01	naimia
+piece	pin-01	0.078	0.150	bow:rose:0.042 frame:mist:0.020:0.015:16:0.0015:crystal

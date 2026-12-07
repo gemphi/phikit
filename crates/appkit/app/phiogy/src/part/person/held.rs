@@ -50,11 +50,17 @@ fn table(word: &str) -> Vec<Vec<&'static str>> {
     data::row(data::PROFILE).into_iter().filter(|row| row.first() == Some(&word)).map(|row| row[1..].to_vec()).collect()
 }
 
-fn tabs() -> Vec<Tab> {
-    table("tab").into_iter().map(|row| {
-        let at = |i: usize| row.get(i).map(|cell| cell.to_string()).unwrap_or_default();
-        Tab { key: at(0), show: at(1), icon: at(2), kind: at(3), place: at(4).split_whitespace().map(str::to_string).collect(), sort: at(5), facet: at(6), name: at(7) }
-    }).collect()
+/// The tabs of data/profile.tsv, read once: the form asks for its lists
+/// several times a frame, and reading the table each time made a
+/// person's page draw four times as slowly as a room (6 December 2026).
+fn tabs() -> &'static [Tab] {
+    static READ: std::sync::OnceLock<Vec<Tab>> = std::sync::OnceLock::new();
+    READ.get_or_init(|| {
+        table("tab").into_iter().map(|row| {
+            let at = |i: usize| row.get(i).map(|cell| cell.to_string()).unwrap_or_default();
+            Tab { key: at(0), show: at(1), icon: at(2), kind: at(3), place: at(4).split_whitespace().map(str::to_string).collect(), sort: at(5), facet: at(6), name: at(7) }
+        }).collect()
+    })
 }
 
 /// Whether a record is somebody's by a tab's `where`: every `field=value`
@@ -97,11 +103,17 @@ struct Kept {
 pub struct Held {
     desk: Desk,
     kept: RefCell<Kept>,
+    /// As a page of the trail, whose it is: the trail's person, not the
+    /// one beside the room.
+    page: Option<Rc<RefCell<Option<String>>>>,
 }
 
 impl Held {
     fn who(&self) -> String {
-        self.desk.now.who.borrow().clone().unwrap_or_default()
+        match &self.page {
+            Some(own) => own.borrow().clone().unwrap_or_default(),
+            None => self.desk.now.who.borrow().clone().unwrap_or_default(),
+        }
     }
 
     /// What the person shown holds, read again when another is shown.
@@ -121,6 +133,12 @@ impl Held {
     fn cards(&self, key: &str) -> Vec<Card> {
         self.fresh();
         self.kept.borrow().cards.iter().find(|(name, _)| name == key).map(|(_, cards)| cards.clone()).unwrap_or_default()
+    }
+
+    /// How many cards a tab holds, none copied.
+    fn count(&self, key: &str) -> usize {
+        self.fresh();
+        self.kept.borrow().cards.iter().find(|(name, _)| name == key).map_or(0, |(_, cards)| cards.len())
     }
 
     /// The facts, or the figures.
@@ -202,7 +220,7 @@ impl Held {
     fn stats(&self, id: &str) -> Vec<Row> {
         let (book, text) = (self.desk.book(), &self.desk.text);
         let every = tabs();
-        let mut row: Vec<Row> = every.iter().filter(|tab| !matches!(tab.show.as_str(), "info" | "stat")).map(|tab| (tab, self.cards(&tab.key).len())).filter(|(_, n)| *n > 0)
+        let mut row: Vec<Row> = every.iter().filter(|tab| !matches!(tab.show.as_str(), "info" | "stat")).map(|tab| (tab, self.count(&tab.key))).filter(|(_, n)| *n > 0)
             .map(|(tab, n)| vec![tab.key.clone(), text.get(&format!("person.{}", tab.key)).to_string(), grouped(n as u64)]).collect();
         for sum in table("sum").into_iter().filter(|sum| sum.len() >= 4) {
             let Some(tab) = every.iter().find(|tab| tab.key == sum[0]) else { continue };
@@ -217,11 +235,11 @@ impl Held {
 
     /// The tabs that hold something, and the one on.
     fn shown(&self) -> (Vec<Tab>, String) {
-        let shown: Vec<Tab> = tabs().into_iter().filter(|tab| match tab.show.as_str() {
+        let shown: Vec<Tab> = tabs().iter().filter(|tab| match tab.show.as_str() {
             "info" => !self.kept(false).is_empty(),
             "stat" => !self.kept(true).is_empty(),
-            _ => !self.cards(&tab.key).is_empty(),
-        }).collect();
+            _ => self.count(&tab.key) > 0,
+        }).cloned().collect();
         let kept = self.desk.shelf.get(TAB);
         let on = shown.iter().find(|tab| tab.key == kept).or(shown.first()).map(|tab| tab.key.clone()).unwrap_or_default();
         (shown, on)
@@ -237,7 +255,7 @@ impl Held {
                     let word = text.get(&format!("person.{}", tab.key));
                     let said = match tab.show.as_str() {
                         "info" | "stat" => word.to_string(),
-                        _ => format!("{word} {}", grouped(self.cards(&tab.key).len() as u64)),
+                        _ => format!("{word} {}", grouped(self.count(&tab.key) as u64)),
                     };
                     vec![tab.key.clone(), said, tab.icon.clone()]
                 }).collect()
@@ -251,7 +269,7 @@ impl Held {
                 if self.shown().1 != key {
                     return Vec::new();
                 }
-                let show = tabs().into_iter().find(|tab| tab.key == key).map(|tab| tab.show).unwrap_or_default();
+                let show = tabs().iter().find(|tab| tab.key == key).map(|tab| tab.show.clone()).unwrap_or_default();
                 match (show.as_str(), facet) {
                     ("info", _) => self.kept(false),
                     ("stat", _) => self.kept(true),
@@ -283,7 +301,7 @@ impl Held {
             _ => cards.sort_by(|a, b| b.rank.total_cmp(&a.rank).then_with(|| b.end.cmp(&a.end))),
         }
         // A card with neither picture nor face wears its tab's icon.
-        let icon = tabs().into_iter().find(|tab| tab.key == key).map(|tab| tab.icon).unwrap_or_default();
+        let icon = tabs().iter().find(|tab| tab.key == key).map(|tab| tab.icon.clone()).unwrap_or_default();
         cards.into_iter().map(|card| {
             let mark = match card.picture.is_empty() && card.face.is_empty() {
                 true => icon.clone(),
@@ -304,7 +322,14 @@ impl Held {
                 desk.open_record(kind, id);
             }
             Some(("room", id)) => _ = desk.show(id),
-            Some(("who", id)) => *desk.now.who.borrow_mut() = Some(id.to_string()),
+            // Another person: as a page, another page on the trail.
+            Some(("who", id)) => match &self.page {
+                Some(_) => {
+                    let name = desk.person(id).map(|one| one.name).unwrap_or_default();
+                    desk.wish.borrow_mut().push(appkit::pui::window::PDeed::Go(appkit::pui::window::PStep::new(super::PAGE, id, &name)));
+                }
+                None => *desk.now.who.borrow_mut() = Some(id.to_string()),
+            },
             _ => {}
         }
     }
@@ -365,7 +390,13 @@ pub fn tables() -> (String, String) {
 
 /// The profile's form, its lists and values from a person's records.
 pub fn form(desk: &Desk) -> PForm {
-    let held = Rc::new(Held { desk: desk.clone(), kept: RefCell::default() });
+    form_of(desk, None)
+}
+
+/// The same form, as a page of the trail: whose it is, the cell the
+/// trail tells.
+pub fn form_of(desk: &Desk, page: Option<Rc<RefCell<Option<String>>>>) -> PForm {
+    let held = Rc::new(Held { desk: desk.clone(), kept: RefCell::default(), page });
     let rows = held.clone();
     let state: Vec<(String, Rc<dyn PState>)> = vec![("who".to_string(), held), ("ui".to_string(), desk.shelf.clone())];
     let (form, list) = tables();
@@ -384,7 +415,7 @@ mod tests {
         let kinds = Book::kinds();
         let book = Book::read(&Kept::none(), &kinds.iter().map(String::as_str).collect::<Vec<_>>());
         let count = |key: &str, id: &str| {
-            let tab = tabs().into_iter().find(|tab| tab.key == key).expect("a tab of the table");
+            let tab = tabs().iter().find(|tab| tab.key == key).expect("a tab of the table");
             let me = book.record(&own(), id).map(|found| &found.row);
             book.of(&tab.kind).iter().filter(|found| theirs(&tab, &found.row, id, me)).count()
         };

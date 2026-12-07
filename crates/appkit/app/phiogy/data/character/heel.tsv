@@ -1,49 +1,200 @@
-# The heels built from the runway's own boot-and-heel study (script/character/heel.py reads
-# CW-BOOT-RENDER-ETHAN.blend, in the Downloads folder): its five heeled styles (the six boot
-# styles in the same file are left out), each a style's own many detail meshes joined into one
-# whole, worn on both feet in place of the file's own flat shoe. Every wearer's own colour is
-# its own dress's, set fresh each colourway (there is no photographed leather in the source
-# file to carry over, only one flat black material).
+# The shoes worn in place of the character file's own flat shoe (script/character/heel.py):
+# five series - 09, 10, 11, 13, 14 - each a heel, an ankle boot and a high boot, and the
+# Queen of Naimia's own. Three files of the designer's, all read, none written to: `shoe`
+# holds the polished shoes; `study` holds every shoe beside the designer's own posed reference
+# foot, the rig keyed one frame a shoe; `queen` holds the Queen's shoe on its own posed foot.
+# heel_measure.py reads, at each shoe's frame, how far that foot is turned in it, where the
+# shoe sits against it and how clear a shaft stands of the leg, and writes heel-fit.tsv;
+# heel.py turns our character's own feet the same and puts the shoe in the same place.
 #
-# heel	name	collection (as the source file names it)
-heel	ankle-heel-09	Ankle Heel 09 (Frame 02)
-heel	heel-09	Heel 09 (Frame 03)
-heel	heel-11	Heel 11 (Frame 09)
-heel	heel-13	Heel 13 (Frame 13)
-heel	heel-14	Heel 14 (Frame 16)
+# file	which	path
+file	shoe	C:/Users/phiac/Downloads/CW-BOOT-RENDER-ETHAN.blend
+file	study	C:/Users/phiac/Downloads/CW-BOOT-LENNOX-ETHAN.blend
+file	queen	C:/Users/phiac/Downloads/High_Heel_11.blend
+# rigged: the designer's shoes weighted to the character's own rig, on her own character
+# (item.tsv names what is in it; item.py keeps each in a file of its own).
+file	rigged	C:/Users/phiac/Downloads/FEMALE-SHOES-RIGGED-06.blend
+# study: a file with a posed foot to measure against; its rig; its foot.
+study	study	rig.002	Feet.002
 #
-# Who wears which: the 32 phigal characters, a plain round of the five styles.
+# heel: name; the file its shape is taken from and its collections there (`|` between); the
+# file it is measured in, its collection there and its frame. Eighteen: series 09 to 14, each
+# its own heel, ankle boot and high boot. The polished file (saved 2026-12-03 00:23) holds
+# series 10 as one high boot three times and series 11 as one heel three times - the client:
+# "some shoes are tripled or doubled" (2026-12-03) - so heel 10, ankle boot 10, ankle boot 11
+# and high boot 11 are the study's own shapes, each a shoe of its own, and so is all of
+# series 12, which the polished file leaves out. The rest are the polished file's.
+heel	heel-09	shoe	Heel 09 (Frame 03)	study	Heel 09 (Frame 03)	3
+heel	ankle-09	shoe	Ankle Heel 09 (Frame 02)	study	Ankle Heel 09 (Frame 02)	2
+heel	high-09	shoe	High Boot 09.001 (Frame 01)	study	High Boot 09.001 (Frame 01)	1
+heel	heel-10	study	Heel 10 (Frame 06)	study	Heel 10 (Frame 06)	6
+heel	ankle-10	study	Ankle Boot 10 (Frame 05)	study	Ankle Boot 10 (Frame 05)	5
+heel	high-10	shoe	High Boot 10 (Frame 04)	study	High Boot 10 (Frame 04)	4
+heel	heel-11	shoe	Heel 11 (Frame 09)	study	Heel 11 (Frame 09)	9
+heel	ankle-11	study	Ankle Boot 11 Frame 08)	study	Ankle Boot 11 Frame 08)	8
+heel	high-11	study	High Boot 11 (Frame 07)	study	High Boot 11 (Frame 07)	7
+heel	heel-12	study	Heel 12 (Frame 12)	study	Heel 12 (Frame 12)	12
+heel	ankle-12	study	Ankle Boot 12 (Frame 11)	study	Ankle Boot 12 (Frame 11)	11
+heel	high-12	study	High Boot 12 (Frame 10)	study	High Boot 12 (Frame 10)	10
+heel	heel-13	shoe	Heel 13 (Frame 13)	study	Heel 13 (Frame 13)	13
+heel	heel-13-square	shoe	Heel 13 (Frame 13)	study	Heel 13 (Frame 13)	13
+heel	ankle-13	shoe	Ankle Boot 13 (Frame 14)	study	Ankle Boot 13 (Frame 14)	14
+heel	ankle-13-square	shoe	Ankle Boot 13 (Frame 14)	study	Ankle Boot 13 (Frame 14)	14
+heel	high-13	shoe	High Boot 13  (Frame 15)	study	High Boot 13  (Frame 15)	15
+heel	heel-14	shoe	Heel 14 (Frame 16)	study	Heel 14 (Frame 16)	16
+heel	ankle-14	shoe	Ankle Boot 14 (Frame 17)	study	Ankle Boot 14 (Frame 17)	17
+heel	high-14	shoe	High Boot 14 (Frame 18)	study	High Boot 14 (Frame 18)	18
 #
-# worn	character	heel
-worn	phigal-01	ankle-heel-09
-worn	phigal-02	heel-09
-worn	phigal-03	heel-11
-worn	phigal-04	heel-13
-worn	phigal-05	heel-14
-worn	phigal-06	ankle-heel-09
-worn	phigal-07	heel-09
-worn	phigal-08	heel-11
-worn	phigal-09	heel-13
-worn	phigal-10	heel-14
-worn	phigal-11	ankle-heel-09
-worn	phigal-12	heel-09
-worn	phigal-13	heel-11
-worn	phigal-14	heel-13
-worn	phigal-15	heel-14
-worn	phigal-16	ankle-heel-09
-worn	phigal-17	heel-09
-worn	phigal-18	heel-11
-worn	phigal-19	heel-13
-worn	phigal-20	heel-14
-worn	phigal-21	ankle-heel-09
-worn	phigal-22	heel-09
-worn	phigal-23	heel-11
-worn	phigal-24	heel-13
-worn	phigal-25	heel-14
-worn	phigal-26	ankle-heel-09
-worn	phigal-27	heel-09
-worn	phigal-28	heel-11
-worn	phigal-29	heel-13
-worn	phigal-30	heel-14
-worn	phigal-31	ankle-heel-09
-worn	phigal-32	heel-09
+# cut: a shoe; the height it is cut down to, in its own file (metres). None now: every shoe
+# of a series is its own shape.
+# The Queen of Naimia's own sandal (High_Heel_11.blend) is set aside: she wears series 14.
+# To bring it back: `study queen rig Feet`, `tint queen Material.004`, `bare queen` and
+# heel	queen	queen	Heel_grp|Stitches	queen	Heel_grp	57
+#
+# tint: a shoe; its materials (as its file names them) that take the wearer's colour, the rest
+# keeping their own. A shoe not named here is all the wearer's colour (the polished shoes
+# carry one flat black, no leather). The Queen's: its straps; its sole, insole, buckle and
+# stitches stay as the designer coloured them.
+#
+# bare: a shoe that leaves the foot bare between its straps (a sandal): the skin under it is
+# all drawn. Under every other shoe the skin it closes over is left undrawn.
+bare	sandal-50
+bare	sandal-11
+#
+# without: a piece a shoe is worn and pictured without (collection, piece, as the files name
+# them). Heel 14's first lowest side panel lies along its sole by the toe and stands out past
+# it; the polished file has a second one in its place.
+without	Heel 14 (Frame 16)	Side detail 01.008
+# Sneaker 01's spare leather lace is parked between the two shoes, shown.
+without	sneaker-01	Braided_Leather_GEO
+#
+# picture: the eight heeled shoes of the study, pictured each on its own (heel_picture.py),
+# in the designer's order, the first, unfinished one last. name, collection or object.
+picture	heel-001	Ankle Heel 09 (Frame 02)
+picture	heel-002	Heel 09 (Frame 03)
+picture	heel-003	Heel 10 (Frame 06)
+picture	heel-004	Heel 11 (Frame 09)
+picture	heel-005	Heel 12 (Frame 12)
+picture	heel-006	Heel 13 (Frame 13)
+picture	heel-007	Heel 14 (Frame 16)
+picture	heel-008	Heels-01.001
+#
+# view: the six sides a shoe is pictured from: name, and where the camera stands from it
+# (x across, +x its outer side; y along, -y its toe; z up). side: pixels a side. sample: rays
+# a pixel. lens: millimetres.
+view	front	0	-1	0.12
+view	back	0	1	0.12
+view	outer	1	0	0.12
+view	inner	-1	0	0.12
+view	quarter	0.72	-0.62	0.32
+view	top	0	-0.02	1
+side	1440
+sample	128
+lens	85
+# material: the shoes' material, as the shoe file names it (the study's shoes carry none).
+material	BOOT-BLACK
+#
+# allow: what the clipping test (heel_check.py) reads of a shoe on our character, and how much
+# worse than the same shoe on the designer's own foot it may be: sunk (the share of the shoe
+# inside the skin, in hundredths), deep (how deep, millimetres), through (the share of the
+# skin under it standing outside its wall, in hundredths), seat (how far the heel hangs over
+# its seat, millimetres), ball (the same of the ball of the foot over the sole), toe (how far
+# the toes reach past its front, millimetres).
+allow	sunk	1.0
+allow	deep	1.0
+allow	through	2.0
+allow	seat	3.0
+allow	ball	3.0
+allow	toe	3.0
+#
+# stance: how a shoe weighted to the rig (bound.py; item.tsv names them) is stood. level: its
+# heel's underside counts as down with its sole when within this of it (metres) - such a shoe
+# turns the feet nothing; most: the furthest the feet are turned for one (degrees); front: the
+# share of its length, from its toe, that is its sole under the ball.
+stance	level	0.002
+stance	most	60
+stance	front	0.40
+# round: a piece of such a shoe under this many points is rounded this many levels as it is
+# brought in (the designer's own rounding, up to that) - the first row it comes under; a
+# finer piece is left as modelled. (High boot 02 is modelled angular at 57 thousand points a
+# boot and is smooth only rounded.)
+round	6000	2
+round	60000	1
+#
+# worn: who; the shoes worn, turn about through the colourways, each in the colourway's own
+# dress colour. Each character wears the whole of one series (a plain round of 09, 10, 11,
+# 13 and 14) and, between its three, the three Whims sneakers that are bound to the rig - six
+# shoes a character. Series 12 is worn by no one: it is unfinished in the designer's file (4 to
+# 5 cm longer than the foot it is drawn beside, its heel in folds - the client: "6th one from
+# the last is having issues", 2026-12-03); its three stay as shoes of the table and as items. Sneaker 04 is worn by no one (its
+# sole lies in pieces in the designer's file). The other shoes of the rigged file - 01, 02,
+# 03, 04, 11, 17, 50 - carry the numbers of the PR heels, which the client said not to touch
+# (2026-12-03): they are kept as items and worn by no one. A look (role.tsv) wears a high
+# boot of the five; the Queen of Naimia series 14.
+worn	phigal-01	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-02	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	phigal-03	heel-11	sneaker-01	ankle-11	sneaker-02	high-11	sneaker-03
+worn	phigal-04	heel-13	sneaker-01	ankle-13	sneaker-02	high-13	sneaker-03
+worn	phigal-05	heel-14	sneaker-01	ankle-14	sneaker-02	high-14	sneaker-03
+worn	phigal-06	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-07	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	phigal-08	heel-11	sneaker-01	ankle-11	sneaker-02	high-11	sneaker-03
+worn	phigal-09	heel-13	sneaker-01	ankle-13	sneaker-02	high-13	sneaker-03
+worn	phigal-10	heel-14	sneaker-01	ankle-14	sneaker-02	high-14	sneaker-03
+worn	phigal-11	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-12	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	phigal-13	heel-11	sneaker-01	ankle-11	sneaker-02	high-11	sneaker-03
+worn	phigal-14	heel-13	sneaker-01	ankle-13	sneaker-02	high-13	sneaker-03
+worn	phigal-15	heel-14	sneaker-01	ankle-14	sneaker-02	high-14	sneaker-03
+worn	phigal-16	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-17	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	phigal-18	heel-11	sneaker-01	ankle-11	sneaker-02	high-11	sneaker-03
+worn	phigal-19	heel-13	sneaker-01	ankle-13	sneaker-02	high-13	sneaker-03
+worn	phigal-20	heel-14	sneaker-01	ankle-14	sneaker-02	high-14	sneaker-03
+worn	phigal-21	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-22	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	phigal-23	heel-11	sneaker-01	ankle-11	sneaker-02	high-11	sneaker-03
+worn	phigal-24	heel-13	sneaker-01	ankle-13	sneaker-02	high-13	sneaker-03
+worn	phigal-25	heel-14	sneaker-01	ankle-14	sneaker-02	high-14	sneaker-03
+worn	phigal-26	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-27	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	phigal-28	heel-11	sneaker-01	ankle-11	sneaker-02	high-11	sneaker-03
+worn	phigal-29	heel-13	sneaker-01	ankle-13	sneaker-02	high-13	sneaker-03
+worn	phigal-30	heel-14	sneaker-01	ankle-14	sneaker-02	high-14	sneaker-03
+worn	phigal-31	heel-09	sneaker-01	ankle-09	sneaker-02	high-09	sneaker-03
+worn	phigal-32	heel-10	sneaker-01	ankle-10	sneaker-02	high-10	sneaker-03
+worn	look-royal-blue	high-09
+worn	look-purple	high-10
+worn	look-green	high-11
+worn	look-rust	high-13
+worn	look-mustard	high-14
+worn	look-crimson	high-09
+worn	look-magenta	high-10
+worn	look-teal	high-11
+worn	look-burnt-orange	high-13
+worn	look-cobalt	high-14
+worn	look-lilac	high-09
+worn	look-emerald	high-10
+worn	look-coral	high-11
+worn	look-navy	high-13
+worn	look-gold	high-14
+worn	look-ivory	high-09
+worn	queen-of-naimia	heel-14	ankle-14	high-14
+worn	look-sky	high-09
+worn	look-rose	high-10
+worn	look-olive	high-11
+worn	look-plum	high-13
+worn	look-sand	high-14
+worn	look-mint	high-09
+worn	look-wine	high-10
+worn	look-slate	high-11
+worn	look-peach	high-13
+worn	look-turquoise	high-14
+worn	look-lavender	high-09
+worn	look-chocolate	high-10
+worn	look-charcoal	high-11
+worn	look-lemon	high-13
+worn	look-blush	high-14
+worn	look-forest	high-09
+worn	look-ink	heel-13
+worn	look-jet	heel-14

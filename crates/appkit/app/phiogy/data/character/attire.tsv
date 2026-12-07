@@ -1,0 +1,143 @@
+# The clothes of the designer's look files (C:/Users/phiac/Downloads/LS-DESIGNS), worn by our
+# character (script/character/attire.py). The designer modelled two of the sketched looks on
+# a mannequin - the blue tiered jacket with its top and shorts, the mustard layered coat with
+# its top and pleated skirt - and left the rest as outlines. Every other look of the sketches
+# (LS-DESIGNS/STRICT-REFERENCES) is made here out of those done pieces: taken whole, or cut.
+# The files are only read.
+#
+# file: which; path. mannequin: a file's rig and its body, as it names them. The mannequin is
+# not our character (shorter in the body, other limbs), but its rig names every bone the
+# clothes are weighted to as ours does: a piece is carried bone by bone from the one to the
+# other at rest, then set on our skin as far off it as it stood off the mannequin's.
+file	design-01	C:/Users/phiac/Downloads/LS-DESIGNS/LS-DESIGN-01/MANNEQUIN-01-RIGGED-LS-BATA-DESIGN-05-OPTION-01-002.blend
+file	design-02	C:/Users/phiac/Downloads/LS-DESIGNS/LS-DESIGN-02/MANNEQUIN-01-RIGGED-LS-BATA-DESIGN-05-OPTION-02.blend
+mannequin	design-01	rig.008	Female-Mannequin-Body-01.003
+mannequin	design-02	rig.008	Female-Mannequin-Body-01.003
+#
+# piece: name; file; the object it is there; then how it is cut, if it is (each `how:axis:at`,
+# metres, in the mannequin's own rest space - arms straight out along x, z up):
+#   above:z:1.07   only what lies above that height        below:z:1.32   only what lies below
+#   within:x:0.47  only what lies within that far of the middle, either side
+# The designer's own six, whole:
+piece	top-mock	design-01	dress-shirt
+piece	jacket-tier	design-01	jacket
+piece	shorts	design-01	SHORTS
+piece	top-vee	design-02	DRESS-SHIRT
+piece	coat-tier	design-02	JACKET
+piece	skirt-pleat	design-02	SHORTS
+# Made of them (the mannequin's waist is at 1.08, its bust at 1.27, its shoulder joints 0.16
+# either side of the middle, its elbows at 0.36, its wrists at 0.58; the skirt hangs from
+# 1.10 to 0.72, the coat from 1.44 to 0.68):
+#   the tops ended over the navel; the mock-neck top without neck and shoulders, a band, and
+#   that ended over the navel too, a bandeau;
+#   the pleated skirt shorter;
+#   the tiered jacket ended at the waist with three-quarter sleeves, and without sleeves;
+#   the layered coat as its upper tiers alone, a cape, and ended above the knee tier.
+piece	top-mock-crop	design-01	dress-shirt	above:z:1.175
+piece	top-vee-crop	design-02	DRESS-SHIRT	above:z:1.175
+piece	top-band	design-01	dress-shirt	below:z:1.315
+piece	top-bandeau	design-01	dress-shirt	below:z:1.315	above:z:1.175
+piece	skirt-mini	design-02	SHORTS	above:z:0.83
+piece	jacket-crop	design-01	jacket	above:z:1.085	within:x:0.47
+piece	jacket-vest	design-01	jacket	within:x:0.20
+piece	coat-cape	design-02	JACKET	above:z:1.13
+piece	coat-mid	design-02	JACKET	above:z:0.92
+#
+# skin: the parts of our character a piece is set on. ease: the least a piece stands off our
+# skin (metres). settle: how many times what moves a piece onto our skin is evened out along
+# it. round: the levels a piece is rounded, as the designer rounds them. cover: skin with
+# cloth within this far outside it (metres) is left undrawn under a look, where the skin all
+# round it for `ring` points is covered too - it cannot show through the cloth then, and a
+# skirt standing off the leg hides nothing.
+skin	body	skin
+ease	0.004
+settle	12
+round	2
+cover	0.03
+ring	2
+# clear: how many times a piece's cage is raised where, rounded, it still lies in our skin.
+# still: under this height (the mannequin's rest space: its sleeves lie above it, straight
+# out) a point of a piece does not go with the bones whose names begin so - the designer's
+# coat has its skirt weighted to the arms, which holds in the mannequin's own pose only.
+clear	4
+# fit: a point of a piece within this far of the mannequin's skin (metres) is fitted - it is
+# set on our skin; a point farther off hangs, and keeps its place by the fitted ones it hangs
+# from. hang: how many times the hanging points are settled between the points beside them.
+fit	0.02
+hang	60
+# trunk: the bones (the starts of their names) that are the trunk's: a point's weight on them
+# goes by the body's own heights and outline (torso.py), not bone by bone - the two rigs split
+# the spine at different places. reach: how far from the trunk's middle its skin is looked for
+# (metres; past it an arm lies along the way, not the trunk). even: how many times how far a
+# piece's points go is evened out along it.
+trunk	DEF-spine	DEF-pelvis
+reach	0.35
+even	4
+still	1.25	DEF-upper_arm	DEF-forearm	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+#
+# look: an outfit; its pieces, undermost first. It is worn by the role of the same name
+# (role.tsv, which gives its colour and who plays it) in place of the character file's own
+# dress, top, jacket and belt. Sixteen: the two the designer modelled (royal blue, mustard),
+# the sketches' others as far as the done pieces make them, and their layers, lengths and
+# necklines changed about - a short skirt, a top over the navel, a cape for a coat.
+look	look-royal-blue	top-mock	shorts	jacket-tier
+look	look-mustard	top-vee	skirt-level	coat-flounce
+look	look-crimson	top-mock	shorts
+look	look-purple	top-mock-crop	shorts
+look	look-green	top-bandeau	skirt-pleat	jacket-crop
+look	look-magenta	top-bandeau	skirt-mini	jacket-crop
+look	look-rust	top-bardot-balloon	shorts
+look	look-teal	top-bardot-flutter	shorts
+look	look-burnt-orange	top-vee-crop	skirt-mini	coat-flounce
+look	look-cobalt	top-mock	skirt-pleat	jacket-tier
+look	look-lilac	top-vee	skirt-mini
+look	look-emerald	top-mock-crop	skirt-pleat
+look	look-coral	top-vee-crop	shorts	jacket-vest
+look	look-navy	top-band	skirt-mini	jacket-vest
+look	look-gold	top-mock	skirt-mini	coat-flounce-mid
+look	look-ivory	top-bandeau	shorts	jacket-tier
+# The designer's layered coat was left with tiers on its front only and a plain back dipping
+# under them; its looks (mustard, burnt orange, gold) wear the coat made whole instead
+# (tailor.tsv), and rust and teal the sketches' off-shoulder ruffled top, which nobody modelled.
+# Sixteen more, made to measure (tailor.tsv) and worn with the designer's shorts: every hem
+# level, both sides alike, and the eight sleeves among them - cap, flutter, puff, cape,
+# three-quarter, bell, balloon, tiered.
+look	look-sky	top-tank	skirt-ruffle
+look	look-rose	top-crop-puff	skirt-level
+look	look-olive	shorts	coat-trench
+look	look-plum	top-halter	skirt-wrap
+look	look-sand	top-shell-bell	skirt-pencil
+look	look-mint	top-bandeau-made	shorts	jacket-duster
+look	look-wine	top-corset	skirt-midi	jacket-bolero-puff
+look	look-slate	top-vee-tiered	shorts
+look	look-peach	top-bardot-flutter	skirt-ruffle
+look	look-turquoise	top-shell-cap-peplum	skirt-pencil
+look	look-lavender	top-crop-cape	skirt-a
+look	look-chocolate	top-tank	skirt-level	jacket-box-bell
+look	look-charcoal	top-vee-quarter	skirt-midi
+look	look-lemon	top-halter	shorts	jacket-duster-vest
+look	look-blush	top-corset-peplum	skirt-a	jacket-bolero-tiered
+look	look-forest	top-shell-balloon	skirt-wrap
+# Two more, from the client's film still (tailor.tsv): the cropped stand-collar jacket over a
+# long narrow skirt, and the strapless gown with its beaded bust.
+look	look-ink	skirt-column	jacket-spencer
+look	look-jet	dress-gown	bodice-bead
+# over: the pieces worn over others; beneath: the fitted pieces they are worn over (tops and
+# shorts - not a skirt, which stands off the body and would push a jacket out with it). An
+# outer piece is raised clear of every one of those, so none shows through it.
+over	jacket-tier	jacket-crop	jacket-vest	coat-tier	coat-mid	coat-cape	coat-flounce	coat-flounce-mid	jacket-box-bell	jacket-bolero-puff	jacket-bolero-tiered	jacket-duster	jacket-duster-vest	coat-trench	jacket-spencer	bodice-bead
+beneath	top-mock	top-mock-crop	top-vee	top-vee-crop	top-band	top-bandeau	shorts
+# skinned: a fitted piece (one of `beneath`) takes the weights of her own skin under it, so
+# it bends as she does in any pose; how many times those are evened out along it (none: the
+# designer's cages are coarse, and evening them out draws a hem toward the hip it hangs from).
+skinned	0
+# hung: the designer's skirts, which hang from her hips: they take her trunk's and her legs'
+# skin's weights too, so a stepping leg carries the skirt before it and does not come through
+# it; first, how many times those are evened out along the skirt.
+hung	1	skirt-pleat	skirt-mini
+# arm: how far down from straight out the arms hang while an outfit is pictured (degrees; the
+# cast's own standing is 80): a little out from the body, so the hands clear a skirt's or a
+# coat's hem instead of standing in it.
+arm	66
+# instead: what a look is worn in place of (the character file's own parts).
+instead	dress	dress_top	jacket	belt

@@ -1,0 +1,12 @@
+# A pose set by hand over its picture (as Phiogy's Pose pen writes one), from the client's
+# pictures of 4 December 2026: the picture, what the pose is of (the move and its table),
+# where the picture was taken from, and a mark a joint it shows, in hundredths of the whole
+# picture across and down (read off a grid of hundredths). A picture that shows only part of
+# her marks only that part; the mending leaves the rest as it is (pose.py, partial).
+folder	.
+picture	showgirl-head	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/showgirl-head.webp	0	0	1	1
+of	showgirl-head	pose/showgirl	showgirl	shod	silver	ground
+view	showgirl-head	0	-1	0.05
+mark	showgirl-head	head	57.50	30.00
+mark	showgirl-head	nose	54.80	34.00
+mark	showgirl-head	neck	57.50	59.00

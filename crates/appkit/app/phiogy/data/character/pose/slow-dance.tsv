@@ -1,0 +1,121 @@
+# The slow dance (script/character/lizzy_duet.py; the client, 6 December 2026: "bring in the
+# slow dance and love on the stage"): the shop's lady and a partner of the phipal cast, close,
+# five figures - the hold, the sway, her turn under his arm, the dip, the embrace. Our own
+# characters and our own steps. Her space: her front toward -y, her left +x; heights in metres
+# from the floor. His rows are in his own space as hers are in hers.
+#
+# partner: who dances with her - a phipal of the cast (pal/cast/<key>.blend, all of him in a
+# collection by his key) - and how much taller than her he stands (the top of his neck over
+# hers, metres; the cast's men are made smaller, so he is scaled to it); look: what she wears
+# for it, and its colourway.
+partner	bata-bing	0.06
+look	lizzy-gala	night
+# stage: where they dance - on the Lizzy shop's floor (lizzy-shop.tsv), before her couch, x y
+# there; how far the shop is turned about them (degrees): a quarter turn, so the audience sees
+# the two of them side by side, from beside them (the `side` eye).
+stage	0.00	-0.80	90
+#
+# figure: a figure of the dance - its name; her move; his move; where he stands from her (x y)
+# and how far he is turned (degrees: 180 faces her).
+figure	hold	slow-hold-her	slow-hold-him	0.00	-0.47	180
+figure	sway	slow-sway-her	slow-sway-him	0.00	-0.47	180
+figure	turn	slow-turn-her	slow-turn-him	-0.10	-0.50	180
+figure	dip	slow-dip-her	slow-dip-him	0.00	-0.38	180
+figure	embrace	slow-embrace-her	slow-embrace-him	0.00	-0.34	180
+# eye: each picture of a figure - its name; the eye from the middle of the two of them (x y z,
+# her space; z from the floor); lens (mm). From beside them, the one side and the other.
+eye	side	5.20	-0.25	1.25	50
+eye	other	-5.20	-0.25	1.25	50
+#
+# join: two hands held together - the figure; her hand's side; his; where they meet, from the
+# middle of her shoulder and his on those sides (x y z in her space).
+join	hold	R	L	-0.22	0.00	0.05
+join	sway	R	L	-0.24	0.00	0.02
+join	turn	R	L	0.00	0.00	0.40
+join	dip	R	L	-0.40	0.00	0.10
+# touch: a hand laid on the other - the figure; whose hand (her or him); its side; whose body;
+# the bone it lies on (its head); how far from that, in that one's own space (x y z).
+touch	hold	her	L	him	DEF-upper_arm.R	-0.04	-0.02	0.12
+touch	hold	him	R	her	DEF-spine.003	0.14	0.09	0.00
+touch	sway	her	L	him	DEF-upper_arm.R	-0.04	-0.02	0.12
+touch	sway	him	R	her	DEF-spine.003	0.14	0.09	0.00
+touch	dip	her	L	him	DEF-upper_arm.R.001	-0.05	-0.03	0.00
+touch	dip	him	R	her	DEF-spine.002	0.14	0.10	0.00
+touch	embrace	her	L	him	DEF-spine.005	0.10	0.06	0.02
+touch	embrace	her	R	him	DEF-spine.005	-0.10	0.06	0.02
+touch	embrace	him	R	her	DEF-spine.001	0.16	0.02	0.00
+touch	embrace	him	L	her	DEF-spine.001	-0.16	0.02	0.00
+# pole: which way an elbow bends, as the arm is brought to its hand's place (x y z in that
+# one's own space): out to its side and down, so an arm reaching round the other wraps round
+# them rather than through them.
+pole	her	L	0.8	0.1	-0.6
+pole	her	R	-0.8	0.1	-0.6
+pole	him	L	0.9	0.0	-0.4
+pole	him	R	-0.9	0.0	-0.4
+#
+# The moves. The arms that touch or join are brought to their places by the dance; the rest
+# are written here - hers as her moves are (act.py), his as his stances are (pal.tsv's `aim`
+# rows: his own bones pointed, +x his left, -y before him, +z up; his rig has no controls).
+#
+# hold: upright, close, her face lifted to him.
+hold	slow-hold-her	none
+lean	slow-hold-her	0.000	0.000	0.000	0.0	0.0	0.0
+turn	slow-hold-her	head	-10.0	0.0	-6.0
+step	slow-hold-her	L	-0.030	0.030	0.000	0	0	0
+step	slow-hold-her	R	0.030	-0.060	0.000	0	0	0
+grip	slow-hold-her	L	0.2
+grip	slow-hold-her	R	0.5
+aim	slow-hold-him	DEF-spine.003	0.00	-0.05	1.00
+aim	slow-hold-him	DEF-spine.006	0.00	-0.15	0.99
+#
+# sway: the two of them leaning together to the one side, her head toward his shoulder.
+hold	slow-sway-her	none
+lean	slow-sway-her	0.030	0.000	0.000	0.0	6.0	0.0
+turn	slow-sway-her	head	-4.0	10.0	-12.0
+step	slow-sway-her	L	0.080	0.020	0.000	0	0	0
+step	slow-sway-her	R	0.010	-0.040	0.000	0	0	0
+grip	slow-sway-her	L	0.2
+grip	slow-sway-her	R	0.5
+aim	slow-sway-him	DEF-spine.003	-0.10	-0.05	0.99
+aim	slow-sway-him	DEF-spine.006	-0.12	-0.15	0.98
+#
+# turn: she turns under his raised left hand, her right in it above her head; her other arm
+# opens out; he stands tall, his right hand at her back.
+hold	slow-turn-her	none
+lean	slow-turn-her	0.000	0.000	0.000	0.0	0.0	60.0
+turn	slow-turn-her	head	-6.0	0.0	-40.0
+aim	slow-turn-her	upper_arm_fk.L	0.80	-0.30	-0.50
+aim	slow-turn-her	forearm_fk.L	0.85	-0.40	-0.35
+step	slow-turn-her	L	0.050	0.050	0.000	0	0	50
+step	slow-turn-her	R	-0.050	-0.050	0.040	0	0	70
+grip	slow-turn-her	L	0.0
+grip	slow-turn-her	R	0.5
+aim	slow-turn-him	DEF-spine.003	0.00	0.00	1.00
+aim	slow-turn-him	DEF-spine.006	0.00	-0.20	0.98
+aim	slow-turn-him	DEF-upper_arm.R	-0.35	-0.30	-0.89
+aim	slow-turn-him	DEF-forearm.R	-0.20	-0.50	-0.84
+#
+# dip: he leans in over her and holds her back as she arches back over his arm, her head
+# back, her left leg reaching long out to her side.
+hold	slow-dip-her	none
+lean	slow-dip-her	0.000	0.060	-0.120	-28.0	0.0	0.0
+turn	slow-dip-her	head	-30.0	0.0	-10.0
+step	slow-dip-her	L	0.260	-0.120	0.060	0	0	0
+step	slow-dip-her	R	0.000	0.080	0.000	0	0	0
+knee	slow-dip-her	R	0.000	-0.200	0.000
+grip	slow-dip-her	L	0.2
+grip	slow-dip-her	R	0.5
+aim	slow-dip-him	DEF-spine.003	0.00	-0.45	0.89
+aim	slow-dip-him	DEF-spine.006	0.00	-0.50	0.87
+#
+# embrace: close in each other's arms, her arms round his neck, his hands at her waist, her
+# face lifted to his, her hips kept back from his.
+hold	slow-embrace-her	none
+lean	slow-embrace-her	0.000	0.050	0.000	6.0	0.0	0.0
+turn	slow-embrace-her	head	-16.0	0.0	-8.0
+step	slow-embrace-her	L	-0.040	0.050	0.000	0	0	0
+step	slow-embrace-her	R	0.040	0.000	0.000	0	0	0
+grip	slow-embrace-her	L	0.3
+grip	slow-embrace-her	R	0.3
+aim	slow-embrace-him	DEF-spine.003	0.00	-0.15	0.99
+aim	slow-embrace-him	DEF-spine.006	0.00	-0.30	0.95

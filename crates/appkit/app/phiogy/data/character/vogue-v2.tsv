@@ -1,0 +1,6 @@
+# The second generation of the wrap set on the character (vogue.py), in the square-toe
+# heel-13 of square-toe.tsv: the same `apose` move and every colourway of wrapset-v2.tsv.
+# The first generation's vogue.tsv is untouched.
+#
+# worn: the look table; its colourway (`*` every one); the move table; its moves.
+worn	wrapset-v2	*	vogue	apose

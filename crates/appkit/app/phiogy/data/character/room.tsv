@@ -1,0 +1,103 @@
+# The room the Acro Show plays in (script/character/room.py), after the client's words of 3
+# December 2026: "you are not in the building, you are using the image of the building ...
+# open that building, analyse it, convert it into USD and then it's much easier for you to
+# get into that room and create this scene such that we can see the windows from the inside
+# ... every one with a glass round semicircle thing, that's where you need to put people".
+# The city is the designer's own Bold City 11 (Acro City), found on this machine as glTF
+# (Downloads/OLD-IMAGES/GTLF-FILES-...-002.zip: BC-11-GLTF.gltf, geometry without looks),
+# unpacked and kept as a Blender file - and, since 3 December 2026, the designer's own
+# Blender file of it from Drive (FLOATING-ISLAND-CITY.blend, 790 MB), which has its looks. Nothing of it is drawn anew or changed: a room and
+# what is seen from it are taken out as they are.
+#
+# from: the city, from the work folder.
+# (Until 17:20 on 3 December 2026 the room was taken from the glTF kept as
+# singer/city/bc-11/bold-city-11.blend; it is in acro-dome-room.blend / .usdc.)
+from	singer/city/bc-11/FLOATING-ISLAND-CITY.blend
+# room: the round glass room taken - where its middle is in the city (x y: the glass
+# nearest that, of the things the `glass` look names, is the room's; the same thing is
+# named differently in the glTF and in the designer's own file); how far round the middle everything is taken whole (metres); how far
+# round it small things are left behind (the designer's own figures stand there: nothing
+# under `small` metres across is taken within that reach).
+room	105.7	17.0	16	9	3.2
+# stand: how far from the room's middle the stage stands, toward the city: that spot, on the
+# room's floor, is the middle of the world in the files the room is kept in.
+stand	9.8
+# far: what of the rest of the city is taken to be seen through the glass - everything at
+# least so many metres across; and nothing wider than the second measure (the city is 285
+# across: what is wider stands round all of it - the designer's sky, whose picture is not on
+# this machine and which would stand flat grey before the stars).
+far	9	420
+# faces: the middle of the city, which the room is turned to have behind its stage (x y).
+faces	0	0
+# look: the looks the taken things wear in the plain view (the glTF has none) - a look; its
+# colour; how solid it is (of 1: glass is seen through); then the starts of the names of the
+# things that wear it. `rest`: everything else. The colours are the client's pictures' own:
+# the purple of the pads, the pink of their lit edges, the teal, the gilt of the frames.
+look	glass	#d9c8ff	0.06	GLASS	Sphere
+look	gilt	#d9b25a	1	FRAMES	DOME	Lattice	Centre-Pole
+look	edge	#f08ae8	1	EDGE-DESIGN	INNER-DESIGN	DESIGN
+look	teal	#58cfc4	1	CENTRE-GRASS	OUTER-GRASS	Top-Base	Middle-Base
+look	deep	#4a36a8	1	Lava-river	Lava-Waterfall	Base	BASE-RUNWAY
+look	rest	#a98df0	1
+# to: the files the room is kept in, from the work folder (a Blender file for the stage, a
+# USD for Phiogy); the name of its collection; the picture taken of it from within.
+to	singer/city/bc-11/acro-dome-room-own.blend	singer/city/bc-11/acro-dome-room-own.usdc	acro-dome-room
+#
+# hourglass: a pillar of the city drawn in to a waist as the room is brought in (room.py
+# `shaped`) - the kept room; the start of the names of the things it is part of; its
+# upright (x y, in the room as it is kept: the stage's middle is the middle); how far round
+# the upright its points are taken; its foot's height and its top's; how far out it stands
+# at its foot, at its waist and at its top (metres); how far up it its waist is (of 1).
+# The client, 4 December 2026, over the room's picture: "please change this shape to be this
+# one: we don't like the middle shape" - two arcs drawn over the far dome's middle rib, read
+# off that picture (25 pixels a metre there, 28 m off): 3.35 out at its foot, 0.75 at its
+# waist, 3.15 at its top, from -0.1 to 10.5 up, about 5.3 across and 24.2 before the stage.
+# (The hourglass of the first drawing stood here until the second: hourglass acro-dome-room
+# Lava-Waterfall 5.3 24.2 4.2 -0.1 10.5 3.35 0.75 3.15 0.47.)
+#
+# profile: a pillar of the city given the outline the client drew, the building left whole
+# (room.py `shaped`) - the kept room; the start of the names of the things the pillar is
+# part of; its upright (x y, in the room as kept); how far round the upright its points are
+# taken; the height of the rib under it and of the rib over it; then the drawn outline, each
+# point height over its foot : half-width (metres).
+# The client drew it in green over the room's picture on 4 December 2026 (a flared foot, a
+# waist 0.65 out at 2.4 up, widening into the rib above). I first stood separate units of
+# it in place of all 38 pillars on three tiers; the client: "different widths ... you're
+# losing the beauty of the building by having many pieces. We change the shape, not breaking
+# structure" - so nothing is cut or added now: the designer's own pillar is moved to the
+# outline, the same outline in the same metres on each. The two rows are the two pillars of
+# the drawn kind in the part the designer made (the mirror gives the other six of the
+# ring); the slim posts and the leaning pieces of the upper tiers are left as they were.
+# open: the drawing's shield-shaped opening, made through a pillar inside its own skin
+# (room.py `opened`: the client, pointing at the small lattice building beside the dome:
+# "similar effect we want without breaking the oneness of the whole pattern ... without
+# having sticking meshes") - the kept room; the start of the names of the things opened;
+# how high over the pillar's foot the opening's top is; how far out its rim stands at
+# its top and at its foot (half-widths, metres); how far its foot's middle is let down
+# to a tip.
+# (First opened 1.4 and 0.45 out: the branches came out slim. The client showed the small
+# lattice building beside the dome - "this neighbour is done right and similar concept":
+# full-bodied members swelling into each other - so the opening is narrower, the branches
+# about 1.5 m across at the top and 1 m at the waist.)
+open	acro-dome-room	Lava-Waterfall.002	7.6	0.9	0.3	0.7
+profile	acro-dome-room	Lava-Waterfall	5.36	24.84	4.4	-0.1	10.4	0:3.66	0.7:2.1	1.5:1.05	2.4:0.65	3.6:0.9	4.8:1.3	6.4:1.9	7.8:2.6	8.8:3.4	9.6:4.25	10.5:4.4
+profile	acro-dome-room	Lava-Waterfall	46.19	41.68	4.4	-0.1	10.4	0:3.66	0.7:2.1	1.5:1.05	2.4:0.65	3.6:0.9	4.8:1.3	6.4:1.9	7.8:2.6	8.8:3.4	9.6:4.25	10.5:4.4
+# rib: how a rib thing's ribs are told from its pillars (room.py `stood_between`) - the kept
+# room; the start of the thing's name; the step of height its points are counted by; how
+# many points a step must hold to be a rib. Only a thing with a `rib` row is reshaped.
+rib	acro-dome-room	Lava-Waterfall.002	0.5	120
+# The client, 4 December 2026, asked whether the same shape should go on the waisted pillars
+# of the dome's two upper tiers: "Yes, upper tiers". Those lie leaning on the dome (41 and
+# 63 degrees, measured off the cage): the reshaping follows each pillar's own middle line,
+# the outline as tall as the tier and as wide in metres as below. One on the middle tier,
+# two on the top tier in the part the designer made (the mirror gives the rest).
+profile	acro-dome-room	Lava-Waterfall	18.68	48.55	4.4	10.4	19.9	0:3.66	0.7:2.1	1.5:1.05	2.4:0.65	3.6:0.9	4.8:1.3	6.4:1.9	7.8:2.6	8.8:3.4	9.6:4.25	10.5:4.4
+profile	acro-dome-room	Lava-Waterfall	0.80	47.63	4.4	20.9	27.9	0:3.66	0.7:2.1	1.5:1.05	2.4:0.65	3.6:0.9	4.8:1.3	6.4:1.9	7.8:2.6	8.8:3.4	9.6:4.25	10.5:4.4
+profile	acro-dome-room	Lava-Waterfall	32.26	59.70	4.4	20.9	27.9	0:3.66	0.7:2.1	1.5:1.05	2.4:0.65	3.6:0.9	4.8:1.3	6.4:1.9	7.8:2.6	8.8:3.4	9.6:4.25	10.5:4.4
+#
+# view: a look at the kept room from outside the stage (room.py look) - its name; where it
+# is taken from (x y z, in the room as kept); what it looks at (x y z); its lens; then the
+# starts of the names of things left out of it.
+view	tiers	70	-40	40	0	75	10	22	GLASS	DOME	Sphere
+view	ribs	6	-6	9	4	60	13	20	GLASS	DOME	Sphere
+view	upper	48	2	44	14	52	19	32	GLASS	DOME	Sphere

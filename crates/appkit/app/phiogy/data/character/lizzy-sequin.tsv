@@ -1,0 +1,47 @@
+# The Lizzy Show: the red sequin gown (the client's pictures of 5 December 2026: a red gown
+# worked all over in sequins, long sleeves, a plunge to her waist, a collar of stones hung with
+# teardrops close round her neck, stacked bangles of stones at her wrist). The clothes and
+# jewels only - Lizzy is our own character.
+# Made with the formula: the bodice and sleeves a shell of her skin (sheath.py) cut in a deep V
+# (fringe.py `vee`); the skirt wrapped round her to the floor (wrap.py, hung); the sequins small
+# domed studs set close all over (stud.py); the collar a strand of stones with seven teardrops
+# (pearl_strand.py `pearl_swag`); the bangles turned on the lathe (prop.py), worn on the skin
+# of her wrists (wear.py).
+#
+sheath	gown	0.004	0.950	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+vee	gown	0.980	1.440	0.006	0.065
+look	gown	sequin
+stud	gown	0.012	0.0030	dome	round
+wrap	skirt	0.006	0.020	0.960
+hang	skirt
+look	skirt	sequin
+stud	skirt	0.012	0.0030	dome	round
+# The collar: stones close round her neck, seven teardrops hung under it.
+pearl_strand	collar	1.435	0.015	0.0045	0.0006
+pearl_swag	collar	7	0.003	60	0.0060
+look	collar	diamond
+# The bangles: three bands of stones at her left wrist.
+turn	bangle-l	b1	0.85	0.0345:0	0.0355:0.002	0.0355:0.008	0.0345:0.010
+turn	bangle-l	b2	0.85	0.0350:0.010	0.0360:0.012	0.0360:0.018	0.0350:0.020
+turn	bangle-l	b3	0.85	0.0355:0.020	0.0365:0.022	0.0365:0.028	0.0355:0.030
+set	bangle-l	DEF-hand.L	grip	0	-0.060	0	-90	0	0
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+#
+# ruby: red sequins, bright stones, red shoes.
+colour	ruby	sequin	#a90f1b
+colour	ruby	stud	#dc2230
+colour	ruby	diamond	#eef2f6
+colour	ruby	b1	#eef2f6
+colour	ruby	b2	#eef2f6
+colour	ruby	b3	#eef2f6
+colour	ruby	heel	#a90f1b
+shine	sequin	0.4	0.3
+shine	stud	0.8	0.15
+shine	diamond	1.0	0.05
+shine	b1	1.0	0.05
+shine	b2	1.0	0.05
+shine	b3	1.0	0.05
+shine	heel	0.5	0.3

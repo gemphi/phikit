@@ -1,0 +1,21 @@
+# The pin-up look of the client's picture vogue-pinup-bend.jpg (4 December 2026): high red
+# shorts, a wide red hat pushed back on her head, pale boots. The picture's model wears no
+# top; ours wears a red bandeau. Written as singer.tsv is, worn by vogue.py. Not made: the
+# cowboy boot's own shape (series 13's ankle boot stands in, in the boots' pale blue-white)
+# and the hat's cord.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	short	0.004	0.868	1.150	any
+sheath	bandeau	0.004	1.215	1.315	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	bandeau	1.305
+# The hat: a wide round brim rolled up at its rim, a low round crown.
+turn	hat	hat	1.05	0.212:0.034	0.215:0.036	0.200:0.020	0.112:0.006	0.100:0.012	0.097:0.050	0.088:0.085	0.060:0.105	0:0.112
+set	hat	DEF-spine.006	crown	0.030	-22
+shoe	ankle-13	heel
+look	short	short
+look	bandeau	short
+shine	hat	0.0	0.6
+shine	heel	0.1	0.4
+colour	ranch	short	#c8341f
+colour	ranch	hat	#c53a22
+colour	ranch	heel	#dfe6f2

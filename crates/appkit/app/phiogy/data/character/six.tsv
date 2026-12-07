@@ -1,0 +1,21 @@
+# The things of the 6 (script/character/six.py), after the client's words of 6 December 2026: "you can create
+# tables like this 6 and wine glass and the mannequin stands all by 6 letter and all the displays one on top
+# of the other and put heels and all on 45 degrees". Every one is drawn on the face's own 6, as the 6 seats of
+# comfy.tsv are, and made in that table's colourways. All measures in metres.
+#
+# table: its name; the 6's height (the top's height); how wide it is between its two 6s; how thick a 6 is.
+table	coffee	0.45	1.00	0.05
+table	console	0.80	1.40	0.06
+# glass: its name; its height.
+glass	glass	0.20
+# stand: its name; how long the lying 6 is; how thick.
+stand	stand	1.30	0.16
+# display: its name; a table's height; how wide it is between its two 6s; how thick a 6 is; how many tables,
+# one on top of the other. shoe: a display's shoes from the ground up, each an item of the work folder's item
+# place (kind/name; single shoes that are not bound to a rig, item-list.tsv). turn: how far a shoe is turned
+# about the upright (degrees).
+display	display	0.48	0.42	0.03	4
+shoe	display	heel/heel-09	heel/heel-11	heel/heel-12	heel/heel-13	heel/heel-14
+turn	45
+# sheet: how many pictures a row on the sheet of all of them.
+sheet	5

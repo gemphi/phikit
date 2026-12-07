@@ -1,0 +1,34 @@
+# The Lizzy Show: the black column gown (the client's runway pictures of 5 December 2026: a
+# sleeveless black gown straight to the floor, a high boat neck, long black gloves past her
+# elbows, a wide flat-brimmed black hat). The clothes only - Lizzy is our own character.
+# Made with the formula: the bodice a shell of her skin to the foot of her neck (sheath.py),
+# cut level there (fringe.py `trim`); the skirt wrapped round her straight to the floor
+# (wrap.py, hung); the gloves shells of her hands and forearms; the hat turned on the lathe.
+#
+sheath	bodice	0.003	0.940	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+trim	bodice	1.455
+look	bodice	gown
+# The skirt's top 2 cm over the bodice's foot (5 cm under, the bodice came through the skirt).
+wrap	skirt	0.006	0.020	0.960
+hang	skirt
+look	skirt	gown
+# Opera gloves: her hands and forearms to the elbow.
+sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+look	glove	glove
+# The hat: a flat brim, wide, under a low round crown, tilted a little back.
+turn	hat	hat	1.10	0.255:-0.004	0.258:0.000	0.250:0.005	0.105:0.010	0.100:0.020	0.098:0.050	0.090:0.075	0.072:0.095	0.040:0.106	0:0.110
+set	hat	DEF-spine.006	crown	0.050	-6
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	ankle-13	heel
+#
+# black: matte black jersey, satin gloves, a straw hat.
+colour	black	gown	#121215
+colour	black	glove	#0e0e11
+colour	black	hat	#151519
+colour	black	heel	#101013
+shine	gown	0.0	0.55
+shine	glove	0.2	0.3
+shine	hat	0.0	0.6
+shine	heel	0.5	0.3

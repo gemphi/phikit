@@ -1,0 +1,249 @@
+# ACRO LADY's own poses, measured from the client's stills of 6 December 2026 (the saloon
+# dance frame and the designer's painted look sheets), written as act.tsv writes a move
+# (script/character/act.py strikes them; vogue.tsv's notes say what each row kind does): all
+# ways in her own space as she stands at rest, +x her left, -y before her, +z up. Each move
+# was measured joint by joint on a grid (mark.py's machinery over a mark table of these
+# stills) and mended toward the marks; its proof - the still and our figure side by side
+# under one grid - is beside the stills in the work folder's acro-lady/pose.
+#
+# The stills: the client's attachments of 6 December 2026. They were briefed as
+# acro-lady/reference/acro-lady-ref-18..29, but the files on disk under those names hold
+# other material (phone-roll frames, a clock, a flower), so the stills measured here are
+# filed beside their proofs instead, as acro-lady/pose/<move>-still.*; the intended ref
+# numbers are named on each move. Every bead view of the set is measured, each a move of
+# its own, and each of the two chatty statues has its own hold.
+#
+# chatty-bird is measured from acro-lady-ref-31 (the sculptor's chatty-statue, pulled from
+# the client's Drive on 6 December 2026); ref-30 is the same piece's bust detail. The
+# statue's legs are under its skirt, so her head, trunk and arms are measured and her
+# stance is written from the brief (weight easy on one hip).
+#
+# low: none - every move here is stood with her hips within guard.tsv's hips rule (-0.060).
+# As with vogue.tsv's measured poses, the fit by place lowers her hips far below that (her
+# legs are longer than the pictured figures'): every move's hips were raised again to the
+# rule's edge, her knees all but straight, and the proofs were retaken held so; the
+# distances reported in the shared notes are of the raised moves.
+#
+# saloon-kick: the saloon dance frame (briefed as ref-18; a low video still) - the first
+# scene's full dance kick. The frame is blurry, her feet are below it, and it catches the
+# swing low: the kick itself is AUTHORED to the client's direction of 6 December 2026
+# (knee driven high, her weight back, both hands down holding the skirt) over the frame's
+# own low mid-swing; her head, trunk, shoulders and left arm follow the frame's marks, and
+# the move is proved held (a mend would pull the kick back down to the frame).
+lean	saloon-kick	0.034	0.045	-0.055	-8.0	-1.4	-0.1
+turn	saloon-kick	head	18.7	6.7	32.0
+turn	saloon-kick	hand_fk.L	2.5	-18.8	11.7
+turn	saloon-kick	hand_fk.R	-0.7	1.1	-0.1
+aim	saloon-kick	upper_arm_fk.R	-0.45	-0.15	-0.88
+aim	saloon-kick	forearm_fk.R	-0.30	-0.30	-0.90
+aim	saloon-kick	upper_arm_fk.L	0.63	-0.27	-0.73
+aim	saloon-kick	forearm_fk.L	0.53	-0.42	-0.74
+step	saloon-kick	R	-0.150	-0.200	0.420	38	0	0
+step	saloon-kick	L	-0.009	0.031	0.000	0	0	0
+knee	saloon-kick	R	-0.100	-0.450	0.400
+knee	saloon-kick	L	0.232	0.157	-0.060
+grip	saloon-kick	L	0.7
+grip	saloon-kick	R	0.7
+hold	saloon-kick	none
+touch	saloon-kick	L	R
+#
+# sailor-walk: the sailor look sheet (briefed with refs 19-20) - a crossing walk, her right
+# hand raised to her collar, her left arm hanging, her head turned to her left.
+# Mended with the fit clamped near the painting's own frontal view (an early fit hid
+# depth in a -60 turn). The forearms are the pose guard's own clamped readings
+# (script/character/pose_guard.py): the mended aims folded her right elbow 24 past its
+# 120-degree hinge stop and bent her left 7 the other way - the rig's authored limits
+# project them, and the projected ways are what the table asks for.
+lean	sailor-walk	0.013	-0.030	-0.050	-2.9	-0.9	0.1
+turn	sailor-walk	head	23.7	5.6	16.8
+turn	sailor-walk	hand_fk.L	-0.8	-5.7	7.0
+turn	sailor-walk	hand_fk.R	-23.9	-10.0	19.7
+aim	sailor-walk	upper_arm_fk.R	-0.21	0.46	-0.86
+aim	sailor-walk	forearm_fk.R	-0.14	-0.93	0.33
+aim	sailor-walk	upper_arm_fk.L	0.05	-0.34	-0.94
+aim	sailor-walk	forearm_fk.L	0.02	-0.28	-0.96
+step	sailor-walk	R	0.053	-0.094	0.000	0	0	0
+step	sailor-walk	L	-0.033	0.114	0.030	15	0	0
+knee	sailor-walk	R	0.086	0.423	-0.586
+knee	sailor-walk	L	-0.303	0.604	-0.389
+hold	sailor-walk	none
+touch	sailor-walk	R
+#
+# cowboy-stand: the cowboy look sheet (briefed with refs 19, 21) - her weight on her left
+# leg, the right crossed before it, her left hand on her hip, her right hand raised holding
+# nothing (the sheet's cigarette holder is not modelled), her face to the house.
+# Mended with the fit clamped near the sheet's frontal view (the -50 turn of the first
+# fit hid depth).
+lean	cowboy-stand	-0.031	-0.004	-0.050	-1.5	-0.7	0.1
+turn	cowboy-stand	head	13.4	2.3	-14.3
+turn	cowboy-stand	hand_fk.L	5.8	-1.0	-10.2
+turn	cowboy-stand	hand_fk.R	-3.6	-2.0	-9.9
+aim	cowboy-stand	upper_arm_fk.R	-0.51	-0.48	-0.72
+aim	cowboy-stand	forearm_fk.R	-0.43	-0.73	0.54
+aim	cowboy-stand	upper_arm_fk.L	0.08	-0.53	-0.85
+aim	cowboy-stand	forearm_fk.L	-0.33	-0.78	-0.53
+step	cowboy-stand	R	0.058	-0.097	0.000	0	0	-10
+step	cowboy-stand	L	-0.058	0.067	0.000	0	0	5
+knee	cowboy-stand	R	-0.049	0.422	0.394
+knee	cowboy-stand	L	-0.270	0.579	0.148
+grip	cowboy-stand	R	0.5
+hold	cowboy-stand	none
+touch	cowboy-stand	L
+#
+# bead-dance: the silver bead set, the dance frame (briefed with refs 22-27) - her arms
+# flung down-out to her sides, her hands open, her left leg swung up across to her left,
+# stood on her right leg. Named the dance at the client's direction.
+# Mended with the fit clamped near the still's own frontal view (an unclamped fit hid
+# depth in a +50 turn); the standing foot is stood back on the ground and the painted
+# gap carried to the swung foot.
+lean	bead-dance	-0.006	0.007	-0.055	-2.0	1.8	-0.1
+turn	bead-dance	head	10.4	-15.3	13.4
+turn	bead-dance	hand_fk.L	0.3	-1.8	-0.6
+turn	bead-dance	hand_fk.R	-0.9	4.8	-1.7
+aim	bead-dance	upper_arm_fk.R	-0.62	-0.20	-0.76
+aim	bead-dance	forearm_fk.R	-0.68	-0.22	-0.70
+aim	bead-dance	upper_arm_fk.L	0.63	0.13	-0.77
+aim	bead-dance	forearm_fk.L	0.73	-0.31	-0.61
+step	bead-dance	L	0.401	-0.053	0.534	20	0	15
+step	bead-dance	R	0.068	0.012	0.000	0	0	0
+knee	bead-dance	R	0.971	0.280	1.248
+knee	bead-dance	L	-0.976	-0.129	1.535
+hold	bead-dance	none
+#
+# bead-glance: the silver bead set from behind (briefed with refs 22-27) - her back to the
+# house, looking out over her left shoulder, her right hand on her hip (the ring hand, as
+# bead-stand shows it), her left arm hanging free, her right heel raised mid-step.
+# Her glance is the painting's own cheat - the face shown whole from behind (the head
+# control turned far past a real neck, as the picture has it; the rig allows it and the
+# render reads as the pin-up does).
+lean	bead-glance	0.012	0.026	-0.055	-2.1	2.5	0.1
+turn	bead-glance	head	15.9	-8.7	-159.9
+turn	bead-glance	hand_fk.L	2.2	-3.3	2.4
+turn	bead-glance	hand_fk.R	2.5	-5.7	5.1
+aim	bead-glance	upper_arm_fk.L	0.45	-0.06	-0.89
+aim	bead-glance	forearm_fk.L	0.68	-0.22	-0.70
+aim	bead-glance	upper_arm_fk.R	-0.69	0.20	-0.69
+aim	bead-glance	forearm_fk.R	0.66	-0.39	-0.64
+step	bead-glance	L	0.000	-0.047	0.000	0	0	0
+step	bead-glance	R	-0.000	0.087	0.040	20	0	0
+knee	bead-glance	R	0.615	0.537	0.009
+knee	bead-glance	L	0.501	0.465	-0.267
+hold	bead-glance	none
+touch	bead-glance	R
+#
+# bead-skip: the silver bead set, the skip (briefed with refs 22-27; the task sheet's
+# "arms raised bent at the elbows" wording sits on this view) - stood on her left
+# leg, her right leg swung up bent across it, both arms raised bent at the elbows, her
+# hands open by her head.
+# Mended with the fit clamped frontal; the standing foot stood back on the ground, the
+# painted gap carried to the lifted foot.
+lean	bead-skip	0.002	-0.039	-0.055	-2.5	0.9	0.0
+turn	bead-skip	head	22.1	-8.8	3.8
+turn	bead-skip	hand_fk.L	-7.8	6.2	18.9
+turn	bead-skip	hand_fk.R	-10.1	16.1	7.9
+aim	bead-skip	upper_arm_fk.R	-0.45	-0.80	-0.41
+aim	bead-skip	forearm_fk.R	-0.24	-0.76	0.60
+aim	bead-skip	upper_arm_fk.L	0.36	0.59	-0.73
+aim	bead-skip	forearm_fk.L	0.29	-0.58	0.76
+step	bead-skip	R	-0.005	-0.177	0.440	30	0	-10
+step	bead-skip	L	-0.075	-0.003	0.000	0	0	0
+knee	bead-skip	R	0.043	0.316	-1.880
+knee	bead-skip	L	-0.260	0.276	0.868
+hold	bead-skip	none
+#
+# bead-hair: the silver bead set, hand in hair (the client's "hand-in-hair" view) - her
+# left hand buried in her hair, her right arm down past her bracelet wrist to the
+# skirt's front, her legs crossed low.
+# Mended with the fit clamped near frontal (the +45 turn of the first fit hid depth);
+# her left hand rises past her face's side into the hair at her crown - in the beach
+# proof the sunhat stands where her hair would be.
+lean	bead-hair	-0.019	-0.043	-0.055	-0.7	-1.3	0.0
+turn	bead-hair	head	20.8	-1.1	10.4
+turn	bead-hair	hand_fk.L	16.3	-9.3	-6.4
+turn	bead-hair	hand_fk.R	21.0	-8.5	0.3
+aim	bead-hair	upper_arm_fk.R	-0.21	-0.11	-0.97
+aim	bead-hair	forearm_fk.R	0.28	-0.66	-0.70
+aim	bead-hair	upper_arm_fk.L	0.59	-0.69	-0.41
+aim	bead-hair	forearm_fk.L	-0.24	-0.31	0.92
+step	bead-hair	L	-0.104	-0.125	0.000	0	0	0
+step	bead-hair	R	0.124	0.125	0.000	0	0	0
+knee	bead-hair	R	0.097	0.448	0.698
+knee	bead-hair	L	0.087	0.420	0.421
+hold	bead-hair	none
+touch	bead-hair	L	R
+#
+# bead-preen: the silver bead set, hand in hair with the hair worn high - turned a
+# quarter to her right, her left hand gripping the hair, her right hand at her hip front.
+# Mended with the fit clamped near the still's quarter-turn; her left hand grips the
+# hair at the side of her head.
+lean	bead-preen	-0.038	0.012	-0.055	-3.4	-1.5	0.1
+turn	bead-preen	head	31.1	4.6	-73.5
+turn	bead-preen	hand_fk.L	-3.1	-6.8	-6.2
+turn	bead-preen	hand_fk.R	-5.5	-4.5	3.3
+aim	bead-preen	upper_arm_fk.R	-0.67	-0.24	-0.71
+aim	bead-preen	forearm_fk.R	-0.41	-0.61	-0.68
+aim	bead-preen	upper_arm_fk.L	0.84	0.10	-0.54
+aim	bead-preen	forearm_fk.L	-0.57	-0.51	0.65
+step	bead-preen	R	-0.012	-0.074	0.000	0	0	0
+step	bead-preen	L	0.012	0.034	0.000	0	0	0
+knee	bead-preen	R	-0.398	0.456	0.453
+knee	bead-preen	L	-0.515	0.580	0.869
+hold	bead-preen	none
+touch	bead-preen	L	R
+#
+# bead-stand: the silver bead set with the gold cigarette holder (the task's "front,
+# arms down by her thighs") - stood with her legs
+# crossed close, her right hand at her hip, her left arm down by her thigh (the holder
+# is not modelled), her face a little to her right.
+# Mended with the fit clamped near frontal (the +50 turn of the first fit hid depth).
+lean	bead-stand	-0.018	-0.047	-0.055	-1.8	0.9	-0.1
+turn	bead-stand	head	20.2	-4.9	5.7
+turn	bead-stand	hand_fk.L	12.9	-10.1	2.0
+turn	bead-stand	hand_fk.R	6.5	15.0	-16.7
+aim	bead-stand	upper_arm_fk.R	-0.35	0.29	-0.89
+aim	bead-stand	forearm_fk.R	0.34	-0.84	-0.42
+aim	bead-stand	upper_arm_fk.L	0.37	-0.53	-0.77
+aim	bead-stand	forearm_fk.L	0.25	-0.67	-0.70
+step	bead-stand	R	0.082	0.066	0.000	0	0	0
+step	bead-stand	L	-0.082	-0.076	0.000	0	0	0
+knee	bead-stand	R	0.183	0.555	0.456
+knee	bead-stand	L	0.001	0.375	-0.136
+grip	bead-stand	L	0.4
+hold	bead-stand	none
+touch	bead-stand	R
+#
+# chatty-shoulder: Chatty-Whims with the parrot at her shoulder (ref-30, the bust detail
+# of the sculptor's parrot piece) - stood square, her weight even, her left hand raised
+# toward her chin as if steadying the perch at her left shoulder, her head turned a
+# little toward the bird, her right arm at rest. A bust alone, and which side it shows
+# cannot be read off the bronze: the right-side reading sat 109 degrees off at the fit,
+# the left settles, so the bird is taken at her LEFT shoulder. Her head, neck, near
+# shoulder and raised hand are measured, the rest written from the brief and proved held.
+lean	chatty-shoulder	0.000	0.000	-0.010	0.0	0.0	0.0
+turn	chatty-shoulder	head	5	-5	60
+aim	chatty-shoulder	upper_arm_fk.L	0.25	-0.25	-0.93
+aim	chatty-shoulder	forearm_fk.L	-0.20	-0.35	0.91
+aim	chatty-shoulder	upper_arm_fk.R	-0.20	0.00	-0.98
+aim	chatty-shoulder	forearm_fk.R	-0.15	-0.10	-0.98
+grip	chatty-shoulder	L	0.3
+hold	chatty-shoulder	none
+touch	chatty-shoulder	L
+#
+# chatty-bird: Chatty-Whims holding the bird (ref-31, the statue) - her right elbow low,
+# the forearm raised so the bird perches on her fist at the height of her face, her head
+# turned a little toward it; her left hand down at her hip (the statue's roses are not
+# modelled); her weight easy on her left hip, the right foot set a little out.
+lean	chatty-bird	0.013	-0.061	-0.055	-1.0	5.1	-0.5
+turn	chatty-bird	head	39.4	-16.3	-22.2
+turn	chatty-bird	hand_fk.R	6.7	-5.7	-2.5
+aim	chatty-bird	upper_arm_fk.R	-0.76	0.19	-0.62
+aim	chatty-bird	forearm_fk.R	-0.56	-0.60	0.56
+aim	chatty-bird	upper_arm_fk.L	0.40	-0.11	-0.91
+aim	chatty-bird	forearm_fk.L	-0.13	-0.95	-0.29
+step	chatty-bird	L	-0.064	-0.005	0.000	0	0	0
+step	chatty-bird	R	0.049	-0.005	0.000	0	0	-8
+knee	chatty-bird	R	0.195	0.040	0.030
+knee	chatty-bird	L	-0.014	0.018	0.174
+grip	chatty-bird	R	0.9
+hold	chatty-bird	none
+touch	chatty-bird	L

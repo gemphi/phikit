@@ -1,0 +1,103 @@
+# The fifth generation of earrings built in code, beside the first four, which are left exactly
+# as they are: the earrings of the sets, and four chains on their own. The user, 2 December
+# 2026 - "each letter like a chain, big chains, smaller ones".
+#
+# `glyphchain` gained `taper`: each link a little smaller than the one above it, so a chain
+# graduates from a big link at the lobe to a small one at the tip, the way the sets' necklaces
+# are big and their bracelets small. Nothing where it is unsaid, so the third generation's
+# letter chains are exactly as they were.
+#
+# Six of these belong to a set in jewel-v8 - the same character, the same metal, the same way
+# of making the link - and four stand alone: a grand chain of noughts, a fine one, an A and an
+# 8, each graduated.
+#
+# earring	name	kind	measures
+earring	nought-set-earring	glyphchain	links=0 count=5 tall=0.0140 taper=0.34 bite=0.24 wire=0.0009 top=0.0024 steps=40 look=gold metal=gold
+earring	ay-set-earring	glyphchain	links=A count=5 tall=0.0140 taper=0.34 bite=0.24 wire=0.0009 top=0.0024 steps=40 look=silver metal=silver
+earring	pee-set-earring	glyphchain	links=P count=5 tall=0.0140 taper=0.34 bite=0.24 wire=0.0009 top=0.0024 steps=40 look=rose metal=rose
+earring	ess-set-earring	glyphchain	links=S count=5 tall=0.0145 taper=0.34 bite=0.30 wire=0.0009 top=0.0024 steps=40 look=gold metal=gold
+earring	eight-set-earring	glyphchain	links=8 count=5 tall=0.0140 taper=0.34 bite=0.24 plate=0.0014 top=0.0024 steps=40 look=steel metal=silver
+earring	phi-set-earring	glyphchain	links=PHI count=5 tall=0.0110 taper=0.34 bite=0.24 plate=0.0014 top=0.0024 steps=40 look=pave metal=silver
+earring	nought-chain-grand	glyphchain	links=0 count=5 tall=0.0170 taper=0.30 bite=0.24 wire=0.0012 top=0.0024 steps=44 look=gold metal=gold
+earring	nought-chain-fine	glyphchain	links=0 count=8 tall=0.0090 taper=0.25 bite=0.22 wire=0.0007 top=0.0022 steps=36 look=silver metal=silver
+earring	ay-chain-graduated	glyphchain	links=A count=6 tall=0.0130 taper=0.35 bite=0.24 wire=0.0009 top=0.0024 steps=40 look=rose metal=rose
+earring	eight-chain-graduated	glyphchain	links=8 count=5 tall=0.0140 taper=0.30 bite=0.24 plate=0.0014 top=0.0024 steps=40 look=steel metal=silver
+#
+# Who wears which: the six sets' pairs on the same figures as the rest of their set, and the
+# four chains on their own on the next four.
+#
+# worn	character	earring
+worn	phigal-17	nought-set-earring
+worn	phigal-18	ay-set-earring
+worn	phigal-19	pee-set-earring
+worn	phigal-20	ess-set-earring
+worn	phigal-21	eight-set-earring
+worn	phigal-22	phi-set-earring
+worn	phigal-23	nought-chain-grand
+worn	phigal-24	nought-chain-fine
+worn	phigal-25	ay-chain-graduated
+worn	phigal-26	eight-chain-graduated
+worn	kiro-v9-02	ay-set-earring
+worn	kiro-v9-04	ess-set-earring
+worn	kiro-v9-06	phi-set-earring
+worn	kiro-v9-08	nought-chain-fine
+worn	kiro-v10-02	eight-chain-graduated
+worn	kiro-v10-04	ay-set-earring
+worn	kiro-v10-06	ess-set-earring
+worn	kiro-v10-08	phi-set-earring
+worn	kiro-v11-02	nought-chain-fine
+worn	kiro-v11-04	eight-chain-graduated
+worn	kiro-v11-06	ay-set-earring
+worn	kiro-v11-08	ess-set-earring
+worn	kiro-v12-02	phi-set-earring
+worn	kiro-v12-04	nought-chain-fine
+worn	kiro-v12-06	eight-chain-graduated
+worn	kiro-v12-08	ay-set-earring
+worn	kiro-v13-02	ess-set-earring
+worn	kiro-v13-04	phi-set-earring
+worn	kiro-v13-06	nought-chain-fine
+worn	kiro-v13-08	eight-chain-graduated
+worn	kiro-v14-02	ay-set-earring
+worn	kiro-v14-04	ess-set-earring
+worn	kiro-v14-06	phi-set-earring
+worn	kiro-v14-08	nought-chain-fine
+worn	kiro-v15-02	eight-chain-graduated
+worn	kiro-v15-04	ay-set-earring
+worn	kiro-v15-06	ess-set-earring
+worn	kiro-v15-08	phi-set-earring
+worn	kiro-v16-02	nought-chain-fine
+worn	kiro-v16-04	eight-chain-graduated
+worn	kiro-v16-06	ay-set-earring
+worn	kiro-v16-08	ess-set-earring
+worn	kiro-v17-02	phi-set-earring
+worn	kiro-v17-04	nought-chain-fine
+worn	kiro-v17-06	eight-chain-graduated
+worn	kiro-v17-08	ay-set-earring
+worn	kiro-v18-02	ess-set-earring
+worn	kiro-v18-04	phi-set-earring
+worn	kiro-v18-06	nought-chain-fine
+worn	kiro-v18-08	eight-chain-graduated
+worn	kiro-v19-02	ay-set-earring
+worn	kiro-v19-04	ess-set-earring
+worn	kiro-v19-06	phi-set-earring
+worn	kiro-v19-08	nought-chain-fine
+worn	kiro-v20-02	eight-chain-graduated
+worn	kiro-v20-04	ay-set-earring
+worn	kiro-v20-06	ess-set-earring
+worn	kiro-v20-08	phi-set-earring
+worn	kiro-v21-02	nought-chain-fine
+worn	kiro-v21-04	eight-chain-graduated
+worn	kiro-v21-06	ay-set-earring
+worn	kiro-v21-08	ess-set-earring
+worn	kiro-v22-02	phi-set-earring
+worn	kiro-v22-04	nought-chain-fine
+worn	kiro-v22-06	eight-chain-graduated
+worn	kiro-v22-08	ay-set-earring
+worn	kiro-v23-02	ess-set-earring
+worn	kiro-v23-04	phi-set-earring
+worn	kiro-v23-06	nought-chain-fine
+worn	kiro-v23-08	eight-chain-graduated
+worn	kiro-v24-02	ay-set-earring
+worn	kiro-v24-04	ess-set-earring
+worn	kiro-v24-06	phi-set-earring
+worn	kiro-v24-08	nought-chain-fine

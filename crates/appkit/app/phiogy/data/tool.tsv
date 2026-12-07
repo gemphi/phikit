@@ -32,3 +32,6 @@ keep	check	view.keep
 keep.on	check	view.kept
 sketch	pencil	view.sketch
 text	type	view.text
+# The character's rig laid over the picture, each joint dragged to where
+# the picture has it (data/joint.tsv); kept with the picture by `keep`.
+pose	user	view.pose

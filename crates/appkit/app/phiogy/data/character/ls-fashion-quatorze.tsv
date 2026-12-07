@@ -1,0 +1,123 @@
+# The LS fashion house's first shoe line (ls-fashion.tsv has what the house's lines share). The
+# client, 6 December 2026: boot 14 - the house boot, worn by Bata Bing and all sixteen army
+# groups of Acro Wars - becomes a fashion line in eight forms of different heights, for the armies
+# and the ladies, each with a workbook and a recipe. Every form is the designer's own boot 14
+# (item/high-boot/high-14.blend, only read) with its points moved to the drawn shape. The client's
+# drawings and references are kept with the session's pictures, 118-137.
+#
+# line: its key; its name; what it is. build: how its shoes are shaped (boot: ls_shoe_shape.py).
+# boot: what the line's boot is called.
+line	quatorze	Quatorze	the first shoe line: boot 14 in eight forms, ankle to thigh
+build	boot
+boot	boot 14
+# source: the item boot 14 is (item.py finds its file); its three pieces by the designer's names.
+source	high-14
+piece	upper	High Boot 14 Body
+piece	sole	Heel.004
+piece	detail	Side detail 01
+# out: the work folder's folder the line's pictures, workbooks and index go into, a folder a shoe.
+out	ls-fashion/quatorze
+#
+# shoe: its key; its file (an item, under its kind's folder); the kind; its house name; what it
+#   is; who wears it; the client's pictures it is made after (`|` between; numbers of the
+#   session's pictures).
+shoe	low	ls-low-14	ankle-boot	Quatorze Promenade	cap-toe shoe boot, the lowest form, a walking heel	ladies|armies	137|123
+shoe	ankle	ls-ankle-14	ankle-boot	Quatorze Cheville	scalloped ankle boot with a cap toe and a stacked block heel	ladies|armies	123|119
+shoe	mid	ls-mid-14	mid-boot	Quatorze Mollet	mid-calf boot, cap toe, scalloped ankle band, stacked heel	ladies	135
+shoe	knee	ls-knee-14	high-boot	Quatorze Genou	knee boot with scalloped bands and a low stacked heel - the armies' boot	armies|ladies	124|118
+shoe	band	ls-band-14	high-boot	Quatorze Sangle	knee boot ringed with five metal strap bands, pointed toe, high block heel	ladies|armies	121
+shoe	clear	ls-clear-14	high-boot	Quatorze Cristal	clear knee boot with a black cap toe and a low block heel	ladies	136
+shoe	over	ls-over-14	over-knee-boot	Quatorze Mousquetaire	plain over-knee boot, pointed toe, slim gold heel	ladies	125|122
+shoe	thigh	ls-thigh-14	thigh-boot	Quatorze Cuissarde	thigh boot banded with tilted scalloped trims, cap toe, stacked heel	ladies	119|120|122
+#
+# How each form is made from boot 14 (script/character/ls_shoe_shape.py). The boot is a tube of
+# 28 rings of 38 points, ring 0 its scalloped top and ring 27 where it meets the sole; its seams
+# are rings 3-5 (the top band's foot, 0.39 m), 8-11 (mid shin, 0.24 m) and 18-20 (the ankle,
+# 0.12 m); rings 21-27 are the foot. Heights are metres above the ground the boot stands on.
+#
+# rise: a shoe; rings set to a new height (ring:metres, at the ring's middle). Rings between two
+#   set rings keep their share of the way between them; ring 20 and the foot stay unless set.
+rise	low	0:0.150	3:0.131	5:0.1295	17:0.1235
+rise	ankle	0:0.225	3:0.172	5:0.170	6:0.164	17:0.136
+rise	mid	0:0.312	3:0.262	5:0.260	8:0.210	11:0.205
+rise	knee	0:0.452
+rise	band	0:0.452	6:0.316	7:0.302	13:0.191	14:0.180
+rise	clear	0:0.405	3:0.360	5:0.358	8:0.228	11:0.224
+rise	over	0:0.600	3:0.552	5:0.550	6:0.500	8:0.395	11:0.388
+rise	thigh	0:0.740	3:0.668	5:0.665	6:0.600	7:0.480	8:0.372	11:0.365	13:0.270
+# top: a shoe; how much of the designer's scalloped top it keeps (1 all, 0 a straight top); how
+#   far its top tilts, back up (degrees; less than 0: the front up, the cavalier cut).
+top	low	0.30	0
+top	ankle	1.00	0
+top	mid	0.35	0
+top	knee	1.00	-7
+top	band	0.15	0
+top	clear	0.10	0
+top	over	0.08	4
+top	thigh	0.60	-5
+# girth: a shoe; the shaft's width as a share of the designer's, by height (metres:share).
+girth	over	0.30:1.00	0.45:1.05	0.60:1.16
+girth	thigh	0.30:1.00	0.50:1.10	0.74:1.34
+girth	mid	0.18:1.00	0.31:1.04
+# band: a shoe; a seam of the boot (its first and last ring) worn as a band; its width (metres);
+#   how far it stands off the shaft (metres); its tilt, back up (degrees); its colour.
+band	ankle	18	20	0.008	0.002	0	ivory
+band	mid	18	20	0.010	0.002	0	rose
+band	knee	3	5	0.010	0.003	0	rose
+band	knee	8	11	0.010	0.003	0	rose
+band	knee	18	20	0.010	0.003	0	rose
+band	band	3	5	0.012	0.004	0	gold
+band	band	6	7	0.012	0.004	0	gold
+band	band	8	11	0.012	0.004	0	gold
+band	band	13	14	0.012	0.004	0	gold
+band	band	18	20	0.012	0.004	0	gold
+band	thigh	3	5	0.012	0.003	12	ivory
+band	thigh	8	11	0.012	0.003	12	ivory
+band	thigh	18	20	0.010	0.003	0	ivory
+# trim: a shoe; the top's scalloped edge (rings 0 to 1) in a colour.
+trim	ankle	ivory
+trim	knee	rose
+trim	thigh	ivory
+# toe: a shoe; how far its toe is drawn out (metres); how much narrower it ends (a share).
+toe	band	0.020	0.45
+toe	over	0.026	0.55
+# cap: a shoe; how far back from the toe its cap reaches (a share of the shoe's length); colour.
+cap	low	0.30	black
+cap	ankle	0.32	ivory
+cap	mid	0.30	rose
+cap	clear	0.28	black
+cap	thigh	0.30	berry
+# heel: a shoe; its height (metres, at the back where heel meets upper; the designer's is
+#   0.045); its form (block, stacked: in stripes of two colours, slim: a post); its foot's width
+#   and depth (a share of its top's); how far back its foot stands (metres); its colour; its
+#   stripes' colour (`-` none).
+heel	low	0.028	block	1.00	1.00	0	black	-
+heel	ankle	0.060	stacked	0.92	0.85	0	black	cognac
+heel	mid	0.070	stacked	0.90	0.80	0	rose	saffron
+heel	knee	0.038	stacked	1.00	1.00	0	navy	rose
+heel	band	0.090	block	0.78	0.70	0.004	black	-
+heel	clear	0.040	block	0.95	0.90	0	black	-
+heel	over	0.100	slim	0.20	0.22	0.012	gold	-
+heel	thigh	0.070	stacked	0.88	0.80	0	rose	berry
+# body: a shoe; the colour of its upper and the colour of its sole.
+body	low	ivory	black
+body	ankle	olive	black
+body	mid	saffron	rose
+body	knee	navy	navy
+body	band	black	black
+body	clear	clear	black
+body	over	black	black
+body	thigh	rose	berry
+# colourway: a shoe; a second colouring for the other wearers (upper, sole, bands, heel).
+colourway	knee	armies	black	black	gold	black
+colourway	band	armies	black	black	gold	black
+colourway	low	armies	black	black	black	black
+colourway	ankle	armies	black	black	black	black
+#
+# ring: boot 14's upper by its rings (counted from its top) - the shaft's last ring (the rings
+# under it are the foot); the scalloped top band's last ring; the top's trimmed edge's last ring.
+ring	shaft	20
+ring	top	2
+ring	trim	1
+# shape tilt: the share of the top's tilt each top ring takes, from the top down.
+shape	tilt	1.00	0.67	0.33

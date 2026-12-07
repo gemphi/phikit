@@ -47,11 +47,6 @@ def shown(person, source):
     out -= {one['key'] for one in source['part'] if one['file'].startswith('jewel-') and one['file'][6:] not in person.get('jewels', [])}
     if person.get('necklace'):
         out.discard('necklace')
-    # Its own heel, built in code, in place of the file's own shoe where it wears one.
-    if person.get('heel'):
-        mine = 'heel-%s' % person['heel']
-        out.discard('shoe')
-        out -= {one['key'] for one in source['part'] if one['file'].startswith('heel-') and one['file'] != mine}
     # Its own brows and lashes, built in code, for the file's where it has them; nobody else's.
     for kind in ('brow', 'lash'):
         mine = '%s-%s' % (kind, person[kind]) if person.get(kind) else None
@@ -62,6 +57,10 @@ def shown(person, source):
     mine = 'hat-v2-%s' % person['hat2'] if person.get('hat2') else None
     out -= {one['key'] for one in source['part']
             if one['file'].startswith('hat-v2-') and one['file'] != mine}
+    # Its own glove, built in code; nobody else's.
+    mine = 'glove-%s' % person['glove'] if person.get('glove') else None
+    out -= {one['key'] for one in source['part']
+            if one['file'].startswith('glove-') and one['file'] != mine}
     match person.get('hat'):
         case True:
             out.add('hat')

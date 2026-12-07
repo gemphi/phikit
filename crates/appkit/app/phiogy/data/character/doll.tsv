@@ -1,0 +1,147 @@
+# The ballet dolls (script/character/doll.py), after the client's picture of 3 December 2026
+# (the shared notes' acro-reference/ballet-dolls.jpg: porcelain ballerinas seated on a stool,
+# bent to tie a slipper - strapless bodice and tutu in white, lilac and blue, pale porcelain
+# skin, yellow hair in a bun under a blue bow, slippers tied with crossed blue ribbons) and
+# words: "create all those ballet dolls using phigal ... there's like 4 or 6 dolls and bring
+# them into the same city". Each doll is a phigal face; the look is written as singer.tsv is
+# (singer.py, sheath.py, prop.py read it), and worn without a shoe of heel.tsv.
+#
+# who: the character the look is first built on.
+who	phigal-07
+# instead: the character file's own parts the look is worn in place of.
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+#
+# sheath: a garment that is a shell of her own skin (see singer.tsv). Her waist is at 1.163,
+# her bust at 1.263, her crotch at 0.903; her ankle is 0.10 over the floor as she stands flat.
+sheath	bodice	0.004	1.10	1.345	without	DEF-upper_arm	DEF-forearm	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+sheath	brief	0.003	0.868	1.12	any
+#
+# taut: a sheath drawn taut over what it holds (the slipper closed smooth over her toes).
+#
+# turn: a part of a prop turned about its own upright (see singer.tsv): the prop; the part
+# (its look too); how deep it is to how wide; its outline from the foot up (out : up).
+# The tutu: three short tiers falling from her hips, each a little shorter and lower, their
+# edges turned down as the porcelain ones are.
+turn	tutu	tutu	1.0	0.112:0.050	0.220:0.030	0.318:-0.012	0.326:-0.030	0.230:0.004	0.128:0.014	0.215:-0.012	0.300:-0.052	0.308:-0.070	0.215:-0.034	0.126:-0.016	0.205:-0.046	0.280:-0.092	0.288:-0.108	0.195:-0.070	0.118:-0.046
+# The bun on the crown of her head, and the bow at its foot.
+turn	bun	hair	1	0:0	0.034:0.004	0.050:0.028	0.050:0.052	0.036:0.076	0:0.084
+turn	bow	bow	0.42	0:0	0.052:0.004	0.066:0.020	0.052:0.036	0:0.040
+#
+# set: where a prop is worn (see singer.tsv) - and here also:
+#   crown   a third measure: how far behind the middle of her crown it sits (metres);
+#   waist   round her trunk: the height of its foot on her as she stands at rest, and how
+#           far behind the bone's own foot its middle is (metres).
+set	tutu	DEF-spine	waist	1.085	0.0
+set	bun	DEF-spine.006	crown	0.030	-38	0.055
+set	bow	DEF-spine.006	crown	0.052	-38	0.092
+#
+# look: a garment; the look it takes. A prop's parts are named by their looks already.
+look	bodice	tutu
+look	brief	tutu
+#
+# colour: a colourway; a look; its colour. The first names every look; a later one only what
+# differs. `hair` is the doll's own hair too, `brow` her brows.
+#
+# doll: one of the dolls - her name; the phigal whose face she has; her colourway; where she
+# sits (x y: her feet, metres from the middle of the floor, +y behind, +x her left); how far
+# she is turned from facing the house; the way she holds herself (below).
+#
+# glaze: the look everything of the dolls' picture is glazed in (one of Blender's own
+# ready lights for the plain view), and how strong its shadows are (none: every open shell
+# of a garment throws a broken one there).
+glaze	ceramic_lightbulb.exr	0
+#
+# porcelain: a doll's skin - the tone her own make-up is drawn toward, and by what share (of
+# 1: her lips, eyes and blush stay, paler).
+porcelain	#fbf7f2	0.74
+#
+# stool: what a doll sits on, turned about its upright - its colour; its outline from the
+# foot up (out : up, metres). Its top is 0.50 over the floor.
+#
+# The ways a doll holds herself (`tie`, `tie-other`) are in tie.tsv.
+#
+# city: the city the dolls are set in (acro.tsv's cities and its `spot` there: Acro City, the
+# pad with the small tower the client marked).
+city	acro-city
+#
+# floor: the round floor they sit on - how wide; how thick; then its lit ring: how wide
+# across, and how wide the floor inside it is. Their colours are read from the city.
+#
+# shot: a picture of all of them - its name; where it is taken from; the middle of what it
+# shows (x y z); how wide it shows there (metres); its lens.
+# each: a picture of each doll alone, as `shot` but its middle from her own feet, as she is
+# turned.
+# size: a picture's pixels across and down.
+#
+# Since the client's words of 3 December 2026 ("forget about getting them seated. Show them
+# wearing ballet shoes, correct ballet shoes ... eight or whatever variations ... intact
+# ballet shoes that are very beautiful, like robotic ballet nice shoes. Currently they're all
+# distorted") the dolls stand, and their shoes are built as shoes (pointe.py), not as a shell
+# of the foot's skin.
+#
+# pointe: the shoe - how far clear of her foot it stands; how thick its sole is; how high it
+# reaches round her heel and along her foot's sides (over the ground, metres); how wide its
+# box is at the tip (of the foot's width there); how square its sections are (1: an ellipse;
+# less: flatter under her and more upright at her sides).
+pointe	0.004	0.005	0.058	0.027	0.62	0.6
+# ribbon: its ribbons - how wide; how far off her skin; the heights they are wound between
+# (the shoe's side to the tie); how many times each goes round her ankle.
+ribbon	0.012	0.002	0.048	0.170	1.0
+#
+# colour: a colourway; a look; its colour. The first names every look; a later one only what
+# differs. `hair` is the doll's own hair too, `brow` her brows.
+colour	white	tutu	#f4f2ee
+colour	white	slipper	#f1c9cf
+colour	white	sole	#d9b89a
+colour	white	ribbon	#f4d6da
+colour	white	bow	#7d99de
+colour	white	hair	#ecca5a
+colour	white	brow	#b9924a
+colour	lilac	tutu	#b9a8e8
+colour	lilac	slipper	#a892e0
+colour	lilac	ribbon	#c8baf0
+colour	blue	tutu	#9db6ec
+colour	blue	slipper	#7f9ee6
+colour	blue	ribbon	#b4c8f4
+colour	rose	tutu	#f2b6cf
+colour	rose	slipper	#ea8fb4
+colour	rose	ribbon	#f6c9db
+colour	mint	tutu	#a8dcc8
+colour	mint	slipper	#7fcdb0
+colour	mint	ribbon	#c2ead9
+colour	lemon	tutu	#f1e39a
+colour	lemon	slipper	#ead46a
+colour	lemon	ribbon	#f6ecb4
+colour	peach	tutu	#f6c7a8
+colour	peach	slipper	#f0a57c
+colour	peach	ribbon	#f9d8c2
+colour	silver	tutu	#d5dae2
+colour	silver	slipper	#b9c0cc
+colour	silver	ribbon	#e3e7ee
+#
+# doll: one of the dolls - her name; the phigal whose face she has; her colourway; where she
+# stands (x y: metres from the middle of the floor, +y behind, +x her left); how far she is
+# turned from facing the house; the position she holds (ballet.tsv).
+doll	white	phigal-07	white	-3.15	0.75	16	low
+doll	lilac	phigal-03	lilac	-2.25	0.35	10	second
+doll	blue	phigal-12	blue	-1.35	0.10	5	front
+doll	rose	phigal-19	rose	-0.45	0.00	0	fifth
+doll	mint	phigal-26	mint	0.45	0.00	0	low
+doll	lemon	phigal-30	lemon	1.35	0.10	-5	second
+doll	peach	phigal-15	peach	2.25	0.35	-10	front
+doll	silver	phigal-24	silver	3.15	0.75	-16	fifth
+#
+# floor: the round floor they stand on - how wide; how thick; then its lit ring: how wide
+# across, and how wide the floor inside it is. Their colours are read from the city.
+floor	8.6	0.08	7.6	7.3
+#
+# shot: a picture of all of them - its name; where it is taken from; the middle of what it
+# shows (x y z); how wide it shows there (metres); its lens.
+shot	all	0.06	-1	0.10	0	0.4	0.85	7.6	40
+shot	feet	0.10	-1	0.16	0	0.2	0.14	3.9	70
+# each: a picture of each doll alone, as `shot` but its middle from her own feet, as she is
+# turned. close: the same, close on her shoes.
+each	0.30	-1	0.06	0	0	0.86	2.3	60
+close	0.55	-1	0.30	0	-0.02	0.10	0.62	85
+# size: a picture's pixels across and down.
+size	1600	900

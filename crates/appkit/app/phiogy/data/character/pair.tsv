@@ -1,0 +1,15 @@
+# Moves for two who stand together (script/character/partner.py), written as act.tsv is: all
+# ways in her own space as she stands at rest, +x her left, -y before her, +z up.
+#
+# embrace: beside a man at her left, her left arm up round his shoulders, her weight toward
+# him, her head turned a little his way; her right arm easy at her side. He is shorter than
+# she is in her heels (his neck's rim at 1.342; her shoulder joints at 1.391 before her
+# shoes), so her arm goes out and a little down.
+lean	embrace	0.020	0	-0.004	0	-3	6
+turn	embrace	head	0	5	10
+aim	embrace	upper_arm_fk.L	0.88	0.26	-0.26
+aim	embrace	forearm_fk.L	0.80	-0.36	-0.46
+aim	embrace	upper_arm_fk.R	-0.22	0.04	-0.97
+aim	embrace	forearm_fk.R	-0.06	-0.26	-0.96
+step	embrace	R	-0.02	-0.02	0	0	0	8
+grip	embrace	L	0.25

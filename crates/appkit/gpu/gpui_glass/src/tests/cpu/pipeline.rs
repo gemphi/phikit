@@ -131,6 +131,19 @@ fn the_lens_moves_what_the_rim_shows() {
 }
 
 #[test]
+fn the_rim_light_is_one_pixel_wide() {
+    // A white rim on black, no lens, no tint: count the pixels across the
+    // left edge lit clearly above the glow just inside it.
+    let mut px: Vec<u32> = vec![0xFF000000; W * H];
+    let m = GlassMaterial { blur_radius: 0.0, edge: [1.0; 3], edge_strength: 1.0, ..plain(GlassStyle::Clear) };
+    run(&mut px, &[panel()], 0.0, m, None);
+    let row = 150 * W;
+    let inside = red(px[row + 104]);
+    let lit: Vec<usize> = (90..120).filter(|x| red(px[row + x]) > inside + 0.1).collect();
+    assert_eq!(lit, vec![100], "the rim's pixels across the left edge");
+}
+
+#[test]
 fn tint_and_saturation_change_colour_as_set() {
     let run_on = |m: GlassMaterial| {
         let mut px = vec![0xFF804040u32; W * H];

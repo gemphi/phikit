@@ -1,0 +1,37 @@
+# The stage of the first tableau (script/character/tableau.py, venue.py), after the client's
+# picture stage-4-stand-lotus-city.jpg, written as venue.tsv is: every place read off that
+# picture under a grid (tableau.tsv says how). +x is the picture's right, +y behind her.
+# Depths are for a camera 2.38 m before her (an 18 mm lens: the hall's clear floor is no
+# deeper); the sofa stands 1.2 as far behind her as the camera is before her, where the
+# picture reads 1.05 to 1.5: the glass is 4.2 m behind the show's stage.
+#
+# asset: the folder the couches' assets are in, from the app's own folder.
+asset	asset/once
+#
+# seat: a couch - its name; the couch (couch.py); where it stands (x y z); how far it is
+# turned (a couch faces the house under nothing; one at the picture's right takes less than
+# nothing to face the middle).
+# The sofa behind her, a little to the right; the armchair the boy sits in, left of her and
+# as far back; two armchairs at the left, the nearer large in the picture's corner; two at
+# the right.
+seat	sofa	salon-sofa-red	0.95	2.90	0	0
+seat	chair-boy	salon-chair-red	-0.80	2.05	0	8
+seat	chair-left-near	salon-chair-red	-1.85	0.26	0	38
+seat	chair-left	salon-chair-red	-1.64	1.19	0	22
+seat	chair-right	salon-chair-red	1.80	0.36	0	-40
+seat	chair-right-far	salon-chair-red	2.62	0.06	0	-52
+#
+# figure: one of the designer's own figures, from its Blender file (venue.figured) - its
+# name; the file; its collection there; where the middle of it stands (x y z); how far it is
+# turned from facing the house. The lion lies between the sofa's right end and the right
+# armchairs, his head toward the picture's left; the boy sits in his armchair, arms crossed.
+figure	lion	singer/source/guest/CASEY-ANIMAL-POSE-06-LION.blend	LION-GRP	2.05	2.00	0	-63
+figure	boy	singer/source/guest/CASEY-ANIMAL-POSE-06-LION.blend	MALE-PUP-CHARACTER-01	-0.75	1.72	0	-34
+#
+# floor: the round floor - how wide; how thick; its colour; ring: its glowing rings, each how
+# wide across and its colour (the picture's floor is violet with a pink ring).
+floor	9.6	0.08	#7c63c9
+ring	8.2	#f39ad6
+ring	7.4	#7c63c9
+# sky: the colour behind the stage (night).
+sky	#15112a

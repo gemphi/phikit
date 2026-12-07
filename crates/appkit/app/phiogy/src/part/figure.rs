@@ -8,13 +8,16 @@
 //! City has its variants under the view, a tile each, a press wearing
 //! one (`library/couch.rs`, as Phiora keeps them). With four views
 //! the model is seen from the top, the front and the right as well, each
-//! from a camera of its own, nearly flat, as wire. A picture is drawn
+//! from a camera of its own, nearly flat, as wire. A figure with a skeleton
+//! is posed in it, joint by joint (`bend.rs`). A picture is drawn
 //! again only when what it shows changes. Any other item is its own
 //! picture or face, at the top.
 
+mod bend;
 mod picture;
 mod view;
 
+pub use bend::named;
 pub use view::strip;
 
 use std::cell::{Cell, RefCell};
@@ -55,11 +58,16 @@ pub struct Figure {
     /// A couch's variants along the foot: where each tile is, and its
     /// number.
     variant: RefCell<Vec<(PRect, usize)>>,
+    /// Posing: each joint's handle and its number, the joint in hand and
+    /// the angle round it last, and where its handle was when taken.
+    joint: RefCell<Vec<(PPoint, usize)>>,
+    held: bend::Held,
+    about: Cell<PPoint>,
 }
 
 impl Figure {
     pub fn new(desk: Desk) -> Figure {
-        Figure { frame: PRect::default(), desk, orbit: POrbit::default(), way: Cell::default(), drawn: RefCell::default(), origin: Cell::default(), ball: RefCell::default(), tool: RefCell::default(), seen: Cell::default(), main: Cell::default(), variant: RefCell::default() }
+        Figure { frame: PRect::default(), desk, orbit: POrbit::default(), way: Cell::default(), drawn: RefCell::default(), origin: Cell::default(), ball: RefCell::default(), tool: RefCell::default(), seen: Cell::default(), main: Cell::default(), variant: RefCell::default(), joint: RefCell::default(), held: Cell::default(), about: Cell::default() }
     }
 
     /// Wear a variant of the couch opened, by its number: kept with what
@@ -82,6 +90,8 @@ impl Figure {
             }
             "four" => flip(FOUR),
             "wire" => flip(WIRE),
+            "bend" => flip(bend::BEND),
+            "rest" => self.rest(),
             "save" => self.save(),
             "picture" => self.picture(),
             _ => {}
@@ -170,13 +180,17 @@ impl PView for Figure {
                         self.wear(number);
                         true
                     }
+                    // With the Pose tool on, a press on a joint takes hold of it.
+                    (None, None) if self.bending() && self.grab(place(at)) => true,
                     (None, None) => {
                         self.orbit.down(at);
                         false
                     }
                 }
             }
+            PEvent::PointerMove(at) if self.held.get().is_some() => self.turn_held(place(at)),
             PEvent::PointerMove(at) => self.orbit.moved(at, theme),
+            PEvent::PointerUp(_) if self.let_go() => true,
             PEvent::PointerUp(at) => {
                 let pressed = self.orbit.up();
                 let way = self.ball.borrow().iter().find(|(rect, _)| rect.contains(place(at))).map(|(_, way)| *way);

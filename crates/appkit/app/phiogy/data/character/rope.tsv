@@ -1,0 +1,122 @@
+# Sixteen necklaces (script/character/rope.py), four collections of four: choker, rope and bib
+# read off the 2018 show's pictures (which, data/character/show.tsv says), and mark - the
+# show's forms hung with the house's own shapes. Looks and metals are lobe.tsv's. And
+# rope-17, the Queen of Naimia's: blue stones framed in clear ones, a larger one in the middle.
+# layer and chain (rope-18..25): the layered beads and chains of the eight solid-colour looks.
+#
+# measure: the rig's bone the neck's line is (its head the neck's foot); how far above the
+# neck's foot a strand lies round the back and sides of the neck (metres); how many degrees
+# from straight ahead, each side, it leaves that round to hang down the front; how far above
+# the neck's foot and below a necklace's lowest bead the body's front is read (metres).
+measure	neck	DEF-spine.004
+measure	lift	0.030
+measure	spread	50
+measure	above	0.050
+measure	below	0.120
+#
+# on: the parts of the character a necklace lies on, where the character shows them.
+on	skin	body	dress	dress_top	jacket	belt
+#
+# own: the character file's own necklace, which gives way to the one a character wears.
+own	necklace
+#
+# rope: name; collection.
+# strand: the necklace; how far down the front it hangs from the neck's foot (metres); its
+# beads, turn about, each `kind:look:measures` (strand.py: ball, pave, pill, stone, bloom, gap).
+# hang: the necklace; how many hang from its longest strand; over what share of its front
+# (0: the middle only); their parts, as an earring's - `|` between ones taken turn about.
+rope	rope-01	choker
+strand	rope-01	0.028	ball:pave:0.0052
+rope	rope-02	choker
+strand	rope-02	0.030	ball:crystal:0.0040
+hang	rope-02	1	0	round:crystal:0.0060 pear:crystal:0.018:0.012
+rope	rope-03	choker
+strand	rope-03	0.042	ball:crystal:0.0075 ball:crystal:0.0050
+rope	rope-04	choker
+strand	rope-04	0.026	ball:pave:0.0045 ball:pearl:0.0045
+strand	rope-04	0.048	ball:pearl:0.0035
+rope	rope-05	rope
+strand	rope-05	0.300	ball:pearl:0.0038
+rope	rope-06	rope
+strand	rope-06	0.100	ball:crystal:0.0042 ball:crystal:0.0030
+strand	rope-06	0.170	ball:crystal:0.0042 ball:crystal:0.0030
+strand	rope-06	0.250	ball:crystal:0.0042 ball:crystal:0.0030
+hang	rope-06	1	0	tassel:crystal:5:0.045:0.0016
+rope	rope-07	rope
+strand	rope-07	0.140	ball:pearl:0.0040
+strand	rope-07	0.220	ball:mist:0.0036 ball:pearl:0.0036
+rope	rope-08	rope
+strand	rope-08	0.080	ball:pearl:0.0034
+strand	rope-08	0.200	ball:pearl:0.0034
+strand	rope-08	0.360	ball:pearl:0.0034
+rope	rope-09	bib
+strand	rope-09	0.045	stone:sapphire:0.0050
+hang	rope-09	7	0.75	square:sapphire:0.0090 pear:sapphire:0.014:0.010
+rope	rope-10	bib
+strand	rope-10	0.060	stone:crystal:0.0040
+strand	rope-10	0.120	bloom:crystal:0.0032:crystal ball:crystal:0.0030 ball:crystal:0.0030 ball:crystal:0.0030
+hang	rope-10	5	0.6	tear:crystal:0.020:0.011
+rope	rope-11	bib
+strand	rope-11	0.050	ball:black:0.0030
+hang	rope-11	7	0.8	tassel:black:3:0.032:0.0014
+rope	rope-12	bib
+strand	rope-12	0.070	ball:pave:0.0040 ball:crystal:0.0040
+strand	rope-12	0.130	ball:pave:0.0040 ball:crystal:0.0040
+hang	rope-12	3	0.4	round:crystal:0.0045 tear:crystal:0.024:0.013
+rope	rope-13	mark
+strand	rope-13	0.120	pill:gold:0.012:0.0022
+hang	rope-13	1	0	cut:gold:0.034:phiogy
+rope	rope-14	mark
+strand	rope-14	0.140	ball:pearl:0.0035
+hang	rope-14	1	0	cut:gold:0.030:egg:30
+rope	rope-15	mark
+strand	rope-15	0.100	pill:gold:0.010:0.0018
+hang	rope-15	3	0.32	cut:gold:0.020:pill-p | cut:gold:0.020:pill-h | cut:gold:0.020:pill-i
+rope	rope-16	mark
+strand	rope-16	0.090	pill:gold:0.008:0.0016 ball:pearl:0.0030
+hang	rope-16	3	0.4	cut:gold:0.016:bird | cut:gold:0.030:bar | cut:gold:0.016:bird
+rope	rope-17	naimia
+strand	rope-17	0.085	stone:crystal:0.0026
+hang	rope-17	9	0.92	frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal frame:sapphire:0.016:0.013:12:0.0019:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal | frame:sapphire:0.010:0.0085:10:0.0015:crystal
+rope	rope-18	layer
+strand	rope-18	0.100	ball:steel:0.0026
+strand	rope-18	0.150	ball:steel:0.0026
+strand	rope-18	0.200	ball:steel:0.0026
+strand	rope-18	0.260	ball:steel:0.0026
+rope	rope-19	layer
+strand	rope-19	0.200	ball:steel:0.0026 ball:orchid:0.0026
+strand	rope-19	0.300	ball:steel:0.0026 ball:orchid:0.0026
+rope	rope-20	layer
+strand	rope-20	0.050	ball:black:0.0036
+strand	rope-20	0.090	ball:black:0.0036
+strand	rope-20	0.140	ball:black:0.0036
+strand	rope-20	0.200	ball:black:0.0036
+rope	rope-21	layer
+strand	rope-21	0.045	ball:steel:0.0034
+strand	rope-21	0.075	ball:steel:0.0034
+strand	rope-21	0.105	ball:steel:0.0034
+strand	rope-21	0.140	ball:steel:0.0034
+strand	rope-21	0.180	ball:steel:0.0034
+rope	rope-22	chain
+strand	rope-22	0.050	pill:gold:0.006:0.0014 ball:gold:0.0024
+strand	rope-22	0.085	pill:gold:0.006:0.0014 ball:gold:0.0024
+strand	rope-22	0.120	pill:gold:0.006:0.0014 ball:gold:0.0024
+strand	rope-22	0.160	pill:gold:0.006:0.0014 ball:gold:0.0024
+rope	rope-23	chain
+strand	rope-23	0.120	ball:ruby:0.0036
+strand	rope-23	0.200	ball:ruby:0.0036
+strand	rope-23	0.300	ball:ruby:0.0036
+rope	rope-24	chain
+strand	rope-24	0.050	ball:pearl:0.0030 ball:steel:0.0026
+strand	rope-24	0.090	ball:pearl:0.0030 ball:steel:0.0026
+strand	rope-24	0.130	ball:pearl:0.0030 ball:steel:0.0026
+strand	rope-24	0.180	ball:pearl:0.0030 ball:steel:0.0026
+rope	rope-25	chain
+strand	rope-25	0.050	ball:steel:0.0030 ball:pearl:0.0030
+strand	rope-25	0.090	ball:steel:0.0030 ball:pearl:0.0030
+strand	rope-25	0.140	ball:steel:0.0030 ball:pearl:0.0030
+strand	rope-25	0.190	ball:steel:0.0030 ball:pearl:0.0030
+# 6 Dec: the rope of pearls still open in show.tsv's 00018-atmosphere.
+rope	rope-26	rope
+strand	rope-26	0.340	ball:pearl:0.0040
+strand	rope-26	0.420	ball:pearl:0.0034

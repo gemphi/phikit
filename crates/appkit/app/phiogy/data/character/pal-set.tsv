@@ -1,0 +1,46 @@
+# The Acro Show set (script/character/pal_set.py; the client's pictures of 4 Dec: the stage
+# renders' red velvet tufted armchairs and sofas on carved gold frames, a chaise, and the soft
+# green hills of the last picture - the look only).
+# look: a look's name, colour and roughness.
+# seat: a seat's height, its cushion's depth, its back's height and depth, an arm's size, a leg's
+#   height, a button's size (metres).
+# bed: its half width, half length, height, its headboard's height, a pillow's depth.
+# beauty: the beauty table's half width, half depth, height; the mirror's half height; a bulb.
+# hills: how far the ground reaches, how wide the flat stage in its middle is, points along a
+#   side. swell: one swell of the hills - how high, how often across and along, where it starts.
+# place: a piece - its name, its kind, where it stands (x, y), how far it is turned (degrees),
+#   then its own measures (a seat: half width and half depth; a cushion: size, height, look).
+# view: the set's picture - the eye's way, its lens, how wide it shows, the picture's size.
+# grass: the hills' shades - the darkest (in the folds), the brightest (on the crests), how many
+#   between, and the way the light comes from (x y z).
+# round: how square a padded form is (1 a ball; smaller ever squarer).
+# sky: the sky's colour at the top and at the foot.
+look	velvet	#8e1a24	0.85
+look	gold	#c9a24a	0.3
+look	button	#4a0c12	0.6
+look	linen	#f1e6ea	0.9
+look	glass	#cfd8e0	0.1
+look	bulb	#fff4d6	0.2
+look	grass	#3f7d2a	0.9
+look	pink	#e88aa8	0.8
+look	teal	#3aa6a0	0.8
+seat	0.45	0.12	0.55	0.10	0.12	0.22	0.016
+bed	0.8	1.0	0.40	0.9	0.08
+beauty	0.55	0.25	0.75	0.28	0.03
+hills	60	8	90
+swell	0.9	0.12	0.09	0.3
+swell	0.5	0.21	0.17	1.7
+swell	0.25	0.37	0.29	2.9
+place	armchair-left	armchair	-2.4	0.4	20	0.32	0.30
+place	armchair-right	armchair	2.4	0.4	-20	0.32	0.30
+place	sofa	sofa	0	1.4	0	0.95	0.32
+place	chaise	chaise	-3.9	1.7	30	0.7	0.32
+place	bed	bed	4.3	2.8	-15
+place	beauty	beauty	4.6	0.2	-60
+place	cushion-1	cushion	-0.55	1.3	10	0.14	0.60	pink
+place	cushion-2	cushion	0.55	1.3	-12	0.14	0.60	teal
+place	cushion-3	cushion	-2.4	0.5	20	0.12	0.58	pink
+view	0	-1	0.10	40	9	1600	900
+sky	#3d4fe8	#9b78ec
+round	0.35
+grass	#1d4a1e	#b4cf4e	10	-0.5	-0.6	0.6

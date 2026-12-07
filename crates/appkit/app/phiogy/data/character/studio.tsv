@@ -1,0 +1,25 @@
+# The studio a finished piece is pictured in (script/character/studio.py): the cars and the decor
+# pieces alike. A sweep - a floor curving up into a wall behind - turned to face each camera, so a
+# piece stands on a ground that falls softly from light to deep with no edge or horizon, and a
+# room round it that its paint and metal reflect.
+#
+# engine: what renders (eevee - this machine's card has no working OptiX, and Cycles on the busy
+# processor takes minutes a view), how many samples a pixel.
+engine	eevee	64
+# size: pixels across and down.
+size	1600	1000
+# room: what a piece reflects - the colour below the horizon, at it, above it (eased between):
+# dark all round with a bright band at the horizon, as a car studio, so a paint keeps its own
+# colour and carries one clean highlight line; and how bright.
+room	#0e0f12	#9a9ca2	#2a2c31	0.7
+# lamp-share: how much of the stage's three lamps (stage.py) a piece takes - their light, and
+# their size (a lamp as wide as a car turns its whole top into one white reflection); frame: how
+# far the camera stands, in the piece's reach (more, the piece smaller in the picture).
+lamp-share	0.25	0.15
+frame	1.00
+# sweep: the floor and wall behind - its finish (finish.tsv), how far it reaches each way and how
+# high its wall, how round its cove (each in the piece's reach).
+sweep	ground	14	8	3
+# shadow: how much lamp light a white ground takes to read fully lit; less, and it darkens (its
+# shadows) - the sweep is never lit unevenly otherwise.
+shadow	0.9

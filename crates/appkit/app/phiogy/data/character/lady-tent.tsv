@@ -1,0 +1,25 @@
+# ACRO LADY look 15, after acro-lady-ref-17: the striped-tent portrait - the big teased
+# hair over a plain black boat-necked top and black cigarette trousers; the look is the
+# portrait's restraint, the striped tent stays with the still. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+# Tucked in: the top runs on 18 mm under the trousers' top (1.058). Ending at 1.085 it left
+# a strip of her waist bare over them, its hem ragged against it (7 December 2026).
+sheath	top	0.005	1.040	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+# Its short sleeves end on one straight line across each arm, 0.250 out from her middle,
+# as the teal look's same top does: left to its rule the sheath ran on to her elbows and
+# ended there in steps (7 December 2026; lady.tsv's measures).
+shape	top	both	-0.250:0.500	0.250:0.500	0.250:1.900	-0.250:1.900
+keep	top
+sheath	trouser	0.009	0.215	1.058	any
+look	top	top
+look	trouser	trouser
+shine	top	0.15	0.4
+shine	trouser	0.2	0.4
+shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	top	trouser	heel
+colour	tent	top	#141317
+colour	tent	trouser	#17161b
+colour	tent	heel	#141317

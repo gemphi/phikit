@@ -1,0 +1,31 @@
+# A pose read by eye off the client's drawing as the chat showed it (4 December 2026; the
+# drawing's file is not on this machine): the picture is a stand-in canvas of the figure's panel
+# with the marks drawn on it, so the overlay (agree.py) shows ours against what was read. The
+# marks are hundredths of the panel across and down. Its move is mended in pose/wand.tsv.
+# the gold wrap dress study: walking toward us, her arms down
+folder	.
+picture	wand-8	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/wand-8.png	0	0	1	1
+of	wand-8	pose/wand	wand-8	shod	wand	ground
+view	wand-8	0	-1	0.05
+# A drawing is a fashion figure, longer in the leg than she is: mended by its parts' angles,
+# not by where its joints lie (by place, her knees bend to make up the length).
+by	wand-8	angle
+# The drawing faces us (or turns its back): the view held within 10 degrees of it.
+sweep	wand-8	-10	10	5
+mark	wand-8	head	50.0	13.0
+mark	wand-8	nose	50.0	15.5
+mark	wand-8	neck	50.0	22.0
+mark	wand-8	shoulder.R	42.0	26.0
+mark	wand-8	shoulder.L	59.0	26.0
+mark	wand-8	elbow.R	38.0	42.0
+mark	wand-8	wrist.R	36.0	53.0
+mark	wand-8	knuckle.R	36.0	57.0
+mark	wand-8	elbow.L	62.0	42.0
+mark	wand-8	wrist.L	63.0	53.0
+mark	wand-8	knuckle.L	63.0	57.0
+mark	wand-8	hip.R	45.0	50.0
+mark	wand-8	hip.L	56.0	50.0
+mark	wand-8	knee.R	48.0	68.0
+mark	wand-8	ankle.R	49.0	88.0
+mark	wand-8	knee.L	54.0	70.0
+mark	wand-8	ankle.L	54.0	92.0

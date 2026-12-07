@@ -1,0 +1,27 @@
+# The zones of a city (script/zone.py): a designer's city is a Blender
+# file made of named collections (LAVA-CITY-BASE, POSE 03, POSE CAMERAS,
+# BUILDING-FLOWER-22-INSTANCED ...). The script lists them in a table of
+# the city's own, a row a collection, which a person names as zones and
+# picks spots in (the user, 3 December 2026: "when we open a city scene
+# file, then we've got all these different collections within that. And
+# then we can name it like zones").
+#
+# folder: where a city's table goes, from this crate's own folder; the
+# table is called after the city's file.
+folder	data/zone
+# spot: a kind of thing, as Blender calls it, that marks a spot of the
+# city, and the row it is listed as: a camera is where the designer took
+# a picture from, an armature where a figure stands.
+spot	CAMERA	eye
+spot	ARMATURE	figure
+# note: a line at the head of a city's table.
+note	The zones of a city (script/zone.py, data/zone.tsv), listed from its Blender file.
+note	city: its name; its file.
+note	zone: a collection; the collection it is in; how many things it holds itself; the
+note	middle of them (metres, +z up) and how far across they are; and its name as a zone,
+note	the collection's own until a person writes another there - listed again, a name a
+note	person gave stays.
+note	eye: a camera: the collection it is in; its name; where it stands; its lens (mm).
+note	figure: a rig: the collection it is in; its name; where it stands.
+note	pick: a spot a person picked: the zone's name; a name for the spot; where it is.
+note	Rows the script does not write (pick) stay when the city is listed again.

@@ -17,19 +17,25 @@
 //! A press beside the picture puts the viewer away, as Escape and its
 //! close do. In a narrow window who and when stand over the strip and
 //! the picture has the width. What a control is called is shown by it
-//! while the pointer is over it.
+//! while the pointer is over it. Under the picture are its pens: a line
+//! sketched, words set, and a character's rig posed over it joint by
+//! joint (`pose.rs`).
 //!
 //! It is the content of the modal `view`, whose shape is the whole
 //! window and whose panel is bare (`data/modal.tsv`). Its controls,
 //! their icons and their words are `data/tool.tsv`; `lay.rs` draws it.
 
 mod foot;
+mod grip;
 mod lay;
 mod mark;
 mod pen;
+mod pose;
+mod rig;
+pub mod row;
 mod view;
 
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashSet;
 use std::path::PathBuf;
 
@@ -41,6 +47,9 @@ use crate::data;
 use crate::hosted::Hosted;
 pub use mark::{Mark, Sheet};
 pub use pen::Pen;
+pub use grip::Grip;
+pub use pose::{Pose, Stance};
+pub use rig::Rig;
 
 /// The theme's tokens: the face of who posted it, a picture of the
 /// strip, the square a round control stands in, a tool, how thick the
@@ -68,11 +77,17 @@ pub const REDO: &str = "redo";
 pub const KEEP: &str = "keep";
 pub const SKETCH: &str = "sketch";
 pub const TEXT: &str = "text";
+pub const POSE: &str = "pose";
 /// The theme's tokens: how thick a sketched line is, how much of the
 /// window's ground lies over the picture's haze, and an ink's dot.
 pub const PEN: &str = "view.pen";
 pub const VEIL: &str = "view.veil";
 pub const DOT: &str = "view.dot";
+/// A joint's handle on a pose: one set farther from the eye, one level,
+/// one set nearer; and the row of the words that says what the views
+/// under the picture choose.
+pub const JOINT: [&str; 3] = ["view.joint.far", "view.joint", "view.joint.near"];
+pub const FROM: &str = "view.pose.from";
 
 
 /// What a press on a control does.
@@ -96,6 +111,9 @@ pub enum Act {
     Pen(Pen),
     /// Mark in the ink of that number.
     Ink(usize),
+    /// The picture a pose is set over was taken from the view of that
+    /// number.
+    From(usize),
 }
 
 impl Act {
@@ -112,6 +130,7 @@ impl Act {
             KEEP => Some(Act::Keep),
             SKETCH => Some(Act::Pen(Pen::Sketch)),
             TEXT => Some(Act::Pen(Pen::Text)),
+            POSE => Some(Act::Pen(Pen::Pose)),
             _ => None,
         }
     }
@@ -161,12 +180,21 @@ pub struct Viewer {
     writing: Cell<bool>,
     /// The pictures whose haze was asked for.
     hazed: RefCell<HashSet<String>>,
+    /// The pose pen: the rig, read once; the pose of the picture shown
+    /// and its key; the joint under the pointer or in hand, and how it
+    /// is held; and how many times as high as it is wide the picture
+    /// shown is, once that is known.
+    rig: OnceCell<Rig>,
+    pose: RefCell<(String, Pose)>,
+    tall: Cell<Option<f32>>,
+    joint: Cell<Option<usize>>,
+    grip: Cell<Grip>,
 }
 
 impl Viewer {
     pub fn new(desk: Desk) -> Viewer {
         let (pen, ink, sheet, drawing, writing, hazed) = (Cell::default(), Cell::default(), RefCell::default(), Cell::default(), Cell::default(), RefCell::default());
-        Viewer { frame: PRect::default(), desk, tool: Tool::read(data::TOOL), origin: Cell::default(), spot: RefCell::default(), shown: Cell::default(), whole: Cell::default(), seen: Cell::default(), large: Cell::default(), told: Cell::default(), shift: Cell::default(), reach: Cell::default(), over: Cell::default(), live: Cell::default(), pen, ink, sheet, drawing, writing, hazed }
+        Viewer { frame: PRect::default(), desk, tool: Tool::read(data::TOOL), origin: Cell::default(), spot: RefCell::default(), shown: Cell::default(), whole: Cell::default(), seen: Cell::default(), large: Cell::default(), told: Cell::default(), shift: Cell::default(), reach: Cell::default(), over: Cell::default(), live: Cell::default(), pen, ink, sheet, drawing, writing, hazed, rig: OnceCell::new(), pose: RefCell::default(), tall: Cell::default(), joint: Cell::default(), grip: Cell::default() }
     }
 
     /// Show the picture so many after the one shown, if there is one.
@@ -216,6 +244,9 @@ impl Viewer {
             Act::Save => wish(self.file().map(PDeed::Save)),
             Act::Open => wish(self.file().map(PDeed::Launch)),
             Act::Close => wish(Some(PDeed::Close)),
+            Act::Undo if self.posing() => _ = self.pose().undo(),
+            Act::Redo if self.posing() => _ = self.pose().redo(),
+            Act::Keep if self.posing() => self.keep_pose(),
             Act::Undo => _ = self.marks().undo(),
             Act::Redo => _ = self.marks().redo(),
             Act::Keep => {
@@ -229,6 +260,7 @@ impl Viewer {
                 self.large.set(false);
             }
             Act::Ink(ink) => self.ink.set(ink),
+            Act::From(view) => self.turn(view),
         }
     }
 }

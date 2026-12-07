@@ -1,0 +1,47 @@
+# The first eight of the 32 uniforms (pal-stock.tsv's request of 4 Dec: "32 different uniforms,
+# built in steady batches of 8, each with the painting's jacket"). Every one is the painting's
+# blue coat with gold collar and cuffs, red cloak, buff breeches and black boots (pal.tsv's
+# `french` base, kept through `like`), with its own headgear, coat shade and ornaments.
+# script/character/uniform.py builds them; the army's own looks are untouched.
+#
+# uniform: its key; its name; the phipal whose body and head wears it.
+uniform	uniform-01	The First Blue	bata-bing
+uniform	uniform-02	The Iron Blue	calder
+uniform	uniform-03	The Sky Blue	roux
+uniform	uniform-04	The Hill Blue	lantern
+uniform	uniform-05	The Guard Blue	brandt
+uniform	uniform-06	The Crown Blue	maddox
+uniform	uniform-07	The Rider Blue	kofi
+uniform	uniform-08	The Lance Blue	fenn
+#
+# colour: the uniform; its coat, facings (collar, cuffs, sash), lace, waistcoat, breeches.
+colour	uniform-01	#1f3a5f	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-02	#233a66	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-03	#1b2f52	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-04	#223557	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-05	#1c3358	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-06	#20365c	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-07	#1f3a5f	#d6a93a	gold	#d6a93a	#e3c48a
+colour	uniform-08	#1b2f52	#d6a93a	gold	#d6a93a	#e3c48a
+#
+# wear: the uniform; the base look it is made as (pal.tsv's `french`); its boots; what it
+# drops (the base hat and epaulette, replaced below); the headgear built for it, and the
+# headgear's measures (pal-army.tsv's own kinds and measures).
+wear	uniform-01	french	french	hat|epaulette	hat	2.05	2.0	0.6	0.52	0.34	0.022	#0e0e12	#d6a93a
+wear	uniform-02	french	french	hat|epaulette	helmet	0.5	0.004	1.05	0.035	#8f96a0
+wear	uniform-03	french	french	hat|epaulette	shako	0.4	0.004	0.22	-0.25	0.0	0	0	#1f2f6a	#d6a93a	-
+wear	uniform-04	french	french	hat|epaulette	beret	0.4	0.004	0.03	#141a30
+wear	uniform-05	french	french	hat|epaulette	busby	0.1	0.006	0.22	#17181c
+wear	uniform-06	french	french	hat|epaulette	crested	0.5	0.004	1.05	0.06	#c9a23a	#c8202e
+wear	uniform-07	french	french	hat|epaulette	hat	2.05	2.0	0.6	0.52	0.34	0.022	#141418	#d6a93a
+wear	uniform-08	french	french	hat|epaulette	shako	0.4	0.004	0.16	0.25	0.04	4	#c8202e	#d6a93a	#f2efe6
+#
+# ornament: the uniform; its ornaments (epaulette is built; the rest are the record).
+ornament	uniform-01	epaulette|order-star|sword-knot
+ornament	uniform-02	epaulette|gorget|spurs
+ornament	uniform-03	epaulette|aiguillette|plume
+ornament	uniform-04	epaulette|cords|baldric
+ornament	uniform-05	epaulette|order-star|gauntlet
+ornament	uniform-06	epaulette|aiguillette|sword-knot
+ornament	uniform-07	epaulette|cords|plume
+ornament	uniform-08	epaulette|order-star|spurs

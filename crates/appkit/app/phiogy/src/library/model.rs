@@ -1,7 +1,10 @@
 //! A model of the library: a USD file's meshes as parts, each its
 //! triangles where the file puts them and its own colour, read with
 //! phiusd. Phiogy shows only USD: anything else is turned into USD
-//! first (`data/convert.tsv`).
+//! first (`data/convert.tsv`). A model with a skeleton its parts are
+//! bound to (a character, and what she wears) keeps them, so it can be
+//! bent: each part's triangles where a pose of the joints puts them
+//! (`bent`), body and clothing alike.
 
 use std::path::Path;
 
@@ -29,11 +32,14 @@ pub struct Node {
     pub holds: bool,
 }
 
-/// A model: its parts, and how many triangles they have.
+/// A model: its parts, and how many triangles they have; and, where its
+/// parts are bound to a skeleton, the skeleton and each part's mesh as
+/// the file has it, in the parts' order.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Model {
     pub part: Vec<Part>,
     pub count: usize,
+    pub rig: Option<Rc<(phiusd::Skeleton, Vec<phiusd::Mesh>)>>,
 }
 
 impl Model {
@@ -46,7 +52,27 @@ impl Model {
             let name = mesh.path.rsplit('/').next().unwrap_or(&mesh.path).to_string();
             Part { name, path: mesh.path.clone(), piece: PPiece::flat(mesh.triangle().collect(), mesh.colour.map(seen).unwrap_or(colour)) }
         }).collect();
-        Model { count: scene.count(), part }
+        let skeleton = scene.skeleton.first().filter(|skeleton| scene.mesh.iter().any(|mesh| mesh.bound_to(skeleton))).cloned();
+        let rig = skeleton.map(|skeleton| Rc::new((skeleton, scene.mesh.clone())));
+        Model { count: scene.count(), part, rig }
+    }
+
+    /// Each part's triangles where a pose puts them (a turn a joint, by
+    /// its number in the skeleton, in its own frame): the parts bound to
+    /// the skeleton bend with it, the others stay. None for a model with
+    /// no skeleton.
+    pub fn bent(&self, turn: &[Option<phiusd::Matrix>]) -> Option<Vec<Vec<[[f32; 3]; 3]>>> {
+        let (skeleton, mesh) = self.rig.as_deref()?;
+        let moving = skeleton.moving(&skeleton.posed(turn));
+        Some(mesh.iter().map(|one| {
+            let point = one.skinned(skeleton, &moving);
+            one.triangle_at(&point).collect()
+        }).collect())
+    }
+
+    /// Its skeleton, where it has one its parts are bound to.
+    pub fn skeleton(&self) -> Option<&phiusd::Skeleton> {
+        self.rig.as_deref().map(|(skeleton, _)| skeleton)
     }
 
     /// Its scene as a tree, as Reality Composer Pro's navigator shows it:

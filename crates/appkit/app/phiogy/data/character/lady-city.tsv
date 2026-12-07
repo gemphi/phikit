@@ -1,0 +1,156 @@
+# Acro City's things, a piece a file (script/character/lady_city.py): what is taken out of
+# the designer's own city file - only read, never written - into individual files under
+# acro-lady/city/bc-11, so a scene can take any building, yacht or fountain alone, as the
+# house keeps items. The wardrobe, rig and character collections of the file stay where
+# they are: they are not the city.
+#
+# file: the designer's city file the pieces come out of.
+file	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/city/bc-11/FLOATING-ISLAND-CITY.blend
+# under: the folder the pieces are kept in, under her city folder.
+under	bc-11
+#
+# city: the city this table tells, and its name (Bold City 11, the floating island).
+city	bc-11	Acro City
+#
+# zone: a named quarter of the city - its key; its name (one word); where it lies on the
+# map (shares across and down); its tint on the map; its function; what it is, in a line.
+# Every piece belongs to a zone (the `home` rows), so everything of a city always has its
+# place, and any city can be put together from the same zones.
+zone	crown	Crown	0.50	0.32	#b9a3e0	ceremony and light	The dome quarter at the island's heart: the glass dome, the fountains and the statues, where the city gathers.
+zone	fashion	Fashion	0.26	0.52	#e0a3c0	the LS beauty shop and fashion house	The flower buildings and the beauty display: the shop floors, the mannequins, the windows full of heels and bags.
+zone	harbor	Harbor	0.76	0.56	#a3c4e0	arrivals and regattas	The water's edge: the yachts tied at the pier, the bridges that hold the island up.
+zone	garden	Garden	0.42	0.74	#a8d8b0	the green walks	The trees, the plants and the pots along the walks between the quarters.
+zone	way	Way	0.66	0.30	#e0cfa3	the rides and the ways	The flying car and the kiosk cart: how the city moves and where it stops.
+zone	ground	Ground	0.50	0.52	#cfcac2	the island's body	The land itself: the outer rim, the stalk it stands on, the floors, the windows and the balconies.
+#
+# home: a kind's zone: every piece of that kind lives there.
+home	dome	crown
+home	fountain	crown
+home	statue	crown
+home	building	fashion
+home	shop	fashion
+home	bag	fashion
+home	heel	fashion
+home	glasses	fashion
+home	hat	fashion
+home	wear	fashion
+home	yacht	harbor
+home	bridge	harbor
+home	tree	garden
+home	plant	garden
+home	pot	garden
+home	car	way
+home	cart	way
+home	land	ground
+home	figure	fashion
+home	set	fashion
+home	prop	fashion
+#
+# spot: an event location in a zone - the zone; the place's key; its name; what is held
+# there (every event of the series names one of these).
+spot	crown	dome-floor	The Dome Floor	Ceremonies, crownings and the biggest shows, under the glass.
+spot	crown	fountain-ring	The Fountain Ring	Toasts, announcements and the press on the steps.
+spot	fashion	shop-floor	The Shop Floor	Fittings, collections and the counter of the beauty shop.
+spot	fashion	window-front	The Window Front	Reveals and covers: what the city sees first.
+spot	fashion	balcony	The Balcony	Interviews and appearances over the street.
+spot	harbor	pier	The Pier	Arrivals, departures and the tide-lit runway.
+spot	harbor	deck	The Deck	Parties afloat and quiet talks over the rail.
+spot	garden	lawn	The Lawn	Open-air shoots and the slow afternoons.
+spot	garden	bower	The Bower	What is said under the leaves stays there.
+spot	way	skyway-stop	The Skyway Stop	Chases, farewells and the last car out.
+spot	ground	outer-rim	The Outer Rim	The edge of everything: dares and dawn walks.
+#
+# piece: its kind; the file it goes to (<name>.blend); its collection in the designer's
+# file, named exactly. Instanced placement copies are left: the master piece is the file.
+piece	building	building-10	BUILDING-10
+piece	building	building-13	BUILDING-13
+piece	building	building-22	BUILDING-22
+piece	building	building-23	BUILDING-23
+piece	building	building-34	BUILDING-34
+piece	building	building-36	BUILDING-36
+piece	building	building-flower-10	Bold-Flower-BUILDING-10
+piece	building	building-flower-13	BUILDING-FLOWER-13
+piece	building	building-flower-16	BUILDING-FLOWER-16
+piece	building	building-flower-22	BUILDING-FLOWER-22
+piece	building	building-flower-23	BUILDING-FLOWER-23
+piece	building	building-flower-34	BUILDING-FLOWER-34
+piece	building	building-flower-36	BUILDING-FLOWER-36
+piece	building	flower-building	FLOWER-BUILDING
+piece	yacht	yacht	Yacht
+piece	yacht	yacht-01	Yacht-01
+piece	fountain	fountain	Fountain
+piece	fountain	fountain-01	Fountain-01
+piece	fountain	fountain-08	Fountain-08
+piece	fountain	fountain-stand-08	Fountain-Stand-08
+piece	fountain	fountain-top	Top-Fountain
+piece	fountain	fountain-middle	Middle-Fountain
+piece	fountain	fountain-bottom	Bottom-Fountain
+piece	statue	statue-01	Statue-01
+piece	statue	statue-02	Statue-02
+piece	statue	statue-03	Statue-03
+piece	statue	statue-04	Statue-04
+piece	bridge	bridge-01	BRIDGE-01
+piece	bridge	bridge-set	BRIDGES
+piece	shop	beauty-display	DOME
+piece	dome	dome-02	DOME-02
+piece	cart	kiosk-cart	DOME-03
+piece	shop	shop-asset-set	Base-Asset-Instance-Grp
+piece	shop	mr-bold	Mr BOLD
+piece	shop	detail-front	Detail
+piece	bag	triangle-bag	Triangle Bag
+piece	bag	suitcase	Suitcase
+piece	heel	shop-heel-17	Heel 17.005
+piece	heel	shop-heel-20	Heel 20.001
+piece	heel	shop-heel-50	Heel 50.001
+piece	glasses	gl-44	GL_44
+piece	glasses	gl-36	GL36-Grp
+piece	hat	jester-hat	Jester Hat_Hat 07
+piece	wear	tuxedo-mannequin	Tuxedo (Mannequin08)
+piece	wear	chatty-whims	Chatty-Whims.002
+# The hidden parts the survey of 2026-12-06 brought to light: the figures and sets the
+# city file carries without showing them (the pose library and the designer's render
+# scenes stay in the file: they are scenes, not pieces).
+piece	figure	floris-bolddroid	Floris_Bolddroid_Rig_Grp
+piece	figure	epic-08	Epic_08
+piece	figure	female-epic-01	Female_Epic_01
+piece	figure	female-02	Female_02.001
+piece	figure	female-03	Female_03
+piece	figure	female-character-01	Female-Character 01.002
+piece	figure	character-a65	Character-A65-Grp
+piece	set	asset-grp	ASSET-GRP
+piece	prop	bubble	Bubble_3.0_GRP.001
+piece	land	outer-land	OUTER-LAND
+piece	land	stalk	STALK
+piece	land	balcony	Balcony
+piece	land	floor-first	First_Floor
+piece	land	floor-second	Second_Floor
+piece	land	windows	Windows
+piece	land	lava-land	LAVA-LAND
+piece	land	lava-base	LAVA-CITY-BASE
+piece	car	flying-car	flying car group
+piece	tree	tree-02	Tree_02
+piece	tree	tree-26	TREE-26
+piece	tree	tree-30	TREE-30
+piece	tree	tree-31	TREE-31
+piece	tree	leaves	LEAVES
+piece	plant	plant-04	PLANT-04
+piece	plant	plant-11	Plant_11
+piece	plant	plant-13	Plant_13
+piece	plant	plant-17	PLANT-17
+piece	plant	plant-24	PLANT-24
+piece	plant	plant-26	PLANT 26
+piece	plant	plant-28	PLANT 28
+piece	pot	pot-01	pot 01
+piece	pot	pot-06	Pot_06
+piece	pot	pot-14	POT-14
+piece	pot	pot-15	POT-15
+#
+# guest: a piece that comes whole from a file of its own (the sculptors' statue series,
+# fetched from the Drive to acro-lady/source/sculptor) - its kind; its name; its file as
+# place.of parts. A guest is baked to plain mesh: the statue's pose kept, the rig left out.
+# The deer and the fox of the series are over the fetch limit and wait to be dropped in.
+guest	statue	statue-cow	source	sculptor	COW-STATUE-FINAL-RIG.blend
+guest	statue	statue-horse	source	sculptor	HORSE-STATUE-RIG-FINAL.blend
+guest	statue	statue-dragon	source	sculptor	DRAGON-STATUE-RIG-13.blend
+guest	statue	statue-deer	source	sculptor	DEER-STATUE-ANTLERS-POSE.blend
+guest	statue	statue-fox	source	sculptor	FOX-STATUE-FINAL-RIG.blend

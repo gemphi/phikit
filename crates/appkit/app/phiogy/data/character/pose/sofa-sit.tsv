@@ -1,0 +1,49 @@
+# The Lizzy Show opening, first dance (the client's still of 5 December 2026, sofa-pose-sit.jpg:
+# a dancer perched on the edge of the round white banquette): sitting on the seat's front edge,
+# her right knee raised and turned out toward her right, its foot tucked back under her; her
+# left leg reaching down to the floor before her, the foot pointed; her left hand up at her
+# chin, its elbow before her chest; her right arm back, its hand on the seat behind her. The
+# marks are read by eye off the still (its middle 60 per cent, the film's frame: hundredths of
+# it across and down); pose.py brings the move to them. Our own character - the pose only.
+folder	.
+picture	sofa-sit	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/sofa-pose-sit.jpg	0.2	0	0.8	1
+of	sofa-sit	pose/sofa-sit	sofa-sit	shod	noir	ground
+view	sofa-sit	0	-1	0.15
+mark	sofa-sit	head	48.8	23.9
+mark	sofa-sit	nose	48.8	25.3
+mark	sofa-sit	neck	50.0	30.9
+mark	sofa-sit	shoulder.R	46.8	33.3
+mark	sofa-sit	shoulder.L	53.8	33.6
+mark	sofa-sit	elbow.L	50.3	37.2
+mark	sofa-sit	wrist.L	49.6	29.1
+mark	sofa-sit	knuckle.L	49.2	27.2
+mark	sofa-sit	hip.R	50.0	53.1
+mark	sofa-sit	hip.L	54.8	53.9
+mark	sofa-sit	knee.R	42.1	57.2
+mark	sofa-sit	ankle.R	49.2	62.8
+mark	sofa-sit	knee.L	56.7	70.6
+mark	sofa-sit	ankle.L	62.1	82.8
+deep	sofa-sit	knee.R	near
+deep	sofa-sit	ankle.L	near
+deep	sofa-sit	elbow.L	near
+#
+# The move, before the mending: her hips down onto the seat's edge (it is 0.45 high), leant a
+# little back; the raised foot tucked back by the seat; the other reaching forward to the floor.
+# After the mending, set on the banquette (sofa-dance's `rest`): her hips 4 cm lower, onto the
+# cushion, and the crossed foot hung 65 cm forward and 30 cm up, before the seat's rounded front
+# rather than in it.
+hold	sofa-sit	none
+lean	sofa-sit	-0.070	0.031	-0.536	-5.8	-7.6	9.7
+turn	sofa-sit	head	4.2	-10.9	-1.6
+turn	sofa-sit	hand_fk.L	-0.4	-0.2	3.2
+turn	sofa-sit	hand_fk.R	0.0	-0.0	0.0
+aim	sofa-sit	upper_arm_fk.L	-0.27	-0.94	-0.20
+aim	sofa-sit	forearm_fk.L	-0.22	0.79	0.57
+aim	sofa-sit	upper_arm_fk.R	-0.43	-0.21	-0.88
+aim	sofa-sit	forearm_fk.R	-0.20	-0.10	-0.97
+step	sofa-sit	L	0.226	-0.600	0.000	0	0	0
+step	sofa-sit	R	-0.076	-0.650	0.300	0	0	0
+knee	sofa-sit	L	0.186	-0.095	-0.576
+knee	sofa-sit	R	-0.652	-0.573	0.363
+grip	sofa-sit	L	0.3
+grip	sofa-sit	R	0.2

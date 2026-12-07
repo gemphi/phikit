@@ -1,0 +1,106 @@
+# The comfy couches (script/character/comfy.py), after the client's pictures and words of 6
+# December 2026 (reference/comfy-*.jpg): "create more couches 1 piece, 2 piece, 3 piece, 4 piece
+# and this extra one with these grids as the comfy effects, one in blue another green"; "the
+# shapes of the couches must be influenced by our shapes in the fonts and emphasis"; "sides like
+# an r facing outwards ... the arms go over it while the character [is] sitting ... 8 is
+# basically the bottom base cushions ... 6 is like sitting [on] the ground facing the sides
+# outwards"; "reduce the radius to fit the cushions". Every part is a sign of a Phi face: a
+# side the r, the base cushions the 8 lying down (an odd seat the o), a back cushion the o
+# standing, a floor seat the 6 lying on the ground, the frame the pill, the feet the dot. A
+# colourway names its face: the font's own emphasis. The first cuts (plain blocks; then o and i
+# only) are kept in the session's scratchpad (vogue/comfy-box). All measures in metres.
+#
+# sign: the signs read off each face into comfy-outline.tsv (`python comfy.py outline`).
+sign	r	8	6	o	i
+# frame: the height the frame stands to; how round its pill's edges are (a share of its least
+# half-width: reduced from wholly round, so the cushions fit on it).
+frame	0.30	0.35
+# cushion: how thick the sign's own body is as a seat's roll; how far a loop's cushion swells
+# over its wall; that wall's height as a share of the roll's.
+# ...; and how far a loop's cushion is grown: to this share of the sign's width, and of its height.
+cushion	0.13	0.075	0.75	0.86	0.46
+# back: how thick the back's pill is; how far a back cushion leans (degrees).
+back	0.16	8
+# side: how far a side's r stands over the seat's roll; the share of the r's width that is its stem;
+# how far its edges are rounded (a padded roll, not a board); the share of its curl that is kept
+# (the client, 6 December 2026: "cut almost 2/3 of it").
+side	0.36	0.30	0.045	0.36
+# floor: a floor seat's 6, how long; how thick its roll; the gap between the pair.
+floor	0.95	0.24	0.5
+# foot: a foot's height (the face's dot); how thick it is from front to back.
+foot	0.07	0.06
+# round: how far a cut edge is rounded.
+round	0.012
+# effect: how many layers a cushion steps in by; how far each turns from the last (degrees);
+# the points round a layer; the share of the loop the last layer is.
+effect	12	1.5	64	0.22
+# couch: its name; how many seats; `back` or `open`; its sides: both, left, right, none.
+couch	one	1	back	both
+couch	two	2	back	both
+couch	three	3	back	both
+couch	four	4	back	both
+couch	chaise	3	open	left
+# pouf: a pair of floor seats.
+pouf	pouf
+# chair: a seat that is two of the face's 6 standing (the client, 6 December 2026: "make 6 seat upright and
+# that [is] a chair already because the base you extend the sides and join with another 6 and the arm of 6
+# will be parallel to hands and have iPhone size cushion and square and double the iPhone and have 8
+# variations of sizes"; "the base of 6 is also the cushion ... if you [have] 2 6 letters you can join them
+# with square x 1.5 x 2 x 3"; "they [are] disjointed ... the back must only touch 6 on the sides before 6
+# curves, clean, natural, as if it's a real 6"; "six must face outside"; of the cut with a 6 at each side:
+# "this was great but you only needed to be tidy and not hover the back too much ... the back must be
+# lowered such that it aligns with the top of the gap of 6, align gaps, and raise the base"): a 6 stands at
+# each side in its side's plane, face outward; its bowl carried across is the base, as high as the foot of
+# the 6's gap; the back stands inside the stems' outline and stops at the top of the gap.
+chair	six
+# six: at size 1, the 6's height; a side's thickness, which is the back's too; a cushion's wall.
+six	0.95	0.09	0.09
+# near: how far under the top of the 6's gap the stem's outer side is read (the sign's height 1): the back's
+# rear stands there, so it stays inside the 6's outline right up to its top. And how near a point of the 6 may
+# lie to the one before it (nearer: left out - the font doubles its nodes, and rounded, such a step shows).
+near	0.002	0.005
+# loop: a loop's cushion: its wall as a share of a cushion's wall; how much of that wall is sunk in the loop; its
+# swell as a share of a cushion's; and how far the 6's edges are rounded, as a share of its stroke.
+loop	0.5	1.0	0.6	0.3
+# sit: the seat cushion's wall as a share of a cushion's wall; how much of it is sunk in the base; the share of
+# the back's height over the seat that a back cushion has (a phone lying on its side); how far under the foot
+# of the 6's gap the base stands (the sign's height 1; 0: level with it - the client: "slightly below").
+sit	0.4	0.5	0.9	0.03
+# size: the sizes the 6 seat is made in; join: how many seats it has between its two 6s, each a part of its own
+# (the client: "joins to make the couch bigger from 1 to 5 ... or 6"); a seat is as wide as the 6 is deep
+# before the back.
+size	0.85	1.05
+join	1	2	3	4	5	6
+# bed: a daybed to lie along (the client, 6 December 2026, of a marble lady on her chaise: "put the girls on
+# this"): its name; how many cushions long it is (each as long as the bed is deep). The face's 6 stands at its
+# head, facing the front and turned away, its base carried on as the bed. day: at size 1, how deep the bed is;
+# how thick its cushions' walls are.
+bed	day	4
+day	0.70	0.10
+# phone: a phone's width and height (millimetres): the proportions of the back's cushion.
+phone	71.5	146.7
+# way: a colourway; the face it is drawn on (a font of phi.tsv); how long its 8 is, lying (two
+# seats); a cushion's colour at its edge; at its middle; the frame's colour; the gilt's colour.
+way	blue	pill	1.20	#17125e	#8f9bff	#221a80	#c9a24a
+way	green	bold	1.30	#1b4a20	#b4c956	#245c28	#c9a24a
+# gilt: how like metal and how rough the feet are; cloth: the same for the rest.
+gilt	1.0	0.25
+cloth	0.0	0.55
+# picture: its pixels across and down; where it is taken from; the gap between two pieces;
+# the gap between the two rows; the ground's colour.
+picture	2400	1250	0.4	-1	0.5	0.5	3.2	#ecebe8
+# close: a second, close picture of the line-up's left share (the first pieces of each row).
+close	0.36
+# view: a view every piece is shown from (the client: "display all the cushions 5 perspectives"): its
+# name; how far each piece is turned where it stands (degrees); where the picture is taken from.
+# strip: how high a view's picture of one row is, to its width.
+view	front	0	0	-1	0.12
+view	back	180	0	-1	0.12
+view	left	38	0	-1	0.5
+view	right	-38	0	-1	0.5
+view	top	0	0	-0.04	1
+strip	0.15
+# piece: each piece pictured alone (the client: "close pictures"): its pixels across and down; how far it
+# is turned (degrees); how high the picture is taken from; how much of the frame it fills (less: larger);
+# how many a row on the sheet of all of them.
+piece	1400	1050	36	0.5	0.78	4

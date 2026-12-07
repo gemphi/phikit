@@ -1,0 +1,206 @@
+# The singer's moves (script/character/act.py), each struck from rest by what its rows say.
+# All ways are in her own space as she stands at rest: +x her left, -y before her, +z up.
+# She holds the microphone in her left hand, as every picture of the client's has it (the
+# moves were first written for her right and turned over whole on 3 December 2026).
+#
+#   lean   move  dx dy dz  rx ry rz   her trunk's control moved (metres) and turned (degrees
+#                                     about x, then y, then z, about its own foot): rx under
+#                                     nothing leans her back.
+#   turn   move  control  rx ry rz    a control turned the same way (chest, hips, neck, head,
+#                                     a spine's, a shoulder's, a hand's).
+#   aim    move  control  x y z       a limb's control pointed along a way (an upper arm, a
+#                                     forearm, a hand).
+#   step   move  side  dx dy dz  rx ry rz   a foot's control moved and turned (side L or R).
+#   knee   move  side  dx dy dz       where a knee points: its pole moved.
+#   grip   move  side  how            a hand's fingers closed (0 open, 1 a fist).
+#   face   move  degrees              on her stage only: how far she is turned from facing
+#                                     the house (about the upright; under nothing: her
+#                                     front to the house's left), so a move shows its side.
+#
+# view: a picture's name; where it is taken from; its pixels across and down.
+# stand, backbend and leap are as the client's stage pictures have them, measured joint by
+# joint on a grid (mark.tsv, mark.py: within 3 to 5 hundredths of her height on 3 December 2026).
+view	front	0	-1	0.05	820	820
+view	side	1	-0.12	0.05	820	820
+view	quarter	0.72	-0.66	0.2	820	820
+# room: the share of a picture left clear round her.
+room	0.07
+#
+# stand: the microphone at her mouth, a hand out by her hip.
+lean	stand	-0.050	-0.013	-0.263	1.2	5.0	-0.5
+turn	stand	hips	0	0	0
+turn	stand	head	6.6	16.6	-0.8
+turn	stand	hand_fk.L	-19.7	18.0	8.5
+turn	stand	hand_fk.R	-6.6	41.0	-26.8
+aim	stand	upper_arm_fk.L	0.08	-0.62	-0.78
+aim	stand	forearm_fk.L	-0.46	-0.44	0.77
+aim	stand	upper_arm_fk.R	-0.41	0.23	-0.88
+aim	stand	forearm_fk.R	-0.55	-0.27	-0.79
+step	stand	L	0.144	-0.044	0.000	0	0	0
+step	stand	R	-0.144	0.044	0.000	0	0	0
+knee	stand	L	0.203	-0.007	-0.129
+knee	stand	R	-0.418	0.204	-0.075
+grip	stand	L	0.8
+#
+# backbend: bent far back over her hips, singing up into the microphone, her free arm
+# trailing down behind her.
+lean	backbend	0.082	-0.136	-0.431	-39.1	2.6	11.6
+turn	backbend	chest	-22	0	0
+turn	backbend	head	-19.3	-0.9	0.4
+aim	backbend	upper_arm_fk.R	-0.41	-0.75	0.52
+aim	backbend	forearm_fk.R	0.41	0.81	0.42
+aim	backbend	upper_arm_fk.L	0.07	0.18	-0.98
+aim	backbend	forearm_fk.L	0.48	0.18	-0.86
+step	backbend	L	0.229	0.314	0.000	0	0	-8
+step	backbend	R	-0.229	-0.334	0.000	0	0	8
+knee	backbend	L	0.561	0.944	-0.477
+knee	backbend	R	0.233	0.790	0.020
+grip	backbend	R	0.8
+#
+# leap: off the ground, one foot tucked up behind, the microphone swung back behind her head,
+# her free arm flung out and down.
+lean	leap	0.082	0.019	-0.305	7.8	-2.2	10.0
+turn	leap	head	10	0	-15
+aim	leap	upper_arm_fk.L	0.87	0.42	0.26
+aim	leap	forearm_fk.L	-0.67	-0.64	0.37
+aim	leap	upper_arm_fk.R	-0.77	-0.01	-0.64
+aim	leap	forearm_fk.R	-0.80	-0.45	-0.39
+step	leap	R	-0.214	0.177	0.501	60	0	0
+step	leap	L	0.214	-0.077	0.179	20	0	0
+knee	leap	L	1.066	0.122	-0.694
+knee	leap	R	-0.018	0.015	-0.795
+grip	leap	L	0.8
+#
+# hip: her weight on one hip, a hand on it, the microphone at her mouth.
+lean	hip	-0.045	0	-0.01	0	0	0
+turn	hip	chest	0	7	0
+turn	hip	head	0	-6	0
+step	hip	R	-0.05	-0.03	0	0	0	15
+aim	hip	upper_arm_fk.L	0.3	-0.30	-0.90
+aim	hip	forearm_fk.L	-0.3	-0.50	0.81
+aim	hip	upper_arm_fk.R	-0.62	0.30	-0.72
+aim	hip	forearm_fk.R	0.4	-0.30	-0.87
+grip	hip	L	0.8
+#
+# point: singing, her free hand pointing out at the house.
+lean	point	0	-0.03	0	6	0	0
+aim	point	upper_arm_fk.L	0.3	-0.30	-0.90
+aim	point	forearm_fk.L	-0.3	-0.50	0.81
+aim	point	upper_arm_fk.R	-0.25	-0.95	0.15
+aim	point	forearm_fk.R	-0.2	-0.97	0.10
+grip	point	L	0.8
+#
+# reach: the microphone held high over her head, her free arm out, her face lifted to it.
+lean	reach	0	0	0	-6	0	0
+turn	reach	head	-15	0	0
+aim	reach	upper_arm_fk.L	0.25	-0.05	0.97
+aim	reach	forearm_fk.L	0.15	-0.10	0.98
+aim	reach	upper_arm_fk.R	-0.95	0	-0.30
+aim	reach	forearm_fk.R	-0.92	-0.05	-0.38
+grip	reach	L	0.8
+#
+# crouch: down low on wide feet, singing over her knee.
+lean	crouch	0	-0.05	-0.38	12	0	0
+step	crouch	R	-0.1	-0.08	0	0	0	20
+step	crouch	L	0.1	0.05	0	0	0	-20
+aim	crouch	upper_arm_fk.L	0.3	-0.35	-0.88
+aim	crouch	forearm_fk.L	-0.3	-0.55	0.78
+aim	crouch	upper_arm_fk.R	-0.35	-0.55	-0.76
+aim	crouch	forearm_fk.R	-0.1	-0.85	-0.50
+grip	crouch	L	0.8
+#
+# lunge: a long step forward, leaning into it, her free arm thrown back.
+lean	lunge	0	-0.22	-0.20	14	0	0
+step	lunge	R	-0.05	-0.42	0	0	0	0
+step	lunge	L	0.05	0.30	0	0	0	-15
+aim	lunge	upper_arm_fk.L	0.3	-0.40	-0.86
+aim	lunge	forearm_fk.L	-0.3	-0.60	0.74
+aim	lunge	upper_arm_fk.R	-0.35	0.60	-0.72
+aim	lunge	forearm_fk.R	-0.3	0.70	-0.65
+grip	lunge	L	0.8
+#
+# sway: leant a little back, both arms flung wide.
+lean	sway	0	-0.06	-0.02	-16	0	0
+turn	sway	head	-12	0	0
+aim	sway	upper_arm_fk.L	0.85	-0.10	0.50
+aim	sway	forearm_fk.L	0.6	-0.20	0.77
+aim	sway	upper_arm_fk.R	-0.9	-0.05	0.42
+aim	sway	forearm_fk.R	-0.85	-0.10	0.50
+grip	sway	L	0.8
+#
+# twist: her shoulders turned from her hips, her free arm across her.
+lean	twist	-0.02	0	0	0	0	0
+turn	twist	chest	0	0	-32
+turn	twist	head	0	0	22
+aim	twist	upper_arm_fk.L	0.3	-0.30	-0.90
+aim	twist	forearm_fk.L	-0.3	-0.50	0.81
+aim	twist	upper_arm_fk.R	0.2	-0.60	-0.77
+aim	twist	forearm_fk.R	0.75	-0.55	0.35
+grip	twist	L	0.8
+#
+# kick: a leg kicked up before her, her arms out for it.
+lean	kick	0	0.05	0	-10	0	0
+step	kick	R	-0.02	-0.48	0.58	-40	0	0
+aim	kick	upper_arm_fk.L	0.6	-0.20	0.77
+aim	kick	forearm_fk.L	0.3	-0.30	0.90
+aim	kick	upper_arm_fk.R	-0.9	0.20	0.30
+aim	kick	forearm_fk.R	-0.8	0.10	0.60
+grip	kick	L	0.8
+#
+# bow: bowed forward, a hand to the brim of her hat.
+lean	bow	0	-0.10	-0.06	38	0	0
+turn	bow	head	20	0	0
+aim	bow	upper_arm_fk.L	0.2	0.30	-0.93
+aim	bow	forearm_fk.L	0.15	0.10	-0.98
+aim	bow	upper_arm_fk.R	-0.3	-0.75	0.58
+aim	bow	forearm_fk.R	0.55	-0.60	0.58
+grip	bow	L	0.8
+#
+# strut: a walking step, the microphone at her chest, her free arm swung back.
+lean	strut	0	-0.03	-0.03	3	0	8
+step	strut	R	-0.02	-0.28	0	0	0	5
+step	strut	L	0.02	0.22	0.03	25	0	0
+aim	strut	upper_arm_fk.L	0.25	-0.20	-0.95
+aim	strut	forearm_fk.L	-0.2	-0.80	0.56
+aim	strut	upper_arm_fk.R	-0.25	0.45	-0.86
+aim	strut	forearm_fk.R	-0.2	0.30	-0.93
+grip	strut	L	0.8
+#
+# shoulder: her back to the house, looking over her shoulder.
+turn	shoulder	root	0	0	-150
+turn	shoulder	head	0	0	70
+aim	shoulder	upper_arm_fk.L	-0.2	0.10	-0.97
+aim	shoulder	forearm_fk.L	-0.25	0.20	-0.95
+aim	shoulder	upper_arm_fk.R	0.2	-0.05	-0.98
+aim	shoulder	forearm_fk.R	0.2	0.05	-0.98
+grip	shoulder	L	0.8
+#
+# drop: leant far to one side, an arm arched over her head.
+lean	drop	0.08	0	-0.04	0	-22	0
+aim	drop	upper_arm_fk.L	0.3	-0.30	-0.90
+aim	drop	forearm_fk.L	-0.3	-0.50	0.81
+aim	drop	upper_arm_fk.R	-0.55	0	0.83
+aim	drop	forearm_fk.R	0.4	0	0.92
+grip	drop	L	0.8
+#
+# finale: feet apart, both arms thrown up, her face to the sky.
+lean	finale	0	-0.04	0	-10	0	0
+turn	finale	head	-18	0	0
+step	finale	R	-0.12	0	0	0	0	12
+step	finale	L	0.12	0	0	0	0	-12
+aim	finale	upper_arm_fk.L	0.5	-0.05	0.86
+aim	finale	forearm_fk.L	0.45	-0.05	0.89
+aim	finale	upper_arm_fk.R	-0.5	-0.05	0.86
+aim	finale	forearm_fk.R	-0.45	-0.05	0.89
+grip	finale	L	0.8
+#
+# How each move faces the house on her stage.
+face	backbend	-92
+face	leap	-6
+face	hip	-18
+face	lunge	60
+face	kick	70
+face	bow	35
+face	strut	45
+face	crouch	25
+face	stand	40

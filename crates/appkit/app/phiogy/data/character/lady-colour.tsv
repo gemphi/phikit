@@ -1,0 +1,15 @@
+# The eight colours every look of Acro Lady's is shown in (script/character/lady_colour.py):
+# the house's named colours, each as the colour sheet's own figure wears it (CW-COLOURS, the
+# F mannequins - measured off the sheet, 7 December 2026). A look takes one on the parts its
+# table's `tint` row names, each as much lighter or darker as it is in the look's own
+# colourway; a look's own colourway stays the one it is pictured in everywhere else.
+#
+# colour	key	name	colour
+colour	phantom-gold	Phantom Gold	#d38a21
+colour	piggy-bank	Piggy Bank	#e75e76
+colour	sunrise	Sunrise	#67a0ca
+colour	tornado-ice	Tornado Ice	#c16ae0
+colour	phantom-red	Phantom Red	#bf7f4a
+colour	phantom-sunset	Phantom Sunset	#ae8a72
+colour	phantom-black	Phantom Black	#8f8f8f
+colour	grape	Grape	#8da051

@@ -1,0 +1,88 @@
+# The LS fashion house's fourth shoe line (ls-fashion.tsv has what the house's lines share).
+# The client, 8 December 2026, with the shoe sheet of sixteen (sheet16): its four platform pumps
+# (black on a stiletto, pink and black, orange and black on a block heel, white and black) and its
+# tan wedge, as eight pumps. They are made from the designer's heel 13, a platform pump
+# (item/heel/heel-13.blend, only read): its points moved, nothing cut off and nothing built new.
+# The sheet's boots are the line Talon, its flats the line Ballerine.
+#
+# line: its key; its name; what it is. build: how its shoes are shaped (pump: ls_pump_shape.py).
+# boot: what the line's shoe is called.
+line	treize	Treize	the fourth shoe line: heel 13, the platform pump, in eight forms after the shoe sheet's pumps
+build	pump
+boot	heel 13
+# source: the item the pump is (item.py finds its file); its seven pieces by the designer's names
+# (the heel block's name ends in a space, as the designer left it).
+source	heel-13
+piece	upper	Heel 13 Body 01
+piece	counter	Heel 13 Body 02
+piece	sole	Heel.001
+piece	platform	heel 02
+piece	block	Bottom Heel 
+piece	detail	Side detail 02.005
+piece	strap	Top Detail
+# out: the work folder's folder the line's pictures, workbooks and index go into, a folder a shoe.
+out	ls-fashion/treize
+#
+# shoe: its key; its file (an item, under its kind's folder); the kind; its house name; what it
+#   is; who wears it; the references it is made after (`|` between).
+shoe	aiguille	ls-aiguille-13	heel	Treize Aiguille	black platform pump on a stiletto heel	ladies	sheet16
+shoe	rose	ls-rose-13	heel	Treize Rose	black platform pump with a rose heel counter and strap, stiletto heel	ladies	sheet16
+shoe	orange	ls-orange-13	heel	Treize Orange	black platform pump with an orange heel counter and strap, block heel	ladies	sheet16
+shoe	blanc	ls-blanc-13	heel	Treize Blanc	black platform pump with an ivory heel counter and strap, stiletto heel	ladies	sheet16
+shoe	sable	ls-sable-13	heel	Treize Sable	sand platform pump on a sand block heel, after the sheet's tan wedge	ladies	sheet16
+shoe	nuit	ls-nuit-13	heel	Treize Nuit	navy platform pump on a stiletto heel	ladies	sheet16
+shoe	cerise	ls-cerise-13	heel	Treize Cerise	berry platform pump on a block heel	ladies	sheet16
+shoe	olive	ls-olive-13	heel	Treize Olive	olive platform pump with an ivory strap, block heel	ladies	sheet16
+#
+# How each form is made from heel 13 (script/character/ls_pump_shape.py). Set on the house last,
+# its platform's top is at 0.035 m at the ball, its seat at 0.139 m (y 0.064), its heel block
+# stands from y 0.012 to 0.064; the foot bed rises between the platform's back (y -0.036) and
+# the block.
+#
+# pump: where its zones are - how far either side of the ball the platform's top is read
+#   (metres); the arch, between which places along the last (metres) the front gives way to the
+#   back (the platform's back wall to the heel block's front).
+pump	window	0.008
+pump	arch	-0.040	0.012
+# platform: a shoe; its forefoot platform's top at the ball (metres; the designer's is 0.035).
+platform	aiguille	0.025
+platform	rose	0.025
+platform	orange	0.025
+platform	blanc	0.020
+platform	sable	0.030
+platform	nuit	0.020
+platform	cerise	0.025
+platform	olive	0.025
+# toe: a shoe; how far its toe is drawn out (metres); how much narrower it ends (a share).
+toe	aiguille	0.012	0.35
+toe	rose	0.012	0.35
+toe	blanc	0.014	0.40
+# heel: a shoe; its height (metres, at the seat; the designer's is 0.139); its form (block, or
+#   slim: a post); its foot's width and depth (a share of its top's); how far back its foot
+#   stands (metres); its colour; `-` (a pump's heel is not stacked).
+heel	aiguille	0.120	slim	0.18	0.20	0.010	black	-
+heel	rose	0.115	slim	0.18	0.20	0.010	black	-
+heel	orange	0.100	block	0.90	0.85	0	black	-
+heel	blanc	0.110	slim	0.18	0.20	0.010	black	-
+heel	sable	0.080	block	0.95	0.90	0	sand	-
+heel	nuit	0.110	slim	0.18	0.20	0.010	navy	-
+heel	cerise	0.090	block	0.90	0.85	0	black	-
+heel	olive	0.090	block	0.90	0.85	0	black	-
+# body: a shoe; the colour of its upper (the vamp) and of its sole.
+body	aiguille	black	black
+body	rose	black	black
+body	orange	black	black
+body	blanc	black	black
+body	sable	sand	sand
+body	nuit	navy	navy
+body	cerise	berry	black
+body	olive	olive	black
+# paint: a shoe; one of its other parts (counter, strap, detail, platform); its colour (unpainted,
+#   the counter and strap take the upper's, the detail the counter's, the platform the sole's).
+paint	rose	counter	rose
+paint	rose	strap	rose
+paint	orange	counter	orange
+paint	orange	strap	orange
+paint	blanc	counter	ivory
+paint	blanc	strap	ivory
+paint	olive	strap	ivory

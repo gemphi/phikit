@@ -1,0 +1,47 @@
+# The Acro Maid, a story of Acro City (the client, 3 December 2026: "that one is the acro maid
+# (comedy and all like The Prince and the Showgirl) create all these 4 stories"; the picture
+# is the shared notes' acro-reference/acro-maid-magazine-page.webp: a showgirl in a white top
+# hat, a cropped tailcoat and satin shorts, a cane in her hand). Told as acro.tsv tells the
+# Acro Show; its players are phigal faces, the Queen of Naimia of role.tsv, the ballet dolls
+# of doll.tsv, and the pal session's Bata Bing as the Prince.
+#
+# show: its key; its title (one case); its kind; the minutes an episode runs.
+show	acro-maid	ACRO MAID	Backstage comedy	28
+# said: the show in a few lines.
+said	Lottie Lark is a chorus girl in the Acro Show's revue: white top hat, third from the left, never on time. The Prince Regent of Naimia is in Acro City for one night to sign a treaty, and sends an invitation to supper to the star. It is delivered to the wrong dressing room. She says what she thinks, he has never been told what anyone thinks, and by breakfast the Queen has made her a lady in waiting. One night becomes a coronation, a plot, a revue and eighteen months of letters.
+#
+# player: one who is in it - its key; its name; what it is; who plays it (a phigal face; a
+# role of role.tsv; `pal`: the pal session's Bata Bing; `doll`: the six ballet dolls of
+# doll.tsv; `-`: the lion); a line on it.
+player	lottie	Lottie Lark	the Acro Maid	phigal-24	A chorus girl in a white top hat. Says what she thinks, usually to the wrong person.
+player	regent	The Prince Regent of Naimia	the Prince	pal	Stiff as his collar. Has one evening free and a treaty to sign.
+player	queen	Queen of Naimia	the Queen	queen-of-naimia	Hears everything and forgets on purpose.
+player	nico	King Nico	the young King	phigal-31	Sixteen, crowned next week, and plotting, badly.
+player	epikos	Epikos	the star	phigal-21	Lottie's employer. The invitation was meant for her and she is glad it went astray.
+player	sokipe	Sokipe	the dresser	phigal-21	Epikos's twin, who runs the dressing rooms and knows which is which.
+player	tutus	The Tutus	the chorus	doll	Six porcelain ballet dolls from the property room who come alive when the house lights go down, and hide things.
+player	jade	Jade	the lion	-	Guards the stage door. Can be bribed with cushions.
+#
+# season: its number; its title; what happens.
+season	1	One Night in Acro City	An invitation goes to the wrong dressing room, and supper for two is laid for somebody else.
+season	2	The Coronation	A lady in waiting who cannot curtsey, a treaty that goes missing, and a king with a plot.
+season	3	The Revue Must Go On	The Prince buys a ticket. The embassy closes on opening night.
+season	4	Eighteen Months	Letters by flying car, and one last number.
+#
+# episode: its season; its number in the season; its title; what happens.
+episode	1	1	The Wrong Dressing Room	The Regent's equerry is told to invite the star to supper and gives the note to the first girl in a top hat he meets.
+episode	1	2	Supper for Two, Cold	Lottie arrives at the embassy pad in her stage clothes. The supper was ordered for a guest with other ideas of the evening, and she eats all of it.
+episode	1	3	The Curtsey	The Queen comes in. Lottie has practised her curtsey for nine seconds and falls straight through it.
+episode	1	4	Still Here at Breakfast	She falls asleep on the red sofa. By breakfast the Queen has made her a lady in waiting for the coronation, and the Regent has not been asked.
+episode	2	1	Lady in Waiting, Waiting	A day at court in borrowed gloves and her own top hat.
+episode	2	2	The Treaty in the Tutu	The treaty disappears from the Regent's desk. Six porcelain dolls in the property room know nothing about it.
+episode	2	3	The Young King's Plot	King Nico plots on the telephone in a language nobody at court speaks. Lottie spent two seasons touring there.
+episode	2	4	Top Hat Diplomacy	She trades the plot for a promise, and the Regent discovers that somebody has been governing better than he has.
+episode	3	1	Understudy to a Lion	Back at the revue she has been replaced. By Jade.
+episode	3	2	The Prince Buys a Ticket	The Regent comes to the show in a false moustache and sits in the wrong seat, which is on the stage.
+episode	3	3	Six Dolls and a Duel	The Tutus hide both pistols. The duel is fought with canes, and lost by everybody.
+episode	3	4	Opening Night, Closing Embassy	The treaty is signed in the wings, and the embassy packs before the encore.
+episode	4	1	Letters by Flying Car	He is to leave for eighteen months. She will be finished with the revue in eighteen months. Neither says so first.
+episode	4	2	The Queen Comes to Tea	The Queen visits the dressing rooms and stays for the second show.
+episode	4	3	The Regent Learns the Routine	Third from the left turns out to be harder than governing.
+episode	4	4	The Prince and the Acro Maid	One last number, one hat between them, and a curtsey that finally lands.

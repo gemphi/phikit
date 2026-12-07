@@ -1,0 +1,28 @@
+# The Lizzy Show: the satin slip dress (the client's pictures of 5 December 2026: a short sky-blue
+# satin slip on thin straps, cut in a V before her). The dress only - Lizzy is our own
+# character.
+# Made with the formula: the bodice a shell of her skin cut in a V (fringe.py `vee`) and level at
+# its top, on two thin straps (a shell over her shoulders cut to bands, `band`, her skin kept
+# drawn under them); the skirt a short wrap falling straight from her hips (wrap.py, hung).
+#
+sheath	bodice	0.003	1.000	1.330	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+vee	bodice	1.200	1.330	0.010	0.070
+trim	bodice	1.325
+look	bodice	satin
+sheath	strap	0.003	1.300	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.085	0.004
+keep	strap
+look	strap	satin
+wrap	skirt	0.006	0.720	1.010	1.010	0.250
+hang	skirt
+look	skirt	satin
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+#
+# sky: a pale sky-blue satin, silver shoes.
+colour	sky	satin	#7fb6e6
+colour	sky	heel	#c9ced6
+shine	satin	0.3	0.25
+shine	heel	0.6	0.25

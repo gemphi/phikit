@@ -1,0 +1,53 @@
+# The Lizzy Show opening, second dance (the client's still of 5 December 2026,
+# sofa-pose-kneel.jpg: the dancer climbing onto the round white banquette): her left knee on
+# the seat's front edge, its shin back along the seat and the heel up behind; her right foot on
+# the floor before the seat, its knee a little bent; leaning forward and over to her right, both
+# gloved hands down on the seat; her head up, looking at us. The marks are read by eye off the
+# still (its middle 60 per cent, the film's frame: hundredths of it across and down); pose.py
+# brings the move to them. Our own character - the pose only.
+folder	.
+picture	sofa-kneel	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/sofa-pose-kneel.jpg	0.2	0	0.8	1
+of	sofa-kneel	pose/sofa-kneel	sofa-kneel	shod	noir	ground
+view	sofa-kneel	0	-1	0.15
+mark	sofa-kneel	head	40.2	22.0
+mark	sofa-kneel	nose	40.4	23.9
+mark	sofa-kneel	neck	41.1	28.7
+mark	sofa-kneel	shoulder.R	37.5	31.7
+mark	sofa-kneel	shoulder.L	45.4	32.4
+mark	sofa-kneel	elbow.R	37.3	43.9
+mark	sofa-kneel	wrist.R	36.5	54.2
+mark	sofa-kneel	knuckle.R	36.0	56.7
+mark	sofa-kneel	elbow.L	43.8	43.9
+mark	sofa-kneel	wrist.L	41.7	52.2
+mark	sofa-kneel	knuckle.L	40.8	54.4
+mark	sofa-kneel	hip.R	47.1	45.0
+mark	sofa-kneel	hip.L	52.9	45.6
+mark	sofa-kneel	knee.R	43.2	60.6
+mark	sofa-kneel	ankle.R	45.7	74.2
+mark	sofa-kneel	knee.L	48.8	58.3
+mark	sofa-kneel	ankle.L	55.7	57.2
+deep	sofa-kneel	ankle.L	far
+deep	sofa-kneel	knee.R	near
+deep	sofa-kneel	ankle.R	near
+#
+# The move, before the mending: her hips down (the seat is 0.45 high, her knee on it), leant
+# forward and over to her right; the kneeling foot up on the seat behind her, the other on
+# the floor before it; her arms down to the seat, her head up to us.
+# After the mending, set on the banquette (sofa-dance's `rest`): her hips 12 cm higher and the
+# kneeling foot 4 cm, so the knee rests on the cushion instead of sinking into it, and that foot
+# laid along the seat to her left, its heel clear of the planter.
+hold	sofa-kneel	none
+lean	sofa-kneel	-0.023	0.080	-0.122	27.7	-30.3	0.5
+turn	sofa-kneel	head	-28.9	34.1	1.8
+turn	sofa-kneel	hand_fk.L	-0.2	3.4	0.5
+turn	sofa-kneel	hand_fk.R	-0.2	-0.1	-0.1
+aim	sofa-kneel	upper_arm_fk.L	-0.15	-0.18	-0.97
+aim	sofa-kneel	forearm_fk.L	-0.33	0.44	-0.83
+aim	sofa-kneel	upper_arm_fk.R	0.00	-0.15	-0.99
+aim	sofa-kneel	forearm_fk.R	-0.01	-0.49	-0.87
+step	sofa-kneel	L	0.200	0.250	0.460	0	0	0
+step	sofa-kneel	R	-0.017	-0.313	0.000	0	0	0
+knee	sofa-kneel	L	-0.458	-0.251	0.273
+knee	sofa-kneel	R	-0.135	-0.580	-0.284
+grip	sofa-kneel	L	0.3
+grip	sofa-kneel	R	0.3

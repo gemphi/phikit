@@ -243,7 +243,7 @@ impl PApp for Phiogy {
             "shop" => Some(Box::new(Shopping::new(desk))),
             "account" => Some(Box::new(Account::new(desk))),
             #[cfg(not(target_family = "wasm"))]
-            "tree" | "library" | "item" => Some(Box::new(crate::part::Browse::new(part, desk))),
+            "tree" | "library" | "item" | "wear" => Some(Box::new(crate::part::Browse::new(part, desk))),
             #[cfg(not(target_family = "wasm"))]
             "model" => Some(Box::new(crate::part::Figure::new(desk))),
             "friend" => Some(Box::new(Friend::new(desk, false))),
@@ -251,6 +251,9 @@ impl PApp for Phiogy {
             SEARCH => Some(Box::new(Search::new(desk))),
             crate::part::record::RECORD => Some(Box::new(crate::part::record::Record::new(desk))),
             "view" => Some(Box::new(Viewer::new(desk))),
+            // The pages of the trail (appkit window/trail.rs): a person and a host.
+            crate::part::Person::PAGE => Some(Box::new(crate::part::Person::paged(desk))),
+            crate::part::Person::PLACE => Some(Box::new(Venue::new(crate::part::venue::HOST, desk))),
             _ => None,
         }
     }

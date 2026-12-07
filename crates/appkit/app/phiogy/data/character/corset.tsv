@@ -1,0 +1,214 @@
+# The red corset dress of the magazine cover (the client's pictures of 4 December 2026): a
+# fitted red bodice from her hips to a straight top over her bust, and a full skirt from her
+# hips in frills. Both are wrapped round her (wrap.py), each point bending with her skin; the
+# skirt's hem in two tiers of frills. (A first cut had the bodice a shell of her skin and the
+# skirt turned on a lathe at her waist: the top came out ragged and the skirt stood off her
+# like a lampshade.) Worn by script/character/wear.py and by pose.py --wearing corset.
+#
+# wrap: a garment wrapped round her, not lying on her skin (wrap.py): a skirt that hangs
+# across from one leg to the other. Its name; how far off her outline; its lowest and highest
+# height at rest; then, for a flared one, the height it flares from and how far out it goes
+# for each metre below that.
+# The bodice is a wrap as well, from her hips to straight across over her bust: a clean
+# strapless top (as a shell of her skin, its top came out ragged).
+wrap	bodice	0.004	0.940	1.300
+look	bodice	dress
+# The skirt: from her hips, flaring out to a full bell at her knees; two tiers of frills at
+# its hem, waved round her (wave: the wrap; how far in and out; how many waves round her).
+wrap	skirt	0.008	0.500	0.950	0.950	0.550
+# hang: the wrap falls straight from the widest of her it has passed (wrap.py).
+hang	skirt
+wrap	frill	0.022	0.460	0.560	0.950	0.550
+wrap	frill2	0.020	0.600	0.680	0.950	0.550
+wave	frill	0.012	24
+wave	frill2	0.010	28
+look	skirt	dress
+look	frill	frill
+look	frill2	frill2
+# red: the cover's red.
+colour	red	dress	#c4161c
+colour	red	frill	#b3121a
+colour	red	frill2	#c4161c
+colour	red	heel	#8f0f14
+#
+# The singer of the Once City stage (script/character/singer.py), after the client's pictures
+# of 3 December 2026: a cropped studded leather jacket with wide lapels, a fedora with a
+# studded gold band, long gloves, gold hoops, high gold shorts over gold tights, gold heels, a
+# microphone in her hand. Nothing of it was modelled anywhere (the sketches are
+# Downloads/OLD-IMAGES/acro-jacket-01.jpg and LS-DRESS-08-JACKET.jpg), so it is made here on
+# the character herself.
+#
+# who: the character who sings.
+who	phigal-21
+# instead: the character file's own parts the look is worn in place of.
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+#
+# sheath: a garment that is a shell of her own skin (sheath.py), so it bends as she does in
+# any pose: its name; how far off the skin it lies (metres); the lowest and the highest it
+# reaches on the body at rest (z, metres, arms straight out; - for no end); then `any`, or
+# `with` / `without` and the bones (the starts of their names) that half a point's weight
+# must be on, or must not. Her waist is at 1.163, her bust at 1.263, her crotch at 0.903, her
+# shoulder joints at 1.391, her wrists 0.62 from the middle.
+#
+# keep: a sheath the skin stays drawn under (it is worn in some colourways only: `gloss`,
+# the stage pictures' whole gold legs, worn in pink where the others wear the net).
+#
+# open: a sheath open down its front in a V: the sheath; the height the V starts at and the
+# height it ends at; its half-width at the start and at the end (metres).
+#
+# net: a sheath worn as a net - its own edges as threads, her skin showing through (the
+# pictures' fishnet tights): the sheath; how thick a thread is; `aslant` where its threads
+# run aslant in diamonds, as the drawing of 3 December 2026 has them.
+#
+# pad: a sheath thicker round a spot either side (a shoulder pad): the sheath; how much
+# thicker at the spot; the spot (x from the middle, z); how far round it the padding reaches.
+#
+# layer: a second skin over part of a sheath, edged down onto it (a lapel, a waistband, a
+# cuff): its name; the sheath; how far over the sheath it lies; then where: `edge` and how
+# far from the V's edge it reaches; `under` and the height it lies under; `beyond` and how far
+# from the middle it begins (a sleeve's end).
+#
+# notch: a V cut into a layer's outer edge, either side of the opening (the pictures' notched
+# lapels): the layer; its sheath; the height of the notch; how deep it is cut in from the
+# layer's outer edge; half its height at that edge.
+#
+# stud: studs set on a layer, a sheath or a prop (stud.py): where; how far apart (metres); a
+# stud's width; its shape (pyramid, dome); how its rows are laid: `front` (a grid seen from
+# before her), `round` (from all four sides), or `ridge:` and a start (one row down the
+# outside of each sleeve, from so far out from her middle: the drawing's big sleeve studs).
+#
+# turn: a part of a prop turned as on a lathe about its own upright (prop.py): the prop; the
+# part (its look too); how deep it is to how wide; then its outline from the foot up, each
+# point how far from the upright : how high (metres).
+# The fedora: a brim dipped a little, a crown drawn in to its top, the top pinched down; and
+# the ribbon round the crown's foot, a prop of its own so that it can be studded. Longer
+# front to back than across, as a head is.
+# The stage pictures' hat is 2.2 of her head's width across (its brim 0.165 out), its brim bent -
+# lifted at her sides, dipped before and behind - and its crown creased along its top (the
+# client, 3 December 2026: "the hat needs to be bent as well and whatever dips").
+# bend: a turned part's rim bent out of the round - the prop; the part; from how far out
+# (metres) it bends; how far its sides are lifted at the rim; how far its front and back dip.
+# dent: a turned part's top pressed in along its length - the prop; the part; above what
+# height; how deep at its middle line; how wide either side of it.
+# The microphone: its handle, and its grille a ball on the end.
+# The same microphone for her right hand: a move shows the one in the hand it grips with
+# (act.tsv's `grip` rows).
+# ring: a part that is a ring (a hoop earring): the prop; the part; its radius; its wire's.
+#
+# set: where a prop is worn - the prop; the bone it rides; then how it is set there:
+#   crown   on her head: how far under the top of her head its foot sits (metres), and how
+#           far it leans forward (degrees);
+#   lobe    hanging from each ear (where the character file's own earring pins): how far its
+#           ring is turned out from facing forward (degrees);
+# The microphone runs through her closed fist (the client, 4 December 2026: "the microphone
+# is not on the hand"): read off her rig with the fingers gripped, the hollow of her fist is
+# 0.017 out of her palm, 0.111 along her hand and 0.005 across it from the hand bone's wrist
+# end; the bone's own frame is x out of the palm (her left hand; her right's the other way), y
+# along the hand, z across the palm toward her forefinger - the way the microphone's upright
+# lies. The stage pictures grip it 0.11 to 0.14 from its foot: its foot is set 0.125 behind
+# the fist's middle. (The first rows had read x for z and stood it 7.5 cm before her palm.)
+#   grip    in a hand: where its foot is from the hand's wrist end, in the hand's own frame
+#           (across the palm, along the hand, out of the palm; metres), and its turn there
+#           (degrees about each, in turn).
+#
+# shoe: the shoe of heel.tsv she wears (fitted and stood by heel.py), and the look it takes.
+# The pictures' gold lace-up platform sandal is not modelled; series 13's ankle boot has the
+# platform, and hides where the tights end.
+shoe	ankle-13	heel
+#
+# look: a garment (a sheath or a layer); the look it takes. A prop's parts are named by their
+# looks already; studs take `stud`.
+# shine: a look's shine in the plain view - the look; how like metal it is; how rough (of
+# 1). The stage pictures' gold is polished metal, their leather glossy.
+shine	short	0.5	0.3
+shine	gloss	0.5	0.3
+shine	heel	0.5	0.3
+shine	stud	1.0	0.2
+shine	hoop	1.0	0.2
+shine	ribbon	0.8	0.3
+shine	jacket	0.25	0.28
+shine	glove	0.25	0.28
+shine	hat	0.2	0.35
+#
+#
+# colour: a colourway; a look of hers (jacket, glove, hat, band of the hat, short, tight,
+# stud, hoop, heel, mike, grille); its colour. The six jackets of the sketch.
+colour	pink	jacket	#f0468f
+colour	pink	glove	#ee3f97
+colour	pink	hat	#e77bb0
+colour	pink	ribbon	#d9b14c
+colour	pink	short	#c9a13f
+colour	pink	tight	-
+colour	pink	gloss	#c9a13f
+colour	pink	stud	#e6c25e
+colour	pink	hoop	#e0b84e
+colour	pink	heel	#c9a13f
+colour	pink	mike	#1b1b1f
+colour	pink	grille	#8d9096
+colour	burgundy	jacket	#7a1d3c
+colour	burgundy	stud	#8c2747
+colour	bronze	jacket	#8a6a32
+colour	bronze	stud	#e0c06a
+colour	blue	jacket	#2d5f93
+colour	blue	stud	#c9d2dc
+colour	red	jacket	#c21f3d
+colour	red	stud	#e6c25e
+colour	green	jacket	#1faf73
+colour	green	stud	#e6c25e
+# The twin of the pictures: the same look all in black, her tights a dark sheer.
+# The other colourways are worn whole, as the drawing of 3 December 2026 wears black: hat,
+# gloves, shorts and shoes in the jacket's colour (the shorts and shoes a tone deeper), the
+# net's threads dark.
+colour	burgundy	glove	#6c1935
+colour	burgundy	hat	#7a1d3c
+colour	burgundy	ribbon	#5e1630
+colour	burgundy	short	#5e1630
+colour	burgundy	tight	#3a2e2a
+colour	burgundy	gloss	-
+colour	burgundy	heel	#5e1630
+colour	bronze	glove	#7a5d2c
+colour	bronze	hat	#8a6a32
+colour	bronze	ribbon	#6e5428
+colour	bronze	short	#6e5428
+colour	bronze	tight	#3a2e2a
+colour	bronze	gloss	-
+colour	bronze	heel	#6e5428
+colour	blue	glove	#275480
+colour	blue	hat	#2d5f93
+colour	blue	ribbon	#234a73
+colour	blue	short	#234a73
+colour	blue	tight	#3a2e2a
+colour	blue	gloss	-
+colour	blue	heel	#234a73
+colour	red	glove	#a81b35
+colour	red	hat	#c21f3d
+colour	red	ribbon	#981830
+colour	red	short	#981830
+colour	red	tight	#3a2e2a
+colour	red	gloss	-
+colour	red	heel	#981830
+colour	green	glove	#1b9763
+colour	green	hat	#1faf73
+colour	green	ribbon	#188a5a
+colour	green	short	#188a5a
+colour	green	tight	#3a2e2a
+colour	green	gloss	-
+colour	green	heel	#188a5a
+colour	purple	jacket	#6a3fb5
+colour	purple	stud	#c9d2dc
+colour	purple	glove	#5c36a0
+colour	purple	hat	#6a3fb5
+colour	purple	ribbon	#50308a
+colour	purple	short	#50308a
+colour	purple	tight	#3a2e2a
+colour	purple	gloss	-
+colour	purple	heel	#50308a
+colour	black	jacket	#17171b
+colour	black	glove	#131316
+colour	black	hat	#101013
+colour	black	ribbon	#2a2a30
+colour	black	short	#141417
+colour	black	tight	#4a3830
+colour	black	gloss	-
+colour	black	stud	#3a3a42
+colour	black	heel	#101013

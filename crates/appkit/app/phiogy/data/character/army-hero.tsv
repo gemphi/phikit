@@ -1,0 +1,9 @@
+# The rearing-horse hero replicated across the mounted army (script/character/army_rear.py):
+# each mounted group's four men on the rearing horse, in his group's own look, his horse's
+# colour (pal-army.tsv's `horse` rows, pal-horse.tsv's coats) and the group's saddle cloth.
+# The first hero (pal/rear/bata-bing/hero.png) is untouched.
+#
+# out: the folder under _temp/kiro-assets/scenes the army's heroes are written to.
+out	army-rear
+# sheet: how many heroes across a group's sheet.
+sheet	2

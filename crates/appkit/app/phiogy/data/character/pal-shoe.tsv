@@ -1,0 +1,65 @@
+# The client's shoes (pictures of 4 Dec, kept in the work folder's pal/reference/set-2 - the
+# look only), each worn as the designer's shoe nearest it (heel.tsv's fitted shoes, item.tsv's
+# bound ones): script/character/pal_shoe.py.
+# (5 Dec: the Mary Jane and the strap pump are open pumps in the drawings - worn first as the closed
+# heel-14 and heel-13, their straps lay hidden on them.)
+# kind: the client's shoe; the designer's shoe that stands for it; the client's pictures of it
+#   (`|` between); what the designer's shoe still lacks of the drawing (`-` none).
+kind	mary-jane	heel-10	82|80	built: the strap over the instep and its jewelled buckle (pal_strap)
+kind	red-pump	heel-13	98	-
+kind	strap-pump	heel-12	95|96	built: the strap over the instep and a plain buckle (pal_strap)
+kind	western	high-02	97|95	built: the two-tone toe cap (pal_strap)
+kind	slouch-western	high-03	86|87|88|89	-
+kind	scalloped	high-14	103	built: the rope bands and the stacked heel (pal_strap); the scalloped top is the designer's own
+kind	ankle-leather	ankle-13	74	built: the side zip (pal_strap)
+kind	lace-up	high-12	110	-
+kind	strappy	sandal-50	85	-
+kind	thigh	high-10	78|81	clear vinyl (worn in the look's colour)
+#
+# wear: a look role (role.tsv) and the client's shoe it wears - the throne wardrobe's sixteen,
+# every kind worn at least once.
+wear	look-royal-blue	strap-pump
+wear	look-purple	strappy
+wear	look-green	scalloped
+wear	look-rust	western
+wear	look-mustard	western
+wear	look-crimson	red-pump
+wear	look-magenta	mary-jane
+wear	look-teal	lace-up
+wear	look-burnt-orange	ankle-leather
+wear	look-cobalt	thigh
+wear	look-lilac	strap-pump
+wear	look-emerald	scalloped
+wear	look-coral	red-pump
+wear	look-navy	ankle-leather
+wear	look-gold	lace-up
+wear	look-ivory	slouch-western
+#
+# tuck: what is worn on a leg goes into the shoe, never out through it (pal_tuck.py) - how far
+# under the shoe's top it ends (metres), how far round the shoe's own wall it is looked for
+# (metres), and how long a step along the leg the shoe is measured in (metres).
+tuck	0.025	0.05	0.015
+#
+# What the designer's shoe lacks of the client's drawing, made on it as it is worn
+# (script/character/pal_strap.py; built on her foot for each picture, never in the designer's file).
+# strap: a kind; where over her instep it crosses (a share of the shoe's length from its heel), how
+#   wide, how thick, how far off her skin or the shoe, whichever is outermost (metres).
+strap	mary-jane	0.50	0.016	0.003	0.002
+strap	strap-pump	0.48	0.010	0.0025	0.002
+# buckle: a kind; its half width and half height, its bar's thickness, a jewel's radius (0 none),
+#   the metal's colour, the jewel's colour (`-` none).
+buckle	mary-jane	0.011	0.009	0.0018	0.004	#d8b45a	#f4f0ff
+buckle	strap-pump	0.008	0.006	0.0015	0	#d8b45a	-
+# band: a kind; where up the shaft it rings (a share of the way from the ankle to the top), how
+#   far it tilts, front down (degrees), the rope's radius, its strands, its twists round a metre.
+band	scalloped	0.10	28	0.008	3	60
+band	scalloped	0.42	0	0.008	3	60
+# segment: a kind; how many discs its heel is stacked of, how deep each groove (a share of the
+#   heel's width), how wide a heel is at most (a share of the shoe's widest at its back; what is
+#   wider is the shoe over it).
+segment	scalloped	4	0.22	0.7
+# cap: a kind; how far back from the toe it reaches (a share of the shoe's length), its colour,
+#   how far off the shoe.
+cap	western	0.26	#f2ece2	0.0008
+# zip: a kind; its width, its colour, how far off the shoe (metres).
+zip	ankle-leather	0.006	#c9cbd2	0.0015

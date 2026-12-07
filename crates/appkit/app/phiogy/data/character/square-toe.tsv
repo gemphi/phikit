@@ -1,0 +1,8 @@
+# The square-toe generation of the boots (script/character/square_toe.py), filling the gap in
+# drape.tsv and wrapset.tsv: the same designer shoes as heel.tsv's `heel` rows, their rounded
+# toes cut square at a share of their length from the toe. The first generation is untouched.
+#
+# square: the new heel.tsv name; how far from the toe the front is cut (a share of the shoe's
+# own length).
+square	ankle-13-square	0.24
+square	heel-13-square	0.24

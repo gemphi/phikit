@@ -1,0 +1,68 @@
+# The flowing patterns, after the banquette's art (script/character/flow_art.py; the client,
+# 6 December 2026, on the banquette sheet: "looks close... the drawing with the rubber band
+# needs to be replicated and the green stuff need to be 16 smoother and different patterns").
+# The quilt and the damask stay the banquette's (banquette-art.tsv, only read); this table
+# draws the ribbon again as one unbroken band and repeats it as a pattern, and gives the hills
+# sixteen smoother ways. Into the banquette's `flow/` folder (place.tsv: prop).
+#
+# size: pixels a tile across; fine: drawn so many times finer, then brought down.
+size	1024
+fine	3
+#
+# loop: the ribbon's path, the points it passes in turn (shares of its tile, across then
+# down) and how wide the band is there (share of the tile): one smooth curve through them all,
+# so the band has no joins.
+loop	0.40	0.91	0.048
+loop	0.12	0.78	0.052
+loop	0.04	0.52	0.054
+loop	0.09	0.27	0.054
+loop	0.23	0.13	0.052
+loop	0.38	0.20	0.050
+loop	0.45	0.40	0.048
+loop	0.43	0.66	0.046
+loop	0.37	0.90	0.044
+loop	0.52	0.76	0.042
+loop	0.70	0.48	0.040
+loop	0.84	0.22	0.038
+loop	0.92	0.08	0.034
+loop	0.97	0.11	0.030
+loop	0.93	0.24	0.028
+loop	0.78	0.37	0.024
+loop	0.60	0.48	0.018
+loop	0.44	0.56	0.010
+# cut: where the band is cut into lengths drawn in turn (the points' numbers, from 0), so a
+# later length lies over an earlier where they cross.
+cut	8	13
+# band: the ribbon's colour at its middle and at its edges (it shades smoothly between).
+band	#7fa597	#2f453e
+# repeat: the ribbon as a pattern - how many across a tile, how large each (share of its
+# cell), how far each other row is dropped (share of a cell), and its ground.
+repeat	4	0.92	0.5	#efe9e1
+#
+# hills: each of the sixteen - its name; its way (how the ridges swell: roll, dune, swell,
+# wave, step, knot, ripple, plain); the sky at the top and at the hills; the farthest ridge's
+# colour and the nearest's; how many ridges; how far they swell; how many swells across; its
+# turn (where the swells start). Ridges between farthest and nearest take colours between, the
+# far ones melting into the sky, so no line shows where one colour becomes the next.
+hill	meadow	roll	#5a5cf2	#a49cf4	#c98a5c	#1f4a14	5	0.10	1.2	0.10
+hill	dawn	swell	#f0a07a	#fbe1b8	#d8b07a	#2f5a1c	5	0.08	0.9	0.40
+hill	dune	dune	#7ab8e8	#d8ecf8	#e8c890	#8a6a2a	6	0.07	1.2	0.25
+hill	tide	wave	#2a6ab0	#9ad0e8	#5aa0a0	#0f3a3a	6	0.06	1.4	0.60
+hill	terrace	step	#8ab0e0	#e0ecf0	#a8c870	#2a5a20	6	0.09	1.1	0.15
+hill	knot	knot	#6a5ad8	#c8b0f0	#b0a0d0	#2a3a5a	5	0.10	1.1	0.80
+hill	ripple	ripple	#4a8ad0	#c0e0f0	#a8d890	#1a5030	7	0.05	1.5	0.35
+hill	plain	plain	#9ac0f0	#f0f4f8	#d0d890	#4a6a20	4	0.05	0.8	0.55
+hill	dusk	roll	#3a2a6a	#e08a7a	#8a5a7a	#1a1a3a	5	0.11	1.3	0.70
+hill	moor	swell	#7a8a9a	#d0d4d0	#9aa080	#2a3a2a	5	0.09	1.0	0.05
+hill	desert	dune	#e8a050	#f8e0b0	#f0c080	#a05a20	6	0.08	1.3	0.45
+hill	lagoon	wave	#3ab0c0	#c8f0f0	#7ad0b0	#0a5a50	6	0.05	1.3	0.20
+hill	vineyard	step	#6a9ae0	#f0e8d0	#b0c060	#3a4a10	7	0.08	1.2	0.65
+hill	bloom	knot	#d08ab0	#f8d8e8	#e0a8c8	#5a2a4a	5	0.09	1.2	0.30
+hill	frost	ripple	#8aa8d8	#f0f4fc	#d8e4f0	#4a6a8a	6	0.05	1.4	0.90
+hill	pasture	plain	#5a8ae8	#c8dcf8	#c0d880	#2a5a1a	5	0.06	1.0	0.12
+# light: how much a side turned to the light (up to the left) is lit, the far side shaded;
+# soft: how far a crest melts into what is behind it (share of the picture's height); haze:
+# how much of the sky the farthest ridge takes.
+light	0.30
+soft	0.012
+haze	0.55

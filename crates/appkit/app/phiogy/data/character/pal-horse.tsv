@@ -1,0 +1,79 @@
+# The horses of Acro Wars (script/character/pal_horse.py): the designer's horse (pal.tsv's
+# `horse`, only read) in many coats, and the horse scenes - a rider on a horse in a world.
+# (The client, 6 Dec: the trailer's reference horse is dapple grey with dark legs - "you missed
+# the coat, the front legs"; "we need many horses"; "16 horse scenes, her Acro City and all".)
+#
+# coat: its name; the body in the sun; its shade (`-` none: the dapple grey's darker grey, laid
+#   on by the `shade` rows' bones); its socks (`-` none: the white of the pasterns over the hooves,
+#   the `sock` rows' bones - the painting's horse has them under dark cannons); its mane and tail; its stockings (the lower legs, darkest at the hoof);
+#   its muzzle; its hooves.
+coat	dapple-grey	#f1efeb	#a9a5a1	#f3f1ec	#e8dcc2	#38373b	#5c585a	#c9ac82
+coat	grey	#d9d7d3	-	-	#f0e9d8	#8c8a86	#6c6866	#2a2622
+coat	bay	#7c4728	-	#f0ece4	#1d1713	#1b1511	#2b1d15	#1c1612
+coat	chestnut	#9c4b23	-	#f0ece4	#b05a2c	#7c3b1d	#5c2b19	#2a1c14
+coat	black	#211f21	-	-	#151315	#151315	#2c282a	#151315
+coat	palomino	#d9b56b	-	-	#f5edd9	#c99b51	#8b6b45	#3a2a1c
+coat	mocha	#6e4a2e	-	-	#2a1c14	#3b2719	#3b2b21	#1c1612
+coat	dun	#c9a979	-	-	#3b2b1d	#3b2b1d	#4b3b2b	#2a1c14
+coat	silver-dapple	#8a7a6e	#5a4e46	-	#efe9e2	#3e3632	#4e4440	#1c1612
+coat	cream	#f2e8d2	-	-	#fbf6ea	#d8c8a8	#c8b8a0	#5a4a3a
+#
+# stocking: a leg bone (its name without its side) and how far its skin takes the stocking's
+#   colour (0 the body's, 1 the stocking's): the colour deepens down the leg to the hoof.
+stocking	DEF-forearm	0.15
+stocking	DEF-forearm.001	0.45
+stocking	DEF-forefoot	0.80
+stocking	DEF-forefoot.001	0.92
+stocking	DEF-f_toe	1.0
+stocking	DEF-f_hoof	1.0
+stocking	DEF-lower_leg.001	0.25
+stocking	DEF-hind_foot	0.80
+stocking	DEF-hind_foot.001	0.92
+stocking	DEF-r_toe	1.0
+stocking	DEF-r_hoof	1.0
+# sock: a leg bone (its name without its side) whose skin takes the coat's socks, where it has them.
+sock	DEF-f_toe
+sock	DEF-f_hoof
+sock	DEF-r_toe
+sock	DEF-r_hoof
+# shade: a bone (a prefix) and how far its skin takes the coat's shade - the dapple grey's darker
+#   haunch, shoulder and lower neck.
+shade	DEF-thigh	0.55
+shade	DEF-pelvis	0.45
+shade	DEF-lower_leg	0.45
+shade	DEF-upper_arm	0.35
+shade	DEF-shoulder	0.30
+shade	DEF-breast	0.30
+shade	DEF-neck.001	0.20
+shade	DEF-tail	0.30
+# muzzle: a bone of the head (a prefix) and how far its skin takes the muzzle's colour.
+muzzle	DEF-nose	0.55
+muzzle	DEF-lip	0.95
+muzzle	DEF-chin	0.5
+muzzle	DEF-jaw	0.25
+# ramp: the colour steps between the body and its stockings, muzzle or shade (a gradient, not
+#   a jump; 12 steps still showed as patches on the head's large faces, 7 Dec).
+ramp	24
+#
+# scene: the horse scenes, one in each season's land (acro.tsv's lands, pal-world.tsv's worlds),
+#   the first in Acro City - its number; its world; its rider (a phipal's key, or an Acro Lady
+#   look `lady-...`, the other session's lady, called - her Acro City first, a look of hers in
+#   each of her scenes, the client's 'more looks for her', 6 Dec); the horse's coat;
+#   the saddle cloth's colour; how far the horse rises (0 standing, 1 its full rear, as the
+#   trailer's); the way the eye looks from (x across, -y before the horse, z up).
+scene	1	acro-city	lady-cowboy	dapple-grey	#7a1420	1.0	0.85	-0.45	-0.06
+scene	2	warp-city	bata-bing	black	#2f5fb3	0.6	1.0	-0.10	0.05
+scene	3	once-city	lady-seville	chestnut	#b22a2a	1.0	-0.85	-0.45	-0.04
+scene	4	city-ruins	bata-bing	bay	#b51f2e	0.0	0.75	-0.65	0.10
+scene	5	roid-city	lady-patrol	palomino	#1f6a3a	0.6	0.90	-0.40	0.00
+scene	6	bozo-city	bata-bing	grey	#c8202e	1.0	1.0	0.00	0.00
+scene	7	forest	lady-recruit	mocha	#1f6a3a	0.0	-0.80	-0.60	0.10
+scene	8	desert	bata-bing	dun	#f4f0e6	1.0	0.85	-0.45	-0.06
+scene	9	peep-city	lady-floral	silver-dapple	#6aa6dc	0.6	-1.0	-0.10	0.05
+scene	10	lace-city	bata-bing	cream	#1f2f6a	1.0	0.70	-0.70	0.00
+scene	11	skim-city	lady-sailor	bay	#1f2f6a	0.0	1.0	-0.20	0.12
+scene	12	naim-city	bata-bing	palomino	#c4321e	1.0	-0.85	-0.45	-0.06
+scene	13	swamp	lady-raven	black	#3a3030	0.6	0.80	-0.55	0.02
+scene	14	loon-city	bata-bing	grey	#2f5fb3	0.0	-0.75	-0.65	0.10
+scene	15	lava-city	lady-ember	chestnut	#1f1f24	1.0	0.85	-0.45	-0.06
+scene	16	wand-city	bata-bing	dapple-grey	#7a3aa8	1.0	1.0	-0.10	0.00

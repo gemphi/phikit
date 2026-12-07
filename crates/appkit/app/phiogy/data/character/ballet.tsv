@@ -1,0 +1,32 @@
+# The positions the ballet dolls stand in (script/character/doll.py), written as act.tsv's
+# moves are (act.py): her heels together and her feet turned out (the first position of the
+# feet), her arms in one of four positions.
+#
+# low: her arms held low and rounded before her.
+step	low	L	-0.075	0	0	0	0	42
+step	low	R	0.075	0	0	0	0	-42
+aim	low	upper_arm_fk.L	0.30	-0.22	-0.93
+aim	low	forearm_fk.L	-0.30	-0.38	-0.87
+aim	low	upper_arm_fk.R	-0.30	-0.22	-0.93
+aim	low	forearm_fk.R	0.30	-0.38	-0.87
+# second: her arms opened to her sides, a little under her shoulders.
+step	second	L	-0.075	0	0	0	0	42
+step	second	R	0.075	0	0	0	0	-42
+aim	second	upper_arm_fk.L	0.95	-0.12	-0.28
+aim	second	forearm_fk.L	0.93	-0.28	-0.22
+aim	second	upper_arm_fk.R	-0.95	-0.12	-0.28
+aim	second	forearm_fk.R	-0.93	-0.28	-0.22
+# front: her arms rounded before her at the height of her waist.
+step	front	L	-0.075	0	0	0	0	42
+step	front	R	0.075	0	0	0	0	-42
+aim	front	upper_arm_fk.L	0.42	-0.72	-0.55
+aim	front	forearm_fk.L	-0.40	-0.88	-0.22
+aim	front	upper_arm_fk.R	-0.42	-0.72	-0.55
+aim	front	forearm_fk.R	0.40	-0.88	-0.22
+# fifth: her arms rounded over her head.
+step	fifth	L	-0.075	0	0	0	0	42
+step	fifth	R	0.075	0	0	0	0	-42
+aim	fifth	upper_arm_fk.L	0.38	-0.18	0.91
+aim	fifth	forearm_fk.L	-0.48	-0.12	0.87
+aim	fifth	upper_arm_fk.R	-0.38	-0.18	0.91
+aim	fifth	forearm_fk.R	0.48	-0.12	0.87

@@ -91,8 +91,9 @@ float4 backdrop_glass(float2 position) {
     float tint_luma = dot(backdrop_tint.rgb, float3(0.2126, 0.7152, 0.0722));
     float thick = backdrop_tint.a > 0.0 ? max(backdrop_tint.a, 0.88 * smoothstep(0.2, 0.6, abs(luma - tint_luma))) : 0.0;
     color = lerp(color, backdrop_tint.rgb, thick);
-    // Edge light: a rim that faces the light, and a soft glow inside it.
-    float rim = saturate(1.0 - abs(d + 1.0) / 2.2);
+    // Edge light: a rim one pixel wide, the pixel just inside the edge, that
+    // faces the light; and a soft glow inside it.
+    float rim = saturate(1.0 - abs(d + 0.5) * 2.0);
     float facing = max(dot(normal, float2(-0.507, -0.862)), 0.0);
     float light = rim * (0.2 + 0.8 * facing * facing) + pow(band, 4.0) * 0.07;
     color += backdrop_edge.rgb * light * backdrop_edge.a;

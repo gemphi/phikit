@@ -1,0 +1,48 @@
+# The horse's tack (script/character/pal_tack.py), the missing saddlery of fashion-spec.tsv's
+# `rider` and `horse-tack`: a saddle with a deep seat and knee rolls, a saddle cloth with a
+# contrast edge and star panels, a girth, stirrup leathers and irons, a bridle with a
+# browband, noseband and brass fittings, reins, and leg boots. Built on Casey's horse by
+# measure, so it fits the horse as it stands; nothing is written into the designer's file.
+#
+# leather: the tack's leather; its stitching; the brass; the saddle cloth and its edge.
+leather	#121212
+stitch	#c9b18a
+brass	#c9a24a
+cloth	#7a1420
+trim	#d9b44a
+#
+# saddle: how wide either side of the middle, how far before and behind the seat, how high
+# its seat stands over the horse's back, how high its front and back rise, how thick.
+saddle	0.25	0.28	0.38	0.055	0.070	0.018
+# skirt: the saddle flap either side - how far in it starts, how far out it reaches, how far
+# it falls below the seat, and how far before and behind the seat it runs.
+skirt	0.15	0.34	0.30	0.26	0.38
+# cloth: how far out beyond the saddle it lies and its gold edge's width.
+cloth-size	0.38	0.44	0.030
+# roll: a knee roll's radius, how far out from the middle and how far before the seat.
+roll	0.026	0.205	0.235
+# girth: the barrel's half-width and half-height at the girth, its middle height, its radius.
+girth	0.31	0.43	1.10	0.024
+# stirrup: how far out and down from the seat the leather starts, how long it is, how wide;
+# the iron's width, height and bar radius.
+stirrup	0.25	0.055	0.42	0.030	0.11	0.12	0.008
+# bridle: the noseband's half-width and half-height, the browband's half-width, the straps'
+# radius; the bit's half-width; the reins' width and thickness.
+bridle	0.085	0.105	0.115	0.007	0.090	0.020	0.004
+# boot: a front leg boot's radius and a hind leg boot's radius; the top cuff's extra radius.
+boot	0.058	0.066	0.012
+# star: a star panel's outer and inner radius, its points.
+star	0.060	0.027	5
+# show: the show ride's tack - a purple cloth with blue and gold, ribbons in the mane and
+# tail, flowers on the bridle, a basket on the saddle.
+show-cloth	#6b3fa0
+show-leather	#8a5a2e
+show-ribbon	#c21f3d	#2d5f93	#2f9e57
+show-petal	#f7f4ee	#f28cb8	#f5d04a	#7cc4f2
+show-basket	0.085	0.065	0.055
+# view: the horse pictured from three sides (x across, y along, -y its head; z up), and the
+# picture's size.
+view	0.85	-0.55	0.22
+view	1.0	0.0	0.16
+view	0.0	-1.0	0.20
+size	1400	1050

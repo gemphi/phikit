@@ -1,0 +1,28 @@
+# What is plucked out of a designer's own city for the singer's stage
+# (script/character/pluck.py), after the client's words of 3 December 2026: no city is drawn
+# anew - the middle of the designer's city is found and taken out as it is.
+#
+# The city here is Bold City 15 (the file on this machine). Its middle building, measured in
+# the file: a ribbed tower 34 m tall and 22 m across standing at the city's own origin
+# (collection BUILDING02, the things called Cylinder), on a round base 14 m across (collection
+# BUILDING). The city of the client's pictures is Bold City 11, Floating Island (Drive:
+# FLOATING-ISLAND-CITY.blend, 790 MB), not on this machine yet: when it is, these rows change
+# to its file, its middle's collections and its reach, and nothing else does.
+#
+# from: the designer's file.
+from	C:/Users/phiac/Downloads/OLD-IMAGES/BC-15.blend
+#
+# take: a collection of the file the middle building is in.
+take	BUILDING
+take	BUILDING02
+#
+# within: the middle of the city (x y) and how far from it a thing may stand to be taken
+# (metres, to the middle of the thing).
+within	0	0	16
+#
+# to: the file the plucked building is kept in, from the work folder; and the name of its
+# collection there.
+to	singer/city/bold-city-15-centre.blend	city-centre
+#
+# view: the picture taken of what was plucked - where it is taken from; its pixels.
+view	0.5	-1	0.35	900	900

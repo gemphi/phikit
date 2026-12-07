@@ -11,3 +11,4 @@ library	Library	box
 model	Model	box
 tree	Places	folder
 item	Inspector	layers
+wear	Options	palette

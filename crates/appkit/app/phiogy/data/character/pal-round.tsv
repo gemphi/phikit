@@ -1,0 +1,32 @@
+# The Acro Show's competition (script/character/pal_round.py; the client, 5 Dec: "users will
+# choose the best ... each model will be compared with another out of these 64 scenes in each
+# show into rounds of competitions"). Each show (a season of acro.tsv, in its own land) has its
+# scenes: a lady of the wardrobe in her look on a chair (pal-chair.tsv's shapes, in the land's
+# colours). Two scenes meet in each match; the viewers' votes choose one; she goes on to the next
+# round, until one is left. The prize is shared out by how far each scene went.
+#
+# scene: how many scenes a show has (a power of two); how many of the wardrobe's looks; how many
+#   chairs each look sits on in a show (looks times chairs is the scenes); how far the chairs
+#   turn on from one show to the next and from one of a look's chairs to its next (steps along
+#   pal-chair.tsv's shapes).
+scene	64	16	4	1	4
+# round: its name, how many scenes are in it (it plays half as many matches).
+round	round-of-64	64
+round	round-of-32	32
+round	round-of-16	16
+round	quarter-final	8
+round	semi-final	4
+round	final	2
+# prize: a show's pool - its amount and currency.
+prize	1000000	USD
+# share: how far a scene went (the round it lost in, or `winner`) and the share of the pool each
+#   such scene earns (the shares of all the scenes come to 1).
+share	winner	0.40
+share	final	0.20
+share	semi-final	0.08
+share	quarter-final	0.03
+share	round-of-16	0.015
+# vote: where the viewers' votes are read from (the work folder's pal/round/<show>/vote.tsv:
+#   round, match, the scene voted for, how many votes) - the scene with more goes on; a tie goes
+#   to the lower-numbered scene.
+vote	vote.tsv

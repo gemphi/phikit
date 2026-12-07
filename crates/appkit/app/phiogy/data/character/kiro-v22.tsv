@@ -1,0 +1,356 @@
+# Kiro characters 169-176 of 192, written by script/character/cast.py from named traits: each its face
+# shape, eyes, brows, nose and lips turned into the face controls, a small variation of its
+# own on top, its skin and make-up, and its hair (one of hairdo.tsv's, or the file's own).
+#
+# character	key	name	hair	after
+character	kiro-v22-01	Kiro 169	v2-long-box-braids	Reference 169: heart, hooded, bold, button, petite; next 32 references, v2-long-box-braids
+character	kiro-v22-02	Kiro 170	v2-long-knotless	Reference 170: square, hooded, soft, straight-nose, full; next 32 references, v2-long-knotless
+character	kiro-v22-03	Kiro 171	v2-long-senegalese	Reference 171: long, upturned, soft, straight-nose, full; next 32 references, v2-long-senegalese
+character	kiro-v22-04	Kiro 172	v2-long-passion	Reference 172: diamond, upturned, soft, straight-nose, full; next 32 references, v2-long-passion
+character	kiro-v22-05	Kiro 173	v2-long-locs	Reference 173: oval, wide-set, straight, straight-nose, full; next 32 references, v2-long-locs
+character	kiro-v22-06	Kiro 174	v2-long-faux-locs	Reference 174: round, wide-set, straight, straight-nose, full; next 32 references, v2-long-faux-locs
+character	kiro-v22-07	Kiro 175	v2-long-fulani	Reference 175: heart, close-set, straight, broad, full; next 32 references, v2-long-fulani
+character	kiro-v22-08	Kiro 176	v2-long-goddess	Reference 176: square, close-set, arched, broad, full; next 32 references, v2-long-goddess
+#
+# hat	character
+hat	kiro-v22-04
+#
+# --- KIRO-V22-01: Kiro 169 - Reference 169, heart hooded bold button petite ---
+set	kiro-v22-01	face.long	1.003
+set	kiro-v22-01	jaw.width	0.874
+set	kiro-v22-01	chin.width	0.894
+set	kiro-v22-01	chin.long	1.986
+set	kiro-v22-01	cheek.width	1.008
+set	kiro-v22-01	cheek.full	4.745
+set	kiro-v22-01	ear.close	-3.243
+set	kiro-v22-01	eye.size	0.896
+set	kiro-v22-01	lid.top	9.823
+set	kiro-v22-01	lid.low	-5.968
+set	kiro-v22-01	eye.tilt	-3.412
+set	kiro-v22-01	eye.apart	0.588
+set	kiro-v22-01	brow.high	-7.188
+set	kiro-v22-01	brow.thin	0.79
+set	kiro-v22-01	brow.tilt	-0.344
+set	kiro-v22-01	nose.width	0.778
+set	kiro-v22-01	nose.long	0.84
+set	kiro-v22-01	nose.tip	0.713
+set	kiro-v22-01	mouth.width	0.853
+set	kiro-v22-01	lip.full	1.043
+set	kiro-v22-01	lip.bow	0.111
+set	kiro-v22-01	mouth.corner	0.175
+set	kiro-v22-01	lip.bow.peak	0.99
+set	kiro-v22-01	lip.bow.dip	0.499
+set	kiro-v22-01	lip.bow.at	8.124
+set	kiro-v22-01	lip.top.full	1.008
+set	kiro-v22-01	lip.bottom.full	1.214
+#
+# --- KIRO-V22-02: Kiro 170 - Reference 170, square hooded soft straight-nose full ---
+set	kiro-v22-02	face.long	0.995
+set	kiro-v22-02	jaw.width	1.007
+set	kiro-v22-02	chin.width	1.017
+set	kiro-v22-02	chin.long	-1.045
+set	kiro-v22-02	cheek.width	0.977
+set	kiro-v22-02	cheek.full	4.417
+set	kiro-v22-02	ear.close	-2.965
+set	kiro-v22-02	eye.size	0.896
+set	kiro-v22-02	lid.top	9.449
+set	kiro-v22-02	lid.low	-5.41
+set	kiro-v22-02	eye.tilt	-3.476
+set	kiro-v22-02	eye.apart	0.601
+set	kiro-v22-02	brow.high	-6.434
+set	kiro-v22-02	brow.thin	0.548
+set	kiro-v22-02	brow.tilt	-2.4
+set	kiro-v22-02	nose.width	0.855
+set	kiro-v22-02	nose.long	0.987
+set	kiro-v22-02	nose.tip	0.841
+set	kiro-v22-02	mouth.width	0.958
+set	kiro-v22-02	lip.full	1.395
+set	kiro-v22-02	lip.bow	-0.039
+set	kiro-v22-02	mouth.corner	0.834
+set	kiro-v22-02	lip.bow.peak	1.006
+set	kiro-v22-02	lip.bow.dip	0.487
+set	kiro-v22-02	lip.bow.at	10.462
+set	kiro-v22-02	lip.top.full	1.085
+set	kiro-v22-02	lip.bottom.full	1.437
+set	kiro-v22-02	chin.out	1.203
+#
+# --- KIRO-V22-03: Kiro 171 - Reference 171, long upturned soft straight-nose full ---
+set	kiro-v22-03	face.long	1.075
+set	kiro-v22-03	jaw.width	0.898
+set	kiro-v22-03	chin.width	0.942
+set	kiro-v22-03	chin.long	-3.041
+set	kiro-v22-03	cheek.width	0.966
+set	kiro-v22-03	cheek.full	5.551
+set	kiro-v22-03	ear.close	-3.528
+set	kiro-v22-03	eye.size	0.927
+set	kiro-v22-03	lid.top	5.874
+set	kiro-v22-03	lid.low	-5.03
+set	kiro-v22-03	eye.tilt	-7.538
+set	kiro-v22-03	eye.apart	0.601
+set	kiro-v22-03	brow.high	-5.673
+set	kiro-v22-03	brow.thin	0.536
+set	kiro-v22-03	brow.tilt	-2.789
+set	kiro-v22-03	nose.width	0.875
+set	kiro-v22-03	nose.long	0.978
+set	kiro-v22-03	nose.tip	0.835
+set	kiro-v22-03	mouth.width	0.954
+set	kiro-v22-03	lip.full	1.399
+set	kiro-v22-03	lip.bow	-0.261
+set	kiro-v22-03	mouth.corner	0.395
+set	kiro-v22-03	lip.bow.peak	0.989
+set	kiro-v22-03	lip.bow.dip	0.51
+set	kiro-v22-03	lip.bow.at	10.296
+set	kiro-v22-03	lip.top.full	1.093
+set	kiro-v22-03	lip.bottom.full	1.438
+#
+# --- KIRO-V22-04: Kiro 172 - Reference 172, diamond upturned soft straight-nose full ---
+set	kiro-v22-04	face.long	1.014
+set	kiro-v22-04	jaw.width	0.876
+set	kiro-v22-04	chin.width	0.891
+set	kiro-v22-04	chin.long	0.99
+set	kiro-v22-04	cheek.width	1.034
+set	kiro-v22-04	cheek.full	6.618
+set	kiro-v22-04	ear.close	-3.016
+set	kiro-v22-04	eye.size	0.953
+set	kiro-v22-04	lid.top	6.396
+set	kiro-v22-04	lid.low	-5.209
+set	kiro-v22-04	eye.tilt	-7.169
+set	kiro-v22-04	eye.apart	0.612
+set	kiro-v22-04	brow.high	-5.603
+set	kiro-v22-04	brow.thin	0.54
+set	kiro-v22-04	brow.tilt	-3.379
+set	kiro-v22-04	nose.width	0.875
+set	kiro-v22-04	nose.long	0.981
+set	kiro-v22-04	nose.tip	0.837
+set	kiro-v22-04	mouth.width	0.949
+set	kiro-v22-04	lip.full	1.388
+set	kiro-v22-04	lip.bow	-0.58
+set	kiro-v22-04	mouth.corner	-0.033
+set	kiro-v22-04	lip.bow.peak	0.989
+set	kiro-v22-04	lip.bow.dip	0.51
+set	kiro-v22-04	lip.bow.at	10.539
+set	kiro-v22-04	lip.top.full	1.065
+set	kiro-v22-04	lip.bottom.full	1.455
+#
+# --- KIRO-V22-05: Kiro 173 - Reference 173, oval wide-set straight straight-nose full ---
+set	kiro-v22-05	face.long	1.04
+set	kiro-v22-05	jaw.width	0.906
+set	kiro-v22-05	chin.width	0.93
+set	kiro-v22-05	chin.long	-1.236
+set	kiro-v22-05	cheek.width	0.994
+set	kiro-v22-05	cheek.full	4.631
+set	kiro-v22-05	ear.close	-2.42
+set	kiro-v22-05	eye.size	0.943
+set	kiro-v22-05	lid.top	5.495
+set	kiro-v22-05	lid.low	-4.385
+set	kiro-v22-05	eye.tilt	-3.861
+set	kiro-v22-05	eye.apart	1.404
+set	kiro-v22-05	brow.high	-5.163
+set	kiro-v22-05	brow.thin	0.495
+set	kiro-v22-05	brow.tilt	-5.275
+set	kiro-v22-05	nose.width	0.852
+set	kiro-v22-05	nose.long	0.97
+set	kiro-v22-05	nose.tip	0.841
+set	kiro-v22-05	mouth.width	0.951
+set	kiro-v22-05	lip.full	1.392
+set	kiro-v22-05	lip.bow	-0.547
+set	kiro-v22-05	mouth.corner	0.736
+set	kiro-v22-05	lip.bow.peak	0.997
+set	kiro-v22-05	lip.bow.dip	0.489
+set	kiro-v22-05	lip.bow.at	10.582
+set	kiro-v22-05	lip.top.full	1.068
+set	kiro-v22-05	lip.bottom.full	1.449
+#
+# --- KIRO-V22-06: Kiro 174 - Reference 174, round wide-set straight straight-nose full ---
+set	kiro-v22-06	face.long	0.955
+set	kiro-v22-06	jaw.width	0.951
+set	kiro-v22-06	chin.width	0.985
+set	kiro-v22-06	chin.long	1.51
+set	kiro-v22-06	cheek.width	0.975
+set	kiro-v22-06	cheek.full	6.434
+set	kiro-v22-06	ear.close	-3.584
+set	kiro-v22-06	eye.size	0.938
+set	kiro-v22-06	lid.top	5.818
+set	kiro-v22-06	lid.low	-4.37
+set	kiro-v22-06	eye.tilt	-3.807
+set	kiro-v22-06	eye.apart	1.397
+set	kiro-v22-06	brow.high	-4.869
+set	kiro-v22-06	brow.thin	0.491
+set	kiro-v22-06	brow.tilt	-4.909
+set	kiro-v22-06	nose.width	0.846
+set	kiro-v22-06	nose.long	0.98
+set	kiro-v22-06	nose.tip	0.829
+set	kiro-v22-06	mouth.width	0.951
+set	kiro-v22-06	lip.full	1.386
+set	kiro-v22-06	lip.bow	-0.764
+set	kiro-v22-06	mouth.corner	0.301
+set	kiro-v22-06	lip.bow.peak	0.992
+set	kiro-v22-06	lip.bow.dip	0.513
+set	kiro-v22-06	lip.bow.at	10.28
+set	kiro-v22-06	lip.top.full	1.078
+set	kiro-v22-06	lip.bottom.full	1.455
+#
+# --- KIRO-V22-07: Kiro 175 - Reference 175, heart close-set straight broad full ---
+set	kiro-v22-07	face.long	0.998
+set	kiro-v22-07	jaw.width	0.853
+set	kiro-v22-07	chin.width	0.876
+set	kiro-v22-07	chin.long	1.469
+set	kiro-v22-07	cheek.width	1.018
+set	kiro-v22-07	cheek.full	4.459
+set	kiro-v22-07	ear.close	-3.36
+set	kiro-v22-07	eye.size	0.946
+set	kiro-v22-07	lid.top	6.095
+set	kiro-v22-07	lid.low	-4.229
+set	kiro-v22-07	eye.tilt	-3.785
+set	kiro-v22-07	eye.apart	0.155
+set	kiro-v22-07	brow.high	-4.406
+set	kiro-v22-07	brow.thin	0.508
+set	kiro-v22-07	brow.tilt	-5.312
+set	kiro-v22-07	nose.width	1.047
+set	kiro-v22-07	nose.long	0.952
+set	kiro-v22-07	nose.tip	1.042
+set	kiro-v22-07	mouth.width	0.953
+set	kiro-v22-07	lip.full	1.387
+set	kiro-v22-07	lip.bow	0.025
+set	kiro-v22-07	mouth.corner	0.754
+set	kiro-v22-07	lip.bow.peak	1.011
+set	kiro-v22-07	lip.bow.dip	0.505
+set	kiro-v22-07	lip.bow.at	9.606
+set	kiro-v22-07	lip.top.full	1.069
+set	kiro-v22-07	lip.bottom.full	1.437
+#
+# --- KIRO-V22-08: Kiro 176 - Reference 176, square close-set arched broad full ---
+set	kiro-v22-08	face.long	1.01
+set	kiro-v22-08	jaw.width	1.033
+set	kiro-v22-08	chin.width	1.024
+set	kiro-v22-08	chin.long	-1.092
+set	kiro-v22-08	cheek.width	0.973
+set	kiro-v22-08	cheek.full	4.7
+set	kiro-v22-08	ear.close	-3.187
+set	kiro-v22-08	eye.size	0.947
+set	kiro-v22-08	lid.top	5.563
+set	kiro-v22-08	lid.low	-3.953
+set	kiro-v22-08	eye.tilt	-4.588
+set	kiro-v22-08	eye.apart	0.138
+set	kiro-v22-08	brow.high	-7.697
+set	kiro-v22-08	brow.thin	0.681
+set	kiro-v22-08	brow.tilt	2.348
+set	kiro-v22-08	nose.width	1.05
+set	kiro-v22-08	nose.long	0.975
+set	kiro-v22-08	nose.tip	1.042
+set	kiro-v22-08	mouth.width	0.946
+set	kiro-v22-08	lip.full	1.408
+set	kiro-v22-08	lip.bow	-0.627
+set	kiro-v22-08	mouth.corner	0.698
+set	kiro-v22-08	lip.bow.peak	0.993
+set	kiro-v22-08	lip.bow.dip	0.485
+set	kiro-v22-08	lip.bow.at	10.486
+set	kiro-v22-08	lip.top.full	1.094
+set	kiro-v22-08	lip.bottom.full	1.438
+set	kiro-v22-08	chin.out	1.189
+#
+# Colours: skin and make-up from the skin and the lips, the eyes, the hair, and the braids
+#
+# KIRO-V22-01: Kiro 169
+colour	kiro-v22-01	skin	#5e3a28
+colour	kiro-v22-01	nose	#5e3a28
+colour	kiro-v22-01	lip	#c48888
+colour	kiro-v22-01	shadow	#3a2c25
+colour	kiro-v22-01	liner	#0e0a08
+colour	kiro-v22-01	blush	#8c5d53
+colour	kiro-v22-01	contour	#4b2c1e
+colour	kiro-v22-01	highlight	#8e715f
+colour	kiro-v22-01	pearl	#dca7b0
+colour	kiro-v22-01	iris	#2e2018
+colour	kiro-v22-01	hair	#3a2418
+#
+# KIRO-V22-02: Kiro 170
+colour	kiro-v22-02	skin	#8a5a3c
+colour	kiro-v22-02	nose	#8a5a3c
+colour	kiro-v22-02	lip	#a05858
+colour	kiro-v22-02	shadow	#564337
+colour	kiro-v22-02	liner	#130d0a
+colour	kiro-v22-02	blush	#945949
+colour	kiro-v22-02	contour	#6e442c
+colour	kiro-v22-02	highlight	#ad876d
+colour	kiro-v22-02	pearl	#cc919a
+colour	kiro-v22-02	iris	#2e2018
+colour	kiro-v22-02	hair	#3a2418
+#
+# KIRO-V22-03: Kiro 171
+colour	kiro-v22-03	skin	#b07a52
+colour	kiro-v22-03	nose	#b07a52
+colour	kiro-v22-03	lip	#a05858
+colour	kiro-v22-03	shadow	#6f594a
+colour	kiro-v22-03	liner	#17100c
+colour	kiro-v22-03	blush	#a96b55
+colour	kiro-v22-03	contour	#8d5d3d
+colour	kiro-v22-03	highlight	#c89d7d
+colour	kiro-v22-03	pearl	#cc919a
+colour	kiro-v22-03	iris	#5a7898
+colour	kiro-v22-03	hair	#3a2418
+#
+# KIRO-V22-04: Kiro 172
+colour	kiro-v22-04	skin	#e0bc98
+colour	kiro-v22-04	nose	#e0bc98
+colour	kiro-v22-04	lip	#a05858
+colour	kiro-v22-04	shadow	#968779
+colour	kiro-v22-04	liner	#1b1713
+colour	kiro-v22-04	blush	#c38f7b
+colour	kiro-v22-04	contour	#b38f70
+colour	kiro-v22-04	highlight	#e9ccae
+colour	kiro-v22-04	pearl	#cc919a
+colour	kiro-v22-04	iris	#5a7898
+colour	kiro-v22-04	hair	#3a2418
+#
+# KIRO-V22-05: Kiro 173
+colour	kiro-v22-05	skin	#f4dcc8
+colour	kiro-v22-05	nose	#f4dcc8
+colour	kiro-v22-05	lip	#7a3a38
+colour	kiro-v22-05	shadow	#a89f97
+colour	kiro-v22-05	liner	#1d1a18
+colour	kiro-v22-05	blush	#bd9387
+colour	kiro-v22-05	contour	#c3a794
+colour	kiro-v22-05	highlight	#f7e2cf
+colour	kiro-v22-05	pearl	#bb848c
+colour	kiro-v22-05	iris	#1e140e
+colour	kiro-v22-05	hair	#6a2e1c
+#
+# KIRO-V22-06: Kiro 174
+colour	kiro-v22-06	skin	#a06c4a
+colour	kiro-v22-06	nose	#a06c4a
+colour	kiro-v22-06	lip	#7a3a38
+colour	kiro-v22-06	shadow	#645042
+colour	kiro-v22-06	liner	#150f0b
+colour	kiro-v22-06	blush	#8f5642
+colour	kiro-v22-06	contour	#805237
+colour	kiro-v22-06	highlight	#bc9477
+colour	kiro-v22-06	pearl	#bb848c
+colour	kiro-v22-06	iris	#1e140e
+colour	kiro-v22-06	hair	#6a2e1c
+#
+# KIRO-V22-07: Kiro 175
+colour	kiro-v22-07	skin	#7a4a32
+colour	kiro-v22-07	nose	#7a4a32
+colour	kiro-v22-07	lip	#7a3a38
+colour	kiro-v22-07	shadow	#4b382e
+colour	kiro-v22-07	liner	#110b09
+colour	kiro-v22-07	blush	#7a4335
+colour	kiro-v22-07	contour	#623825
+colour	kiro-v22-07	highlight	#a27c66
+colour	kiro-v22-07	pearl	#bb848c
+colour	kiro-v22-07	iris	#3a2a18
+colour	kiro-v22-07	hair	#6a2e1c
+#
+# KIRO-V22-08: Kiro 176
+colour	kiro-v22-08	skin	#dcb898
+colour	kiro-v22-08	nose	#dcb898
+colour	kiro-v22-08	lip	#b87070
+colour	kiro-v22-08	shadow	#938578
+colour	kiro-v22-08	liner	#1b1613
+colour	kiro-v22-08	blush	#cc9886
+colour	kiro-v22-08	contour	#b08c70
+colour	kiro-v22-08	highlight	#e6c9ae
+colour	kiro-v22-08	pearl	#d79ca5
+colour	kiro-v22-08	iris	#3a2a18
+colour	kiro-v22-08	hair	#6a2e1c

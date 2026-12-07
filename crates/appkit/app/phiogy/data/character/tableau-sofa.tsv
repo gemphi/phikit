@@ -1,0 +1,10 @@
+# The stage of the seated tableaux (tableau.tsv: sit, perch), written as venue.tsv is: the red sofa
+# stood under her where she sits at the stage's middle. Measured: the sofa's seat front is 0.38
+# before its own middle and its seat top 0.575 over the floor; she sits 0.555 (sit) and 0.520
+# (perch) over the floor, her hips 0.42 and 0.30 behind the seat's front (vogue.tsv `seat` rows).
+asset	asset/once
+seat	sofa	salon-sofa-red	0.30	0.03	0	0
+floor	9.6	0.08	#7c63c9
+ring	8.2	#f39ad6
+ring	7.4	#7c63c9
+sky	#15112a

@@ -1,0 +1,30 @@
+# The sofa look of the client's pictures vogue-sofa-sit.jpg and vogue-sofa-sit-wide.jpg (4
+# December 2026): a strapless mini dress in black brocade worked with roses, cut straight
+# across the bust, a jewelled collar round her neck, pointed slingback pumps. Written as
+# singer.tsv is, worn by vogue.py. The brocade's flowers are raised beads here (the plain
+# view shows one colour a look); the collar's stones take the beads' colour.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	bodice	0.004	1.100	1.330	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	bodice	1.318
+sheath	brief	0.003	0.880	1.010	any
+wrap	skirt	0.006	0.760	1.120
+hang	skirt
+stud	bodice	0.034	0.012	dome	front
+stud	skirt	0.034	0.012	dome	round
+sheath	collar	0.004	1.440	1.478	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+keep	collar
+stud	collar	0.012	0.009	dome	round
+shoe	heel-13	heel
+look	bodice	dress
+look	skirt	dress
+look	brief	dress
+look	collar	collar
+shine	dress	0.3	0.35
+shine	stud	0.4	0.3
+shine	collar	0.9	0.25
+shine	heel	0.6	0.3
+colour	brocade	dress	#17151a
+colour	brocade	stud	#d9a7b0
+colour	brocade	collar	#6b2a26
+colour	brocade	heel	#9a4a6a

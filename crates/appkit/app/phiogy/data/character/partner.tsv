@@ -1,0 +1,85 @@
+# Haug Fella's partner (script/character/partner.py), after the client's words of 3 December
+# 2026, relayed by the pal session: "add this guy ... called Haug Fella ... Haug and one of
+# the ladies" - with two film stills of a man with his arm round a woman by the sea: long
+# wavy fair hair, a strappy top thick with crystals and sequins, a crystal necklace. The look
+# only is taken, no likeness: she is a phigal face. Written as singer.tsv is (singer.py,
+# sheath.py, prop.py read it).
+#
+# who: the phigal she is (hair "Centre, extra long, loose wave", the longest loose hair the
+# character file has); her hair is made fair by `colour`.
+who	phigal-14
+# instead: the character file's own parts the look is worn in place of.
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+#
+# sheath: a garment that is a shell of her own skin (see singer.tsv). Her waist is at 1.163,
+# her bust at 1.263, her shoulder joints at 1.391; a strapless bodice ends at 1.345 (doll.tsv).
+# The top is in two: its body up to the neckline, and what goes on over her shoulders, of
+# which only the straps are kept (`band`).
+sheath	pant	0.004	0.13	1.12	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	top	0.0055	1.085	1.34	without	DEF-upper_arm	DEF-forearm	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+sheath	strap	0.0055	1.34	1.52	without	DEF-upper_arm	DEF-forearm	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+# keep: a sheath the skin stays drawn under (only its straps are left of it).
+keep	strap
+#
+# band: a sheath of which only a band either side of her middle is kept (partner.py) - the
+# sheath; how far from her middle the band begins and ends (metres). Her neck's side is 0.06
+# from her middle at 1.44 and her shoulder's cap 0.165 (singer.tsv's jacket): a strap between.
+band	strap	0.090	0.112
+#
+# stud: crystals set on a sheath (see singer.tsv): where; how far apart; a crystal's width;
+# its shape; how its rows are laid.
+stud	top	0.014	0.0085	dome	round
+stud	strap	0.011	0.0075	dome	round
+#
+# necklace: crystals strung round the foot of her neck, each set on her own skin where a line
+# out from her neck's middle meets it (partner.py): the bone whose foot is her neck's; the
+# bone the string rides; how high over the neck's foot it lies behind her; how far it drops
+# to its lowest before her; how far off her skin; a crystal's width; how many.
+necklace	DEF-spine.004	DEF-spine.003	0.020	0.055	0.003	0.011	34
+# choker: the band of the necklace round the foot of her neck, over the seam of her head's
+# skin and her body's (the file's own necklace hides it; this look is worn in its place): how
+# near her neck's foot the seam's rims are looked for (metres); how far off them the band
+# lies; how far past them it reaches above and below; how many steps round, a crystal each.
+choker	0.085	0.004	0.005	40
+#
+# shoe: the shoe of heel.tsv she wears, and the look it takes.
+shoe	ankle-13	heel
+#
+# look: a garment; the look it takes. Studs take `stud`, the necklace `crystal`.
+look	pant	pant
+look	top	top
+look	strap	top
+# shine: a look's shine in the plain view - how like metal; how rough (of 1). In the plain
+# view a metal shows only its highlights: crystals are kept bright by being no metal there.
+shine	top	0.3	0.3
+shine	stud	0.0	0.1
+shine	crystal	0.0	0.1
+shine	band	0.3	0.3
+shine	heel	0.5	0.3
+shine	pant	0.0	0.6
+#
+# colour: a colourway; a look; its colour. `hair` is her own hair too, `brow` her brows.
+colour	fair	top	#c9ced8
+colour	fair	stud	#f3f6fc
+colour	fair	crystal	#f3f6fc
+colour	fair	band	#c9ced8
+colour	fair	pant	#f1ece2
+colour	fair	heel	#d9d3c6
+colour	fair	hair	#dcc08a
+colour	fair	brow	#a98a56
+#
+# stands: the move she holds (pair.tsv); where she stands (x y, metres: +x her left, +y behind);
+# how far she is turned from facing the house (degrees).
+stands	embrace	-0.24	0	-10
+# beside: who stands with her, where his own session has kept him - his name; his file in
+# the work folder; the collection of it he is in; where he stands (x y); how far he is
+# turned. He is pictured with her once his file is there.
+beside	haug	pal/cast/haug.blend	haug	0.24	0.02	8
+#
+# shot: a picture - its name; where it is taken from; the middle of what it shows (x y z);
+# how wide it shows there (metres); its lens.
+shot	pair	0.04	-1	0.04	0	0	0.95	2.3	60
+shot	half	0.10	-1	0.05	0	0	1.36	1.05	85
+# size: a picture's pixels across and down. ground: the plain ground she is pictured before.
+size	1200	1500
+ground	#e7e3dc

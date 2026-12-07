@@ -44,6 +44,9 @@ size	text.weight	300
 size	text.advance	7.5
 size	region.header	56
 size	gap	16
+# The room between two items that repeat (pills, tabs, a menu's rows):
+# they never touch (the user, 6 December 2026).
+size	item.gap	8
 # The room between a form's groups (the hosts, the library).
 size	section.space	20
 size	line.width	1
@@ -103,8 +106,9 @@ size	activity.drawer	1
 # How much of its ground the app's own mark fills there, a share of
 # the ground's side. The ground is as the bar's icons' grounds are; the
 # mark fills more of it than an icon does, so that its two bars are
-# seen: 0.78 of 36 is 28, four clear each side.
-size	caption.mark	0.78
+# seen. Smaller on the user's word (6 December 2026, "make the Phiogy
+# icon smaller"), still more than an icon's 0.667: 0.7 of 36 is 25.
+size	caption.mark	0.7
 color	tab.ink	#5f5f5a
 size	tab.height	52
 size	tab.width	112
@@ -122,7 +126,16 @@ size	modal.radius	20
 # wider than this. Both stay a margin clear of the window's edges.
 size	modal.margin	8
 size	drawer.width	400
-size	sheet.share	0.5
+# A sheet comes up a third of the window high; its grab line (a press,
+# or its head pulled up) makes it the whole window (the user, 6 December
+# 2026: "taking a third of the screen's height").
+size	sheet.share	0.33
+# How far a finger goes across before it swipes (tabs step, a page goes
+# back), and down or up before it pulls (a page's crumbs, a sheet up or
+# away); and how many times as fast a page goes out as it came in.
+size	swipe.least	56
+size	page.pull	40
+size	page.fast	2
 size	sheet.width	776
 size	modal.head	56
 # How long a modal takes to slide all its way, coming in and going out
@@ -247,6 +260,12 @@ size	status.kept	6
 # They are the web's: 2.75rem, 2.75rem less 0.5rem, 2px, twice.
 size	say.face	36
 size	say.wide	256
+# How much of the room beside a face a message's bubble takes at the
+# most (the kit's scale: 0.75); and how long a press on a message is
+# held, in milliseconds, before it shows the message's controls instead
+# of opening its thread (a phone's long press).
+size	say.share	0.75
+size	press.hold	450
 size	say.high	160
 size	title.face	28
 # How wide the title's search field is, where there is room for it.
@@ -275,6 +294,8 @@ size	shop.more	8
 # times as wide as high the picture over their profile is (the web's 3/1).
 size	person.face	128
 size	person.banner	3
+# As a page, how much of its height their picture takes, the whole width.
+size	person.hero	0.33
 size	view.thumb	44
 size	view.control	44
 size	view.tool	36
@@ -283,6 +304,11 @@ size	view.large	2
 # Marks on a picture: how thick a sketched line is, and an ink's dot.
 size	view.pen	4
 size	view.dot	22
+# A joint's handle on a pose set over a picture.
+size	view.joint	12
+# One set nearer the eye is drawn larger, one set farther smaller.
+size	view.joint.near	17
+size	view.joint.far	7
 # Whether a picture's haze lies behind the viewer (0: the look's own
 # ground, as every page; the user, 25 November 2026), and how much of the
 # window's ground lies over it where it does.
@@ -313,6 +339,8 @@ size	scene.side.fov	2
 # A couch's variants under the 3D view: a tile's side, and how round its
 # corners.
 size	scene.variant.size	64
+# A joint's handle on a figure posed in the 3D view.
+size	scene.joint	10
 size	scene.variant.radius	10
 # A faint line down the sidebar's edge (appkit's activity.line and
 # activity.rim): none in the theme itself, a plain look draws one.

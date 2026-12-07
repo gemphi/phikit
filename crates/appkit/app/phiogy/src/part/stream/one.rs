@@ -20,7 +20,9 @@ impl Stream {
         let like = self.desk.like();
         let answered = *self.desk.now.answer.borrow() == one.id;
         let list = [(REPLY, Act::Reply(one.id.clone()), answered), (LIKE, Act::Mark(one.id.clone(), like.clone()), self.desk.gave(&one.id, &like)), (PIN, Act::Pin(one.id.clone()), self.desk.pinned(one))];
-        list.into_iter().filter_map(|(name, act, on)| self.tool.of(name, on, text).map(|(icon, word)| (icon, word, on, act))).collect()
+        // A guest answers, likes and pins nothing: nobody would see it.
+        let talks = self.desk.talks();
+        list.into_iter().filter(|_| talks).filter_map(|(name, act, on)| self.tool.of(name, on, text).map(|(icon, word)| (icon, word, on, act))).collect()
     }
 
     /// The controls, the kit's band, ending at a place.
@@ -64,7 +66,7 @@ impl Stream {
         spot.extend(who.map(|rect| Spot { rect, act: Act::Face(one.who.clone()), word: word("stream.open", &one.by) }));
         let before: usize = all.iter().take_while(|other| other.id != one.id).map(|other| other.image.len()).sum();
         spot.extend(laid.image.iter().enumerate().map(|(index, rect)| Spot { rect: *rect, act: Act::Shot(before + index), word: word("stream.see", &one.by) }));
-        spot.extend(laid.mark.iter().zip(&marks).map(|(rect, (mark, ..))| Spot { rect: *rect, act: Act::Mark(one.id.clone(), mark.clone()), word: String::new() }));
+        spot.extend(laid.mark.iter().zip(&marks).filter(|_| self.desk.talks()).map(|(rect, (mark, ..))| Spot { rect: *rect, act: Act::Mark(one.id.clone(), mark.clone()), word: String::new() }));
         // Its controls at the end of its foot, as the web has them.
         self.control(paint, PPoint::new(laid.foot.origin.x + laid.foot.size.width, laid.foot.origin.y), list, spot);
         laid.end

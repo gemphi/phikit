@@ -1,0 +1,81 @@
+# The Lizzy Chiz collection's earrings (read by script/character/chiz_items.py through
+# lobe.py, exactly as data/character/lobe.tsv is read). Same columns and grammar as lobe.tsv:
+# `look` rows name the materials, `lobe` rows name the earrings as a run of parts from the
+# lobe down, and `side`/`sample`/`lens`/`ear` rows say how each is pictured and worn. This
+# table adds nothing to lobe.py: every part kind below (hoop, halo, tear, ball, round, tassel,
+# square) is one lobe.py already builds.
+#
+# The collection's own looks are the five colours of the catalogue - neon-magenta, hot-pink,
+# icy-teal, coral and amber-resin - set round the scalloped hoops and hung in the drops. The
+# earrings are the catalogue's six forms: the scalloped hoop in several sizes (a `hoop` set
+# round with beads), the double-ring scalloped hoop (two `hoop`s), the crystal cluster drop (a
+# `halo` over a `tear`), the glass teardrop drop (a `ball` over a `tear`), the waterfall
+# rhinestone fringe (a `tassel`) and the square-crystal drop (a `square` over a `tear`).
+#
+# look: name; red green blue (linear); how metal; how rough; glass (1: light passes through);
+# how much of it shows in a character's picture, which has no glass (1: all)
+# - the house looks lobe.tsv uses, carried here so the table reads on its own:
+look	silver	0.80	0.80	0.82	1	0.22	0	1
+look	black	0.012	0.012	0.014	0	0.55	0	1
+look	pearl	0.86	0.82	0.74	0	0.20	0	1
+look	mist	0.42	0.52	0.68	0	0.20	0	1
+look	crystal	1.00	1.00	1.00	0	0.02	1	0.35
+look	sapphire	0.04	0.13	0.72	0	0.03	1	0.80
+look	pave	0.90	0.91	0.94	1	0.10	0	1
+look	gold	0.78	0.44	0.07	1	0.24	0	1
+look	champagne	0.86	0.64	0.34	1	0.30	0	1
+look	amber	0.45	0.05	0.001	0	0.22	0	1
+look	red	0.28	0.002	0.006	0	0.18	0	1
+look	ruby	0.62	0.02	0.05	0	0.03	1	0.80
+look	teal	0.03	0.48	0.50	0	0.03	1	0.75
+look	rose	0.78	0.16	0.36	0	0.35	0	1
+look	orchid	0.60	0.02	0.35	0	0.03	1	0.85
+look	berry	0.50	0.03	0.30	1	0.12	0	1
+look	lagoon	0.02	0.33	0.36	0	0.20	0	1
+look	steel	0.30	0.31	0.34	1	0.30	0	1
+# - the Lizzy Chiz collection's own five colours:
+look	neon-magenta	0.85	0.02	0.42	0	0.16	0	1
+look	hot-pink	0.90	0.10	0.40	0	0.20	0	1
+look	icy-teal	0.40	0.78	0.74	0	0.08	0	1
+look	coral	0.90	0.22	0.07	0	0.22	0	1
+look	amber-resin	0.55	0.13	0.01	0	0.15	1	0.85
+#
+# lobe: name; family; its parts from the lobe down, each `kind:look:measures` (metres), hung
+# one from the next by a small silver link - every kind one of lobe.tsv's own:
+#   hoop:look:radius:wire:count:small:look   a hoop, face on, set round with `count` beads (a scalloped hoop)
+#   halo:look:radius:count:small:look        a pearl (or a cut stone) ringed with small stones (a cluster)
+#   tear:look:length:width                   a smooth drop, its point up
+#   ball:look:radius                         a pearl or bead
+#   round:look:radius                        a cut round stone in a rim
+#   tassel:look:count:length:radius          strands of small beads under a bar, the middle longest (a fringe)
+#   square:look:side                         a cut square stone in a frame
+# scalloped hoops, several sizes (silver hoops set round with beads):
+lobe	lobe-chiz-01	hoop	hoop:silver:0.016:0.0014:12:0.0022:crystal
+lobe	lobe-chiz-02	hoop	hoop:silver:0.022:0.0016:16:0.0024:hot-pink
+lobe	lobe-chiz-03	hoop	hoop:silver:0.030:0.0018:22:0.0026:icy-teal
+# double-ring scalloped hoop (two hoops, the inner magenta, the outer clear):
+lobe	lobe-chiz-04	hoop	hoop:silver:0.016:0.0014:12:0.0022:neon-magenta hoop:silver:0.026:0.0016:18:0.0024:crystal
+# crystal cluster drops (a stone ringed with small stones, a smooth drop under it):
+lobe	lobe-chiz-05	cluster	halo:crystal:0.0060:10:0.0028:crystal tear:crystal:0.044:0.022
+lobe	lobe-chiz-06	cluster	halo:coral:0.0055:10:0.0026:coral tear:crystal:0.040:0.020
+# glass teardrop drops (a pearl on the lobe, a large glass drop under it):
+lobe	lobe-chiz-07	drop	ball:pearl:0.0055 tear:crystal:0.050:0.024
+lobe	lobe-chiz-08	drop	ball:pearl:0.0050 tear:amber-resin:0.048:0.022
+# waterfall rhinestone fringe (a round stone over a tassel of beads):
+lobe	lobe-chiz-09	fringe	round:crystal:0.0040 tassel:crystal:7:0.052:0.0014
+lobe	lobe-chiz-10	fringe	round:neon-magenta:0.0040 tassel:neon-magenta:7:0.050:0.0014
+# square-crystal drops (a cut square stone over a smooth drop):
+lobe	lobe-chiz-11	drop	square:crystal:0.012 tear:crystal:0.040:0.020
+lobe	lobe-chiz-12	drop	square:icy-teal:0.012 tear:hot-pink:0.038:0.019
+#
+# The picture of each: pixels a side, rays a pixel, lens (millimetres).
+side	720
+sample	128
+lens	85
+#
+# On a character: the parts of the character file's own earring that say where an ear is
+# pierced (its pin's top) and which way an earring faces there (its ring's flat way), and the
+# skin the ears are of. Who wears which, data/character/match.tsv says.
+ear	pin	earring_pin
+ear	ring	earring_loop
+ear	skin	skin

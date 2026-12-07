@@ -1,0 +1,29 @@
+# The Princess of Naimia's first look, a sketch for approval (7 December 2026: "Princess of
+# Naimia, sketch her out"): a court gown in Naimia's rose - the Queen's colourway is rose, Naim
+# City's season is pink - a strapless fitted bodice, a gold band at the waist, a long skirt
+# sewn to the bodice and falling to her calf, a gold pump (the house's pump for now: the
+# Queen's series-14 heel came out a block on her and is still to fit). Her own gold drop
+# earrings are the file's, kept. The gold ornament at her parting
+# (her portrait's) is still to make. Written as singer.tsv is.
+who	princess-of-naimia
+instead	dress	dress_top	jacket	belt	shoe	necklace
+sheath	bodice	0.005	1.060	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+# The band stands 13 mm off her, 5 clear of the skirt's top under it: at 10 its foot came out ragged.
+layer	band	bodice	0.008	under	1.125
+sheath	brief	0.004	0.880	1.062	any
+wrap	skirt	0.010	0.330	1.090	0.980	0.14
+hang	skirt
+sewn	skirt	bodice	0.070
+look	bodice	bodice
+look	band	band
+look	brief	brief
+look	skirt	skirt
+shine	bodice	0.3	0.3
+shine	skirt	0.3	0.35
+shine	band	0.9	0.2
+shine	heel	0.9	0.2
+colour	rose	bodice	#c2346e
+colour	rose	skirt	#b52c64
+colour	rose	band	#d9a93c
+colour	rose	brief	#b52c64
+colour	rose	heel	#d9a93c

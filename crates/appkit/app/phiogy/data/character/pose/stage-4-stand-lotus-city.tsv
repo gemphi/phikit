@@ -1,0 +1,68 @@
+# A pose set by hand over its picture in Phiogy (the viewer's Pose pen), written as
+# data/character/mark.tsv writes one: the picture, what the pose is of, where the picture
+# was taken from (as chosen in the window, a first reading: mark.py turns it about her to
+# where the marks fit best), and a mark a joint, in hundredths of the picture across and
+# down. deep: a joint set nearer the eye (near) or farther from it (far) than the joint it
+# hangs from; pose.py points the limb that way before the move is mended. Under them its
+# move, written as data/character/act.tsv writes one: at rest until
+# `python -I script/character/pose.py stage-4-stand-lotus-city --mend 6` brings it to the marks.
+# Kept again in Phiogy, the picture, the view, the marks and the depths are written anew;
+# the rest stays.
+folder	.
+picture	stage-4-stand-lotus-city	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/stage-4-stand-lotus-city.jpg	0	0	1	1
+of	stage-4-stand-lotus-city	pose/stage-4-stand-lotus-city	stage-4-stand-lotus-city	shod	pink	ground
+view	stage-4-stand-lotus-city	0	-1	0.05
+mark	stage-4-stand-lotus-city	head	52.84	26.02
+mark	stage-4-stand-lotus-city	neck	52.00	31.76
+mark	stage-4-stand-lotus-city	shoulder.R	48.64	32.58
+mark	stage-4-stand-lotus-city	elbow.R	45.56	43.24
+mark	stage-4-stand-lotus-city	wrist.R	43.32	52.26
+mark	stage-4-stand-lotus-city	shoulder.L	55.92	33.40
+mark	stage-4-stand-lotus-city	elbow.L	58.72	42.42
+mark	stage-4-stand-lotus-city	wrist.L	57.60	31.76
+mark	stage-4-stand-lotus-city	hip.R	48.36	54.72
+mark	stage-4-stand-lotus-city	hip.L	52.84	54.72
+mark	stage-4-stand-lotus-city	knee.R	48.64	68.66
+mark	stage-4-stand-lotus-city	ankle.R	45.56	83.42
+mark	stage-4-stand-lotus-city	knee.L	58.16	67.84
+mark	stage-4-stand-lotus-city	ankle.L	55.64	81.78
+mark	stage-4-stand-lotus-city	nose	54.80	27.33
+mark	stage-4-stand-lotus-city	knuckle.R	42.34	54.39
+mark	stage-4-stand-lotus-city	knuckle.L	58.02	29.55
+deep	stage-4-stand-lotus-city	wrist.R	near
+deep	stage-4-stand-lotus-city	elbow.L	near
+deep	stage-4-stand-lotus-city	wrist.L	near
+smile	stage-4-stand-lotus-city	lip_end.L.001	0.0065	-0.002	0.010
+smile	stage-4-stand-lotus-city	lip_end.R.001	-0.0065	-0.002	0.010
+smile	stage-4-stand-lotus-city	cheek.B.L.001	0.002	-0.001	0.005
+smile	stage-4-stand-lotus-city	cheek.B.R.001	-0.002	-0.001	0.005
+smile	stage-4-stand-lotus-city	jaw_master	0	0	0	12	0	0
+smile	stage-4-stand-lotus-city	lip.T	0	-0.001	0.007
+smile	stage-4-stand-lotus-city	teeth.B	0	0.002	-0.009
+smile	stage-4-stand-lotus-city	brow.T.L	0	0	0.0025
+smile	stage-4-stand-lotus-city	brow.T.L.001	0	0	0.0025
+smile	stage-4-stand-lotus-city	brow.T.L.002	0	0	0.003
+smile	stage-4-stand-lotus-city	brow.T.L.003	0	0	0.002
+smile	stage-4-stand-lotus-city	brow.T.R	0	0	0.0025
+smile	stage-4-stand-lotus-city	brow.T.R.001	0	0	0.0025
+smile	stage-4-stand-lotus-city	brow.T.R.002	0	0	0.003
+smile	stage-4-stand-lotus-city	brow.T.R.003	0	0	0.002
+smile	stage-4-stand-lotus-city	lid.B.L.002	0	-0.0005	0.0015
+smile	stage-4-stand-lotus-city	lid.B.R.002	0	-0.0005	0.0015
+spot	stage-4-stand-lotus-city	mouth	53.96	28.40
+spot	stage-4-stand-lotus-city	grille	55.80	29.10
+spot	stage-4-stand-lotus-city	fist	57.20	31.50
+lean	stage-4-stand-lotus-city	-0.009	-0.016	-0.359	1.4	5.6	-0.2
+turn	stage-4-stand-lotus-city	hand_fk.L	0	32	0
+turn	stage-4-stand-lotus-city	hand_fk.R	0	27	0
+turn	stage-4-stand-lotus-city	neck	25	0	0
+turn	stage-4-stand-lotus-city	head	25	0	25
+aim	stage-4-stand-lotus-city	forearm_fk.R	-0.36	-0.73	-0.59
+aim	stage-4-stand-lotus-city	upper_arm_fk.L	0.30	-0.73	-0.62
+aim	stage-4-stand-lotus-city	forearm_fk.L	-0.20	-0.66	0.72
+aim	stage-4-stand-lotus-city	upper_arm_fk.R	-0.46	0.04	-0.89
+step	stage-4-stand-lotus-city	L	0.080	-0.021	0.000	0	0	0
+step	stage-4-stand-lotus-city	R	-0.080	0.021	0.000	0	0	0
+knee	stage-4-stand-lotus-city	L	0.403	-0.121	-0.210
+knee	stage-4-stand-lotus-city	R	0.060	-0.025	-0.229
+grip	stage-4-stand-lotus-city	L	0.85

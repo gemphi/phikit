@@ -233,3 +233,4 @@ fn an_app_with_several_spaces_has_tabs_over_its_body_unless_it_says_no() {
 
 mod bar;
 mod float;
+mod page;

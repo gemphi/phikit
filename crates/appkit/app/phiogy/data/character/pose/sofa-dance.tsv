@@ -1,0 +1,117 @@
+# The Lizzy Show opening: the dance on the round white banquette (the client, 5 December 2026:
+# "start of with this couch as the beginning ... and bring the dances we sent"; then "perfect
+# it with all the dances"). The film's two dances are read off its stills and mended to them
+# (pose/sofa-sit, pose/sofa-kneel); the routine round them is our own, written here as act.tsv
+# writes a move. Her space: her front toward -y, her left +x; heights in metres from the floor.
+#
+# order: the routine, in turn - the table a move is in, the move.
+order	0	pose/sofa-dance	sofa-greet
+order	1	pose/wand	wand-8
+order	2	pose/sofa-sit	sofa-sit
+order	3	pose/sofa-dance	sofa-lift
+order	4	pose/sofa-dance	sofa-recline
+order	5	pose/sofa-kneel	sofa-kneel
+order	6	pose/sofa-dance	sofa-reach
+order	7	pose/sofa-dance	sofa-finale
+# rest: where a move meets the banquette - the move; the joint of hers that rests on it (or
+# stands nearest it); how far from the banquette's middle that joint is (its seat runs from
+# the drum, 1.23, to its front edge, 1.75; the floor before it beyond); how high over the
+# seat's top (0.45) it should be (- on the floor); which way round the banquette she is
+# (degrees, 0 its front, + toward her left as she faces out).
+rest	sofa-greet	DEF-spine	2.69	-	0
+rest	wand-8	DEF-spine	2.49	-	-25
+rest	sofa-sit	DEF-thigh	1.55	0.10	-20
+rest	sofa-lift	DEF-thigh	1.39	0.10	-10
+rest	sofa-recline	DEF-thigh	1.35	0.12	0
+rest	sofa-kneel	DEF-shin.L	1.67	0.06	10
+rest	sofa-reach	DEF-shin	1.72	0.06	15
+rest	sofa-finale	DEF-foot.L	1.57	0.08	25
+#
+# sofa-lift: sat on the edge against the drum, leant back, both legs swung up together straight
+# before her, her hands down on the seat by her hips, her chin up to us.
+hold	sofa-lift	none
+lean	sofa-lift	0.000	0.080	-0.540	-20.0	0.0	0.0
+turn	sofa-lift	head	-10.0	0.0	0.0
+aim	sofa-lift	upper_arm_fk.L	0.25	0.15	-0.95
+aim	sofa-lift	forearm_fk.L	0.10	0.00	-1.00
+aim	sofa-lift	upper_arm_fk.R	-0.25	0.15	-0.95
+aim	sofa-lift	forearm_fk.R	-0.10	0.00	-1.00
+step	sofa-lift	L	-0.020	-0.570	0.970	0	0	0
+step	sofa-lift	R	0.020	-0.570	0.970	0	0	0
+knee	sofa-lift	L	0.050	-0.400	0.500
+knee	sofa-lift	R	-0.050	-0.400	0.500
+grip	sofa-lift	L	0.1
+grip	sofa-lift	R	0.1
+# palm: a hand laid on the seat (lizzy_seat.py) - the move; the side; how far from the couch's
+# middle; how far along the seat from where she is (degrees, toward her left); how high over
+# the cushion; which way the elbow bends (x y z, her space). Sat back with her legs up, her
+# hands are down on the seat behind her, either side, her elbows bent up and back.
+palm	sofa-lift	L	1.45	30	0.02	0.3	0.8	0.5
+palm	sofa-lift	R	1.45	-30	0.02	-0.3	0.8	0.5
+#
+# sofa-recline: lying along the seat on her right side, propped on her right elbow with her head
+# on its hand, her left arm along her body, her legs out along the seat, the upper one a little
+# forward; her face to us.
+hold	sofa-recline	none
+lean	sofa-recline	0.000	0.000	-0.330	0.0	-80.0	0.0
+turn	sofa-recline	head	0.0	60.0	0.0
+aim	sofa-recline	upper_arm_fk.R	0.10	-0.10	-0.99
+aim	sofa-recline	forearm_fk.R	-0.30	0.00	0.95
+aim	sofa-recline	upper_arm_fk.L	0.85	-0.45	0.25
+aim	sofa-recline	forearm_fk.L	0.90	-0.30	0.30
+step	sofa-recline	L	0.750	0.000	0.520	0	0	90
+step	sofa-recline	R	0.700	-0.150	0.445	0	0	90
+knee	sofa-recline	L	0.400	-0.300	0.400
+knee	sofa-recline	R	0.400	-0.500	0.400
+grip	sofa-recline	L	0.2
+grip	sofa-recline	R	0.4
+#
+# sofa-reach: kneeling up on the seat on both knees, her shins back along it, arched a little
+# back, both arms up over her head, wrists crossed.
+hold	sofa-reach	none
+lean	sofa-reach	0.000	0.000	-0.130	-5.0	0.0	0.0
+turn	sofa-reach	head	-5.0	0.0	0.0
+aim	sofa-reach	upper_arm_fk.L	0.30	0.00	0.95
+aim	sofa-reach	forearm_fk.L	-0.40	0.00	0.92
+aim	sofa-reach	upper_arm_fk.R	-0.30	0.00	0.95
+aim	sofa-reach	forearm_fk.R	0.40	0.00	0.92
+step	sofa-reach	L	0.100	0.300	0.450	0	0	0
+step	sofa-reach	R	-0.100	0.300	0.450	0	0	0
+knee	sofa-reach	L	0.000	-0.300	-0.200
+knee	sofa-reach	R	0.000	-0.300	-0.200
+grip	sofa-reach	L	0.2
+grip	sofa-reach	R	0.2
+#
+# sofa-finale: standing before the seat, her left foot back up on its edge, its knee bent, her
+# arms open wide, her head up.
+hold	sofa-finale	none
+lean	sofa-finale	0.000	0.000	0.000	-4.0	0.0	0.0
+turn	sofa-finale	head	-8.0	0.0	0.0
+aim	sofa-finale	upper_arm_fk.L	0.85	-0.20	0.45
+aim	sofa-finale	forearm_fk.L	0.90	-0.10	0.40
+aim	sofa-finale	upper_arm_fk.R	-0.85	-0.20	0.45
+aim	sofa-finale	forearm_fk.R	-0.90	-0.10	0.40
+step	sofa-finale	L	0.050	0.450	0.460	0	0	0
+step	sofa-finale	R	0.000	0.000	0.000	0	0	0
+knee	sofa-finale	L	0.000	-0.300	-0.100
+knee	sofa-finale	R	0.000	0.000	0.000
+grip	sofa-finale	L	0.0
+grip	sofa-finale	R	0.0
+#
+# sofa-greet: before it all, the shop's lady welcomes the audience in (the client, 6 December
+# 2026: "this lady owns this corner shop and she greets the audience"): standing before her
+# couch, facing them, her right hand raised high and open, her left swept low and out to them,
+# her weight on her right foot, a step toward them, her head a little on one side.
+hold	sofa-greet	none
+lean	sofa-greet	0.000	0.000	-0.010	0.0	0.0	4.0
+turn	sofa-greet	head	5.0	0.0	-8.0
+aim	sofa-greet	upper_arm_fk.R	-0.55	-0.35	0.76
+aim	sofa-greet	forearm_fk.R	-0.35	-0.45	0.82
+aim	sofa-greet	upper_arm_fk.L	0.55	-0.35	-0.76
+aim	sofa-greet	forearm_fk.L	0.60	-0.50	-0.62
+step	sofa-greet	L	-0.030	0.040	0.000	0	0	0
+step	sofa-greet	R	0.030	-0.120	0.000	0	0	0
+knee	sofa-greet	L	0.000	-0.080	0.000
+knee	sofa-greet	R	0.000	-0.020	0.000
+grip	sofa-greet	L	0.0
+grip	sofa-greet	R	0.0

@@ -1,0 +1,116 @@
+# The client's collections (4 December 2026: "we've got 4 different collections: one for the
+# Princess, one for Wand City, another for those beaded [and] corset dress, and these ones, and
+# those rounded hats"). Each made with the formula: a face as rows (princess.tsv, phigal.tsv), a
+# look as a table of shells cut to shape and props turned on the lathe (beads.tsv, wand.tsv:
+# sheath.py, fringe.py, prop.py, stud.py), a pose measured over its pictures (pose/*.tsv:
+# pose.py, agree.py), worn by wear.py.
+#
+# collection: its key; its name.
+# face: a collection; a character worn in it (a key of phigal.tsv or princess.tsv).
+# look: a collection; a look table; the colourway it is worn in.
+# pose: a collection; a pose table; a move of it.
+# picture: a collection; a picture of the client's it is made after (where it is), or `wanted`
+#   for one sent in the conversation but not yet on this machine.
+collection	princess	The Princess of Naimia
+collection	wand	Wand City
+collection	beads	Beads and corset
+collection	drape	Drape and the rounded hats
+#
+face	princess	princess-of-naimia
+picture	princess	singer/reference/princess-of-naimia.png
+#
+face	wand	phigal-21
+look	wand	wand	wand
+pose	wand	pose/wand	wand-1
+pose	wand	pose/wand	wand-2
+pose	wand	pose/wand	wand-3
+pose	wand	pose/wand	wand-4
+pose	wand	pose/wand	wand-5
+pose	wand	pose/wand	wand-6
+pose	wand	pose/wand	wand-7
+pose	wand	pose/wand	wand-8
+# The 8 poses of the drawings (the three on stage, the one singing, Miss Phiegg, the sketch's
+# front and back, the gold dress walking), read by eye from the chat (pose/wand-N.tsv); marked
+# again over the drawings themselves once they are on this machine.
+picture	wand	wanted
+#
+face	beads	phigal-21
+look	beads	beads	silver
+pose	beads	pose/showgirl	showgirl
+pose	beads	pose/cover	cover
+look	beads	corset	red
+picture	beads	singer/reference/showgirl-hands.webp
+picture	beads	singer/reference/showgirl-hip-close.png
+picture	beads	singer/reference/showgirl-torso.webp
+picture	beads	singer/reference/showgirl-head.webp
+picture	beads	singer/reference/cover-folded.webp
+# The blonde over her sunglasses: her look still to make.
+picture	beads	wanted
+#
+# The gold draped wrap dress and its rounded hat (drape.tsv); the red sheer dress over the
+# scalloped bikini and its rounded hat (sheer.tsv). The pearls, the teardrop drops and the
+# square-toe boots still to make.
+face	drape	phigal-21
+look	drape	drape	gold
+pose	drape	pose/wand	wand-8
+pose	drape	pose/wand	wand-5
+pose	drape	pose/wand	wand-6
+pose	drape	pose/wand	wand-7
+look	drape	sheer	scarlet
+picture	drape	wanted
+#
+# The Lizzy Show (the client, 5 December 2026: "create the lizzy show based on the supplied
+# video and replicate these styles and jewels and hats and all"): a runway show of the client's
+# runway recording and pictures - their clothes, jewels and hats only, worn by our own
+# character; no one's likeness, no house's marks. Walked (wand-8) and stood (wand-5). It opens
+# on the round white banquette (prop banquette, banquette.py) with the dance dress and its two
+# dances, perched on the seat's edge (sofa-sit) and climbing onto it (sofa-kneel).
+collection	lizzy	The Lizzy Show
+face	lizzy	phigal-21
+look	lizzy	lizzy-dance	noir
+look	lizzy	lizzy-rainbow	rainbow
+look	lizzy	lizzy-column	black
+look	lizzy	lizzy-red	red
+look	lizzy	lizzy-polka	dots
+look	lizzy	lizzy-studded	night
+look	lizzy	lizzy-fur	mink
+look	lizzy	lizzy-military	tobacco
+look	lizzy	lizzy-slip	sky
+look	lizzy	lizzy-sequin	ruby
+look	lizzy	lizzy-swim	gold
+look	lizzy	lizzy-gala	night
+look	lizzy	court	ivory
+look	lizzy	lizzy-coat	cocoa
+look	lizzy	lizzy-geo	chevron
+look	lizzy	lizzy-leopard	leopard
+look	lizzy	lizzy-legs	camel
+pose	lizzy	pose/sofa-sit	sofa-sit
+pose	lizzy	pose/sofa-kneel	sofa-kneel
+pose	lizzy	pose/wand	wand-8
+pose	lizzy	pose/wand	wand-5
+picture	lizzy	singer/reference/sofa-pose-sit.jpg
+picture	lizzy	singer/reference/sofa-pose-kneel.jpg
+picture	lizzy	singer/reference/runway-rainbow-halter-black-column.webp
+picture	lizzy	singer/reference/runway-red-leather-pearls-bow.webp
+picture	lizzy	singer/reference/runway-polka-peplum-suit.webp
+picture	lizzy	singer/reference/runway-embellished-leather-jacket.webp
+picture	lizzy	singer/reference/runway-leather-boots-hat.webp
+picture	lizzy	singer/reference/fur-coat-bodysuit-knee-boots.jpg
+picture	lizzy	singer/reference/slip-dress-blue-snow.jpg
+picture	lizzy	singer/reference/red-sequin-plunge-diamond-collar.jpg
+picture	lizzy	singer/reference/gold-swimsuit-lounger.jpg
+picture	lizzy	singer/reference/lattice-choker-drops-tiara.jpg
+picture	lizzy	singer/reference/court-tiara-sash-gown.jpg
+picture	lizzy	singer/reference/court-festoon-pearls.jpg
+picture	lizzy	singer/reference/runway-coat-sunglasses.webp
+picture	lizzy	singer/reference/runway-geometric-jacket.webp
+picture	lizzy	singer/reference/runway-sunglasses-leopard-scarf.webp
+picture	lizzy	singer/reference/runway-dark-legs.webp
+#
+# filled: a gap of this collection filled after its table was written - the date; the
+# collection; what was made; where the pictures are. `wanted` pictures are still wanted.
+filled	2026-12-06	wand	All eight drawings rendered in the wand look, three views each	_temp/kiro-assets/scenes/wand
+filled	2026-12-06	beads	The showgirl and cover poses in silver	_temp/kiro-assets/scenes/beads
+filled	2026-12-06	beads	The missing blonde-over-sunglasses look (phigal-v2.tsv, beads-v2.tsv, blonde_look.py), in the square-toe boots	_temp/kiro-assets/fashion/blonde-sunglasses
+filled	2026-12-06	drape	The four walks of the gold drape, and the red sheer dress in its three walks	_temp/kiro-assets/scenes/drape and _temp/kiro-assets/scenes/sheer
+filled	2026-12-06	drape	The square-toe generation of the boots (square-toe.tsv), and the drape and wrap set worn in them	_temp/kiro-assets/fashion/square-toe

@@ -1,0 +1,48 @@
+# The Lizzy Show: the gala mini (the client's pictures of 5 December 2026: a strapless mini in a
+# dark brocade worked with small flowers, a deep collar of stones in rows hung with drops, a
+# small tiara of stones, drop earrings). The clothes and jewels only - Lizzy is our own
+# character.
+# Made with the formula: the dress a shell of her skin to her hips (sheath.py) cut level at its
+# top, over a tube wrapped round her thighs (wrap.py); the brocade's flowers small studs set
+# round it (stud.py); the collar three strands of stones laid close one under another, the
+# lowest hung with drops (pearl_strand.py); the tiara laid on her hair (tiara.py); the earrings
+# turned on the lathe (prop.py).
+#
+sheath	dress	0.003	1.000	1.300	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	dress	1.295
+look	dress	brocade
+stud	dress	0.022	0.0045	dome	round
+wrap	skirt	0.004	0.780	1.010
+look	skirt	brocade
+stud	skirt	0.022	0.0045	dome	round
+# The collar: three rows of stones, the lowest hung with eleven drops.
+pearl_strand	row1	1.437	0.012	0.0032	0.0004
+look	row1	stone
+pearl_strand	row2	1.428	0.016	0.0032	0.0004
+look	row2	stone
+pearl_strand	row3	1.419	0.020	0.0032	0.0004
+pearl_swag	row3	11	0.002	70	0.0045
+look	row3	stone
+# The tiara: low, small, nine little arches.
+tiara	tiara	0.040	45	9	0.012	0.0022	0.0028
+look	tiara	stone
+look	tiara-drop	stone
+turn	earring	stud	1.0	0:-0.0105	0.0035:-0.0095	0.0040:-0.0060	0.0035:-0.0025	0:-0.0010
+turn	earring	drop	1.0	0:-0.0300	0.0045:-0.0285	0.0062:-0.0250	0.0065:-0.0215	0.0055:-0.0180	0.0035:-0.0150	0.0015:-0.0125	0:-0.0110
+set	earring	DEF-spine.006	lobe	90
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+#
+# night: a black brocade worked in rose-gold flowers, bright stones, rose shoes.
+colour	night	brocade	#16141a
+colour	night	stud	#c88a7a
+colour	night	stone	#eef2f6
+colour	night	drop	#eef2f6
+colour	night	heel	#9a5a6a
+shine	brocade	0.3	0.35
+shine	stud	0.7	0.25
+shine	stone	1.0	0.05
+shine	drop	1.0	0.05
+shine	heel	0.6	0.25

@@ -1,0 +1,24 @@
+# The Lizzy Show: the gold swimsuit (the client's pictures of 5 December 2026: a one-piece in
+# gold, scooped at the neck on wide straps, cut high at the leg, gold sandals). The swimsuit
+# only - Lizzy is our own character.
+# Made with the formula: the suit a shell of her skin (sheath.py) cut level at its top, its
+# straps a shell over her shoulders cut to two bands (fringe.py `band`), her skin kept drawn
+# under them.
+#
+sheath	suit	0.003	0.880	1.320	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+trim	suit	1.315
+look	suit	gold
+sheath	strap	0.003	1.290	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.080	0.014
+keep	strap
+look	strap	gold
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+#
+# gold: a metallic gold suit and sandals.
+colour	gold	gold	#c8a24e
+colour	gold	heel	#b8913c
+shine	gold	0.8	0.25
+shine	heel	0.8	0.25

@@ -1,0 +1,22 @@
+# A pose set by hand over its picture (as Phiogy's Pose pen writes one), from the client's
+# Its shoulders and neck are the torso crop's, carried into this crop's frame by the bead fringe both show
+# (28 units across at y 85 there, 30 at y 20 here), so every joint of her arms is marked in one frame.
+# pictures of 4 December 2026: the picture, what the pose is of (the move and its table),
+# where the picture was taken from, and a mark a joint it shows, in hundredths of the whole
+# picture across and down (read off a grid of hundredths). A picture that shows only part of
+# her marks only that part; the mending leaves the rest as it is (pose.py, partial).
+folder	.
+picture	showgirl-hands	C:/Users/phiac/Downloads/phiber/LS-CHARACTER/singer/reference/showgirl-hands.webp	0	0	1	1
+of	showgirl-hands	pose/showgirl	showgirl	shod	silver	ground
+view	showgirl-hands	0	-1	0.05
+mark	showgirl-hands	elbow.R	12.00	33.00
+mark	showgirl-hands	wrist.R	31.00	58.00
+mark	showgirl-hands	knuckle.R	29.50	76.00
+mark	showgirl-hands	elbow.L	70.00	32.00
+mark	showgirl-hands	wrist.L	79.50	68.00
+mark	showgirl-hands	knuckle.L	79.00	84.00
+mark	showgirl-hands	hip.R	37.00	76.00
+mark	showgirl-hands	hip.L	55.00	76.00
+mark	showgirl-hands	neck	44.14	-42.14
+mark	showgirl-hands	shoulder.R	25.93	-26.07
+mark	showgirl-hands	shoulder.L	62.36	-27.14

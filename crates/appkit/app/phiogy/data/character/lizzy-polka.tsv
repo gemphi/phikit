@@ -1,0 +1,39 @@
+# The Lizzy Show: the polka-dot suit (the client's runway pictures of 5 December 2026: a black
+# suit dotted white, strong shoulders, a jacket flaring to a peplum below her waist, a straight
+# skirt to her knee, short white gloves). The clothes only - Lizzy is our own character.
+# Made with the formula: the jacket a shell of her skin with its sleeves (sheath.py), padded at
+# the shoulders; the peplum and the skirt wrapped round her (wrap.py); the dots domed studs
+# laid all round them (stud.py); the gloves shells of her hands.
+#
+sheath	jacket	0.008	1.020	-	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+pad	jacket	0.016	0.165	1.415	0.085
+look	jacket	suit
+stud	jacket	0.036	0.0085	dome	round
+# The peplum: a short skirt of the jacket flaring from her waist over her hips.
+# Looser and set a little lower than first (the jacket's hem came through it standing).
+# Its top 3 cm higher, over the jacket's hem (clip.py, 6 December 2026: the jacket came
+# through it at her waist).
+wrap	peplum	0.020	0.925	1.060	1.030	0.650
+look	peplum	suit
+stud	peplum	0.036	0.0085	dome	round
+wrap	skirt	0.006	0.520	0.990
+hang	skirt
+look	skirt	suit
+stud	skirt	0.036	0.0085	dome	round
+# Short gloves: her hands only.
+sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+look	glove	glove
+#
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+shoe	heel-13	heel
+#
+# dots: black crepe, white dots, white gloves, black shoes.
+colour	dots	suit	#141417
+colour	dots	stud	#f4f4f2
+colour	dots	glove	#f6f6f4
+colour	dots	heel	#141417
+shine	suit	0.0	0.5
+shine	stud	0.0	0.4
+shine	glove	0.1	0.35
+shine	heel	0.5	0.3

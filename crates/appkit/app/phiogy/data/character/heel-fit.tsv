@@ -1,0 +1,79 @@
+# Written by script/character heel_measure: do not edit.
+#
+# fit: name; the foot it is modelled for (L or R); the turn of the reference foot in it
+# (degrees); and that foot's marks as posed, in the shoe's own file (metres): its toe (y), the
+# break of its ball (y), its back (y), its lowest point (z), its heel's underside (z), its
+# width, its ankle's height (z).
+# shaft: a shoe that rises past the ankle; the share of the way from the ankle to its edge;
+# there, its width over the leg's, its depth over the leg's, its middle past the leg's (y).
+# Where the reference leg ends below a height, the highest height it reaches stands in.
+fit	heel-09	L	47.14	-0.0966	-0.0229	0.0740	0.0060	0.0714	0.0864	0.1445
+fit	ankle-09	L	40.47	-0.1030	-0.0270	0.0807	0.0059	0.0681	0.0863	0.1402
+shaft	ankle-09	0.25	1.230	1.351	-0.0041
+shaft	ankle-09	0.50	1.263	1.312	-0.0070
+shaft	ankle-09	0.75	1.267	1.367	-0.0081
+shaft	ankle-09	1.00	1.182	1.327	-0.0083
+fit	high-09	L	46.45	-0.1080	-0.0342	0.0640	0.0060	0.0711	0.0864	0.1441
+shaft	high-09	0.25	1.252	1.399	0.0104
+shaft	high-09	0.50	1.328	1.497	0.0127
+shaft	high-09	0.75	1.328	1.497	0.0127
+shaft	high-09	1.00	1.328	1.497	0.0127
+fit	heel-10	L	36.52	-0.1157	-0.0376	0.0751	0.0101	0.0682	0.0863	0.1412
+fit	ankle-10	L	36.52	-0.1055	-0.0274	0.0852	0.0169	0.0749	0.0863	0.1479
+shaft	ankle-10	0.25	1.108	1.136	0.0118
+shaft	ankle-10	0.50	1.124	1.106	0.0150
+shaft	ankle-10	0.75	1.158	1.075	0.0162
+shaft	ankle-10	1.00	1.189	1.063	0.0158
+fit	high-10	L	36.52	-0.1148	-0.0367	0.0759	0.0122	0.0703	0.0863	0.1433
+shaft	high-10	0.25	1.295	1.465	0.0064
+shaft	high-10	0.50	1.338	1.435	0.0065
+shaft	high-10	0.75	1.338	1.435	0.0065
+shaft	high-10	1.00	1.338	1.435	0.0065
+fit	heel-11	L	36.52	-0.1051	-0.0270	0.0856	0.0034	0.0614	0.0863	0.1344
+fit	ankle-11	L	36.52	-0.1030	-0.0249	0.0878	0.0051	0.0631	0.0863	0.1361
+shaft	ankle-11	0.25	1.272	1.650	0.0091
+shaft	ankle-11	0.50	1.285	1.605	0.0043
+shaft	ankle-11	0.75	1.353	1.495	-0.0012
+shaft	ankle-11	1.00	1.368	1.417	-0.0052
+fit	high-11	L	36.52	-0.1030	-0.0249	0.0878	0.0101	0.0682	0.0863	0.1412
+shaft	high-11	0.25	1.367	1.380	-0.0075
+shaft	high-11	0.50	1.399	1.327	-0.0083
+shaft	high-11	0.75	1.399	1.327	-0.0083
+shaft	high-11	1.00	1.399	1.327	-0.0083
+fit	heel-12	L	36.52	-0.1330	-0.0549	0.0578	0.0080	0.0661	0.0863	0.1391
+fit	ankle-12	L	36.52	-0.0996	-0.0215	0.0911	0.0093	0.0674	0.0863	0.1403
+shaft	ankle-12	0.25	1.095	1.813	0.0170
+shaft	ankle-12	0.50	1.103	1.875	0.0185
+shaft	ankle-12	0.75	1.124	1.894	0.0177
+shaft	ankle-12	1.00	1.145	1.827	0.0154
+fit	high-12	L	36.52	-0.1186	-0.0405	0.0721	0.0131	0.0712	0.0863	0.1441
+shaft	high-12	0.25	1.169	1.744	0.0134
+shaft	high-12	0.50	1.141	1.639	0.0067
+shaft	high-12	0.75	1.076	1.591	0.0040
+shaft	high-12	1.00	0.927	2.247	0.0138
+fit	heel-13	L	36.52	-0.1093	-0.0312	0.0814	0.0393	0.0973	0.0863	0.1703
+fit	ankle-13	L	36.52	-0.1182	-0.0401	0.0726	0.0426	0.1007	0.0863	0.1737
+shaft	ankle-13	0.25	1.336	1.537	0.0156
+shaft	ankle-13	0.50	1.344	1.576	0.0161
+shaft	ankle-13	0.75	1.357	1.551	0.0148
+shaft	ankle-13	1.00	1.377	1.491	0.0126
+fit	high-13	L	36.52	-0.1326	-0.0545	0.0582	0.0435	0.1015	0.0863	0.1745
+shaft	high-13	0.25	1.440	1.419	0.0029
+shaft	high-13	0.50	1.232	1.528	0.0101
+shaft	high-13	0.75	1.232	1.528	0.0101
+shaft	high-13	1.00	1.232	1.528	0.0101
+fit	heel-14	L	13.45	-0.1601	-0.0684	0.0616	0.0126	0.0397	0.0860	0.1150
+shaft	heel-14	0.25	1.459	1.388	0.0002
+shaft	heel-14	0.50	1.454	1.412	0.0009
+shaft	heel-14	0.75	1.398	1.436	0.0008
+shaft	heel-14	1.00	1.294	1.493	0.0004
+fit	ankle-14	L	13.45	-0.1723	-0.0806	0.0494	0.0105	0.0376	0.0860	0.1129
+shaft	ankle-14	0.25	1.842	1.459	0.0010
+shaft	ankle-14	0.50	1.807	1.551	-0.0018
+shaft	ankle-14	0.75	1.702	1.621	-0.0027
+shaft	ankle-14	1.00	1.566	1.669	-0.0041
+fit	high-14	L	13.45	-0.1740	-0.0823	0.0477	0.0113	0.0385	0.0860	0.1137
+shaft	high-14	0.25	1.733	1.476	-0.0004
+shaft	high-14	0.50	1.457	1.522	-0.0029
+shaft	high-14	0.75	1.457	1.522	-0.0029
+shaft	high-14	1.00	1.457	1.522	-0.0029

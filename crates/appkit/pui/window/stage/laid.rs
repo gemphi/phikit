@@ -63,7 +63,7 @@ impl PStage {
             self.lay(self.size, self.mode);
         }
         // What slides goes as far as the time since its last step allows.
-        let moving = self.slide.out > 0.0 || self.slide.gone.is_some();
+        let moving = self.slide.out > 0.0 || self.slide.gone.is_some() || self.page_tick(0.0);
         let now = web_time::Instant::now();
         let since = self.slide.last.replace(now).map_or(0.0, |at| now.duration_since(at).as_secs_f32() * 1000.0);
         let step = match self.theme.size(TIME) {
@@ -73,7 +73,15 @@ impl PStage {
         self.slide.last = Some(now).filter(|_| moving);
         self.slide.out = (self.slide.out - step).max(0.0);
         self.slide.gone = self.slide.gone.take().map(|(name, panel, out)| (name, panel, out + step)).filter(|(.., out)| *out < 1.0);
-        busy || turned || moving
+        // The pages of the trail slide in the same time (`stage/page.rs`).
+        let paging = self.page_tick(step);
+        busy || turned || moving || paging
+    }
+
+    /// Whether what opens and goes slides: a window on a screen, in a
+    /// theme that says how fast.
+    pub(super) fn moves(&self) -> bool {
+        self.slide.lively && self.theme.size(TIME).is_some()
     }
 
     /// Whether any view watches something outside it (`PView::beat`).
@@ -157,10 +165,12 @@ impl PStage {
     pub(super) fn pressed(&self) -> Vec<PRect> {
         let part = |name: &str| self.content.iter().find(|(known, _)| known == name).map(|(_, view)| view.hand()).unwrap_or_default();
         let page = || self.slot.iter().flat_map(|slot| part(&slot.part)).collect::<Vec<_>>();
-        match (self.window.modal(), self.docked()) {
-            (Some(modal), true) => page().into_iter().chain(part(modal)).collect(),
-            (Some(modal), false) => part(modal),
-            (None, _) => page(),
+        // A page of the trail on top: only what is on it.
+        match (self.window.modal(), self.docked(), self.page_hand()) {
+            (Some(modal), true, _) => page().into_iter().chain(part(modal)).collect(),
+            (Some(modal), false, _) => part(modal),
+            (None, _, Some(paged)) => paged,
+            (None, _, None) => page(),
         }
     }
 

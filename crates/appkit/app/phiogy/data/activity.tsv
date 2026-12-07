@@ -18,8 +18,7 @@
 # Phiogy's bars (script/pin.py, the user, 29 November 2026).
 phiogy	phiogy	phiogy	head	space	room
 draw	phiogy	phiogy-pin	hand
-room	Rooms	chat	top	tell	direct
-venue	Hosts	globe	top	space	venue
-menu	Menu	layout-grid	center
-shop	Shops	bag	top	space	shop
-library	Library	box	top	space	library
+home	Home	home	top	tell	start
+room	Chat	chat	top	tell	direct
+menu	Menu	layout-grid	top
+shop	Shop	bag	top	space	shop

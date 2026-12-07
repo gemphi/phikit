@@ -1,0 +1,85 @@
+# The Lizzy Chiz bags (script/character/bag.py), one row per bag shape the Catalogue names.
+# A bag is a rigid prop made at rest: a body, an optional fold-over flap, a strap or handle, a
+# surface motif and a clasp. This table is the whole contract bag.py's designs() parses and
+# built() realises - geometry only; the look names are tokens the shared palette resolves at
+# render time (bag.py builds no material). Lengths are in metres; the body origin is its
+# centre, top at the clasp seam.
+#
+# Five section keys. A bag is one `bag` row plus any of the optional `flap`, `chain`, `motif`
+# and `clasp` rows that carry its name; rows are tied together by the name in column two.
+#
+# bag	name	shape	look	trim	measures
+#   shape   the body silhouette, and the builder helper built() realises it with:
+#     heart           lobe_shape.cut  (a plate cut to a heart run, given depth)
+#     mini-heart      lobe_shape.cut  (the same, small)
+#     crescent        lobe_shape.crescent  (a horned crescent body)
+#     vanity          prop.turned  (a round pearl case turned on its upright)
+#     scalloped-square pal_tack.box  (a square body, its rim scalloped - see measures scallop)
+#     flap            pal_tack.box  (a flap bag body; the fold is the `flap` row)
+#     tote            pal_tack.box  (a tall open tote; the handles are the `chain` row)
+#     clutch          pal_tack.box  (a flat clutch; the chain is the `chain` row)
+#   look    the body material look (shared palette: coral, teal, pearl, magenta, rose, amber,
+#           blush, mint, cream, crystal ...).
+#   trim    the metal look for links, rims, clasp and chain where a chain/clasp names none
+#           (gold or silver).
+#   measures  key=value, one cell, space-separated: `wide` (half-width), `tall` (half-height),
+#           `deep` (half-depth) of the body; `scallop` (rim scallop count, 0 none); `round`
+#           (corner/edge rounding, 0 square). For `vanity` the turned outline is grown from
+#           wide (radius), tall (height) and deep (its depth-to-width).
+#
+# flap	name	drop	quilt	look
+#   drop    how far the flap folds down the front of the body (0 none).
+#   quilt   the diamond rib count across the flap (0 smooth); built() quilts pal_tack.box's
+#           front face with that many diamonds.
+#   look    the flap material look (defaults to the body look).
+#
+# chain	name	kind	radius	look
+#   kind    woven | plain | ball - the strap/handle:
+#     woven   pal_tack.tube run doubled along a draped handle path (a woven chain)
+#     plain   pal_tack.tube run once along the handle path (a smooth strap or tote handle)
+#     ball    a strand of balls along the path (strand.bead ball chain)
+#   radius  the tube/link/bead radius.
+#   look    the chain metal look (defaults to the bag's trim).
+#
+# motif	name	kind	measures
+#   kind    the surface decoration, and the helper built() realises it with:
+#     floral  pal_tack.flower / pal_tack.star  (a flower or star cluster on the body front)
+#     crescent lobe_shape.crescent  (a crescent charm)
+#     heart   lobe_shape.cut  (a heart charm)
+#     wave    pal_tack.ribbon  (ornate wavy linework laid on the body)
+#   measures  key=value, one cell: `count` (how many), `size` (its reach), `look` (its look).
+#
+# clasp	name	kind	look
+#   kind    twist | kiss | magnet - a small fastening at the top seam:
+#     twist   a turned knob (prop.turned)
+#     kiss    two facing balls (a kiss lock)
+#     magnet  a low disc stud
+#   look    the clasp metal look (defaults to the bag's trim).
+#
+# bag	name	shape	look	trim	measures
+bag	bag-chiz-01	heart	coral	gold	wide=0.060 tall=0.058 deep=0.022 round=0.008
+motif	bag-chiz-01	floral	count=5 size=0.012 look=cream
+chain	bag-chiz-01	woven	0.004	gold
+clasp	bag-chiz-01	kiss	gold
+bag	bag-chiz-02	crescent	teal	silver	wide=0.085 tall=0.055 deep=0.020 round=0.006
+chain	bag-chiz-02	ball	0.0030	silver
+clasp	bag-chiz-02	twist	silver
+bag	bag-chiz-03	vanity	pearl	silver	wide=0.050 tall=0.070 deep=0.90
+chain	bag-chiz-03	plain	0.0035	silver
+clasp	bag-chiz-03	twist	silver
+bag	bag-chiz-04	scalloped-square	magenta	gold	wide=0.065 tall=0.060 deep=0.024 scallop=10 round=0.004
+chain	bag-chiz-04	woven	0.004	gold
+clasp	bag-chiz-04	kiss	gold
+bag	bag-chiz-05	flap	rose	gold	wide=0.085 tall=0.060 deep=0.028 round=0.006
+flap	bag-chiz-05	0.055	7	rose
+chain	bag-chiz-05	woven	0.004	gold
+clasp	bag-chiz-05	twist	gold
+bag	bag-chiz-06	tote	amber	gold	wide=0.120 tall=0.110 deep=0.045 round=0.010
+chain	bag-chiz-06	plain	0.0060	amber
+bag	bag-chiz-07	mini-heart	blush	silver	wide=0.040 tall=0.038 deep=0.016 round=0.005
+chain	bag-chiz-07	ball	0.0028	silver
+motif	bag-chiz-07	heart	count=1 size=0.014 look=crystal
+bag	bag-chiz-08	clutch	mint	silver	wide=0.095 tall=0.055 deep=0.018 round=0.006
+chain	bag-chiz-08	woven	0.0050	silver
+motif	bag-chiz-08	wave	count=3 size=0.010 look=silver
+clasp	bag-chiz-08	magnet	silver

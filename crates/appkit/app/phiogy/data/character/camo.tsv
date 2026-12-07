@@ -1,0 +1,43 @@
+# The pink overlay of the client's sheet vogue-couture-walk.jpg (4 December 2026, model 2): a
+# pink bra top and high shorts under a long sheer pink coat worn open, a red lacquered boater,
+# pink boots to over the knee, red earrings. Written as singer.tsv is, worn by vogue.py: the
+# coat's top is a shell worn as a fine net, its skirts a sheer wrap slit open before her. Not
+# made: the camouflage print (the plain view shows one colour a look), the stars of the
+# earrings, the box bag.
+who	phigal-21
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
+sheath	top	0.004	1.200	1.335	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+open	top	1.262	1.335	0.004	0.060
+trim	top	1.330
+sheath	strap	0.004	1.320	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.085	0.008
+keep	strap
+sheath	short	0.004	0.800	1.150	any
+sheath	jacket	0.012	1.150	1.470	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm
+open	jacket	1.150	1.470	0.070	0.095
+net	jacket	0.0012
+wrap	coat	0.020	0.450	1.150	0.950	0.180
+hang	coat
+sheer	coat	0.0012
+slit	coat	0	1.150	0.130
+# sleeve: her arms hang inside the coat: no reason to swing them clear of it (vogue.py).
+sleeve	coat	jacket
+# The boater: a flat brim, a straight crown with a flat top.
+turn	hat	hat	1.0	0.150:0	0.152:0.004	0.146:0.010	0.094:0.012	0.091:0.018	0.089:0.082	0.082:0.090	0:0.092
+set	hat	DEF-spine.006	crown	0.026	-8
+ring	hoop	hoop	0.016	0.0040
+set	hoop	DEF-spine.006	lobe	30
+shoe	high-11	heel
+look	top	pink
+look	strap	pink
+look	short	pink
+look	jacket	sheer
+look	coat	sheer
+shine	hat	0.4	0.15
+shine	heel	0.3	0.2
+shine	pink	0.2	0.35
+colour	camo	pink	#e06fc0
+colour	camo	sheer	#f3a6d8
+colour	camo	hat	#b3121f
+colour	camo	hoop	#b3121f
+colour	camo	heel	#f08fc8

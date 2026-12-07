@@ -1,0 +1,65 @@
+# The phipals (script/character/phipal.py): as many as the phigals, 32 - the client, 3
+# December 2026: "we need as many characters as the phigals, and Moby Dick's films and
+# Hitchhiker's Guide to the Galaxy characters and apparel like we did for phigal, find cooler
+# stances with the princes too, and many characters like in The Prince and the Showgirl ...
+# bring our Elon and his regalia too". Each is one of the designer's four men's bodies, one of
+# the five heads, a skin the phigal faces wear, a beard, a look and a stance - all of it
+# pal.tsv's, chosen here. Four companies of eight:
+#   wars    Acro Wars' own (wars.tsv)
+#   sea     a whaling ship's company, after the 1851 novel (long out of copyright; a few
+#           carry its own names): a captain, mates, harpooners, a teller. No film's look or
+#           face is copied.
+#   space   a company of travellers adrift between cities, for a comedy of that kind. These
+#           are this cast's own people, with their own names and lines: no book's or film's
+#           characters are remade here.
+#   court   a regent's court come to town for a coronation, and the theatre it falls in with:
+#           the Acro Maid's company (maid.tsv, the singer session's, casts Bata Bing as its
+#           Prince Regent). Its people are this cast's own too. "Our Elon" is the client's
+#           name for the dancer in the blue striped suit of their picture; he is given that
+#           suit and that dance, and no one's face.
+# Every row is this session's proposal; a row is the place to change a man.
+#
+# phipal: his key; his name; his company; his body (pal.tsv's items); his head; his skin (the
+# number of a phigal tone, 1 the lightest of 8); his beard (pal.tsv's styles); glasses (yes,
+# no); his look; his stance; a line on him.
+phipal	bata-bing	Bata Bing	wars	body-male-03	head-02	6	boxed	yes	french	coat	The phipal. Keeper of the island's wardrobe, handed the war.
+phipal	lamp	The Lamp	wars	body-male-03	head-glass	6	stubble	no	french	point	His glass face, lit, as his army sees him at night.
+phipal	gravitas	Marshal Gravitas	wars	body-male-04	head-03	2	long	no	gravitas	akimbo	Leads the Grounders. Cuts the bridge and waits.
+phipal	recruit	Bata the recruit	wars	body-male-03	head-02	6	stubble	yes	soldier	salute	As he rode out, in a museum's steel.
+phipal	quartermaster	Quill Okoro	wars	body-male-01	head-01	7	goatee	yes	equerry	behind	Counts the boots Bata used to count.
+phipal	bugler	Tam Brightwater	wars	body-male-01	head-05	3	moustache	no	footman	point	Sounds the crossing. Has one tune.
+phipal	scout	Ro Halloran	wars	body-male-02	head-03	4	stubble	no	knight	stand	Rides ahead in gold so the far side can see him coming.
+phipal	ferryman	Old Passage	wars	body-male-04	head-01	8	full	no	carpenter	akimbo	Has a price for every bridge that is not there.
+phipal	captain	Captain Harrow	sea	body-male-04	head-02	2	curtain	no	captain	behind	Has chased one thing round the world and will not say what he will do when he has it.
+phipal	first-mate	Mr Calder	sea	body-male-02	head-03	3	boxed	no	mate	stand	The one man aboard who says no to the captain.
+phipal	second-mate	Mr Jolly	sea	body-male-03	head-01	5	moustache	no	mate	akimbo	Laughs at the weather. The weather has noticed.
+phipal	harpooner	Kaito of the Islands	sea	body-male-04	head-05	7	goatee	no	harpooner	point	Never misses, and signs his name with a drawing of the sea.
+phipal	lookout	Dagoo Reyes	sea	body-male-02	head-02	8	stubble	no	lookout	salute	Sees it first, every time, and wishes he had not.
+phipal	teller	Ishmael Wren	sea	body-male-01	head-03	4	stubble	yes	carpenter	stand	Signed on to see the world and is the one left to tell it.
+phipal	ship-cook	Fleece Abara	sea	body-male-04	head-01	6	full	no	cook	akimbo	Preaches to the sharks. They listen better than the crew.
+phipal	cabin-boy	Pip Lantern	sea	body-male-01	head-05	5	stubble	no	cabin	dance	Small, quick, and has been further overboard than anyone.
+phipal	tenant	Osei Tumble	space	body-male-01	head-02	3	stubble	no	traveller	stand	Went out in his house robe to argue with a surveyor, and the street left without him.
+phipal	pilot	Juno Maddox	space	body-male-02	head-01	4	goatee	yes	pilot	point	Flies by confidence. The instruments have stopped arguing.
+phipal	navigator	Bram Vandersee	space	body-male-02	head-03	2	moustache	no	mod	akimbo	Keeps a guide to every city, each entry one visit out of date.
+phipal	poet	Anselm Roux	space	body-male-04	head-05	5	long	no	poet	coat	Recites at border posts. The queues move faster for it.
+phipal	clerk	Pell Ashdown	space	body-male-03	head-03	1	stubble	yes	clerk	behind	Has the right form, and knows which drawer the wrong one is in.
+phipal	barman	Big Kofi	space	body-male-04	head-02	8	boxed	no	cook	stand	Keeps the last bar before the edge of the map. Takes any currency once.
+phipal	mechanic	Idris Fenn	space	body-male-03	head-01	7	full	yes	carpenter	salute	Mends engines by listening to them and bridges by apologising.
+phipal	robot	Watch	space	body-male-02	head-glass	1	stubble	no	gravitas	stand	A glass face that keeps the ship's watch, and its opinions to itself.
+phipal	regent	The Prince Regent	court	body-male-03	head-02	6	boxed	yes	regent	coat	Bata Bing as the Acro Maid has him: a regent in a white coat with his hand in it.
+phipal	boy-king	King Milo	court	body-male-01	head-05	3	stubble	no	king	stand	Sixteen, crowned next week, and the only one at court who listens to the showgirl.
+phipal	equerry	Colonel Brandt	court	body-male-02	head-03	2	moustache	yes	colonel	salute	Has a salute for every hour of the day.
+phipal	valet	Pettifer	court	body-male-01	head-01	1	stubble	no	valet	behind	Arranges everything and is surprised by nothing.
+phipal	footman	Anton	court	body-male-02	head-05	4	stubble	no	footman	stand	Opens the door a moment too soon, always.
+phipal	ambassador	Sir Hartley Orme	court	body-male-04	head-03	1	curtain	yes	ambassador	coat	Smooths it over. There is always an it.
+phipal	knight	Sir Aurel	court	body-male-04	head-02	5	full	no	knight	akimbo	The regent's champion, in gold, at every door.
+phipal	elon	Elon	court	body-male-02	head-01	2	stubble	no	regalia	dance	Our Elon in his regalia: the blue striped suit, dancing through the theatre's whole company.
+#
+# view: where a phipal is pictured from (pal.tsv's `view` names). size: a picture's pixels
+# across and down. across: how many stand in a row of the sheet. halved: how often a
+# phipal's skin's faces are halved (pal.tsv halves Bata Bing's twice for his close pictures;
+# once is enough at this size, and a man is made in a third of the time).
+halved	1
+view	quarter
+size	480	720
+across	8

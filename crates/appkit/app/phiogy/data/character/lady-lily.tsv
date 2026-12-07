@@ -1,0 +1,56 @@
+# The MUSE line's dress, after the client's daylily still of 2026-12-06: the flower AS the
+# dress - a yellow-gold heart at the bodice, three burgundy petals falling as the skirt
+# (a wrap waved three to the round, twice layered), everything on the signature heel.
+# Written as singer.tsv is; the window mannequins wear its four tones.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	bodice	0.005	1.060	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.062	any
+wrap	petal	0.012	0.460	1.085	0.950	0.36
+# Its waves 35 mm deep on a slope of 0.36: at 85 on 0.30, and still at 50, their troughs
+# ran into her hips and thighs, and kept off her there (lady_sewn.py) the petals showed her
+# thighs as two ovals down the front (7 December 2026). So a trough clears her from 100 mm
+# under the waist down.
+wave	petal	0.035	3
+hang	petal
+# Sewn to the bodice at her waist: its top lies on her as the bodice does, and opens out to its own
+# shape 80 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	petal	bodice	0.080
+wrap	petalet	0.018	0.780	1.020	0.950	0.12
+wave	petalet	0.060	3
+hang	petalet
+# Laid over the petals (lady_sewn.py): on them at its top, 16 mm off them at its foot, their
+# shape all the way - waved on its own it crossed them by 34 mm (7 December 2026).
+laid	petalet	petal	0.016
+look	bodice	heart
+look	brief	brief
+look	petal	petal
+look	petalet	petalet
+shine	heart	0.35	0.3
+shine	petal	0.2	0.35
+shine	petalet	0.2	0.35
+shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	petal	petalet	brief	heel
+colour	lily	heart	#e8c23c
+colour	lily	brief	#8a2446
+colour	lily	petal	#8a2446
+colour	lily	petalet	#7a1e3e
+colour	lily	heel	#8a2446
+colour	gilt	heart	#f2d678
+colour	gilt	brief	#c9a24a
+colour	gilt	petal	#c9a24a
+colour	gilt	petalet	#b8923e
+colour	gilt	heel	#c9a24a
+colour	ivory	heart	#e8c23c
+colour	ivory	brief	#f2ede4
+colour	ivory	petal	#f2ede4
+colour	ivory	petalet	#e6ded2
+colour	ivory	heel	#e6ded2
+colour	noir	heart	#c9a24a
+colour	noir	brief	#17161b
+colour	noir	petal	#17161b
+colour	noir	petalet	#101013
+colour	noir	heel	#101013

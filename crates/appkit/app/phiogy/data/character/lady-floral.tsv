@@ -1,0 +1,34 @@
+# ACRO LADY look 03, after acro-lady-ref-03: the fuchsia floral dress - a fitted strappy
+# sheath in fuchsia, a deep-pink frill at the hem, and the print abstracted as scattered
+# blossom domes (studs). Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	gown	0.006	0.800	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	strap	0.012	1.300	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+band	strap	0.055	0.012
+keep	strap
+# The frill hangs from her hips (0.900, where her trunk is whole) as a short flounce over
+# the gown's legs: begun at 0.820, round both her legs, its seam crossed the gap between
+# them and the gown came through it there (lady.py check, 7 December 2026: 36 triangles).
+wrap	frill	0.012	0.660	0.900	0.900	0.25
+wave	frill	0.018	12
+hang	frill
+# Its top is sewn onto the gown: left to its own round it stood off her thighs as a shelf,
+# the gown's legs showing over it (7 December 2026).
+# Bridged: round both her legs, its seam runs straight across the gap between them (taken
+# onto her point by point it dipped into the gap, a notch at its front).
+sewn	frill	gown	0.050	bridged
+stud	gown	0.052	0.016	dome	front	blossom
+look	gown	gown
+look	strap	gown
+look	frill	frill
+shine	gown	0.15	0.4
+shine	blossom	0.1	0.45
+shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	gown	frill	blossom	heel
+colour	floral	gown	#c2347c
+colour	floral	frill	#a82a6a
+colour	floral	blossom	#e86aa8
+colour	floral	heel	#a82a6a

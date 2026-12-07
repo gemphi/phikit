@@ -9,7 +9,10 @@
 //! control beside it, says it, and it joins the stream at once. It is
 //! kept as the web keeps it (`part/talk.rs`). Before that control is
 //! the one that posts a picture: the system asks which file of this
-//! disk, and it is said in the room as a message of its own.
+//! disk, and it is said in the room as a message of its own. A guest
+//! Phiora knows by no name has no field: where it would be, one line
+//! says to sign in to write, beside the control that opens the sign-in;
+//! and their messages have no like or pin (`Desk::talks`).
 //!
 //! The message under the pointer, or the one pressed last, shows its
 //! controls: answer it, like it, pin it. A press on a mark gives it or
@@ -51,6 +54,7 @@ pub const SEND: &str = "send";
 pub const POST: &str = "post";
 pub const UNANSWER: &str = "unanswer";
 pub const CLOSE: &str = "close";
+pub const SIGNIN: &str = "signin";
 
 /// What was said in the open room, and where more is said.
 pub struct Stream {
@@ -134,6 +138,7 @@ impl Stream {
             Act::Send => _ = self.say(),
             // The system asks which file; its answer comes as a word.
             Act::Post => self.desk.wish.borrow_mut().push(PDeed::Choose(POST.to_string())),
+            Act::SignIn => self.desk.wish.borrow_mut().push(PDeed::Open(crate::part::signin::SIGNIN.to_string())),
         }
     }
 
@@ -145,16 +150,18 @@ impl Stream {
     }
 
     /// A key: Enter says what was written, Escape leaves the search or
-    /// what is being answered, and any other is the field's.
+    /// what is being answered, and any other is the field's. A guest has
+    /// no field to write in.
     fn key(&mut self, event: &PEvent, key: char) -> bool {
         let (finding, answering) = (self.finding(), !self.desk.now.answer.borrow().is_empty());
+        let writes = self.desk.talks();
         // Escape closes a thread that answers nothing just now.
         if self.thread && key == PEvent::ESCAPE && !answering {
             *self.desk.now.thread.borrow_mut() = None;
             return true;
         }
         match (key, self.seeking(), finding, answering) {
-            (PEvent::ENTER, false, ..) => self.say(),
+            (PEvent::ENTER, false, ..) => writes && self.say(),
             (PEvent::ENTER, true, ..) => false,
             (PEvent::ESCAPE, _, true, _) => {
                 self.desk.now.finding.set(false);
@@ -166,7 +173,7 @@ impl Stream {
             }
             (PEvent::ESCAPE, ..) => false,
             (_, true, ..) => self.find.respond(event),
-            (_, false, ..) => self.write.respond(event),
+            (_, false, ..) => writes && self.write.respond(event),
         }
     }
 }
@@ -199,7 +206,7 @@ impl PView for Stream {
             self.find.store(String::new());
             self.aim.set(false);
         }
-        (self.find.focused, self.write.focused) = (self.seeking(), !self.seeking());
+        (self.find.focused, self.write.focused) = (self.seeking(), !self.seeking() && self.desk.talks());
         false
     }
 
@@ -247,7 +254,7 @@ impl PView for Stream {
                 // A press in a field gives it the keys.
                 let searched = self.finding() && self.find.frame().contains(at);
                 self.aim.set(self.finding() && !searched && (self.aim.get() || self.write.frame().contains(at)));
-                let typed = send(&mut self.write, event) | (searched && send(&mut self.find, event));
+                let typed = (self.desk.talks() && send(&mut self.write, event)) | (searched && send(&mut self.find, event));
                 let known = found.is_some() || !message.is_empty();
                 // A press on a message, not on one of its controls, opens
                 // its thread beside the room.

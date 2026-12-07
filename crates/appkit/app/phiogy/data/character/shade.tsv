@@ -1,0 +1,11 @@
+# The lights a staged scene is kept with for Phiber (script/character/shade.py).
+#
+# sun: a light far off - its name; where it shines from (x y z, as the picture stands: -y
+# before the figures, +z up); its strength; its colour.
+sun	key	-0.5	-1	1.2	3.0	#fff4e6
+sun	fill	1	-0.6	0.4	0.9	#dfe8ff
+sun	rim	0.3	1	0.8	1.5	#ffffff
+# sky: the light of the sky all round - its colour; its strength.
+sky	#e7e3dc	0.8
+# sample: how many samples the kept scene asks of a renderer that reads them.
+sample	64

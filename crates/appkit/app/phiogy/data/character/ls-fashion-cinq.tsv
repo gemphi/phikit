@@ -1,0 +1,121 @@
+# The LS fashion house's second shoe line (ls-fashion.tsv has what the house's lines share).
+# The client, 8 December 2026, with the outfit check "style 05: look 01" (the yellow dress with the
+# mid-calf boot, its side view marking the cap toe, the sole's edge and a ribbed stacked heel in
+# pink): make eight of that boot. It is the designer's ankle boot 14 (item/ankle-boot/ankle-14.blend,
+# only read), and every form is it with its points moved: nothing cut off, nothing built new.
+# References: the outfit check (style05), the shoe sheet sent with it (sheet16: its scalloped
+# green and cream ankle boot), and the show's laced thigh boot (show).
+#
+# line: its key; its name; what it is. build: how its shoes are shaped (boot: ls_shoe_shape.py).
+# boot: what the line's boot is called.
+line	cinq	Cinq	the second shoe line: ankle boot 14, the outfit check's boot, in eight forms
+build	boot
+boot	ankle boot 14
+# source: the item the boot is (item.py finds its file); its three pieces by the designer's names.
+source	ankle-14
+piece	upper	Ankle Boot 14 Body
+piece	sole	Heel
+piece	detail	Side detail 01.002
+# out: the work folder's folder the line's pictures, workbooks and index go into, a folder a shoe.
+out	ls-fashion/cinq
+#
+# shoe: its key; its file (an item, under its kind's folder); the kind; its house name; what it
+#   is; who wears it; the references it is made after (`|` between).
+shoe	bottine	ls-bottine-05	ankle-boot	Cinq Bottine	shoe boot with a rose cap toe and edge, a low block heel	ladies	style05
+shoe	cheville	ls-cheville-05	ankle-boot	Cinq Cheville	scalloped ankle boot in olive, ivory cap and ankle band, block heel	ladies|armies	sheet16|style05
+shoe	tenue	ls-tenue-05	mid-boot	Cinq Tenue	the outfit check's boot: saffron, rose cap and edge, ribbed stacked rose heel	ladies	style05
+shoe	mollet	ls-mollet-05	mid-boot	Cinq Mollet	tall mid-calf boot in navy, a rose band at the calf, block heel	ladies	style05
+shoe	genou	ls-genou-05	high-boot	Cinq Genou	knee boot banded in gold at calf and ankle, low stacked heel	armies|ladies	style05
+shoe	cavalier	ls-cavalier-05	high-boot	Cinq Cavalier	cavalier knee boot, the top cut front up, pointed toe, stacked heel	ladies|armies	style05
+shoe	cuissard	ls-cuissard-05	over-knee-boot	Cinq Cuissard	plain over-knee boot in rose, pointed toe, slim gold heel	ladies	style05
+shoe	defile	ls-defile-05	thigh-boot	Cinq Defile	the show's thigh boot: berry, tilted ivory bands, black cap, block heel	ladies	show|style05
+#
+# How each form is made from ankle boot 14 (script/character/ls_shoe_shape.py). The boot is a tube
+# of 24 rings of 38 points: rings 0 and 1 its scalloped top at 0.303 m (one laid on the other, the
+# designer's doubled rim), ring 2 at 0.258 m, ring 3 at 0.218 m; its seams are rings 4-6 (0.212 m)
+# and 14-16 (the ankle, 0.121 m); rings 17-23 are the foot. Heights are metres above the ground.
+#
+# rise: a shoe; rings set to a new height (ring:metres, at the ring's middle). Rings between two
+#   set rings keep their share of the way between them; ring 16 and the foot stay unless set.
+rise	bottine	0:0.155	3:0.146	5:0.144
+rise	cheville	0:0.205	3:0.178	5:0.176
+rise	mollet	0:0.345	3:0.300	5:0.296
+rise	genou	0:0.440	3:0.392	5:0.388	10:0.250
+rise	cavalier	0:0.500	3:0.450	5:0.446	10:0.280
+rise	cuissard	0:0.600	3:0.540	5:0.536	10:0.330
+rise	defile	0:0.720	3:0.650	5:0.645	10:0.380
+# top: a shoe; how much of the designer's scalloped top it keeps (1 all, 0 a straight top); how
+#   far its top tilts, back up (degrees; less than 0: the front up, the cavalier cut).
+top	bottine	0.40	0
+top	cheville	1.00	0
+top	tenue	1.00	0
+top	mollet	0.60	0
+top	genou	0.80	0
+top	cavalier	0.30	-8
+top	cuissard	0.10	4
+top	defile	0.50	-5
+# girth: a shoe; the shaft's width as a share of the designer's, by height (metres:share).
+girth	mollet	0.18:1.00	0.32:1.04
+girth	genou	0.20:1.00	0.32:1.06	0.44:1.06
+girth	cavalier	0.20:1.00	0.32:1.06	0.50:1.10
+girth	cuissard	0.30:1.00	0.45:1.06	0.60:1.18
+girth	defile	0.30:1.00	0.50:1.10	0.72:1.32
+# band: a shoe; a seam of the boot (its first and last ring) worn as a band; its width (metres);
+#   how far it stands off the shaft (metres); its tilt, back up (degrees); its colour.
+band	cheville	14	16	0.008	0.002	0	ivory
+band	mollet	4	6	0.010	0.002	0	rose
+band	genou	4	6	0.012	0.004	0	gold
+band	genou	14	16	0.012	0.004	0	gold
+band	defile	4	6	0.012	0.003	10	ivory
+band	defile	14	16	0.010	0.003	0	ivory
+# trim: a shoe; the top's scalloped edge (rings 0 to 2) in a colour.
+trim	bottine	rose
+trim	cheville	ivory
+trim	tenue	rose
+trim	mollet	rose
+trim	genou	saffron
+# toe: a shoe; how far its toe is drawn out (metres); how much narrower it ends (a share).
+toe	cavalier	0.018	0.40
+toe	cuissard	0.024	0.50
+# cap: a shoe; how far back from the toe its cap reaches (a share of the shoe's length); colour.
+cap	bottine	0.30	rose
+cap	cheville	0.32	ivory
+cap	tenue	0.30	rose
+cap	mollet	0.30	rose
+cap	defile	0.30	black
+# heel: a shoe; its height (metres, at the back where heel meets upper; the designer's is
+#   0.045); its form (block, stacked: in stripes of two colours, slim: a post); its foot's width
+#   and depth (a share of its top's); how far back its foot stands (metres); its colour; its
+#   stripes' colour (`-` none).
+heel	bottine	0.040	block	1.00	1.00	0	black	-
+heel	cheville	0.050	block	0.95	0.90	0	black	-
+heel	tenue	0.060	stacked	0.90	0.85	0	rose	berry
+heel	mollet	0.055	block	0.92	0.88	0	navy	-
+heel	genou	0.040	stacked	1.00	1.00	0	black	charcoal
+heel	cavalier	0.050	stacked	0.95	0.90	0	cognac	charcoal
+heel	cuissard	0.095	slim	0.20	0.22	0.012	gold	-
+heel	defile	0.075	block	0.85	0.80	0.002	black	-
+# body: a shoe; the colour of its upper and the colour of its sole.
+body	bottine	ivory	black
+body	cheville	olive	black
+body	tenue	saffron	rose
+body	mollet	navy	navy
+body	genou	black	black
+body	cavalier	cognac	charcoal
+body	cuissard	rose	rose
+body	defile	berry	black
+# colourway: a shoe; a second colouring for the other wearers (upper, sole, bands, heel).
+colourway	genou	armies	black	black	gold	black
+colourway	cheville	armies	black	black	black	black
+colourway	cavalier	armies	black	black	black	black
+#
+# ring: ankle boot 14's upper by its rings (counted from its top) - the shaft's last ring (the
+# rings under it are the foot); the scalloped top band's last ring; the top's trimmed edge's last
+# ring (rings 0 and 1 lie on each other, so the trim reaches ring 2).
+ring	shaft	16
+ring	top	3
+ring	trim	2
+# shape tilt: the share of the top's tilt each top ring takes, from the top down - its share of
+# the way from the first seam (0.212 m) to the top (0.303 m): rings 0 and 1 whole, ring 2 at 0.258 m
+# half, ring 3 at 0.218 m 0.07.
+shape	tilt	1.00	1.00	0.50	0.07

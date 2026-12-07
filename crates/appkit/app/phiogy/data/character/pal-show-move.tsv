@@ -1,0 +1,133 @@
+# The Acro Show ride's moves (script/character/pal_show_ride.py), written as act.tsv
+# writes the singer's, so act.struck strikes them: ways in her own space as she stands at rest
+# (+x her left, -y before her, +z up).
+#   lean   move  dx dy dz  rx ry rz   her trunk's control moved (metres) and turned (degrees)
+#   aim    move  control  x y z       a limb's control pointed along a way
+#   step   move  side  dx dy dz  rx ry rz   a foot's control moved and turned
+#   knee   move  side  dx dy dz       where a knee points: its pole moved
+#   grip   move  side  how            a hand's fingers closed (0 open, 1 a fist)
+# ride: astride, her feet down the horse's sides a little before her, her knees out round its
+# barrel, leaning a little into the rise; her right arm flung out, her left hand low on the reins
+# (the client's reference, 4 Dec: a girl on a rearing palomino, one arm out - the look only).
+lean	ride	0	-0.02	0	14	0	0
+step	ride	L	0.22	-0.10	0.26	0	0	0
+step	ride	R	-0.22	-0.10	0.26	0	0	0
+knee	ride	L	0.45	-0.40	0
+knee	ride	R	-0.45	-0.40	0
+aim	ride	upper_arm_fk.R	-0.95	-0.10	0.28
+aim	ride	forearm_fk.R	-0.95	-0.25	0.18
+aim	ride	upper_arm_fk.L	0.22	-0.45	-0.86
+aim	ride	forearm_fk.L	-0.05	-0.95	-0.25
+grip	ride	L	1
+grip	ride	R	0
+# throne: seated on the throne, her right leg crossed over her left, her forearms along its arms
+# (the client's reference of 4 Dec, the Thorne attire sheet - the look only).
+# (5 Dec, the client: "the sitting position needs to be precise") Her right thigh lies over her
+# left knee and its shin runs down and out to her left, the foot pointed; her left shin stands
+# straight down to the floor under its knee; she sits back, leaning into the throne.
+lean	throne	0	0.10	-0.40	-9	0	0
+step	throne	L	0.03	-0.44	0	0	0	0
+step	throne	R	0.52	-0.50	0.30	-35	0	30
+knee	throne	L	0.02	-0.60	0.05
+knee	throne	R	0.20	-0.55	0.30
+aim	throne	upper_arm_fk.L	0.55	0.20	-0.81
+aim	throne	forearm_fk.L	0.10	-0.97	-0.10
+aim	throne	upper_arm_fk.R	-0.55	0.20	-0.81
+aim	throne	forearm_fk.R	-0.10	-0.97	-0.10
+grip	throne	L	0.3
+grip	throne	R	0.3
+# ---- The sixteen show poses (the client's pictures of 4 Dec, the look only; pal-pose.tsv lists
+# them): the moves not already the singer's (act.tsv's backbend and leap are used as they are).
+lean	walk-wave	0	0	0	4	0	-6
+step	walk-wave	L	0.02	-0.18	0	0	0	0
+step	walk-wave	R	-0.03	0.16	0.05	-20	0	0
+aim	walk-wave	upper_arm_fk.R	-0.3	-0.2	-0.93
+aim	walk-wave	forearm_fk.R	-0.2	-0.5	-0.84
+aim	walk-wave	upper_arm_fk.L	0.6	-0.1	0.1
+aim	walk-wave	forearm_fk.L	0.1	-0.3	0.95
+grip	walk-wave	L	0.3
+step	clasp	L	0.01	0	0	0	0	0
+step	clasp	R	-0.01	0	0	0	0	0
+aim	clasp	upper_arm_fk.L	0.15	-0.25	-0.95
+aim	clasp	forearm_fk.L	-0.6	-0.6	-0.5
+aim	clasp	upper_arm_fk.R	-0.15	-0.25	-0.95
+aim	clasp	forearm_fk.R	0.6	-0.6	-0.5
+grip	clasp	L	0.5
+grip	clasp	R	0.5
+lean	lean-over	0	0.05	-0.05	45	0	0
+step	lean-over	L	0.08	0	0	0	0	0
+step	lean-over	R	-0.1	-0.1	0	0	0	0
+aim	lean-over	upper_arm_fk.L	0.2	-0.6	-0.78
+aim	lean-over	forearm_fk.L	0.1	-0.5	-0.86
+aim	lean-over	upper_arm_fk.R	-0.3	0.1	-0.95
+aim	lean-over	forearm_fk.R	0.2	-0.7	-0.68
+lean	cancan	0	0.05	0	-6	0	0
+step	cancan	R	-0.08	0	0	0	0	0
+step	cancan	L	0.05	-0.55	0.75	0	0	0
+knee	cancan	L	0.05	-0.6	0.6
+aim	cancan	upper_arm_fk.R	-0.6	-0.2	-0.77
+aim	cancan	forearm_fk.R	-0.7	-0.3	-0.65
+aim	cancan	upper_arm_fk.L	0.6	0	0.8
+aim	cancan	forearm_fk.L	0.3	0	0.95
+grip	cancan	R	0.8
+step	lie-side	L	0.05	-0.35	0.25	0	0	0
+knee	lie-side	L	0	-0.5	0.3
+aim	lie-side	upper_arm_fk.R	-0.2	-0.3	-0.93
+aim	lie-side	forearm_fk.R	0.2	-0.95	0.1
+aim	lie-side	upper_arm_fk.L	0.2	-0.4	-0.9
+aim	lie-side	forearm_fk.L	-0.4	-0.9	0
+lean	sailor	0	0	0	3	0	4
+step	sailor	L	0.04	-0.17	0	0	0	0
+step	sailor	R	-0.04	0.15	0.05	-18	0	0
+aim	sailor	upper_arm_fk.L	0.2	-0.3	-0.93
+aim	sailor	forearm_fk.L	-0.5	-0.4	0.77
+aim	sailor	upper_arm_fk.R	-0.25	0.15	-0.95
+aim	sailor	forearm_fk.R	-0.1	0	-0.99
+lean	hip-hold	0.03	0	0	0	0	6
+step	hip-hold	L	-0.04	-0.05	0	0	0	0
+step	hip-hold	R	0.04	0.02	0	0	0	0
+aim	hip-hold	upper_arm_fk.R	-0.5	0.25	-0.83
+aim	hip-hold	forearm_fk.R	0.6	-0.2	0.2
+aim	hip-hold	upper_arm_fk.L	0.35	-0.2	-0.9
+aim	hip-hold	forearm_fk.L	0.2	-0.6	0.78
+grip	hip-hold	L	0.6
+step	stride	L	0	-0.32	0	0	0	0
+step	stride	R	0	0.28	0.06	-25	0	0
+aim	stride	upper_arm_fk.L	0.2	0.35	-0.9
+aim	stride	forearm_fk.L	0.15	0.2	-0.97
+aim	stride	upper_arm_fk.R	-0.2	-0.35	-0.9
+aim	stride	forearm_fk.R	-0.1	-0.5	-0.86
+aim	gloves	upper_arm_fk.L	0.22	0	-0.97
+aim	gloves	forearm_fk.L	0.15	-0.1	-0.98
+aim	gloves	upper_arm_fk.R	-0.22	0	-0.97
+aim	gloves	forearm_fk.R	-0.15	-0.1	-0.98
+lean	strut	0	0	0	2	0	-5
+step	strut	L	-0.02	-0.2	0	0	0	0
+step	strut	R	0.02	0.18	0.05	-20	0	0
+aim	strut	upper_arm_fk.L	0.55	0.25	-0.8
+aim	strut	forearm_fk.L	-0.6	-0.2	0.2
+aim	strut	upper_arm_fk.R	-0.2	-0.3	-0.93
+aim	strut	forearm_fk.R	-0.1	-0.45	-0.89
+lean	pivot	0	0	0	0	0	30
+step	pivot	L	0.05	-0.1	0	0	0	25
+step	pivot	R	-0.08	0.12	0.04	-15	0	25
+aim	pivot	upper_arm_fk.R	-0.7	0.1	-0.7
+aim	pivot	forearm_fk.R	-0.8	-0.1	-0.58
+aim	pivot	upper_arm_fk.L	0.4	0.2	-0.9
+aim	pivot	forearm_fk.L	0.3	-0.3	-0.9
+grip	pivot	R	0.8
+lean	stance	0.04	0	0	0	0	-8
+step	stance	L	0.06	-0.04	0	0	0	0
+step	stance	R	-0.08	0.03	0	0	0	0
+aim	stance	upper_arm_fk.L	0.55	0.25	-0.8
+aim	stance	forearm_fk.L	-0.6	-0.2	0.2
+aim	stance	upper_arm_fk.R	-0.55	0.25	-0.8
+aim	stance	forearm_fk.R	0.6	-0.2	0.2
+# (handstand: her arms straight over her head and her legs apart, as she stands; pal-pose.tsv turns
+#  her whole upside down)
+step	handstand	L	0.28	-0.22	0	0	0	0
+step	handstand	R	-0.28	0.22	0	0	0	0
+aim	handstand	upper_arm_fk.L	0.12	0	1
+aim	handstand	forearm_fk.L	0.12	0	1
+aim	handstand	upper_arm_fk.R	-0.12	0	1
+aim	handstand	forearm_fk.R	-0.12	0	1

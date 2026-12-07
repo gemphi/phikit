@@ -1,0 +1,21 @@
+# The groups of cast figures (script/character/group.py), after the client's gilt clock of 6 December 2026
+# (reference/statue-gilt-clock.jpg: "the statues ... like the golden one, this is very important, the one with
+# ladies"): a lady sits, turned up to a second who leans over her from behind.
+# figure: its name; its girl (troupe.tsv: her person, towel and shoe); the table its move is in; its move.
+figure	seated	five	vogue	adore
+figure	leaning	two	vogue	kiss
+# group: its name; the figure that sits; the piece of comfy.py she sits on; how far the piece's middle stands
+# to her left; how far she sinks into its cushion.
+group	gilt	seated	six-blue-85-1	0	0.015
+# stand: a group's figure - the group; the figure; where it stands (across: toward the seated one's left;
+# back: behind her), from where the figure stood when it was cast; how far it is turned (degrees).
+# The leaning one stands behind the seat's back, her head beside the seated one's: measured, her head lies
+# 0.48 before where she stands and the seated one's 0.09 to the left of hers (scratchpad vogue/headgap.py).
+stand	gilt	seated	0	0	0
+stand	gilt	leaning	-0.04	0.53	-10
+# view: a view the group is pictured from - its name; where from.
+view	front	0	-1	0.1
+view	left	-0.7	-1	0.25
+view	right	0.7	-1	0.25
+# picture: a picture's pixels across and down; how much room the group is given in it (1: none to spare).
+picture	1000	1300	1.12

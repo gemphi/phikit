@@ -1,0 +1,186 @@
+# Bold Foxes and Bold Pups - the sci-fi merchandise line (the client, 6 Dec: the same as Acro
+# Wars' "Star Wars idea of making cash", for the bold foxes and bold pups, from Drick's sci-fi
+# designs on the Drive, 16 variants of everything, structured like Star Wars merchandise).
+# Read it with pal-merch.tsv: its five tiers (entry, core, premium, collector, couture) are the
+# tiers here, and nothing of it is repeated. Codes: BF-NN-KIND (a fox variant), BP-NN-KIND (a
+# pup variant), BF-C-KEY and BP-C-KEY (a craft), BF-K-KEY and BP-K-KEY (a companion).
+#
+# The looks: Drick's (Drijke Wessels') sci-fi outfit sheets on the Drive, Outfit_SciFi_NN_MM.png
+# (NN the outfit, 01 to 39; MM its view or colourway), in the FOX_Outfits folders (the
+# FinalOutfits of Jason, Mulalo and Sibu). Each variant names the outfit its look is taken from.
+# Each variant is fitted to one sheet (viewed 7 Dec with the user's leave): its suit, trim and
+# light colours are read off that sheet by eye; its role, headgear and gear are our proposals
+# (hats and glasses are their own trait layers). Each sheet is the collar and shoulders of a
+# bust portrait. Looks from the references only: no logo, badge, emblem or mark of anyone else is
+# copied, and the Star Wars words are not used. What a sheet needs before making is its flag row.
+# The foxes' traits are the Drive sheet "Blod Fox 1-1000" (background, outfit, hats and glasses,
+# fur colour) and the fur names are the fox renders' (Chestnut, Mocha, Grape...); the pups' are
+# BPWC-1-1000 (Hair 01 to 05, glasses). Colours (#hex) are first proposals named after them.
+# Prices are a first proposal, in US dollars, for the client to set.
+#
+# line: its key; its name; its code; who they are; how many there are (tokens); the traits sheet
+#   on the Drive; its part in the story; its tag line.
+# kind: its code; its name; what it is; its size or scale; its materials; its finish; its edition
+#   (open, a number made, or made to order); its tier; its price (US$; a craft's own build price
+#   is on its craft row); the age it is for; its packaging; its first wave; what it is made of
+#   (variant, craft, companion, gear, all); who makes it (a licence row's key).
+# licence: its key; the category; own-made or licensed; who would make it (a kind of partner, no
+#   one named); the royalty (% of the licensee's net sales at wholesale; own: -); the minimum
+#   guarantee a year (US$; own: -); the term (years); the kinds it covers (`|` between).
+# wave: its number; when (year and quarter from launch); the season it rides (acro.tsv's
+#   number) and its world (pal-world.tsv); on shelf (days before the season opens); the kinds
+#   that ship (`|`); its hero piece; what is held back until the episode has aired (and when it
+#   ships).
+# variant: its line; its number (01-16); its key; its name; its role; the Drive outfit its look
+#   is taken from; its fur (fox) or hair (pup); its suit, trim and light colours (#hex; - none); its
+#   headgear (the hats-and-glasses trait); its gear (gear rows, `|`); its world (pal-world.tsv);
+#   its craft; its companion; its rarity (common, rare, chase); its tag line.
+# craft: its line; its key; its name; what it is; its crew (variant numbers, `|`); its length at
+#   figure scale (cm); its build set's pieces; its build set's price (US$); hero (yes: the line's
+#   flagship, sold also as the large collector build).
+# companion: its line; its key; its name; what it is; creature or bot; its size at figure scale
+#   (cm); with whom (variant numbers, `|`); plush (yes/no); lights and sound (yes/no).
+# gear: its key; its name; what it is; where it is worn; what it is made of as merchandise; the
+#   forms it is sold in (`|`); its tier; its price (US$).
+# flag: the sheet (Outfit_SciFi_NN_MM); what must be done to it before anything is made.
+# place: a kind of file; its folder under the work folder of source.tsv (LS-CHARACTER); what is
+#   kept there, by id.
+line	fox	Bold Foxes	BF	sharp-eared pilots, scouts and engineers in sci-fi flight suits	1000	Blod Fox 1-1000 (background, outfit, hats and glasses, fur colour)	the Brush Fleet: sixteen squads, one at each of the sixteen worlds, flying from the flagship Brushstar	Tail up, visor down
+line	pup	Bold Pups	BP	the crews of the orbit yachts: racers, divers, builders and signallers in fitted sci-fi suits	10000	BPWC-1-1000 (Hair 01 to 05, glasses)	the Orbit Crew: sixteen crews who meet the Brush Fleet at each world - rivals in every race, friends in every rescue	Fetch the stars
+kind	figure	Action figure	the variant in its suit, seven points of movement, one gear piece and a stand	9.5 cm (3.75 in)	ABS and PVC	painted	open	entry	12.99	4+	window card, its world's colours behind	1	variant	toy
+kind	deluxe	Deluxe figure	a jointed body in a cloth-and-plastic suit, lit visor, two heads (helmet on, helmet off), all its gear	15 cm (6 in)	PVC, woven cloth, LED	painted, tailored	open	core	29.99	8+	window box	1	variant	toy
+kind	craft	Craft	the craft for the 9.5 cm figures: opening canopy, folding wings or legs, a seat for each of its crew, lights	9.5 cm scale	ABS, PVC, LED	painted, decals	open	premium	69.99	6+	window box	1	craft	toy
+kind	companion	Companion	the variant's creature or bot, posable, sold alone or packed with its variant	9.5 cm scale	PVC, flocking	painted	open	core	19.99	4+	window card	2	companion	toy
+kind	bot	Talking bot	a companion bot as a room toy: it rolls or hovers on its stand, lights, sounds and an app	life size (20 to 30 cm)	ABS, motors, speaker	painted	open	premium	99.99	8+	window box	3	companion	tech
+kind	build	Build set	the craft as a brick-built model with its crew as small build figures	building model	plastic bricks	printed	open	core	49.99	9+	box	2	craft	brick
+kind	collector	Collector figure	a tailored 1:6 suit with metal fittings, three heads (helmet, face, second fur or hair), lit visor, all its gear, a base	1:6 (30 cm)	PVC, woven and coated fabric, die-cast, LED	hand-painted, hand-tailored	1000	collector	259	15+	book box with a certificate	3	variant	premium
+kind	statue	Statue	the variant at full stride on a base of its world's ground, its companion beside it	1:4 (45 cm)	polystone, die-cast, LED	hand-painted	256	collector	849	15+	wooden crate	4	variant	own
+kind	helmet	Helmet replica	the variant's helmet or headgear at full size, lit visor, sound, display stand	life size	ABS, fibreglass, LED	hand-finished	1000	collector	349	14+	display box	3	variant	premium
+kind	roleplay	Roleplay gear	the variant's gear for children to wear: visor with a voice changer, gauntlet console with lights, comm collar	child size	ABS, foam, LED	painted	open	core	39.99	5+	window box	2	gear	costume
+kind	plush	Plush	a soft fox or pup in a soft suit, or its companion	25 cm	polyester plush, embroidery	embroidered	open	entry	24.99	all	swing tag	1	variant	plush
+kind	apparel	Apparel	tees, hoodies, caps and flight jackets after the suits: the suit colours, the panel lines as print	S to XXL	cotton, fleece, nylon shell	screen print, embroidery	open	entry	29	all	swing tag	1	all	apparel
+kind	home	Homeware	bedding, night lights, mugs, lunch boxes and posters of the worlds and the craft	household	cotton, ceramic, ABS	printed	open	entry	24	all	box	2	all	home
+kind	cards	Card pack	eight cards of one world - its squad, its crew, its craft, one foil; each card carries its token's number	63 x 88 mm	card, foil	printed, foil	open	entry	4.99	6+	foil pack	1	all	own
+kind	story	Book and comic	a comic issue for each world, a novel each year, picture books for the young	A5 to A4	paper	printed	open	entry	14.99	all	-	1	all	publish
+kind	suit	Flight suit	the variant's suit made to measure as real clothing: bonded shell, piped panel lines, its gear in metal and leather	made to measure	technical shell, silk lining, aluminium, leather	hand-made	made to order	couture	1800	adult	garment bag	4	variant	own
+licence	toy	Mass toys	licensed	one master toy maker, worldwide	10	500000	5	figure|deluxe|craft|companion
+licence	brick	Building sets	licensed	a brick maker	10	250000	5	build
+licence	premium	Collector figures and replicas	licensed	a premium collectibles maker (1:6 figures, full-size helmets)	12	100000	3	collector|helmet
+licence	tech	Talking bots	licensed	a robot-toy maker	8	100000	3	bot
+licence	costume	Roleplay and dress-up	licensed	a costume and roleplay maker	10	50000	3	roleplay
+licence	plush	Plush	licensed	a plush maker	10	50000	3	plush
+licence	apparel	Apparel and accessories	licensed	apparel makers, one for each region	10	100000	3	apparel
+licence	home	Homeware	licensed	home and bedding makers, one for each region	8	50000	3	home
+licence	publish	Books and comics	licensed	a comics publisher and a children's publisher	8	50000	3	story
+licence	video	Video games	licensed	a game studio with its publisher	15	1000000	5	-
+licence	board	Board and card games	licensed	a board-game maker	8	25000	3	-
+licence	promo	Food and promotions	licensed	food and drink brands, one season at a time	5	100000	1	-
+licence	own	Our own: cards, statues, flight suits	own	the client's own studio and store	-	-	-	cards|statue|suit
+licence	token	Digital collectibles	own	the client's own sites: the 1,000 foxes and 10,000 pups are already tokens; every product carries its token's number	-	-	-	-
+licence	live	Experiences	own	pop-up worlds, the Bold Day show, later a ride, with a venue on a revenue share	-	-	-	-
+licence	screen	Screen	own	the series itself (sixteen seasons, one a world) and shorts on Phiogy	-	-	-	-
+wave	1	Y1-Q1	1	acro-city	112	figure|deluxe|craft|plush|apparel|cards|story	Bold Day: midnight opening of the line; BF-C-brushstar, the fleet's flagship	BF-K-kite-moth (first seen in the season's last episode; ships in wave 2)
+wave	2	Y1-Q2	2	warp-city	42	figure|deluxe|craft|companion|build|roleplay|home	BP-C-fetch, the crews' orbit yacht	BP-K-fetch-bot (ships in wave 3)
+wave	3	Y1-Q3	3	once-city	42	figure|deluxe|craft|companion|build|collector|helmet|bot	BF-C-dome-lifter; the first collector figures (BF-01, BP-01), on pre-order since Bold Day	BF-K-relic-owl (ships in wave 4)
+wave	4	Y1-Q4	4	city-ruins	42	figure|deluxe|craft|companion|build|statue|suit|cards	BP-C-lotus-pod; the holiday wave: the Brushstar as the large collector build	BP-K-lotus-bee (ships in wave 5)
+wave	5	Y2-Q1	5	roid-city	112	figure|deluxe|craft|companion|plush|apparel|cards|story	Bold Day, year two; BF-C-neon-skiff	BF-K-spark-gecko (ships in wave 6)
+wave	6	Y2-Q2	6	bozo-city	42	figure|deluxe|craft|companion|build|roleplay|home	BP-C-glow-kart	BP-K-glow-pup (ships in wave 7)
+wave	7	Y2-Q3	7	forest	42	figure|deluxe|craft|companion|build|collector|helmet|bot	BF-C-trail-crawler	BF-K-trail-hare (ships in wave 8)
+wave	8	Y2-Q4	8	desert	42	figure|deluxe|craft|companion|build|statue|suit|cards	BP-C-sand-sail; the holiday wave: the Fetch as the large collector build	BP-K-sail-gull (ships in wave 9)
+wave	9	Y3-Q1	9	peep-city	112	figure|deluxe|craft|companion|plush|apparel|cards|story	Bold Day, year three; BF-C-snow-strider	BF-K-snow-pika (ships in wave 10)
+wave	10	Y3-Q2	10	lace-city	42	figure|deluxe|craft|companion|build|roleplay|home	BP-C-kite-rig	BP-K-cloud-lamb (ships in wave 11)
+wave	11	Y3-Q3	11	skim-city	42	figure|deluxe|craft|companion|build|collector|helmet|bot	BF-C-bay-dart	BF-K-bay-ray (ships in wave 12)
+wave	12	Y3-Q4	12	naim-city	42	figure|deluxe|craft|companion|build|statue|suit|cards	BP-C-surf-jet; the holiday wave: the eight fox craft as one fleet set	BP-K-surf-otter (ships in wave 13)
+wave	13	Y4-Q1	13	swamp	112	figure|deluxe|craft|companion|plush|apparel|cards|story	Bold Day, year four; BF-C-bog-hopper	BF-K-bog-lantern (ships in wave 14)
+wave	14	Y4-Q2	14	loon-city	42	figure|deluxe|craft|companion|build|roleplay|home	BP-C-honey-barge	BP-K-honey-tortoise (ships in wave 15)
+wave	15	Y4-Q3	15	lava-city	42	figure|deluxe|craft|companion|build|collector|helmet|bot	BF-C-ember-drill	BF-K-ember-crab (ships in wave 16)
+wave	16	Y4-Q4	16	wand-city	42	figure|deluxe|craft|companion|build|statue|suit|cards	BP-C-shard; the holiday wave: all 32 variants as one numbered set	BP-K-crystal-bat (ships in the next year's Bold Day wave)
+variant	fox	01	sky-marshal	Sky Marshal	commands the Brush Fleet from the Brushstar's bridge	Outfit_SciFi_09_01	Phantom Gold	#121212	#d98e0a	-	peaked flight helmet with ear sockets and a gold visor rim	visor|comm-collar|cape	acro-city	brushstar	kite-moth	chase	First up, last down
+variant	fox	02	crater-ranger	Crater Ranger	walks the moon craters on mag boots, marking safe ground	Outfit_SciFi_30_07	Seasoned	#0e0c34	#20a8b8	#20a8b8	round helmet with a sun shade	mag-boot|scanner|shoulder-pod	warp-city	brushstar	kite-moth	common	Every step a flag
+variant	fox	03	dome-warden	Dome Warden	keeps the lotus dome's air and gardens	Outfit_SciFi_01_02	Grape	#5aa59c	#2f7268	#4ff4f4	hood with ear vents and a lens over one eye	core|bracer|belt	once-city	dome-lifter	relic-owl	rare	The dome breathes
+variant	fox	04	relic-hunter	Relic Hunter	reads the weathered stones for the old star routes	Outfit_SciFi_20_01	Chestnut	#77421f	#e2c6b0	-	brimmed field hat with goggles	scanner|belt|star-chart	city-ruins	dome-lifter	relic-owl	common	Old stones, new stars
+variant	fox	05	neon-runner	Neon Runner	carries messages over the wet neon roads	Outfit_SciFi_25_012	Lollipop	#151515	#3010f0	-	short visor cap with a light strip	visor|brush-light|hover-board	roid-city	neon-skiff	spark-gecko	rare	Faster than the rain
+variant	fox	06	square-mechanic	Square Mechanic	fixes every craft that lands in the village square	Outfit_SciFi_08_01	Mocha	#0b1a6b	#ede00a	-	welding visor flipped up, ear muffs	gauntlet|belt|shoulder-pod	bozo-city	neon-skiff	spark-gecko	common	If it flies, I fix it
+variant	fox	07	canopy-scout	Canopy Scout	runs the treetops ahead of the fleet	Outfit_SciFi_03_06	Sunrise	#c9cca0	#5a5e22	-	light hood with leaf-shaped ear fins	ear-fin|jet-pack|scanner	forest	trail-crawler	trail-hare	common	Above the leaves
+variant	fox	08	dune-rider	Dune Rider	drives the trail crawler over the sweeping dunes	Outfit_SciFi_35_01	Sunset	#cdae84	#2e2c4a	#f0a030	wrapped helmet with a sand veil	visor|cape|belt	desert	trail-crawler	trail-hare	common	The dunes move, so do we
+variant	fox	09	field-medic	Field Medic	patches up pilots on the open hills	Outfit_SciFi_23_03	Piggy Bank	#f3e6e8	#43120f	-	white helmet with a green light band	core|gauntlet|belt	peep-city	snow-strider	snow-pika	common	Nobody left on the hill
+variant	fox	10	frost-sentinel	Frost Sentinel	guards the passes of the ice	Outfit_SciFi_17_12	Magic Touch	#222222	#a6e6ec	#a6e6ec	tall helmet with a fur ruff	cape|mag-boot|bracer	lace-city	snow-strider	snow-pika	rare	Cold eyes, warm heart
+variant	fox	11	bay-diver	Bay Diver	dives the deep blue bay for lost cargo	Outfit_SciFi_13_02	Chestnut	#4e8a96	#ec843a	-	round dive helmet with ear domes	jet-pack|scanner|brush-light	skim-city	bay-dart	bay-ray	common	Deeper than blue
+variant	fox	12	tide-pilot	Tide Pilot	flies the bay dart along the shore	Outfit_SciFi_28_03	Sunrise	#5e2a26	#6058b0	-	open flight cap and goggles	visor|gauntlet|comm-collar	naim-city	bay-dart	bay-ray	common	Ride the turn of the tide
+variant	fox	13	bog-tracker	Bog Tracker	follows the honey lights through the swamp	Outfit_SciFi_33_01	Seasoned	#2e2e2e	#3a3d30	-	mesh hood with a lantern	shoulder-pod|scanner|mag-boot	swamp	bog-hopper	bog-lantern	common	Quiet feet, bright eyes
+variant	fox	14	reef-engineer	Reef Engineer	builds the domes under the water	Outfit_SciFi_02_19	Mocha	#6e7568	#4b3bf0	#6a5cff	full dive helmet with work lamps	gauntlet|jet-pack|belt	loon-city	bog-hopper	bog-lantern	common	We build where the fish swim
+variant	fox	15	magma-smith	Magma Smith	forges hull plates on the dark rock	Outfit_SciFi_06_09	Phantom Red	#6b2a0b	#e8b10e	-	heat mask with ear guards	gauntlet|core|bracer	lava-city	ember-drill	ember-crab	chase	Hot hands, hard hulls
+variant	fox	16	prism-seer	Prism Seer	reads the signals in the crystal caves and guides the fleet home	Outfit_SciFi_11_17	Phantom Black	#34108c	#2e2e2e	#a898e8	crystal crown visor	visor|star-chart|badge	wand-city	ember-drill	ember-crab	chase	The light knows the way
+variant	pup	01	deck-captain	Deck Captain	captains the orbit yacht Fetch	Outfit_SciFi_27_01	Hair 01	#181818	#9a0606	-	captain's cap with a visor band and round glasses	comm-collar|cape|badge	acro-city	fetch	fetch-bot	chase	Hands on the helm
+variant	pup	02	moonwalker	Moonwalker	leaps the crater rims in a light suit	Outfit_SciFi_05_12	Hair 02	#a8d4e4	-	-	bubble helmet	mag-boot|jet-pack|scanner	warp-city	fetch	fetch-bot	common	Light as the moon
+variant	pup	03	lotus-keeper	Lotus Keeper	tends the lotus dome's flower shuttles	Outfit_SciFi_14_04	Hair 03	#5a1f5e	#b8609a	-	petal hood and tinted glasses	bracer|core|belt	once-city	lotus-pod	lotus-bee	rare	Bloom in orbit
+variant	pup	04	stone-reader	Stone Reader	maps the relic stones in light	Outfit_SciFi_36_01	Hair 04	#c8af96	#8f7860	-	wide hat and lens glasses	scanner|star-chart|shoulder-pod	city-ruins	lotus-pod	lotus-bee	common	Every stone has a story
+variant	pup	05	glow-racer	Glow Racer	races the wet neon roads in the glow kart	Outfit_SciFi_07_13	Hair 05	#161616	#2ebf8a	-	racing helmet with a light crest	visor|hover-board|brush-light	roid-city	glow-kart	glow-pup	rare	Shine, then win
+variant	pup	06	market-fixer	Market Fixer	trades and mends in the village square	Outfit_SciFi_19_02	Hair 01	#0f4848	#4a2010	-	bandana and welding glasses	gauntlet|belt|bracer	bozo-city	glow-kart	glow-pup	common	Swap it, fix it
+variant	pup	07	leaf-glider	Leaf Glider	glides between the tall trees in a wing suit	Outfit_SciFi_29_012	Hair 02	#555756	#20a040	-	soft cap with goggles	jet-pack|ear-fin|cape	forest	sand-sail	sail-gull	common	Fall with style
+variant	pup	08	sand-sailor	Sand Sailor	sails the dunes in the land yacht	Outfit_SciFi_26_03	Hair 03	#4a1a1a	#e02020	-	wrapped scarf and round sun glasses	cape|visor|star-chart	desert	sand-sail	sail-gull	common	Wind is free
+variant	pup	09	hill-signaller	Hill Signaller	flies the kites that carry messages over the hills	Outfit_SciFi_15_01	Hair 04	#3f403a	#b8a85a	-	headset and visor	comm-collar|shoulder-pod|gauntlet	peep-city	kite-rig	cloud-lamb	common	Message in the sky
+variant	pup	10	lace-cutter	Lace Cutter	cuts the ice roads with a skate sled	Outfit_SciFi_22_08	Hair 05	#0a1a4a	#4a0008	-	fur-lined hood and snow glasses	mag-boot|bracer|cape	lace-city	kite-rig	cloud-lamb	rare	Sharp on the ice
+variant	pup	11	deep-swimmer	Deep Swimmer	swims the bay's depths with the surf otters	Outfit_SciFi_12_04	Hair 01	#4a1748	#b8101c	-	clear swim helmet	jet-pack|scanner|brush-light	skim-city	surf-jet	surf-otter	common	Deep breath, deep blue
+variant	pup	12	surf-pilot	Surf Pilot	rides the surf jet along the shore	Outfit_SciFi_04_03	Hair 02	#4a1a1a	#1abfb8	#9ff3f0	sun visor and glasses	visor|hover-board|badge	naim-city	surf-jet	surf-otter	common	Catch the big one
+variant	pup	13	honey-ranger	Honey Ranger	keeps the honey barges on the swamp	Outfit_SciFi_31_01	Hair 03	#1a1a1a	#f0a020	-	veiled hat	belt|shoulder-pod|gauntlet	swamp	honey-barge	honey-tortoise	common	Slow and sweet
+variant	pup	14	coral-builder	Coral Builder	grows the homes of the reef	Outfit_SciFi_21_02	Hair 04	#3a8a7c	#a0d2ca	-	full helmet with lamps	gauntlet|core|jet-pack	loon-city	honey-barge	honey-tortoise	common	We grow our homes
+variant	pup	15	ember-forger	Ember Forger	forges the crystal racer's hull at the dark rock	Outfit_SciFi_16_09	Hair 05	#c84400	#602000	-	heat visor	bracer|core|mag-boot	lava-city	shard	crystal-bat	chase	Born in the glow
+variant	pup	16	crystal-singer	Crystal Singer	sings the paths through the caves	Outfit_SciFi_18_04	Hair 01	#6a2e72	#4a1a4c	#8ec3f5	crystal circlet and prism glasses	star-chart|badge|ear-fin	wand-city	shard	crystal-bat	chase	Sing the way home
+craft	fox	brushstar	Brushstar	the fleet's flagship: a long carrier with a fan of sails at its tail	1|2	60	4000	649	yes
+craft	fox	dome-lifter	Dome lifter	a heavy lifter with four ducted fans and a claw	3|4	40	1200	129	no
+craft	fox	neon-skiff	Neon skiff	a hover bike with a sidecar	5|6	25	400	39.99	no
+craft	fox	trail-crawler	Trail crawler	a six-wheeled rover with a lookout mast	7|8	35	900	89.99	no
+craft	fox	snow-strider	Snow strider	a two-legged walker on wide feet	9|10	30	700	69.99	no
+craft	fox	bay-dart	Bay dart	a two-seat submarine dart	11|12	30	600	59.99	no
+craft	fox	bog-hopper	Bog hopper	an airboat on hopping legs	13|14	30	650	59.99	no
+craft	fox	ember-drill	Ember drill	a burrowing craft with a crystal cutter at its nose	15|16	35	900	89.99	no
+craft	pup	fetch	Fetch	the crews' orbit yacht: a round hull, a ring of ports, a long boom	1|2	55	3600	599	yes
+craft	pup	lotus-pod	Lotus pod	a shuttle that opens like a flower	3|4	25	500	49.99	no
+craft	pup	glow-kart	Glow kart	a four-seat racing hover kart	5|6	25	450	44.99	no
+craft	pup	sand-sail	Sand sail	a land yacht with one tall sail and three runners	7|8	40	800	79.99	no
+craft	pup	kite-rig	Kite rig	a towed glider and its winch truck	9|10	40	850	79.99	no
+craft	pup	surf-jet	Surf jet	twin surf skis joined by a wing	11|12	25	400	39.99	no
+craft	pup	honey-barge	Honey barge	a slow flat barge with hives and a crane	13|14	40	900	89.99	no
+craft	pup	shard	Shard	a crystal-hulled racer that sings as it flies	15|16	30	700	69.99	no
+companion	fox	kite-moth	Kite moth	a moth with sail wings that rides the updrafts round the island	creature	6	1|2	yes	yes
+companion	fox	relic-owl	Relic owl	a brass-feathered owl that reads old stones	bot	7	3|4	no	yes
+companion	fox	spark-gecko	Spark gecko	a gecko that lives in neon signs and eats static	creature	5	5|6	yes	yes
+companion	fox	trail-hare	Trail hare	a long-legged hare that runs ahead of the rover	creature	8	7|8	yes	no
+companion	fox	snow-pika	Snow pika	a round pika that carries the medic's warm packs	creature	5	9|10	yes	no
+companion	fox	bay-ray	Bay ray	a small ray that tows the divers	creature	9	11|12	yes	yes
+companion	fox	bog-lantern	Bog lantern	a swarm of fireflies in a hovering jar	bot	6	13|14	no	yes
+companion	fox	ember-crab	Ember crab	a crab with a shell of glowing rock	creature	7	15|16	yes	yes
+companion	pup	fetch-bot	Fetch bot	a ball drone that fetches tools in zero gravity	bot	4	1|2	yes	yes
+companion	pup	lotus-bee	Lotus bee	a bee that keeps the dome's gardens	bot	3	3|4	yes	yes
+companion	pup	glow-pup	Glow pup	a little pup of light that leads the racers	bot	6	5|6	yes	yes
+companion	pup	sail-gull	Sail gull	a gull that reads the wind for the sand sailors	creature	7	7|8	yes	no
+companion	pup	cloud-lamb	Cloud lamb	a woolly lamb whose fleece keeps the warmth of the sun	creature	8	9|10	yes	no
+companion	pup	surf-otter	Surf otter	an otter that surfs beside the jets	creature	8	11|12	yes	no
+companion	pup	honey-tortoise	Honey tortoise	a slow tortoise that carries the honeycombs	creature	9	13|14	yes	no
+companion	pup	crystal-bat	Crystal bat	a bat that sings to find the paths in the caves	creature	6	15|16	yes	yes
+gear	visor	Visor	a wraparound lit visor across the eyes, its lens the variant's light colour	eyes	ABS, tinted acrylic, LED	sunglasses|toy visor|lamp	core	39
+gear	ear-fin	Ear fins	shells over the tips of the ears with fine antennae	ears	aluminium, enamel	earrings|ear cuffs|hair clips	core	45
+gear	brush-light	Brush light	a ring of light round the tail's tip	tail	silicone, LED	bag charm|key fob|night light	entry	19
+gear	jet-pack	Jet pack	two small folding thrusters on the back	back	ABS, die-cast	backpack|lamp	premium	89
+gear	comm-collar	Comm collar	a flat collar with a speaker grille and the token's number	neck	enamelled metal, leather	choker|pendant|pet collar	core	49
+gear	gauntlet	Gauntlet console	a forearm console with keys and a small screen	forearm	ABS, LED	watch strap|phone case|toy console	core	39
+gear	core	Chest core	a round lit core at the breastbone	chest	acrylic, LED, brass	pendant|brooch|lamp	premium	79
+gear	shoulder-pod	Shoulder pod	a pod on one shoulder with a lamp or a camera	shoulder	ABS	bag charm|desk lamp	core	35
+gear	mag-boot	Mag boots	boots with thick magnetic soles and side lights	feet	rubber, leather, LED	boots|trainers	premium	149
+gear	belt	Utility belt	a belt of capsules and a buckle plate	waist	nylon webbing, metal	belt|bag strap	core	49
+gear	cape	Thermal cape	a short hooded cape of quilted shell	shoulders	quilted nylon	jacket|blanket	premium	99
+gear	badge	Holo badge	a squad badge that shows its world's own mark in light	chest	acrylic, foil	pin|patch|magnet	entry	12
+gear	bracer	Wrist bracer	a hinged cuff with a strip of light	wrist	aluminium, enamel	bracelet|cuff	core	55
+gear	scanner	Hand scanner	a small handheld scanner with a fold-out screen	hand	ABS, LED	torch|phone stand|toy	core	29
+gear	star-chart	Star chart	a rolled light chart of the sixteen worlds	carried	paper, acrylic	poster|wall map|desk light	entry	19
+gear	hover-board	Hover board	a short board with a glow under it	under the feet	maple, acrylic, LED	skateboard deck|wall piece	premium	129
+flag	Outfit_SciFi_07_13	Leave out the cut-off sleeve and chest badges before making.
+flag	Outfit_SciFi_22_08	Leave out the cut-off badges before making: the one on the chest looks like a well-known sci-fi insignia.
+flag	Outfit_SciFi_11_17	Clean the black matte blocks around the drawing before use.
+flag	Outfit_SciFi_26_03	Clean the black matte blocks around the drawing before use.
+flag	Outfit_SciFi_12_04	Clean the black matte blocks around the drawing before use.
+flag	Outfit_SciFi_05_12	Clean the black band at the neck before use.
+place	reference	bold-merch/reference	Drick's sheets as downloaded from the Drive, untouched: <sheet>.png
+place	web	bold-merch/web	each sheet cut for the page, its white ground made clear: <sheet>-cell.webp (collar and chest), <sheet>-card.webp (the whole drawing)
+place	page	bold-merch/page	the page with the sheets inside it: bold-merch.html

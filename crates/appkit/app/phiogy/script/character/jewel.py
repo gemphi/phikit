@@ -34,7 +34,7 @@ WRIST = 96
 # better is a thing you can see rather than a thing you are told. The first generation takes no
 # prefix, so everything already built keeps the name it had.
 GENERATIONS = (('jewel', ''), ('jewel-v2', 'v2-'), ('jewel-v3', 'v3-'), ('jewel-v4', 'v4-'),
-               ('jewel-v5', 'v5-'), ('jewel-v6', 'v6-'), ('jewel-v7', 'v7-'))
+               ('jewel-v5', 'v5-'), ('jewel-v6', 'v6-'), ('jewel-v7', 'v7-'), ('jewel-v8', 'v8-'))
 # The spine from the chest to the head, low to high: a choker lies against the neck's bones, a
 # long sautoir against the chest's, so a piece's height decides which one it hangs from.
 SPINE = ('DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005')

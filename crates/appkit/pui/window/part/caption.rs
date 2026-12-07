@@ -23,7 +23,7 @@ use super::menu::{INK, LIT, ROUND, ROW};
 use super::{GAP, ICON, INK as TEXT, PActivity, ROW as LINE};
 use crate::pui::core::letter::draw_letter;
 use crate::pui::core::light::label;
-use crate::pui::core::{PLight, PPaint, PPoint, PRect};
+use crate::pui::core::{PLight, PPaint, PPoint, PRect, PSize};
 use crate::pui::window::{PDeed, PFrame, PWindow};
 use crate::theme::PTheme;
 
@@ -165,6 +165,42 @@ impl PCaption {
             left = left.max(rect.origin.x + rect.size.width);
         }
         out
+    }
+
+    /// Draw what is shown in the caption's middle: its start is the
+    /// app's (the mark or the button, the name), its end the person's,
+    /// and its middle what the window shows now, centred on the whole
+    /// row and kept clear of both ends (the user, 6 December 2026: "we
+    /// always do 3 areas and the centre is missing"), on a ground of its
+    /// own. Another room or person, and the top changes with it. Only in
+    /// a hand: at a desk the page's own title heads it.
+    pub fn centre(&self, frame: &PFrame, activity: &PActivity, window: &PWindow, title: &str, paint: &mut dyn PPaint) {
+        let row = frame.caption;
+        if !frame.hand || row.size.height <= 0.0 || title.is_empty() || activity.is_empty() {
+            return;
+        }
+        let plan = self.plan(frame, paint.theme());
+        let (line, gap, text, round) = (paint.size(LINE), paint.size(GAP), paint.color(TEXT), paint.size(ROUND));
+        let name = match activity.logo.label.is_empty() {
+            true => window.title.as_str(),
+            false => activity.logo.label.as_str(),
+        };
+        // Where the start ends and the end begins.
+        let start = plan.name.map_or(plan.mark.origin.x + plan.mark.size.width, |at| at + paint.measure(name));
+        let end = plan.user.iter().chain(plan.knob.iter().map(|(rect, _)| rect)).map(|rect| rect.origin.x).fold(row.origin.x + row.size.width, f32::min);
+        let room = (end - start - gap * 2.0).max(0.0);
+        let said = crate::pui::block::PText::fit(title, room, &*paint);
+        let wide = paint.measure(&said);
+        if wide <= 0.0 {
+            return;
+        }
+        let size = |wide: f32| Some(PSize { width: wide.max(0.0), height: line });
+        let [_, middle, _] = crate::pui::layout::places(row, crate::pui::layout::PRun::Across, [size(start - row.origin.x), size(wide), size(row.origin.x + row.size.width - end)], gap);
+        let Some(middle) = middle else { return };
+        let chip = (paint.size(ROW) - gap / 4.0).min(row.size.height);
+        let ground = PRect::new(middle.origin.x - gap / 2.0, row.center().y - chip / 2.0, wide + gap, chip);
+        label(paint, ground, round, PLight::Soft, false, "");
+        paint.text(middle.origin, &said, text);
     }
 
     /// Draw the caption: the mark on a ground as the bar's icons are,

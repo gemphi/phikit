@@ -1,0 +1,41 @@
+# ACRO LADY look 12, after acro-lady-ref-13/14: the black flamenco dress with the green
+# earrings - a black fitted bodice, a black skirt, a flounce dotted white at the hem, green
+# ring drops at her ears. Written as singer.tsv is.
+who	acro-lady
+instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
+sheath	bodice	0.005	1.050	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	brief	0.004	0.880	1.052	any
+wrap	skirt	0.010	0.520	1.080	0.950	0.12
+hang	skirt
+# Sewn to the bodice at her waist: its top lies on her as the bodice does, and opens out to its own
+# shape 70 mm under it - left to itself it stood out round her waist as a shelf (7 December
+# 2026; lady_sewn.py, lady.tsv's measures).
+sewn	skirt	bodice	0.070
+# Hung from the skirt (lady_sewn.py): it lies just inside it, leaves it at its hem and flares
+# from there, compact - a slope of 0.25, waves of 14 mm, 12 round. Made on its own it began far
+# inside the hem above it and stood out twice as wide (7 December 2026).
+wrap	flounce	0.016	0.400	0.560	0.560	0.25
+wave	flounce	0.014	12
+hang	flounce
+hung	flounce	skirt
+stud	flounce	0.030	0.0075	dome	round	dot
+ring	drop	drop	0.016	0.0030
+set	drop	DEF-spine.006	lobe	25
+look	bodice	bodice
+look	brief	brief
+look	skirt	skirt
+look	flounce	flounce
+shine	bodice	0.25	0.35
+shine	dot	0.1	0.45
+shine	drop	0.7	0.2
+shine	heel	0.45	0.3
+# What takes a colourway's colour when the look is shown in the house's eight (lady_colour.py):
+# the leading part first; the rest keeps its own.
+tint	bodice	skirt	flounce	brief	heel
+colour	raven	bodice	#141317
+colour	raven	skirt	#17161b
+colour	raven	flounce	#1b1a1f
+colour	raven	dot	#e8e6e0
+colour	raven	drop	#1f9a5e
+colour	raven	brief	#141317
+colour	raven	heel	#141317

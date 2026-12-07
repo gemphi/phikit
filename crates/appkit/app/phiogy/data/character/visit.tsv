@@ -1,0 +1,36 @@
+# Tableaux staged on a visit (script/character/visit.py): in a room of another city than the
+# show's own hall. The client, 5 December 2026, to the pose session: "where the lava city
+# queen ? scene". The show's tables name no queen for Lava City (acro.tsv: season 15, Magma,
+# host Ember Roux, star Wine Cinder; its only queen is the Queen of Naimia, Naim City's star):
+# she is the singer's own character in the court look, standing where the designer stood a
+# figure in the city.
+#
+# room: a visited city (its folder name, as acro.tsv's seasons name it); the table its room
+# is written in (room.py --table); then, as the end of acro.tsv's `within` rows, how much the
+# finished plain picture is lightened and how many times the open stage's stars its night has.
+room	lava-city	room-lava	1.25	2
+#
+# answer: a safeguard (guard.py) that does not hold for a look, answered - the look's table;
+# the safeguard; the garment it names; why it does not hold. Anything not answered here still
+# stops the run.
+# The court gown (court.tsv, the pose session's): `brief` asks a shell over her crotch under
+# any wrap that ends above 0.70 - it reads the bodice and the sash, which end at her waist, as
+# short skirts, and does not count the skirt worn with them, a wrap from 0.95 to the floor
+# without a slit. `hem` asks a skirt's foot above her shoe's top, because a wrap that low is
+# drawn in round her ankles - this skirt hangs (court.tsv's `hang` row): it is a cone clear of
+# her feet, pictured so in the clipping check (singer/check/court-wand-5-front.png).
+answer	court	brief	bodice	a bodice, not a skirt: the gown's skirt hangs under it from her waist to the floor, without a slit
+answer	court	brief	sash	a sash over the bodice, not a skirt: the gown's skirt hangs under it from her waist to the floor
+answer	court	hem	skirt	a floor-length gown whose skirt hangs free of her (court.tsv hang): not drawn in round her ankles
+#
+# theirs: the designer's own figure at a tableau's place, pictured through the designer's own
+# camera for the grid - the tableau; the camera's name in the city's file; the picture's
+# pixels (square, as the designer's renders are); the camera's lens (mm, as the file has it).
+theirs	queen	Camera	900	50
+#
+# grid: the grid theirs and ours are set under - squares across and down; its colour; a
+# picture's pixels on the sheet.
+grid	10	#ffffff	900
+#
+# sheet: the sheet of a visited city's pictures (visit.py sheet) - a picture's height on it.
+sheet	560

@@ -1,0 +1,58 @@
+# The 2018 ready-to-wear show's pictures the client sent, and what is done with each - so the
+# next round takes up where this one stopped. A picture is named by its number and its kind
+# (atmosphere, details, model) as its file is; 00005 and 00007 come in two sizes, one row each.
+folder	C:/Users/phiac/Downloads/ready-to-wear-2018
+#
+# picture: its name; `taken` (jewels of lobe.tsv, rope.tsv or cuff.tsv are made from it) or
+# `open` (nothing yet); what was made; what that is in the picture; the jewels it shows that
+# are not made yet (`-`: none).
+picture	00139-details	taken	lobe-65 rope-01	a ball set with stones on the lobe, a large cut clear drop	-
+picture	00136-details	taken	lobe-66	a pearl on the lobe, a long smooth clear drop	-
+picture	00128-details	taken	lobe-67 rope-05	a pearl on the lobe, a flat clear drop	-
+picture	00088-details	taken	lobe-68 rope-06	two stones and a great clear drop	-
+picture	00101-details	taken	lobe-69	a wide ring, a ring inside it, clear drops under	-
+picture	00138-details	taken	lobe-70	a wide ring set round with clear stones, a drop under	-
+picture	00168-details	taken	lobe-71 rope-02	a pearl on the lobe, a ring of clear stones	-
+picture	00031-atmosphere	taken	lobe-72 rope-07	a pearl, a plain ring, a larger pearl	-
+picture	00165-details	taken	lobe-73 rope-11	a black button and a long black fringe	-
+picture	00125-details	taken	lobe-74 rope-09	a square clear stone and a clear fringe	-
+picture	00114-details	taken	lobe-75 cuff-03	a line of clear stones ending in a short fringe	-
+picture	00123-details	taken	lobe-76 rope-10	a bunch of clear drops	-
+picture	00092-details	taken	lobe-77 rope-04	a silver ball, a clear bead, a clear drop	-
+picture	00086-details	taken	lobe-78 rope-03	a pearl, a clear stone, a large pearl drop	-
+picture	00008-atmosphere	taken	lobe-79	a clear flower and a clear drop	-
+picture	00084-details	taken	lobe-80	a round of black open work	-
+picture	00001-atmosphere	open	-	-	-
+picture	00001-model	open	-	-	-
+picture	00002-atmosphere	open	-	-	-
+picture	00004-atmosphere	taken	cuff-19	a clear cuff	-
+picture	00005-atmosphere	open	-	-	-
+picture	00007-atmosphere	open	-	-	-
+picture	00011-atmosphere	open	-	-	-
+picture	00015-atmosphere	open	-	-	-
+picture	00018-atmosphere	taken	rope-26	a rope of pearls	-
+picture	00019-atmosphere	open	-	-	-
+picture	00020-atmosphere	open	-	-	-
+picture	00026-atmosphere	open	-	-	-
+picture	00027-atmosphere	open	-	-	-
+picture	00029-atmosphere	open	-	-	-
+picture	00037-atmosphere	open	-	-	-
+picture	00038-atmosphere	open	-	-	-
+picture	00046-atmosphere	open	-	-	-
+picture	00048-atmosphere	open	-	-	-
+picture	00052-atmosphere	open	-	-	-
+picture	00070-details	taken	cuff-19	a clear cuff	-
+picture	00072-details	taken	cuff-05	clear bangles	-
+picture	00076-details	open	-	-	-
+picture	00078-details	taken	cuff-08	bracelets of beads	-
+picture	00082-details	taken	rope-08 cuff-01	a deep cuff of pearls and clear stones; a long rope of pearls	-
+picture	00089-details	taken	rope-12	ropes of clear beads; bracelets	-
+picture	00097-details	taken	cuff-02	a clear cuff of stones	-
+picture	00099-details	taken	cuff-09	a cuff of pearl flowers; a rope of pearls	-
+picture	00117-details	taken	cuff-04	stacked clear cuffs	-
+picture	00118-details	taken	cuff-20	a bracelet of beads	-
+picture	00121-details	taken	cuff-06	a clear bangle	-
+picture	00153-details	taken	cuff-10	a deep cuff of clear flowers	-
+picture	00156-details	taken	cuff-07	stacked clear bangles	-
+picture	00172-details	taken	cuff-11	a cuff of clear flowers	-
+picture	00177-details	taken	cuff-12	cuffs of clear flowers on both wrists	-

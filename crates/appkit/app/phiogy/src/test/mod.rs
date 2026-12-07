@@ -5,6 +5,8 @@
 mod account;
 mod app;
 mod beside;
+#[cfg(not(target_family = "wasm"))]
+mod bend;
 mod board;
 mod call;
 mod code;
@@ -28,11 +30,15 @@ mod work;
 mod net;
 mod pace;
 mod pill;
+#[cfg(not(target_family = "wasm"))]
+mod pose;
 mod ring;
 mod room;
 mod save;
 mod search;
 mod shop;
+#[cfg(not(target_family = "wasm"))]
+mod showroom;
 mod part;
 mod peer;
 #[cfg(not(target_family = "wasm"))]
@@ -50,6 +56,7 @@ mod talk;
 #[cfg(not(target_family = "wasm"))]
 mod told;
 mod tools;
+mod trail;
 #[cfg(not(target_family = "wasm"))]
 mod tree;
 mod viewer;
