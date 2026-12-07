@@ -49,6 +49,7 @@ answer.size	size
 answer.poster	poster
 answer.message	message
 moved	302
+missing	404
 location	location
 # The person's own files across the rooms they can still see, newest
 # first (kept/mine.rs): what Phiora is asked, the list in what it says,
@@ -69,3 +70,4 @@ say.kind	{name} is no picture, video or file the room takes.
 say.unread	{name} could not be read on this disk.
 say.unsent	{name} was not sent: {why}
 say.why	the room did not take it
+say.notyet	{name} was not sent - this room does not take pictures or files yet.

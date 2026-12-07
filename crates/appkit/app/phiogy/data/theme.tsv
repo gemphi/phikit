@@ -161,6 +161,9 @@ size	modal.time	160
 # How many thousandths of a second pass before a window that only
 # waits, for somebody to come on a line, is looked at again.
 size	screen.beat	250
+# How large a file picked for a room shows over the field before it is
+# sent (part/stream/chosen.rs).
+size	stream.chosen	72
 # How many widths of text the window keeps from frame to frame, so
 # that it sets a line once and not on every frame.
 size	screen.memo	4096

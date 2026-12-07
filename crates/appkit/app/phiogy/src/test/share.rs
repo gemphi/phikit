@@ -159,7 +159,10 @@ fn files_chosen_together_each_go_to_the_room_in_a_message_of_their_own() {
     assert_eq!(told.len(), 3);
     let mut stage = app.stage();
     stage.lay(DESK, PMode::of_width(DESK.width));
-    assert!(told.iter().all(|word| stage.tell(word)), "each is shared");
+    assert!(told.iter().all(|word| stage.tell(word)), "each is picked");
+    // Picked, they show over the field and go only with Send.
+    assert!(!heard.lock().expect("what was asked").iter().any(|(first, ..)| first.contains("/media")), "nothing went before Send");
+    assert!(stage.tell("send"), "Send sends what was picked");
     // Each goes to the room, and each is carried by a message of its own.
     let count = |path: &str| heard.lock().expect("what was asked").iter().filter(|(first, ..)| first.starts_with(path)).count();
     assert!(until(|| count("POST /room/phiogy/lobby ") == 3), "{:?}", heard.lock().map(|all| all.iter().map(|one| one.0.clone()).collect::<Vec<_>>()));

@@ -271,6 +271,9 @@ impl Kept {
                             again.store(true, Ordering::Relaxed);
                             None
                         }
+                        // A room whose server has no way to take files yet is
+                        // said so, in plain words.
+                        Some((status, ..)) if status == word.get("missing") => Some(word.get("say.notyet").replace("{name}", &name)),
                         Some((_, _, said)) => {
                             let why = serde_json::from_slice::<Value>(&said).ok().and_then(|said| said[word.get("answer.message")].as_str().map(str::to_string));
                             Some(word.get("say.unsent").replace("{name}", &name).replace("{why}", &why.unwrap_or_else(|| word.get("say.why").to_string())))

@@ -23,6 +23,7 @@
 //! controls, their icons and their words are `data/act.tsv`.
 
 mod act;
+mod chosen;
 mod lay;
 mod one;
 mod thread;
@@ -77,6 +78,9 @@ pub struct Stream {
     /// is under it is found again as the stream is drawn, so a turn of
     /// the wheel brings the controls of the message it brought there.
     point: Cell<Option<PPoint>>,
+    /// The files picked for the room, shown over the field until Send
+    /// sends them (`stream/chosen.rs`).
+    chosen: RefCell<Vec<String>>,
     /// The field a message is written in, and the one the room is
     /// searched with; and whether the keys are the first's while the
     /// second is shown.
@@ -93,7 +97,7 @@ impl Stream {
     pub fn new(desk: Desk) -> Stream {
         let mut write = PField::new(PRect::default());
         write.focused = true;
-        Stream { frame: PRect::default(), desk, tool: Tool::read(data::ACT), scroll: Cell::default(), seen: RefCell::default(), origin: Cell::default(), spot: RefCell::default(), body: Cell::default(), place: RefCell::default(), over: RefCell::default(), hand: RefCell::default(), point: Cell::default(), write, find: PField::new(PRect::default()), aim: Cell::default(), thread: false, pressed: Cell::default() }
+        Stream { frame: PRect::default(), desk, tool: Tool::read(data::ACT), scroll: Cell::default(), seen: RefCell::default(), origin: Cell::default(), spot: RefCell::default(), body: Cell::default(), place: RefCell::default(), over: RefCell::default(), hand: RefCell::default(), point: Cell::default(), chosen: RefCell::default(), write, find: PField::new(PRect::default()), aim: Cell::default(), thread: false, pressed: Cell::default() }
     }
 
     /// Whether the keys are the search field's.
@@ -107,11 +111,13 @@ impl Stream {
         if let Some(root) = self.root() {
             *self.desk.now.answer.borrow_mut() = root;
         }
+        // What was picked goes first, each in a message of its own.
+        let sent = self.send_chosen();
         let said = self.desk.write(&self.write.value());
         if said {
             self.write.store(String::new());
         }
-        said
+        said || sent
     }
 
     /// Do what a place does.
@@ -133,6 +139,7 @@ impl Stream {
             Act::Unanswer => now.answer.borrow_mut().clear(),
             Act::Close => *now.thread.borrow_mut() = None,
             Act::Send => _ = self.say(),
+            Act::Drop(index) => self.drop(index),
             // The system asks which file; its answer comes as a word.
             Act::Post => self.desk.wish.borrow_mut().push(PDeed::Choose(POST.to_string())),
             Act::Carried(id, name, video) => {
@@ -223,9 +230,10 @@ impl PView for Stream {
     /// after it: the picture is posted. The word with no path asks the
     /// system, as a press on the control does.
     fn tell(&mut self, word: &str) -> bool {
-        // A posted file comes back as `post <path>`: that picture is said.
+        // A file picked comes back as `post <path>`: it shows over the
+        // field until Send sends it.
         if let Some(path) = word.strip_prefix(POST).and_then(|rest| rest.strip_prefix(' ')) {
-            return self.desk.post(path);
+            return self.choose(path);
         }
         // Every other control word is one of the stream's acts, the one
         // way (act.rs): a press and a word told from elsewhere run alike.

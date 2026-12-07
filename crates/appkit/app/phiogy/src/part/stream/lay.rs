@@ -124,6 +124,8 @@ impl Stream {
             }
             high += line + gap / 2.0;
         }
+        // Over that, what was picked and not sent yet (`chosen.rs`).
+        high += self.chosen_row(paint, origin, frame, high, spot);
         // Over all that, a line each: what is on its way to the room and
         // how far it has gone, then why what was not sent was not.
         let going = self.desk.kept.going().into_iter().map(|(name, part)| (text.fill("stream.sending", "name", &name).replace("{part}", &format!("{:.0}", part * 100.0)), ink));

@@ -42,11 +42,13 @@ fn step_33_a_picture_of_this_disk_is_posted_in_a_room_and_opens_in_the_viewer() 
     assert!(drawn(&stage, &look).iter().any(|mark| matches!(mark, PMark::Picture { name, fit: PFit::Cover, .. } if *name == key)));
     assert_eq!(desk.shot().last().map(|shot| (shot.key.clone(), shot.by.clone())), Some((key, "You".to_string())));
     // The control before Send asks the system for a file; what it
-    // answers is told as a word, and posted.
+    // answers is told as a word, shows over the field as the picture it
+    // is (7 December 2026: seen before it goes), and goes with Send.
     let post = icon(&stage, &look, "image-plus").expect("the control").center();
     assert!(stage.send(&PEvent::PointerDown(post)));
     assert_eq!(stage.errand(), [PDeed::Choose("post".to_string())]);
-    assert!(stage.tell(&format!("post {}", picture("told.png"))) && desk.said().len() == 5);
+    assert!(stage.tell(&format!("post {}", picture("told.png"))) && desk.said().len() == 4, "picked, not sent");
+    assert!(stage.tell("send") && desk.said().len() == 5, "Send sends it");
 }
 
 #[test]

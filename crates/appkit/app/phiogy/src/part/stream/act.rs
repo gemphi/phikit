@@ -24,6 +24,8 @@ pub enum Act {
     /// Play a video shared in the room, or keep a copy of a file: its
     /// id there and its name, and whether it is a video.
     Carried(String, String, bool),
+    /// Drop the picked file of that number before it is sent.
+    Drop(usize),
 }
 
 impl Act {
@@ -46,6 +48,7 @@ impl Act {
             // Its kind and its id hold no space; its name, the last, may.
             Act::Carried(id, name, true) => format!("carried video {id} {name}"),
             Act::Carried(id, name, false) => format!("carried file {id} {name}"),
+            Act::Drop(index) => format!("drop {index}"),
         }
     }
 
@@ -69,6 +72,7 @@ impl Act {
             "close" => Act::Close,
             "send" => Act::Send,
             "post" => Act::Post,
+            "drop" => Act::Drop(rest.parse().ok()?),
             "carried" => {
                 let (kind, rest) = rest.split_once(' ')?;
                 let (id, name) = rest.split_once(' ')?;
