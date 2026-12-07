@@ -108,18 +108,6 @@ profile	face	middle	note	{me.note}	-
 profile	links	middle	list:setting	-	-
 row:setting	item	start	name	{name}	-
 row:setting	item	end	quiet	›	{go}
-welcome@desktop	top	start	logo	phiogy	-
-welcome@desktop	top	end	quiet	I have an account	signin
-welcome@desktop	top	end	small	Join phiogy	signin
-welcome@desktop	card	start	heading	phiogy on your desk	-
-welcome@desktop	card	start	text	The same app as on your phone, in a window. Talk, call and meet in every world you belong to.	-
-welcome@desktop	card	start	button	Join phiogy	signin
-welcome@desktop	card	end	shot	shot/07-home.png	-
-welcome@desktop	card2	start	qr	QR code to the app	-
-welcome@desktop	card2	end	heading	Get phiogy on your phone	-
-welcome@desktop	card2	end	text	Scan the code to get the app.	-
-welcome@desktop	card2	end	small	App Store	-
-welcome@desktop	card2	end	small	Google Play	-
 layout	top	start	back	‹	back
 layout	top	middle	title	Layout	-
 layout	ask	middle	text	How phiogy lays itself out, on any screen.	-
@@ -269,17 +257,6 @@ phigals	all	middle	grid:phigal	Phigals	-
 row:phigal	cell	middle	tile	{picture}	phigal
 row:phigal	cell	middle	name	{name}	-
 row:phigal	cell	middle	tag	{mark}	-
-phigals@desktop	top	start	back	icon:chevron-left	back
-phigals@desktop	top	middle	title	Choose your phigal	-
-phigals@desktop	top	end	small	icon:search	find
-phigals@desktop	side	middle	stage	@phigal.still	-
-phigals@desktop	sidename	middle	name	@phigal.name	-
-phigals@desktop	sidename	middle	note	@phigal.note	-
-phigals@desktop	sidefoot	middle	button	Choose her	builder
-phigals@desktop	all	middle	grid:phigal	Phigals	-
-row:phigal@desktop	cell	middle	tile	{picture}	-
-row:phigal@desktop	cell	middle	name	{name}	-
-row:phigal@desktop	cell	middle	tag	{mark}	-
 phigal	top	start	back	icon:chevron-left	back
 phigal	top	middle	title	@phigal.name	-
 phigal	side	middle	stage	@phigal.still	-

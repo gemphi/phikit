@@ -5,7 +5,7 @@
 use appkit::pui::core::PMode;
 use appkit::pui::window::{PDeed, PStage};
 
-use super::{HAND, press, shown, staged};
+use super::{DESK, HAND, press, shown, staged};
 use crate::part::Way;
 
 /// Go to a screen of the path, in a hand.
@@ -40,6 +40,31 @@ fn the_way_in_screens_draw_the_design() {
     has(&stage, &["Access Code", "Six digits are on their way to your email.", "Send it again", "Continue"]);
     go(&mut stage, "name");
     has(&stage, &["Your Name"]);
+}
+
+/// Folded to one base: the welcome is the same screen at a desk as in a
+/// hand - no `welcome@desktop` copy. So at both widths it draws the base
+/// words, and at neither the old desktop card's words (the QR landing).
+/// On a desk, welcome has no flow, so `lay.rs` lays it as the column -
+/// the lunch box - the same furniture as the phone.
+#[test]
+fn welcome_is_one_base_at_a_desk_and_in_a_hand() {
+    let base = ["Talk, call and meet in every world you belong to.", "Join phiogy", "I have an account"];
+    let gone = ["phiogy on your desk", "Get phiogy on your phone", "App Store", "Google Play"];
+    for size in [HAND, DESK] {
+        let (_app, mut stage, look) = staged(size);
+        assert!(stage.deed(&PDeed::Jump(0)) | stage.deed(&Way::step("welcome")), "welcome at {}", size.width);
+        stage.lay(size, PMode::of_width(size.width));
+        stage.tick();
+        stage.lay(size, PMode::of_width(size.width));
+        let text = shown(&stage, &look).join(" ");
+        for one in base {
+            assert!(text.contains(one), "{one:?} missing at width {}; drew {text:?}", size.width);
+        }
+        for one in gone {
+            assert!(!text.contains(one), "{one:?} is the old @desktop copy, gone now; drew {text:?} at width {}", size.width);
+        }
+    }
 }
 
 #[test]
