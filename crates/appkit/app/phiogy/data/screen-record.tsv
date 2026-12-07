@@ -69,7 +69,6 @@ host	Spark Show	1.2k members	host	initial=S
 host	Lava City	860 members	host	initial=L
 host	Bold Pups	412 members	host	initial=B
 host	Epic Pods	377 members	host	initial=E
-flow	Join phiogy	-	join
 phigal	Phigal 01	Deep side part (swept left)	-	key=phigal-01	picture=phiogy:phigal/face/phigal-01.webp	still=phiogy:phigal/still/phigal-01-sage.webp	skin=Tone 1	hair=Deep side part (swept left)	lip=Lip 3	look=Dress	colour=Sage	shoe=Heel 09	jewel=Set 01	group=Tone 1
 phigal	Phigal 02	Swept hard to one side	-	key=phigal-02	picture=phiogy:phigal/face/phigal-02.webp	still=phiogy:phigal/still/phigal-02-sage.webp	skin=Tone 2	hair=Swept hard to one side	lip=Lip 1	look=Dress	colour=Sage	shoe=Heel 10	jewel=Set 02	group=Tone 2
 phigal	Phigal 03	Centre, sleek	-	key=phigal-03	picture=phiogy:phigal/face/phigal-03.webp	still=phiogy:phigal/still/phigal-03-sage.webp	skin=Tone 3	hair=Centre, sleek	lip=Lip 5	look=Dress	colour=Sage	shoe=Heel 11	jewel=Set 03	group=Tone 3
@@ -260,3 +259,13 @@ category	Shoes	18	-	of=shoe
 category	Jewels	32	-	of=jewel
 category	Pose	10	-	of=pose
 category	Wish	-	-	of=wish	kept=liked	empty=Like what she wears and it waits here.
+recent	Nova Gitt	See you at the show.	-	initial=N	check=icon:circle
+recent	Lora Vale	Sent a picture	-	initial=L	check=icon:check-circle
+recent	Wren Calloway	Thanks!	-	initial=W	check=icon:circle
+groupname	group	Group name	-
+person	Nova Gitt	@nova	-	initial=N
+deed	Share profile	Send their web address to somebody	send
+deed	Send profile to	Their profile, in a room	send
+deed	New group with them	A group that begins with them	newchat
+deed	Remove friend	Part from them	-
+flow	Join phiogy	-	join

@@ -31,8 +31,9 @@ pub const GO: &str = "host ";
 pub const KIND: &str = "host.kind";
 
 /// A number written with the ten digits and the twenty-six letters,
-/// as the web writes the moment a host was made.
-fn short(mut number: u128) -> String {
+/// as the web writes the moment a host was made (and a group,
+/// `group.rs`).
+pub(super) fn short(mut number: u128) -> String {
     let digit = |value: u128| char::from_digit(value as u32, 36).unwrap_or('0');
     let mut out = vec![digit(number % 36)];
     while number >= 36 {

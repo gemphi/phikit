@@ -30,6 +30,7 @@ use appkit::pui::block::PBand;
 use appkit::pui::core::{PDraw, PEvent, PFit, PPaint, PPoint, PRect, PView};
 use appkit::pui::form::PForm;
 use appkit::pui::layout::section_toned;
+use appkit::pui::state::PState;
 
 use super::{Desk, GAP, Tool, bond};
 use appkit::pui::window::{PDeed, PStep};
@@ -46,6 +47,7 @@ pub const WIDE: &str = "wide";
 pub const MESSAGE: &str = "message";
 pub const FOLLOW: &str = "follow";
 pub const QUIET: &str = "quiet";
+pub const MORE: &str = "more";
 /// The pages of the trail a person and a host are, as `data/modal.tsv`
 /// names them.
 pub const PAGE: &str = "person";
@@ -64,6 +66,8 @@ enum Act {
     Bond,
     Follow,
     Mute,
+    /// Their more menu, a screen of the path (`way/more.rs`).
+    More,
     /// One of their hosts, by its id and its name: another page.
     Host(String, String),
 }
@@ -145,7 +149,7 @@ impl Person {
     /// What can be done with somebody, in order: write to them; the one
     /// step their standing as a friend allows (ask, take the request back,
     /// accept, part - lit while they are friends or were asked); follow
-    /// them; mute them. Each a control of `data/act.tsv` as a pill (icon,
+    /// them; mute them; and More, their menu. Each a control of `data/act.tsv` as a pill (icon,
     /// word, whether it is on) and what a press on it does. Nothing for
     /// the person themself. The profile and its floating card draw these.
     fn deeds<'a>(&'a self, one: &Member) -> Vec<((&'a str, &'a str, bool), Act)> {
@@ -157,6 +161,7 @@ impl Person {
             (bond::step(&stand), Act::Bond, matches!(stand.as_str(), bond::WITH | bond::SENT)),
             (FOLLOW, Act::Follow, self.desk.follows(&one.id)),
             (QUIET, Act::Mute, self.desk.muted(&one.id)),
+            (MORE, Act::More, false),
         ];
         all.into_iter().filter(|_| other).filter_map(|(name, act, on)| self.tool.of(name, on, text).map(|(icon, word)| ((icon, word, on), act))).collect()
     }
@@ -319,6 +324,10 @@ impl PView for Person {
                     Act::Bond => self.desk.befriend(&who),
                     Act::Follow => self.desk.follow(&who),
                     Act::Mute => self.desk.mute(&who),
+                    Act::More => {
+                        self.desk.shelf.set(super::way::more::WHO, &who);
+                        self.desk.wish.borrow_mut().push(super::Way::step(super::way::more::MORE));
+                    }
                     Act::Host(id, label) => self.desk.wish.borrow_mut().push(PDeed::Go(PStep::new(PLACE, &id, &label))),
                 }
                 true

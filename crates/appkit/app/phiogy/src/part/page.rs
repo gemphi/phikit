@@ -1,7 +1,7 @@
 //! Pages and the rail. What the window is opened on is a page, as on
 //! the web: a room of the site, a room of a host the person made, a
 //! direct conversation with anybody (`dm-` and their id, which no file
-//! holds), or one of the pages that are no room: friends, finding
+//! holds), a group conversation (`part/group.rs`), or one of the pages that are no room: friends, finding
 //! people, the hosts, the shops, the bag. `data/page.tsv` says which
 //! space each of those is shown in.
 //!
@@ -106,7 +106,8 @@ impl Desk {
     }
 
     /// A room by its id: one of the site, one of a host the person
-    /// made, or a direct conversation, named after who it is with.
+    /// made, a group they are in, or a direct conversation, named after
+    /// who it is with.
     pub fn plate(&self, id: &str) -> Option<Plate> {
         let made = || self.made().into_iter().flat_map(|venue| venue.plate).find(|plate| plate.id == id);
         let direct = || {
@@ -114,7 +115,7 @@ impl Desk {
             let name = self.site.member(&person).map(|member| member.name.clone())?;
             Some(Plate { id: id.to_string(), label: name, icon: self.page.face().to_string(), with: person, ..Plate::default() })
         };
-        self.site.plate(id).map(|(_, plate)| plate.clone()).or_else(made).or_else(direct)
+        self.site.plate(id).map(|(_, plate)| plate.clone()).or_else(made).or_else(|| self.group_plate(id)).or_else(direct)
     }
 
     /// The space a page is shown in: a room's, or the page's own.
@@ -159,12 +160,14 @@ impl Desk {
             }
             let mut rung: Vec<Rung> = venue.plate.iter().map(Rung::of).collect();
             // The direct list is led by friends and the way to find
-            // anyone, and ends with everyone a conversation began with.
+            // anyone, and ends with everyone a conversation began with
+            // and the groups the person is in.
             if own && venue.id == site.extra.direct && !venue.id.is_empty() {
                 let lead = [self.page.rung(FRIEND, &self.text, self.bonded(super::bond::ASKED).len() as u64), self.page.rung(PEOPLE, &self.text, 0)];
                 let begun = self.begun().into_iter().filter(|person| !venue.plate.iter().any(|plate| plate.with == *person));
                 let after = begun.filter_map(|person| self.plate(&format!("{}{person}", self.page.id(DIRECT)))).map(|plate| Rung::of(&plate));
-                rung = lead.into_iter().chain(rung).chain(after).collect();
+                let group = self.group().into_iter().filter_map(|group| self.group_plate(&group.id)).map(|plate| Rung::of(&plate));
+                rung = lead.into_iter().chain(rung).chain(after).chain(group).collect();
             }
             rail.push((venue.label.clone(), rung));
         }

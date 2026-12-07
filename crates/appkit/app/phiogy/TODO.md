@@ -37,6 +37,25 @@ window and a web page meet in the lobby. Left for the window:
   sets roles and rooms' rights; Phiora keeps everyone to them, the window
   too, but the window cannot change them or show why a room is closed.
 - [ ] **Polls and votes, status and Show me as** of other people.
+- [ ] **A group room on Phiora** (7 December 2026). The window makes a
+  group conversation as a room of its own with its people
+  (`part/group.rs`, FLOW.md 78) and asks Phiora for it on `ask.group`
+  of `data/keep.tsv`, but Phiora has no such route yet: `room.mjs`
+  knows a host's room, a direct room of two (`dm-<a>.<b>`) and a
+  writer's own, so the group stays the person's own document
+  (`room-group`) and the others do not read it. The route the window
+  is written against, for puikit's `phiora-server/src/room.mjs`:
+  `POST /group/<app> { room, name, member: [<account id>...] }`, the
+  viewer among the members, answered `201 { room, name, member }`; the
+  room is then one of the three kinds, read and written by its members
+  as a direct room is (`GET`/`POST /room/<app>/<room>`); and
+  `GET /group/<app>` answers `{ group: [{ room, name, member, at }] }`,
+  the groups the viewer is in, latest first, so a window or a page
+  lists the ones made elsewhere. A room's id begins `gr-`
+  (`data/page.tsv`, `group`). The web's profile address the window
+  shares (`data/app.tsv`, `server.profile`: `/phiogy/person/<id>`) is
+  a guess at the kit's route for a person and should be checked
+  against `phi-kit/src/address.ts`.
 - [x] **Sharing in a room** (2026-12-06): a picture, a video or a file of
   this disk goes to the room through Phiora (`kept/media.rs`), and what
   the room's people shared is read back and drawn. Several files chosen

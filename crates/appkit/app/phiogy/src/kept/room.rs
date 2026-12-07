@@ -6,7 +6,7 @@
 //! read through Phiora's open record list.
 
 use appkit::service::{PAsk, PRoom};
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use super::{Kept, Sent};
 use crate::phiora::{Phiora, Verb};
@@ -74,6 +74,17 @@ impl Kept {
     /// nothing where none of them said.
     pub fn pinned(&self, message: &str) -> Option<bool> {
         PRoom::default().pinned(&self.done(), message)
+    }
+
+    /// Make a group room on Phiora, so the people in it read it with the
+    /// person: its room, its name and its people, asked in order with
+    /// the person's other changes (`data/keep.tsv`, `ask.group`). The
+    /// route is not on Phiora yet (TODO.md, "A group room"): until it is,
+    /// Phiora refuses it and the group stays the person's own.
+    pub fn make_group(&self, app: &str, room: &str, name: &str, member: &[String]) {
+        let path = self.word.get("ask.group").replace("{app}", app);
+        let body = json!({ self.word.get("group.room"): room, self.word.get("group.name"): name, self.word.get("group.member"): member });
+        self.tell((path, body.to_string()));
     }
 
     /// The hosts somebody made that the person is in, as Phiora has them.

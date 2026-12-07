@@ -318,3 +318,41 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+inbox	top	end	small	icon:message-circle	newchat
+inbox	top	end	small	icon:phone	newcall
+newchat	top	start	back	‹	back
+newchat	top	middle	title	New chat	-
+newchat	top	end	small	icon:phone	newcall
+newchat	find	middle	field	To:	-
+newchat	group	middle	list:groupname	-	-
+newchat	people	middle	note	Recents	-
+newchat	people	middle	list:recent	-	-
+newchat	foot	middle	button	Chat	direct
+newcall	top	start	back	‹	back
+newcall	top	middle	title	New call	-
+newcall	top	end	small	icon:message-circle	newchat
+newcall	find	middle	field	To:	-
+newcall	group	middle	list:groupname	-	-
+newcall	people	middle	note	Recents	-
+newcall	people	middle	list:recent	-	-
+newcall	foot	middle	button	Call	call
+send	top	start	back	‹	back
+send	top	middle	title	Send to	-
+send	find	middle	field	To:	-
+send	people	middle	note	Recents	-
+send	people	middle	list:recent	-	-
+send	foot	middle	button	Send	direct
+row:recent	item	start	picture	{initial}	-
+row:recent	item	middle	name	{name}	-
+row:recent	item	middle	note	{note}	-
+row:recent	item	end	small	{check}	-
+row:groupname	item	middle	field	Group name	-
+more	top	start	back	‹	back
+more	top	middle	title	{person.name}	-
+more	face	middle	photo	{person.initial}	-
+more	face	middle	name	{person.name}	-
+more	face	middle	note	{person.note}	-
+more	acts	middle	list:deed	-	-
+row:deed	item	start	name	{name}	-
+row:deed	item	middle	note	{note}	-
+row:deed	item	end	quiet	›	{go}

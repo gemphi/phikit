@@ -34,6 +34,8 @@ server.phiora	/api
 server.line	/wrt
 server.site	/phiogy/data/phiogy.json
 server.web	/phiogy/
+# A person's profile on the web Phiogy, under the app's own path ({id} is their id): what sharing a profile sends.
+server.profile	/phiogy/person/{id}
 # On Android the package carries Phiogy's own files (asset/) inside
 # itself, and they are copied out into the app's folder once: the list
 # of them (one path a line, written by android/build.ps1) and

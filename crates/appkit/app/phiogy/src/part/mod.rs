@@ -14,6 +14,7 @@ pub mod library;
 pub mod bond;
 pub mod call;
 pub mod crowd;
+pub mod group;
 mod guide;
 mod host;
 mod join;

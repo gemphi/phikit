@@ -9,7 +9,8 @@
 //! person's conversations are the site's own too (`way/record.rs`). One the code made an account for
 //! goes on to their name, the preview and the confirmation; where the
 //! house has not let them in yet, the confirmation's way on is where
-//! they wait.
+//! they wait. The new-chat picker and the group it makes are
+//! `way/pick.rs`; a friend's more menu is `way/more.rs`.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -19,6 +20,8 @@ use appkit::pui::path::{PGuide, PPath, PPicks, PRecord, PScreens};
 use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
+pub mod more;
+mod pick;
 mod record;
 
 use super::Desk;
@@ -39,6 +42,7 @@ const CONFIRM: &str = "confirm";
 const ROOM: &str = "room";
 const PROFILE: &str = "profile";
 const PEOPLE: &str = "people";
+const CALL: &str = "call";
 /// The row a screen's field is in, and the row that sends a code again.
 const FIELD: &str = "field";
 const AGAIN: &str = "again";
@@ -67,6 +71,9 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// Whom the picker has checked, by id, and what Send is to say.
+    check: RefCell<Vec<String>>,
+    carry: RefCell<String>,
 }
 
 impl Way {
@@ -74,7 +81,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), check: RefCell::default(), carry: RefCell::default() };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -191,6 +198,26 @@ impl PGuide for Way {
             }
             // A room of the site's own is opened itself, under the path.
             (HOME, ROOM) => !self.opened(ROOM, what),
+            // A picker is come to with its checks as its way there says.
+            (from, to) if Way::picker(to) => {
+                self.arrive(from, what);
+                true
+            }
+            // Chat and Call open the room the checks name, Send says
+            // something there: each under the path, never the table's
+            // screen.
+            (pick::NEWCHAT, _) => {
+                self.open_checked(typed, false);
+                false
+            }
+            (pick::NEWCALL, CALL) => {
+                self.open_checked(typed, true);
+                false
+            }
+            (pick::SEND, _) => {
+                self.send_checked();
+                false
+            }
             // So are a host and a conversation; one the site does not
             // have (a stand-in of the table's) keeps the table's screen.
             (_, record::HOST) => !self.opened(record::HOST, what),
@@ -223,6 +250,9 @@ impl PGuide for Way {
             }
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
+            // A check of the picker, and a deed of the more menu.
+            (screen, name) if Way::picker(screen) => self.check(name),
+            (more::MORE, name) => self.did(name),
             _ => false,
         }
     }

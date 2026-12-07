@@ -29,6 +29,9 @@ doc.follow	room-follow
 doc.host	host-in
 doc.made	host-made
 doc.direct	room-direct
+# The group conversations the person made or was put in: each a room of
+# its own with its people (part/group.rs), never a host.
+doc.group	room-group
 # When the person opened each room last, and the rooms they starred.
 doc.seen	room-seen
 doc.star	room-star
@@ -117,3 +120,11 @@ ask.access	/access
 access.state	state
 access.in	in
 ask.redeem	/access/redeem
+# A group room made on Phiora, so its people read it with the person
+# (kept/room.rs `make_group`): where it is asked ({app} is the app), and
+# the names of the room, its name and its people in what is sent. The
+# route is not on Phiora yet (TODO.md, "A group room").
+ask.group	/group/{app}
+group.room	room
+group.name	name
+group.member	member

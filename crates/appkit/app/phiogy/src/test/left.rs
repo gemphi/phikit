@@ -1,5 +1,7 @@
 //! Posting a picture from this disk, muting a person, and a theme: its
-//! swatch on its card, and wearing it.
+//! swatch on its card, and wearing it. And a friend's more menu
+//! (`part/way/more.rs`): their profile shared and sent, a group begun
+//! with them, parting from them.
 
 use appkit::pui::core::{PAsset, PEvent, PFit, PMark, PMode};
 use appkit::pui::window::PDeed;
@@ -7,7 +9,8 @@ use appkit::theme::PTheme;
 use serde_json::json;
 
 use super::tools::icon;
-use super::{DESK, drawn, shown, staged};
+use super::way::{check, checked};
+use super::{DESK, drawn, rect, shown, staged};
 use crate::hosted::Hosted;
 use crate::part::Desk;
 
@@ -102,4 +105,72 @@ fn step_35_a_theme_shows_its_swatch_and_once_bought_is_worn_and_taken_off() {
     // The same press takes it off again.
     desk.pick("s_one", &theme);
     assert_eq!((desk.stands("s_one", &theme), light(desk), desk.worn().as_str()), ("shop.wear", plain, ""));
+}
+
+/// A press on More on the profile beside the room: the icon drawn in
+/// the room's part, never the title's.
+fn more(stage: &mut PStage, look: &appkit::theme::PLook) -> bool {
+    let inside = rect(stage, "room");
+    let at = drawn(stage, look).into_iter().find_map(|mark| match mark {
+        PMark::Icon { name, rect, .. } if name == "more" && inside.contains(rect.center()) => Some(rect.center()),
+        _ => None,
+    });
+    let pressed = stage.send(&PEvent::PointerDown(at.expect("More on the profile")));
+    stage.tick();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    pressed
+}
+
+#[test]
+fn step_80_a_friend_s_more_menu_shares_their_profile_sends_it_begins_a_group_and_parts() {
+    let (app, mut stage, look) = staged(DESK);
+    let desk = app.desk();
+    let word = |name: &str| desk.text.get(name).to_string();
+    assert!(desk.show("lobby"));
+    stage.send(&PEvent::KeyUp(' '));
+    // Their profile beside the room has More, which opens their menu: a
+    // screen of the path about them, with what can be done.
+    let profile = |stage: &mut PStage| {
+        *desk.now.who.borrow_mut() = Some("lora".to_string());
+        stage.lay(DESK, PMode::of_width(DESK.width));
+    };
+    profile(&mut stage);
+    assert!(more(&mut stage, &look));
+    let text = shown(&stage, &look);
+    assert!([word("way.deed.share"), word("way.deed.send"), word("way.deed.group"), word("friend.remove"), "@lora".to_string()].iter().all(|line| text.contains(line)), "{text:?}");
+    // Share profile: the picker, and their web address said in the room
+    // of whoever is checked, which is then open.
+    let link = "https://phiegg.com/phiogy/person/lora";
+    assert!(super::press(&mut stage, &look, &word("way.deed.share")));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(shown(&stage, &look).contains(&"Send to".to_string()) && checked(&stage, &look) == 0);
+    assert!(check(&mut stage, &look, "Tavi Reyes") && super::press(&mut stage, &look, "Send"));
+    stage.tick();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert_eq!((desk.open.borrow().as_str(), desk.said().last().map(|one| one.text.clone())), ("dm-tavi", Some(link.to_string())));
+    // Send profile to: their name, their handle and the address.
+    profile(&mut stage);
+    assert!(more(&mut stage, &look) && super::press(&mut stage, &look, &word("way.deed.send")));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(check(&mut stage, &look, "Tavi Reyes") && super::press(&mut stage, &look, "Send"));
+    stage.tick();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert_eq!(desk.said().last().map(|one| one.text.clone()), Some(format!("Lora Vale @lora - {link}")));
+    // A new group with them: the chat picker, with them checked already.
+    profile(&mut stage);
+    assert!(more(&mut stage, &look) && super::press(&mut stage, &look, &word("way.deed.group")));
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert!(shown(&stage, &look).contains(&"New chat".to_string()) && checked(&stage, &look) == 1);
+    assert!(stage.deed(&PDeed::Jump(0)));
+    // Remove friend parts from them and goes back to the profile; the
+    // menu then offers to ask them.
+    profile(&mut stage);
+    assert!(more(&mut stage, &look) && super::press(&mut stage, &look, &word("friend.remove")));
+    stage.tick();
+    stage.lay(DESK, PMode::of_width(DESK.width));
+    assert_eq!(desk.bond("lora"), crate::part::bond::NONE);
+    assert!(!shown(&stage, &look).contains(&word("way.deed.share")));
+    assert!(more(&mut stage, &look));
+    let text = shown(&stage, &look);
+    assert!(text.contains(&word("friend.ask")) && !text.contains(&word("friend.remove")), "{text:?}");
 }

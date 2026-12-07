@@ -11,6 +11,9 @@ bag	_bag	shop	shop.bag	bag
 # id of the person it is with follows. And, on the row of finding
 # people above, the icon of somebody with no face.
 direct	dm-
+# How the id of a group conversation begins (part/group.rs): a short
+# number of the moment it was made follows.
+group	gr-	-	-	users
 # The landing of a shop, in the rail: its id is the shop's own.
 home	.	.	shop.home	home
 # The account, which is a modal: its id among them.

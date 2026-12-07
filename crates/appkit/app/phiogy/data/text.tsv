@@ -265,6 +265,19 @@ friend.add	Add a friend
 friend.search	Search people
 friend.message	Message
 way.members	{n} members
+# The new-chat picker, the group it makes and a friend's more menu (part/way/pick.rs, part/way/more.rs).
+way.nobody	Pick somebody first
+way.unnamed	Name the group
+way.group	{n} people
+way.sent.link	{link}
+way.sent.profile	{name} @{handle} - {link}
+way.deed.share	Share profile
+way.deed.share.note	Send their web address to somebody
+way.deed.send	Send profile to
+way.deed.send.note	Their profile, in a room
+way.deed.group	New group with them
+way.deed.group.note	A group that begins with them
+way.deed.bond.note	How you stand with them
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept
