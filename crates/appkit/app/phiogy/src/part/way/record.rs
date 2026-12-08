@@ -64,8 +64,9 @@ impl Way {
         site.member.iter().filter(|member| member.id != site.me).map(|member| PRecord::new(PERSON, &member.name, &note(member), &member.id).with(INITIAL, &initial(&member.name))).collect()
     }
 
-    /// The people the person has a conversation with: those they began
-    /// one with, newest first, then those the site has a room with.
+    /// The people the person has a conversation with: the AI assistant
+    /// pinned first (`part/ai.rs`), then those they began one with, newest
+    /// first, then those the site has a room with.
     fn chat(&self) -> Vec<PRecord> {
         let site = &self.desk.site;
         let written = site.venue.iter().flat_map(|venue| &venue.plate).map(|plate| plate.with.clone()).filter(|with| !with.is_empty());
@@ -75,7 +76,16 @@ impl Way {
                 with.push(id);
             }
         });
-        with.iter().filter_map(|id| site.member(id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name))).collect()
+        let people = with.iter().filter_map(|id| site.member(id)).map(|member| PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)));
+        std::iter::once(self.assistant()).chain(people).collect()
+    }
+
+    /// The pinned AI assistant row: its name, the line under it, its id
+    /// (which names its room, `Desk::ai_room`), and its own mark in place
+    /// of a letter (`icon:<name>`, drawn by the picture, `pui/path`).
+    fn assistant(&self) -> PRecord {
+        let icon = format!("{}{}", appkit::pui::path::ICON, self.desk.ai_icon());
+        PRecord::new(CHAT, &self.desk.ai_name(), &self.desk.ai_note(), &self.desk.ai_id()).with(INITIAL, &icon)
     }
 
     /// The person's own files, newest first: each with how large it is
@@ -117,15 +127,34 @@ impl Way {
         Some(list).filter(|list| !list.is_empty())
     }
 
-    /// The record a screen is about: the person who is signed in, as
-    /// Phiora says who they are, their handle after an `@`. Nothing for
+    /// The record a screen is about. For a conversation (`chat`) it is
+    /// the one the open room is with - the assistant, or the person of a
+    /// direct room - so the room's title and composer name it, not the
+    /// chat list's first row. For `me` it is the person who is signed in,
+    /// as Phiora says who they are, their handle after an `@`. Nothing for
     /// a guest and for any other kind, which keep the table's first.
     pub(super) fn one(&self, kind: &str) -> Option<PRecord> {
+        if kind == CHAT {
+            return self.open_chat();
+        }
         let kept = &self.desk.kept;
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
         let name = Some(said("me.name")).filter(|name| kind == ME && !kept.guest() && !name.is_empty())?;
         Some(PRecord::new(ME, &name, &format!("@{}", said("me.handle")), "").with(INITIAL, &initial(&name)))
+    }
+
+    /// The conversation the open room is: the assistant (its own mark), or
+    /// the person a direct room is with (their letter). Nothing for any
+    /// other room, which keeps the chat list's first.
+    fn open_chat(&self) -> Option<PRecord> {
+        let open = self.desk.open.borrow().clone();
+        if self.desk.is_ai(&open) {
+            return Some(self.assistant());
+        }
+        let person = self.desk.direct_with(&open)?;
+        let member = self.desk.site.member(&person)?;
+        Some(PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)))
     }
 
     /// Open what a record of Phiogy's own is, itself: a host at its first

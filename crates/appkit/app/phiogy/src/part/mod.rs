@@ -7,6 +7,7 @@
 //! what a hand does.
 
 mod account;
+pub mod ai;
 #[cfg(not(target_family = "wasm"))]
 pub mod figure;
 #[cfg(not(target_family = "wasm"))]
@@ -156,6 +157,10 @@ pub struct Desk {
     pub call: Rc<RefCell<Option<Call>>>,
     /// What makes the engine that carries a call this window joins.
     pub engine: Rc<dyn Fn() -> Maker>,
+    /// What answers the person in the assistant's room (`part/ai.rs`). A
+    /// stand-in that echoes, as the engine above is a stand-in; a real
+    /// model is given in its place, with no provider or key kept here.
+    pub ai: Rc<dyn ai::Responder>,
     /// Why the last call could not be joined, when it could not.
     pub refused: Rc<RefCell<String>>,
     /// Whether the line is somebody else's, not one this window serves;

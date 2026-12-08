@@ -128,6 +128,15 @@ Built:
   (`src/phiora.rs`, `data/phiora.tsv`; `node script/phiora.mjs`
   checks it against the real Node Phiora)
 
+- [x] the AI assistant ("My AI", `part/ai.rs`): a conversation pinned
+  at the top of the chat list with its own mark, that reuses the room
+  and its stream and bubbles (`part/room.rs`, `part/stream.rs`); what the
+  person writes is answered at once by a `Responder` - a stub that echoes
+  (`data/text.tsv`'s `ai.echo`) for now, a real model wired later behind
+  the seam (given to the desk as the call engine is, `app.rs`), with no
+  provider or key kept. No consent step yet (Snapchat gates it on first
+  open)
+
 Not built, the nearest first:
 
 - [ ] in the viewer: a web address to share (the window knows none the

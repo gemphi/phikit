@@ -3,6 +3,8 @@
 
 #[cfg(not(target_family = "wasm"))]
 mod account;
+#[cfg(not(target_family = "wasm"))]
+mod ai;
 mod app;
 mod beside;
 mod board;
