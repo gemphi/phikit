@@ -15,6 +15,11 @@ of hers is filed under the work folder's acro-lady, a folder a kind (lady.tsv's 
     py -3.13 -I script/character/lady.py collection  the sixteen looks on one sheet
     py -3.13 -I script/character/lady.py colours [NAME ...]  each look in the house's eight
                                                      colours (lady_colour.py), a card a look
+    py -3.13 -I script/character/lady.py check [NAME ...]  clipping caught by measure in every
+                                                     move a look is worn in (lady_check.py):
+                                                     fails if anything goes through anything
+    py -3.13 -I script/character/lady.py pictures    every picture of hers looked through for a
+                                                     thing drawn pink, its own picture not loaded
     py -3.13 -I script/character/lady.py episodes [s01e1 ...]  the series' episode pictures
                                                      (lady_episode.py), all 28 or the codes asked
     py -3.13 -I script/character/lady.py show        the 28 episodes on one sheet, a season a row
@@ -422,6 +427,12 @@ if __name__ == '__main__':
         case 'colours':
             import lady_colour
             lady_colour.run(words[1:])
+        case 'check':
+            import lady_check
+            sys.exit(1 if lady_check.run(words[1:]) else 0)
+        case 'pictures':
+            import lady_check
+            sys.exit(1 if lady_check.pictures() else 0)
         case 'index':
             index()
         case _:

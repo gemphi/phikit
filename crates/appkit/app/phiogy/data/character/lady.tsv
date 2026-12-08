@@ -403,35 +403,43 @@ link	../city/bc-11/index.html	Acro City	Six named zones, eleven event locations,
 # A look in a SKIRT (a wrap in its table) is pictured on her resting legs - the composed
 # poses of lady-posing.tsv, or vogue.tsv's poise and apose: the moves that bring her feet
 # together (sash, call), bend her double or seat her dragged the skirts through
-# themselves (7 December 2026; the measures at the top of this table). A look of shells
-# alone - trousers, a romper, the coat - holds the vogue moves or her own measured move
-# (lady-pose.tsv). A look's first row is its picture on the collection sheet; the sailor
-# and the saloon keep their own measured moves as a second row, the drama's own frames.
-# The three bead moves wait for the silver bead look.
+# themselves (7 December 2026; the measures at the top of this table).
+# EVERY move here is one `lady.py check` passes on its look - clipping caught by measure
+# (lady_check.py), never judged by eye. The vogue table's moves that rest a hand or an arm on
+# her (sash, poise, sit, perch, bend) pressed it into what she wore on the patrol, tent, towel
+# and fur looks, and her own measured kick and walk put a thigh through the saloon's skirt
+# and the sailor's waistband through its skirt: those rows are gone, and each look wears two
+# composed poses measured clean on it (the same day; each of patrol, tent, tunic, fur, floral
+# and towel was checked in all seven composed poses, and two that pass were taken). The
+# cowboy keeps her own measured stand, which passes. A look's first move is its picture on
+# the collection sheet. The three bead moves wait for the silver bead look.
 worn	lady-sailor	sailor	lady-posing	coquette	parade
-worn	lady-sailor	sailor	lady-pose	sailor-walk
 worn	lady-cowboy	cowboy	lady-pose	cowboy-stand
-worn	lady-floral	floral	lady-pose	chatty-bird
+worn	lady-floral	floral	lady-posing	look-back	hands-high
 worn	lady-beach	beach	lady-posing	parade	both-hips
 worn	lady-venus	venus	lady-posing	hands-high	both-hips
 worn	lady-ember	ember	lady-posing	open-arms	coquette
 worn	lady-recruit	recruit	lady-posing	parade	both-hips
-worn	lady-patrol	patrol	vogue	sash	poise
-worn	lady-tunic	tunic	lady-posing	preen-hair	coquette
+worn	lady-patrol	patrol	lady-posing	coquette	both-hips
+worn	lady-tunic	tunic	lady-posing	preen-hair	open-arms
 worn	lady-scarlet	scarlet	lady-posing	both-hips	look-back
-worn	lady-fur	fur	vogue	perch	sit
+worn	lady-fur	fur	lady-posing	both-hips	open-arms
 worn	lady-raven	raven	lady-posing	look-back	hands-high
 worn	lady-teal	teal	lady-posing	parade	open-arms
 worn	lady-seville	seville	lady-posing	coquette	look-back
-worn	lady-tent	tent	vogue	sit	poise
-worn	lady-towel	towel	vogue	poise	bend
+worn	lady-tent	tent	lady-posing	open-arms	hands-high
+worn	lady-towel	towel	lady-posing	look-back	parade
 # The MUSE line's lily dress (lady-lily.tsv), the seventeenth of her wardrobe.
 worn	lady-lily	lily	lady-posing	both-hips	parade
-# The first scene's blue-black (lady-saloon.tsv), the eighteenth: stood, and in its own
-# dance kick.
+# The first scene's blue-black (lady-saloon.tsv), the eighteenth: stood (its dance kick
+# is the first scene's alone: worn here it put her thigh through the skirt).
 worn	lady-saloon	saloon	lady-posing	open-arms
-worn	lady-saloon	saloon	lady-pose	saloon-kick
 # sheet: how tall a cell of the collection sheet is (pixels); ground: the sheet's ground
 # (the series is pure light: a white ground, dark ink).
 sheet	520
 ground	255	255	255
+# unpainted: a picture is drawn without a picture of its own (lady.py pictures) where red and
+# blue lie within the second share of each other and green under the first share of them -
+# the renderer's pink for what it could not load; more than the third share of a picture so, and
+# the picture is said.
+unpainted	0.33	0.18	0.01

@@ -7,7 +7,9 @@ instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	ea
 sheath	corset	0.006	1.050	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
 sheath	brief	0.004	0.880	1.052	any
 sheath	glove	0.003	-	-	with	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm.L.001	DEF-forearm.R.001
-sheath	tight	0.0015	0.13	0.93	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+# The tights end at 0.875, just under the brief's leg: to 0.930 their net lay in the
+# brief and came through it (lady.py check, 7 December 2026: 192 triangles).
+sheath	tight	0.0015	0.13	0.875	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
 net	tight	0.0022	aslant
 # The two tiers as one skirt: the drape flares less (0.30 for 0.50), and the cascade hangs
 # from it (lady_sewn.py) - inside it, leaving it at its hem, waved to the same count. Waved

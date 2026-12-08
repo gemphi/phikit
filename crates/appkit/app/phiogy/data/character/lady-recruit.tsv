@@ -8,7 +8,12 @@ sheath	tee	0.006	1.070	1.430	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-fore
 # (7 December 2026; lady.tsv's measures).
 shape	tee	both	-0.250:0.500	0.250:0.500	0.250:1.900	-0.250:1.900
 keep	tee
-layer	webbing	tee	0.005	under	1.105
+# The webbing is a shell of its own, its foot cut level by its outline: laid on the tee
+# (`layer ... under`) it ended on the tee's own foot, whose rim wavers, and came out ragged
+# along its lower edge (7 December 2026; the tunic's band was mended the same way).
+sheath	webbing	0.012	1.055	1.105	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+shape	webbing	both	-0.500:1.070	0.500:1.070	0.500:1.900	-0.500:1.900
+keep	webbing
 sheath	brief	0.004	0.880	1.072	any
 wrap	skirt	0.010	0.600	1.090	0.980	0.06
 hang	skirt

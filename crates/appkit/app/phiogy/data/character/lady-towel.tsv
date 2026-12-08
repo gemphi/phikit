@@ -3,8 +3,8 @@
 # doing the rest. Written as singer.tsv is.
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin
-sheath	towel	0.016	0.840	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
-sheath	fold	0.028	1.250	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	towel	0.010	0.840	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
+sheath	fold	0.016	1.250	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm	DEF-shoulder
 look	towel	towel
 look	fold	fold
 shine	towel	0.05	0.6

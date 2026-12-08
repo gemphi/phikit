@@ -3,7 +3,7 @@
 # a close white cap. Written as singer.tsv is.
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
-sheath	tunic	0.008	1.000	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+sheath	tunic	0.006	1.000	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
 # Its cap sleeves end on one straight line across each arm, 0.200 out from her middle,
 # just over her shoulder's cap (her arms rest level, shoulder joint 0.142): left to its
 # rule the sheath ran on to her elbows and ended there in steps (7 December 2026).
@@ -18,6 +18,10 @@ keep	sashband
 sheath	brief	0.004	0.880	1.002	any
 wrap	skirt	0.010	0.840	1.030	0.980	0.10
 hang	skirt
+# Sewn to the tunic, which is 6 mm so the skirt's top lies 2 clear of it: at 8, under a
+# skirt left to its own round, the tunic came through the skirt's top at her side (lady.py
+# check, 7 December 2026: 62 triangles).
+sewn	skirt	tunic	0.060
 turn	cap	cap	1.15	0.100:0	0.103:0.015	0.096:0.045	0.070:0.080	0:0.092
 set	cap	DEF-spine.006	crown	0.012	-2
 look	tunic	tunic

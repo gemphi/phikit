@@ -7,7 +7,10 @@ sheath	gown	0.006	0.800	1.305	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-for
 sheath	strap	0.012	1.300	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
 band	strap	0.055	0.012
 keep	strap
-wrap	frill	0.012	0.660	0.820	0.820	0.25
+# The frill hangs from her hips (0.900, where her trunk is whole) as a short flounce over
+# the gown's legs: begun at 0.820, round both her legs, its seam crossed the gap between
+# them and the gown came through it there (lady.py check, 7 December 2026: 36 triangles).
+wrap	frill	0.012	0.660	0.900	0.900	0.25
 wave	frill	0.018	12
 hang	frill
 # Its top is sewn onto the gown: left to its own round it stood off her thighs as a shelf,

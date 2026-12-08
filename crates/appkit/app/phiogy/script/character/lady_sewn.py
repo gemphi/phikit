@@ -54,6 +54,7 @@ EASE = 0.001  # metres a sewn wrap lies off the sheath it is sewn to
 FAR = 1.0     # metres out from her middle that her skin is looked for from
 TUCK = 0.004  # metres a hung wrap lies inside what it hangs from
 CLEAR = 0.002  # metres two wraps keep apart, or they are said to cross
+NEAR = 8       # tries at moving a wrap's point out until nothing of her is nearer than cloth lies
 
 whole = None  # wrap.build as it was, once `worn`
 
@@ -151,10 +152,20 @@ def kept_off(thing, middle, skin, off):
             continue
         way = Vector((v.co.x - middle.x, v.co.y - middle.y)) / own
         _, _, _, far = skin.ray_cast(Vector((middle.x + way.x * FAR, middle.y + way.y * FAR, v.co.z)), Vector((-way.x, -way.y, 0.0)), FAR)
-        if far is None or own >= FAR - far + off:
+        to = own if far is None else max(own, FAR - far + off)
+        # `off` along its own line is not `off` from her where her skin runs nearly along that
+        # line (under her seat, between her legs): there it lay within a brief's 4 mm of her and
+        # the brief came through it (lady.py check: the lily's petals, 14 triangles). So it is
+        # moved out until nothing of her is nearer than `off`.
+        for _ in range(NEAR):
+            _, _, _, gap = skin.find_nearest(Vector((middle.x + way.x * to, middle.y + way.y * to, v.co.z)))
+            if gap is None or gap >= off:
+                break
+            to += off - gap + EASE
+        if to <= own:
             continue
-        count, most = count + 1, max(most, FAR - far + off - own)
-        v.co.x, v.co.y = middle.x + way.x * (FAR - far + off), middle.y + way.y * (FAR - far + off)
+        count, most = count + 1, max(most, to - own)
+        v.co.x, v.co.y = middle.x + way.x * to, middle.y + way.y * to
     thing.data.update()
     return count, most
 

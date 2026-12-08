@@ -4,18 +4,30 @@
 # (lady_heel.py) is on her feet in every look.
 who	acro-lady
 instead	dress	dress_top	jacket	belt	shoe	necklace	earring_holder	earring_loop	earring_pearl	earring_pin	tail
-sheath	bodice	0.005	1.090	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
+sheath	bodice	0.007	1.090	1.420	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm
 # Its cap sleeves end on one straight line across each arm, 0.200 out from her middle,
 # just over her shoulder's cap: left to its rule the sheath ran on to her elbows and
 # ended there in steps (7 December 2026; lady.tsv's measures).
 shape	bodice	both	-0.200:0.500	0.200:0.500	0.200:1.900	-0.200:1.900
 keep	bodice
 open	bodice	1.240	1.420	0.004	0.050
-layer	collar	bodice	0.006	edge	0.075
-layer	waistband	bodice	0.005	under	1.125
+layer	collar	bodice	0.008	edge	0.075
+# The waistband is a shell of its own, 12 mm off her (4 clear of the skirt's top under it, as
+# the recruit's belt is; the collar stands at 15, 3 clear of it, as the safeguards ask: at 10
+# the band still went through the skirt over her navel, 10 triangles), its foot cut level, over a skirt sewn
+# to the bodice: laid on the bodice (`layer ... under`) over a skirt left to its own round,
+# it went through the skirt's top all the way round (lady.py check, 7 December 2026: 383
+# triangles in every move).
+sheath	waistband	0.012	1.075	1.125	without	DEF-hand	DEF-f_	DEF-thumb	DEF-palm	DEF-forearm	DEF-upper_arm
+shape	waistband	both	-0.500:1.095	0.500:1.095	0.500:1.900	-0.500:1.900
+keep	waistband
 sheath	brief	0.004	0.880	1.092	any
 wrap	skirt	0.010	0.840	1.100	1.050	0.14
 hang	skirt
+# Taken in over 100 mm, and the waistband's foot only 5 mm under the skirt's top: over 60, where
+# the skirt's own round spans the hollow of her back it had come away to the band's 10 mm
+# by the band's foot, and the band went through it there (lady.py check: 5 to 24 triangles).
+sewn	skirt	bodice	0.100
 # The beret: a soft flat dome, longer front to back as a head is, and its band.
 turn	beret	beret	1.12	0.118:0	0.121:0.012	0.098:0.038	0.052:0.052	0:0.056
 turn	band	band	1.12	0.0960:0	0.0985:0.004	0.0960:0.014
