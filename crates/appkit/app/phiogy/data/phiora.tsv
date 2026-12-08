@@ -18,6 +18,12 @@ given	PHI_API
 none	none
 wait	400
 answer	3000
+# How long an answer is waited for when the ask carries a body of its
+# own: Phiora takes and keeps every byte before it answers, so a file is
+# far slower than a question, and a person's first is the slowest of
+# all. Kept well past `answer`, which a file of any size, or one kept
+# away on S3, goes beyond every time.
+carry	30000
 # What it is asked by: an app's document ({key} is the app), who the
 # one asking is, and one of their own documents ({name} is its name).
 app	/app/{key}

@@ -174,19 +174,30 @@ impl Phiora {
         let fill = |line: &str| line.replace("{path}", &path).replace("{speak}", &self.speak).replace("{host}", &self.place.authority()).replace("{agent}", &self.agent()).replace("{cookie}", &self.cookie).replace("{length}", &body.len().to_string()).replace("{type}", kind);
         let lines = self.line.iter().filter(|(known, _)| known == row).map(|(_, line)| fill(line) + "\r\n");
         let asked = lines.collect::<String>() + "\r\n";
-        // Over the wire kept from the last answer; where the server let
-        // that go while it waited, over a new one.
-        match self.held.take().map(|wire| self.over(wire, asked.as_bytes(), body, told)) {
+        // An ask that carries a body of its own is waited for the longer:
+        // Phiora takes and keeps every byte before it answers.
+        let patience = self.time(match body.is_empty() {
+            true => "answer",
+            false => "carry",
+        });
+        // Over the wire kept from the last answer, told this ask's own
+        // patience; where the server let that go while it waited, over a
+        // new one.
+        let kept = self.held.take().map(|wire| {
+            _ = wire.get_ref().set_read_timeout(Some(patience));
+            self.over(wire, asked.as_bytes(), body, told)
+        });
+        match kept {
             Some(Ok(answer)) => Some(answer),
             Some(Err(Fault::Failed)) => None,
-            Some(Err(Fault::Gone)) | None => self.over(self.wire()?, asked.as_bytes(), body, told).ok(),
+            Some(Err(Fault::Gone)) | None => self.over(self.wire(patience)?, asked.as_bytes(), body, told).ok(),
         }
     }
 
-    /// A new wire to Phiora.
-    fn wire(&self) -> Option<BufReader<Wire>> {
+    /// A new wire to Phiora, which waits that long for its answer.
+    fn wire(&self, patience: Duration) -> Option<BufReader<Wire>> {
         let wire = reach(&self.place, self.time("wait")).ok()?;
-        wire.set_read_timeout(Some(self.time("answer"))).ok()?;
+        wire.set_read_timeout(Some(patience)).ok()?;
         Some(BufReader::new(wire))
     }
 
