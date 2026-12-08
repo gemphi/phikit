@@ -279,7 +279,10 @@ pub fn run(word: &[String]) {
     app.desk().view.set(view);
     *app.desk().now.album.borrow_mut() = app.desk().shot();
     let viewed = view.map(|_| PDeed::Open(crate::part::VIEW.to_string()));
-    // A machine not yet set up for work sync is taken through it as the window opens, every time, until it is.
+    // A machine not yet set up for work sync is joined to it as the window opens, but is NO LONGER TAKEN THROUGH
+    // IT: the drawer used to open over the window at every sign-in until an administrator connected the machine,
+    // which met a person who came to talk to their friends with a sync wizard before they had said hello (the
+    // user, 8 December 2026). Joining still happens here; the drawer is opened when a person asks for it.
     // Nobody browses as a guest: one who is not signed in meets the sign-in first, which then takes them there.
     let (kept, guest) = (!has("--forget"), app.desk().kept.guest());
     let asked = kept && app.desk().kept.at.is_some();
@@ -311,7 +314,7 @@ pub fn run(word: &[String]) {
     };
     let welcome = match (kept && guest, out) {
         (true, _) | (false, true) => None,
-        (false, false) => (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())).or(told),
+        (false, false) => told,
     };
     // One who begins at their rooms and named a room is in it, on the path, their rooms behind it.
     let inside = roomed.last().filter(|_| begin == Some(Way::step(HOME))).map(|_| Way::step(ROOM));
