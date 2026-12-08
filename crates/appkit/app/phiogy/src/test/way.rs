@@ -131,6 +131,19 @@ fn a_room_of_the_home_is_the_open_room_on_the_path_s_own_screen() {
     assert_eq!((said.len(), said.last().map(|one| one.text.as_str())), (before + 1, Some("from the path")));
     stage.lay(HAND, PMode::of_width(HAND.width));
     assert!(shown(&stage, &look).contains(&format!("Message {}", room.label)), "the line is empty again, its own words in it");
+    // A file picked for the room waits over its line, seen, until Send sends it (never at once, on a phone as at a desk).
+    let file = std::env::temp_dir().join("phiogy-way-pick.png");
+    std::fs::write(&file, b"a picture, for the test").expect("a file to pick");
+    let before = desk.said().len();
+    assert!(stage.tell(&format!("share {}", file.display())), "the page takes what the system brought back");
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(shown(&stage, &look).contains(&"phiogy-way-pick.png".to_string()), "picked and seen: {:?}", shown(&stage, &look));
+    assert_eq!(desk.said().len(), before, "and not sent yet");
+    assert!(press(&mut stage, &look, &format!("Message {}", room.label)));
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)), "Send sends what was picked, with no words");
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert_eq!(desk.said().len(), before + 1, "sent, a message of its own");
+    assert!(!shown(&stage, &look).contains(&"phiogy-way-pick.png".to_string()), "and it waits no more");
     // The way back is the home, the path still there: the rooms and their Join.
     assert!(stage.deed(&PDeed::Back));
     stage.lay(HAND, PMode::of_width(HAND.width));

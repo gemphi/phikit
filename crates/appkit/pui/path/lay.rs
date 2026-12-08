@@ -177,7 +177,7 @@ impl PLayer<'_> {
         // record a screen is about has none for it (no Call beside a
         // conversation that cannot be rung).
         let mute = text.is_empty() && line.value.contains('{') && matches!(kind, PKind::Small | PKind::Quiet | PKind::Button);
-        let bare = mute || record.is_some() && text.is_empty() && matches!(kind, PKind::Media | PKind::Say | PKind::Note | PKind::Text);
+        let bare = mute || record.is_some() && text.is_empty() && matches!(kind, PKind::Media | PKind::Tile | PKind::Say | PKind::Note | PKind::Text);
         (!bare).then(|| PItem { kind, place: line.place, text, go: fill(&line.go), key, on })
     }
 

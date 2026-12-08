@@ -95,9 +95,14 @@ room	top	middle	title	{room.name}	-
 room	top	end	small	Call	call
 room	who	middle	note	{room.note}	-
 room	talk	middle	list:message	-	-
+room	footpick	middle	list:pick	-	-
 room	foot	start	small	icon:image-plus	link:share
 room	foot	middle	field	Message {room.name}	-
 room	foot	end	small	Send	-
+row:pick	item	start	tile	{picture}	-
+row:pick	item	middle	name	{name}	-
+row:pick	item	middle	note	{note}	-
+row:pick	item	end	small	icon:x	-
 row:message	item	start	picture	{initial}	-
 row:message	item	middle	name	{name}	-
 row:message	item	middle	say	{note}	-
@@ -225,6 +230,7 @@ direct	top	start	back	‹	back
 direct	top	middle	title	{chat.name}	-
 direct	top	end	small	{chat.call}	call
 direct	talk	middle	list:line	-	-
+direct	footpick	middle	list:pick	-	-
 direct	foot	start	small	icon:image-plus	link:share
 direct	foot	middle	field	Message {chat.name}	-
 direct	foot	end	small	Send	-

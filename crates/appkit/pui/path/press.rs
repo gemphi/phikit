@@ -152,7 +152,9 @@ impl PPath {
         on.or_else(|| {
             let shown = |(at, _): &(usize, &(PGround, PRect))| *at < laid.fixed.0 || laid.clip.contains(place);
             let line = laid.ground.iter().enumerate().filter(shown).map(|(_, ground)| ground).find(|(kind, rect)| matches!(kind, PGround::Item | PGround::Within) && rect.contains(place)).map(|(_, rect)| *rect)?;
-            let mut going = laid.piece.iter().filter(|piece| line.contains(piece.rect.center())).filter(takes);
+            // Only what goes somewhere: a control that does something
+            // to the line (drops it, adds a person) wants its own press.
+            let mut going = laid.piece.iter().filter(|piece| line.contains(piece.rect.center()) && !piece.go.is_empty());
             let one = going.next().cloned();
             one.filter(|_| going.next().is_none())
         })

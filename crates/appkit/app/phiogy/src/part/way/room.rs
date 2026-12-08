@@ -24,6 +24,8 @@ pub(super) const FOOT: &str = "foot";
 /// What a press on the room's share control asks the app for (a link
 /// only the app can follow), and the word a chosen file comes back with.
 pub(super) const SHARE: &str = "share";
+/// The kind a file picked for the room is while it waits to be sent.
+pub(super) const PICK: &str = "pick";
 /// A message's fields: its writer's letter, the picture it carries, and
 /// the files it carries that are no picture.
 const INITIAL: &str = "initial";
@@ -36,7 +38,12 @@ impl Way {
     /// picture it carries, and its other files each with how large it is.
     fn spoken(&self, kind: &str, one: &Message, word: &PTable) -> PRecord {
         let desk = &self.desk;
-        let by = match one.who == desk.site.me {
+        // The person's own, by the site's name for them or by Phiora's:
+        // what came back from Phiora is theirs as much as what this
+        // window wrote.
+        let me = desk.kept.me();
+        let own = me[desk.kept.word("me.id")].as_str().unwrap_or_default().to_string();
+        let by = match one.who == desk.site.me || (!own.is_empty() && one.who == own) {
             true => desk.text.get("way.you").to_string(),
             false => one.by.clone(),
         };
@@ -91,17 +98,52 @@ impl Way {
     }
 
     /// What is watched for a room's screen: how much was said in it, how
-    /// many files are on their way and how many were not sent. Another
-    /// number once any of that changed, so the room is drawn again when
-    /// somebody else wrote in it. Nothing for any other screen.
+    /// many of its pictures were read (a picture somebody shared is drawn
+    /// once it is), how many files are on their way and how many were
+    /// not sent. Another number once any of that changed, so the room is
+    /// drawn again though nobody touched it. Nothing for any other screen.
     pub(super) fn heard(&self, screen: &str) -> Option<u64> {
         let kept = &self.desk.kept;
-        Some(()).filter(|_| Way::talks(screen)).map(|_| (self.desk.said().len() + kept.going().len() * 1_000 + kept.refused().len() * 1_000_000) as u64)
+        Some(()).filter(|_| Way::talks(screen)).map(|_| {
+            let said = self.desk.said();
+            let read: usize = said.iter().map(|one| one.image.len()).sum();
+            (said.len() + read * 1_000 + kept.going().len() * 1_000_000 + kept.refused().len() * 1_000_000_000) as u64
+        })
     }
 
-    /// Say what was typed in the open room. `false` for nothing but spaces.
+    /// The files picked for the open room and not sent yet, each a
+    /// record: its name, how large it is, and itself where it is a
+    /// picture (the user, 7 December 2026: a picked picture must be seen
+    /// before it goes).
+    pub(super) fn picked(&self) -> Vec<PRecord> {
+        let (word, site) = (PTable::read(data::SHARE), PTable::read(data::SITE));
+        self.chosen.borrow().iter().map(|path| {
+            let file = std::path::Path::new(path);
+            let name = file.file_name().map(|name| name.to_string_lossy().to_string()).unwrap_or_default();
+            let ending = file.extension().map(|ending| ending.to_string_lossy().to_lowercase()).unwrap_or_default();
+            let shown = match site.get("posted.kind").split(' ').any(|kind| kind == ending) {
+                true => format!("{}{}", site.get("posted"), path.replace('\\', "/").trim_start_matches('/')),
+                false => String::new(),
+            };
+            let size = std::fs::metadata(file).map(|file| file.len()).unwrap_or_default();
+            PRecord::new(PICK, &name, &large(size, word.get("size.unit")), "").with(PICTURE, &shown)
+        }).collect()
+    }
+
+    /// Drop the picked file of that name. `false` when none has it.
+    pub(super) fn drop_chosen(&self, name: &str) -> bool {
+        let mut chosen = self.chosen.borrow_mut();
+        let at = chosen.iter().position(|path| std::path::Path::new(path).file_name().is_some_and(|file| file.to_string_lossy() == name));
+        at.map(|at| chosen.remove(at)).is_some()
+    }
+
+    /// Send what was picked for the open room, each file in a message of
+    /// its own, then say what was typed in it. `false` where there was
+    /// nothing picked and nothing but spaces typed.
     pub(super) fn send(&self, text: &str) -> bool {
-        self.desk.write(text)
+        let chosen: Vec<String> = std::mem::take(&mut *self.chosen.borrow_mut());
+        let sent = chosen.iter().filter(|path| self.desk.post(path)).count() > 0;
+        self.desk.write(text) || sent
     }
 
     /// Ask the system for files of this disk to share in the open room.
@@ -110,10 +152,11 @@ impl Way {
         true
     }
 
-    /// A file the system brought back (`share <path>`) is shared in the
-    /// open room. `false` for any other word.
+    /// A file the system brought back (`share <path>`) is picked for the
+    /// open room: it stands over the room's line until Send sends it, on
+    /// a phone as at a desk. `false` for any other word.
     pub(super) fn shared(&self, word: &str) -> bool {
-        let path = word.strip_prefix(SHARE).and_then(|rest| rest.strip_prefix(' '));
-        path.is_some_and(|path| self.desk.post(path))
+        let path = word.strip_prefix(SHARE).and_then(|rest| rest.strip_prefix(' ')).map(str::trim).filter(|path| !path.is_empty());
+        path.map(|path| self.chosen.borrow_mut().push(path.to_string())).is_some()
     }
 }

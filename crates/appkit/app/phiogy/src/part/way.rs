@@ -68,6 +68,9 @@ pub struct Way {
     fault: RefCell<String>,
     pick: PPicks,
     out: Cell<bool>,
+    /// The files picked for the open room, by their paths: they stand
+    /// over its line until Send sends them (`way/room.rs`).
+    chosen: RefCell<Vec<String>>,
 }
 
 impl Way {
@@ -75,7 +78,7 @@ impl Way {
     pub fn view(desk: Desk) -> PPath {
         let table = Rc::new(PScreens::read(data::SCREEN, data::SCREEN_RECORD));
         let (first, wish) = (Way::first(&desk), desk.wish.clone());
-        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default() };
+        let way = Way { desk, coming: Wait::default(), signing: Wait::default(), login: RefCell::default(), fault: RefCell::default(), pick: PPicks::default(), out: Cell::default(), chosen: RefCell::default() };
         let text = desk_text(&way);
         PPath::new(PATH, first, table, Rc::new(way), wish).worded(&text.0, &text.1)
     }
@@ -240,8 +243,11 @@ impl PGuide for Way {
                 self.ask(&login);
                 true
             }
-            // What was written in the room's line is said in the room.
+            // What was written in the room's line is said in the room,
+            // after the files picked for it; a picked file's own
+            // control drops it.
             (ROOM | room::DIRECT, room::FOOT) => self.send(&typed(room::FOOT)),
+            (ROOM | room::DIRECT, name) => self.drop_chosen(name),
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
             _ => false,

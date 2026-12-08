@@ -155,6 +155,10 @@ impl Way {
         if kind == MEMORY && !self.desk.kept.guest() {
             return Some(self.memory());
         }
+        // What was picked for the open room and not sent yet.
+        if kind == super::room::PICK {
+            return Some(self.picked());
+        }
         // The open room's own talk, though nothing was said in it yet.
         if [super::room::MESSAGE, super::room::LINE].contains(&kind) {
             return Some(self.talk(kind));
