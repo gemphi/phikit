@@ -173,7 +173,11 @@ impl PLayer<'_> {
         // A part of a record's row that has nothing to show is not laid: a
         // message with no picture has no block for one, one with no
         // words no line for them.
-        let bare = record.is_some() && text.is_empty() && matches!(kind, PKind::Media | PKind::Say | PKind::Note | PKind::Text);
+        // Nor is what is pressed where it has no word to say: the
+        // record a screen is about has none for it (no Call beside a
+        // conversation that cannot be rung).
+        let mute = text.is_empty() && line.value.contains('{') && matches!(kind, PKind::Small | PKind::Quiet | PKind::Button);
+        let bare = mute || record.is_some() && text.is_empty() && matches!(kind, PKind::Media | PKind::Say | PKind::Note | PKind::Text);
         (!bare).then(|| PItem { kind, place: line.place, text, go: fill(&line.go), key, on })
     }
 

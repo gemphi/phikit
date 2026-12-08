@@ -267,6 +267,8 @@ friend.message	Message
 way.members	{n} members
 # Who a message of the person's own is by, in the path's room.
 way.you	You
+# What rings somebody from a conversation with them: the assistant has none.
+way.call	Call
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept

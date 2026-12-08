@@ -5,7 +5,7 @@
 //! Same row, same region; a list alone in its row is lines of its own.
 
 use super::lay::{PGround, PLayer, PUnit, tall};
-use super::part::{GAP, NAV, PKind, PPiece};
+use super::part::{GAP, NAV, PKind, PPiece, wide as across};
 use super::row::{self, PItem, PShape};
 use super::table::PThird;
 use crate::pui::core::{PPoint, PRect};
@@ -70,14 +70,24 @@ impl PLayer<'_> {
         PUnit::of(high, piece, Some(PGround::Item))
     }
 
-    /// The main places: a kind's records side by side, each as wide as
-    /// the others, the one whose screen is shown the one a person is in.
+    /// The main places: a kind's records side by side, the one whose
+    /// screen is shown the one a person is in. Each is as wide as its
+    /// word and an equal share of what is left, so a long word keeps as
+    /// much room round it as a short one and none touches its ground's
+    /// edge; where the words leave nothing, each is as wide as the others.
     pub(super) fn places(&self, kind: &str, wide: f32) -> PUnit {
         let (gap, high, all) = (self.paint.size(GAP) / 2.0, self.paint.size(NAV), self.record(kind));
-        let each = ((wide - gap * all.len().saturating_sub(1) as f32) / all.len().max(1) as f32).max(0.0);
+        let room = (wide - gap * all.len().saturating_sub(1) as f32).max(0.0);
+        let word: Vec<f32> = all.iter().map(|one| across(self.paint, PKind::Nav, &one.name)).collect();
+        let spare = (room - word.iter().sum::<f32>()) / all.len().max(1) as f32;
+        let each: Vec<f32> = word.iter().map(|word| match spare > 0.0 {
+            true => word + spare,
+            false => room / all.len().max(1) as f32,
+        }).collect();
+        let left = |index: usize| each[..index].iter().sum::<f32>() + index as f32 * gap;
         let piece = all.iter().enumerate().map(|(index, one)| PPiece {
             kind: PKind::Nav,
-            rect: PRect::new(index as f32 * (each + gap), 0.0, each, high),
+            rect: PRect::new(left(index), 0.0, each[index], high),
             line: vec![one.name.clone()],
             go: one.go.clone(),
             key: one.name.clone(),

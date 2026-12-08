@@ -223,7 +223,7 @@ row:chat	item	middle	note	{note}	-
 row:chat	item	end	quiet	›	direct
 direct	top	start	back	‹	back
 direct	top	middle	title	{chat.name}	-
-direct	top	end	small	Call	call
+direct	top	end	small	{chat.call}	call
 direct	talk	middle	list:line	-	-
 direct	foot	start	small	icon:image-plus	link:share
 direct	foot	middle	field	Message {chat.name}	-

@@ -34,6 +34,9 @@ const OPEN: &str = "open";
 /// its corner.
 const PICTURE: &str = "picture";
 const TAG: &str = "tag";
+/// A conversation's field for the word that rings the other: none where
+/// nobody can be rung.
+const CALL: &str = "call";
 /// A record's field for the letter its mark shows.
 const INITIAL: &str = "initial";
 /// The kind the person who is signed in is, where a screen is about them.
@@ -197,7 +200,8 @@ impl Way {
         // One the person began, or one the site itself has with somebody.
         let person = self.desk.direct_with(&open).or_else(|| self.desk.plate(&open).map(|plate| plate.with).filter(|with| !with.is_empty()))?;
         let member = self.desk.site.member(&person)?;
-        Some(PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)))
+        // Somebody can be rung; the assistant, above, cannot.
+        Some(PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)).with(CALL, self.desk.text.get("way.call")))
     }
 
     /// Open what a record of Phiogy's own is, itself: a host at its first
