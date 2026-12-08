@@ -248,13 +248,18 @@ impl PGuide for Way {
         }
     }
 
-    fn said(&self, _screen: &str) -> Option<String> {
+    fn said(&self, screen: &str) -> Option<String> {
         let fault = self.fault.borrow().clone();
         match (fault.is_empty(), self.coming.busy()) {
             (false, _) => Some(fault),
             (true, true) => Some(self.desk.text.get("signin.sending").to_string()),
-            (true, false) => None,
+            // In a room: why a file that was chosen was not sent.
+            (true, false) => self.unsent(screen),
         }
+    }
+
+    fn watch(&self, screen: &str) -> Option<u64> {
+        self.heard(screen)
     }
 
     fn busy(&self) -> bool {

@@ -78,6 +78,27 @@ impl Way {
         room.is_some_and(|room| self.desk.open_here(&room).is_some())
     }
 
+    /// Whether a screen is a room's or a conversation's own.
+    fn talks(screen: &str) -> bool {
+        [super::ROOM, DIRECT].contains(&screen)
+    }
+
+    /// Under the room's line: why the file chosen last was not sent
+    /// (`kept/media.rs`), in the app's own words. Nothing on any other
+    /// screen, and nothing while every file went.
+    pub(super) fn unsent(&self, screen: &str) -> Option<String> {
+        Some(self.desk.kept.refused()).filter(|_| Way::talks(screen)).and_then(|mut why| why.pop())
+    }
+
+    /// What is watched for a room's screen: how much was said in it, how
+    /// many files are on their way and how many were not sent. Another
+    /// number once any of that changed, so the room is drawn again when
+    /// somebody else wrote in it. Nothing for any other screen.
+    pub(super) fn heard(&self, screen: &str) -> Option<u64> {
+        let kept = &self.desk.kept;
+        Some(()).filter(|_| Way::talks(screen)).map(|_| (self.desk.said().len() + kept.going().len() * 1_000 + kept.refused().len() * 1_000_000) as u64)
+    }
+
     /// Say what was typed in the open room. `false` for nothing but spaces.
     pub(super) fn send(&self, text: &str) -> bool {
         self.desk.write(text)

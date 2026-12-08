@@ -5,7 +5,7 @@
 use appkit::pui::core::{PEvent, PMode};
 use appkit::pui::window::{PDeed, PStage};
 
-use super::{DESK, HAND, press, shown, staged};
+use super::{DESK, HAND, icon, press, shown, staged};
 use crate::part::Way;
 
 /// Go to a screen of the path, in a hand.
@@ -136,4 +136,36 @@ fn a_room_of_the_home_is_the_open_room_on_the_path_s_own_screen() {
     stage.lay(HAND, PMode::of_width(HAND.width));
     let text = shown(&stage, &look);
     assert!(text.contains(&"Join".to_string()) && text.contains(&room.label), "back at the home: {text:?}");
+    // A main place stands on the home: the way back from You is the home, never off the path.
+    assert!(press(&mut stage, &look, "You"), "the foot's You");
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(!shown(&stage, &look).contains(&"Join".to_string()), "on the person's own screen");
+    assert!(stage.deed(&PDeed::Back));
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(shown(&stage, &look).contains(&"Join".to_string()), "back from You is the home");
+}
+
+/// The way back from a collection's screen (the phigals) is the screen a
+/// person came by, at a desk and in a hand.
+#[test]
+fn the_way_back_from_a_collection_is_the_screen_before_it() {
+    for size in [HAND, DESK] {
+        let (_app, mut stage, look) = staged(size);
+        let lay = |stage: &mut PStage| stage.lay(size, PMode::of_width(size.width));
+        assert!(stage.deed(&PDeed::Jump(0)) | stage.deed(&Way::step("profile")));
+        lay(&mut stage);
+        // The row is far down the person's own screen: the wheel brings it into sight first.
+        // (Drawn once, the screen knows how much of it there is to turn.)
+        shown(&stage, &look);
+        let middle = appkit::pui::core::PPoint::new(size.width / 2.0, size.height / 2.0);
+        stage.send(&PEvent::Scroll(middle, appkit::pui::core::PPoint::new(0.0, -2000.0)));
+        lay(&mut stage);
+        assert!(press(&mut stage, &look, "Your phigal"), "the row opens the phigals");
+        lay(&mut stage);
+        assert!(shown(&stage, &look).contains(&"Choose your phigal".to_string()), "{:?}", shown(&stage, &look));
+        assert!(icon(&mut stage, &look, "chevron-left"), "the way back takes the press, {size:?}");
+        lay(&mut stage);
+        let text = shown(&stage, &look);
+        assert!(text.contains(&"Your phigal".to_string()) && !text.contains(&"Choose your phigal".to_string()), "back on the person's own screen, {size:?}: {text:?}");
+    }
 }

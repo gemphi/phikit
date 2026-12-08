@@ -79,6 +79,14 @@ pub trait PGuide {
         false
     }
 
+    /// What the app watches for a screen that may change though nothing
+    /// of the screen moves (what others wrote in a room): a number that
+    /// is another once it changed, asked on the theme's beat. Nothing
+    /// for a screen it watches nothing for.
+    fn watch(&self, _screen: &str) -> Option<u64> {
+        None
+    }
+
     /// A word told to the screen from outside it: what the system brought
     /// back for something the app asked it (a file that was chosen, as
     /// `<word> <path>`). `true` when the app did something with it.

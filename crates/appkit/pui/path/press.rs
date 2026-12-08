@@ -109,8 +109,12 @@ impl PPath {
         if self.table.has(to) && self.guide.leave(&self.screen, to, &piece.key, &typed) {
             // One of the main places is a place to begin from, not a
             // step further: the pages before it go.
+            // And it stands on the first of them, which is home: the
+            // way back from any other is there, never off the path.
+            let home = self.laid.borrow().piece.iter().find(|one| one.kind == PKind::Nav).map(|one| one.go.clone());
+            let under = home.filter(|home| piece.kind == PKind::Nav && home != to && self.table.has(home)).map(|home| PPath::step(&self.page, &home));
             let before = Some(PDeed::Jump(0)).filter(|_| piece.kind == PKind::Nav);
-            self.wish.borrow_mut().extend(before.into_iter().chain([PPath::step(&self.page, to)]));
+            self.wish.borrow_mut().extend(before.into_iter().chain(under).chain([PPath::step(&self.page, to)]));
         }
     }
 

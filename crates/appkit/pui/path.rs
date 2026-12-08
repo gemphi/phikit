@@ -60,6 +60,8 @@ pub(super) const BLINK: u64 = 2;
 pub(super) const ZOOM_TURN: f32 = 240.0;
 pub(super) const ZOOM_MOST: f32 = 4.0;
 /// The two rows a hold on a line floats, by their names.
+/// The row of a screen that is a talk: what was said, the newest last.
+pub(super) const TALK: &str = "talk";
 pub const COPY: &str = "copy";
 pub const PASTE: &str = "paste";
 
@@ -79,6 +81,11 @@ pub struct PPath {
     /// and where it was drawn in the window.
     laid: RefCell<PLaid>,
     lift: Cell<f32>,
+    /// Whether what scrolls keeps to its foot: a talk (a row of that
+    /// name) opens at what was said last and follows what is said next,
+    /// until a person turns it back to read; at its foot again, it
+    /// follows again.
+    foot: Cell<bool>,
     /// Where a map is panned to, how far it is zoomed, and the drag that
     /// pans it: where the pointer went down and where the map stood then.
     pan: Cell<PPoint>,
@@ -99,7 +106,7 @@ pub struct PPath {
 impl PPath {
     /// The path as the page `page` of the trail, on its first screen.
     pub fn new(page: &str, first: &str, table: Rc<PScreens>, guide: Rc<dyn PGuide>, wish: PWish) -> PPath {
-        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), pan: Cell::default(), zoom: Cell::new(1.0), grab: Cell::default(), origin: Cell::default(), pulse: Cell::default(), menu: None, word: [COPY.to_string(), PASTE.to_string()], seen: RefCell::default() }
+        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), foot: Cell::default(), pan: Cell::default(), zoom: Cell::new(1.0), grab: Cell::default(), origin: Cell::default(), pulse: Cell::default(), menu: None, word: [COPY.to_string(), PASTE.to_string()], seen: RefCell::default() }
     }
 
     /// The layout: the one the person chose, else what the width says.
@@ -184,6 +191,12 @@ impl PDraw for PPath {
                     false => (layer.lay(whole, self.lift.get()), self.lift.get()),
                 }
             }
+        };
+        // A talk at its foot stays there as it grows: laid again from
+        // its foot where more was said than is in sight.
+        let (laid, lift) = match self.foot.get() && layer.maps().is_none() && laid.more > lift {
+            true => (layer.lay(whole, laid.more), laid.more),
+            false => (laid, lift),
         };
         self.lift.set(lift.min(laid.more));
         let filled = self.guide.filled() && self.mode() != PMode::Spatial;
