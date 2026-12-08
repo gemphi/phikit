@@ -58,7 +58,7 @@ impl Hosts {
             true => self.desk.icon(&place.icon).to_string(),
             false => String::new(),
         };
-        vec![place.id.clone(), place.label.clone(), icon, String::new(), text.fill("host.members", "n", &grouped(place.count)), String::new(), face]
+        vec![place.id.clone(), place.label.clone(), icon, String::new(), members(text, place.count), String::new(), face]
     }
 
     /// The host a drawer is about.
@@ -112,7 +112,7 @@ impl Hosts {
             }).collect(),
             // Its name, and how many are in it, at the drawer's top; its
             // mark under, where it has one.
-            "host.head" => self.open().map(|place| vec![vec![place.id.clone(), place.label.clone(), text.fill("host.members", "n", &grouped(place.count))]]).unwrap_or_default(),
+            "host.head" => self.open().map(|place| vec![vec![place.id.clone(), place.label.clone(), members(text, place.count)]]).unwrap_or_default(),
             "host.mark" => self.open().and_then(|place| self.card(&place).get(6).filter(|face| !face.is_empty()).map(|face| vec![vec![place.id.clone(), place.label.clone(), face.clone()]])).unwrap_or_default(),
             "host.about" => self.open().map(|place| {
                 let rows = [("host.fact.name", place.label.clone()), ("host.fact.members", grouped(place.count)), ("host.fact.here", grouped(place.online)), ("host.fact.rooms", grouped(place.plate.len() as u64))];
@@ -260,5 +260,17 @@ impl PView for Venue {
 
     fn swipe(&mut self, way: i32) -> bool {
         self.form.swipe(way)
+    }
+}
+
+/// How many are in a host, for its card and for its drawer's head:
+/// NOTHING where none are counted yet, rather than "0 members", which
+/// reads as a fault on a store with nothing in it (the user, 8 December
+/// 2026: every host said "0 members" on a fresh store). `present.rs`
+/// already guards its own counts the same way, with `count > 0`.
+fn members(text: &appkit::service::PTable, count: u64) -> String {
+    match count > 0 {
+        true => text.fill("host.members", "n", &grouped(count)),
+        false => String::new(),
     }
 }
