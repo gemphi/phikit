@@ -20,15 +20,29 @@ wait	400
 answer	3000
 # How long an answer is waited for when the ask carries a body of its
 # own: Phiora takes and keeps every byte before it answers, so a file is
-# far slower than a question, and a person's first is the slowest of
-# all. Kept well past `answer`, which a file of any size, or one kept
-# away on S3, goes beyond every time. Measured on this machine against a
-# store with nothing in it yet: a member's very first file took 26.0 s
-# from Open to the message, a second member's 7.3 s, and a 40 MB one
-# about 7 s. A slower machine, or a store kept away on S3, is slower
-# again, so the wait is held far above the worst seen: losing a file a
-# person has already waited for costs more than waiting on a server
-# that is truly gone, which is read on a thread of its own.
+# far slower than a question. Kept well past `answer`, which a file of
+# any size goes beyond.
+#
+# Phiora is Postgres. That is the store this number must be chosen
+# against, and it has NOT been measured yet - the dev Postgres
+# (docker-compose.dev.yml, .env.dev) was down when the timings were
+# taken. Nothing below is the real store; a test store is only a test
+# store.
+#
+# What was measured, for what it is worth: Phiora once recounted its
+# whole items table before answering every write, and a member's first
+# file took 26.0 s. That is mended (puikit 84e1dd8e). On a scratch store
+# afterwards a first share took under a second and a 40 MB file 0.8 s,
+# against about 5 to 6 s unmended. It says the mend works; it does not
+# say what Postgres does, and it must not be read as if it did.
+#
+# So the wait stays far above anything yet seen, for the case nobody has
+# timed at all: the carrying itself. A phone on a mobile line sending a
+# large file waits on its own link, not on Phiora, and minutes are
+# ordinary there. Losing a file a person has already waited for costs
+# more than waiting on a server that is truly gone, and that waiting is
+# done on a thread of its own, so nothing a person is looking at is held
+# up by it. Lower this only against a measured Postgres.
 carry	120000
 # What it is asked by: an app's document ({key} is the app), who the
 # one asking is, and one of their own documents ({name} is its name).
