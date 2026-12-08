@@ -419,6 +419,10 @@ size	path.tile	56
 size	path.grid	4
 size	path.grid.side	6
 size	path.swatch.fade	0.7
+# The map (Snap Map, pui/path/atlas.rs): how wide a friend's avatar is,
+# and the name under it.
+size	path.pin	52
+size	path.pin.name	18
 # How much of the one blue an icon's ground has at its lit side, before
 # it runs to nothing (the user, 7 December 2026: every icon on a ground
 # that disappears).

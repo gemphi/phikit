@@ -123,6 +123,18 @@ row:surface	item	start	name	{name}	-
 row:surface	item	middle	note	{note}	-
 row:surface	item	end	small	Use	{go}
 home	foot	middle	nav:nav	-	-
+map	top	start	title	Map	-
+map	top	end	picture	{me.initial}	profile
+map	world	middle	map:where	-	-
+map	foot	middle	nav:nav	-	-
+friend	top	start	back	‹	back
+friend	top	middle	title	{@where.name}	-
+friend	face	middle	photo	{@where.initial}	-
+friend	face	middle	name	{@where.name}	-
+friend	face	middle	note	{@where.note}	-
+friend	at	middle	text	At {@where.at}	-
+friend	space	middle	space	-	-
+friend	foot	middle	button	Message	inbox
 feed	top	start	title	Feed	-
 feed	top	end	small	New post	compose
 feed	posts	middle	list:post	-	-

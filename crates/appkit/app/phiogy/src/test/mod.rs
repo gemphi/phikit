@@ -21,6 +21,7 @@ mod left;
 #[cfg(not(target_family = "wasm"))]
 mod library;
 mod make;
+mod map;
 mod material;
 #[cfg(not(target_family = "wasm"))]
 mod once;

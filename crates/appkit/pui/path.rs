@@ -10,6 +10,7 @@
 //! (`path/lay.rs`), and what only the app can say or do the guide's
 //! (`path/guide.rs`).
 
+mod atlas;
 mod bar;
 mod collection;
 mod column;
@@ -53,6 +54,10 @@ pub const SURFACE: &str = "surface";
 pub const LINK: &str = "link:";
 /// How many of the theme's beats a caret shows for, and then is gone for.
 pub(super) const BLINK: u64 = 2;
+/// How far a turn of the wheel zooms the map, and how far out it zooms at
+/// the most (the map never zooms in past its own size).
+pub(super) const ZOOM_STEP: f32 = 0.2;
+pub(super) const ZOOM_MOST: f32 = 4.0;
 /// The two rows a hold on a line floats, by their names.
 pub const COPY: &str = "copy";
 pub const PASTE: &str = "paste";
@@ -73,6 +78,11 @@ pub struct PPath {
     /// and where it was drawn in the window.
     laid: RefCell<PLaid>,
     lift: Cell<f32>,
+    /// Where a map is panned to, how far it is zoomed, and the drag that
+    /// pans it: where the pointer went down and where the map stood then.
+    pan: Cell<PPoint>,
+    zoom: Cell<f32>,
+    grab: Cell<Option<(PPoint, PPoint)>>,
     origin: Cell<PPoint>,
     /// The beats since the line that has the keys last took one: its
     /// caret shows on the even pairs, so it blinks.
@@ -88,7 +98,7 @@ pub struct PPath {
 impl PPath {
     /// The path as the page `page` of the trail, on its first screen.
     pub fn new(page: &str, first: &str, table: Rc<PScreens>, guide: Rc<dyn PGuide>, wish: PWish) -> PPath {
-        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), origin: Cell::default(), pulse: Cell::default(), menu: None, word: [COPY.to_string(), PASTE.to_string()], seen: RefCell::default() }
+        PPath { frame: PRect::default(), table, guide, wish, page: page.to_string(), screen: first.to_string(), field: RefCell::default(), aim: None, laid: RefCell::default(), lift: Cell::default(), pan: Cell::default(), zoom: Cell::new(1.0), grab: Cell::default(), origin: Cell::default(), pulse: Cell::default(), menu: None, word: [COPY.to_string(), PASTE.to_string()], seen: RefCell::default() }
     }
 
     /// The layout: the one the person chose, else what the width says.
@@ -99,6 +109,13 @@ impl PPath {
     /// The screen shown, by its own name.
     pub fn screen(&self) -> &str {
         &self.screen
+    }
+
+    /// The kind a map screen places, where the screen shown is one: a map
+    /// pans and zooms where a column scrolls (`atlas.rs`).
+    pub(super) fn atlas_kind(&self) -> Option<String> {
+        let shown = self.table.version(&self.screen, self.mode());
+        self.table.part(&shown).find_map(|line| line.part.strip_prefix(atlas::MAP).map(str::to_string))
     }
 
     /// What a field of the screen shown is kept under: the screen, then
@@ -154,11 +171,18 @@ impl PDraw for PPath {
         // Where its room changed (a phone's keyboard came up) or the keys
         // went to another line, the line that has them is turned into
         // sight (`column.rs`); after that a person scrolls as they like.
-        let now = (whole.size.height, self.aim.clone());
-        let keyed = |piece: &PPiece| piece.kind == PKind::Field && self.aim.as_deref() == Some(self.key(&piece.key).as_str());
-        let (laid, lift) = match self.seen.replace(now.clone()) != now {
-            true => layer.sighted(whole, self.lift.get(), &keyed),
-            false => (layer.lay(whole, self.lift.get()), self.lift.get()),
+        // A map pans and zooms where a column scrolls: it is laid as it
+        // stands (`atlas.rs`), not turned into the sight of a line.
+        let (laid, lift) = match layer.maps() {
+            Some(_) => (layer.atlas(whole, self.pan.get(), self.zoom.get().max(1.0)), 0.0),
+            None => {
+                let now = (whole.size.height, self.aim.clone());
+                let keyed = |piece: &PPiece| piece.kind == PKind::Field && self.aim.as_deref() == Some(self.key(&piece.key).as_str());
+                match self.seen.replace(now.clone()) != now {
+                    true => layer.sighted(whole, self.lift.get(), &keyed),
+                    false => (layer.lay(whole, self.lift.get()), self.lift.get()),
+                }
+            }
         };
         self.lift.set(lift.min(laid.more));
         let filled = self.guide.filled() && self.mode() != PMode::Spatial;

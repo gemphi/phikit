@@ -3,9 +3,9 @@
 //! what it does with a press, a hold, a key and a turn of the wheel.
 
 use super::part::PKind;
-use super::{BLINK, COPY, PPath, kept};
+use super::{BLINK, COPY, PPath, ZOOM_MOST, ZOOM_STEP, kept};
 use crate::pui::block::PItem;
-use crate::pui::core::{PEvent, PRect, PView};
+use crate::pui::core::{PEvent, PPoint, PRect, PView};
 use crate::pui::window::PDeed;
 
 impl PView for PPath {
@@ -26,6 +26,10 @@ impl PView for PPath {
         if known && id != self.screen {
             self.screen = id.to_string();
             self.lift.set(0.0);
+            // A map opens at rest: no pan, no zoom, nothing grabbed.
+            self.pan.set(PPoint::default());
+            self.zoom.set(1.0);
+            self.grab.set(None);
             let first = self.table.part(id).find(|line| line.part == "field").filter(|_| self.table.flow(id).is_some()).map(|line| line.row.clone());
             self.aim = first.map(|row| self.key(&row));
         }
@@ -76,7 +80,15 @@ impl PView for PPath {
             PEvent::PointerDown(at) => {
                 let Some(piece) = self.under(at.plus(self.origin.get())) else {
                     self.aim = None;
-                    return false;
+                    // An empty spot on the map begins a pan; anywhere else
+                    // a press on nothing is nothing.
+                    return match self.atlas_kind() {
+                        Some(_) => {
+                            self.grab.set(Some((at, self.pan.get())));
+                            true
+                        }
+                        None => false,
+                    };
                 };
                 match piece.kind {
                     PKind::Field => {
@@ -109,6 +121,21 @@ impl PView for PPath {
                 self.menu = Some((self.key(&piece.key), piece.rect));
                 true
             }
+            // A drag pans the map it began on; the let-go ends the pan.
+            PEvent::PointerMove(at) => match self.grab.get() {
+                Some((from, pan)) => {
+                    self.pan.set(pan.plus(at.minus(from)));
+                    true
+                }
+                None => false,
+            },
+            PEvent::PointerUp(_) => self.grab.replace(None).is_some(),
+            // Over a map the wheel zooms in and out, never past its own
+            // size; anywhere else it scrolls what is under it.
+            PEvent::Scroll(_, by) if self.atlas_kind().is_some() => {
+                let zoom = (self.zoom.get() + by.y * ZOOM_STEP).clamp(1.0, ZOOM_MOST);
+                self.zoom.replace(zoom) != zoom
+            }
             PEvent::Scroll(_, by) => {
                 let (lift, most) = (self.lift.get(), self.laid.borrow().more);
                 self.lift.set((lift - by.y).clamp(0.0, most));
@@ -116,5 +143,17 @@ impl PView for PPath {
             }
             _ => false,
         }
+    }
+
+    /// While a map is panned it holds the pointer, so the drag that pans
+    /// it is not read as a swipe from one screen to the next.
+    fn holds(&self) -> bool {
+        self.grab.get().is_some()
+    }
+
+    /// A swipe across a map pans it; it is never a swipe from one screen
+    /// to the next (a map has its own way back, its top row).
+    fn swipe(&mut self, _way: i32) -> bool {
+        self.atlas_kind().is_some()
     }
 }

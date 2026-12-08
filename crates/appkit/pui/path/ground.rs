@@ -97,6 +97,15 @@ pub fn draw(paint: &mut dyn PPaint, kind: PGround, rect: PRect, side: bool, fill
             label(paint, rect, inner, PLight::Soft, false, "");
         }
         (PGround::Ridge, _) => label(paint, rect, rect.size.width.min(rect.size.height) / 2.0, PLight::Strong, false, ""),
+        // The map: one lit surface the avatars stand on, set into the box
+        // as a compartment is, and lit the stronger so it reads as a place
+        // apart (`atlas.rs`). Never a fill: the kit's one light, as every
+        // ground.
+        (PGround::Atlas, _) => {
+            let set = paint.color(SET);
+            paint.round(rect, inner, set);
+            label(paint, rect, inner, PLight::Strong, false, "");
+        }
         // A block's ground has less of a corner at its bottom left.
         // What floats over the screen stands on the window's own
         // ground, so what is under it does not show through.
