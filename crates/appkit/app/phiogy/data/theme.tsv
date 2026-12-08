@@ -433,6 +433,9 @@ color	path.fill	#ffffff99
 # The faint shade a compartment of the box is set into its rim with,
 # under its own light.
 color	path.part	#d6e4ff73
+# The faint shade of the one blue a field is set in with, under its own
+# light, so all of its shape is seen on the row it stands in (the board).
+color	path.field.shade	#2f6bff14
 # How wide a radio's ring is: a radio is a ring in the one blue, never a
 # fill and never another colour (the user, 6 December 2026); the one
 # picked has its dot.

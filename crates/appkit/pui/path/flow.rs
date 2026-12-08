@@ -44,7 +44,9 @@ impl PLayer<'_> {
         if let Some(text) = called {
             let block = PRect::new(room.origin.x, top, room.size.width, row + gap / 2.0);
             laid.ground.push((PGround::Row, block));
-            laid.piece.push(self.words(PKind::Title, &text, PPoint::new(block.origin.x + gap, block.center().y - high(self.paint, PKind::Title) / 2.0), false, false));
+            // In the middle of its block, as the board has it.
+            let across = wide(self.paint, PKind::Title, &text);
+            laid.piece.push(self.words(PKind::Title, &text, PPoint::new(block.center().x - across / 2.0, block.center().y - high(self.paint, PKind::Title) / 2.0), false, false));
             top += block.size.height + gap;
         }
         let at = self.table.at(flow, self.screen).0;
@@ -91,7 +93,10 @@ impl PLayer<'_> {
         let flow = self.table.flow(self.screen).unwrap_or_default().to_string();
         self.listed(&flow, thin_room, &mut laid);
         // The step: its top row, its foot, and between them its rows.
-        let (room, pad) = (double_room, PPoint::new(gap / 2.0, gap / 3.0));
+        // A row keeps the same room round what stands in it as in the
+        // phone's column, so a field and a button show the ground they
+        // stand on.
+        let (room, pad) = (double_room, self.pad());
         let own = self.paint.theme().size(OWN).unwrap_or(room.size.width).min(room.size.width);
         let left = room.origin.x + (room.size.width - own) / 2.0;
         let head = self.unit(self.screen, None, room.size.width, pad, &|name| name == TOP);

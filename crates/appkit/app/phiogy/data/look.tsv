@@ -42,6 +42,9 @@ blue	size	shade.share	0.9
 blue	size	shade.rest	0.8
 blue	size	shade.soft	0.6
 blue	size	shade.strong	1
+# The light falls from the lit edge at once and is gone by 64%, as the board draws it: no level stretch before
+# the slope, so a ground shows no place where it changes.
+blue	size	light.from	0
 blue	size	light.to	0.64
 blue	size	window.glass	0
 blue	size	window.sweep	0
@@ -65,6 +68,7 @@ blue-dark	size	shade.share	0.2
 blue-dark	size	shade.rest	0.8
 blue-dark	size	shade.soft	0.5
 blue-dark	size	shade.strong	1
+blue-dark	size	light.from	0
 blue-dark	size	light.to	0.64
 blue-dark	size	window.glass	0
 blue-dark	size	window.sweep	0
@@ -79,6 +83,7 @@ blue-dark	color	path.soft	#16244a
 blue-dark	color	path.link	#8fb0ff
 blue-dark	color	path.fill	#8cafff14
 blue-dark	color	path.part	#040a1c73
+blue-dark	color	path.field.shade	#8cafff0f
 glass	color	window.fill	#1e1e1c
 glass	color	modal.tint	#1e1e1cd9
 glass	color	line.ink	#ffffff24
