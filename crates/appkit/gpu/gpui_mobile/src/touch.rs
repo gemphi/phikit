@@ -8,9 +8,12 @@
 //! * a finger that moves further is a pan: the wheel turned by as far as
 //!   it moved, at where it went down, so what was under it scrolls with
 //!   the finger;
-//! * a second finger while one is down is not followed.
+//! * a second finger while one is down is not followed;
+//! * the last finger off the glass takes the pointer with it: the pointer
+//!   leaves the window, as a desk's does, so what lit under it (a
+//!   control's name shown over it) goes out instead of staying lit.
 
-use gpui::{Modifiers, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, PlatformInput, Point, ScrollDelta, ScrollWheelEvent, TouchPhase, px};
+use gpui::{Modifiers, MouseButton, MouseDownEvent, MouseExitEvent, MouseMoveEvent, MouseUpEvent, Pixels, PlatformInput, Point, ScrollDelta, ScrollWheelEvent, TouchPhase, px};
 
 /// How far a finger moves before a tap becomes a pan, in points.
 pub const SLOP: Pixels = px(8.);
@@ -70,6 +73,11 @@ fn press(at: Point<Pixels>, button: MouseButton) -> Vec<PlatformInput> {
     ]
 }
 
+/// The pointer leaves the window from where the finger lifted.
+fn leave(at: Point<Pixels>) -> PlatformInput {
+    PlatformInput::MouseExited(MouseExitEvent { position: at, pressed_button: None, modifiers: Modifiers::default() })
+}
+
 impl Touch {
     /// Whether a finger is down.
     pub fn down(&self) -> bool {
@@ -78,8 +86,9 @@ impl Touch {
 
     /// What a finger did, as the pointer's events, in the window's points.
     pub fn feel(&mut self, id: u64, phase: Phase, at: Point<Pixels>) -> Vec<PlatformInput> {
+        let was = self.down();
         let held = self.finger.filter(|finger| finger.id == id);
-        match (phase, held) {
+        let mut said = match (phase, held) {
             (Phase::Down, None) if self.finger.is_none() => {
                 self.finger = Some(Finger { id, start: at, last: at, panning: false, since: std::time::Instant::now() });
                 // The pointer is where the finger is, for what lights under it.
@@ -114,6 +123,8 @@ impl Touch {
             }
             // Another finger, or one the system never said went down.
             _ => Vec::new(),
-        }
+        };
+        said.extend((was && !self.down()).then(|| leave(at)));
+        said
     }
 }

@@ -27,7 +27,7 @@ mod tone;
 use std::borrow::Cow;
 use std::rc::Rc;
 
-use gpui::{App, Bounds, Context, FocusHandle, IntoElement, KeyDownEvent, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Render, ScrollWheelEvent, TitlebarOptions, Window, WindowBackgroundAppearance, WindowBounds, WindowControlArea, WindowOptions, canvas, div, prelude::*, px, size};
+use gpui::{App, Bounds, Context, FocusHandle, IntoElement, KeyDownEvent, MouseButton, MouseDownEvent, MouseExitEvent, MouseMoveEvent, MouseUpEvent, Render, ScrollWheelEvent, TitlebarOptions, Window, WindowBackgroundAppearance, WindowBounds, WindowControlArea, WindowOptions, canvas, div, prelude::*, px, size};
 
 use crate::pui::core::{PAsset, PEvent, PGlass, PMode, PPoint, PSheet, PSize};
 use crate::pui::window::{PCaption, PGrip, PStage};
@@ -45,6 +45,9 @@ pub const FILE: &str = "text.file";
 pub const BEAT: &str = "screen.beat";
 /// The shortest a beat is, in thousandths of a second: a frame.
 const FRAME: u64 = 16;
+/// Where the pointer is once it has left the window: far off every part,
+/// so nothing is under it.
+const NOWHERE: f32 = -1.0e6;
 
 /// A stage in a window.
 pub struct PScreen {
@@ -106,6 +109,15 @@ impl PScreen {
     fn hover(&mut self, event: &MouseMoveEvent, _: &mut Window, cx: &mut Context<Self>) {
         let at = PPoint::new(event.position.x.as_f32(), event.position.y.as_f32());
         if self.stage.send(&PEvent::PointerMove(at)) {
+            cx.notify();
+        }
+    }
+
+    /// The pointer left the window (on a phone, the finger lifted): what
+    /// lit under it goes out, as it would were the pointer moved off it.
+    /// A button still held keeps its part, as a drag out of the window does.
+    fn leave(&mut self, event: &MouseExitEvent, _: &mut Window, cx: &mut Context<Self>) {
+        if event.pressed_button.is_none() && self.stage.send(&PEvent::PointerMove(PPoint::new(NOWHERE, NOWHERE))) {
             cx.notify();
         }
     }
@@ -253,7 +265,7 @@ impl Render for PScreen {
         // resized from, the cursor for that.
         let hand = self.stage.hand().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_pointer());
         let edge = self.stage.edge().into_iter().map(|rect| div().absolute().left(px(rect.origin.x)).top(px(rect.origin.y)).w(px(rect.size.width)).h(px(rect.size.height)).cursor_col_resize());
-        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_down(MouseButton::Right, cx.listener(Self::hold)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
+        div().size_full().relative().track_focus(&self.focus).on_mouse_down(MouseButton::Left, cx.listener(Self::press)).on_mouse_down(MouseButton::Right, cx.listener(Self::hold)).on_mouse_up(MouseButton::Left, cx.listener(Self::lift)).on_mouse_move(cx.listener(Self::hover)).on_mouse_exit(cx.listener(Self::leave)).on_scroll_wheel(cx.listener(Self::wheel)).on_key_down(cx.listener(Self::key)).child(paint).children(hand).children(edge).children(grip)
     }
 }
 

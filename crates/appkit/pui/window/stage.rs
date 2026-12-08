@@ -362,7 +362,17 @@ impl PStage {
         if let (PEvent::PointerDown(_), Some(part)) = (event, &under) {
             self.hold(part);
         }
-        taken
+        // The part the pointer was over hears the move that takes it
+        // elsewhere, or out of the window, so what it lit goes out. The
+        // move is outside it, so it is handed over as to a part that
+        // holds the pointer (`stage/hold.rs`), not sent by where it is.
+        let left = match event {
+            PEvent::PointerMove(_) => self.over.and_then(|was| self.slot.iter().rev().find(|slot| slot.rect.contains(was)).map(|slot| slot.part.clone())).filter(|was| under.as_ref() != Some(was)),
+            _ => None,
+        };
+        let view = left.and_then(|part| self.content.iter_mut().find(|(known, _)| *known == part));
+        let told = view.is_some_and(|(_, view)| view.respond(&event.seen_from(view.frame().origin)));
+        taken || told
     }
 
     fn give(&mut self, name: &str, event: &PEvent) -> bool {
