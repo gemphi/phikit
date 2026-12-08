@@ -81,6 +81,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Small if piece.line.first().is_some_and(|word| word.starts_with(super::part::ICON)) => super::shown::piece(paint, piece),
         // A small button is a ground of its own, against what holds it.
         PKind::Small => {
+            super::shown::shade(paint, rect, half);
             label(paint, rect, half, PLight::Strong, piece.end, "");
             centred(paint, piece, link);
         }
@@ -90,7 +91,10 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Nav | PKind::Tab => {
             match piece.on {
                 true => paint.round(rect, half, blue),
-                false => label(paint, rect, half, PLight::Strong, piece.end, ""),
+                false => {
+                    super::shown::shade(paint, rect, half);
+                    label(paint, rect, half, PLight::Strong, piece.end, "");
+                }
             }
             let word = match piece.on {
                 true => on_blue,
@@ -99,10 +103,17 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             centred(paint, piece, word);
         }
         // Where a picture or a reel shows: a ground, never a fill.
+        // A word that is a picture's address (it names where the
+        // picture is, as `file:` or the app's own store does) is shown as
+        // that picture, whole; any other word stands in for one.
         PKind::Media | PKind::Reel => {
             let round = paint.size(LINE);
             label(paint, rect, round, PLight::Strong, piece.end, "");
-            centred(paint, piece, dim);
+            let word = piece.line.first().map(String::as_str).unwrap_or_default();
+            match word.split_once(':').is_some_and(|(store, name)| !store.is_empty() && !store.contains(' ') && !name.is_empty()) {
+                true => paint.picture(word, rect, round, PFit::Whole),
+                false => centred(paint, piece, dim),
+            }
         }
         PKind::Say => words(paint, &PPiece { side: PThird::Start, ..piece.clone() }, rect, ink),
         // An icon is never on a solid fill (the user, 6 December 2026):
@@ -126,6 +137,9 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
                 _ => paint.theme().word(BEAK).unwrap_or_default().to_string(),
             };
             paint.outline(&beak, rect);
+            if !piece.on {
+                super::shown::shade(paint, rect, half);
+            }
             match (piece.on, piece.faint) {
                 (true, _) => paint.round(rect, half, blue),
                 (false, true) => label(paint, rect, half, PLight::Soft, piece.end, ""),

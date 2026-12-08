@@ -2,10 +2,10 @@
 //! hosts, its people and the person's conversations stand where the
 //! table has stand-ins, and a press opens the thing itself.
 
-use appkit::pui::core::PMode;
+use appkit::pui::core::{PEvent, PMode};
 use appkit::pui::window::{PDeed, PStage};
 
-use super::{DESK, HAND, press, shown, staged};
+use super::{DESK, HAND, icon, press, shown, staged};
 use crate::part::Way;
 
 /// Go to a screen of the path, in a hand.
@@ -99,4 +99,73 @@ fn the_hosts_the_people_and_the_conversations_are_the_site_s_own() {
     stage.lay(HAND, PMode::of_width(HAND.width));
     let opened = site.venue.iter().filter(|venue| venue.plate.iter().any(|plate| plate.with.is_empty())).filter_map(|venue| venue.plate.first()).any(|plate| plate.id == *desk.open.borrow());
     assert!(opened, "a host's first room is open: {} (the first host's is {room})", desk.open.borrow());
+}
+
+/// A room pressed on the path's home is the open room on the path's own
+/// screen (`part/way/room.rs`): its name heads it, what was said in it
+/// stands in it and none of the table's stand-ins, what is written in
+/// its line and sent with Enter is said in it and the line is empty
+/// again; and the way back is the home, the path still there.
+#[test]
+fn a_room_of_the_home_is_the_open_room_on_the_path_s_own_screen() {
+    let (app, mut stage, look) = staged(HAND);
+    let desk = app.desk();
+    go(&mut stage, "home");
+    let begun = desk.open.borrow().clone();
+    let room = desk.site.venue.iter().flat_map(|venue| &venue.plate).find(|plate| plate.with.is_empty() && plate.id != begun).expect("another room of the site's").clone();
+    // A press on the room's name, not only on its Join.
+    assert!(press(&mut stage, &look, &room.label), "the line takes the press");
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert_eq!(*desk.open.borrow(), room.id, "it is the open room");
+    let text = shown(&stage, &look);
+    assert!(text.contains(&format!("Message {}", room.label)), "the path's own room, its line named for it: {text:?}");
+    let first = desk.said().first().map(|one| one.by.clone());
+    assert!(first.iter().all(|by| text.contains(by)), "who spoke in it stands in it: {first:?} in {text:?}");
+    // Written and sent with Enter: said in the room, and the line empty again.
+    // The line has the keys once it is pressed (a list keeps a phone's keyboard away until then).
+    let before = desk.said().len();
+    assert!(press(&mut stage, &look, &format!("Message {}", room.label)), "the line takes the keys");
+    "from the path".chars().for_each(|key| _ = stage.send(&PEvent::KeyDown(key)));
+    assert!(stage.send(&PEvent::KeyDown(PEvent::ENTER)), "Enter sends");
+    let said = desk.said();
+    assert_eq!((said.len(), said.last().map(|one| one.text.as_str())), (before + 1, Some("from the path")));
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(shown(&stage, &look).contains(&format!("Message {}", room.label)), "the line is empty again, its own words in it");
+    // The way back is the home, the path still there: the rooms and their Join.
+    assert!(stage.deed(&PDeed::Back));
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    let text = shown(&stage, &look);
+    assert!(text.contains(&"Join".to_string()) && text.contains(&room.label), "back at the home: {text:?}");
+    // A main place stands on the home: the way back from You is the home, never off the path.
+    assert!(press(&mut stage, &look, "You"), "the foot's You");
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(!shown(&stage, &look).contains(&"Join".to_string()), "on the person's own screen");
+    assert!(stage.deed(&PDeed::Back));
+    stage.lay(HAND, PMode::of_width(HAND.width));
+    assert!(shown(&stage, &look).contains(&"Join".to_string()), "back from You is the home");
+}
+
+/// The way back from a collection's screen (the phigals) is the screen a
+/// person came by, at a desk and in a hand.
+#[test]
+fn the_way_back_from_a_collection_is_the_screen_before_it() {
+    for size in [HAND, DESK] {
+        let (_app, mut stage, look) = staged(size);
+        let lay = |stage: &mut PStage| stage.lay(size, PMode::of_width(size.width));
+        assert!(stage.deed(&PDeed::Jump(0)) | stage.deed(&Way::step("profile")));
+        lay(&mut stage);
+        // The row is far down the person's own screen: the wheel brings it into sight first.
+        // (Drawn once, the screen knows how much of it there is to turn.)
+        shown(&stage, &look);
+        let middle = appkit::pui::core::PPoint::new(size.width / 2.0, size.height / 2.0);
+        stage.send(&PEvent::Scroll(middle, appkit::pui::core::PPoint::new(0.0, -2000.0)));
+        lay(&mut stage);
+        assert!(press(&mut stage, &look, "Your phigal"), "the row opens the phigals");
+        lay(&mut stage);
+        assert!(shown(&stage, &look).contains(&"Choose your phigal".to_string()), "{:?}", shown(&stage, &look));
+        assert!(icon(&mut stage, &look, "chevron-left"), "the way back takes the press, {size:?}");
+        lay(&mut stage);
+        let text = shown(&stage, &look);
+        assert!(text.contains(&"Your phigal".to_string()) && !text.contains(&"Choose your phigal".to_string()), "back on the person's own screen, {size:?}: {text:?}");
+    }
 }

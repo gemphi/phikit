@@ -35,6 +35,10 @@ blue	color	line.ink	#e2e8f2
 blue	color	text.ink	#0f1a2e
 blue	color	text.dim	#5b6b85
 blue	color	icon.ink	#0f1a2e
+# The bar and the caption (the window's own buttons among them) and the tabs wear the look's inks too, or in the
+# dark blue they are the base theme's dark grey on a dark ground and cannot be seen.
+blue	color	activity.ink	#0f1a2e
+blue	color	tab.ink	#5b6b85
 blue	color	control.ink	#0f1a2e
 blue	color	control.accent	#2f6bff
 blue	color	shade.light	#ffffff
@@ -61,6 +65,8 @@ blue-dark	color	line.ink	#ffffff14
 blue-dark	color	text.ink	#eef3ff
 blue-dark	color	text.dim	#9fb2d9
 blue-dark	color	icon.ink	#eef3ff
+blue-dark	color	activity.ink	#eef3ff
+blue-dark	color	tab.ink	#9fb2d9
 blue-dark	color	control.ink	#eef3ff
 blue-dark	color	control.accent	#2f6bff
 blue-dark	color	shade.light	#8cafff
@@ -84,6 +90,7 @@ blue-dark	color	path.link	#8fb0ff
 blue-dark	color	path.fill	#8cafff14
 blue-dark	color	path.part	#040a1c73
 blue-dark	color	path.field.shade	#8cafff0f
+blue-dark	color	path.icon.shade	#8cafff0f
 glass	color	window.fill	#1e1e1c
 glass	color	modal.tint	#1e1e1cd9
 glass	color	line.ink	#ffffff24

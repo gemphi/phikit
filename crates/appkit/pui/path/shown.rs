@@ -23,12 +23,28 @@ pub const TINT: &str = "path.icon.ground";
 /// the disappearing bgs"). Light alone does not show on a lit layer,
 /// where an icon often stands; its own colour does, on any.
 pub(super) fn ground(paint: &mut dyn PPaint, rect: PRect, radius: f32, end: bool) {
+    shade(paint, rect, radius);
     let (blue, share) = (paint.color(BLUE), paint.theme().size(TINT).unwrap_or(0.2));
     let (lit, gone) = (PColor { a: share, ..blue }, PColor { a: 0.0, ..blue });
     match end {
         false => paint.blend(rect, radius, lit, gone, 90.0),
         true => paint.blend(rect, radius, gone, lit, 90.0),
     }
+}
+
+/// The theme's token for the faint shade a small ground of its own is
+/// set in with, under its light: an icon's, a mark's, a small button's,
+/// one of the main places'.
+pub const SHADE: &str = "path.icon.shade";
+
+/// That shade, under a ground whose light is gone before its far side:
+/// with nothing under it the far third of a round is not there, and it
+/// reads as cut off flat; with it all of the shape is seen, as the
+/// board draws it.
+pub(super) fn shade(paint: &mut dyn PPaint, rect: PRect, radius: f32) {
+    // A theme that names none lays nothing.
+    let shade = Some(paint.color(SHADE)).filter(|shade| shade.a > 0.0);
+    shade.into_iter().for_each(|shade| paint.round(rect, radius, shade));
 }
 
 /// A colour as a table writes it: `#rrggbb`.

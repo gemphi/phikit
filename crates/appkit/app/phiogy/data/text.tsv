@@ -265,6 +265,8 @@ friend.add	Add a friend
 friend.search	Search people
 friend.message	Message
 way.members	{n} members
+# Who a message of the person's own is by, in the path's room.
+way.you	You
 friend.ask	Add friend
 friend.cancel	Cancel request
 friend.accept	Accept
