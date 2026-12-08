@@ -22,8 +22,14 @@ answer	3000
 # own: Phiora takes and keeps every byte before it answers, so a file is
 # far slower than a question, and a person's first is the slowest of
 # all. Kept well past `answer`, which a file of any size, or one kept
-# away on S3, goes beyond every time.
-carry	30000
+# away on S3, goes beyond every time. Measured on this machine against a
+# store with nothing in it yet: a member's very first file took 26.0 s
+# from Open to the message, a second member's 7.3 s, and a 40 MB one
+# about 7 s. A slower machine, or a store kept away on S3, is slower
+# again, so the wait is held far above the worst seen: losing a file a
+# person has already waited for costs more than waiting on a server
+# that is truly gone, which is read on a thread of its own.
+carry	120000
 # What it is asked by: an app's document ({key} is the app), who the
 # one asking is, and one of their own documents ({name} is its name).
 app	/app/{key}
