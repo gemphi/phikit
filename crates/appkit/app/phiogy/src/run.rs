@@ -196,9 +196,16 @@ pub fn run(word: &[String]) {
     let (over, shown) = (caller::over(word), film.clone());
     let app = app.carried(Rc::new(move || caller::engine(&over, &shown)));
     given(word, "--look").iter().for_each(|look| _ = app.desk().shade.turn(look));
-    // The page it opens on: its space is wished for, and shown once
-    // the window stands.
-    given(word, "--room").iter().for_each(|room| _ = app.desk().show(room));
+    // The page it opens on. A window that keeps nothing (`--forget`, a
+    // picture of the desk's own shell) has its space wished for, shown
+    // once the window stands. Any other begins on the path, and the room
+    // is made the open one for the path's own room screen (below): the
+    // space's wish would take the path's pages away again.
+    let roomed = given(word, "--room");
+    roomed.iter().for_each(|room| match has("--forget") {
+        true => _ = app.desk().show(room),
+        false => _ = app.desk().open_here(room),
+    });
     // What it was given to write is written in the room it is on. Asked
     // what it reads, it says all of it, and ends when Phiora has what
     // changed.
@@ -295,7 +302,7 @@ pub fn run(word: &[String]) {
     // Everybody begins on the path (part/way.rs, the user, 6 December 2026: a full screen with a way back, never an
     // overlay): a guest at its welcome, one the house has not let in where they wait, anyone else at their rooms.
     // A window that keeps nothing (`--forget`, a picture) begins on none; `--screen` shows any screen of it.
-    use crate::part::way::{HOME, WAITING, WELCOME, Way};
+    use crate::part::way::{HOME, ROOM, WAITING, WELCOME, Way};
     let begin = match (kept && guest, out, kept) {
         (true, ..) => Some(Way::step(WELCOME)),
         (false, true, _) => Some(Way::step(WAITING)),
@@ -306,8 +313,10 @@ pub fn run(word: &[String]) {
         (true, _) | (false, true) => None,
         (false, false) => (asked && !app.desk().work.joined(&app.desk().kept)).then(|| PDeed::Open(crate::part::work::WORK.to_string())).or(told),
     };
+    // One who begins at their rooms and named a room is in it, on the path, their rooms behind it.
+    let inside = roomed.last().filter(|_| begin == Some(Way::step(HOME))).map(|_| Way::step(ROOM));
     let screen = given(word, "--screen").into_iter().map(|screen| Way::step(&screen));
-    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(begin).chain(welcome).chain(screen);
+    let deed = show.chain(pick).chain(given(word, "--open").into_iter().map(PDeed::Open)).chain(viewed).chain(begin).chain(inside).chain(welcome).chain(screen);
     deed.for_each(|deed| _ = stage.window.apply(&deed));
     // A tool is told to the viewer as a word: the stage does what was
     // wished for after an event, and what that wished for after another.
