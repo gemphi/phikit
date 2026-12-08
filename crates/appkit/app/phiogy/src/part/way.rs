@@ -37,7 +37,7 @@ const SIGNIN: &str = "signin";
 const CODE: &str = "code";
 const NAME: &str = "name";
 const CONFIRM: &str = "confirm";
-const ROOM: &str = "room";
+pub const ROOM: &str = "room";
 const PROFILE: &str = "profile";
 const PEOPLE: &str = "people";
 /// The row a screen's field is in, and the row that sends a code again.
