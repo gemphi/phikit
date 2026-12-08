@@ -42,6 +42,11 @@ const POINT: f32 = 160.0;
 const DOWNLOAD: &str = "Download";
 /// Where Android keeps its fonts.
 const FONTS: &str = "/system/fonts";
+
+unsafe extern "C" {
+    /// The C library's ending of the process at once, with none of its teardown (`AndroidHost::end`).
+    fn _exit(status: i32) -> !;
+}
 const SHARED: &str = "Android";
 /// The folder of the app's own that the files chosen are copied into.
 const CHOSEN: &str = "chosen";
@@ -245,8 +250,14 @@ impl Host for AndroidHost {
     /// Android ends the activity (Back, a change the app does not take itself, or memory) and may start another in
     /// this same process. Ending the process instead, the system starts it afresh for the next one: the person's
     /// documents and session are on disk, and nothing of the old app runs on.
+    ///
+    /// It ends at once (`_exit`): `exit` would first run the system libraries' own teardown, and the graphics
+    /// library's (EGL) takes a lock it has already destroyed, so every ending was a crash (SIGABRT, seen on the
+    /// emulator 8 December 2026). Nothing of the app's is lost by it: Rust runs no destructors on `exit` either, and
+    /// what the app keeps it has already written.
     fn end(&self) {
-        std::process::exit(0);
+        // SAFETY: `_exit` ends the process at once; nothing runs after it.
+        unsafe { _exit(0) }
     }
 
     fn keyboard(&self, shown: bool) {
