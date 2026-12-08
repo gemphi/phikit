@@ -61,7 +61,10 @@ impl PLayer<'_> {
         let pin = self.paint.size(PIN);
         let share = |record: &PRecord, field: &str| record.field(field).and_then(|word| word.parse::<f32>().ok()).unwrap_or(0.5);
         self.record(kind).iter().flat_map(|record| {
-            let at = PPoint::new(room.origin.x + pan.x + share(record, X) * room.size.width * zoom, room.origin.y + pan.y + share(record, Y) * room.size.height * zoom);
+            // About the map's middle: what is there stays there, and
+            // the rest stands `zoom` times as far from it.
+            let from = |share: f32, long: f32| long / 2.0 + (share - 0.5) * long * zoom;
+            let at = PPoint::new(room.origin.x + pan.x + from(share(record, X), room.size.width), room.origin.y + pan.y + from(share(record, Y), room.size.height));
             self.pin(record, at, pin)
         }).collect()
     }

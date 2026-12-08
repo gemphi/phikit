@@ -3,7 +3,7 @@
 //! what it does with a press, a hold, a key and a turn of the wheel.
 
 use super::part::PKind;
-use super::{BLINK, COPY, PPath, ZOOM_MOST, ZOOM_STEP, kept};
+use super::{BLINK, COPY, PPath, ZOOM_MOST, ZOOM_TURN, kept};
 use crate::pui::block::PItem;
 use crate::pui::core::{PEvent, PPoint, PRect, PView};
 use crate::pui::window::PDeed;
@@ -133,7 +133,7 @@ impl PView for PPath {
             // Over a map the wheel zooms in and out, never past its own
             // size; anywhere else it scrolls what is under it.
             PEvent::Scroll(_, by) if self.atlas_kind().is_some() => {
-                let zoom = (self.zoom.get() + by.y * ZOOM_STEP).clamp(1.0, ZOOM_MOST);
+                let zoom = (self.zoom.get() * 2f32.powf(by.y / ZOOM_TURN)).clamp(1.0, ZOOM_MOST);
                 self.zoom.replace(zoom) != zoom
             }
             PEvent::Scroll(_, by) => {

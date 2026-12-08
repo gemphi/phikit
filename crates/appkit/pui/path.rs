@@ -54,9 +54,10 @@ pub const SURFACE: &str = "surface";
 pub const LINK: &str = "link:";
 /// How many of the theme's beats a caret shows for, and then is gone for.
 pub(super) const BLINK: u64 = 2;
-/// How far a turn of the wheel zooms the map, and how far out it zooms at
-/// the most (the map never zooms in past its own size).
-pub(super) const ZOOM_STEP: f32 = 0.2;
+/// How far the wheel is turned, in the pixels a window says it turned
+/// by, for the map to stand twice as far apart, and how far out it zooms
+/// at the most (the map never zooms in past its own size).
+pub(super) const ZOOM_TURN: f32 = 240.0;
 pub(super) const ZOOM_MOST: f32 = 4.0;
 /// The two rows a hold on a line floats, by their names.
 pub const COPY: &str = "copy";

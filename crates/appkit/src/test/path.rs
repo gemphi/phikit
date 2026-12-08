@@ -325,3 +325,25 @@ fn a_mark_has_a_beak_a_block_less_of_a_corner_and_a_radio_is_a_ring_in_the_one_b
     });
     assert_eq!(lit, Some((true, false)));
 }
+
+#[test]
+fn a_line_of_a_list_takes_a_press_anywhere_on_it() {
+    // Rooms, each a line with its name and one button that goes to the room.
+    let screen = "home	rooms	middle	list:room	-	-
+row:room	item	start	name	{name}	-
+row:room	item	end	small	Join	room
+room	top	start	back	-	back
+";
+    let (look, wish, slow) = (PLook::read(LOOK), PWish::default(), Rc::new(Slow::default()));
+    let table = Rc::new(PScreens::read(screen, RECORD));
+    let mut path = PPath::new("screen", "home", table.clone(), slow.clone(), wish.clone());
+    path.set_frame(PHONE);
+    let mut sheet = PSheet::new(&look);
+    path.draw(&mut sheet, PPoint::default());
+    let laid = PLayer { paint: &sheet, table: &table, guide: &PPlain, screen: "home", mode: PMode::Mobile }.lay(PHONE, 0.0);
+    // A press on the name, which goes nowhere itself, is a press on the line: it goes where the line's one button goes.
+    let name = laid.piece.iter().find(|piece| piece.kind == PKind::Name && piece.line[0] == "Music").expect("the room's name").rect;
+    assert!(path.respond(&PEvent::PointerDown(name.center())), "the line takes the press");
+    assert_eq!(slow.asked.borrow().last().map(|(from, to, _)| (from.as_str(), to.as_str())), Some(("home", "room")));
+    assert_eq!(wish.borrow_mut().split_off(0), [PDeed::Go(PStep::new("screen", "room", "room"))]);
+}

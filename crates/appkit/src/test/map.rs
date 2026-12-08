@@ -127,13 +127,18 @@ fn a_drag_pans_the_map_and_the_wheel_zooms_it() {
     assert!((now.x - (was.x + by.x)).abs() < 1.0 && (now.y - (was.y + by.y)).abs() < 1.0, "every place moved by the drag: {was:?} -> {now:?}");
     assert!(path.respond(&PEvent::PointerUp(empty.plus(by))), "the let-go ends the pan");
     assert!(!path.respond(&PEvent::PointerMove(empty)), "and after it, a move pans nothing");
-    // The wheel zooms the map out: the places spread apart.
+    // The wheel zooms the map about its middle: the places spread apart,
+    // by as much as the wheel turned (a window says that in pixels, some
+    // sixty a notch), never flung out of sight by one notch.
     let spread = |path: &mut PPath| {
         let (a, b) = (at(path, "A"), at(path, "O"));
         (a.x - b.x).abs() + (a.y - b.y).abs()
     };
     let near = spread(&mut path);
-    assert!(path.respond(&PEvent::Scroll(PPoint::default(), PPoint::new(0.0, 2.0))), "the wheel zooms");
+    assert!(path.respond(&PEvent::Scroll(PPoint::default(), PPoint::new(0.0, 120.0))), "the wheel zooms");
     let far = spread(&mut path);
-    assert!(far > near + 10.0, "zoomed out, the places stand farther apart: {near} -> {far}");
+    assert!(far > near + 10.0 && far < near * 2.0, "zoomed, the places stand farther apart, and not flung: {near} -> {far}");
+    // And every place is still on the map: the middle stayed where it was.
+    let room = laid().ground.iter().find(|(kind, _)| *kind == PGround::Atlas).unwrap().1;
+    assert!(room.contains(at(&mut path, "A")) || room.contains(at(&mut path, "O")), "a place is still in sight");
 }

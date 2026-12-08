@@ -6,6 +6,7 @@
 
 use super::collection::{GRID, MENU, MORE, OF};
 use super::gallery::{FIND, FOUND, LIKE, UNDO};
+use super::lay::PGround;
 use super::pick::{chosen, worn};
 use super::table::{NONE, PThird};
 use super::{BACK, LINK, MODE, PKind, PPath, PPiece, SURFACE};
@@ -125,13 +126,24 @@ impl PPath {
     /// press only where it shows.
     pub(super) fn under(&self, place: PPoint) -> Option<PPiece> {
         let laid = self.laid.borrow();
-        let taken = |piece: &&PPiece| piece.rect.contains(place) && (!piece.go.is_empty() || matches!(piece.kind, PKind::Field | PKind::Radio | PKind::Button | PKind::Quiet | PKind::Small | PKind::Tab | PKind::Icon | PKind::Cell));
+        let takes = |piece: &&PPiece| !piece.go.is_empty() || matches!(piece.kind, PKind::Field | PKind::Radio | PKind::Button | PKind::Quiet | PKind::Small | PKind::Tab | PKind::Icon | PKind::Cell);
+        let taken = |piece: &&PPiece| piece.rect.contains(place) && takes(piece);
         let area = |piece: &&PPiece| piece.rect.size.width * piece.rect.size.height;
         if !laid.over.is_empty() {
             let away = || PPiece { kind: PKind::Icon, rect: PRect::default(), line: Vec::new(), go: String::new(), key: format!("{MENU}/{}", self.guide.picked(MENU).unwrap_or_default()), side: PThird::Middle, on: false, faint: false, end: false };
             return laid.over.iter().filter(taken).min_by(|one, other| area(one).total_cmp(&area(other))).cloned().or_else(|| Some(away()));
         }
         let seen = |(at, _): &(usize, &PPiece)| *at < laid.fixed.1 || laid.clip.contains(place);
-        laid.piece.iter().enumerate().filter(seen).map(|(_, piece)| piece).filter(taken).min_by(|one, other| area(one).total_cmp(&area(other))).cloned()
+        let on = laid.piece.iter().enumerate().filter(seen).map(|(_, piece)| piece).filter(taken).min_by(|one, other| area(one).total_cmp(&area(other))).cloned();
+        // A line of a list that goes to one place takes a press anywhere
+        // on it, not only on the part that says so (its arrow, its
+        // button): a finger lands on the name.
+        on.or_else(|| {
+            let shown = |(at, _): &(usize, &(PGround, PRect))| *at < laid.fixed.0 || laid.clip.contains(place);
+            let line = laid.ground.iter().enumerate().filter(shown).map(|(_, ground)| ground).find(|(kind, rect)| matches!(kind, PGround::Item | PGround::Within) && rect.contains(place)).map(|(_, rect)| *rect)?;
+            let mut going = laid.piece.iter().filter(|piece| line.contains(piece.rect.center())).filter(takes);
+            let one = going.next().cloned();
+            one.filter(|_| going.next().is_none())
+        })
     }
 }

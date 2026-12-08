@@ -99,10 +99,17 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
             centred(paint, piece, word);
         }
         // Where a picture or a reel shows: a ground, never a fill.
+        // A word that is a picture's address (it names where the
+        // picture is, as `file:` or the app's own store does) is shown as
+        // that picture, whole; any other word stands in for one.
         PKind::Media | PKind::Reel => {
             let round = paint.size(LINE);
             label(paint, rect, round, PLight::Strong, piece.end, "");
-            centred(paint, piece, dim);
+            let word = piece.line.first().map(String::as_str).unwrap_or_default();
+            match word.split_once(':').is_some_and(|(store, name)| !store.is_empty() && !store.contains(' ') && !name.is_empty()) {
+                true => paint.picture(word, rect, round, PFit::Whole),
+                false => centred(paint, piece, dim),
+            }
         }
         PKind::Say => words(paint, &PPiece { side: PThird::Start, ..piece.clone() }, rect, ink),
         // An icon is never on a solid fill (the user, 6 December 2026):
