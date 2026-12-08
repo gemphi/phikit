@@ -754,12 +754,16 @@ def _coil_tube(cap, p, n, radius, turns, knot, bundle):
     spiral path, as `coil`/`coil_at` wind a braid, but round and smooth for a loose knot."""
     u = n.orthogonal().normalized()
     v = n.cross(u)
-    rise = radius * (1.6 if knot == 'top' else 0.25)
+    # A top-knot sits as a squat rounded bun on the crown, not a tall thin spire: it rises only
+    # about its own radius and keeps its coil fat (shrinks little), so the fat tube below winds
+    # into a compact knot instead of an antenna (the mesh-grid read, 8 December 2026).
+    rise = radius * (0.85 if knot == 'top' else 0.25)
+    shrink = 0.45 if knot == 'top' else 0.7
     steps = int(max(1.0, turns) * 72) + 1
     path = []
     for i in range(steps):
         s = i / (steps - 1)
-        a, r = 2 * math.pi * turns * s, radius * (1.0 - 0.7 * s)
+        a, r = 2 * math.pi * turns * s, radius * (1.0 - shrink * s)
         flat = p + (u * math.cos(a) + v * math.sin(a)) * r
         floor, _, _, _ = cap.ray_cast(flat + n * 0.1, -n, 0.3)
         base = floor if (floor is not None and knot != 'top') else p
@@ -874,12 +878,20 @@ def loose_strands(cap, surfaces, m):
     length = m.get('length', 0.40)
     wave = m.get('wave', 0.0)
     if fall == 'curtain':
-        bundle = max(m.get('bundle', 0.004), 0.004)
+        # a full curtain of long hair: four dense rings of fatter strands hung from the scalp,
+        # so they pack into a continuous sheet falling over the shoulders (not thin spaghetti
+        # wires). A clear parting is kept at the face, so the curtain frames it and falls to the
+        # sides and back instead of covering the brow or looping back over it (the loop artefact
+        # in the mesh-grid read, 8 December 2026); the smooth hair-mass shell covers the crown.
+        bundle = max(m.get('bundle', 0.004) * 2.2, 0.009)
+        front_a = -math.pi / 2.0
         roots = []
-        for polar_deg in (70.0, 100.0, 130.0):
+        for polar_deg in (80.0, 102.0, 124.0, 146.0):
             polar = math.radians(polar_deg)
-            for k in range(20):
-                a = -math.pi + 2 * math.pi * k / 20
+            for k in range(40):
+                a = -math.pi + 2 * math.pi * k / 40
+                if abs(((a - front_a + math.pi) % (2 * math.pi)) - math.pi) < math.radians(26.0):
+                    continue
                 hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
                 if hit is not None:
                     roots.append(hit)
@@ -888,7 +900,7 @@ def loose_strands(cap, surfaces, m):
     up, back = m.get('up', 0.8), m.get('back', 0.5)
     spread = m.get('spread', 0.0)
     radius, turns = m.get('radius', 0.04), m.get('turns', 2.0)
-    bundle = m.get('bundle', radius * 0.2 if knot in ('bun', 'top') else 0.02)
+    bundle = m.get('bundle', radius * 0.42 if knot in ('bun', 'top') else 0.02)
     tails = int(m.get('tails', 1))
     sides = [0.0] if tails <= 1 else [-1.0, 1.0]
     out = []
