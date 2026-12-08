@@ -56,7 +56,15 @@ file	stage-plan.pdf	1.2 MB - Show and tell	-	initial=P	open=link:media/stage-pla
 file	spark-show.mp4	48 MB - Lobby	-	initial=V	open=link:media/spark-show.mp4
 file	lava-city.png	3.4 MB - Lava City	-	initial=P	open=link:media/lava-city.png
 me	Your name	@username	-	initial=B
+where	You	Here now	friend	initial=B	x=0.50	y=0.52	at=Lava City	mine=yes
+where	Nova Gitt	Just now	friend	initial=N	x=0.30	y=0.33	at=Spark Show
+where	Lora Vale	12 min ago	friend	initial=L	x=0.69	y=0.40	at=Lobby
+where	Wren Calloway	1 h ago	friend	initial=W	x=0.40	y=0.72	at=Lava City
+where	Mina Okoro	Just now	friend	initial=M	x=0.75	y=0.66	at=Show and tell
+where	Denzel Chikore	3 h ago	friend	initial=D	x=0.21	y=0.63	at=Help
+where	Zamani	Yesterday	friend	initial=Z	x=0.58	y=0.22	at=Bold Pups
 nav	Rooms	-	home
+nav	Map	-	map
 nav	Feed	-	feed
 nav	Reels	-	reels
 nav	Hosts	-	hosts

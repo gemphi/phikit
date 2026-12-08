@@ -8,6 +8,7 @@ mod core;
 mod form;
 mod gallery;
 mod layout;
+mod map;
 mod path;
 mod screen;
 mod service;

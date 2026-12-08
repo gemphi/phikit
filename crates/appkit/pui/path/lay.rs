@@ -55,6 +55,9 @@ pub enum PGround {
     /// A line of a list, and a card.
     Item,
     Card,
+    /// The map a screen's avatars stand on (`atlas.rs`): one lit surface
+    /// filling the body, the places turning over it as it pans and zooms.
+    Atlas,
     /// An option of a question, inside the question's own ground and lit
     /// from the other side of it.
     Within,
@@ -255,13 +258,16 @@ impl PLayer<'_> {
     }
 
     /// Lay the screen in a frame, `lift` of what scrolls gone past its top.
+    /// A map is laid at rest here (`atlas.rs`); the path lays it panned and
+    /// zoomed itself, since those are the window's to keep, not a layout's.
     pub fn lay(&self, frame: PRect, lift: f32) -> PLaid {
-        // A screen with something at its side, or a collection, is
-        // laid as one (`gallery.rs`) in every mode.
-        match (self.shows(), self.mode, self.table.flow(self.screen).is_some(), self.screen.contains(FOR)) {
-            (true, ..) => self.gallery(frame, lift),
-            (false, PMode::Desktop, true, _) => self.boxed(frame),
-            (false, PMode::Desktop, false, true) => self.page(frame, lift),
+        // A map is one; a screen with something at its side, or a
+        // collection, is laid as one (`gallery.rs`) in every mode.
+        match (self.maps().is_some(), self.shows(), self.mode, self.table.flow(self.screen).is_some(), self.screen.contains(FOR)) {
+            (true, ..) => self.atlas(frame, PPoint::default(), 1.0),
+            (false, true, ..) => self.gallery(frame, lift),
+            (false, false, PMode::Desktop, true, _) => self.boxed(frame),
+            (false, false, PMode::Desktop, false, true) => self.page(frame, lift),
             _ => self.column(frame, lift),
         }
     }
