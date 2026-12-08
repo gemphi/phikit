@@ -60,6 +60,16 @@ def bowed(count):
     return out
 
 
+def held(look):
+    """The moves an episode's cast holds, by number: the moves the episode's look is worn in
+    (lady.tsv's `worn` row - each measured clean on that look by lady.py check), the first,
+    the second, and round again. A slot's `1` or `2` to the move itself."""
+    import act
+    where, moves = next((where, moves) for name, _, where, moves in lady.wardrobe() if name == 'lady-%s' % look)
+    known = act.moves(where)
+    return lambda number: known[moves[(int(number) - 1) % len(moves)]]
+
+
 def toned(look_rows, way, main, deep):
     """A friend's colours of the episode's look: every colour row of the look's own way,
     the garments in her main, the heel in her deep, the pale looks pale, what the look goes
@@ -133,7 +143,7 @@ def run(codes=()):
             her = player.own(rig, keys, parts)
             ground = singer.grounded(scene, rig, lady_heel.NAME)
             disc = built(scene, rig, eye, ground)
-            known = act.moves('vogue')
+            move_of = held(look)
             turn = heel.TURN[lady_heel.NAME]
             scene.render.resolution_x, scene.render.resolution_y = data['size']
             worn_floor = []
@@ -145,7 +155,7 @@ def run(codes=()):
                     bpy.data.materials.remove(fresh)
                 worn_floor = episode.floored(disc, tone)
                 player.cast(her, mine, source, instead, own_way, set())
-                act.struck(her['rig'], known[data['at']['star'][3]], turn)
+                act.struck(her['rig'], move_of(data['at']['star'][3]), turn)
                 player.put(her, (0.0, 0.0), 0.0)
                 bow = bowed(len([n for n in names if n != 'madame'])) if len(names) > 3 else None
                 ring = 0
@@ -161,7 +171,7 @@ def run(codes=()):
                         x, y, spin, move = data['at'][str(index + 1)]
                     main, deep = data['tone'][name]
                     player.cast(one, people[data['face'][name]], source, instead, toned(look_rows, next(iter(way)), main, deep), set())
-                    act.struck(one['rig'], known[move], turn)
+                    act.struck(one['rig'], move_of(move), turn)
                     player.put(one, (x, y), spin)
                 for one in pool[len(names):]:
                     player.off(one)
@@ -224,10 +234,10 @@ def runway():
         cities = acro.cities()
         tone = plate.toned(cities[city]['large'], *(float(cell) for cell in table.one(acro.rows(), 'tone')))
         episode.floored(disc, tone)
-        known = act.moves('vogue')
+        move_of = held(look)
         turn = heel.TURN[lady_heel.NAME]
         player.cast(her, mine, source, instead, own_way, set())
-        act.struck(her['rig'], known[data['at']['star'][3]], turn)
+        act.struck(her['rig'], move_of(data['at']['star'][3]), turn)
         player.put(her, (0.0, 0.0), 0.0)
         bow = bowed(len(data['friend']))
         for index, name in enumerate(data['friend']):
@@ -235,7 +245,7 @@ def runway():
             x, y, spin = bow[index]
             main, deep = data['tone'][name]
             player.cast(one, people[data['face'][name]], source, instead, toned(look_rows, next(iter(way)), main, deep), set())
-            act.struck(one['rig'], known[data['bow'][index % len(data['bow'])]], turn)
+            act.struck(one['rig'], move_of(data['bow'][index % len(data['bow'])]), turn)
             player.put(one, (x, y), spin)
         scene.render.resolution_x, scene.render.resolution_y = data['size']
         shot = {name: (tuple(float(c) for c in cells[:3]), tuple(float(c) for c in cells[3:6]), float(cells[6]), float(cells[7])) for name, *cells in table.of(acro.rows(), 'shot')}

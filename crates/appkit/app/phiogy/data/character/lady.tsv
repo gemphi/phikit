@@ -228,18 +228,19 @@ scene	4	6	all	madame
 # at: where one stands in an episode's picture, by slot, as the Acro Show places its stage
 # (acro.tsv's `on`): the slot (star; 1..3 the scene's players in order; rival, wherever
 # Madame stands); x y from the middle of the floor (+y behind her, +x her left); how far
-# turned from facing the house (degrees); the move held (a move of vogue.tsv). A friend
-# holds her move in her own look of the collection; `all` stands in a half-ring of threes
-# behind these slots. Every slot holds a move stood on resting legs (poise, apose): an
-# episode's look may be a skirt, and vogue.tsv's sash and call bring the feet together,
-# which gashed the skirts down their fronts (7 December 2026; the measures above).
-at	star	0	0	0	poise
-at	1	1.35	0.45	-18	apose
-at	2	-1.35	0.45	18	poise
-at	3	2.45	0.15	-30	apose
-at	rival	-2.45	0.20	30	poise
-# bow: the moves a bow of friends strikes, in turn (lady_episode.py) - resting legs too.
-bow	poise	apose
+# turned from facing the house (degrees); the move held: 1 or 2, the first or the second
+# move the episode's look is WORN in (the `worn` rows below). `all` stands in a half-ring of
+# threes behind these slots. So everyone in a picture holds a move `lady.py check` passes on
+# the very look she wears: the vogue table's poise, held here by every look until 8 December
+# 2026, rests a hand on her hip and pressed it into the trousers and the towel (the check:
+# patrol, tent, towel), and no one move passes on every look.
+at	star	0	0	0	1
+at	1	1.35	0.45	-18	2
+at	2	-1.35	0.45	18	1
+at	3	2.45	0.15	-30	2
+at	rival	-2.45	0.20	30	1
+# bow: the moves a bow of friends strikes, in turn (lady_episode.py) - 1 and 2 as above.
+bow	1	2
 #
 # dress: the look an episode's picture wears (everyone on it is cut from the brand, so the
 # whole scene wears the episode's look - Acro Lady in its own colourway, each friend in her
