@@ -732,14 +732,17 @@ def _waved(path, amp):
     return [path[i] + side[i] * (amp * math.sin(2 * math.pi * i / 9.0)) for i in range(n)]
 
 
-def _fall_locks(cap, surfaces, roots, length, bundle, wave):
+def _fall_locks(cap, surfaces, roots, length, bundle, wave, heading=None):
     """A bundle of round locks let fall from each root (point, normal), each hung down past the
     face and let drop `length`, rippled by `wave`, made as a smooth round strand (`loc`, which
-    is `tube`/`even`/`smooth` with a tapered tip). Reuses `hang` for the fall."""
+    is `tube`/`even`/`smooth` with a tapered tip). Reuses `hang` for the fall. `heading` is the
+    way the fall first sets off (default down-and-back); a ponytail passes a stronger backward
+    sweep so its tail hangs behind the head and never drapes over the face."""
     out, r = [], max(bundle, 0.004)
+    head = (heading if heading is not None else Vector((0.0, 0.5, -1.0))).normalized()
     for p, n in roots:
         floor = p.z - length
-        path = hang(p, Vector((0.0, 0.5, -1.0)).normalized(), [cap] + list(surfaces), r,
+        path = hang(p, head, [cap] + list(surfaces), r,
                     lambda q, floor=floor: floor, length)
         out.extend(loc(_waved(path, wave * 0.035), r, ripple=0.03))
     return out
@@ -820,29 +823,40 @@ def loose_shell(cap, m):
     length = m.get('length', 0.0)
     part = m.get('part', 'none')
     fringe = m.get('fringe', 0.0)
-    out = [(sealed(shell(cap, thick, 0.0, 1.0, top=coverage)), 0)]
-    bundle = max(thick, 0.006)
+    # A fuller, rounder shell so a crop or bob reads as a head of hair, not a thin swim cap
+    # clinging to the skull (the mesh-grid read, 7 December 2026): the cap is pushed out a good
+    # 2.5-3 cm at its fullest, floored so a small `thick` still stands off the head.
+    shell_thick = max(thick * 1.8, 0.026)
+    out = [(sealed(shell(cap, shell_thick, 0.0, 1.0, top=coverage)), 0)]
+    bundle = max(thick, 0.011)
     front = -math.pi / 2.0
     part_at = {'middle': front, 'side': front + math.radians(35.0)}.get(part)
-    polar = math.radians(min(coverage, 150.0))
+    polar0 = math.radians(min(coverage, 150.0))
     if length > 0.03:
-        roots = []
-        for k in range(24):
-            a = -math.pi + 2 * math.pi * k / 24
-            if part_at is not None and abs(((a - part_at + math.pi) % (2 * math.pi)) - math.pi) < math.radians(12.0):
-                continue
-            hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
-            if hit is not None:
-                roots.append(hit)
-        out.extend(_fall_locks(cap, [], roots, length, bundle, 0.0))
+        # two overlapping rings of locks whose length tapers toward the face, so the fall reads
+        # as a soft face-framing curtain (longest at the back and sides, shortest at the cheeks)
+        # rather than a stiff rectangular slab beside the jaw.
+        for drop_deg, frac in ((0.0, 1.0), (11.0, 0.82)):
+            polar = polar0 - math.radians(drop_deg)
+            for k in range(44):
+                a = -math.pi + 2 * math.pi * k / 44
+                if part_at is not None and abs(((a - part_at + math.pi) % (2 * math.pi)) - math.pi) < math.radians(12.0):
+                    continue
+                hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
+                if hit is None:
+                    continue
+                front_ness = max(0.0, -math.sin(a))
+                llen = length * frac * (1.0 - 0.5 * front_ness)
+                if llen > 0.03:
+                    out.extend(_fall_locks(cap, [], [hit], llen, bundle, 0.0))
     if fringe > 0.03:
         roots = []
-        for k in range(7):
-            a = front + math.radians(-30.0 + 10.0 * k)
-            hit = scalp(cap, Vector((math.sin(polar) * math.cos(a), math.sin(polar) * math.sin(a), math.cos(polar))), bundle)
+        for k in range(13):
+            a = front + math.radians(-36.0 + 6.0 * k)
+            hit = scalp(cap, Vector((math.sin(polar0) * math.cos(a), math.sin(polar0) * math.sin(a), math.cos(polar0))), bundle)
             if hit is not None:
                 roots.append(hit)
-        out.extend(_fall_locks(cap, [], roots, fringe, bundle * 0.8, 0.0))
+        out.extend(_fall_locks(cap, [], roots, fringe, bundle * 0.85, 0.0))
     return out
 
 
@@ -891,9 +905,18 @@ def loose_strands(cap, surfaces, m):
         else:
             u = n.orthogonal().normalized()
             v = n.cross(u)
-            roots = [(p + (u * math.cos(2 * math.pi * k / 8) + v * math.sin(2 * math.pi * k / 8)) * max(bundle, 0.004) * 1.5, n)
-                     for k in range(8)]
-            out.extend(_fall_locks(cap, surfaces, roots, length, max(bundle, 0.004), wave))
+            r0 = max(bundle, 0.004)
+            # a filled disc of locks (centre + two rings) with a fat bundle, so a ponytail or
+            # pigtail reads as a full swept mass of hair, not a few round fingers. Kept compact
+            # so it does not spill forward over the crown.
+            roots = [(p, n)]
+            for count, rad in ((8, r0 * 1.5), (12, r0 * 2.5)):
+                for k in range(count):
+                    a = 2 * math.pi * k / count
+                    roots.append((p + (u * math.cos(a) + v * math.sin(a)) * rad, n))
+            # a strong back-and-down sweep, so the tail hangs behind the head, never over the face
+            out.extend(_fall_locks(cap, surfaces, roots, length, r0 * 1.1, wave,
+                                   heading=Vector((0.0, 1.2, -1.0))))
     return out
 
 
