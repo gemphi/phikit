@@ -82,8 +82,8 @@ waiting	ask	middle	heading	You're on the list	-
 waiting	ask	middle	text	We let new people in every week. We'll email you when it's your turn.	-
 waiting	space2	middle	space	-	-
 waiting	foot	middle	button	Done	welcome
-home	top	start	title	Rooms	-
-home	top	end	picture	{me.initial}	profile
+home	top	start	picture	{me.initial}	profile
+home	top	middle	title	Rooms	-
 home	search	middle	field	Search	-
 home	rooms	middle	list:room	-	-
 row:room	item	start	mark	#	-
@@ -131,8 +131,8 @@ row:surface	item	start	name	{name}	-
 row:surface	item	middle	note	{note}	-
 row:surface	item	end	small	Use	{go}
 home	foot	middle	nav:nav	-	-
-map	top	start	title	Map	-
-map	top	end	picture	{me.initial}	profile
+map	top	start	picture	{me.initial}	profile
+map	top	middle	title	Map	-
 map	world	middle	map:where	-	-
 map	foot	middle	nav:nav	-	-
 friend	top	start	back	‹	back
@@ -190,8 +190,8 @@ reels	acts	start	quiet	Like 2.4k	-
 reels	acts	middle	quiet	Comment 86	-
 reels	acts	end	quiet	Share	-
 reels	foot	middle	nav:nav	-	-
-hosts	top	start	title	Hosts	-
-hosts	top	end	picture	{me.initial}	profile
+hosts	top	start	picture	{me.initial}	profile
+hosts	top	middle	title	Hosts	-
 hosts	search	middle	field	Search	-
 hosts	all	middle	list:host	-	-
 hosts	foot	middle	nav:nav	-	-
