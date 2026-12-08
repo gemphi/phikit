@@ -47,7 +47,8 @@ impl Way {
             true => desk.text.get("way.you").to_string(),
             false => one.by.clone(),
         };
-        let letter: String = one.by.chars().next().map(|first| first.to_uppercase().collect()).unwrap_or_default();
+        // The letter of the name that is shown, so a person's own mark is one mark down the room.
+        let letter: String = by.chars().next().map(|first| first.to_uppercase().collect()).unwrap_or_default();
         let picture = word.get("kind.picture");
         let file: Vec<String> = one.media.iter().filter(|carried| carried.kind != picture).map(|carried| format!("{} - {}", carried.name, large(carried.size, word.get("size.unit")))).collect();
         PRecord::new(kind, &by, &one.text, "").with(INITIAL, &letter).with(PICTURE, one.image.first().map(String::as_str).unwrap_or_default()).with(FILE, &file.join(", "))
