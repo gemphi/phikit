@@ -4,9 +4,11 @@
 //! documents, `pick.rs`) and says later, from a thread of its own, what
 //! was chosen: pictures, videos or any other file, one or several. What
 //! it hands over is read once, so each is copied into the app's own
-//! folder under the name it came with (numbered when that is taken,
-//! `kept::free`), and their paths are the answer the dialog would have
-//! given: what asked reads files of the disk, as on a desk.
+//! folder, every answer into a folder of its own there, under the name
+//! it came with: a file chosen again is not renamed, and what is shown
+//! and sent of it is its own name (numbered, `kept::free`, only when one
+//! answer holds two of one name). Their paths are the answer the dialog
+//! would have given: what asked reads files of the disk, as on a desk.
 //!
 //! One question waits at a time: a second asked before the first is
 //! answered takes its place, and the first is told nothing was chosen.
@@ -14,6 +16,7 @@
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use futures::channel::oneshot;
 
@@ -39,11 +42,19 @@ pub fn wait(answer: Answer, folder: PathBuf) {
 /// that cannot be copied makes the answer that error.
 pub fn answer<R: Read>(chosen: Vec<(R, String)>) {
     let Some((answer, folder)) = WAITING.lock().ok().and_then(|mut waiting| waiting.take()) else { return };
+    let into = batch(&folder);
     let said = match chosen.is_empty() {
         true => Ok(None),
-        false => chosen.into_iter().map(|(mut from, name)| bring(&mut from, &folder, &name)).collect::<std::io::Result<Vec<_>>>().map(Some),
+        false => chosen.into_iter().map(|(mut from, name)| bring(&mut from, &into, &name)).collect::<std::io::Result<Vec<_>>>().map(Some),
     };
     _ = answer.send(said.map_err(anyhow::Error::from));
+}
+
+/// The folder of one answer's copies: one of its own in `folder`, named
+/// by the moment it came (numbered when two come in one moment).
+fn batch(folder: &Path) -> PathBuf {
+    let moment = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |since| since.as_millis());
+    crate::kept::free(folder, &moment.to_string())
 }
 
 /// Copy what `from` reads into `folder`, under `name` or the next free
