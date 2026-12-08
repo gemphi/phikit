@@ -906,17 +906,15 @@ def loose_strands(cap, surfaces, m):
             u = n.orthogonal().normalized()
             v = n.cross(u)
             r0 = max(bundle, 0.004)
-            # a filled disc of locks (centre + two rings) with a fat bundle, so a ponytail or
-            # pigtail reads as a full swept mass of hair, not a few round fingers. Kept compact
-            # so it does not spill forward over the crown.
-            roots = [(p, n)]
-            for count, rad in ((8, r0 * 1.5), (12, r0 * 2.5)):
-                for k in range(count):
-                    a = 2 * math.pi * k / count
-                    roots.append((p + (u * math.cos(a) + v * math.sin(a)) * rad, n))
-            # a strong back-and-down sweep, so the tail hangs behind the head, never over the face
-            out.extend(_fall_locks(cap, surfaces, roots, length, r0 * 1.1, wave,
-                                   heading=Vector((0.0, 1.2, -1.0))))
+            sweep = Vector((0.0, 1.2, -1.0))
+            # a sleek ponytail/pigtail: one tapered tail of the bundle's full thickness swept
+            # back and down behind the head, with a tight ring of finer locks round it for body,
+            # so it reads as a single smooth sweep - not a clump of fat fingers (the probe, 8
+            # December 2026: the tail already hangs behind the face; the fault was the clump).
+            out.extend(_fall_locks(cap, surfaces, [(p, n)], length, r0, wave, heading=sweep))
+            ring = [(p + (u * math.cos(2 * math.pi * k / 5) + v * math.sin(2 * math.pi * k / 5)) * r0 * 0.6, n)
+                    for k in range(5)]
+            out.extend(_fall_locks(cap, surfaces, ring, length * 0.95, r0 * 0.4, wave, heading=sweep))
     return out
 
 
