@@ -27,8 +27,8 @@
 # side, the light gone by 64% of the way; fields and small buttons
 # white; one blue for what is pressed. `blue-dark` is the same look
 # turned down, never other rows: the ground stays darker than anything
-# on it. Phiogy opens in it and in no other for now (data/app.tsv,
-# `look.only`).
+# on it. Phiogy opens in the dark one and in no other for now
+# (data/app.tsv, `look.only`).
 blue	color	window.fill	#e4eeff
 blue	size	tint.share	0
 blue	color	line.ink	#e2e8f2

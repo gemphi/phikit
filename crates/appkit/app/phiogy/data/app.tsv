@@ -68,7 +68,9 @@ bare	library model
 guide	recent favorite older
 # The one look Phiogy is shown in for now, whatever a person kept before and whatever a phone would open in (the user,
 # 6 December 2026: one plain theme everywhere, then complexity is added back). Empty, and looks are chosen again.
-look.only	blue
+# The dark blue of the pair, for everyone (the user, 8 December 2026: "i want this dark blue", then "Dark for
+# everyone"): the same look turned down, its ground darker than anything on it. `blue` is the light one.
+look.only	blue-dark
 # What the phone must let the app use in a call, by Android's own
 # names of its permissions (android/AndroidManifest.xml names them
 # too): the microphone, and the camera. Both are asked for together
