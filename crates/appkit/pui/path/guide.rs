@@ -79,6 +79,13 @@ pub trait PGuide {
         false
     }
 
+    /// A word told to the screen from outside it: what the system brought
+    /// back for something the app asked it (a file that was chosen, as
+    /// `<word> <path>`). `true` when the app did something with it.
+    fn told(&self, _screen: &str, _word: &str) -> bool {
+        false
+    }
+
     /// What is said under a screen's fields: why not, or that something
     /// is on its way. Nothing while there is nothing to say.
     fn said(&self, _screen: &str) -> Option<String> {

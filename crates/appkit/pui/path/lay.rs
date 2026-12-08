@@ -170,7 +170,11 @@ impl PLayer<'_> {
             (_, Some(record)) => (fill(&line.value), record.name.clone(), false),
             (_, None) => (fill(&line.value), row.to_string(), false),
         };
-        Some(PItem { kind, place: line.place, text, go: fill(&line.go), key, on })
+        // A part of a record's row that has nothing to show is not laid: a
+        // message with no picture has no block for one, one with no
+        // words no line for them.
+        let bare = record.is_some() && text.is_empty() && matches!(kind, PKind::Media | PKind::Say | PKind::Note | PKind::Text);
+        (!bare).then(|| PItem { kind, place: line.place, text, go: fill(&line.go), key, on })
     }
 
     /// The rows of a screen `keep` keeps, each laid `wide` across with
@@ -209,6 +213,10 @@ impl PLayer<'_> {
                 continue;
             }
             let item: Vec<PItem> = part.iter().filter_map(|line| self.item(line, record, name)).collect();
+            // A row none of whose parts has anything to show is no row.
+            if item.is_empty() {
+                continue;
+            }
             let card = name.starts_with(CARD);
             let inside = match card {
                 true => PPoint::new(self.paint.size(INSIDE) * 1.15, self.paint.size(INSIDE)),

@@ -20,6 +20,7 @@ use appkit::pui::state::PState;
 use appkit::pui::window::PDeed;
 
 mod record;
+mod room;
 
 use super::Desk;
 use super::wait::Wait;
@@ -189,12 +190,21 @@ impl PGuide for Way {
                 }
                 false
             }
-            // A room of the site's own is opened itself, under the path.
-            (HOME, ROOM) => !self.opened(ROOM, what),
-            // So are a host and a conversation; one the site does not
-            // have (a stand-in of the table's) keeps the table's screen.
+            // A room of the site's own is the open room, and the path's
+            // own room screen shows it (`way/room.rs`): what was said in
+            // it, its line and its Send. So is a conversation with one
+            // person, the assistant's among them.
+            (_, ROOM) => {
+                self.inside(ROOM, what);
+                true
+            }
+            (_, record::DIRECT) => {
+                self.inside(record::CHAT, what);
+                true
+            }
+            // A host is opened itself, under the path; one the site does
+            // not have (a stand-in of the table's) keeps the table's screen.
             (_, record::HOST) => !self.opened(record::HOST, what),
-            (_, record::DIRECT) => !self.opened(record::CHAT, what),
             // The person's files, and their memories, are asked for again
             // as the screen that lists them opens.
             (_, record::FILES | record::MEMORIES) => {
@@ -210,18 +220,28 @@ impl PGuide for Way {
         }
     }
 
-    /// A file of the person's own is opened in the system's program.
+    /// A file of the person's own is opened in the system's program; the
+    /// room's share control asks the system for files to share.
     fn link(&self, link: &str) -> bool {
-        self.desk.kept.open_mine(link)
+        match link {
+            room::SHARE => self.share(),
+            _ => self.desk.kept.open_mine(link),
+        }
     }
 
-    fn act(&self, screen: &str, row: &str, _typed: &dyn Fn(&str) -> String) -> bool {
+    fn told(&self, _screen: &str, word: &str) -> bool {
+        self.shared(word)
+    }
+
+    fn act(&self, screen: &str, row: &str, typed: &dyn Fn(&str) -> String) -> bool {
         match (screen, row) {
             (CODE, AGAIN) => {
                 let login = self.login.borrow().clone();
                 self.ask(&login);
                 true
             }
+            // What was written in the room's line is said in the room.
+            (ROOM | room::DIRECT, room::FOOT) => self.send(&typed(room::FOOT)),
             // A person's one step with the person: ask, take back, accept.
             (PEOPLE, name) => self.befriend(name),
             _ => false,

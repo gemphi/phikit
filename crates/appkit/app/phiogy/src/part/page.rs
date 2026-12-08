@@ -130,7 +130,18 @@ impl Desk {
     /// Open a page and ask the window for its space. `false` when
     /// there is no such page.
     pub fn show(&self, id: &str) -> bool {
-        let Some(space) = self.space(id) else { return false };
+        let Some(space) = self.open_here(id) else { return false };
+        self.wish.borrow_mut().push(PDeed::Show(space));
+        true
+    }
+
+    /// Make a page the open one, and say the space it is shown in,
+    /// without asking the window for that space: the path's own room
+    /// screen shows the open room itself (`way/room.rs`), and the pages
+    /// a person came by stay behind it. Nothing when there is no such
+    /// page.
+    pub fn open_here(&self, id: &str) -> Option<String> {
+        let space = self.space(id)?;
         // Another page begins with nothing answered, sought or shown
         // beside it; and what waited in a room waits no more.
         self.now.answer.borrow_mut().clear();
@@ -148,8 +159,7 @@ impl Desk {
             self.choice.put(ROOM, id);
             self.saw(id);
         }
-        self.wish.borrow_mut().push(PDeed::Show(space));
-        true
+        Some(space)
     }
 
     /// The rail: each place the person can go to, with its rows.

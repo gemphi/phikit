@@ -79,7 +79,14 @@ impl PPath {
                 self.aim = Some(key).filter(|_| !shown);
                 true
             }
-            (_, "", _) => self.guide.act(&self.screen, &piece.key, &typed),
+            // What the app did with what was typed in that row is done:
+            // the row's line is empty again (a message was sent).
+            (_, "", _) => {
+                let done = self.guide.act(&self.screen, &piece.key, &typed);
+                let key = self.key(&piece.key);
+                self.field.borrow_mut().retain(|(known, _)| !done || *known != key);
+                done
+            }
             (_, BACK, _) => {
                 self.wish.borrow_mut().push(PDeed::Back);
                 true

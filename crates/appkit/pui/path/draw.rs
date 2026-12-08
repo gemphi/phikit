@@ -81,6 +81,7 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Small if piece.line.first().is_some_and(|word| word.starts_with(super::part::ICON)) => super::shown::piece(paint, piece),
         // A small button is a ground of its own, against what holds it.
         PKind::Small => {
+            super::shown::shade(paint, rect, half);
             label(paint, rect, half, PLight::Strong, piece.end, "");
             centred(paint, piece, link);
         }
@@ -90,7 +91,10 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         PKind::Nav | PKind::Tab => {
             match piece.on {
                 true => paint.round(rect, half, blue),
-                false => label(paint, rect, half, PLight::Strong, piece.end, ""),
+                false => {
+                    super::shown::shade(paint, rect, half);
+                    label(paint, rect, half, PLight::Strong, piece.end, "");
+                }
             }
             let word = match piece.on {
                 true => on_blue,
@@ -133,6 +137,9 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
                 _ => paint.theme().word(BEAK).unwrap_or_default().to_string(),
             };
             paint.outline(&beak, rect);
+            if !piece.on {
+                super::shown::shade(paint, rect, half);
+            }
             match (piece.on, piece.faint) {
                 (true, _) => paint.round(rect, half, blue),
                 (false, true) => label(paint, rect, half, PLight::Soft, piece.end, ""),

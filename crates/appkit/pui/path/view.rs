@@ -71,6 +71,10 @@ impl PView for PPath {
         Vec::new()
     }
 
+    fn tell(&mut self, word: &str) -> bool {
+        self.guide.told(&self.screen, word)
+    }
+
     fn respond(&mut self, event: &PEvent) -> bool {
         // Nothing more is asked, or typed, until what was asked came.
         if self.guide.busy() {
@@ -102,7 +106,12 @@ impl PView for PPath {
             // Enter does what the screen's button does.
             PEvent::KeyDown(PEvent::ENTER) => {
                 let button = self.laid.borrow().piece.iter().find(|piece| piece.kind == PKind::Button).cloned();
-                button.is_some_and(|piece| self.pressed(&piece))
+                // Where a screen has no button, what stands in the row of
+                // the line that has the keys and goes nowhere is the
+                // one: a room's Send, beside the line a message is
+                // written in.
+                let beside = || self.laid.borrow().piece.iter().find(|piece| piece.kind == PKind::Small && piece.go.is_empty() && self.aim.as_deref() == Some(self.key(&piece.key).as_str())).cloned();
+                button.or_else(beside).is_some_and(|piece| self.pressed(&piece))
             }
             PEvent::KeyDown(_) => {
                 self.pulse.set(0);

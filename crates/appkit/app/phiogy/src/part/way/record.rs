@@ -152,6 +152,10 @@ impl Way {
         if kind == MEMORY && !self.desk.kept.guest() {
             return Some(self.memory());
         }
+        // The open room's own talk, though nothing was said in it yet.
+        if [super::room::MESSAGE, super::room::LINE].contains(&kind) {
+            return Some(self.talk(kind));
+        }
         let list = match kind {
             ROOM => self.room(),
             HOST => self.host(),
@@ -172,6 +176,9 @@ impl Way {
         if kind == CHAT {
             return self.open_chat();
         }
+        if kind == ROOM {
+            return self.open_room();
+        }
         let kept = &self.desk.kept;
         let me = kept.me();
         let said = |name: &str| me[kept.word(name)].as_str().unwrap_or_default().to_string();
@@ -187,7 +194,8 @@ impl Way {
         if self.desk.is_ai(&open) {
             return Some(self.assistant());
         }
-        let person = self.desk.direct_with(&open)?;
+        // One the person began, or one the site itself has with somebody.
+        let person = self.desk.direct_with(&open).or_else(|| self.desk.plate(&open).map(|plate| plate.with).filter(|with| !with.is_empty()))?;
         let member = self.desk.site.member(&person)?;
         Some(PRecord::new(CHAT, &member.name, &member.state, &member.id).with(INITIAL, &initial(&member.name)))
     }
