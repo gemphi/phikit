@@ -16,6 +16,12 @@ pub enum PEvent {
     PointerHold(PPoint),
     /// The pointer's place, and how far the wheel turned.
     Scroll(PPoint, PPoint),
+    /// The pointer's place, and how far a gesture drew what is under it:
+    /// a finger drawn across a phone, two across a trackpad. Sent before
+    /// the same move as a `Scroll` (`screen/mod.rs`): what takes it (a
+    /// map, which a finger pans) keeps it; anything else scrolls as a
+    /// wheel would have turned it.
+    Drag(PPoint, PPoint),
     KeyDown(char),
     KeyUp(char),
 }
@@ -47,7 +53,7 @@ impl PEvent {
     /// none: it goes to whoever is listening, not to what is under it.
     pub fn at(&self) -> Option<PPoint> {
         match *self {
-            PEvent::PointerDown(at) | PEvent::PointerUp(at) | PEvent::PointerMove(at) | PEvent::PointerHold(at) | PEvent::Scroll(at, _) => Some(at),
+            PEvent::PointerDown(at) | PEvent::PointerUp(at) | PEvent::PointerMove(at) | PEvent::PointerHold(at) | PEvent::Scroll(at, _) | PEvent::Drag(at, _) => Some(at),
             PEvent::KeyDown(_) | PEvent::KeyUp(_) => None,
         }
     }
@@ -61,6 +67,7 @@ impl PEvent {
             PEvent::PointerMove(at) => PEvent::PointerMove(at.minus(origin)),
             PEvent::PointerHold(at) => PEvent::PointerHold(at.minus(origin)),
             PEvent::Scroll(at, by) => PEvent::Scroll(at.minus(origin), by),
+            PEvent::Drag(at, by) => PEvent::Drag(at.minus(origin), by),
             PEvent::KeyDown(_) | PEvent::KeyUp(_) => *self,
         }
     }

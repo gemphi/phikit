@@ -147,6 +147,12 @@ impl PView for PPath {
                 None => false,
             },
             PEvent::PointerUp(_) => self.grab.replace(None).is_some(),
+            // A finger drawn across a map pans it, as a mouse's drag does:
+            // a phone has no drag of a pressed pointer, only the gesture.
+            PEvent::Drag(_, by) if self.atlas_kind().is_some() => {
+                let pan = self.pan.get().plus(by);
+                self.pan.replace(pan) != pan
+            }
             // Over a map the wheel zooms in and out, never past its own
             // size; anywhere else it scrolls what is under it.
             PEvent::Scroll(_, by) if self.atlas_kind().is_some() => {

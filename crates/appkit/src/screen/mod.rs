@@ -27,7 +27,7 @@ mod tone;
 use std::borrow::Cow;
 use std::rc::Rc;
 
-use gpui::{App, Bounds, Context, FocusHandle, IntoElement, KeyDownEvent, MouseButton, MouseDownEvent, MouseExitEvent, MouseMoveEvent, MouseUpEvent, Render, ScrollWheelEvent, TitlebarOptions, Window, WindowBackgroundAppearance, WindowBounds, WindowControlArea, WindowOptions, canvas, div, prelude::*, px, size};
+use gpui::{App, Bounds, Context, FocusHandle, IntoElement, KeyDownEvent, MouseButton, MouseDownEvent, MouseExitEvent, MouseMoveEvent, MouseUpEvent, Render, ScrollWheelEvent, TitlebarOptions, TouchPhase, Window, WindowBackgroundAppearance, WindowBounds, WindowControlArea, WindowOptions, canvas, div, prelude::*, px, size};
 
 use crate::pui::core::{PAsset, PEvent, PGlass, PMode, PPoint, PSheet, PSize};
 use crate::pui::window::{PCaption, PGrip, PStage};
@@ -78,6 +78,10 @@ pub struct PScreen {
     settle: u8,
     /// How wide each line of text was set, kept from frame to frame.
     gauge: gauge::Gauge,
+    /// Whether a gesture is going on: a finger drawn across a phone, or
+    /// two across a trackpad, said by the system from its start to its
+    /// end. A mouse's wheel turns with no start or end.
+    gesture: bool,
 }
 
 impl PScreen {
@@ -124,8 +128,19 @@ impl PScreen {
 
     fn wheel(&mut self, event: &ScrollWheelEvent, window: &mut Window, cx: &mut Context<Self>) {
         let (at, by) = (event.position, event.delta.pixel_delta(window.line_height()));
+        let (at, by) = (PPoint::new(at.x.as_f32(), at.y.as_f32()), PPoint::new(by.x.as_f32(), by.y.as_f32()));
+        let gesture = match event.touch_phase {
+            TouchPhase::Started => true,
+            TouchPhase::Moved => self.gesture,
+            TouchPhase::Ended | TouchPhase::Cancelled => false,
+        };
+        let drawn = gesture || self.gesture;
+        self.gesture = gesture;
+        // A gesture's move is first a drag (a map takes it as a pan), and
+        // what nothing took is a wheel's turn, as before (a list scrolls).
         // A turn that moves nothing, at the end of a list, draws nothing.
-        if self.stage.send(&PEvent::Scroll(PPoint::new(at.x.as_f32(), at.y.as_f32()), PPoint::new(by.x.as_f32(), by.y.as_f32()))) {
+        let taken = drawn && self.stage.send(&PEvent::Drag(at, by));
+        if taken || self.stage.send(&PEvent::Scroll(at, by)) {
             cx.notify();
         }
     }
@@ -328,7 +343,7 @@ pub fn run(stage: PStage, asset: impl PAsset + Send + Sync + 'static) {
                     true => {}
                     false => window.activate_window(),
                 }
-                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, caret: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default() }
+                PScreen { stage, focus, glass: None, album: album::Album::of(film), resting: false, keyboard: false, pressed: None, front: false, caret: false, foot: 0.0, settle: 0, gauge: gauge::Gauge::default(), gesture: false }
             })
         });
         // With no window there is nothing to run: say why, the whole of it,

@@ -1,8 +1,9 @@
 //! The map (`pui/path/atlas.rs`): a kind's records placed on a map as
 //! their avatars, each where its data puts it, the person's own place
 //! filled. The map fills the body between the top row and the foot; a
-//! drag pans it, the wheel zooms it, and a press on an avatar picks that
-//! record and goes to its screen, as any cell of a collection.
+//! drag pans it (on a phone a finger's, `PEvent::Drag`), the wheel zooms
+//! it, and a press on an avatar picks that record and goes to its
+//! screen, as any cell of a collection.
 
 use std::rc::Rc;
 
@@ -98,6 +99,36 @@ fn a_press_on_an_avatar_reaches_its_card() {
     path.draw(&mut sheet, PPoint::default());
     assert!(sheet.text_list().contains(&"Bo"), "the card shows the friend who was tapped");
     assert!(sheet.text_list().contains(&"At Help"), "and where they are, from the record's own fields");
+}
+
+#[test]
+fn a_finger_drawn_across_the_map_pans_it_and_elsewhere_the_drag_is_left_to_scroll() {
+    let look = PLook::read(LOOK);
+    let mut path = PPath::new("screen", "map", Rc::new(table()), Rc::new(crate::pui::path::PPlain), PWish::default());
+    path.set_frame(PHONE);
+    let at = |path: &mut PPath, letter: &str| {
+        let mut sheet = PSheet::new(&look);
+        path.draw(&mut sheet, PPoint::default());
+        sheet.mark.iter().rev().find_map(|mark| match mark {
+            PMark::Text { at, text, .. } if text == letter => Some(*at),
+            _ => None,
+        }).expect("the letter is drawn")
+    };
+    let was = at(&mut path, "A");
+    // A phone's finger comes as a gesture's drag (`PEvent::Drag`), never a
+    // pressed pointer: the map takes it, and moves by as much.
+    let room = laid().ground.iter().find(|(kind, _)| *kind == PGround::Atlas).unwrap().1;
+    let middle = PPoint::new(room.origin.x + room.size.width / 2.0, room.origin.y + room.size.height / 2.0);
+    let by = PPoint::new(-40.0, 25.0);
+    assert!(path.respond(&PEvent::Drag(middle, by)), "the map takes the finger's drag");
+    let now = at(&mut path, "A");
+    assert!((now.x - (was.x + by.x)).abs() < 1.0 && (now.y - (was.y + by.y)).abs() < 1.0, "every place moved with the finger: {was:?} -> {now:?}");
+    // A drag that moves nothing changes nothing.
+    assert!(!path.respond(&PEvent::Drag(middle, PPoint::default())), "nothing moved, nothing to draw");
+    // Off a map, a drag is not taken: it is left to scroll as the wheel would.
+    let mut other = PPath::new("screen", "friend", Rc::new(table()), Rc::new(crate::pui::path::PPlain), PWish::default());
+    other.set_frame(PHONE);
+    assert!(!other.respond(&PEvent::Drag(middle, by)), "a screen with no map leaves the drag");
 }
 
 #[test]
