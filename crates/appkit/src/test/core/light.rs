@@ -163,3 +163,21 @@ fn a_label_toned_by_a_picture_takes_its_pure_hue_as_strong_as_the_theme_says() {
     label_toned(&mut sheet, RECT, 8.0, PLight::Soft, false, Some(PColor::new(0.1, 0.2, 0.6, 1.0)));
     assert!(matches!(sheet.mark.first(), Some(PMark::Blend { from, .. }) if (from.a - 0.3).abs() < 1e-5 && from.b == 1.0));
 }
+
+#[test]
+fn a_light_is_gone_as_soon_from_its_far_side_as_from_its_near_one() {
+    // A look whose light falls at once and is gone 64% of the way.
+    let look = PLook::read(&format!("{LIT}size	light.from	0
+size	light.to	0.64
+"));
+    let mut sheet = PSheet::new(&look);
+    label(&mut sheet, RECT, 8.0, PLight::Rest, false, "");
+    label(&mut sheet, RECT, 8.0, PLight::Rest, true, "");
+    let stop: Vec<[f32; 2]> = sheet.mark.iter().filter_map(|mark| match mark {
+        PMark::Blend { stop, .. } => Some(*stop),
+        _ => None,
+    }).collect();
+    // From the near side: gone at 0.64 of the way. From the far side the blend rises, so it has nothing until 0.36.
+    assert!((stop[0][0] - 0.0).abs() < 1e-6 && (stop[0][1] - 0.64).abs() < 1e-6);
+    assert!((stop[1][0] - 0.36).abs() < 1e-6 && (stop[1][1] - 1.0).abs() < 1e-6);
+}

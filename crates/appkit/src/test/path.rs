@@ -109,6 +109,11 @@ fn at_a_desk_a_step_is_the_base_on_its_side() {
     assert!(step.ground.iter().any(|(kind, _)| *kind == PGround::Here));
     let button = step.piece.iter().find(|piece| piece.kind == PKind::Button).expect("its button");
     assert!(double.contains(button.rect.center()) && button.rect.size.width <= 460.0, "the step's own rows in the double one, no wider than a step");
+    // What the flow is called stands in the middle of its block, and a row keeps room round its button, so its ground shows.
+    let held = |rect: PRect| step.ground.iter().find(|(kind, ground)| *kind == PGround::Row && ground.contains(rect.center())).expect("the row it stands on").1;
+    let title = step.piece.iter().find(|piece| piece.kind == PKind::Title).expect("the flow's name").rect;
+    assert!((title.center().x - held(title).center().x).abs() < 1.0, "in the middle of its block");
+    assert!(held(button.rect).size.width - button.rect.size.width >= 20.0 && held(button.rect).size.height - button.rect.size.height >= 20.0, "room round the button");
     // A screen that is no step keeps the phone's column, in the middle.
     let home = laid("welcome", PMode::Desktop, DESK);
     assert!((home.ground[0].1.center().x - DESK.center().x).abs() < 1.0 && home.ground[0].1.size.width <= 390.0);

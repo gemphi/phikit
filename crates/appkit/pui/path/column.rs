@@ -12,6 +12,13 @@ use super::table::{FOOT, TOP};
 use crate::pui::core::{PPoint, PRect};
 
 impl PLayer<'_> {
+    /// The room a row keeps round what stands in it, across and down:
+    /// the same in the phone's column and in a desk's box.
+    pub(super) fn pad(&self) -> PPoint {
+        let gap = self.paint.size(GAP);
+        PPoint::new(gap * 1.15, gap)
+    }
+
     /// The screen laid with one of its parts in sight, the line that has
     /// the keys: where that stands under the foot of what scrolls, or
     /// over its top, what scrolls is turned by as much and the screen
@@ -57,7 +64,7 @@ impl PLayer<'_> {
         let (gap, rim, ridge) = (self.paint.size(GAP), self.paint.size(RIM), self.paint.size(RIDGE));
         let wide = self.paint.theme().size(COLUMN).unwrap_or(frame.size.width).min(frame.size.width);
         let tray = PRect::new(frame.origin.x + (frame.size.width - wide) / 2.0, frame.origin.y, wide, frame.size.height).inset(self.paint.size(PAD));
-        let (inner, pad) = (tray.inset(rim), PPoint::new(gap * 1.15, gap));
+        let (inner, pad) = (tray.inset(rim), self.pad());
         let mut laid = PLaid { ground: vec![(PGround::Tray, tray)], ..PLaid::default() };
         if self.table.cover(self.screen) {
             // Shut: the panel twice as high as the foot under it, which

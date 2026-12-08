@@ -165,7 +165,14 @@ impl PPaint for PSheet<'_> {
     }
 
     fn blend(&mut self, rect: PRect, radius: f32, from: PColor, to: PColor, turn: f32) {
-        let stop = [self.theme.size(FROM).unwrap_or(0.0), self.theme.size(TO).unwrap_or(1.0)];
+        // Counted from the lit end: a blend that rises, from nothing to
+        // its light, has the two mirrored, so a ground lit from its far
+        // side is gone as soon as one lit from its near side.
+        let (full, gone) = (self.theme.size(FROM).unwrap_or(0.0), self.theme.size(TO).unwrap_or(1.0));
+        let stop = match from.a < to.a {
+            true => [1.0 - gone, 1.0 - full],
+            false => [full, gone],
+        };
         self.mark.push(PMark::Blend { rect, radius, from, to, turn, stop });
     }
 

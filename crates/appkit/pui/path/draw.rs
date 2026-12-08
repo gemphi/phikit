@@ -26,6 +26,8 @@ pub const BEAK: &str = "path.beak";
 /// How round a field is; how much of a part shows that is shaded out;
 /// and how large an icon is.
 pub const FIELD: &str = "path.round.field";
+/// The faint shade a field is set in with, under its light.
+pub const SHADE: &str = "path.field.shade";
 pub const FAINT: &str = "path.faint";
 pub const ICON: &str = "icon.size";
 /// The icon of the way back.
@@ -156,7 +158,8 @@ pub fn piece(paint: &mut dyn PPaint, piece: &PPiece, blank: bool) {
         // in, never a fill (the user, 7 December 2026: "apply the bgs
         // ... in the content to oppose the parent").
         PKind::Field => {
-            let round = paint.size(FIELD);
+            let (round, shade) = (paint.size(FIELD), paint.color(SHADE));
+            paint.round(rect, round, shade);
             label(paint, rect, round, PLight::Strong, piece.end, "");
             if blank {
                 let gap = paint.size(super::part::GAP);
