@@ -24,8 +24,16 @@ pub(super) const DIRECT: &str = "direct";
 /// The person's own files, and the screen that lists them.
 const FILE: &str = "file";
 pub(super) const FILES: &str = "files";
+/// The person's saved snaps and files as a grid, and the screen that
+/// shows that grid (Snapchat's Memories).
+const MEMORY: &str = "memory";
+pub(super) const MEMORIES: &str = "memories";
 /// A file's field for what a press on Open opens.
 const OPEN: &str = "open";
+/// A memory's fields: the picture its tile shows, and the short label in
+/// its corner.
+const PICTURE: &str = "picture";
+const TAG: &str = "tag";
 /// A record's field for the letter its mark shows.
 const INITIAL: &str = "initial";
 /// The kind the person who is signed in is, where a screen is about them.
@@ -34,6 +42,13 @@ const ME: &str = "me";
 /// The letter a name's mark shows: its first, large.
 fn initial(name: &str) -> String {
     name.chars().next().map(|first| first.to_uppercase().collect()).unwrap_or_default()
+}
+
+/// The short label a memory's corner shows: its ending in capitals (PNG,
+/// MP4), else the kind it is where it has none.
+fn tag_of(name: &str, kind: &str) -> String {
+    let ending = name.rsplit_once('.').map(|(_, end)| end).filter(|end| !end.is_empty() && end.len() <= 4);
+    ending.map(str::to_uppercase).unwrap_or_else(|| kind.to_string())
 }
 
 impl Way {
@@ -87,6 +102,23 @@ impl Way {
         self.desk.kept.mine().iter().map(|one| PRecord::new(FILE, &one.name, &note(one.size, &one.place), FILES).with(INITIAL, &initial(&one.kind)).with(OPEN, &format!("{LINK}{}", one.open))).collect()
     }
 
+    /// The person's saved snaps and files as a grid, newest first (the
+    /// same list as their files, `mine.rs`): each a cell that opens
+    /// full-screen, with a picture where it is one (read through the
+    /// share path, as a room's own picture is), the kind's label in its
+    /// corner, and the link that opens it.
+    fn memory(&self) -> Vec<PRecord> {
+        let word = PTable::read(data::SHARE);
+        let site = PTable::read(data::SITE);
+        let (posted, picture) = (site.get("posted"), word.get("kind.picture").to_string());
+        let note = |size: u64, place: &str| format!("{} - {place}", large(size, word.get("size.unit")));
+        self.desk.kept.mine().iter().map(|one| {
+            let shown = Some(&one.kind).filter(|kind| **kind == picture).and_then(|_| self.desk.kept.shared(&one.room, &one.id, &one.name));
+            let shown = shown.map(|at| format!("{posted}{}", at.to_string_lossy().replace('\\', "/").trim_start_matches('/'))).unwrap_or_default();
+            PRecord::new(MEMORY, &one.name, &note(one.size, &one.place), MEMORY).with(PICTURE, &shown).with(TAG, &tag_of(&one.name, &one.kind)).with(OPEN, &format!("{LINK}{}", one.open))
+        }).collect()
+    }
+
     /// Hand every file the person asked to open that was read to the
     /// system, as the room's own view hands one (`stream.rs`). `true`
     /// when there was one.
@@ -106,6 +138,9 @@ impl Way {
     pub(super) fn own(&self, kind: &str) -> Option<Vec<PRecord>> {
         if kind == FILE && !self.desk.kept.guest() {
             return Some(self.file());
+        }
+        if kind == MEMORY && !self.desk.kept.guest() {
+            return Some(self.memory());
         }
         let list = match kind {
             ROOM => self.room(),

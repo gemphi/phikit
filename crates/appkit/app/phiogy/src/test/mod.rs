@@ -20,6 +20,7 @@ mod left;
 mod library;
 mod make;
 mod material;
+mod memory;
 #[cfg(not(target_family = "wasm"))]
 mod once;
 mod salon;

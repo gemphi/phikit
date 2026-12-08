@@ -318,3 +318,15 @@ saved	side	middle	stage	@phigal.still	-
 saved	ask	middle	heading	Saved	-
 saved	ask	middle	text	She is your character on phiogy now.	-
 saved	foot	middle	button	Done	profile
+memories	top	start	back	‹	back
+memories	top	middle	title	Memories	-
+memories	ask	middle	text	Every snap and file you saved, newest first.	-
+memories	all	middle	grid:memory	Memories	-
+row:memory	cell	middle	tile	{picture}	memory
+row:memory	cell	middle	name	{name}	-
+row:memory	cell	middle	tag	{tag}	-
+memory	top	start	back	‹	back
+memory	top	middle	title	@memory.name	-
+memory	shot	middle	media	@memory.picture	-
+memory	note	middle	note	@memory.note	-
+memory	foot	middle	button	Open	@memory.open

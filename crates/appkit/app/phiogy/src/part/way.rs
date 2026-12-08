@@ -195,8 +195,9 @@ impl PGuide for Way {
             // have (a stand-in of the table's) keeps the table's screen.
             (_, record::HOST) => !self.opened(record::HOST, what),
             (_, record::DIRECT) => !self.opened(record::CHAT, what),
-            // The person's files are asked for again as their list opens.
-            (_, record::FILES) => {
+            // The person's files, and their memories, are asked for again
+            // as the screen that lists them opens.
+            (_, record::FILES | record::MEMORIES) => {
                 self.desk.kept.mine_again();
                 true
             }
